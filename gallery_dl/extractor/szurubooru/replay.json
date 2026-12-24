@@ -19,6 +19,22 @@
   {"url": "https://visuabusters.com/booru/post/12",
    "responses": [{"url": "https://www.visuabusters.com/booru/api/post/12", "json": {"id": 12, "version": 2, "checksumMD5": "f4f4ddfc", "contentUrl": "data/posts/12_e7533131.png", "creationTime": "2023-12-02T01:11:01.433664Z", "tags": [{"names": ["one", "uno"], "category": "default", "usages": 3}, {"names": ["someone"], "category": "2_artist", "usages": 1}, {"names": ["two"], "category": "default", "usages": 4}]}}]},
   {"url": "szurubooru:https://booru.example.org/post/13",
-   "responses": [{"url": "https://booru.example.org/api/post/13", "status": 404, "reason": "Not Found", "json": {"name": "PostNotFoundError"}}]}
+   "responses": [{"url": "https://booru.example.org/api/post/13", "status": 404, "reason": "Not Found", "json": {"name": "PostNotFoundError"}}]},
+  {"url": "https://ricardo.adacor.org/posts/query=x", "options": {"username": "user", "token": "abc"},
+   "responses": [
+    {"url": "https://ricardo.adacor.org/api/posts/?query=x&offset=0&limit=100", "text": "<html><form><label>I consent to viewing adult content</label></form></html>"},
+    {"url": "https://ricardo.adacor.org/.gatekeeper/cmd/accept18plusUnverified?query=x&offset=0&limit=100", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "/api/posts/?query=x&offset=0&limit=100", "Set-Cookie": ["consent=1; Path=/"]}, "text": ""},
+    {"url": "https://ricardo.adacor.org/api/posts/?query=x&offset=0&limit=100", "json": {"results": [{"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 0}, {"id": 1, "version": 2, "checksumMD5": "f4f4ddfc", "contentUrl": "data/posts/1_e7.png", "creationTime": "2023-12-02T01:11:01.433664Z", "tags": []}]}},
+    {"url": "https://ricardo.adacor.org/api/posts/?query=x&offset=100&limit=100", "json": {"results": [{"id": 2, "version": 2, "checksumMD5": "f4f4ddfc", "contentUrl": "data/posts/2_e7.png", "creationTime": "2023-12-02T01:11:01.433664Z", "tags": []}]}}
+   ]},
+  {"url": "https://ricardo.adacor.org/post/3",
+   "responses": [
+    {"url": "https://ricardo.adacor.org/api/post/3", "text": "<html><form><label>I consent to viewing adult content</label></form></html>"},
+    {"url": "https://ricardo.adacor.org/.gatekeeper/cmd/accept18plusUnverified", "method": "POST", "text": "<html><form><label>I consent to viewing adult content</label></form></html>"}
+   ]},
+  {"url": "https://ricardo.adacor.org/post/4",
+   "responses": [
+    {"url": "https://ricardo.adacor.org/api/post/4", "text": "<html>something else</html>"}
+   ]}
  ]
 }

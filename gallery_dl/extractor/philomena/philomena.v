@@ -12,7 +12,7 @@ import gallery_dl.exception
 import gallery_dl.extractor { Class, Instance, Site }
 import gallery_dl.extractor.booru
 import gallery_dl.text
-import gallery_dl.value { Emit, Value, dict, v }
+import gallery_dl.value { Emit, Value, collect, dict, new_dict, v }
 
 const family = extractor.new_family('philomena', [
 	Instance{
@@ -87,8 +87,9 @@ pub const classes = [
 struct PhilomenaExtractor {
 	booru.BooruExtractor
 mut:
-	api &PhilomenaAPI = unsafe { nil }
-	svg bool
+	api      &PhilomenaAPI = unsafe { nil }
+	svg      bool
+	comments bool
 }
 
 fn (mut x PhilomenaExtractor) init() ! {
@@ -99,6 +100,7 @@ fn (mut x PhilomenaExtractor) init() ! {
 		root:      x.root + '/api'
 	}
 	x.svg = x.config('svg', v(true)).truthy()
+	x.comments = x.config('comments', v(false)).truthy()
 }
 
 fn (mut x PhilomenaExtractor) file_url(post Value) !Value {
@@ -117,6 +119,14 @@ fn (mut x PhilomenaExtractor) prepare(post Value) ! {
 		return value.new_error('TypeError', "'${created_at.type_name()}' object is not subscriptable")
 	}
 	post.set('date', dt.parse_iso(value.slice(created_at.s, 0, 19)))
+
+	if x.comments {
+		post.set('comments', if post.get('comment_count').truthy() {
+			x.api.comments(post.at('id')!.str())!
+		} else {
+			[]Value{}
+		})
+	}
 }
 
 // PhilomenaPost extracts single posts on a Philomena booru.
@@ -216,6 +226,13 @@ mut:
 	extractor &PhilomenaExtractor
 }
 
+fn (mut a PhilomenaAPI) comments(image_id string) ![]Value {
+	endpoint := '/v1/json/search/comments?q=image_id:' + image_id
+	return collect(fn [mut a, endpoint] (emit Emit) ! {
+		a.pagination(endpoint, new_dict(), 'comments', emit)!
+	})!
+}
+
 fn (mut a PhilomenaAPI) gallery(gallery_id string) !Value {
 	endpoint := '/v1/json/search/galleries'
 	params := dict({
@@ -231,7 +248,7 @@ fn (mut a PhilomenaAPI) image(image_id string) !Value {
 
 fn (mut a PhilomenaAPI) search(params Value, emit Emit) ! {
 	endpoint := '/v1/json/search/images'
-	a.pagination(endpoint, params, emit)!
+	a.pagination(endpoint, params, 'images', emit)!
 }
 
 fn (mut a PhilomenaAPI) call(endpoint string, params Value) !Value {
@@ -256,7 +273,7 @@ fn (mut a PhilomenaAPI) call(endpoint string, params Value) !Value {
 	return value.none_
 }
 
-fn (mut a PhilomenaAPI) pagination(endpoint string, params Value, emit Emit) ! {
+fn (mut a PhilomenaAPI) pagination(endpoint string, params Value, key string, emit Emit) ! {
 	mut extr := a.extractor
 
 	api_key := extr.config('api-key')
@@ -276,12 +293,12 @@ fn (mut a PhilomenaAPI) pagination(endpoint string, params Value, emit Emit) ! {
 	params.set('per_page', extr.per_page)
 
 	for {
-		images := a.call(endpoint, params)!.at('images')!
-		for image in images.iter()! {
-			emit(image)!
+		items := a.call(endpoint, params)!.at(key)!
+		for item in items.iter()! {
+			emit(item)!
 		}
 
-		if images.len() < extr.per_page {
+		if items.len() < extr.per_page {
 			return
 		}
 		page++

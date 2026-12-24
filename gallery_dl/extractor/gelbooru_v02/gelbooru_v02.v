@@ -1,4 +1,4 @@
-// Copyright 2021-2025 Mike Fährmann
+// Copyright 2021-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -127,8 +127,17 @@ pub fn (mut x GelbooruV02) setup() ! {
 }
 
 pub fn (mut x GelbooruV02) init() ! {
-	x.api_key = x.config('api-key')
-	x.user_id = x.config('user-id')
+	api_key := x.config('api-key')
+	if api_key.truthy() {
+		if api_key.contains('&') {
+			creds := text.parse_query(api_key.str())
+			x.api_key = creds.at('api_key')!
+			x.user_id = creds.at('user_id')!
+		} else {
+			x.api_key = api_key
+			x.user_id = x.config('user-id')
+		}
+	}
 }
 
 pub fn (mut x GelbooruV02) import_blacklist() !Value {
@@ -141,8 +150,10 @@ pub fn (mut x GelbooruV02) import_blacklist() !Value {
 }
 
 fn (mut x GelbooruV02) api_request(params Value) !&xml.Element {
-	params.set('api_key', x.api_key)
-	params.set('user_id', x.user_id)
+	if !x.api_key.is_none() {
+		params.set('api_key', x.api_key)
+		params.set('user_id', x.user_id)
+	}
 
 	url := x.root_api + '/index.php?page=dapi&s=post&q=index'
 	root := x.request_xml(url, params: params)!
@@ -257,7 +268,11 @@ fn (mut x GelbooruV02) pagination_html(params Value, emit Emit) ! {
 
 pub fn (mut x GelbooruV02) file_url(post Value) !Value {
 	url := post.at('file_url')!
-	return if x.category == 'rule34' { v(file_url_rule34(post, url.str())) } else { url }
+	return match x.category {
+		'rule34' { v(file_url_rule34(post, url.str())) }
+		'hypnohub' { v('${value.slice(url.str(), 0, 20)}/${value.slice(url.str(), 20)}') }
+		else { url }
+	}
 }
 
 // V bug: https://github.com/vlang/v/issues/35901 (`[original]`, if it had the name of a variable
@@ -278,11 +293,19 @@ pub fn (mut x GelbooruV02) prepare(post Value) ! {
 }
 
 pub fn (mut x GelbooruV02) html(post Value) !string {
+	if x.category == 'rule34' {
+		return ''
+	}
 	url := '${x.root}/index.php?page=post&s=view&id=${post.at('id')!}'
 	return x.request(url)!.text()
 }
 
 pub fn (mut x GelbooruV02) tags(post Value, page string) ! {
+	if x.category == 'rule34' {
+		x.tags_rule34(post)!
+		return
+	}
+
 	mut tag_container := text.extr(page, '<ul id="tag-', '</ul>')
 	if tag_container == '' {
 		tag_container = text.extr(page, '<ul class="tag-', '</ul>')
@@ -295,6 +318,30 @@ pub fn (mut x GelbooruV02) tags(post Value, page string) ! {
 	pattern := re.re('(?s)tag-type-([^"\' ]+).*?[?;]tags=([^"\'&]+)')
 	for m in pattern.findall_groups(tag_container) {
 		tags[m[0]] << text.unescape(text.unquote(m[1]))
+	}
+	for key, val in tags {
+		post.set('tags_' + key, val.join(' '))
+	}
+}
+
+fn (mut x GelbooruV02) tags_rule34(post Value) ! {
+	url := x.root_api + '/index.php?page=dapi&s=post&q=index'
+	params := dict({
+		'json':    v('1')
+		'fields':  v('tag_info')
+		'id':      post.at('id')!
+		'api_key': x.api_key
+		'user_id': x.user_id
+	})
+	data := x.request_json(url, params: params)!
+
+	mut tags := map[string][]string{}
+	for tag in data.idx(0)!.at('tag_info')!.iter()! {
+		mut tag_type := tag.at('type')!.str()
+		if tag_type == 'tag' {
+			tag_type = 'general'
+		}
+		tags[tag_type] << tag.at('tag')!.str()
 	}
 	for key, val in tags {
 		post.set('tags_' + key, val.join(' '))

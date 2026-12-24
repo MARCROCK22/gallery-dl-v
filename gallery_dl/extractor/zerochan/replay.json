@@ -42,6 +42,11 @@
    "responses": [
     {"url": "https://www.zerochan.net/1236", "status": 404, "reason": "Not Found", "text": "<h2>This entry does not exist</h2>"}
    ]},
+  {"url": "https://www.zerochan.net/1237", "options": {"metadata": true},
+   "responses": [
+    {"url": "https://www.zerochan.net/1237", "text": "<html>"},
+    {"url": "https://www.zerochan.net/1237?json", "status": 500, "reason": "Internal Server Error", "json": {"id": 1237, "full": "https://static.zerochan.net/a.full.1237.png", "width": 1, "height": 2, "size": 3, "primary": "a", "hash": "ab", "tags": ["Hat"]}}
+   ]},
   {"url": "https://www.zerochan.net/1236",
    "responses": [
     {"url": "https://www.zerochan.net/1236", "status": 410, "reason": "Gone", "text": "<p>gone</p>"}
@@ -72,7 +77,16 @@
    ]},
   {"url": "https://www.zerochan.net/Tag/", "skip": {"files": 450}, "options": {"extensions": ["webp"]},
    "responses": [
-    {"url": "https://www.zerochan.net/Tag?p=3&l=200&json=1", "json": {"items": [{"id": 5}, {"width": 5}]}}
+    {"url": "https://www.zerochan.net/Tag/?p=3&l=200&json=1", "json": {"items": [{"id": 5}, {"width": 5}]}}
+   ]},
+  {"url": "https://www.zerochan.net/Tag/Some/Other?l=5",
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag/Some/Other?l=5&p=1&json=1", "status": 500, "text": "<b>Warning</b>: x {<br />\n\"items\": [{\"id\": 5}, {\"id\": 6}],\n\"next\": true}<br />\n<b>x</b>"},
+    {"url": "https://www.zerochan.net/Tag/Some/Other?l=5&p=2&json=1", "text": "{\"items\": [{\"id\": 7}]}<p>x</p>"}
+   ]},
+  {"url": "https://www.zerochan.net/Tag",
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1&l=200&json=1", "text": "{\"items\": [{\"id\": 5}]<b>"}
    ]},
   {"url": "https://www.zerochan.net/Tag", "options": {"metadata": true},
    "responses": [

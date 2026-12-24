@@ -181,7 +181,7 @@ fn (mut x SankakuExtractor) tags_extended(post Value) ! {
 
 	mut tags := map[string][]string{}
 	tag_sidebar := text.extr(page, '<ul id="tag-sidebar"', '</ul>')
-	for tag in re.re(r"tag-type-([^\x22' ]+).*?\?tags=([^\x22'&]+)").findall_groups(tag_sidebar) {
+	for tag in re.re(r"(?s)tag-type-([^\x22' ]+).*?\?tags=([^\x22'&]+)").findall_groups(tag_sidebar) {
 		tags[tag[0]] << text.unescape(text.unquote(tag[1]))
 	}
 	for typ, values in tags {
@@ -224,7 +224,7 @@ pub mut:
 }
 
 pub fn (mut x SankakuTag) setup() ! {
-	x.tags_ = search_tags(x.group(0))
+	x.tags_ = text.parse_query(x.group(0)).get_or('tags', '').str()
 
 	if x.tags_.contains('date:') {
 		// rewrite 'date:' tags (#1790)
@@ -235,11 +235,6 @@ pub fn (mut x SankakuTag) setup() ! {
 	}
 }
 
-// search_tags are the tags of a URL's query string.
-fn search_tags(qs string) string {
-	query := text.parse_query(qs)
-	return text.unquote(query.get_or('tags', '').str().replace('+', ' '))
-}
 
 fn (mut x SankakuTag) items() ! {
 	booru.items(mut x)!
@@ -324,7 +319,8 @@ mut:
 }
 
 fn (mut x SankakuBooks) setup() ! {
-	x.tags_ = search_tags(x.group(0))
+	query := text.parse_query(x.group(0))
+	x.tags_ = text.unquote(query.get_or('tags', '').str().replace('+', ' '))
 }
 
 fn (mut x SankakuBooks) items() ! {

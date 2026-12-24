@@ -949,7 +949,7 @@
  "order": [],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTpw", "origin": "https://danbooru.donmai.us", "referer": "https://danbooru.donmai.us/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/profile.json"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=bl&limit=200"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTpw", "cookie": "other=1", "origin": "https://danbooru.donmai.us", "referer": "https://danbooru.donmai.us/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=bl&limit=200"}
  ],
  "root": "https://danbooru.donmai.us",
  "status": 0,
@@ -971,6 +971,94 @@
  "order": [],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://danbooru.donmai.us", "referer": "https://danbooru.donmai.us/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/profile.json"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "blacklist": [],
+ "category": "atfbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "atfbooru", "Importing account blacklist"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTpw", "origin": "https://booru.allthefallen.moe", "referer": "https://booru.allthefallen.moe/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://booru.allthefallen.moe/profile.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://booru.allthefallen.moe/posts.json?tags=bl&limit=200"}
+ ],
+ "root": "https://booru.allthefallen.moe",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "blacklist": [],
+ "category": "booruvar",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "booruvar", "Importing account blacklist"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTpw", "origin": "https://booru.borvar.art", "referer": "https://booru.borvar.art/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://booru.borvar.art/profile.json"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTpw", "cookie": "_danbooru2_session=abc", "origin": "https://booru.borvar.art", "referer": "https://booru.borvar.art/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://booru.borvar.art/posts.json?tags=bl&limit=200"}
+ ],
+ "root": "https://booru.borvar.art",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "blacklist": [],
+ "category": "example.org",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "example.org", "Importing account blacklist"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTpw", "origin": "https://example.org", "referer": "https://example.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://example.org/profile.json"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTpw", "cookie": "x=y", "origin": "https://example.org", "referer": "https://example.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://example.org/posts.json?tags=bl&limit=200"}
+ ],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "blacklist": [],
+ "category": "danbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "danbooru", "Importing account blacklist"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTpw", "origin": "https://danbooru.donmai.us", "referer": "https://danbooru.donmai.us/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/profile.json"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTpw", "cookie": "_danbooru2_session=abc", "origin": "https://danbooru.donmai.us", "referer": "https://danbooru.donmai.us/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=bl&limit=200"}
  ],
  "root": "https://danbooru.donmai.us",
  "status": 0,

@@ -7,14 +7,13 @@
 // Extractors for https://gelbooru.com/
 module gelbooru
 
-import gallery_dl.aes
 import gallery_dl.dt
 import gallery_dl.exception
-import gallery_dl.expr
 import gallery_dl.extractor { Class, Site }
 import gallery_dl.extractor.booru
 import gallery_dl.extractor.gelbooru_v02
 import gallery_dl.text
+import gallery_dl.util
 import gallery_dl.value { Emit, Value, dict, new_dict, new_list, v }
 
 const base_pattern = r'(?:https?://)?(?:www\.)?gelbooru\.com/(?:index\.php)?\?'
@@ -106,8 +105,10 @@ fn (mut x Gelbooru) api_request(params Value, a ApiArgs) !Value {
 		params.set('s', 'post')
 	}
 
-	params.set('api_key', x.api_key)
-	params.set('user_id', x.user_id)
+	if !x.api_key.is_none() {
+		params.set('api_key', x.api_key)
+		params.set('user_id', x.user_id)
+	}
 
 	url := x.root + '/index.php?page=dapi&q=index&json=1'
 	data := x.request_json(url, params: params) or {
@@ -471,17 +472,10 @@ fn (mut x GelbooruPost) posts(emit Emit) ! {
 
 struct GelbooruRedirect {
 	extractor.Extractor
-mut:
-	url_base64 string
-}
-
-fn (mut x GelbooruRedirect) setup() ! {
-	x.url_base64 = x.group(0)
 }
 
 fn (mut x GelbooruRedirect) items() ! {
-	url := text.ensure_http_scheme(expr.decode(aes.a2b_base64(x.url_base64)!.bytestr(),
-		'utf-8', 'strict')!)
+	url := text.ensure_http_scheme(util.b64decode(x.group(0))!)
 	data := dict({
 		'_extractor': v('GelbooruPostExtractor')
 	})

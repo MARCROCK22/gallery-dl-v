@@ -62,10 +62,13 @@ pub const classes = [
 const root_cdn = 'https://r34xyz.b-cdn.net'
 
 const tag_types = {
-	'1': 'general'
-	'2': 'copyright'
-	'4': 'character'
-	'8': 'artist'
+	'None': 'general'
+	'1':    'general'
+	'2':    'copyright'
+	'4':    'character'
+	'8':    'artist'
+	'16':   'system'
+	'32':   'meta'
 }
 
 struct Rule34vault {
@@ -184,7 +187,7 @@ fn (mut x Rule34vaultTag) items() ! {
 }
 
 fn (mut x Rule34vaultTag) metadata() !Value {
-	x.tags_ = text.unquote(x.group(0)).split('%7C')
+	x.tags_ = text.unquote(x.group(0)).split('|')
 	return value.dict({
 		'search_tags': v(x.tags_.join(' '))
 	})

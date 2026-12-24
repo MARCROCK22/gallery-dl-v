@@ -192,6 +192,9 @@ pub mut:
 	includes   string // '' for no additional metadata
 	threshold  int
 	post_ids   Value // of a pool or a favorite group
+	// what the pages of e621 need: more parameters, and its _get_verified() with the option for it
+	params_extra Value
+	get_verified ?fn (ids string) !Value
 }
 
 pub fn (mut x DanbooruExtractor) init() ! {
@@ -247,6 +250,23 @@ pub fn items(mut s DanbooruSite, mut x DanbooruExtractor) ! {
 		} else {
 			'artist_commentary,children,notes,parent,uploader'
 		} + ',id'
+	}
+
+	// remove session cookie when API key is present
+	// https://github.com/danbooru/danbooru/commit/ebc1ee6b46d6b34ddbcbca223f58699a939a3f6c
+	if x.session.auth != none && x.cookies.len() > 0 {
+		name := x.config_instance('cookies-session', v('_danbooru2_session')).str()
+		cookies_domain := x.config_instance('cookies-domain')
+		domain := if !cookies_domain.is_none() {
+			cookies_domain.str()
+		} else if x.root.count('.') > 1 {
+			x.root[x.root.index('.') or { 0 }..]
+		} else {
+			x.root.all_after('//')
+		}
+		if x.cookies.remove(domain, '/', name) {
+			x.log.debug("Removed '${name}' cookie")
+		}
 	}
 
 	data := s.metadata()!
@@ -322,6 +342,7 @@ pub fn (mut x DanbooruExtractor) posts(emit Emit) ! {}
 // the last post, or '' to count the pages.
 pub fn (mut x DanbooruExtractor) pagination(endpoint string, params Value, prefix string, emit Emit) ! {
 	url := x.root + endpoint
+	params.update(x.params_extra)
 	params.set('limit', x.per_page)
 	params.set('page', x.page_start)
 
@@ -334,14 +355,11 @@ pub fn (mut x DanbooruExtractor) pagination(endpoint string, params Value, prefi
 
 		if posts.truthy() {
 			if x.includes != '' {
-				mut ids := []string{}
-				for post in posts.iter()! {
-					ids << post.at('id')!.str()
-				}
+				ids := ids_of(posts)!
 				params_meta := dict({
 					'only':  v(x.includes)
 					'limit': v(posts.len())
-					'tags':  v('id:' + ids.join(','))
+					'tags':  v('id:' + ids)
 				})
 				mut data := map[string]Value{}
 				for meta in x.request_json(url, params: params_meta)!.iter()! {
@@ -352,6 +370,13 @@ pub fn (mut x DanbooruExtractor) pagination(endpoint string, params Value, prefi
 					post.update(data[id.hash_key()!] or {
 						return value.new_error('KeyError', id.repr())
 					})
+				}
+			}
+
+			if get_verified := x.get_verified {
+				verified := get_verified(ids_of(posts)!)!
+				for post in posts.iter()! {
+					post.set('verified', verified.contains(post.at('id')!))
 				}
 			}
 
@@ -378,6 +403,15 @@ pub fn (mut x DanbooruExtractor) pagination(endpoint string, params Value, prefi
 		}
 		first = false
 	}
+}
+
+// ids_of are the IDs of posts, for a search.
+fn ids_of(posts Value) !string {
+	mut ids := []string{}
+	for post in posts.iter()! {
+		ids << post.at('id')!.str()
+	}
+	return ids.join(',')
 }
 
 fn (mut x DanbooruExtractor) ugoira_frames(post Value) !Value {

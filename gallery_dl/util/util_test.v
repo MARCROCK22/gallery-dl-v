@@ -93,12 +93,14 @@ fn test_b64() {
 	}
 	assert b64decode('SGVsbG8gV29ybG==')! == 'Hello Worl'
 	assert b64decode('SGVsbG8gV29ybG')! == 'Hello Worl'
-	b64rdecode('SGVsbG8gV29ybGQ') or {
-		assert value.error_name(err) == 'Error'
-		assert err.msg() == 'Incorrect padding'
-		return
+	for data, expected in {
+		'SGVsbG8gV29ybGQ': ['Error', 'Incorrect padding']
+		'SGVsbG8gV29ybGé': ['ValueError', 'string argument should contain only ASCII characters']
+	} {
+		mut raised := []string{}
+		b64rdecode(data) or { raised = [value.error_name(err), err.msg()] }
+		assert raised == expected
 	}
-	assert false
 }
 
 fn test_decrypt_xor() {

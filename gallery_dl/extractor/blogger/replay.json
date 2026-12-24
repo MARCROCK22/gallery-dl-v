@@ -1,0 +1,121 @@
+{
+ "cases": [
+  {
+   "url": "https://ablog.blogspot.com/2010/12/post-1.html",
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"kind": "blogger#blog", "id": "77", "name": "A blog", "description": "", "published": "2010-11-21T10:19:42-08:00", "updated": "2025-01-02T03:04:05Z", "url": "http://ablog.blogspot.com/", "selfLink": "https://www.googleapis.com/blogger/v3/blogs/77", "posts": {"totalItems": 3, "selfLink": "x"}, "pages": {"totalItems": 1, "selfLink": "y"}}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts/bypath*", "json": {"kind": "blogger#post", "id": "1", "blog": {"id": "77"}, "published": "2010-12-26T01:08:00+01:00", "updated": "2011-12-06T05:21:11-08:00", "url": "http://ablog.blogspot.com/2010/12/post-1.html", "selfLink": "z", "title": "Post 1", "content": "<p>one &amp; <b>two</b></p><img src=\"http://1.bp.blogspot.com/-abc/s1600/first%20image.JPG\" width=\"1\"><img src=\"https://lh3.googleusercontent.com/xyz=s320\"><img src=\"https://lh3-testonly.googleusercontent.com/xyz=w640-h480/b.png\"><img src=\"https://blogger.googleusercontent.com/img/a/AVvX=w640-h480\"><img src=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/w320-h200/x.jpeg\"><img src=\"https://example.org/s320/no.png\">", "author": {"id": "1", "displayName": "Some One", "image": {}}, "replies": {"totalItems": "2"}, "labels": ["a"]}}
+   ]
+  },
+  {
+   "url": "http://ablog.blogspot.com/2010/12/post-1.html",
+   "options": {"api-key": "mine"},
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"kind": "blogger#blog", "id": "77", "name": "A blog", "description": "", "published": "2010-11-21T10:19:42-08:00", "updated": "2025-01-02T03:04:05Z", "url": "http://ablog.blogspot.com/", "selfLink": "https://www.googleapis.com/blogger/v3/blogs/77", "posts": {"totalItems": 3, "selfLink": "x"}, "pages": {"totalItems": 1, "selfLink": "y"}}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts/bypath*", "json": {"kind": "blogger#post", "id": "1", "blog": {"id": "77"}, "published": "2010-12-26T01:08:00+01:00", "updated": "2011-12-06T05:21:11-08:00", "url": "http://ablog.blogspot.com/2010/12/post-1.html", "selfLink": "z", "title": "Post 1", "content": "", "author": {"id": "1", "displayName": "Some One", "image": {}}, "replies": {"totalItems": "2"}, "labels": ["a"]}}
+   ]
+  },
+  {
+   "url": "https://ablog.blogspot.com/2010/12/post-1.html",
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"error": {"code": 404}}, "status": 404, "reason": "Not Found"}
+   ]
+  },
+  {
+   "url": "https://ablog.blogspot.com/2010/12/post-1.html",
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"kind": "blogger#blog", "id": "77", "name": "A blog", "description": "", "published": "2010-11-21T10:19:42-08:00", "updated": "2025-01-02T03:04:05Z", "url": "http://ablog.blogspot.com/", "selfLink": "https://www.googleapis.com/blogger/v3/blogs/77", "posts": {"totalItems": 3, "selfLink": "x"}, "pages": {"totalItems": 1, "selfLink": "y"}}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts/bypath*", "status": 404, "reason": "Not Found", "json": {"error": {"code": 404}}}
+   ]
+  },
+  {
+   "url": "https://ablog.blogspot.com/2010/12/post-1.html",
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"id": "77", "pages": {}}}
+   ]
+  },
+  {
+   "url": "https://ablog.blogspot.com/2010/12/post-2.html",
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"kind": "blogger#blog", "id": "77", "name": "A blog", "description": "", "published": "2010-11-21T10:19:42-08:00", "updated": "2025-01-02T03:04:05Z", "url": "http://ablog.blogspot.com/", "selfLink": "https://www.googleapis.com/blogger/v3/blogs/77", "posts": {"totalItems": 3, "selfLink": "x"}, "pages": {"totalItems": 1, "selfLink": "y"}}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts/bypath*", "json": {"kind": "blogger#post", "id": "2", "blog": {"id": "77"}, "published": "2010-12-26T01:08:00+01:00", "updated": "2011-12-06T05:21:11-08:00", "url": "http://ablog.blogspot.com/2010/12/post-2.html", "selfLink": "z", "title": "Post 2", "content": "<object id=\"BLOG_video-1\" class=\"BLOG_video_class\"></object><iframe class=\"BLOG_video_class\" src=\"x\"></iframe><img src=\"https://2.bp.blogspot.com/-abc/s72/v.jpg\">", "author": {"id": "1", "displayName": "Some One", "image": {}}, "replies": {"totalItems": "2"}, "labels": ["a"]}},
+    {"url": "https://ablog.blogspot.com/feeds/posts/default/2?alt=json&v=2&dynamicviews=1&rewriteforssl=true", "json": {"entry": {"content": {"type": "html", "$t": "<iframe src=\"https://www.blogger.com/video.g?token=AAA\"></iframe><iframe src='http://www.blogger.com/video.g?token=BBB'></iframe>"}}}},
+    {"url": "https://www.blogger.com/video.g?token=AAA", "text": "<script>\nvar VIDEO_CONFIG = {\"thumbnail\": \"x\", \"streams\": [{\"play_url\": \"https://v.example.org/18?a=b\", \"format_id\": 18}, {\"play_url\": \"https://v.example.org/22?a=b\", \"format_id\": 22}, {\"play_url\": \"https://v.example.org/other?a=b\", \"format_id\": 22}, {\"play_url\": \"https://v.example.org/7\", \"format_id\": 7}]}\n</script>"},
+    {"url": "http://www.blogger.com/video.g?token=BBB", "text": "<script>\nvar VIDEO_CONFIG = {\"thumbnail\": \"x\", \"streams\": [{\"play_url\": \"https://v.example.org/video.MP4\", \"format_id\": 18}]}\n</script>"}
+   ]
+  },
+  {
+   "url": "https://ablog.blogspot.com/2010/12/post-2.html",
+   "options": {"videos": false},
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"kind": "blogger#blog", "id": "77", "name": "A blog", "description": "", "published": "2010-11-21T10:19:42-08:00", "updated": "2025-01-02T03:04:05Z", "url": "http://ablog.blogspot.com/", "selfLink": "https://www.googleapis.com/blogger/v3/blogs/77", "posts": {"totalItems": 3, "selfLink": "x"}, "pages": {"totalItems": 1, "selfLink": "y"}}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts/bypath*", "json": {"kind": "blogger#post", "id": "2", "blog": {"id": "77"}, "published": "2010-12-26T01:08:00+01:00", "updated": "2011-12-06T05:21:11-08:00", "url": "http://ablog.blogspot.com/2010/12/post-2.html", "selfLink": "z", "title": "Post 2", "content": "<object id=\"BLOG_video-1\" class=\"BLOG_video_class\"></object><iframe class=\"BLOG_video_class\" src=\"x\"></iframe><img src=\"https://2.bp.blogspot.com/-abc/s72/v.jpg\">", "author": {"id": "1", "displayName": "Some One", "image": {}}, "replies": {"totalItems": "2"}, "labels": ["a"]}}
+   ]
+  },
+  {
+   "url": "https://ablog.blogspot.com/2010/12/post-2.html",
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"kind": "blogger#blog", "id": "77", "name": "A blog", "description": "", "published": "2010-11-21T10:19:42-08:00", "updated": "2025-01-02T03:04:05Z", "url": "http://ablog.blogspot.com/", "selfLink": "https://www.googleapis.com/blogger/v3/blogs/77", "posts": {"totalItems": 3, "selfLink": "x"}, "pages": {"totalItems": 1, "selfLink": "y"}}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts/bypath*", "json": {"kind": "blogger#post", "id": "2", "blog": {"id": "77"}, "published": "2010-12-26T01:08:00+01:00", "updated": "2011-12-06T05:21:11-08:00", "url": "http://ablog.blogspot.com/2010/12/post-2.html", "selfLink": "z", "title": "Post 2", "content": "<iframe class=\"BLOG_video_class\" src=\"x\"></iframe><img src=\"https://2.bp.blogspot.com/-abc/s72/v.jpg\">", "author": {"id": "1", "displayName": "Some One", "image": {}}, "replies": {"totalItems": "2"}, "labels": ["a"]}},
+    {"url": "https://ablog.blogspot.com/feeds/posts/default/2?alt=json&v=2&dynamicviews=1&rewriteforssl=true", "json": {"entry": {"content": {"type": "html", "$t": ""}}}}
+   ]
+  },
+  {
+   "url": "https://ablog.blogspot.com/2010/12/post-2.html",
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"kind": "blogger#blog", "id": "77", "name": "A blog", "description": "", "published": "2010-11-21T10:19:42-08:00", "updated": "2025-01-02T03:04:05Z", "url": "http://ablog.blogspot.com/", "selfLink": "https://www.googleapis.com/blogger/v3/blogs/77", "posts": {"totalItems": 3, "selfLink": "x"}, "pages": {"totalItems": 1, "selfLink": "y"}}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts/bypath*", "json": {"kind": "blogger#post", "id": "2", "blog": {"id": "77"}, "published": "2010-12-26T01:08:00+01:00", "updated": "2011-12-06T05:21:11-08:00", "url": "http://ablog.blogspot.com/2010/12/post-2.html", "selfLink": "z", "title": "Post 2", "content": "<object id=\"BLOG_video-1\" class=\"BLOG_video_class\"></object>", "author": {"id": "1", "displayName": "Some One", "image": {}}, "replies": {"totalItems": "2"}, "labels": ["a"]}},
+    {"url": "https://ablog.blogspot.com/feeds/posts/default/2?alt=json&v=2&dynamicviews=1&rewriteforssl=true", "json": {"entry": {"content": {"type": "html", "$t": "src='https://www.blogger.com/video.g?token=CCC'"}}}},
+    {"url": "https://www.blogger.com/video.g?token=CCC", "text": "<script>\nvar VIDEO_CONFIG = {\"thumbnail\": \"x\", \"streams\": []}\n</script>"}
+   ]
+  },
+  {
+   "url": "https://ablog.blogspot.com/2010/12/post-2.html",
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"kind": "blogger#blog", "id": "77", "name": "A blog", "description": "", "published": "2010-11-21T10:19:42-08:00", "updated": "2025-01-02T03:04:05Z", "url": "http://ablog.blogspot.com/", "selfLink": "https://www.googleapis.com/blogger/v3/blogs/77", "posts": {"totalItems": 3, "selfLink": "x"}, "pages": {"totalItems": 1, "selfLink": "y"}}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts/bypath*", "json": {"kind": "blogger#post", "id": "2", "blog": {"id": "77"}, "published": "2010-12-26T01:08:00+01:00", "updated": "2011-12-06T05:21:11-08:00", "url": "http://ablog.blogspot.com/2010/12/post-2.html", "selfLink": "z", "title": "Post 2", "content": "<object id=\"BLOG_video-1\" class=\"BLOG_video_class\"></object>", "author": {"id": "1", "displayName": "Some One", "image": {}}, "replies": {"totalItems": "2"}, "labels": ["a"]}},
+    {"url": "https://ablog.blogspot.com/feeds/posts/default/2?alt=json&v=2&dynamicviews=1&rewriteforssl=true", "json": {"entry": {"content": {"type": "html", "$t": "src='https://www.blogger.com/video.g?token=DDD'"}}}},
+    {"url": "https://www.blogger.com/video.g?token=DDD", "text": "nothing"}
+   ]
+  },
+  {
+   "url": "https://ablog.blogspot.com/",
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"kind": "blogger#blog", "id": "77", "name": "A blog", "description": "", "published": "2010-11-21T10:19:42-08:00", "updated": "2025-01-02T03:04:05Z", "url": "http://ablog.blogspot.com/", "selfLink": "https://www.googleapis.com/blogger/v3/blogs/77", "posts": {"totalItems": 3, "selfLink": "x"}, "pages": {"totalItems": 1, "selfLink": "y"}}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts?key=*", "json": {"items": [{"kind": "blogger#post", "id": "3", "blog": {"id": "77"}, "published": "2010-12-26T01:08:00+01:00", "updated": "2011-12-06T05:21:11-08:00", "url": "http://ablog.blogspot.com/2010/12/post-3.html", "selfLink": "z", "title": "Post 3", "content": "<p>one &amp; <b>two</b></p><img src=\"http://1.bp.blogspot.com/-abc/s1600/first%20image.JPG\" width=\"1\"><img src=\"https://lh3.googleusercontent.com/xyz=s320\"><img src=\"https://lh3-testonly.googleusercontent.com/xyz=w640-h480/b.png\"><img src=\"https://blogger.googleusercontent.com/img/a/AVvX=w640-h480\"><img src=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/w320-h200/x.jpeg\"><img src=\"https://example.org/s320/no.png\">", "author": {"id": "1", "displayName": "Some One", "image": {}}, "replies": {"totalItems": "2"}, "labels": ["a"]}, {"kind": "blogger#post", "id": "2", "blog": {"id": "77"}, "published": "2010-12-26T01:08:00+01:00", "updated": "2011-12-06T05:21:11-08:00", "url": "http://ablog.blogspot.com/2010/12/post-2.html", "selfLink": "z", "title": "Post 2", "content": "no images", "author": {"id": "1", "displayName": "Some One", "image": {}}, "replies": {"totalItems": "2"}, "labels": ["a"]}], "nextPageToken": "CgkI"}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts?key=*", "json": {"items": [{"kind": "blogger#post", "id": "1", "blog": {"id": "77"}, "published": "2010-12-26T01:08:00+01:00", "updated": "2011-12-06T05:21:11-08:00", "url": "http://ablog.blogspot.com/2010/12/post-1.html", "selfLink": "z", "title": "Post 1", "content": "<img src=\"https://3.bp.blogspot.com/a/w1-h1/c.gif\">", "author": {"id": "1", "displayName": "Some One", "image": {}}, "replies": {"totalItems": "2"}, "labels": ["a"]}], "nextPageToken": "next+2"}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts?key=*", "json": {"kind": "blogger#postList"}}
+   ]
+  },
+  {
+   "url": "blogger:http://www.example.org",
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fwww.example.org*", "json": {"kind": "blogger#blog", "id": "77", "name": "A blog", "description": "", "published": "never", "updated": "2025-01-02T03:04:05Z", "url": "http://ablog.blogspot.com/", "selfLink": "https://www.googleapis.com/blogger/v3/blogs/77", "posts": {"totalItems": 3, "selfLink": "x"}, "pages": {"totalItems": 1, "selfLink": "y"}}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts?key=*", "status": 404, "reason": "Not Found", "json": {}}
+   ]
+  },
+  {
+   "url": "https://ablog.blogspot.com/",
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"kind": "blogger#blog", "id": "77", "name": "A blog", "description": "", "published": "2010-11-21T10:19:42-08:00", "updated": "2025-01-02T03:04:05Z", "url": "http://ablog.blogspot.com/", "selfLink": "https://www.googleapis.com/blogger/v3/blogs/77", "posts": {"totalItems": 3, "selfLink": "x"}, "pages": {"totalItems": 1, "selfLink": "y"}}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts?key=*", "json": {"items": [{"kind": "blogger#post", "id": "1", "blog": {"id": "77"}, "published": "2010-12-26T01:08:00+01:00", "updated": "2011-12-06T05:21:11-08:00", "url": "http://ablog.blogspot.com/2010/12/post-1.html", "selfLink": "z", "title": "Post 1", "content": "<p>one &amp; <b>two</b></p><img src=\"http://1.bp.blogspot.com/-abc/s1600/first%20image.JPG\" width=\"1\"><img src=\"https://lh3.googleusercontent.com/xyz=s320\"><img src=\"https://lh3-testonly.googleusercontent.com/xyz=w640-h480/b.png\"><img src=\"https://blogger.googleusercontent.com/img/a/AVvX=w640-h480\"><img src=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/w320-h200/x.jpeg\"><img src=\"https://example.org/s320/no.png\">", "author": {}, "replies": {"totalItems": "2"}, "labels": ["a"]}]}}
+   ]
+  },
+  {
+   "url": "https://ablog.blogspot.com/search?q=some%20t%C3%A9xt+x&max=2",
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"kind": "blogger#blog", "id": "77", "name": "A blog", "description": "", "published": "2010-11-21T10:19:42-08:00", "updated": "2025-01-02T03:04:05Z", "url": "http://ablog.blogspot.com/", "selfLink": "https://www.googleapis.com/blogger/v3/blogs/77", "posts": {"totalItems": 3, "selfLink": "x"}, "pages": {"totalItems": 1, "selfLink": "y"}}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts/search?q=*", "json": {"items": [{"kind": "blogger#post", "id": "3", "blog": {"id": "77"}, "published": "2010-12-26T01:08:00+01:00", "updated": "2011-12-06T05:21:11-08:00", "url": "http://ablog.blogspot.com/2010/12/post-3.html", "selfLink": "z", "title": "Post 3", "content": "<p>one &amp; <b>two</b></p><img src=\"http://1.bp.blogspot.com/-abc/s1600/first%20image.JPG\" width=\"1\"><img src=\"https://lh3.googleusercontent.com/xyz=s320\"><img src=\"https://lh3-testonly.googleusercontent.com/xyz=w640-h480/b.png\"><img src=\"https://blogger.googleusercontent.com/img/a/AVvX=w640-h480\"><img src=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/w320-h200/x.jpeg\"><img src=\"https://example.org/s320/no.png\">", "author": {"id": "1", "displayName": "Some One", "image": {}}, "replies": {"totalItems": "2"}, "labels": ["a"]}], "nextPageToken": "t"}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts/search?q=*", "json": {"items": []}}
+   ]
+  },
+  {
+   "url": "https://ablog.blogspot.com/search/label/D%26D",
+   "responses": [
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/byurl?url=http%3A%2F%2Fablog.blogspot.com*", "json": {"kind": "blogger#blog", "id": "77", "name": "A blog", "description": "", "published": "2010-11-21T10:19:42-08:00", "updated": "2025-01-02T03:04:05Z", "url": "http://ablog.blogspot.com/", "selfLink": "https://www.googleapis.com/blogger/v3/blogs/77", "posts": {"totalItems": 3, "selfLink": "x"}, "pages": {"totalItems": 1, "selfLink": "y"}}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts?labels=D%26D*", "json": {"items": [{"kind": "blogger#post", "id": "3", "blog": {"id": "77"}, "published": "2010-12-26T01:08:00+01:00", "updated": "2011-12-06T05:21:11-08:00", "url": "http://ablog.blogspot.com/2010/12/post-3.html", "selfLink": "z", "title": "Post 3", "content": "<p>one &amp; <b>two</b></p><img src=\"http://1.bp.blogspot.com/-abc/s1600/first%20image.JPG\" width=\"1\"><img src=\"https://lh3.googleusercontent.com/xyz=s320\"><img src=\"https://lh3-testonly.googleusercontent.com/xyz=w640-h480/b.png\"><img src=\"https://blogger.googleusercontent.com/img/a/AVvX=w640-h480\"><img src=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/w320-h200/x.jpeg\"><img src=\"https://example.org/s320/no.png\">", "author": {"id": "1", "displayName": "Some One", "image": {}}, "replies": {"totalItems": "2"}, "labels": ["a"]}], "nextPageToken": "t"}},
+    {"url": "https://www.googleapis.com/blogger/v3/blogs/77/posts?labels=D%26D*", "json": {}}
+   ]
+  }
+ ]
+}

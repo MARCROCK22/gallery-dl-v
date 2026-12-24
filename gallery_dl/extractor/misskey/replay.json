@@ -1,0 +1,196 @@
+{
+ "cases": [
+  {
+   "url": "https://misskey.io/@someone",
+   "options": {}
+  },
+  {
+   "url": "https://misskey.io/@someone/",
+   "options": {"include": "all"}
+  },
+  {
+   "url": "https://misskey.design/@someone@example.org",
+   "options": {"include": "avatar, nothing"}
+  },
+  {
+   "url": "https://misskey.io/@someone/notes",
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null}},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": [{"id": "n9", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f1", "createdAt": "2025-01-01T01:02:03.000Z", "url": "https://media.example.org/io/file%201.JPG?sensitive=true"}, {"id": "f2", "createdAt": "2025-01-02T01:02:03.000Z", "url": "https://media.example.org/io/file%202.JPG?sensitive=true"}]}, {"id": "n8", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": []}, {"id": "n7", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": null}, {"id": "n6", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f3", "createdAt": "2025-01-03T01:02:03.000Z", "url": "https://media.example.org/io/file%203.JPG?sensitive=true"}], "renote": {"id": "n1", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f4", "createdAt": "2025-01-04T01:02:03.000Z", "url": "https://media.example.org/io/file%204.JPG?sensitive=true"}]}}, {"id": "n5", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f3", "createdAt": "2025-01-03T01:02:03.000Z", "url": "https://media.example.org/io/file%203.JPG?sensitive=true"}], "reply": {"id": "n2", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "other", "host": "example.org"}, "files": [{"id": "f5", "createdAt": "2025-01-05T01:02:03.000Z", "url": "https://media.example.org/io/file%205.JPG?sensitive=true"}]}}]},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": [{"id": "n4", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": "example.org"}, "files": [{"id": "f6", "createdAt": "2025-01-06T01:02:03.000Z", "url": "https://media.example.org/io/file%206.JPG?sensitive=true"}], "renote": null, "reply": null}]},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": []}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone@example.org/notes",
+   "options": {"renotes": true, "replies": false, "text-posts": true},
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": "example.org"}},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": [{"id": "n6", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f3", "createdAt": "2025-01-03T01:02:03.000Z", "url": "https://media.example.org/io/file%203.JPG?sensitive=true"}], "renote": {"id": "n1", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f4", "createdAt": "2025-01-04T01:02:03.000Z", "url": "https://media.example.org/io/file%204.JPG?sensitive=true"}]}}, {"id": "n5", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [], "renote": {"id": "n1", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": null}}, {"id": "n3", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f3", "createdAt": "2025-01-03T01:02:03.000Z", "url": "https://media.example.org/io/file%203.JPG?sensitive=true"}], "reply": {"id": "n2", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f5", "createdAt": "2025-01-05T01:02:03.000Z", "url": "https://media.example.org/io/file%205.JPG?sensitive=true"}]}}]},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": []}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/notes",
+   "options": {"renotes": 1, "replies": 1},
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null}},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": [{"id": "n6", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [], "renote": {"id": "n1", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f4", "createdAt": "2025-01-04T01:02:03.000Z", "url": "https://media.example.org/io/file%204.JPG?sensitive=true"}]}, "reply": {"id": "n2", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": null}}]},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": []}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/notes",
+   "options": {"date-min": "2025-01-01", "date-max": "2025-02-01T12:00:00"},
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null}},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": []}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/notes",
+   "options": {"date-min": 1735689600},
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null}},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": []}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/notes",
+   "options": {"date-max": 1735689600.5},
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null}},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": []}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/notes",
+   "options": {"date-min": "yesterday", "order-posts": "desc"},
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null}},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": []}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/notes",
+   "options": {"order-posts": "asc", "date-max": "2025-01-05"},
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null}},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": [{"id": "n1", "createdAt": "2025-01-01T00:00:00.000Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f1", "createdAt": "2025-01-01T01:02:03.000Z", "url": "https://media.example.org/io/file%201.JPG?sensitive=true"}]}, {"id": "n2", "createdAt": "2025-01-05T00:00:00.000Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f2", "createdAt": "2025-01-02T01:02:03.000Z", "url": "https://media.example.org/io/file%202.JPG?sensitive=true"}]}]},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": [{"id": "n3", "createdAt": "2025-01-05T00:00:00.999Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f3", "createdAt": "2025-01-03T01:02:03.000Z", "url": "https://media.example.org/io/file%203.JPG?sensitive=true"}]}, {"id": "n4", "createdAt": "2025-01-05T00:00:01.000Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f4", "createdAt": "2025-01-04T01:02:03.000Z", "url": "https://media.example.org/io/file%204.JPG?sensitive=true"}]}, {"id": "n5", "createdAt": "2025-01-06T00:00:00.000Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f5", "createdAt": "2025-01-05T01:02:03.000Z", "url": "https://media.example.org/io/file%205.JPG?sensitive=true"}]}]}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/notes",
+   "options": {"order-posts": "reverse", "date-min": 1735689600, "date-max": 1735689601},
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null}},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": [{"id": "n1", "createdAt": "2025-01-01T00:00:02.000Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f1", "createdAt": "2025-01-01T01:02:03.000Z", "url": "https://media.example.org/io/file%201.JPG?sensitive=true"}]}]}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/notes",
+   "options": {"order-posts": ["asc"]},
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null}},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": [{"id": "n1", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f1", "createdAt": "2025-01-01T01:02:03.000Z", "url": "https://media.example.org/io/file%201.JPG?sensitive=true"}]}]},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": []}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/notes",
+   "options": {"order-posts": ["r"], "date-min": 1.5},
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null}},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": []}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/info",
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null, "description": "a", "avatarUrl": null}}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/avatar",
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null, "avatarUrl": "https://proxy.example.org/avatar.webp?url=https%3A%2F%2Fmedia.example.org%2Fio%2Fabc-1.def.gif&avatar=1"}}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/avatar",
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null, "avatarUrl": "https://media.example.org/io/abc.png?avatar=1"}}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/avatar",
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null, "avatarUrl": null}}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/banner",
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null, "bannerUrl": "https://media.example.org/io/def.png"}}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/background",
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null}}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/following",
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null}},
+    {"url": "https://misskey.io/api/users/following", "method": "POST", "json": [{"id": "a", "followee": {"id": "u1", "username": "one", "host": null}}, {"id": "b", "followee": {"id": "u1", "username": "two", "host": "example.org"}}]},
+    {"url": "https://misskey.io/api/users/following", "method": "POST", "json": [{"id": "c", "followee": {"id": "u1", "username": "three", "host": ""}}]},
+    {"url": "https://misskey.io/api/users/following", "method": "POST", "json": []}
+   ]
+  },
+  {
+   "url": "https://misskey.io/@someone/following",
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "u1", "username": "someone", "host": null}},
+    {"url": "https://misskey.io/api/users/following", "method": "POST", "json": [{"id": "a", "followee": {"username": "x"}}]}
+   ]
+  },
+  {
+   "url": "https://misskey.io/notes/n9",
+   "responses": [
+    {"url": "https://misskey.io/api/notes/show", "method": "POST", "json": {"id": "n9", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f1", "createdAt": "2025-01-01T01:02:03.000Z", "url": "https://media.example.org/io/noext"}]}}
+   ]
+  },
+  {
+   "url": "https://misskey.io/notes/n9",
+   "responses": [
+    {"url": "https://misskey.io/api/notes/show", "method": "POST", "json": {"id": "n9"}}
+   ]
+  },
+  {
+   "url": "https://misskey.io/notes/n9",
+   "responses": [
+    {"url": "https://misskey.io/api/notes/show", "method": "POST", "json": {"error": {"message": "No such note."}}, "status": 400, "reason": "Bad Request"}
+   ]
+  },
+  {
+   "url": "https://misskey.io/my/favorites"
+  },
+  {
+   "url": "https://misskey.io/api/i/favorites",
+   "options": {"misskey.io": {"access-token": "secret"}},
+   "responses": [
+    {"url": "https://misskey.io/api/i/favorites", "method": "POST", "json": [{"id": "fav1", "noteId": "n1", "note": {"id": "n1", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f1", "createdAt": "2025-01-01T01:02:03.000Z", "url": "https://media.example.org/io/file%201.JPG?sensitive=true"}]}}]},
+    {"url": "https://misskey.io/api/i/favorites", "method": "POST", "json": []}
+   ]
+  },
+  {
+   "url": "misskey:https://example.org/notes/n1",
+   "responses": [
+    {"url": "https://example.org/api/notes/show", "method": "POST", "json": {"id": "n1", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f1", "createdAt": "2025-01-01T01:02:03.000Z", "url": "https://media.example.org/io/file%201.JPG?sensitive=true"}]}}
+   ]
+  }
+ ]
+}

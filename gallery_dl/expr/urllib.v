@@ -68,12 +68,9 @@ fn url_attr(x Value, name string) ?Value {
 	user := if netloc.contains('@') { netloc.all_before_last('@') } else { '' }
 	match name {
 		'geturl' {
-			return function(name, [], fn [x] (a []Value) !Value {
-				return urllib_call(if x.type_name() == 'SplitResult' {
-					'urlunsplit'
-				} else {
-					'urlunparse'
-				}, [x], value.new_dict())!
+			unsplit := if x.type_name() == 'SplitResult' { 'urlunsplit' } else { 'urlunparse' }
+			return function(name, [], fn [x, unsplit] (a []Value) !Value {
+				return urllib_call(unsplit, [x], value.new_dict())!
 			})
 		}
 		'hostname' {

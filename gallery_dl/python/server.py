@@ -9,7 +9,8 @@
 #   {"call": number, "a": [argument, ...]}          a call of a function of gallery-dl's
 #
 # To a call it answers {"r": result} or {"e": exception}. Until then it can send more requests.
-# {"interrupt": true} is Ctrl+C: it raises KeyboardInterrupt in the function that is running.
+# {"interrupt": exception} is for the function that is running, wherever it is: a Ctrl+C, or what the
+# handler of a signal has raised.
 #
 # Values are what JSON has, or a list of a type and what is in it: see Codec.
 
@@ -480,7 +481,7 @@ FUNCTIONS = {
 # --------------------------------------------------------------------
 
 class Interruptible():
-    """Whether Ctrl+C can end what the main thread does"""
+    """Whether an interrupt can end what the main thread does"""
 
     def __init__(self, server, allowed):
         self.server = server
@@ -491,7 +492,11 @@ class Interruptible():
         if self.is_main:
             self.before = self.server.interruptible
             self.server.interruptible = self.allowed
-            self.server.check()
+            try:
+                self.server.check()
+            except BaseException:
+                self.server.interruptible = self.before
+                raise
 
     def __exit__(self, *exc_info):
         if self.is_main:
@@ -512,7 +517,7 @@ class Server(logging.Handler):
         self.queues_lock = threading.Lock()
         self.call_lock = threading.RLock()
         self.busy = False
-        self.interrupted = False
+        self.interrupted = None
         self.interruptible = False
 
     def send(self, reply):
@@ -536,11 +541,11 @@ class Server(logging.Handler):
     def read(self):
         for line in self.requests:
             if line.startswith(b'{"interrupt"'):
-                self.interrupt()
+                self.interrupt(json.loads(line)["interrupt"])
                 continue
             if line.startswith(b'{"f"'):
-                # an earlier Ctrl+C was for an earlier request
-                self.interrupted = False
+                # an earlier interrupt was for an earlier request
+                self.interrupted = None
             with self.queues_lock:
                 self.queues[-1].put(line)
         # gallery-dl has ended, and nobody waits for what is still running
@@ -548,8 +553,8 @@ class Server(logging.Handler):
             os._exit(1)
         self.queue.put(None)
 
-    def interrupt(self):
-        self.interrupted = True
+    def interrupt(self, error):
+        self.interrupted = error
         if hasattr(signal, "pthread_kill"):
             # this also ends what the main thread waits for
             signal.pthread_kill(
@@ -562,9 +567,10 @@ class Server(logging.Handler):
         self.check()
 
     def check(self):
-        if self.interrupted and self.interruptible:
-            self.interrupted = False
-            raise KeyboardInterrupt()
+        if self.interrupted is not None and self.interruptible:
+            error = self.interrupted
+            self.interrupted = None
+            raise decode_exception(error)
 
     def run(self):
         threading.Thread(target=self.read, daemon=True).start()

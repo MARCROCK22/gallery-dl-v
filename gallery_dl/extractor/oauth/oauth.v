@@ -20,6 +20,7 @@ import gallery_dl.extractor { Class, Site }
 import gallery_dl.extractor.mastodon
 import gallery_dl.extractor.pixiv
 import gallery_dl.http
+import gallery_dl.interrupt
 import gallery_dl.oauth
 import gallery_dl.output
 import gallery_dl.text
@@ -147,18 +148,7 @@ fn (mut x OAuthBase) recv() !Value {
 	output.stdout_write('Waiting for response. (Cancel with Ctrl+c)\n')!
 	mut server := listen(x.config('host', v('localhost')), x.config('port', v(6414)))!
 
-	// workaround for ctrl+c not working during server.accept
-	server.set_accept_timeout(1 * time.second)
-	for {
-		x.client = server.accept() or {
-			if err.code() == net.err_timed_out_code {
-				continue
-			}
-			return err
-		}
-		break
-	}
-	server.close() or {}
+	x.client = accept(mut server)!
 
 	mut data := ''
 	mut msg := 'Failed to receive'
@@ -176,21 +166,49 @@ fn (mut x OAuthBase) recv() !Value {
 			exc = ' (IndexError: list index out of range)'
 		}
 	} else {
+		if err is exception.Exit || exception.name(err) == 'KeyboardInterrupt' {
+			return err
+		}
 		exc = ' (${exception.name(err)}: ${err.msg()})'
 	}
 	return exception.abort('${msg} OAuth response${exc}')
 }
 
+fn accept(mut server net.TcpListener) !&net.TcpConn {
+	defer {
+		server.close() or {}
+	}
+	// workaround for ctrl+c not working during server.accept
+	server.set_accept_timeout(100 * time.millisecond)
+	for {
+		return server.accept() or {
+			if err.code() == net.err_timed_out_code {
+				interrupt.check()!
+				continue
+			}
+			return err
+		}
+	}
+	return error('')
+}
+
 fn (mut x OAuthBase) receive() !string {
 	mut buf := []u8{len: 1024}
-	x.client.set_read_timeout(net.infinite_timeout)
-	n := x.client.read(mut buf) or {
-		if err is io.Eof {
-			return ''
+	x.client.set_read_timeout(100 * time.millisecond)
+	for {
+		n := x.client.read(mut buf) or {
+			if err is io.Eof {
+				return ''
+			}
+			if err.code() == net.err_timed_out_code {
+				interrupt.check()!
+				continue
+			}
+			return socket_error(err)
 		}
-		return socket_error(err)
+		return text.decode_utf8(buf[..n])!
 	}
-	return text.decode_utf8(buf[..n])!
+	return ''
 }
 
 fn listen(host Value, port Value) !&net.TcpListener {

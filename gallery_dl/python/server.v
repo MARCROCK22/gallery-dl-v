@@ -49,9 +49,13 @@ mut:
 	numbers map[voidptr]int // of those in `kept`
 	last    int
 	errors  map[int]IError // of functions that Python has called
-	// interrupted is set when Python knows that the user has pressed Ctrl+C.
+	// interrupted is set when Python knows of the error that interrupt.check() returns: `sent`.
 	interrupted bool
+	sent        IError = none
 }
+
+// sent_number is the number of the error `sent`.
+const sent_number = -1
 
 const server = &Server{}
 
@@ -95,32 +99,44 @@ fn (mut s Server) start() ! {
 
 fn (mut s Server) read_line() !string {
 	mut parts := [s.unread]
-	mut buf := []u8{len: 65536}
 	for {
 		if i := parts.last().index('\n') {
 			last := parts.pop()
 			s.unread = last[i + 1..]
 			return parts.join('') + last[..i]
 		}
-		if interrupt.is_set() && !s.interrupted {
-			s.interrupted = true
-			os.fd_write(s.input, '{"interrupt":true}\n')
-		}
-		// os.fd_read() goes on after a signal
-		n := int(C.read(s.output, buf.data, buf.len))
-		if n < 0 && C.errno == C.EINTR {
+		s.interrupt()
+		if interrupt.is_active() && !wait_channel(s.output) {
 			continue
 		}
+		chunk, n := os.fd_read(s.output, 65536)
 		if n <= 0 {
 			break
 		}
-		parts << buf[..n].bytestr()
+		parts << chunk
 	}
 	os.fd_close(s.input)
 	os.fd_close(s.output)
 	s.process.wait()
 	s.broken = 'python3 has ended with status ${s.process.code}'
 	return new_error('RuntimeError', s.broken)
+}
+
+// interrupt makes Python raise the error that interrupt.check() returns, in the function that is running.
+fn (mut s Server) interrupt() {
+	if s.interrupted || !interrupt.is_set() {
+		return
+	}
+	interrupt.check() or {
+		if !interrupt.is_set() {
+			// the function may have ended before it gets there
+			interrupt.raise(err)
+		}
+		s.interrupted = true
+		s.sent = err
+		os.fd_write(s.input, value.json_dumps(new_dict_of('interrupt', error_dict(err, sent_number))) +
+			'\n')
+	}
 }
 
 // number_of is a new number for an object, or the one that it keeps.
@@ -160,13 +176,12 @@ fn (mut s Server) forget(first int) {
 // answer sends what the function with a number returns, or its error.
 fn (mut s Server) answer(number int, args []Value) {
 	reply := s.call(number, args) or {
+		if exception.name(err) == 'KeyboardInterrupt' {
+			s.interrupted = true
+		}
 		s.last++
 		s.errors[s.last] = err
-		new_dict_of('e', dict({
-			'name':    v(if err is exception.Exit { 'SystemExit' } else { exception.name(err) })
-			'message': v(err.msg())
-			'number':  v(s.last)
-		}))
+		new_dict_of('e', error_dict(err, s.last))
 	}
 	os.fd_write(s.input, value.json_dumps(reply) + '\n')
 }
@@ -177,10 +192,23 @@ fn (mut s Server) call(number int, args []Value) !Value {
 	}
 	func := s.object(number)
 	result := func.call(...codec.decode_all(args)!)!
+	if interrupt.is_raised() && !s.interrupted {
+		// what a log message of the function has raised
+		interrupt.check()!
+	}
 	mut encoder := Codec{
 		server: s
 	}
 	return new_dict_of('r', encoder.encode(result))
+}
+
+// error_dict is what Python makes an exception of. The number tells which one it was, if it comes back.
+fn error_dict(err IError, number int) Value {
+	return dict({
+		'name':    v(if err is exception.Exit { 'SystemExit' } else { exception.name(err) })
+		'message': v(err.msg())
+		'number':  v(number)
+	})
 }
 
 fn new_dict_of(key string, val Value) Value {
@@ -235,6 +263,13 @@ fn (mut s Server) request(name string, args []Value) !Value {
 fn (s &Server) raised(e Value) IError {
 	if e.has('number') {
 		number := int(e.get('number').int())
+		if number == sent_number {
+			if interrupt.is_raised() && exception.name(s.sent) != 'KeyboardInterrupt' {
+				// this is the one
+				interrupt.check() or {}
+			}
+			return s.sent
+		}
 		return s.errors[number] or { new_error('RuntimeError', 'an error of an earlier call') }
 	}
 	name := e.get('name').s

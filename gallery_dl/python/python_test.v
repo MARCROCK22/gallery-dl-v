@@ -739,19 +739,23 @@ def wait(func):
     try:
         func()
         time.sleep(30)
-    except KeyboardInterrupt:
-        LOG.append("interrupted")
+    except BaseException as exc:
+        LOG.append(type(exc).__name__)
         raise
     finally:
         LOG.append("finally")
 
-def press():
-    os.kill(os.getppid(), signal.SIGINT)
+def press(name, seconds):
+    number = getattr(signal, name)
+    threading.Timer(seconds, os.kill, (os.getppid(), number)).start()
     time.sleep(30)
 
-def press_in_thread():
-    threading.Timer(0.3, os.kill, (os.getppid(), signal.SIGINT)).start()
-    time.sleep(30)
+def ignore(func):
+    try:
+        func()
+        time.sleep(30)
+    except BaseException as exc:
+        return type(exc).__name__
 
 def own_signal():
     os.kill(os.getpid(), signal.SIGINT)
@@ -759,46 +763,88 @@ def own_signal():
     return "not interrupted"
 
 def log():
-    return LOG
+    res = LOG[:]
+    LOG.clear()
+    return res
 ')
 	interrupt.install()
 	stop := value.func('stop', fn (_ []Value) !Value {
 		interrupt.set()
 		return value.none_
 	})
-	nothing := value.func('nothing', fn (_ []Value) !Value {
-		return value.none_
-	})
 	nested := value.func('nested', fn [m, stop] (_ []Value) !Value {
 		return m.call('wait', [stop])!
 	})
+	failing := value.func('failing', fn (_ []Value) !Value {
+		interrupt.set()
+		interrupt.check()!
+		return value.none_
+	})
+	nothing := value.func('nothing', fn (_ []Value) !Value {
+		return value.none_
+	})
 	watch := time.new_stopwatch()
-	for i, args in [[stop], [nested], [v('press')], [v('press_in_thread')]] {
-		if args[0].is_str() {
-			m.call(args[0].s, []) or {
-				assert message(err) == 'KeyboardInterrupt: ', i.str()
-				assert interrupt.take()
-				continue
-			}
+	for i, func in [stop, failing, nested] {
+		m.call('wait', [func]) or { assert message(err) == 'KeyboardInterrupt: ', i.str() }
+		assert interrupt.take(), i.str()
+		assert m.call('log', [])!.strings() == ['KeyboardInterrupt', 'finally'].repeat(if i == 2 {
+			2
 		} else {
-			m.call('wait', args) or {
-				assert message(err) == 'KeyboardInterrupt: ', i.str()
-				assert interrupt.take()
-				continue
-			}
+			1
+		}), i.str()
+	}
+	for seconds in [0.0, 0.3] {
+		m.call('press', [v('SIGINT'), v(seconds)]) or {
+			assert message(err) == 'KeyboardInterrupt: '
 		}
-		assert false, i.str()
+		assert interrupt.take()
 	}
 	// one that is still there is for the next request, too
 	interrupt.set()
-	m.call('wait', [nothing]) or { assert message(err) == 'KeyboardInterrupt: ' }
+	for _ in 0 .. 2 {
+		m.call('wait', [nothing]) or { assert message(err) == 'KeyboardInterrupt: ' }
+		assert interrupt.is_set()
+	}
+	assert interrupt.take()
+	assert m.call('ignore', [stop])! == v('KeyboardInterrupt')
 	assert interrupt.take()
 	assert watch.elapsed() < 20 * time.second
-
 	assert m.call('own_signal', [])! == v('not interrupted')
-	log := m.call('log', [])!.strings()
-	assert log[..2] == ['interrupted', 'finally']
-	assert log[2..6] == ['interrupted', 'finally', 'interrupted', 'finally']
+	m.call('log', [])!
+
+	// what a log message has raised is an exception of the function that logs it
+	abort := value.func('abort', fn (_ []Value) !Value {
+		interrupt.raise(exception.abort('enough'))
+		return value.none_
+	})
+	for i in 0 .. 2 {
+		m.call('wait', [abort]) or { assert message(err) == 'AbortExtraction: enough', i.str() }
+		assert !interrupt.is_set()
+		assert m.call('log', [])!.strings() == ['AbortExtraction', 'finally']
+	}
+	assert m.call('ignore', [abort])! == v('AbortExtraction')
+	assert !interrupt.is_set()
+
+	// what the handler of a signal has raised comes again if someone ignores it
+	$if !windows {
+		interrupt.handle(int(os.Signal.usr1), fn () ! {
+			return exception.terminate('signal')
+		})!
+		m.call('press', [v('SIGUSR1'), v(0.3)]) or {
+			assert message(err) == 'TerminateExtraction: signal'
+		}
+		assert !interrupt.is_set()
+		usr1 := value.func('usr1', fn (_ []Value) !Value {
+			C.kill(i32(os.getpid()), i32(os.Signal.usr1))
+			return value.none_
+		})
+		assert m.call('ignore', [usr1])! == v('TerminateExtraction')
+		mut res := ''
+		interrupt.check() or { res = message(err) }
+		assert res == 'TerminateExtraction: signal'
+		assert !interrupt.is_set()
+	}
+	assert watch.elapsed() < 25 * time.second
 }
 
 fn test_load() {

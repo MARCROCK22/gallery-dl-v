@@ -258,7 +258,7 @@ pub fn title(s string) string {
 		} else {
 			write_title(mut out, r)
 		}
-		cased = unicode.is_upper(r) || unicode.is_lower(r) || unicode.is_title(r)
+		cased = unicode.is_upper(r) || unicode.is_lower(r) || unicode.to_title(r) != r
 	}
 	return out.string()
 }

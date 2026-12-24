@@ -234,4 +234,67 @@
  "root": "https://pixeldrain.com",
  "status": 0,
  "subcategory": "folder"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixeldrain",
+ "class": "PixeldrainFileExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename[:230]} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"availability": "", "availability_message": "", "date": {"$date": "2025-12-24T01:02:03"}, "date_upload": "2025-12-24T01:02:03.456Z", "extension": "jpg", "filename": "one", "id": "a", "name": "one.JPG", "size": 10, "url": "https://pixeldrain.com/api/file/a?download"}],
+  ["url", "https://pixeldrain.com/api/file/a?download", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://pixeldrain.com", "referer": "https://pixeldrain.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://pixeldrain.com/api/file/a/info"}
+ ],
+ "root": "https://pixeldrain.com",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixeldrain",
+ "class": "PixeldrainAlbumExtractor",
+ "directory": ["{category}", "{album[date]:%Y-%m-%d} {album[title]} ({album[id]})"],
+ "filename": "{num:>03} {filename[:230]} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album": {"count": 1, "date": {"$date": "2025-12-24T01:02:03"}, "date_created": "2025-12-24T01:02:03Z", "id": "abc", "title": "An album"}}],
+  ["url", "https://pixeldrain.com/api/file/a?download", {"album": {"count": 1, "date": {"$date": "2025-12-24T01:02:03"}, "date_created": "2025-12-24T01:02:03Z", "id": "abc", "title": "An album"}, "availability": "", "availability_message": "", "date": {"$date": "2025-12-24T01:02:03"}, "date_upload": "2025-12-24T01:02:03.456Z", "extension": "jpg", "filename": "one", "id": "a", "name": "one.JPG", "num": 1, "size": 10, "url": "https://pixeldrain.com/api/file/a?download"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://pixeldrain.com", "referer": "https://pixeldrain.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://pixeldrain.com/api/list/abc"}
+ ],
+ "root": "https://pixeldrain.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{path}_{num}",
+ "basecategory": "",
+ "category": "pixeldrain",
+ "class": "PixeldrainFolderExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2025-12-24T01:02:03"}, "hash_sha256": "abcdef", "id": "AbC", "mime_type": "image/png", "name": "AbC", "path": "/AbC", "size": 10, "type": "file"}],
+  ["url", "https://pixeldrain.com/api/filesystem/AbC?attach", {"date": {"$date": "2025-12-24T01:02:03"}, "extension": "AbC", "filename": "", "hash_sha256": "abcdef", "id": "AbC", "mime_type": "image/png", "name": "AbC", "num": 1, "path": "/AbC", "share_url": "https://pixeldrain.com/d/AbC", "size": 10, "type": "file", "url": "https://pixeldrain.com/api/filesystem/AbC?attach"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://pixeldrain.com", "referer": "https://pixeldrain.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://pixeldrain.com/api/filesystem/AbC?stat"}
+ ],
+ "root": "https://pixeldrain.com",
+ "status": 0,
+ "subcategory": "folder"
 }]

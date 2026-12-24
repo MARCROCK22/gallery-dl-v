@@ -124,10 +124,12 @@ pub fn (mut x Extractor) set_category(category string, subcategory string) {
 	x.category, x.subcategory = category, subcategory
 
 	category_map := shared_state().category_map
-	if new := category_map['${category}:${subcategory}'] {
-		x.category, x.subcategory = new[0], new[1]
-	} else if new := category_map[category] {
-		x.category = new[0]
+	if new := category_map[category] {
+		if pair := category_map['${category}:${subcategory}'] {
+			x.category, x.subcategory = pair[0], pair[1]
+		} else {
+			x.category = new[0]
+		}
 	}
 
 	x.cfgpath = ['extractor', x.category, x.subcategory]
@@ -286,17 +288,44 @@ pub fn (mut x Extractor) yield_noop() ! {
 
 // config is the value of an option, or the default, or None: `x.config('videos', v(true))`.
 pub fn (x &Extractor) config(key string, default ...Value) Value {
-	return config.interpolate(x.cfgpath, key, ...default)
+	return x.config_opt(key) or { default[0] or { value.none_ } }
+}
+
+// config_opt is the value of an option; none if it is not set.
+pub fn (x &Extractor) config_opt(key string) ?Value {
+	return if x.cfgpaths.len > 0 {
+		config.interpolate_common_opt(['extractor'], x.cfgpaths, key)
+	} else {
+		config.interpolate_opt(x.cfgpath, key)
+	}
 }
 
 // config2 is the value of one of two options, or the default.
 pub fn (x &Extractor) config2(key string, key2 string, default ...Value) Value {
-	return config.interpolate_opt(x.cfgpath, key) or { x.config(key2, ...default) }
+	return x.config_opt(key) or { x.config(key2, ...default) }
 }
 
 // config_accumulate are the values of an option from all levels.
 pub fn (x &Extractor) config_accumulate(key string) []Value {
-	return config.accumulate(x.cfgpath, key)
+	if x.cfgpaths.len == 0 {
+		return config.accumulate(x.cfgpath, key)
+	}
+	mut res := []Value{}
+	for i, path in x.cfgpaths {
+		if i == 0 {
+			mut full := ['extractor']
+			full << path
+			res = config.accumulate(full, key)
+			continue
+		}
+		conf := config.get(['extractor'], path[0])
+		if conf.truthy() {
+			mut values := config.accumulate_in(conf, [x.subcategory], key)
+			values << res
+			res = values.clone()
+		}
+	}
+	return res
 }
 
 // config_instance is an attribute of the instance of a family.

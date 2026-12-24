@@ -45,13 +45,14 @@ pub:
 }
 
 @[heap]
-struct Cache {
+struct Compiled {
 mut:
 	mutex    &sync.RwMutex = sync.new_rwmutex()
 	patterns map[string]&Regex
 }
 
-const cache = &Cache{}
+// It cannot be called `cache`, as the module. V bug: https://github.com/vlang/v/issues/35925
+const compiled = &Compiled{}
 
 // compile compiles a pattern. The error is the message of Python's re.error.
 pub fn compile(pattern string, flags ...Flag) !&Regex {
@@ -71,7 +72,7 @@ pub fn compile(pattern string, flags ...Flag) !&Regex {
 // re is the compiled pattern, from a cache when it was needed before. It is for the patterns of
 // the program itself: an invalid one is a panic.
 pub fn re(pattern string) &Regex {
-	mut c := unsafe { cache }
+	mut c := unsafe { compiled }
 	c.mutex.rlock()
 	found := c.patterns[pattern] or { unsafe { nil } }
 	c.mutex.runlock()

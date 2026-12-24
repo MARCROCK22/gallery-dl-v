@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """classes.py UPSTREAM: write the tables that gallery_dl/sites/sites_test.v compares with
 
-classes.json has the attributes of all of upstream's extractor classes, and urls.json has the class,
-category, subcategory and groups that upstream finds for its example and test URLs.
+classes.json has the attributes of all of upstream's extractor classes, modules.json the names of its
+modules, and urls.json has the class, category, subcategory and groups that upstream finds for its
+example and test URLs.
 """
 
 import json
@@ -67,6 +68,7 @@ for cls in order:
         "instances": [i[0] for i in getattr(cls, "instances", ())],
     })
 write("classes.json", classes)
+write("modules.json", extractor.modules)
 
 from test import results  # noqa: E402
 

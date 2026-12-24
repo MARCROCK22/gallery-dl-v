@@ -47,7 +47,7 @@ fn start_program(a PopenArgs) !&Popen {
 		cb: sizeof(StartupInfo)
 	}
 	mut command := if a.shell { a.args[0] } else { list2cmdline(a.args) }
-	mut executable := &u16(unsafe { nil })
+	mut program := &u16(unsafe { nil })
 	if a.shell {
 		info.dw_flags |= startf_useshowwindow
 		mut comspec := os.getenv('ComSpec')
@@ -58,7 +58,7 @@ fn start_program(a PopenArgs) !&Popen {
 			}
 		}
 		if os.is_abs_path(comspec) {
-			executable = comspec.to_wide()
+			program = comspec.to_wide()
 		}
 		command = '${comspec} /c "${command}"'
 	}
@@ -79,7 +79,7 @@ fn start_program(a PopenArgs) !&Popen {
 		C.SetHandleInformation(info.h_std_input, C.HANDLE_FLAG_INHERIT, C.HANDLE_FLAG_INHERIT)
 	}
 	mut process := ProcessInformation{}
-	ok := C.CreateProcessW(executable, command.to_wide(), unsafe { nil }, unsafe { nil }, a.devnull,
+	ok := C.CreateProcessW(program, command.to_wide(), unsafe { nil }, unsafe { nil }, a.devnull,
 		a.creationflags, unsafe { nil }, unsafe { nil }, voidptr(&info), voidptr(&process))
 	code := C.GetLastError()
 	if a.devnull {

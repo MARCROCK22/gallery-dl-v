@@ -238,9 +238,6 @@ fn new_body(conn &Connection, pool &Pool, head &Head, headers Headers, method st
 	if !b.chunked && b.left < 0 {
 		b.will_close = true
 	}
-	if b.left == 0 {
-		b.finish()
-	}
 	return b
 }
 
@@ -249,16 +246,24 @@ fn (mut b Body) finish() {
 		b.done = true
 		if b.will_close {
 			b.conn.stream.close()
-		} else {
-			b.pool.put(b.conn)
 		}
+		// a closed one, too: it is connected again
+		b.pool.put(b.conn)
 	}
 }
 
-// close drops the connection if there is something left to read from it.
+// close drops the connection, unless the body was read to its end.
 fn (mut b Body) close() {
 	b.will_close = true
 	b.finish()
+}
+
+// abandon is close() without the pool: what happens to a response that Python forgets.
+fn (mut b Body) abandon() {
+	if !b.done {
+		b.done = true
+		b.conn.stream.close()
+	}
 }
 
 // broken is urllib3's ProtocolError for a body that ends too early.
@@ -271,6 +276,10 @@ fn (mut b Body) read(mut buf []u8) !int {
 		return err
 	}
 	if b.done || buf.len == 0 {
+		return 0
+	}
+	if b.left == 0 && !b.chunked {
+		b.finish()
 		return 0
 	}
 	n, failure := b.read_some(mut buf)

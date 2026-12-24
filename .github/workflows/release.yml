@@ -1,0 +1,84 @@
+name: Release
+# Builds the program for all systems. For a tag, it publishes them as a release, which --update uses.
+on:
+  push:
+    tags: ['v*']
+    branches: ['lab/release']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-22.04, file: gallery-dl.bin}
+          - {os: windows-2025, file: gallery-dl.exe}
+          - {os: macos-15, file: gallery-dl_macos}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/toolchain
+      # SQLite becomes a part of the program
+      - name: SQLite
+        if: runner.os != 'macOS'
+        run: v run vendor/v/vlib/db/sqlite/install_thirdparty_sqlite.vsh
+      # not a relative path. V bug: https://github.com/vlang/v/issues/35923
+      - name: Build
+        env:
+          PKG_CONFIG_LIBDIR: /nonexistent
+          VFLAGS: ${{ runner.os == 'Windows' && '-cc gcc' || '-cc cc' }}
+        run: v -prod -o "$PWD/dist/${{ matrix.file }}" .
+      - name: Check
+        run: |
+          ls -l dist
+          dist/${{ matrix.file }} --version
+          dist/${{ matrix.file }} --config-ignore --list-modules | wc -l
+          # HTTPS with the certificates of the system
+          dist/${{ matrix.file }} --config-ignore -v -D build/https https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.file }}
+          path: dist/${{ matrix.file }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: actions/checkout@v4
+        with:
+          repository: mikf/gallery-dl
+          ref: 856b72931b3a51fda276e557fd6ad1d266db9940
+          path: build/upstream
+      - name: Compare the programs
+        run: |
+          python -m pip install -q requests==2.32.5 urllib3==2.5.0 brotli==1.2.0 zstandard==0.25.0 pyyaml==6.0.3 toml==0.10.2
+          python tools/compare/compare.py build/upstream "dist/${{ matrix.file }}"
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/toolchain
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Completions and man pages
+        run: |
+          v run tools/generate . completion man
+          tar -C data -czf dist/gallery-dl_data.tar.gz completion man
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "gallery-dl ${GITHUB_REF_NAME#v}" dist/*

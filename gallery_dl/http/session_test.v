@@ -188,7 +188,11 @@ fn forward(mut from Wire, mut to Wire) {
 		}
 		to.write(buf[..n]) or { break }
 	}
-	to.close() or {}
+	// Only pipe() closes it, when both directions are done: closed twice, the number of the socket can
+	// be that of a connection of another thread by then.
+	if mut to is net.TcpConn {
+		net.shutdown(to.sock.handle)
+	}
 }
 
 fn reply(status string, headers []string, body []u8) []u8 {
@@ -532,7 +536,7 @@ fn test_response() ! {
 	assert r.json()!.repr() == "{'a': ['ü', 1]}"
 	r = get(mut s, server.url('/404'))!
 	r.json() or {
-		assert (err as value.PyError).name == 'JSONDecodeError'
+		assert (err as HttpError).name == 'JSONDecodeError'
 		assert get(mut s, server.url('/100'))!.text() == 'after'
 		return
 	}

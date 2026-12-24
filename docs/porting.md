@@ -51,9 +51,11 @@ Python module becomes a V module, and its functions keep their names, so `text.e
 | `zipfile` | `zipfile` | ZIP archives |
 | `path`, `archive` | the same | the paths of a file; the archives in SQLite and PostgreSQL |
 | `hooks` | `job.py` | what downloaders and postprocessors see of a job, and `register_hooks` |
+| `interrupt` | `KeyboardInterrupt`, `signal` | Ctrl+C and signals, and the errors that actions raise |
 | `actions` | `actions.py` | the options `actions` and `signals-actions` |
 | `postprocessor` | `postprocessor/` | a file for each; their tests are made by tools/gen-postprocessor-tests.py |
 | `downloader`, `job`, `option`, `update` | the same | the same |
+| `cli` | `__init__.py` | the program: `main()`, input files, and the options that only show something |
 
 ## Python to V
 
@@ -235,6 +237,17 @@ a response or an option can reach: a line that is not reached is a line whose po
   its standard output is always compared.
 - The responses are made up, short, and have only what the extractor looks at. No copies of real pages,
   no real people.
+
+## How the program is tested
+
+`tools/compare/compare.py UPSTREAM PROGRAM` runs gallery-dl and this program with the command lines in
+`cases.py`, both in the same empty directory and against the same local web site (`server.py`). Everything has
+to be the same: the output, the exit status, the files with their modification times, and the requests with
+their headers. A case has `args`, or `runs` for several runs after each other, and it can have `files`, `env`,
+`stdin`, `colors`, and `normalize` for what has to be different. `--show` prints what gallery-dl does.
+
+`tools/generate` writes the completions, the man pages, `docs/options.md` and `docs/supportedsites.md`.
+`tools/compare/scripts.py` compares them with those that upstream's scripts write.
 
 ## Style
 

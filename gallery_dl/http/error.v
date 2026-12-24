@@ -36,6 +36,11 @@ pub fn (e &HttpError) msg() string {
 	return e.message
 }
 
+// is_request_error tells if `except requests.exceptions.RequestException` would catch an error.
+pub fn is_request_error(err IError) bool {
+	return err is HttpError
+}
+
 // is_connection_error tells if `except requests.exceptions.ConnectionError` would catch this.
 pub fn (e &HttpError) is_connection_error() bool {
 	return e.kind in [.connection, .proxy, .ssl] || e.name == 'ConnectTimeout'

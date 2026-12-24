@@ -205,6 +205,7 @@ fn items(mut s danbooru.DanbooruSite, mut x DanbooruExtractor) ! {
 }
 
 fn import_blacklist_(mut x DanbooruExtractor) !Value {
+	x.log.info('Importing account blacklist')
 	username, _ := x.get_auth_info()!
 	name := if username != '' { username } else { x.config('username').str() }
 	url := '${x.root}/users/${name}.json'

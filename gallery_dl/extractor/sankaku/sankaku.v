@@ -110,6 +110,7 @@ pub fn (mut x SankakuExtractor) skip_files(num int) !int {
 }
 
 pub fn (mut x SankakuExtractor) import_blacklist() !Value {
+	x.log.info('Importing account blacklist')
 	x.api.authenticate()!
 	return x.api.users_blacklist()!
 }

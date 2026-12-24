@@ -27,7 +27,8 @@ mut:
 
 // os_error is the OSError for an error code of the system.
 fn os_error(code int) IError {
-	message := os.get_error_msg(code)
+	// Python removes the end of the messages of Windows, too
+	message := $if windows { os.get_error_msg(code).trim_right(' .\r\n') } $else { os.get_error_msg(code) }
 	name := $if windows {
 		match code {
 			10061 { 'ConnectionRefusedError' }

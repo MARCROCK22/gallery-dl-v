@@ -159,8 +159,7 @@ fn (d &HttpDownloader) chunk() !int {
 
 pub fn (mut d HttpDownloader) download(url string, mut pathfmt path.PathFormat) !bool {
 	defer {
-		// Python closes a response when nothing refers to it anymore
-		d.close_response()
+		d.forget_response()
 		// remove file from incomplete downloads
 		if d.downloading && !d.part {
 			util.remove_file(pathfmt.temppath)
@@ -178,9 +177,10 @@ pub fn (mut d HttpDownloader) download(url string, mut pathfmt path.PathFormat) 
 	}
 }
 
-fn (mut d HttpDownloader) close_response() {
+// forget_response ends a response that nothing refers to anymore.
+fn (mut d HttpDownloader) forget_response() {
 	if !isnil(d.response) {
-		d.response.close()
+		d.response.abandon()
 		d.response = unsafe { nil }
 	}
 }
@@ -205,10 +205,10 @@ fn (mut d HttpDownloader) download_impl(first_url string, mut pathfmt path.PathF
 
 		if tries > 0 {
 			if !isnil(d.response) && d.response.ok() {
-				// bool(response) is False for an error, which only gets closed
+				// bool(response) is False for an error, which is only forgotten
 				d.release_conn()!
 			}
-			d.close_response()
+			d.forget_response()
 
 			d.log.warning('${msg} (${tries}/${count(d.retries + 1)})')
 			if tries > d.retries {
@@ -242,7 +242,7 @@ fn (mut d HttpDownloader) download_impl(first_url string, mut pathfmt path.PathF
 		}
 
 		// connect to (remote) source
-		d.close_response()
+		d.forget_response()
 		mut response := d.session.request(kwdict.get_or('_http_method', 'GET').str(), url,
 			stream:  true
 			headers: headers
@@ -382,7 +382,7 @@ fn (mut d HttpDownloader) download_impl(first_url string, mut pathfmt path.PathF
 				// when the image size is on the order of megabytes,
 				// re-establishing a TLS connection will typically be faster
 				// than consuming the whole response
-				d.close_response()
+				d.response.close()
 				return true
 			}
 			if d.part && metadata.truthy() {
@@ -416,7 +416,7 @@ fn (mut d HttpDownloader) download_impl(first_url string, mut pathfmt path.PathF
 			if validate_ext && d.adjust_file_extension(mut pathfmt, file_header)!
 				&& pathfmt.exists()! {
 				pathfmt.temppath = ''
-				d.close_response()
+				d.response.close()
 				return true
 			}
 		}
@@ -456,7 +456,11 @@ fn (mut d HttpDownloader) download_impl(first_url string, mut pathfmt path.PathF
 				continue
 			}
 			if exception.is_a(err, .stop) {
+				d.response.close()
 				return false
+			}
+			if exception.is_a(err, .control) {
+				d.response.close()
 			}
 			return err
 		}
@@ -520,18 +524,26 @@ fn contains(codes Value, code int) !bool {
 	return codes.contains(code)
 }
 
+// update_headers is `headers.update(x)`, with a dict or pairs of keys and values.
 fn update_headers(mut headers http.Headers, x Value) ! {
 	if !x.truthy() {
 		return
 	}
-	if !x.is_dict() {
-		return if x.is_str() {
-			value.new_error('ValueError', 'dictionary update sequence element #0 has length 1; 2 is required')
-		} else {
-			value.new_error('TypeError', "'${x.type_name()}' object is not iterable")
-		}
+	if x.is_dict() {
+		headers.update(http.HeaderMap(x).headers())
+		return
 	}
-	headers.update(http.HeaderMap(x).headers())
+	mut pairs := value.new_dict()
+	for i, pair in x.iter()! {
+		items := pair.iter() or {
+			return value.new_error('TypeError', 'cannot convert dictionary update sequence element #${i} to a sequence')
+		}
+		if items.len != 2 {
+			return value.new_error('ValueError', 'dictionary update sequence element #${i} has length ${items.len}; 2 is required')
+		}
+		pairs.set(items[0].str(), items[1])
+	}
+	headers.update(http.HeaderMap(pairs).headers())
 }
 
 // release_conn lets go of the connection of a response that is not wanted.

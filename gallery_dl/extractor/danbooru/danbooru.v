@@ -203,6 +203,7 @@ pub fn (mut x DanbooruExtractor) init() ! {
 }
 
 pub fn (mut x DanbooruExtractor) import_blacklist() !Value {
+	x.log.info('Importing account blacklist')
 	profile := x.request_json(x.root + '/profile.json')!
 	return v(text.splitlines(profile.at('blacklisted_tags')!.as_str('splitlines')!))
 }

@@ -28,6 +28,7 @@ mut:
 	set_cookie       []string
 	pool_name        string
 	raw              ByteReader = &MemoryReader{}
+	connection       &Body      = unsafe { nil }    // `raw`, if it comes from a connection
 	body             ByteReader = &MemoryReader{} // `raw` without its Content-Encoding
 	content_encoding string
 	buffer           []u8 // the content, when `loaded`
@@ -315,12 +316,22 @@ pub fn (r &Response) json() !value.Value {
 		if name := guess_json_utf(data) {
 			if text, valid := decode_text(data, name) {
 				if valid {
-					return value.json_loads(text)
+					return parse_json(text)
 				}
 			}
 		}
 	}
-	return value.json_loads(r.text())
+	return parse_json(r.text())
+}
+
+// parse_json parses JSON. Its error is requests' JSONDecodeError, which is also a RequestException.
+fn parse_json(text string) !value.Value {
+	return value.json_loads(text) or {
+		return &HttpError{
+			name:    'JSONDecodeError'
+			message: err.msg()
+		}
+	}
 }
 
 fn guess_json_utf(data []u8) ?string {
@@ -349,6 +360,15 @@ fn guess_json_utf(data []u8) ?string {
 pub fn (r &Response) close() {
 	mut self := unsafe { r }
 	self.raw.close()
+}
+
+// abandon is for a response that is not needed anymore, but not closed in upstream. Python closes
+// its connection then, but does not give it back to the pool.
+pub fn (r &Response) abandon() {
+	if !isnil(r.connection) {
+		mut connection := unsafe { r.connection }
+		connection.abandon()
+	}
 }
 
 // str and attr make a value.Object of a response, for the functions in metadata that get one, such as

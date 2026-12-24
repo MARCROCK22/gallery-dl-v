@@ -47,6 +47,7 @@ pub fn install() {
 	mut s := unsafe { state }
 	s.active = true
 	os.signal_opt(.int, on_interrupt) or {}
+	end_calls()
 }
 
 // set is what a Ctrl+C does.

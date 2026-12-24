@@ -12,6 +12,12 @@ git init -q "$dir/vc"
 git -C "$dir/vc" fetch -q --depth 1 https://github.com/vlang/vc "$vc_commit"
 git -C "$dir/vc" checkout -q FETCH_HEAD
 cd "$dir"
+if [ "${OS:-}" = Windows_NT ]; then
+	# Without --local it would build another commit of vc.
+	cmd //c 'makev.bat -gcc --local'
+	./v.exe -version
+	exit
+fi
 # As V's GNUmakefile does, with the vc commit pinned.
 sh ./cmd/tools/vc_compat.sh ./vc/v.c cc -DCUSTOM_DEFINE_v1_fallback -std=c99 -w -o v1 -- -lm -lpthread
 ./v1 -no-parallel -o v2 -gc none cmd/v

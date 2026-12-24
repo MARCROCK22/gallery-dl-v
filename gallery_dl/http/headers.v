@@ -44,6 +44,8 @@ pub fn (m HeaderMap) headers() Headers {
 			for name, val in m.items() {
 				if val.is_none() {
 					h.set_none(name)
+				} else if val.kind == .bytes {
+					h.set(name, decode_latin1(val.s.bytes()))
 				} else {
 					h.set(name, val.str())
 				}

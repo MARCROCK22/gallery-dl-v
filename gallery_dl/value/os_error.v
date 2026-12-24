@@ -8,9 +8,11 @@ pub fn os_error(errno int, path ...string) IError {
 	name := match errno {
 		1, 13 { 'PermissionError' }
 		2 { 'FileNotFoundError' }
+		4 { 'InterruptedError' }
 		17 { 'FileExistsError' }
 		20 { 'NotADirectoryError' }
 		21 { 'IsADirectoryError' }
+		32 { 'BrokenPipeError' }
 		else { 'OSError' }
 	}
 	mut message := '[Errno ${errno}] ${os.posix_get_error_msg(errno)}'

@@ -531,6 +531,57 @@
  ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
  ["requests", [[1, "GET /a.jpg", [], ""]]]
 ],
+"connections after errors": [
+ ["log", "downloader.http", "warning", "'404 Not Found' for 'http://SERVER/a'"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["log", "downloader.http", "warning", "'404 Not Found' for 'http://SERVER/b'"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["log", "downloader.http", "warning", "'503 No' for 'http://SERVER/c' (1/2)"],
+ ["sleep", 1.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "file"}],
+ ["log", "downloader.http", "warning", "'503 No' for 'http://SERVER/d' (1/2)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "warning", "'503 No' for 'http://SERVER/d' (2/2)"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {"test/file.jpg.part": "file"}],
+ ["requests", [[1, "GET /a", ["Accept: */*"], ""], [2, "GET /b", ["Accept: */*"], ""], [3, "GET /c", ["Accept: */*"], ""], [4, "GET /c", ["Accept: */*"], ""], [4, "GET /d", ["Accept: */*", "Range: bytes=4-"], ""], [5, "GET /d", ["Accept: */*", "Range: bytes=4-"], ""]]]
+],
+"headers that are pairs": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Referer: https://example.org/", "X: Y"], ""]]]
+],
+"headers in a list": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "ValueError: dictionary update sequence element #0 has length 1; 2 is required", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", []]
+],
+"a number in the headers": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "TypeError: cannot convert dictionary update sequence element #0 to a sequence", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", []]
+],
 "headers that are no object": [
  ["log", "downloader.http", "traceback", ""],
  ["result", "ValueError: dictionary update sequence element #0 has length 1; 2 is required", false],

@@ -15,7 +15,7 @@ import gallery_dl.logging
 import gallery_dl.util
 import gallery_dl.value { Value, new_dict }
 
-const log = logging.get_logger('config')
+pub const log = logging.get_logger('config')
 
 // root are the options of all configuration files and of the command line.
 pub const root = new_dict()
@@ -180,11 +180,12 @@ pub fn initialize() int {
 }
 
 fn create(path string) ! {
-	os.mkdir_all(os.dir(path))!
-	if os.exists(path) {
-		return error("File exists: '${path}'")
+	util.makedirs_exist_ok(os.dir(path))!
+	mut fp := util.open_file(path, 'x')!
+	defer {
+		fp.close()
 	}
-	os.write_file(path, basic_config)!
+	fp.write_string(basic_config)!
 }
 
 // open_extern opens a configuration file with an external program, and returns the exit status.
@@ -246,7 +247,7 @@ fn (e &OpenError) msg() string {
 }
 
 fn read(path string) !Value {
-	text := os.read_file(path) or {
+	text := util.read_file(path) or {
 		return &OpenError{
 			message: err.msg()
 		}
@@ -344,7 +345,7 @@ pub fn load(paths []string, a LoadArgs) ! {
 	mut s := mutable()
 	for pathfmt in if paths.len > 0 { paths } else { s.default_configs } {
 		path := util.expand_path(pathfmt)
-		text := os.read_file(path) or {
+		text := util.read_file(path) or {
 			if a.strict {
 				log.error(err.msg())
 				return exception.exit(1)
@@ -439,11 +440,16 @@ fn interpolate_in(from Value, path []string, key string) ?Value {
 // interpolate_common interpolates the value of 'key' using multiple 'paths' along a 'common'
 // ancestor.
 pub fn interpolate_common(common []string, paths [][]string, key string, default ...Value) Value {
+	return interpolate_common_opt(common, paths, key) or { default[0] or { value.none_ } }
+}
+
+// interpolate_common_opt is interpolate_common(); none if the option is not set.
+pub fn interpolate_common_opt(common []string, paths [][]string, key string) ?Value {
 	mut conf := root
 	if conf.has(key) {
 		return conf.get(key)
 	}
-	mut res := default[0] or { value.none_ }
+	mut res := ?Value(none)
 
 	// follow the common path
 	for p in common {
@@ -480,8 +486,13 @@ pub fn interpolate_common(common []string, paths [][]string, key string, default
 
 // accumulate are the values of 'key' along 'path', those of the last part first.
 pub fn accumulate(path []string, key string) []Value {
+	return accumulate_in(root, path, key)
+}
+
+// accumulate_in is accumulate() in another dict than the root.
+pub fn accumulate_in(from Value, path []string, key string) []Value {
 	mut res := []Value{}
-	mut conf := root
+	mut conf := from
 	for i := -1; i < path.len; i++ {
 		if i >= 0 {
 			if !conf.has(path[i]) {

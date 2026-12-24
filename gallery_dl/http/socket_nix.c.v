@@ -2,6 +2,7 @@ module http
 
 import net
 import time
+import gallery_dl.interrupt
 
 #include <poll.h>
 
@@ -23,6 +24,7 @@ fn wait_socket(handle int, write bool, timeout i64) !bool {
 	end := time.sys_mono_now() + u64(if timeout > 0 { timeout } else { i64(0) }) * 1_000_000
 	mut left := timeout
 	for {
+		interrupt.check()!
 		mut descriptor := C.pollfd{
 			fd:     i32(handle)
 			events: i16(if write { C.POLLOUT } else { C.POLLIN })

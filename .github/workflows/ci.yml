@@ -34,6 +34,19 @@ jobs:
         run: tools/test.sh
       - name: Extractors
         run: mkdir -p build && v -o build/replay tools/replay && build/replay
+      - uses: actions/checkout@v4
+        with:
+          repository: mikf/gallery-dl
+          ref: 856b72931b3a51fda276e557fd6ad1d266db9940
+          path: build/upstream
+      - run: pip install -q requests==2.32.5 urllib3==2.5.0 brotli==1.2.0 zstandard==0.25.0 pyyaml==6.0.3 toml==0.10.2
+      - name: Generated files
+        run: |
+          v -o build/generate tools/generate
+          build/generate . options supportedsites && git diff --exit-code
+          build/generate . && python3 tools/compare/scripts.py build/upstream .
+      - name: Compare the programs
+        run: python3 tools/compare/compare.py build/upstream ./gallery-dl
 
   # The files that the extractors are compared with are what upstream does.
   upstream:
@@ -50,6 +63,7 @@ jobs:
       - run: python3 tools/replay/record.py --check build/upstream
       - run: python3 tools/replay/classes.py build/upstream && git diff --exit-code
       - run: python3 tools/gen-formatter-tests.py build/upstream && git diff --exit-code
+      - run: python3 tools/gen-docs.py build/upstream && git diff --exit-code
       - run: python3 tools/gen-downloader-tests.py build/upstream && git diff --exit-code
-      - run: python3 tools/gen-ytdl-tests.py build/upstream && git diff --exit-code
       - run: python3 tools/gen-postprocessor-tests.py build/upstream && git diff --exit-code
+      - run: python3 tools/gen-ytdl-tests.py build/upstream && git diff --exit-code

@@ -166,7 +166,7 @@ fn (mut b Browsers) register_standard_browsers() {
 		// general don't need an X11 browser.
 		if os.user_os() != 'macos'
 			&& (os.getenv('DISPLAY') != '' || os.getenv('WAYLAND_DISPLAY') != '') {
-			res := os.execute('xdg-settings get default-web-browser 2>/dev/null')
+			res := os.exec(['xdg-settings', 'get', 'default-web-browser'])
 			if res.exit_code == 0 {
 				b.os_preferred = res.output.trim_space()
 			}

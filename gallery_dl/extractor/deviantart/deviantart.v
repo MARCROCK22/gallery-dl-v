@@ -625,7 +625,7 @@ fn (mut x Deviantart) prepare_index(deviation Value) ! {
 		filename := v(src.split('/')).idx(5)!.str()
 		index_base36 := value.slice(filename.all_before('-'), 1)
 		deviation.set('index_base36', index_base36)
-		deviation.set('index', b36decode(index_base36)!)
+		deviation.set('index', util.b36decode(index_base36)!)
 	} else {
 		_, _, index := text.rpartition(url, '-')
 		deviation.set('index', text.parse_int(index))
@@ -640,16 +640,6 @@ fn (mut x Deviantart) prepare_username(deviation Value) ! {
 		username := deviation.at('author', 'username')!
 		deviation.set('username', username)
 		deviation.set('_username', text.lower(username.as_str('lower')!))
-	}
-}
-
-// b36decode is util.b36decode(), with the ValueError for what is no number.
-fn b36decode(data string) !Value {
-	if data == '' {
-		return v(0)
-	}
-	return value.parse_int(data, 36) or {
-		value.new_error('ValueError', 'invalid literal for int() with base 36: ${value.str_repr(data)}')
 	}
 }
 
@@ -1548,7 +1538,7 @@ fn (mut x DeviantartDeviation) deviations(emit Emit) ! {
 	} else if x.group(4) != '' {
 		x.group(4)
 	} else {
-		b36decode(x.group(5))!.str()
+		util.b36decode(x.group(5))!.str()
 	}
 
 	mut url := '${x.root}/view/${deviation_id}/'

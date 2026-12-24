@@ -312,6 +312,8 @@ def run(case, shared):
                 skipped = bool(skipped)  # can be None
             expect.setdefault("skipped", {})[what] = plain(skipped)
         if case.get("import_blacklist"):
+            # as in Job._prepare_predicates()
+            extr.log.info("Importing account blacklist")
             expect["blacklist"] = plain(extr.import_blacklist())
         for msg, url, data in extr:
             order.append(len(adapter.requests))

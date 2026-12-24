@@ -34,11 +34,7 @@ jobs:
         run: tools/test.sh
       - name: Extractors
         run: mkdir -p build && v -o build/replay tools/replay && build/replay
-      - uses: actions/checkout@v4
-        with:
-          repository: mikf/gallery-dl
-          ref: 856b72931b3a51fda276e557fd6ad1d266db9940
-          path: build/upstream
+      - uses: ./.github/actions/upstream
       - run: pip install -q requests==2.32.5 urllib3==2.5.0 brotli==1.2.0 zstandard==0.25.0 pyyaml==6.0.3 toml==0.10.2
       - name: Generated files
         run: |
@@ -56,11 +52,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: mikf/gallery-dl
-          ref: 856b72931b3a51fda276e557fd6ad1d266db9940
-          path: build/upstream
+      - uses: ./.github/actions/upstream
       - run: pip install -q requests==2.32.5 urllib3==2.5.0
       - run: python3 tools/upstream.py --check build/upstream
       - run: python3 tools/replay/record.py --check build/upstream

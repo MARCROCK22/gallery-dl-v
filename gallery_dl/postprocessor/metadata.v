@@ -55,9 +55,11 @@ mut:
 	include   ?[]string
 	exclude   []string
 	private   bool
+	empty     bool // write files without content
 	mtime     bool
 	omode     Value
 	encoding  Value
+	errors    Value
 	newline   Value
 	skip      bool
 	meta_path Value
@@ -182,9 +184,11 @@ fn new_metadata(mut job hooks.Job, options Value) !PostProcessor {
 	}
 
 	p.make_filter(options)!
+	p.empty = options.get('empty').truthy()
 	p.mtime = options.get('mtime').truthy()
 	p.omode = options.get_or('open', omode)
 	p.encoding = options.get_or('encoding', 'utf-8')
+	p.errors = options.get_or('errors', 'ignore')
 	p.newline = options.get('newline')
 	p.skip = options.get('skip').truthy()
 	p.meta_path = options.get('metadata-path')
@@ -235,28 +239,31 @@ fn (mut p MetadataPP) run_file(mut pathfmt path.PathFormat) ! {
 		return
 	}
 
-	p.write_file(filename, pathfmt.kwdict) or {
-		if !util.is_file_not_found(err) {
-			return err
+	content := p.content(pathfmt.kwdict)!
+	if content.truthy() || p.empty {
+		p.write_file(filename, content) or {
+			if !util.is_file_not_found(err) {
+				return err
+			}
+			fs.makedirs_exist_ok(directory)!
+			p.write_file(filename, content)!
 		}
-		fs.makedirs_exist_ok(directory)!
-		p.write_file(filename, pathfmt.kwdict)!
+		if p.mtime {
+			pathfmt.set_mtime(filename)
+		}
 	}
 
 	if !isnil(archive) {
 		archive.add(pathfmt.kwdict)!
 	}
-
-	if p.mtime {
-		pathfmt.set_mtime(filename)
-	}
 }
 
 fn (p &MetadataPP) run_stdout(pathfmt &path.PathFormat) ! {
 	content := p.content(pathfmt.kwdict)!
-	if !content.is_none() {
-		output.stdout_write(content.s)!
+	if !content.is_str() {
+		return new_error('TypeError', 'write() argument must be str, not ${content.type_name()}')
 	}
+	output.stdout_write(content.s)!
 }
 
 fn (p &MetadataPP) run_modify(pathfmt &path.PathFormat) ! {
@@ -359,7 +366,7 @@ fn (p &MetadataPP) filename(mut pathfmt path.PathFormat) !string {
 // --------------------------------------------------------------------
 // contents
 
-// content is the text that gets written, or None.
+// content is what gets written: a text, unless a format string gives something else.
 fn (p &MetadataPP) content(kwdict Value) !Value {
 	match p.write {
 		.nothing {
@@ -369,17 +376,17 @@ fn (p &MetadataPP) content(kwdict Value) !Value {
 			return tags_of(kwdict)!
 		}
 		.custom {
-			content := p.content_fmt.format_map(kwdict)!
-			if !content.is_str() {
-				return new_error('TypeError', 'write() argument must be str, not ${content.type_name()}')
-			}
-			return content
+			return p.content_fmt.format_map(kwdict)!
 		}
 		.json {
+			data := p.filter(kwdict)!
+			if !data.truthy() {
+				return v('')
+			}
 			if p.json_error != '' {
 				return new_error('TypeError', p.json_error)
 			}
-			return v(value.json_dumps(p.filter(kwdict)!, p.json_options) + '\n')
+			return v(value.json_dumps(data, p.json_options) + '\n')
 		}
 	}
 }
@@ -387,7 +394,7 @@ fn (p &MetadataPP) content(kwdict Value) !Value {
 fn tags_of(kwdict Value) !Value {
 	mut tags := kwdict.get('tags').or_(kwdict.get('tag_string'))
 	if !tags.truthy() {
-		return value.none_
+		return v('')
 	}
 
 	if tags.is_str() {
@@ -410,7 +417,7 @@ fn tags_of(kwdict Value) !Value {
 		tags = v(names)
 	}
 
-	return v(join_lines(v(tags.iter()!))! + '\n')
+	return v(if tags.truthy() { join_lines(v(tags.iter()!))! + '\n' } else { '' })
 }
 
 fn (mut p MetadataPP) make_filter(options Value) ! {
@@ -489,20 +496,15 @@ fn (mut p MetadataPP) make_encoder(options Value, default_indent Value) ! {
 // --------------------------------------------------------------------
 // files
 
-// write_file opens the file before it makes its contents.
-fn (p &MetadataPP) write_file(filename string, kwdict Value) ! {
-	mut fp := open_text(filename, p.omode, p.encoding, p.newline)!
-	content := p.content(kwdict) or {
+fn (p &MetadataPP) write_file(filename string, content Value) ! {
+	mut fp := open_text(filename, p.omode, p.encoding, p.errors, p.newline)!
+	defer {
 		fp.close()
-		return err
 	}
-	if !content.is_none() {
-		fp.write(content.s) or {
-			fp.close()
-			return err
-		}
+	if !content.is_str() {
+		return new_error('TypeError', 'write() argument must be str, not ${content.type_name()}')
 	}
-	fp.close()
+	fp.write(content.s)!
 }
 
 // TextFile is Python's io.TextIOWrapper, for writing.
@@ -510,17 +512,18 @@ struct TextFile {
 	path     string
 	readonly bool
 	encoding string
+	errors   string // what to do about characters that the encoding does not have
 	newline  string
 	bom      []u8 // what an encoding only has at the beginning of a file
 mut:
 	fp os.File
 }
 
-// open_text is Python's open(path, mode, encoding=encoding, newline=newline).
-fn open_text(filename string, mode_ Value, encoding_ Value, newline_ Value) !TextFile {
-	for i, x in [mode_, encoding_, newline_] {
+// open_text is Python's open(path, mode, encoding=encoding, errors=errors, newline=newline).
+fn open_text(filename string, mode_ Value, encoding_ Value, errors_ Value, newline_ Value) !TextFile {
+	for i, x in [mode_, encoding_, errors_, newline_] {
 		if !x.is_str() && (i == 0 || !x.is_none()) {
-			name := ['mode', 'encoding', 'newline'][i]
+			name := ['mode', 'encoding', 'errors', 'newline'][i]
 			return new_error('TypeError', "open() argument '${name}' must be str${if i == 0 {
 				''
 			} else {
@@ -546,10 +549,12 @@ fn open_text(filename string, mode_ Value, encoding_ Value, newline_ Value) !Tex
 		return new_error('ValueError', 'must have exactly one of create/read/write/append mode')
 	}
 	if mode.contains('b') {
-		return new_error('ValueError', if encoding_.is_none() {
-			"binary mode doesn't take a newline argument"
-		} else {
+		return new_error('ValueError', if !encoding_.is_none() {
 			"binary mode doesn't take an encoding argument"
+		} else if !errors_.is_none() {
+			"binary mode doesn't take an errors argument"
+		} else {
+			"binary mode doesn't take a newline argument"
 		})
 	}
 
@@ -572,6 +577,7 @@ fn open_text(filename string, mode_ Value, encoding_ Value, newline_ Value) !Tex
 		path:     filename
 		readonly: mode.contains('r') && !mode.contains('+')
 		encoding: encoding
+		errors:   errors_.or_none(v('strict')).s
 		newline:  newline
 		bom:      if mode.contains('a') && os.file_size(filename) > 0 { bom } else { []u8{} }
 		fp:       fp
@@ -583,7 +589,7 @@ fn (mut f TextFile) write(s string) ! {
 		return new_error('UnsupportedOperation', 'not writable')
 	}
 	text_ := if f.newline in ['', '\n'] { s } else { s.replace('\n', f.newline) }
-	data := expr.encode(text_, f.encoding, 'strict')!
+	data := expr.encode(text_, f.encoding, f.errors)!
 	f.fp.write(data[f.bom.len..]) or { return value.os_error(err.code(), f.path) }
 }
 

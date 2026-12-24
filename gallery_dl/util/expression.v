@@ -1,7 +1,9 @@
 module util
 
+import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.expr
+import gallery_dl.interrupt
 import gallery_dl.unicodedata
 import gallery_dl.value { Value, new_error, v }
 
@@ -264,7 +266,15 @@ pub fn (mut f Flags) set(name string, x Value) {
 	}
 }
 
-// process does what a flag that is set says: its result is 'skip', or an exception.
+// clear unsets all flags.
+pub fn (mut f Flags) clear() {
+	f.file = value.none_
+	f.post = value.none_
+	f.child = value.none_
+	f.download = value.none_
+}
+
+// process does what a flag that is set says: its result is 'skip' or 'pause', or an exception.
 pub fn (mut f Flags) process(name string) !string {
 	val := f.get(name)!
 	if val.is_bool() {
@@ -273,6 +283,14 @@ pub fn (mut f Flags) process(name string) !string {
 			return exception.stop_download()
 		}
 		return 'skip'
+	}
+	if val == v('pause') {
+		// until something, like the action of a signal, clears it
+		for !f.get(name)!.is_none() {
+			dt.sleep(1)
+			interrupt.check()!
+		}
+		return 'pause'
 	}
 	f.set(name, value.none_)
 

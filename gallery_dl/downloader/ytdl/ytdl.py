@@ -103,6 +103,10 @@ def entries(info):
             yield InfoDict(entry)
 
 
+def entry(info, index):
+    return InfoDict(info.data["entries"][index])
+
+
 def extract_url(ytdl, url):
     info_dict = ytdl.extract_info(url, download=False)
     return InfoDict(info_dict) if info_dict else None

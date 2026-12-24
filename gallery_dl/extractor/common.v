@@ -7,6 +7,7 @@ import gallery_dl.config
 import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor.geo
+import gallery_dl.extractor.nuxt
 import gallery_dl.http
 import gallery_dl.interrupt
 import gallery_dl.logging
@@ -65,6 +66,9 @@ pub mut:
 	proxies     map[string]string
 	// interval_429 is how long to wait after a '429 Too Many Requests'.
 	interval_429 util.Backoff
+	// interval_retry is how long to wait before a request is tried again. If it is not set, this is one
+	// more second every time.
+	interval_retry util.Backoff
 mut:
 	initialized bool
 	fault       IError = none // of the sink
@@ -72,7 +76,6 @@ mut:
 
 	write_pages      Value
 	interval_request util.Selection
-	interval_retry   util.Backoff
 }
 
 // Shared is what upstream keeps in the class Extractor itself.
@@ -358,14 +361,14 @@ fn (mut x Extractor) init_options() {
 	x.interval_retry = util.Backoff{}
 	if !sleep_retries.is_none() {
 		x.interval_retry = util.build_duration_func_ex(sleep_retries) or {
-			x.log.error("Invalid 'sleep-retry' value '${sleep_retries}' (${exception.name(err)}: ${err.msg()})")
+			x.log.error("Invalid 'sleep-retries' value: '${sleep_retries}' (${exception.name(err)}: ${err.msg()})")
 			util.Backoff{}
 		}
 	}
 
 	sleep_429 := x.config('sleep-429').or_none(v(x.request_interval_429))
 	x.interval_429 = util.build_duration_func_ex(sleep_429) or {
-		x.log.error("Invalid 'sleep-429' value '${sleep_429}' (${exception.name(err)}: ${err.msg()})")
+		x.log.error("Invalid 'sleep-429' value: '${sleep_429}' (${exception.name(err)}: ${err.msg()})")
 		util.build_duration_func_ex(v(x.request_interval_429)) or { util.Backoff{} }
 	}
 }
@@ -406,11 +409,12 @@ fn (mut x Extractor) init_session() ! {
 			platform = 'Macintosh; Intel Mac OS X 15.5'
 		}
 
-		if browser == 'chrome' {
-			if platform.starts_with('Macintosh') {
-				platform = platform.replace('.', '_')
-			}
-		} else {
+		if browser.starts_with('chrome') && platform.starts_with('Macintosh') {
+			platform = platform.replace('.', '_')
+		}
+
+		if browser !in header_presets {
+			x.log.warning("Unsupported browser ${value.str_repr(browser)}. Falling back to 'firefox'")
 			browser = 'firefox'
 		}
 
@@ -690,15 +694,27 @@ fn (mut x Extractor) date_option(key string, default Value) Value {
 
 // extract_jsonld is the data of a page's <script type="application/ld+json">.
 pub fn (x &Extractor) extract_jsonld(page string) !Value {
-	return util.json_loads(text.extr_opt(page, '<script type="application/ld+json">', '</script>') or {
-		text.extr(page, "<script type='application/ld+json'>", '</script>')
-	})
+	return util.json_loads(script(page, 'type="application/ld+json"'))
+}
+
+// script is the text of the first <script> with an attribute, which can have single quotes instead.
+fn script(page string, attribute string) string {
+	pos := page.index(' ' + attribute) or {
+		page.index(' ' + attribute.replace('"', "'")) or {
+			// upstream looks for the ends of the tags from the last character on
+			return if page.ends_with('>') { '' } else { page#[..-1] }
+		}
+	}
+	start := if i := page.index_after('>', pos) { i + 1 } else { 0 }
+	return page#[start..page.index_after('</script>', pos) or { -1 }]
 }
 
 // extract_nextdata is the data that a page of Next.js has in __NEXT_DATA__.
 pub fn (x &Extractor) extract_nextdata(page string) !Value {
-	return util.json_loads(text.extr_opt(page, ' id="__NEXT_DATA__" type="application/json">',
-		'</script>') or {
-		text.extr(page, " id='__NEXT_DATA__' type='application/json'>", '</script>')
-	})
+	return util.json_loads(script(page, 'id="__NEXT_DATA__"'))
+}
+
+// extract_nuxtdata is the data that a page of Nuxt has in __NUXT_DATA__.
+pub fn (x &Extractor) extract_nuxtdata(page string) !Value {
+	return nuxt.resolve(util.json_loads(script(page, 'id="__NUXT_DATA__"'))!)!
 }

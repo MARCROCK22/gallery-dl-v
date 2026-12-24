@@ -38,7 +38,8 @@ pub mut:
 	browser              string
 	useragent            string = util.useragent_firefox
 	geobypass            string
-	request_interval     string // seconds, or a range of them: '0.5-1.5'
+	download_interval    string // seconds, or a range of them: '0.5-1.5'
+	request_interval     string
 	request_interval_min f64
 	request_interval_429 string = '60.0'
 	// pattern is what the URLs match. It follows the one of the family, if there is one.
@@ -51,6 +52,8 @@ pub mut:
 	chapterclass string // of a manga: the name of the class for its chapters
 	reverse      bool       = true // of a manga: the site lists the last chapter first
 	enum_key     string     = 'num'  // of a gallery: what has the number of a file
+	enum_start   int        = 1      // the number of its first file: upstream's `start`
+	async_mode   bool // upstream gets the messages in a thread, unless the option 'async' says no
 	new          fn () Site = unported
 }
 

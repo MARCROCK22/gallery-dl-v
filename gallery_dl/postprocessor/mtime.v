@@ -11,28 +11,32 @@ import gallery_dl.formatter
 import gallery_dl.hooks
 import gallery_dl.path
 import gallery_dl.text
+import gallery_dl.util
 import gallery_dl.value { Value, v }
 
 // MtimePP uses metadata as file modification time.
 @[heap]
 struct MtimePP {
 	Common
+	directory bool // set the time of the directory instead of the file's
 	key       string
 	formatter &formatter.Formatter = unsafe { nil }
 }
 
 fn new_mtime(mut job hooks.Job, options value.Value) !PostProcessor {
 	val := options.get('value')
+	directory := options.get('target').or_(options.get('mode')).str() in ['dir', 'directory']
 	p := &MtimePP{
 		Common:    new_common(job, 'mtime')
-		key:       options.get('mode').or_(options.get_or('key', 'date')).str()
+		directory: directory
+		key:       options.get_or('key', 'date').str()
 		formatter: if val.truthy() {
 			parse_format(val, default: value.none_, identity: true)!
 		} else {
 			unsafe { nil }
 		}
 	}
-	register_events(mut job, options, 'file', fn [p] (mut pathfmt path.PathFormat) ! {
+	register_events(mut job, options, if directory { 'post-after' } else { 'file' }, fn [p] (mut pathfmt path.PathFormat) ! {
 		p.run(mut pathfmt)!
 	})!
 	return p
@@ -53,5 +57,9 @@ fn (p &MtimePP) run(mut pathfmt path.PathFormat) ! {
 	} else {
 		mtime = value.none_
 	}
-	pathfmt.kwdict.set('_mtime_meta', mtime)
+	if !p.directory {
+		pathfmt.kwdict.set('_mtime_meta', mtime)
+	} else if mtime.truthy() {
+		util.set_mtime(pathfmt.realdirectory, mtime)
+	}
 }

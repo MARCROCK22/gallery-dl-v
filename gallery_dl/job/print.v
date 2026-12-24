@@ -307,14 +307,16 @@ pub fn (mut j DataJob) run() !int {
 		if is_exit(err) {
 			interrupt.take()
 		} else if !exception.is_a(err, .stop) {
-			j.exception = err
-			j.data.push(value.tuple([
+			msg := value.tuple([
 				v(-1),
 				value.dict({
 					'error':   v(exception.name(err))
 					'message': v(err.msg())
 				}),
-			]))
+			])
+			j.out(msg)!
+			j.exception = err
+			j.data.push(msg)
 		}
 		false
 	}

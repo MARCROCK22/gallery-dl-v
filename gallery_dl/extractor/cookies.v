@@ -18,7 +18,7 @@ fn (mut x Extractor) init_cookies() {
 		return
 	}
 	select_ := x.config('cookies-select')
-	if select_.truthy() {
+	if select_.truthy() && !source.is_str() {
 		choices := source.arr()
 		if choices.len > 0 {
 			if select_.is_str() && select_.s == 'rotate' {
@@ -36,7 +36,7 @@ fn (mut x Extractor) init_cookies() {
 // cookies_load loads the cookies of a dict, of a cookies.txt file, or of a browser: a list like
 // ['firefox'].
 pub fn (mut x Extractor) cookies_load(source Value) {
-	if source.kind == .dict {
+	if source.is_dict() {
 		x.cookies_update_dict(source, x.cookies_domain)
 	} else if source.is_str() {
 		path := util.expand_path(source.s)
@@ -52,7 +52,7 @@ pub fn (mut x Extractor) cookies_load(source Value) {
 		x.log.debug("cookies: Loading cookies from '${source.s}'")
 		x.set_cookies(list)
 		x.cookies_file = path
-	} else if source.kind == .list {
+	} else if source.is_list() {
 		key := source.repr()
 		mut shared := shared_state()
 		mut list := []http.Cookie{}
@@ -103,7 +103,7 @@ fn replace_file(path_tmp string, path string, content string) ! {
 		return err
 	}
 	fp.close()
-	fs.replace(path_tmp, path)!
+	fs.replace(path_tmp, util.follow(path))!
 }
 
 // cookies_update updates the session's cookiejar with name-value pairs from a dict, or with the cookies
@@ -167,6 +167,11 @@ pub fn (mut x Extractor) cookies_check(names []string, a CookiesCheckArgs) bool 
 					''
 				}}')
 			}
+		}
+
+		if cookie.value == '' {
+			x.log.warning('cookies: ${cookie.domain.trim_left('.')}/${cookie.name} is empty')
+			continue
 		}
 
 		missing = missing.filter(it != cookie.name)

@@ -8,6 +8,7 @@ import gallery_dl.interrupt
 import gallery_dl.logging
 import gallery_dl.output
 import gallery_dl.re
+import gallery_dl.server
 import gallery_dl.text
 import gallery_dl.util
 import gallery_dl.value { Value, v }
@@ -37,6 +38,8 @@ pub mut:
 	log  &logging.Logger = logging.get_logger('inputfile')
 	// err gets the URLs that failed ("errorfile").
 	err &logging.Logger = unsafe { nil }
+	// server has the URLs instead, when the program waits for them ("--server").
+	server &server.InputManager = unsafe { nil }
 mut:
 	files   map[string][]string // the lines of each file
 	index   int
@@ -175,6 +178,10 @@ pub fn (mut m InputManager) add_file(path string, action_ string) ! {
 
 // progress shows a line for each URL ("output.progress"): `pformat` is True or a format string.
 pub fn (mut m InputManager) progress(pformat Value) {
+	if !isnil(m.server) {
+		m.server.progress(pformat)
+		return
+	}
 	m.pformat = if pformat == v(true) && pformat.is_bool() {
 		'[{current}/{total}] {url}\n'
 	} else {
@@ -184,15 +191,21 @@ pub fn (mut m InputManager) progress(pformat Value) {
 
 // next goes on to the next URL.
 pub fn (mut m InputManager) next() {
+	if !isnil(m.server) {
+		m.server.next()
+		return
+	}
 	m.index++
 }
 
 pub fn (mut m InputManager) success() {
-	m.rewrite()
+	if isnil(m.server) {
+		m.rewrite()
+	}
 }
 
 pub fn (mut m InputManager) error() {
-	if isnil(m.err) {
+	if isnil(m.err) || !isnil(m.server) {
 		return
 	}
 	url := m.urls[m.index]
@@ -221,7 +234,7 @@ fn (mut m InputManager) rewrite() {
 		m.warn(url.path, err)
 		return
 	}
-	fs.replace(path_tmp, url.path) or { m.warn(url.path, err) }
+	fs.replace(path_tmp, util.follow(url.path)) or { m.warn(url.path, err) }
 }
 
 fn (m &InputManager) warn(path string, err IError) {
@@ -230,6 +243,12 @@ fn (m &InputManager) warn(path string, err IError) {
 
 // current is the URL whose turn it is; none after the last one.
 pub fn (mut m InputManager) current() !(InputUrl, bool) {
+	if !isnil(m.server) {
+		url, found := m.server.current()!
+		return InputUrl{
+			value: url
+		}, found
+	}
 	if m.index >= m.urls.len {
 		return InputUrl{}, false
 	}

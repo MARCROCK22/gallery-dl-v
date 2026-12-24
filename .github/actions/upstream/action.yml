@@ -1,0 +1,13 @@
+name: Upstream
+description: The release of gallery-dl that the port follows, in build/upstream.
+runs:
+  using: composite
+  steps:
+    - id: upstream
+      uses: actions/cache@v4
+      with:
+        path: build/upstream
+        key: upstream-${{ runner.os }}-${{ hashFiles('tools/upstream.py') }}
+    - if: steps.upstream.outputs.cache-hit != 'true'
+      shell: bash
+      run: mkdir -p build && python3 tools/upstream.py --get build/upstream

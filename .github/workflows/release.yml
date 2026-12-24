@@ -50,11 +50,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      - uses: actions/checkout@v4
-        with:
-          repository: mikf/gallery-dl
-          ref: 856b72931b3a51fda276e557fd6ad1d266db9940
-          path: build/upstream
+      - uses: ./.github/actions/upstream
       - name: Compare the programs
         run: |
           python -m pip install -q requests==2.32.5 urllib3==2.5.0 brotli==1.2.0 zstandard==0.25.0 pyyaml==6.0.3 toml==0.10.2

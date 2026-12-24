@@ -103,6 +103,11 @@ fn made_of(s string, is_bytes bool) Value {
 	return if is_bytes { value.bytes(unicodedata.code_points(s).map(u8(it))) } else { v(s) }
 }
 
+// compile_regex is Python's re.compile(x).
+pub fn compile_regex(x Value) !Value {
+	return value.native(compile_pattern(x, v(0))!)
+}
+
 fn compile_pattern(x Value, flags_ Value) !&Pattern {
 	flags := if given(flags_) { c_int_arg(flags_)! } else { 0 }
 	if n := x.as_native() {

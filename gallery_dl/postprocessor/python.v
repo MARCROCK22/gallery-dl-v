@@ -6,6 +6,7 @@
 
 module postprocessor
 
+import gallery_dl.formatter
 import gallery_dl.hooks
 import gallery_dl.path
 import gallery_dl.python
@@ -39,8 +40,34 @@ fn new_python(mut job hooks.Job, options value.Value) !PostProcessor {
 		module_name, _, function_name := text.rpartition(spec.as_str('rpartition')!, ':')
 		module_ := python.import_file(module_name)!
 		function := module_.get(function_name)!
-		p.function = fn [function] (kwdict value.Value) !value.Value {
-			return function.call(kwdict)!
+		args := options.get('args')
+		kwargs := options.get('kwargs')
+		mut formats := []&formatter.Formatter{}
+		if args.truthy() {
+			for arg in args.iter()! {
+				formats << parse_format(arg)!
+			}
+		}
+		mut named := map[string]&formatter.Formatter{}
+		if kwargs.is_dict() {
+			for name, arg in kwargs.items() {
+				named[name] = parse_format(arg)!
+			}
+		} else if kwargs.truthy() {
+			for pair in kwargs.iter()! {
+				named[pair.idx(0)!.str()] = parse_format(pair.idx(1)!)!
+			}
+		}
+		p.function = fn [function, formats, named] (kwdict value.Value) !value.Value {
+			mut args := [kwdict]
+			for format in formats {
+				args << format.format_map(kwdict)!
+			}
+			kwargs := value.new_dict()
+			for name, format in named {
+				kwargs.set(name, format.format_map(kwdict)!)
+			}
+			return function.call_kw(args, kwargs)!
 		}
 	}
 

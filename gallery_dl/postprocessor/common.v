@@ -59,6 +59,7 @@ fn (mut p Common) archive_init(job &hooks.Job, options Value, prefix ...string) 
 	p.archive = archive.connect(archive_path, archive_prefix, archive_format,
 		table:     archive_table
 		mode:      v('file')
+		reuse:     options.get('archive-reuse').truthy()
 		pragma:    options.get('archive-pragma')
 		pathfmt:   job.pathfmt
 		cache_key: '_archive_' + p.name

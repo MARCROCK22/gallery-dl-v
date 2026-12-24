@@ -40,6 +40,7 @@ mut:
 	unavailable         map[string]bool // the schemes without a downloader
 	visited             &Visited = unsafe { nil }
 	extractor_filter    ?util.ExtractorFilter
+	children            bool = true
 	archive_write_file  bool
 	archive_write_skip  bool
 	archive_write_after bool
@@ -285,10 +286,10 @@ pub fn (mut j DownloadJob) handle_queue(url string, kwdict Value) ! {
 	if found && !kwdict.get('_extractor').truthy() {
 		found = j.allows(site)
 	}
-	if found {
-		j.run_child(site, url, kwdict)!
-	} else {
+	if !found {
 		j.write_unsupported(url)
+	} else if j.children {
+		j.run_child(site, url, kwdict)!
 	}
 
 	if 'child-after' in j.ctx.hooks {
@@ -503,11 +504,12 @@ pub fn (mut j DownloadJob) initialize(kwdict Value) ! {
 		pathfmt.set_directory(kwdict)!
 	}
 
-	j.sleep = util.build_duration_func(extr.config('sleep'))!
+	j.sleep = util.build_duration_func(extr.config('sleep', v(extr.download_interval)))!
 	j.sleep_skip = util.build_duration_func(extr.config('sleep-skip'))!
 	j.fallback = extr.config('fallback', v(true)).truthy()
 	// do nothing and always return true
 	j.skip_download = !extr.config('download', v(true)).truthy()
+	j.children = extr.config('children', v(true)).truthy()
 
 	archive_path := extr.config('archive')
 	if archive_path.truthy() {
@@ -563,6 +565,7 @@ fn (mut j DownloadJob) open_archive(location Value) ! {
 	j.archive = archive.connect(location, prefix, format,
 		table:   table
 		mode:    extr.config('archive-mode')
+		reuse:   extr.config('archive-reuse').truthy()
 		pragma:  extr.config('archive-pragma')
 		pathfmt: j.pathfmt
 	) or {
@@ -705,7 +708,6 @@ pub fn (mut j SimulationJob) handle_url(url string, kwdict Value) ! {
 	if j.sleep.set {
 		j.extractor.sleep(j.sleep.get(), 'download')
 	}
-	j.archive_add(j.archive_write_skip, kwdict)!
 	j.out.skip(j.pathfmt.build_filename(kwdict)!)!
 }
 

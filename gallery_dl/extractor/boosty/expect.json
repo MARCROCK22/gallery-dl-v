@@ -1,0 +1,906 @@
+[{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "boosty", "p1: Found no suitable video format for v2"],
+  ["warning", "boosty", "Not allowed to access post p2"]
+ ],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 6, "post": {"content": ["Hello é", "https://t.example/abc", ":wink:"], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": ["https://t.example/abc"], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i1", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 6, "extension": "", "file": {"id": "i1", "type": "image", "url": "https://images.example.org/image/i1", "width": 5}, "filename": "i1", "num": 1, "post": {"content": ["Hello é", "https://t.example/abc", ":wink:"], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": ["https://t.example/abc"], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i2?change_time=5", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 6, "extension": "", "file": {"id": "i2", "type": "image", "url": "https://images.example.org/image/i2?change_time=5", "width": 5}, "filename": "i2", "num": 2, "post": {"content": ["Hello é", "https://t.example/abc", ":wink:"], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": ["https://t.example/abc"], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://vd.example.org/fhd.mp4?a=b", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 6, "extension": "mp4", "file": {"_fallback": ["https://vd.example.org/low", "https://vd.example.org/tiny"], "id": "v1", "playerUrls": [{"type": "tiny", "url": "https://vd.example.org/tiny"}, {"type": "full_hd", "url": "https://vd.example.org/fhd.mp4?a=b"}, {"type": "ultra_hd", "url": ""}, {"type": "low", "url": "https://vd.example.org/low"}, {"type": "hls", "url": "https://vd.example.org/hls"}], "title": "V", "type": "ok_video", "url": "https://vd.example.org/fhd.mp4?a=b"}, "filename": "fhd", "num": 3, "post": {"content": ["Hello é", "https://t.example/abc", ":wink:"], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": ["https://t.example/abc"], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://vd.example.org/m.mp4", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 6, "extension": "mp4", "file": {"_fallback": [], "id": "v3", "playerUrls": [{"type": "medium", "url": "https://vd.example.org/m.mp4"}], "title": "V", "type": "ok_video", "url": "https://vd.example.org/m.mp4"}, "filename": "m", "num": 4, "post": {"content": ["Hello é", "https://t.example/abc", ":wink:"], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": ["https://t.example/abc"], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://cdn.example.org/audio/a1.mp3", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 6, "extension": "mp3", "file": {"id": "a1", "title": "song", "type": "audio_file", "url": "https://cdn.example.org/audio/a1.mp3"}, "filename": "a1", "num": 5, "post": {"content": ["Hello é", "https://t.example/abc", ":wink:"], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": ["https://t.example/abc"], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://cdn.example.org/file/f%201.ZIP", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 6, "extension": "zip", "file": {"id": "f1", "title": "doc.zip", "type": "file", "url": "https://cdn.example.org/file/f%201.ZIP"}, "filename": "f 1", "num": 6, "post": {"content": ["Hello é", "https://t.example/abc", ":wink:"], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": ["https://t.example/abc"], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p3", "int_id": 7, "isMigrated": true, "links": [], "signedQuery": "?sig=1&e=2", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i3?sig=1&e=2&is_migrated=true", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"id": "i3", "type": "image", "url": "https://images.example.org/image/i3?sig=1&e=2&is_migrated=true", "width": 5}, "filename": "i3", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p3", "int_id": 7, "isMigrated": true, "links": [], "signedQuery": "?sig=1&e=2", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 2, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p4", "int_id": 7, "isMigrated": false, "links": [], "signedQuery": "?s=%2F", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i4?x=1&s=%2F&is_migrated=false", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 2, "extension": "", "file": {"id": "i4", "type": "image", "url": "https://images.example.org/image/i4?x=1&s=%2F&is_migrated=false", "width": 5}, "filename": "i4", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p4", "int_id": 7, "isMigrated": false, "links": [], "signedQuery": "?s=%2F", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i5#a?s=%2F&is_migrated=false", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 2, "extension": "", "file": {"id": "i5", "type": "image", "url": "https://images.example.org/image/i5#a?s=%2F&is_migrated=false", "width": 5}, "filename": "i5#a", "num": 2, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p4", "int_id": 7, "isMigrated": false, "links": [], "signedQuery": "?s=%2F", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p5", "int_id": 7, "isMigrated": null, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i6", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"id": "i6", "type": "image", "url": "https://images.example.org/image/i6", "width": 5}, "filename": "i6", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p5", "int_id": 7, "isMigrated": null, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&offset=o%3A1&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["url", "https://images.example.org/image/i1", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"id": "i1", "type": "image", "url": "https://images.example.org/image/i1", "width": 5}, "filename": "i1", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 0, "post": {"content": [], "hasAccess": 1, "id": "p6", "links": []}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i1", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"id": "i1", "type": "image", "url": "https://images.example.org/image/i1", "width": 5}, "filename": "i1", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=9&comments_limit=2&reply_limit=1&from_ts=17&to_ts=18&tags_ids=3%2C4&is_only_allowed=false&foo=b+r"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 0, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "boosty", "p1: Found no suitable video format for v2"],
+  ["warning", "boosty", "p1: Found no suitable video format for v3"]
+ ],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://vd.example.org/low", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"_fallback": ["https://vd.example.org/tiny"], "id": "v1", "playerUrls": [{"type": "tiny", "url": "https://vd.example.org/tiny"}, {"type": "full_hd", "url": "https://vd.example.org/fhd.mp4?a=b"}, {"type": "ultra_hd", "url": ""}, {"type": "low", "url": "https://vd.example.org/low"}, {"type": "hls", "url": "https://vd.example.org/hls"}], "title": "V", "type": "ok_video", "url": "https://vd.example.org/low"}, "filename": "low", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "boosty", "p1: Found no suitable video format for v2"],
+  ["warning", "boosty", "p1: Found no suitable video format for v3"]
+ ],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://vd.example.org/tiny", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"_fallback": ["https://vd.example.org/fhd.mp4?a=b"], "id": "v1", "playerUrls": [{"type": "tiny", "url": "https://vd.example.org/tiny"}, {"type": "full_hd", "url": "https://vd.example.org/fhd.mp4?a=b"}, {"type": "ultra_hd", "url": ""}, {"type": "low", "url": "https://vd.example.org/low"}, {"type": "hls", "url": "https://vd.example.org/hls"}], "title": "V", "type": "ok_video", "url": "https://vd.example.org/tiny"}, "filename": "tiny", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 0, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "boosty", "p1: Found no suitable video format for v3"]
+ ],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 2, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://vd.example.org/hls", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 2, "extension": "", "file": {"_fallback": [], "id": "v1", "playerUrls": [{"type": "tiny", "url": "https://vd.example.org/tiny"}, {"type": "full_hd", "url": "https://vd.example.org/fhd.mp4?a=b"}, {"type": "ultra_hd", "url": ""}, {"type": "low", "url": "https://vd.example.org/low"}, {"type": "hls", "url": "https://vd.example.org/hls"}], "title": "V", "type": "ok_video", "url": "https://vd.example.org/hls"}, "filename": "hls", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://vd.example.org/x", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 2, "extension": "", "file": {"_fallback": [], "id": "v2", "playerUrls": [{"type": "hls", "url": "https://vd.example.org/x"}, {"type": "high", "url": ""}], "title": "V", "type": "ok_video", "url": "https://vd.example.org/x"}, "filename": "x", "num": 2, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "boosty", "p1: Found no suitable video format for v2"]
+ ],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 2, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://vd.example.org/fhd.mp4?a=b", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 2, "extension": "mp4", "file": {"_fallback": ["https://vd.example.org/low", "https://vd.example.org/tiny"], "id": "v1", "playerUrls": [{"type": "tiny", "url": "https://vd.example.org/tiny"}, {"type": "full_hd", "url": "https://vd.example.org/fhd.mp4?a=b"}, {"type": "ultra_hd", "url": ""}, {"type": "low", "url": "https://vd.example.org/low"}, {"type": "hls", "url": "https://vd.example.org/hls"}], "title": "V", "type": "ok_video", "url": "https://vd.example.org/fhd.mp4?a=b"}, "filename": "fhd", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://vd.example.org/m.mp4", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 2, "extension": "mp4", "file": {"_fallback": [], "id": "v3", "playerUrls": [{"type": "medium", "url": "https://vd.example.org/m.mp4"}], "title": "V", "type": "ok_video", "url": "https://vd.example.org/m.mp4"}, "filename": "m", "num": 2, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "error": ["KeyError", "'extra'"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 0, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "error": ["KeyError", "'data'"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "error": ["AuthenticationError", "Invalid API access token"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "boosty", "Waiting for 10 minutes until 12:10:00 (rate limit)"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "error": ["AbortExtraction", "API request failed"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "error": ["AbortExtraction", "API request failed"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "boosty", "'502 Bad Gateway' for 'https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true'"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "error": ["AbortExtraction", "API request failed"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "error": ["KeyError", "'owner'"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Authorization": "Bearer tok123", "Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i1", {"_http_headers": {"Authorization": "Bearer tok123", "Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"id": "i1", "type": "image", "url": "https://images.example.org/image/i1", "width": 5}, "filename": "i1", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer tok123", "cookie": "auth=%7B%22accessToken%22%3A%22tok123%22%2C%22refreshToken%22%3A%22r%22%2C%22expiresAt%22%3A1999999999999%2C%22isEmptyUser%22%3A%220%22%7D; other=1", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "boosty", "'auth' cookie tokens expired"]
+ ],
+ "messages": [
+  ["directory", {"_http_headers": {"Authorization": "Bearer tok123", "Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i1", {"_http_headers": {"Authorization": "Bearer tok123", "Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"id": "i1", "type": "image", "url": "https://images.example.org/image/i1", "width": 5}, "filename": "i1", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer tok123", "cookie": "auth=%7B%22accessToken%22%3A%22tok123%22%2C%22refreshToken%22%3A%22r%22%2C%22expiresAt%22%3A1500000000000%2C%22isEmptyUser%22%3A%220%22%7D; other=1", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Authorization": "Bearer tok123", "Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i1", {"_http_headers": {"Authorization": "Bearer tok123", "Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"id": "i1", "type": "image", "url": "https://images.example.org/image/i1", "width": 5}, "filename": "i1", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer tok123", "cookie": "auth=%7B%22accessToken%22%3A%22tok123%22%2C%22refreshToken%22%3A%22r%22%2C%22isEmptyUser%22%3A%220%22%7D; other=1", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i1", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"id": "i1", "type": "image", "url": "https://images.example.org/image/i1", "width": 5}, "filename": "i1", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cookie": "auth=%7B%22x%22%3A1%7D; other=1", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyUserExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i1", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"id": "i1", "type": "image", "url": "https://images.example.org/image/i1", "width": 5}, "filename": "i1", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cookie": "auth=; other=1", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/?limit=5&comments_limit=2&reply_limit=1&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyMediaExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "media"],
+ "filename": "{post[id]}_{num}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "boosty", "Not allowed to access post p2"]
+ ],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 2, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["url", "https://images.example.org/image/i1", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 2, "extension": "", "file": {"id": "i1", "type": "image", "url": "https://images.example.org/image/i1", "width": 5}, "filename": "i1", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["url", "https://images.example.org/image/i2", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 2, "extension": "", "file": {"id": "i2", "type": "image", "url": "https://images.example.org/image/i2", "width": 5}, "filename": "i2", "num": 2, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p3", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["url", "https://vd.example.org/m.mp4", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "extension": "mp4", "file": {"_fallback": [], "id": "v3", "playerUrls": [{"type": "medium", "url": "https://vd.example.org/m.mp4"}], "title": "V", "type": "ok_video", "url": "https://vd.example.org/m.mp4"}, "filename": "m", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p3", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}]
+ ],
+ "order": [2, 2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/media_album/?type=image&limit=15&limit_by=media&only_allowed=true&is_only_allowed=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/media_album/?type=image&limit=15&limit_by=media&offset=5&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "media"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyMediaExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "media"],
+ "filename": "{post[id]}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/media_album/?type=all&limit=15&limit_by=media&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "media"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyMediaExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "media"],
+ "error": ["KeyError", "'media'"],
+ "filename": "{post[id]}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/media_album/?type=all&limit=15&limit_by=media&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "media"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyFeedExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i1", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"id": "i1", "type": "image", "url": "https://images.example.org/image/i1", "width": 5}, "filename": "i1", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p2", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i2", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"id": "i2", "type": "image", "url": "https://images.example.org/image/i2", "width": 5}, "filename": "i2", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p2", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/feed/post/?limit=5&comments_limit=2&only_allowed=true&is_only_allowed=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/feed/post/?limit=5&offset=7&comments_limit=2&only_allowed=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "feed"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyFeedExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/feed/post/?limit=5&comments_limit=2&only_allowed=true&only_bought=true&is_only_allowed=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "feed"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyFeedExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/feed/post/?limit=5&comments_limit=2&only_allowed=false&only_bought=x"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "feed"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyPostExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}],
+  ["url", "https://images.example.org/image/i1", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"id": "i1", "type": "image", "url": "https://images.example.org/image/i1", "width": 5}, "filename": "i1", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "inner", "id": 1, "name": "I"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/01234567-89ab-cdef-0123-456789abcd"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyPostExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["url", "https://images.example.org/image/i1", {"_http_headers": {"Origin": "https://www.boosty.to"}, "count": 1, "extension": "", "file": {"id": "i1", "type": "image", "url": "https://images.example.org/image/i1", "width": 5}, "filename": "i1", "num": 1, "post": {"content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "hasAccess": true, "id": "p1", "int_id": 7, "links": [], "signedQuery": "", "title": "T é"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/01234567-89ab-cdef-0123-456789abcd"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyPostExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "boosty", "Not allowed to access post p1"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/blog/user1/post/01234567-89ab-cdef-0123-456789abcd"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyFollowingExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.boosty.to/u1", {"_extractor": "BoostyUserExtractor", "blog": {"blogUrl": "u1", "title": "é"}, "id": 1, "name": "L"}],
+  ["queue", "https://www.boosty.to/u2", {"_extractor": "BoostyUserExtractor", "blog": {"blogUrl": "u2", "title": "é"}, "id": 2, "name": "L"}],
+  ["queue", "https://www.boosty.to/u3", {"_extractor": "BoostyUserExtractor", "blog": {"blogUrl": "u3", "title": "é"}, "id": 3, "name": "L"}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/user/subscriptions?limit=30&with_follow=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/user/subscriptions?limit=30&with_follow=true&offset=30"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyFollowingExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "{post[date]:%Y-%m-%d} {post[int_id]}"],
+ "error": ["KeyError", "'total'"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/user/subscriptions?limit=30&with_follow=true"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyDirectMessagesExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "Direct Messages"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "post": {"authorId": 3, "content": ["hi"], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 51, "links": [], "signedQuery": "?sq=1"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["url", "https://images.example.org/image/i51?sq=1", {"count": 2, "extension": "", "file": {"id": "i51", "type": "image", "url": "https://images.example.org/image/i51?sq=1", "width": 5}, "filename": "i51", "num": 1, "post": {"authorId": 3, "content": ["hi"], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 51, "links": [], "signedQuery": "?sq=1"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["url", "https://images.example.org/image/i52?a=1&sq=1", {"count": 2, "extension": "", "file": {"id": "i52", "type": "image", "url": "https://images.example.org/image/i52?a=1&sq=1", "width": 5}, "filename": "i52", "num": 2, "post": {"authorId": 3, "content": ["hi"], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 51, "links": [], "signedQuery": "?sq=1"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["directory", {"count": 1, "post": {"authorId": 3, "content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 50, "links": [], "signedQuery": "?sq=1"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["url", "https://images.example.org/image/i50?sq=1", {"count": 1, "extension": "", "file": {"id": "i50", "type": "image", "url": "https://images.example.org/image/i50?sq=1", "width": 5}, "filename": "i50", "num": 1, "post": {"authorId": 3, "content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 50, "links": [], "signedQuery": "?sq=1"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["directory", {"count": 1, "post": {"authorId": 3, "content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 49, "links": [], "signedQuery": "?sq=1"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["url", "https://images.example.org/image/i49?sq=1", {"count": 1, "extension": "", "file": {"id": "i49", "type": "image", "url": "https://images.example.org/image/i49?sq=1", "width": 5}, "filename": "i49", "num": 1, "post": {"authorId": 3, "content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 49, "links": [], "signedQuery": "?sq=1"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["directory", {"count": 0, "post": {"authorId": 3, "content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 48, "links": [], "signedQuery": "?sq=1"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["directory", {"count": 1, "post": {"authorId": 3, "content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 47, "links": [], "signedQuery": "?sq=1"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}],
+  ["url", "https://images.example.org/image/i47?sq=1", {"count": 1, "extension": "", "file": {"id": "i47", "type": "image", "url": "https://images.example.org/image/i47?sq=1", "width": 5}, "filename": "i47", "num": 1, "post": {"authorId": 3, "content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 47, "links": [], "signedQuery": "?sq=1"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}]
+ ],
+ "order": [2, 2, 2, 2, 2, 3, 3, 3, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/dialog/12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/blog/user1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/dialog/12/message/?limit=300&reverse=true&offset=50"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/dialog/12/message/?limit=300&reverse=true&offset=48"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "direct-messages"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyDirectMessagesExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "Direct Messages"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"authorId": 3, "content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 50, "links": [], "signedQuery": null}, "user": null}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/dialog/12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/dialog/12/message/?limit=300&reverse=true&offset=50"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "direct-messages"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyDirectMessagesExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "Direct Messages"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"authorId": 3, "content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 50, "links": [], "signedQuery": "?sq=1"}, "user": null}],
+  ["directory", {"count": 1, "post": {"authorId": 3, "content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 1, "isMigrated": true, "links": [], "signedQuery": "?sq=1"}, "user": null}],
+  ["url", "https://images.example.org/image/i1?sq=1&is_migrated=true", {"count": 1, "extension": "", "file": {"id": "i1", "type": "image", "url": "https://images.example.org/image/i1?sq=1&is_migrated=true", "width": 5}, "filename": "i1", "num": 1, "post": {"authorId": 3, "content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 1, "isMigrated": true, "links": [], "signedQuery": "?sq=1"}, "user": null}]
+ ],
+ "order": [2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/dialog/12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/blog/user1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/dialog/12/message/?limit=300&reverse=true&offset=50"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "direct-messages"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyDirectMessagesExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "Direct Messages"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"authorId": 3, "content": [], "createdAt": 1711027834, "date": {"$date": "2024-03-21T13:30:34"}, "dialogId": 12, "id": 50, "links": [], "signedQuery": "?sq=1"}, "user": {"blogUrl": "user1", "id": 17, "owner": {"id": 17, "name": "é"}, "title": "U"}}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/dialog/12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/blog/user1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.boosty.to/v1/dialog/12/message/?limit=300&reverse=true&offset=50"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "direct-messages"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyDirectMessagesExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "Direct Messages"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/dialog/12"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "direct-messages"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyDirectMessagesExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "Direct Messages"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/dialog/12"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "direct-messages"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "boosty",
+ "class": "BoostyDirectMessagesExtractor",
+ "directory": ["{category}", "{user[blogUrl]} ({user[id]})", "Direct Messages"],
+ "error": ["AbortExtraction", "API request failed"],
+ "filename": "{num:>02} {file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.boosty.to", "referer": "https://www.boosty.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.boosty.to/v1/dialog/12"}
+ ],
+ "root": "https://www.boosty.to",
+ "status": 0,
+ "subcategory": "direct-messages"
+}]

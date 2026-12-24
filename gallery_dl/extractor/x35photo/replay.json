@@ -1,0 +1,100 @@
+{
+ "cases": [
+  {
+   "url": "https://en.35photo.pro/somebody/",
+   "responses": [
+    {"url": "https://35photo.pro/somebody/", "text": "<link href=\"/user_77.xml\">"},
+    {"url": "https://35photo.pro/show_block.php*", "json": {"data": "<a href=\"https://35photo.pro/photo_101/\">x</a>\n<a href=\"https://35photo.pro/photo_99/\">x</a>\n<a href=\"https://35photo.pro/photo_1000/\">x</a>\n<a href=\"https://35photo.pro/photo_101/\">x</a>\n", "lastId": 99}},
+    {"url": "https://35photo.pro/show_block.php*", "json": {"data": "<a href=\"https://35photo.pro/photo_98/\">x</a>\n", "lastId": "98"}},
+    {"url": "https://35photo.pro/show_block.php*", "json": {"data": "", "lastId": 0}},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=1000", "json": {"data": {"1000": {"src": "https://m1.35photo.pro/photos_main/10/1000.jpg", "photo_id": 1000, "photo_name": "Name 1000", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body"}}}},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=101", "json": {"data": {"101": {"src": "https://m1.35photo.pro/photos_main/1/101.jpg", "photo_id": 101, "photo_name": "Name 101", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body", "series": [{"id": "901", "src": "https://m1.35photo.pro/photos_series/9/901.jpg", "title": "One"}, {"id": 902, "src": "https://m1.35photo.pro/photos_series/9/902.png?x=1", "title": null}, {"id": null, "src": "https://m1.35photo.pro/photos_series/9/903.jpg", "title": ""}]}}}},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=99", "json": {"data": {"99": {"src": "https://m1.35photo.pro/photos_main/0/99.jpg", "photo_id": 99, "photo_name": "", "photo_desc": "Some <b>text</b>", "tags": null, "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body"}}}},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=98", "json": {"data": {"98": {"src": "https://m1.35photo.pro/photos_main/0/98.jpg", "photo_id": 98, "photo_name": "Name 98", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body", "series": []}}}}
+   ]
+  },
+  {
+   "url": "https://35photo.pro/nobody",
+   "responses": [
+    {"url": "https://35photo.pro/nobody/", "text": "<html></html>"},
+    {"url": "https://35photo.pro/show_block.php*", "json": {"data": null, "lastId": null}}
+   ]
+  },
+  {
+   "url": "https://35photo.pro/broken",
+   "responses": [
+    {"url": "https://35photo.pro/broken/", "text": "/user_abc.xml"},
+    {"url": "https://35photo.pro/show_block.php*", "json": {"data": "<a href=\"https://35photo.pro/photo_5/\">x</a>\n"}},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=5", "json": {"data": {"5": {"src": "https://m1.35photo.pro/photos_main/0/5.jpg", "photo_id": 5, "photo_name": "Name 5", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body"}}}}
+   ]
+  },
+  {
+   "url": "https://35photo.pro/tags/Land%20Sc%C3%84pe/",
+   "responses": [
+    {"url": "https://35photo.pro/tags/Land%20Sc%C3%84pe/list_1/", "text": "<a href=\"https://35photo.pro/photo_5/\">x</a>\n<a href=\"https://35photo.pro/photo_5/\">x</a>\n<a href=\"https://35photo.pro/photo_6/\">x</a>\n<a href=\"https://35photo.pro/photo_5/\">x</a>\n"},
+    {"url": "https://35photo.pro/tags/Land%20Sc%C3%84pe/list_2/", "text": "<a href=\"https://35photo.pro/photo_7/\">x</a>\n"},
+    {"url": "https://35photo.pro/tags/Land%20Sc%C3%84pe/list_3/", "text": "<html></html>"},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=5", "json": {"data": {"5": {"src": "https://m1.35photo.pro/photos_main/0/5.jpg", "photo_id": 5, "photo_name": "Name 5", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body"}}}},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=6", "json": {"data": {"6": {"src": "https://m1.35photo.pro/photos_main/0/6.jpg", "photo_id": 6, "photo_name": "Name 6", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body"}}}},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=7", "json": {"data": {"7": {"src": "https://m1.35photo.pro/photos_main/0/7.jpg", "photo_id": 7, "photo_name": "Name 7", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body"}}}}
+   ]
+  },
+  {
+   "url": "https://35photo.pro/genre_109/",
+   "responses": [
+    {"url": "https://35photo.pro/genre_109/", "text": "<title>Photo genre - Some Genre. More</title>\n<div class=\"photo\" a=\"/photo_12/\" b=\"/photo_9/\" c=\"/photo_100/\">\n/photo_200/\n"},
+    {"url": "https://35photo.pro/show_block.php*", "json": {"data": "<a href=\"https://35photo.pro/photo_8/\">x</a>\n<a href=\"https://35photo.pro/photo_7/\">x</a>\n", "lastId": "7"}},
+    {"url": "https://35photo.pro/show_block.php*", "json": {"data": "", "lastId": ""}},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=100", "json": {"data": {"100": {"src": "https://m1.35photo.pro/photos_main/1/100.jpg", "photo_id": 100, "photo_name": "Name 100", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body"}}}},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=12", "json": {"data": {"12": {"src": "https://m1.35photo.pro/photos_main/0/12.jpg", "photo_id": 12, "photo_name": "Name 12", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body"}}}},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=9", "json": {"data": {"9": {"src": "https://m1.35photo.pro/photos_main/0/9.jpg", "photo_id": 9, "photo_name": "Name 9", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body"}}}},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=8", "json": {"data": {"8": {"src": "https://m1.35photo.pro/photos_main/0/8.jpg", "photo_id": 8, "photo_name": "Name 8", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body"}}}},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=7", "json": {"data": {"7": {"src": "https://m1.35photo.pro/photos_main/0/7.jpg", "photo_id": 7, "photo_name": "Name 7", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body"}}}}
+   ]
+  },
+  {
+   "url": "https://35photo.pro/genre_109/new/",
+   "responses": [
+    {"url": "https://35photo.pro/genre_109/new/", "text": " genre - New. <a class=\"photo\" /photo_12/>\n"},
+    {"url": "https://35photo.pro/show_block.php*", "json": {"data": "", "lastId": false}},
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=12", "json": {"data": {"12": {"src": "https://m1.35photo.pro/photos_main/0/12.jpg", "photo_id": 12, "photo_name": "Name 12", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body"}}}}
+   ]
+  },
+  {
+   "url": "https://35photo.pro/genre_110",
+   "responses": [
+    {"url": "https://35photo.pro/genre_110/", "text": "<html></html>"}
+   ]
+  },
+  {
+   "url": "https://ru.35photo.pro/photo_753340/",
+   "responses": [
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=753340", "json": {"data": {"753340": {"src": "https://m1.35photo.pro/photos_main/7533/753340.jpg", "photo_id": 753340, "photo_name": "Name 753340", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body"}}}}
+   ]
+  },
+  {
+   "url": "https://35photo.pro/photo_753341/",
+   "responses": [
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=753341", "json": {"data": {"753341": {"src": "https://m1.35photo.pro/photos_main/7533/753341.jpg", "photo_id": 753341, "photo_name": "Name 753341", "photo_desc": "Some <b>text</b>", "tags": ["x", "y"], "photo_see": 10, "photo_fav": 2, "photo_rating": 55, "photo_type": 0, "timeAdd": "15 авг, 2014", "user_login": "somebody", "user_id": 77, "user_name": "Some Body", "series": [{"id": "901", "src": "https://m1.35photo.pro/photos_series/9/901.jpg", "title": "One"}, {"id": 902, "src": "https://m1.35photo.pro/photos_series/9/902.png?x=1", "title": null}, {"id": null, "src": "https://m1.35photo.pro/photos_series/9/903.jpg", "title": ""}]}}}}
+   ]
+  },
+  {
+   "url": "https://35photo.pro/photo_753342/",
+   "responses": [
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=753342", "json": {"data": []}}
+   ]
+  },
+  {
+   "url": "https://35photo.pro/photo_753343/",
+   "responses": [
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=753343", "json": {"data": {}}}
+   ]
+  },
+  {
+   "url": "https://35photo.pro/photo_753344/",
+   "responses": [
+    {"url": "https://api.35photo.pro/?method=photo.getData&photoId=753344", "json": {"data": {"753344": {"src": "https://m1.35photo.pro/1.jpg", "photo_id": 1}}}}
+   ]
+  }
+ ]
+}

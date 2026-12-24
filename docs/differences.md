@@ -39,6 +39,14 @@ has no equivalent. Everything else is meant to be the same; where it is not, tha
   after the message, not in the middle of the statement that logs it.
 - Ctrl+C ends what waits or downloads within a tenth of a second. The second one ends the program at once.
 
+## Downloaders
+
+- A `chunk-size` of `null`, 0 or less reads pieces of 32768 bytes.
+- When a connection breaks, everything that has arrived is kept, and the download goes on from there. `requests`
+  loses the bytes of the last, incomplete chunk.
+- With `http-metadata`, an invalid `Last-Modified` header is ignored; gallery-dl ends with a `TypeError`.
+- The extensions for MIME types are those of Python 3.10.
+
 ## Extractors
 
 All of these are about data that sites do not send, or options with a value of the wrong type:

@@ -10,6 +10,7 @@
 // Runner. The functions that call these methods (run_job, dispatch) take the Runner.
 module job
 
+import gallery_dl.actions
 import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor
@@ -57,9 +58,11 @@ mut:
 	metadata_url  string
 	metadata_http string
 	logger_extra  map[string]Value
-	pred_url      util.Predicate = no_predicate
-	pred_post     util.Predicate = no_predicate
-	pred_queue    util.Predicate = no_predicate
+	// what log messages do besides being logged (the option 'actions')
+	actions    ?actions.Actions
+	pred_url   util.Predicate = no_predicate
+	pred_post  util.Predicate = no_predicate
+	pred_queue util.Predicate = no_predicate
 }
 
 fn no_predicate(url string, kwdict Value) !bool {
@@ -86,6 +89,11 @@ fn (mut j Job) setup(site extractor.Site, parent &Job) ! {
 	mut extr := j.site.base()
 	j.extractor = extr
 	j.build_config_path(parent)
+
+	actionspec := extr.config('actions')
+	if actionspec.truthy() {
+		j.actions = actions.parse_logging(actionspec)!
+	}
 
 	path_proxy := value.native(&PathfmtProxy{
 		job: j
@@ -541,6 +549,9 @@ pub fn (j &Job) get_logger(name string) &logging.Logger {
 }
 
 fn (j &Job) wrap_logger(logger &logging.Logger) &logging.Logger {
+	if parsed := j.actions {
+		return actions.adapter(logger, j.logger_extra, parsed, &j.status, j.kwdict)
+	}
 	return logger.adapter(j.logger_extra)
 }
 

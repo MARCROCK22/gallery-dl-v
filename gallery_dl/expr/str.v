@@ -876,7 +876,8 @@ fn put_unit(mut out []u8, n u32, size int, big_endian bool) {
 	}
 }
 
-fn encode(s string, encoding string, errors string) ![]u8 {
+// encode is Python's s.encode(encoding, errors).
+pub fn encode(s string, encoding string, errors string) ![]u8 {
 	name := codec_name(encoding)
 	if name == '' {
 		return new_error('LookupError', 'unknown encoding: ${encoding}')
@@ -1100,7 +1101,8 @@ fn undecodable(errors string, codec string, s string, at int, size int, why stri
 	}
 }
 
-fn decode(s string, encoding string, errors string) !string {
+// decode is Python's s.decode(encoding, errors) of the bytes of a string.
+pub fn decode(s string, encoding string, errors string) !string {
 	name := codec_name(encoding)
 	if name == '' {
 		return new_error('LookupError', 'unknown encoding: ${encoding}')

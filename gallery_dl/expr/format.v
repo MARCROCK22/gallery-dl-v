@@ -648,7 +648,8 @@ fn (mut f Formatting) value(name string) !Value {
 	return x
 }
 
-fn str_format(s string, args []Value, kwargs Value) !string {
+// str_format is Python's s.format(*args, **kwargs).
+pub fn str_format(s string, args []Value, kwargs Value) !string {
 	mut f := Formatting{
 		args:   args
 		kwargs: kwargs
@@ -656,7 +657,8 @@ fn str_format(s string, args []Value, kwargs Value) !string {
 	return f.run(s, 2)!
 }
 
-fn str_format_map(s string, mapping Value) !string {
+// str_format_map is Python's s.format_map(mapping).
+pub fn str_format_map(s string, mapping Value) !string {
 	mut f := Formatting{
 		kwargs: mapping
 		is_map: true

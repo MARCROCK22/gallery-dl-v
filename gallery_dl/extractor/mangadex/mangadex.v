@@ -180,6 +180,17 @@ fn names_of(relationships Value) !Value {
 	return names
 }
 
+// attributes_of has the attribute `key` of those relationships that have attributes.
+fn attributes_of(relationships Value, key string) !Value {
+	values := value.new_list()
+	for rel in relationships.arr() {
+		if rel.has('attributes') {
+			values.push(rel.at('attributes', key)!)
+		}
+	}
+	return values
+}
+
 // localized is the English text of a dict of languages, or the first one.
 fn localized(texts Value) !Value {
 	if !texts.is_dict() {
@@ -222,7 +233,8 @@ fn (mut x Mangadex) transform(chapter Value) !Value {
 		'chapter_minor': v(sep + minor)
 		'chapter_id':    chapter.at('id')!
 		'date':          v(dt.parse_iso(cattributes.at('publishAt')!))
-		'group':         names_of(relationships.get('scanlation_group'))!
+		'group':         attributes_of(relationships.get('scanlation_group'), 'name')!
+		'user':          attributes_of(relationships.get('user'), 'username')!
 		'lang':          lang
 		'count':         cattributes.at('pages')!
 		'_external_url': cattributes.get('externalUrl')

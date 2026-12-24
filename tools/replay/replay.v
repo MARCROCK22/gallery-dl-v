@@ -239,7 +239,8 @@ fn run_case(case Value, shared Value) (Value, string) {
 	cache.clear('ALL')
 	for key, val in case.get('cache').items() {
 		// an extractor.cookie_jar() is the text of a cookies.txt file
-		cache.update('gallery_dl.extractor.' + key, val.get('\$cookies').or_none(val))
+		// in memory only, like record.py
+		cache.update('gallery_dl.extractor.' + key, val.get('\$cookies').or_none(val), mem: true)
 	}
 
 	mut server := &Server{

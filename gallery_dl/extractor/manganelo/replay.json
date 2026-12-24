@@ -54,6 +54,17 @@
   {"url": "https://www.natomanga.com/bookmark", "responses": [
     {"url": "https://www.natomanga.com/bookmark?page=1", "status": 302, "reason": "Found", "headers": {"Location": "/login"}, "text": ""},
     {"url": "https://www.natomanga.com/login", "text": "<html></html>"}
+  ]},
+  {"url": "https://www.natomanga.com/genre/some-genre?type=x", "responses": [
+    {"url": "https://www.natomanga.com/genre/some-genre?page=1", "text": "<div class=\"list-comic-item-wrap\"><a class=\"list-story-item\" href=\"https://www.natomanga.com/manga/m-1\">x</a><h3><a href=\"/no\">y</a></h3></div><div class=\"list-comic-item-wrap x\"><a class=\"list-story-item\" href=\"https://www.natomanga.com/manga/m-2\">x</a><h3><a href=\"/no\">y</a></h3></div><a>Last(3)</a>"},
+    {"url": "https://www.natomanga.com/genre/some-genre?page=2", "text": "<div class=\"list-comic-item-wrap\"><a class=\"list-story-item\" href=\"https://www.natomanga.com/manga/m-3\">x</a><h3><a href=\"/no\">y</a></h3></div>"},
+    {"url": "https://www.natomanga.com/genre/some-genre?page=3", "text": "none"}
+  ]},
+  {"url": "nelomanga.net/genre/other/", "responses": [
+    {"url": "https://www.nelomanga.net/genre/other?page=1", "text": "<div class=\"list-comic-item-wrap\"><a>x</a></div>"}
+  ]},
+  {"url": "https://www.natomanga.com/genre/gone", "responses": [
+    {"url": "https://www.natomanga.com/genre/gone?page=1", "status": 404, "reason": "Not Found", "text": ""}
   ]}
  ]
 }

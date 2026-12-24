@@ -46,7 +46,7 @@ fn (mut x Channel) items() ! {
 
 fn (mut x Channel) metadata(page string) !Value {
 	url := 'https://api.are.na/v2/channels/' + x.group(0)
-	channel := x.request_json(url)!
+	channel := x.request_json(url, headers: map[string]string{})!
 
 	channel.set('date', dt.parse_iso(channel.at('created_at')!))
 	channel.set('date_updated', dt.parse_iso(channel.at('updated_at')!))
@@ -69,7 +69,7 @@ fn (mut x Channel) images(page string, emit Emit) ! {
 	})
 
 	for {
-		data := x.request_json(api, params: params)!
+		data := x.request_json(api, params: params, headers: map[string]string{})!
 
 		contents := data.get('contents')
 		if !contents.truthy() {

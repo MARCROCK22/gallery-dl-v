@@ -111,6 +111,10 @@ pub fn (mut x Extractor) base_request(url string, a RequestArgs) !&http.Response
 			mut headers := a.headers.headers()
 			headers.set('Content-Type', 'application/json')
 			options.headers = headers
+			if a.headers is Value && a.headers.truthy() {
+				// upstream changes the dict itself
+				a.headers.set('Content-Type', 'application/json')
+			}
 		}
 	}
 
@@ -275,7 +279,11 @@ pub fn (mut x Extractor) request_json(url string, a RequestArgs) !Value {
 			}
 		}
 	}
-	mut response := x.request(url, RequestArgs{ ...a, headers: headers })!
+	mut passed := http.HeaderMap(headers)
+	if a.headers is Value && a.headers.is_dict() {
+		passed = a.headers
+	}
+	mut response := x.request(url, RequestArgs{ ...a, headers: passed })!
 	return util.json_loads(response.text()) or {
 		x.invalid_data(mut response, a, err)!
 		return new_dict()

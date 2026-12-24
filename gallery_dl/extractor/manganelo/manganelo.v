@@ -77,7 +77,9 @@ pub const classes = [
 		subcategory: 'genre'
 		pattern:     '/genre/([^/?#]+)'
 		example:     'https://www.mangakakalot.gg/genre/GENRE'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &ManganeloGenre{}
+		}
 	},
 	Class{
 		...site
@@ -194,6 +196,37 @@ fn (mut x ManganeloManga) chapters(page string) ![]Value {
 		})))
 	}
 	return results
+}
+
+struct ManganeloGenre {
+	extractor.Extractor
+}
+
+fn (mut x ManganeloGenre) items() ! {
+	data := value.dict({
+		'_extractor': v('ManganeloMangaExtractor')
+	})
+
+	url := '${x.root}/genre/${x.group(-1)}'
+	params := value.dict({
+		'page': v(1)
+	})
+
+	mut page := x.request(url, params: params)!.text()
+	last := text.parse_int(text.extr(page, '>Last(', ')'))
+
+	for {
+		for manga in text.extract_iter(page, 'class="list-comic-item-wrap', '</a>') {
+			x.yield_queue(text.extr(manga, ' href="', '"'), data)!
+		}
+
+		num := params.at('page')!.int()
+		if num >= last {
+			break
+		}
+		params.set('page', num + 1)
+		page = x.request(url, params: params)!.text()
+	}
 }
 
 struct ManganeloBookmark {

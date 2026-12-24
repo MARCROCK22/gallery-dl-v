@@ -18,8 +18,8 @@
  ],
  "order": [1, 1, 1, 1, 1, 2, 2],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://piczel.tv/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://piczel.tv/api/users/nick/gallery?page=1"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://piczel.tv/api/users/nick/gallery?page=2"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://piczel.tv", "referer": "https://piczel.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.piczel.tv/users/nick/gallery/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.piczel.tv/users/nick/gallery/2"}
  ],
  "root": "https://piczel.tv",
  "status": 0,
@@ -40,7 +40,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://piczel.tv/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://piczel.tv/api/gallery/folder/7?page=1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://piczel.tv", "referer": "https://piczel.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.piczel.tv/gallery/folder/7/page/1"}
  ],
  "root": "https://piczel.tv",
  "status": 0,
@@ -61,7 +61,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://piczel.tv/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://piczel.tv/api/gallery/5"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://piczel.tv", "referer": "https://piczel.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.piczel.tv/gallery/5"}
  ],
  "root": "https://piczel.tv",
  "status": 0,
@@ -80,7 +80,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://piczel.tv/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://piczel.tv/api/gallery/6"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://piczel.tv", "referer": "https://piczel.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.piczel.tv/gallery/6"}
  ],
  "root": "https://piczel.tv",
  "status": 0,
@@ -92,16 +92,71 @@
  "category": "piczel",
  "class": "PiczelImageExtractor",
  "directory": ["{category}", "{user[username]}"],
- "error": ["HttpError", "'404 Not Found' for 'https://piczel.tv/api/gallery/7'"],
+ "error": ["HttpError", "'404 Not Found' for 'https://api.piczel.tv/gallery/7'"],
  "filename": "{category}_{id}_{title}_{num:>02}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://piczel.tv/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://piczel.tv/api/gallery/7"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://piczel.tv", "referer": "https://piczel.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.piczel.tv/gallery/7"}
  ],
  "root": "https://piczel.tv",
  "status": 4,
  "subcategory": "image"
+},
+{
+ "archive": "f{folder[id]}_{id}_{num}",
+ "basecategory": "",
+ "category": "piczel",
+ "class": "PiczelFolderExtractor",
+ "directory": ["{category}", "{user[username]}", "{folder[name]}"],
+ "filename": "{category}_{id}_{title}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://piczel.tv", "referer": "https://piczel.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.piczel.tv/gallery/folder/8/page/1"}
+ ],
+ "root": "https://piczel.tv",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "piczel",
+ "class": "PiczelUserExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{category}_{id}_{title}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://piczel.tv", "referer": "https://piczel.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.piczel.tv/users/other/gallery/1"}
+ ],
+ "root": "https://piczel.tv",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "piczel",
+ "class": "PiczelUserExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "error": ["KeyError", "'data'"],
+ "filename": "{category}_{id}_{title}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://piczel.tv", "referer": "https://piczel.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.piczel.tv/users/gone/gallery/1"}
+ ],
+ "root": "https://piczel.tv",
+ "status": 0,
+ "subcategory": "user"
 }]

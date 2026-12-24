@@ -114,6 +114,12 @@ fn (mut x DankefuerslesenChapter) metadata(page string) !Value {
 		'date':          v(dt.parse_ts(data.at('release_date', group_id)!))
 		'lang':          util.none_
 		'language':      util.none_
+		'_http_headers': v({
+			'Sec-Fetch-Dest': 'document'
+			'Sec-Fetch-Mode': 'navigate'
+			'Sec-Fetch-Site': 'none'
+			'Sec-Fetch-User': '?1'
+		})
 	})
 }
 

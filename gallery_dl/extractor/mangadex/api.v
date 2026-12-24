@@ -6,9 +6,9 @@
 
 module mangadex
 
-import gallery_dl.cache
 import gallery_dl.exception
 import gallery_dl.extractor { Extractor }
+import gallery_dl.http
 import gallery_dl.text
 import gallery_dl.util
 import gallery_dl.value { Emit, Value, v }
@@ -62,7 +62,7 @@ fn (mut a MangadexAPI) author(uuid string, manga bool) !Value {
 
 fn (mut a MangadexAPI) chapter(uuid string) !Value {
 	params := value.dict({
-		'includes[]': v(['scanlation_group'])
+		'includes[]': v(['scanlation_group', 'user'])
 	})
 	return a.call('/chapter/' + uuid, params, false)!.at('data')!
 }
@@ -123,23 +123,17 @@ fn (a &MangadexAPI) order() string {
 	return if a.x.config('chapter-reverse').truthy() { 'desc' } else { 'asc' }
 }
 
-// cache is what upstream's authenticate() calls, but only extractors have it, and not MangadexAPI: every
-// login ends with this error. With `a.x.cache` instead, it would work.
-fn (a &MangadexAPI) cache(key string, func fn () !Value, args cache.MemoArgs) !Value {
-	return value.new_error('AttributeError', "'MangadexAPI' object has no attribute 'cache'")
-}
-
 fn (mut a MangadexAPI) authenticate() ! {
 	if a.username == '' {
 		return
 	}
 	username := a.username
 	a.headers_auth['Authorization'] = if a.client_id.truthy() {
-		a.cache('mangadex._authenticate_impl_client-${username}', fn [mut a] () !Value {
+		a.x.cache('mangadex._authenticate_impl_client-${username}', fn [mut a] () !Value {
 			return v(a.authenticate_impl_client()!)
 		}, exp: 900, mem: false)!.str()
 	} else {
-		a.cache('mangadex._authenticate_impl_legacy-${username}', fn [mut a] () !Value {
+		a.x.cache('mangadex._authenticate_impl_legacy-${username}', fn [mut a] () !Value {
 			return v(a.authenticate_impl_legacy()!)
 		}, exp: 900, mem: false)!.str()
 	}
@@ -176,11 +170,20 @@ fn (mut a MangadexAPI) authenticate_impl_client() !string {
 
 	a.x.log.debug("Using client-id '${value.slice(a.client_id.str(), 0, 24)}…'")
 	url := 'https://auth.mangadex.org/realms/mangadex/protocol/openid-connect/token'
-	data = a.x.request_json(url, method: 'POST', data: data, fatal: .none_)!
 
+	response := a.x.request(url, method: 'POST', data: data, fatal: .none_)!
+
+	data = response.json() or { value.none_ }
 	access_token := data.at('access_token') or {
-		description := data.get('error_description')
-		return exception.authentication(if description.truthy() { description.str() } else { '' })
+		check_challenge(response)!
+		if data.truthy() {
+			message := data.get('error_description').or_(data.get('error'))
+			if message.truthy() {
+				return exception.authentication(message.str())
+			}
+		}
+		a.x.log.debug('Server response:\n${response.text()}')
+		return exception.abort('Unexpected server response')
 	}
 
 	if refresh_token != data.get('refresh_token') {
@@ -223,6 +226,12 @@ fn (mut a MangadexAPI) authenticate_impl_legacy() !string {
 	return 'Bearer ' + data.at('token', 'session')!.str()
 }
 
+fn check_challenge(response &http.Response) ! {
+	if response.history.len > 0 && response.url.contains('/edge/challenge') {
+		return exception.challenge('POWBlock challenge', response.history[0])
+	}
+}
+
 fn (mut a MangadexAPI) call(endpoint string, params Value, auth bool) !Value {
 	url := a.root + endpoint
 
@@ -233,6 +242,7 @@ fn (mut a MangadexAPI) call(endpoint string, params Value, auth bool) !Value {
 		headers := if auth { a.headers_auth.clone() } else { map[string]string{} }
 		response := a.x.request(url, params: params, headers: headers, fatal: .none_)!
 
+		check_challenge(response)!
 		if response.status < 400 {
 			return response.json()!
 		}
@@ -265,7 +275,7 @@ fn (mut a MangadexAPI) pagination_chapters(endpoint string, query Value, auth bo
 	params := if query.is_none() { value.new_dict() } else { query }
 
 	params.set('translatedLanguage[]', a.languages())
-	params.set('includes[]', ['scanlation_group'])
+	params.set('includes[]', ['scanlation_group', 'user'])
 
 	a.pagination(endpoint, params, auth, emit)!
 }

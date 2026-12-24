@@ -1,5 +1,5 @@
 // Copyright 2020 Leonardo Taccari
-// Copyright 2021-2025 Mike Fährmann
+// Copyright 2021-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -8,14 +8,13 @@
 // Extractors for https://www.webtoons.com/
 module webtoons
 
-import gallery_dl.aes
+import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor { Class, RequestArgs, Site }
 import gallery_dl.http
-import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.util
-import gallery_dl.value { Emit, Value, v }
+import gallery_dl.value { DateTime, Emit, Value, v }
 
 const base_pattern = r'(?:https?://)?(?:www\.)?webtoons\.com'
 
@@ -172,7 +171,7 @@ fn (x &WebtoonsEpisode) quality_types() Value {
 	if !quality.truthy() {
 		return value.none_
 	}
-	if quality.is_str() || quality.is_int() || quality.is_bool() {
+	if quality.is_str() || (quality.is_int() && !quality.is_bool()) {
 		type_ := if quality.is_str() { quality.s } else { 'q${quality}' }
 		return v({
 			'jpg':  type_
@@ -234,13 +233,8 @@ fn (mut x WebtoonsEpisode) asset_bgm(bgm_list Value, emit Emit) ! {
 		'acceptCodecs': 'AAC,MP3'
 	})
 	headers := {
-		'Accept':         'application/json'
-		'Content-Type':   'application/json'
-		'Origin':         x.root
-		'Referer':        x.root + '/'
-		'Sec-Fetch-Dest': 'empty'
-		'Sec-Fetch-Mode': 'cors'
-		'Sec-Fetch-Site': 'cross-site'
+		'Accept':       'application/json'
+		'Content-Type': 'application/json'
 	}
 
 	mut ext, mut remux := 'mp4', v(false)
@@ -253,7 +247,7 @@ fn (mut x WebtoonsEpisode) asset_bgm(bgm_list Value, emit Emit) ! {
 		url := 'https://apis.naver.com/audiocweb/audiocplayogwweb/play/audio/${bgm.at('audioId')!}/hls/token'
 		data := x.request_json(url, params: params, headers: headers, interval: false)!
 		token := data.at('result', 'playToken')!.to_str()!
-		info := util.json_loads(text.decode_utf8(aes.a2b_base64(token)!)!)!
+		info := util.json_loads(util.b64decode(token)!)!
 		audio := info.at('audioInfo')!
 		play := bgm.get_or('playImageUrl', '').as_str('rfind')!
 		stop := bgm.get_or('stopImageUrl', '').as_str('rfind')!
@@ -293,7 +287,7 @@ fn (mut x WebtoonsComic) init() ! {
 fn (mut x WebtoonsComic) items() ! {
 	kw := x.kwdict
 	mut base := x.group(0)
-	kw.set('lang', x.group(1))
+	lang := x.group(1)
 	kw.set('genre', x.group(2))
 	kw.set('comic', x.group(3))
 	query := text.parse_query(x.group(4))
@@ -301,6 +295,7 @@ fn (mut x WebtoonsComic) items() ! {
 	mut page_no := text.parse_int(query.get('page'), 1)
 	kw.set('title_no', title_no)
 	kw.set('page', page_no)
+	kw.set('lang', lang)
 
 	mut path := '/${base}/list?title_no=${title_no}&page=${page_no}'
 	response := x.request(x.root + path)!
@@ -322,9 +317,11 @@ fn (mut x WebtoonsComic) items() ! {
 		'_extractor': v('WebtoonsEpisodeExtractor')
 	})
 	for {
-		for url in x.get_episode_urls(page) {
+		for episode in extract_episodes(page) {
+			url := episode[0]
 			params := text.parse_query(url.all_after_last('?'))
 			data.set('episode_no', text.parse_int(params.get('episode_no')))
+			data.set('date', parse_date(episode[1], lang))
 			x.yield_queue(url, data)!
 		}
 
@@ -338,11 +335,13 @@ fn (mut x WebtoonsComic) items() ! {
 	}
 }
 
-// get_episode_urls extracts and returns all episode urls in 'page'
-fn (x &WebtoonsComic) get_episode_urls(page string) []string {
+// extract_episodes extracts and returns all episode urls and dates in 'page'
+fn extract_episodes(page string) [][]string {
 	list := text.extr(page, 'id="_listUl"', '</ul>')
-	episode := extractor.class_named('WebtoonsEpisodeExtractor') or { return [] }
-	return re.re(episode.pattern).finditer(list).map(it.group(0))
+	return text.extract_iter(list, ' class="_episodeItem', '</li>').map([
+		text.extr(it, ' href="', '"'),
+		text.extr(it, ' class="date">', '<'),
+	])
 }
 
 fn (x &WebtoonsComic) asset_banner(page string) !Value {
@@ -403,4 +402,56 @@ fn (mut x WebtoonsArtist) comics() !Value {
 
 fn url_(url string) string {
 	return url.replace('://webtoon-phinf.', '://swebtoon-phinf.')
+}
+
+// parse_date parses a locale-dependent date string from the episode list
+fn parse_date(date_string string, lang string) DateTime {
+	return parse_date_of(text.strip(date_string), lang) or { dt.none_ }
+}
+
+fn parse_date_of(date_string string, lang string) !DateTime {
+	if lang == 'en' {
+		return dt.parse(date_string, '%b %d, %Y')
+	}
+	if lang == 'de' {
+		return dt.parse(date_string, '%d.%m.%Y')
+	}
+	if lang == 'id' {
+		return dt.parse(date_string, '%d %b %Y')
+	}
+	if lang == 'zh-hant' {
+		parts :=
+			text.split_ws(date_string.replace('年', ' ').replace('月', ' ').replace('日', ''))
+		if parts.len != 3 {
+			return error('not a date')
+		}
+		return date_of(parts[0], parts[1], parts[2])!
+	}
+
+	months := match lang {
+		'fr' {
+			['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov',
+				'déc']
+		}
+		'es' {
+			['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic']
+		}
+		'th' {
+			['มค', 'กพ', 'มีค', 'เมย', 'พค', 'มิย', 'กค', 'สค',
+				'กย', 'ตค', 'พย', 'ธค']
+		}
+		else {
+			return dt.none_
+		}
+	}
+	parts := text.split_ws(date_string.replace('.', ''))
+	if parts.len != 3 {
+		return error('not a date')
+	}
+	month := months.index(text.lower(parts[1])) + 1
+	return date_of(parts[2], month.str(), parts[0])!
+}
+
+fn date_of(year string, month string, day string) !DateTime {
+	return dt.datetime(int(v(year).to_int()!.int()), int(v(month).to_int()!.int()), int(v(day).to_int()!.int()))!
 }

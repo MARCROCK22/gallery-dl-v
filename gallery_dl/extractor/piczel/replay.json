@@ -2,24 +2,36 @@
  "cases": [
   {"url": "https://www.piczel.tv/gallery/nick/",
    "responses": [
-    {"url": "https://piczel.tv/api/users/nick/gallery?page=1", "json": {"data": [{"id": 1, "title": "t1", "tags": [{"id": 0, "title": "a"}, {"id": 1, "title": ""}, {"id": 2, "title": null}, {"id": 3, "title": "b"}], "created_at": "2018-07-22T17:04:29.000+02:00", "multi": false, "user": {"username": "nick"}, "folder": {"id": 7, "name": "f"}, "image": {"url": "https://piczel.tv/uploads/1/one.PNG?x"}, "images": []}, {"id": 2, "title": "t2", "tags": [{"id": 0, "title": "a"}, {"id": 1, "title": ""}, {"id": 2, "title": null}, {"id": 3, "title": "b"}], "created_at": "2018-07-22T17:04:29.000+02:00", "multi": true, "user": {"username": "nick"}, "folder": {"id": 7, "name": "f"}, "image": {"url": "https://piczel.tv/uploads/2/one.PNG?x"}, "images": [{"id": 21, "image": {"url": "https://piczel.tv/uploads/2/a.png"}}, {"image": {"url": "https://piczel.tv/uploads/2/b.jpg"}, "extra": 1}]}], "meta": {"next_page": 2, "total": 9}}},
-    {"url": "https://piczel.tv/api/users/nick/gallery?page=2", "json": {"data": [{"id": 3, "title": "t3", "tags": [], "created_at": "2018-07-22T17:04:29.000+02:00", "multi": false, "user": {"username": "nick"}, "folder": {"id": 7, "name": "f"}, "image": {"url": "https://piczel.tv/uploads/3/one.PNG?x"}, "images": []}], "meta": {"next_page": null, "total": 9}}}
+    {"url": "https://api.piczel.tv/users/nick/gallery/1", "json": {"data": [{"id": 1, "title": "t1", "tags": [{"id": 0, "title": "a"}, {"id": 1, "title": ""}, {"id": 2, "title": null}, {"id": 3, "title": "b"}], "created_at": "2018-07-22T17:04:29.000+02:00", "multi": false, "user": {"username": "nick"}, "folder": {"id": 7, "name": "f"}, "image": {"url": "https://piczel.tv/uploads/1/one.PNG?x"}, "images": []}, {"id": 2, "title": "t2", "tags": [{"id": 0, "title": "a"}, {"id": 1, "title": ""}, {"id": 2, "title": null}, {"id": 3, "title": "b"}], "created_at": "2018-07-22T17:04:29.000+02:00", "multi": true, "user": {"username": "nick"}, "folder": {"id": 7, "name": "f"}, "image": {"url": "https://piczel.tv/uploads/2/one.PNG?x"}, "images": [{"id": 21, "image": {"url": "https://piczel.tv/uploads/2/a.png"}}, {"image": {"url": "https://piczel.tv/uploads/2/b.jpg"}, "extra": 1}]}], "meta": {"next_page": 2, "total": 9}}},
+    {"url": "https://api.piczel.tv/users/nick/gallery/2", "json": {"data": [{"id": 3, "title": "t3", "tags": [], "created_at": "2018-07-22T17:04:29.000+02:00", "multi": false, "user": {"username": "nick"}, "folder": {"id": 7, "name": "f"}, "image": {"url": "https://piczel.tv/uploads/3/one.PNG?x"}, "images": []}], "meta": {"next_page": null, "total": 9}}}
    ]},
   {"url": "piczel.tv/gallery/nick/7",
    "responses": [
-    {"url": "https://piczel.tv/api/gallery/folder/7?page=1", "json": {"data": [{"id": 4, "title": "t4", "tags": [{"id": 0, "title": "a"}, {"id": 1, "title": ""}, {"id": 2, "title": null}, {"id": 3, "title": "b"}], "created_at": "2018-07-22T17:04:29.000+02:00", "multi": false, "user": {"username": "nick"}, "folder": {"id": 7, "name": "f"}, "image": {"url": "https://piczel.tv/uploads/4/one.PNG?x"}, "images": []}], "meta": {"next_page": null, "total": 9}}}
+    {"url": "https://api.piczel.tv/gallery/folder/7/page/1", "json": {"data": [{"id": 4, "title": "t4", "tags": [{"id": 0, "title": "a"}, {"id": 1, "title": ""}, {"id": 2, "title": null}, {"id": 3, "title": "b"}], "created_at": "2018-07-22T17:04:29.000+02:00", "multi": false, "user": {"username": "nick"}, "folder": {"id": 7, "name": "f"}, "image": {"url": "https://piczel.tv/uploads/4/one.PNG?x"}, "images": []}], "meta": {"next_page": null, "total": 9}}}
    ]},
   {"url": "https://piczel.tv/gallery/image/5",
    "responses": [
-    {"url": "https://piczel.tv/api/gallery/5", "json": {"id": 5, "title": "t5", "tags": [{"id": 0, "title": "a"}, {"id": 1, "title": ""}, {"id": 2, "title": null}, {"id": 3, "title": "b"}], "created_at": null, "multi": false, "user": {"username": "nick"}, "folder": {"id": 7, "name": "f"}, "image": {"url": "https://piczel.tv/uploads/5/one.PNG?x"}, "images": []}}
+    {"url": "https://api.piczel.tv/gallery/5", "json": {"id": 5, "title": "t5", "tags": [{"id": 0, "title": "a"}, {"id": 1, "title": ""}, {"id": 2, "title": null}, {"id": 3, "title": "b"}], "created_at": null, "multi": false, "user": {"username": "nick"}, "folder": {"id": 7, "name": "f"}, "image": {"url": "https://piczel.tv/uploads/5/one.PNG?x"}, "images": []}}
    ]},
   {"url": "https://piczel.tv/gallery/image/6",
    "responses": [
-    {"url": "https://piczel.tv/api/gallery/6", "json": {"error": "x"}}
+    {"url": "https://api.piczel.tv/gallery/6", "json": {"error": "x"}}
    ]},
   {"url": "https://piczel.tv/gallery/image/7",
    "responses": [
-    {"url": "https://piczel.tv/api/gallery/7", "status": 404, "reason": "Not Found", "text": ""}
+    {"url": "https://api.piczel.tv/gallery/7", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://piczel.tv/gallery/nick/8",
+   "responses": [
+    {"url": "https://api.piczel.tv/gallery/folder/8/page/1", "json": {"data": []}}
+   ]},
+  {"url": "https://piczel.tv/gallery/other",
+   "responses": [
+    {"url": "https://api.piczel.tv/users/other/gallery/1", "json": {"data": [], "meta": null}}
+   ]},
+  {"url": "https://piczel.tv/gallery/gone",
+   "responses": [
+    {"url": "https://api.piczel.tv/users/gone/gallery/1", "json": {"error": "x"}}
    ]}
  ]
 }

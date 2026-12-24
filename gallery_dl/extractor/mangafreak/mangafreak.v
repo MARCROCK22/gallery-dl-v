@@ -103,7 +103,7 @@ fn (mut x MangafreakManga) chapters(page string) ![]Value {
 
 	mut results := []Value{}
 	for row in text.extract_iter(table, '<tr>', '</tr>') {
-		href := text.extr(row, '<a href="', '"')
+		href := text.extr(row, ' href="', '"')
 		if href == '' {
 			continue
 		}

@@ -2,16 +2,16 @@
  "responses": [],
  "cases": [
   {"url": "https://rawkuma.net/manga/some-manga/chapter-12.5.6789/", "responses": [
-    {"url": "https://rawkuma.net//manga/some-manga/chapter-12.5.6789/", "text": "<title>Some &amp; Manga Chapter 12.5 &#8211; Rawkuma</title><a href=\"?manga_id=345&x\">m</a><time datetime=\"2025-01-02T03:04:05+07:00\">x</time><img src='https://img.example.org/a/1.jpg' /><img src='https://img.example.org/a/2.jpg' />"}
+    {"url": "https://rawkuma.net/manga/some-manga/chapter-12.5.6789/", "text": "<title>Some &amp; Manga Chapter 12.5 &#8211; Rawkuma</title><a href=\"?manga_id=345&x\">m</a><time datetime=\"2025-01-02T03:04:05+07:00\">x</time><img src='https://img.example.org/a/1.jpg' /><img src=\"https://img.example.org/a/2.jpg\" />"}
   ]},
   {"url": "rawkuma.com/manga/some-manga/chapter-3.55", "options": {"page-reverse": true}, "responses": [
-    {"url": "https://rawkuma.net//manga/some-manga/chapter-3.55/", "text": "<title>X Chapter 3</title><a href=\"?manga_id=345&x\">m</a><time datetime=\"2025-01-02T03:04:05+07:00\">x</time><img src='https://img.example.org/a/1.jpg' /><img src='https://img.example.org/a/2.jpg' />"}
+    {"url": "https://rawkuma.net/manga/some-manga/chapter-3.55/", "text": "<title>X Chapter 3</title><a href=\"?manga_id=345&x\">m</a><time datetime=\"2025-01-02T03:04:05+07:00\">x</time><img src='https://img.example.org/a/1.jpg' /><img src='https://img.example.org/a/2.jpg' />"}
   ]},
   {"url": "https://rawkuma.net/manga/some-manga/chapter-12.5.6789", "responses": [
-    {"url": "https://rawkuma.net//manga/some-manga/chapter-12.5.6789/", "text": "<html>"}
+    {"url": "https://rawkuma.net/manga/some-manga/chapter-12.5.6789/", "text": "<html>"}
   ]},
   {"url": "https://rawkuma.net/manga/some-manga/chapter-12.5.6789", "responses": [
-    {"url": "https://rawkuma.net//manga/some-manga/chapter-12.5.6789/", "text": "", "status": 404, "reason": "Not Found"}
+    {"url": "https://rawkuma.net/manga/some-manga/chapter-12.5.6789/", "text": "", "status": 404, "reason": "Not Found"}
   ]},
   {"url": "https://rawkuma.net/manga/some-manga/", "responses": [
     {"url": "https://rawkuma.net/manga/some-manga/", "text": "<title>Some &amp; Manga &#8211; Rawkuma</title>x?manga_id=345&"},

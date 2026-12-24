@@ -138,10 +138,7 @@ fn (mut x MangataroManga) chapters(_ string) ![]Value {
 		'order':    v('DESC')
 	})
 	headers := {
-		'Referer':        manga.at('manga_url')!.str()
-		'Sec-Fetch-Dest': 'empty'
-		'Sec-Fetch-Mode': 'cors'
-		'Sec-Fetch-Site': 'same-origin'
+		'Referer': manga.at('manga_url')!.str()
 	}
 
 	mut results := []Value{}

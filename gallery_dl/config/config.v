@@ -411,6 +411,11 @@ pub fn interpolate(path []string, key string, default ...Value) Value {
 	return interpolate_in(root, path, key) or { default[0] or { value.none_ } }
 }
 
+// interpolate_opt is interpolate(); none if the option is not set.
+pub fn interpolate_opt(path []string, key string) ?Value {
+	return interpolate_in(root, path, key)
+}
+
 fn interpolate_in(from Value, path []string, key string) ?Value {
 	mut conf := from
 	if conf.has(key) {

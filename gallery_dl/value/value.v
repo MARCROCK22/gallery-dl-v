@@ -437,6 +437,11 @@ pub fn (x Value) or_(y Value) Value {
 	return if x.truthy() { x } else { y }
 }
 
+// or_none is the value, or `y` if it is None.
+pub fn (x Value) or_none(y Value) Value {
+	return if x.is_none() { y } else { x }
+}
+
 fn (x Value) list_ref() &List {
 	return unsafe { &List(x.ref) }
 }

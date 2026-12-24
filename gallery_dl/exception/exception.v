@@ -32,6 +32,7 @@
 //       └── stop_download
 module exception
 
+import gallery_dl.http
 import gallery_dl.value
 
 pub enum Kind {
@@ -154,6 +155,9 @@ pub:
 	// of kind stop
 	target string // '' for the extractor itself
 	depth  int = 1
+	// of kind http; nil and 0 when there was no response
+	response &http.Response = unsafe { nil }
+	status   int
 }
 
 pub fn (e &GalleryDLError) msg() string {
@@ -200,6 +204,33 @@ pub fn extraction(text string) IError {
 // not_found is NotFoundError(resource): `return exception.not_found('gallery')`.
 pub fn not_found(resource string) IError {
 	return new(.not_found, resource)
+}
+
+// http_error is HttpError(message, response).
+pub fn http_error(text string, response &http.Response) IError {
+	return http_kind(.http, text, response)
+}
+
+// challenge is ChallengeError(challenge, response).
+pub fn challenge(name string, response &http.Response) IError {
+	return http_kind(.challenge, "${name} (${response.status} ${response.reason}) for '${response.url}'",
+		response)
+}
+
+fn http_kind(kind Kind, text string, response &http.Response) IError {
+	if isnil(response) {
+		return new(kind, text)
+	}
+	return &GalleryDLError{
+		kind:     kind
+		message:  if text == '' {
+			"'${response.status} ${response.reason}' for '${response.url}'"
+		} else {
+			text
+		}
+		response: response
+		status:   response.status
+	}
 }
 
 // authentication is AuthenticationError(message).
@@ -297,6 +328,9 @@ pub fn get(err IError) ?GalleryDLError {
 pub fn name(err IError) string {
 	if err is GalleryDLError {
 		return err.kind.class_name()
+	}
+	if err is http.HttpError {
+		return err.name
 	}
 	return value.error_name(err)
 }

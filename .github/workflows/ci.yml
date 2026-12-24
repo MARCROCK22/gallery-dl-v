@@ -21,8 +21,25 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/toolchain
       - name: Format
-        run: v fmt -verify main.v gallery_dl
+        run: v fmt -verify main.v gallery_dl tools
       - name: Build
         run: v -o gallery-dl . && ./gallery-dl --version
       - name: Tests
         run: tools/test.sh
+      - name: Extractors
+        run: mkdir -p build && v -o build/replay tools/replay && build/replay
+
+  # The files that the extractors are compared with are what upstream does.
+  upstream:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: mikf/gallery-dl
+          ref: 856b72931b3a51fda276e557fd6ad1d266db9940
+          path: build/upstream
+      - run: pip install -q requests==2.32.5
+      - run: python3 tools/replay/record.py --check build/upstream
+      - run: python3 tools/replay/classes.py build/upstream && git diff --exit-code

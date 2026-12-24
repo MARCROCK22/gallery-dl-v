@@ -8,7 +8,6 @@
 module dt
 
 import math
-import time
 import gallery_dl.value { DateTime, TimeDelta, Value, v }
 
 // none_ is a date that is not one: falsy, and '[Invalid DateTime]' as a string.
@@ -100,7 +99,7 @@ pub fn from_ts(ts i64) !DateTime {
 
 // now is the current time in UTC.
 pub fn now() DateTime {
-	return from_ts(time.now().unix()) or { none_ }
+	return from_ts(i64(time())) or { none_ }
 }
 
 // to_ts converts a naive UTC datetime to a Unix timestamp.

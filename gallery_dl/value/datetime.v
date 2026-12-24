@@ -153,7 +153,8 @@ pub fn (d DateTime) add(t TimeDelta) !DateTime {
 	r := datetime_from_micros(d.micros() + t.micros)!
 	return DateTime{
 		...r
-		offset: d.offset
+		offset:  d.offset
+		invalid: d.invalid
 	}
 }
 
@@ -247,9 +248,7 @@ pub fn (d DateTime) str() string {
 }
 
 pub fn (d DateTime) repr() string {
-	if d.invalid {
-		return 'NullDatetime(1, 1, 1, 0, 0)'
-	}
+	name := if d.invalid { 'NullDatetime' } else { 'datetime.datetime' }
 	mut parts := [d.year, d.month, d.day, d.hour, d.minute]
 	if d.second != 0 || d.microsecond != 0 {
 		parts << d.second
@@ -257,13 +256,13 @@ pub fn (d DateTime) repr() string {
 	if d.microsecond != 0 {
 		parts << d.microsecond
 	}
-	off := d.offset or { return 'datetime.datetime(' + parts.map(it.str()).join(', ') + ')' }
+	off := d.offset or { return '${name}(' + parts.map(it.str()).join(', ') + ')' }
 	tz := if off == 0 {
 		'datetime.timezone.utc'
 	} else {
 		'datetime.timezone(' + TimeDelta{i64(off) * 1_000_000}.repr() + ')'
 	}
-	return 'datetime.datetime(' + parts.map(it.str()).join(', ') + ', tzinfo=${tz})'
+	return '${name}(' + parts.map(it.str()).join(', ') + ', tzinfo=${tz})'
 }
 
 pub fn (t TimeDelta) total_seconds() f64 {

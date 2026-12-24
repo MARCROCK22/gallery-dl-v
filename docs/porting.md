@@ -39,12 +39,16 @@ Python module becomes a V module, and its functions keep their names, so `text.e
 | `util` | `util.py` | everything else that is shared |
 | `python` | - | the user's own Python modules and Jinja templates, which run in a `python3` process |
 | `netrc` | `netrc` | the names and passwords of `~/.netrc` |
-| `config`, `formatter`, `output`, `cache`, `path`, `archive`, `cookies`, `ytdl` | the same | the same |
+| `config`, `cache`, `cookies`, `ytdl` | the same | the same |
+| `formatter` | `formatter.py` | format strings; their tests are made by tools/gen-formatter-tests.py |
+| `output` | `output.py` | the progress on the terminal, log files and log formats |
 | `random` | `random` | random numbers, which tests can turn off |
 | `extractor` | `extractor/__init__.py`, `extractor/common.py` | the base of all extractors |
 | `oauth` | `oauth.py` | OAuth 1.0, and the base of the APIs that use it |
 | `extractor.SITE` | `extractor/SITE.py` | see [Extractors](#extractors) |
 | `sites` | `extractor/__init__.py` | loads all sites |
+| `path`, `archive` | the same | the paths of a file; the archives in SQLite and PostgreSQL |
+| `hooks` | `job.py` | what downloaders and postprocessors see of a job, and `register_hooks` |
 | `downloader`, `postprocessor`, `job`, `actions`, `option`, `update` | the same | the same |
 
 ## Python to V

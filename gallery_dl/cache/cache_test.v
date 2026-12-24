@@ -365,10 +365,10 @@ fn logged(func fn ()) []string {
 	lines := new_list()
 	mut root := logging.root()
 	handler := &logging.Handler{
-		format: fn (r &logging.Record) string {
+		format: fn (r &logging.Record) !string {
 			return '[${r.name}][${r.levelname}] ${r.message}'
 		}
-		write:  fn [lines] (line string) {
+		write:  fn [lines] (line string) ! {
 			lines.push(line)
 		}
 	}

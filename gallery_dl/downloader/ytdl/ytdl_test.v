@@ -53,6 +53,8 @@ struct Server {
 mut:
 	listener &net.TcpListener
 	mutex    &sync.Mutex = sync.new_mutex()
+	thread_  thread
+	stopped  bool
 	requests []string
 	cuts     int // how many responses end too early
 }
@@ -63,17 +65,34 @@ fn start_server() !&Server {
 		address:  '127.0.0.1:${listener.addr()!.port()!}'
 		listener: listener
 	}
-	spawn fn (mut s Server) {
-		for {
-			mut conn := s.listener.accept() or { return }
-			spawn fn (mut s Server, mut conn net.TcpConn) {
-				conn.set_read_timeout(20 * time.second)
-				s.serve(mut conn) or {}
-				conn.close() or {}
-			}(mut s, mut conn)
-		}
-	}(mut s)
+	s.thread_ = spawn s.accept()
 	return s
+}
+
+fn (mut s Server) accept() {
+	for {
+		mut conn := s.listener.accept() or { return }
+		if s.stopped {
+			conn.close() or {}
+			return
+		}
+		spawn fn (mut s Server, mut conn net.TcpConn) {
+			conn.set_read_timeout(20 * time.second)
+			s.serve(mut conn) or {}
+			conn.close() or {}
+		}(mut s, mut conn)
+	}
+}
+
+// stop ends the thread before the socket is closed: it would go on with the next one that has the
+// same number, which is that of another server.
+fn (mut s Server) stop() {
+	s.stopped = true
+	if mut conn := net.dial_tcp(s.address) {
+		s.thread_.wait()
+		conn.close() or {}
+	}
+	s.listener.close() or {}
 }
 
 fn (mut s Server) serve(mut conn net.TcpConn) ! {
@@ -246,7 +265,7 @@ fn (mut f Fixture) close() {
 	mut root := logging.root()
 	root.remove_handler(f.handler)
 	root.level = logging.warning
-	f.server.listener.close() or {}
+	f.server.stop()
 	os.rmdir_all(f.dir) or {}
 	config.clear()
 }
@@ -342,7 +361,7 @@ fn test_part() ! {
 			'_ytdl_params': dict({
 				'retries': v(0)
 			})
-		}) or { return err }, name
+		}) or { return err }, '${name}: ${f.log} ${f.server.requests}'
 		f.server.cuts = 0
 		assert f.download('/video.mp4', {})!, '${name}: ${f.log}'
 		assert f.job.pathfmt.path == '${f.dir}/test/file.mp4'
@@ -475,7 +494,7 @@ fn test_extractor() ! {
 		assert !kwdict.has('_ytdl_instance')
 		assert f.content()! == video
 		assert server.requests.all(it.ends_with('|session=abc')), server.requests.str()
-		server.listener.close()!
+		server.stop()
 		f.close()
 	}
 }

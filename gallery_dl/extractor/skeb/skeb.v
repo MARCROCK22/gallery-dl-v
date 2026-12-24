@@ -132,9 +132,7 @@ fn (mut x Skeb) init() ! {
 	x.thumbnails = x.config('thumbnails', v(false)).truthy()
 	x.article = x.config('article', v(false)).truthy()
 	x.headers = {
-		'Accept':         'application/json, text/plain, */*'
-		'sec-fetch-mode': 'cors'
-		'sec-fetch-site': 'same-origin'
+		'Accept': 'application/json, text/plain, */*'
 	}
 
 	if !x.session.headers.has('Authorization') {
@@ -206,7 +204,7 @@ fn (mut x Skeb) pagination(url string, params Value, emit Emit) ! {
 		for post in posts.iter()! {
 			user_name, post_num := split_path(post)!
 
-			if post.at('private')!.truthy() {
+			if post.get('private').truthy() {
 				x.log.debug('Skipping @${user_name}/${post_num} (private)')
 				continue
 			}
@@ -421,14 +419,20 @@ fn (mut x SkebSearch) metadata() !Value {
 }
 
 fn (mut x SkebSearch) posts(emit Emit) ! {
-	url := 'https://hb1jt3kre9-2.algolianet.com/1/indexes/*/queries'
-	params := value.dict({
-		'x-algolia-agent': v('Algolia for JavaScript (4.13.1); Browser')
-	})
-	headers := {
-		'Origin':                   x.root
-		'x-algolia-api-key':        '9a4ce7d609e71bf29e977925e4c6740c'
-		'x-algolia-application-id': 'HB1JT3KRE9'
+	mut token := x.config('token').or_(v('')).str()
+	if token == '' {
+		token = x.session.headers.get_or('Authorization', '')
+	}
+	if token == '' {
+		token = x.session.headers.get_or('X-Auth-Token', '')
+	}
+	if token == '' {
+		return exception.auth_required(["'Authorization' or 'X-Auth-Token' header"],
+			resource: 'search results'
+		)
+	}
+	if token.starts_with('Bearer ') {
+		token = token[7..]
 	}
 
 	option := x.config('filters')
@@ -440,19 +444,34 @@ fn (mut x SkebSearch) posts(emit Emit) ! {
 		option.s
 	}
 
-	mut page := 0
-	pams := 'hitsPerPage=40&filters=' + text.quote(filters) + '&page='
+	url := 'https://hb1jt3kre9-2.algolianet.com/1/indexes/*/queries'
+	params := value.dict({
+		'x-algolia-agent': v('Algolia for JavaScript (4.26.0); Browser')
+	})
+	mut headers := {
+		'x-algolia-api-key':        token
+		'x-algolia-application-id': 'HB1JT3KRE9'
+	}
+
+	mut pnum := 0
+	pams := 'hitsPerPage=40&filters=${text.quote(filters)}&page='
 
 	request := value.dict({
 		'indexName': v('Request')
 		'query':     v(text.unquote(x.group(0)))
-		'params':    v(pams + page.str())
+		'params':    v(pams + pnum.str())
 	})
 	data := value.dict({
 		'requests': v([request])
 	})
 
 	for {
+		headers['x-algolia-api-key'] = x.cache('skeb._api_key-${token}', fn [mut x, token] () !Value {
+			return x.api_key(token)!
+		},
+			exp: 3600
+			mem: false
+		)!.str()
 		result := x.request_json(url,
 			method:  'POST'
 			params:  params
@@ -466,12 +485,23 @@ fn (mut x SkebSearch) posts(emit Emit) ! {
 			emit(v([v(user_name), v(post_num)]))!
 		}
 
-		if v(page).compare(result.at('nbPages')!)! >= 0 {
-			return
+		if v(pnum).compare(result.at('nbPages')!)! >= 0 {
+			break
 		}
-		page++
-		request.set('params', pams + page.str())
+		pnum++
+		request.set('params', pams + pnum.str())
 	}
+}
+
+fn (mut x SkebSearch) api_key(token string) !Value {
+	url := x.root + '/api/v2/searches/token'
+	headers := {
+		'Accepz':           'application/json, text/plain, */*'
+		'X-Auth-Token':     token
+		'X-Requested-With': 'XMLHttpRequest'
+	}
+	x.log.info("Requesting 'algolia' API key")
+	return x.request_json(url, method: 'POST', headers: headers)!.at('token')!
 }
 
 // SkebFollowing is for all creators followed by a skeb user.

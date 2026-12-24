@@ -11,6 +11,7 @@ import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor { Class, Instance, Site }
 import gallery_dl.text
+import gallery_dl.util
 import gallery_dl.value { DateTime, Emit, Value, dict, v }
 
 const family = extractor.new_family('Nijie', [
@@ -290,24 +291,12 @@ fn (mut x Nijie) login() ! {
 		return
 	}
 
-	return exception.authentication('Username and password required')
+	return exception.auth_required(['autheticated cookies'], resource: '')
 }
 
 fn (mut x Nijie) login_impl(username string, password string) !Value {
-	x.log.info('Logging in as ${username}')
-
-	url := x.root + '/login_int.php'
-	data := dict({
-		'email':    v(username)
-		'password': v(password)
-		'save':     v('on')
-	})
-
-	response := x.request(url, method: 'POST', data: data)!
-	if response.text().contains('/login.php') {
-		return exception.authentication()
-	}
-	return extractor.cookie_jar(x.cookies)
+	return exception.authentication('Login with username & password is no longer possible due to ' +
+		'Cloudflare Turnstile. Use browser cookies instead.')
 }
 
 // pagination emits the image-ids of all pages. `user_name` is upstream's _extract_user_name().
@@ -325,7 +314,7 @@ fn (mut x Nijie) pagination(path string, user_name fn (string) string, emit Emit
 		if x.user_name.is_none() {
 			x.user_name = v(user_name(page))
 		}
-		for illust_id in text.extract_iter(page, 'illust_id="', '"') {
+		for illust_id in util.unique_sequence(text.extract_iter(page, 'illust_id="', '"')) {
 			emit(v(illust_id))!
 		}
 

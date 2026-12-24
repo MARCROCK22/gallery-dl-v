@@ -9,9 +9,12 @@
 #   {"call": number, "a": [argument, ...]}          a call of a function of gallery-dl's
 #
 # To a call it answers {"r": result} or {"e": exception}. Until then it can send more requests.
+# {"interrupt": exception} is for the function that is running, wherever it is: a Ctrl+C, or what the
+# handler of a signal has raised.
 #
 # Values are what JSON has, or a list of a type and what is in it: see Codec.
 
+import _thread
 import binascii
 import builtins
 import collections
@@ -477,6 +480,29 @@ FUNCTIONS = {
 
 # --------------------------------------------------------------------
 
+class Interruptible():
+    """Whether an interrupt can end what the main thread does"""
+
+    def __init__(self, server, allowed):
+        self.server = server
+        self.allowed = allowed
+        self.is_main = threading.current_thread() is threading.main_thread()
+
+    def __enter__(self):
+        if self.is_main:
+            self.before = self.server.interruptible
+            self.server.interruptible = self.allowed
+            try:
+                self.server.check()
+            except BaseException:
+                self.server.interruptible = self.before
+                raise
+
+    def __exit__(self, *exc_info):
+        if self.is_main:
+            self.server.interruptible = self.before
+
+
 class Server(logging.Handler):
 
     def __init__(self, requests, output, exception):
@@ -491,6 +517,8 @@ class Server(logging.Handler):
         self.queues_lock = threading.Lock()
         self.call_lock = threading.RLock()
         self.busy = False
+        self.interrupted = None
+        self.interruptible = False
 
     def send(self, reply):
         data = json.dumps(reply, separators=(",", ":")).encode() + b"\n"
@@ -512,12 +540,37 @@ class Server(logging.Handler):
 
     def read(self):
         for line in self.requests:
+            if line.startswith(b'{"interrupt"'):
+                self.interrupt(json.loads(line)["interrupt"])
+                continue
+            if line.startswith(b'{"f"'):
+                # an earlier interrupt was for an earlier request
+                self.interrupted = None
             with self.queues_lock:
                 self.queues[-1].put(line)
         # gallery-dl has ended, and nobody waits for what is still running
         if self.busy:
             os._exit(1)
         self.queue.put(None)
+
+    def interrupt(self, error):
+        self.interrupted = error
+        if hasattr(signal, "pthread_kill"):
+            # this also ends what the main thread waits for
+            signal.pthread_kill(
+                threading.main_thread().ident, signal.SIGINT)
+        else:
+            _thread.interrupt_main()
+
+    def on_signal(self, signum, frame):
+        # On a terminal, Ctrl+C is for both processes. gallery-dl decides
+        self.check()
+
+    def check(self):
+        if self.interrupted is not None and self.interruptible:
+            error = self.interrupted
+            self.interrupted = None
+            raise decode_exception(error)
 
     def run(self):
         threading.Thread(target=self.read, daemon=True).start()
@@ -528,7 +581,7 @@ class Server(logging.Handler):
 
     def call(self, number, args):
         """Call a function of gallery-dl's, from any thread"""
-        with self.call_lock:
+        with Interruptible(self, False), self.call_lock:
             lines = queue.Queue()
             with self.queues_lock:
                 self.queues.append(lines)
@@ -547,6 +600,8 @@ class Server(logging.Handler):
                     while not lines.empty():
                         self.queues[-1].put(lines.get())
 
+        if threading.current_thread() is threading.main_thread():
+            self.check()
         if "e" in reply:
             raise decode_exception(reply["e"])
         return Codec().decode(reply["r"])
@@ -557,7 +612,8 @@ class Server(logging.Handler):
         before = codec.snapshot()
         reply = {}
         try:
-            result = FUNCTIONS[request["f"]](*args)
+            with Interruptible(self, True):
+                result = FUNCTIONS[request["f"]](*args)
         except BaseException as exc:
             reply["e"] = encode_exception(exc)
         else:
@@ -579,9 +635,9 @@ def main(requests, output, exception_source):
     SERVER = Server(requests, output, exception)
     sys.meta_path.append(ExceptionFinder(exception))
 
-    # gallery-dl decides which messages are shown, and what Ctrl+C does
+    # gallery-dl decides which messages are shown
     logging.root.addHandler(SERVER)
     logging.root.setLevel(1)
-    signal.signal(signal.SIGINT, lambda signum, frame: None)
+    signal.signal(signal.SIGINT, SERVER.on_signal)
 
     SERVER.run()

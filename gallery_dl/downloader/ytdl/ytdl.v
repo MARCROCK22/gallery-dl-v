@@ -13,6 +13,7 @@ import math
 import gallery_dl.downloader { DownloaderBase }
 import gallery_dl.exception
 import gallery_dl.hooks
+import gallery_dl.interrupt
 import gallery_dl.path
 import gallery_dl.python
 import gallery_dl.text
@@ -142,6 +143,7 @@ pub fn (mut d YoutubeDLDownloader) download(url string, mut pathfmt path.PathFor
 			instance = d.construct(kwdict.get('_ytdl_params')) or {
 				if d.unavailable {
 					d.log.traceback(err)
+					interrupt.check()!
 					return false
 				}
 				return err
@@ -155,6 +157,7 @@ pub fn (mut d YoutubeDLDownloader) download(url string, mut pathfmt path.PathFor
 		}
 
 		for {
+			interrupt.check()!
 			check_flag()!
 
 			tries++
@@ -185,6 +188,7 @@ pub fn (mut d YoutubeDLDownloader) download(url string, mut pathfmt path.PathFor
 	}
 
 	for {
+		interrupt.check()!
 		check_flag()!
 
 		tries++
@@ -240,6 +244,7 @@ fn (d &YoutubeDLDownloader) outcome(raised ?IError, success bool, otherwise stri
 		msg = '${exception.name(err)}: ${err.msg()}'
 		if is_builtin(err) {
 			d.log.error(msg)
+			interrupt.check()!
 			return .failure
 		}
 	} else if error_ := d.error_ {
@@ -249,6 +254,7 @@ fn (d &YoutubeDLDownloader) outcome(raised ?IError, success bool, otherwise stri
 	}
 
 	d.log.error('${msg} (${tries}/${d.tries()})')
+	interrupt.check()!
 	return if f64(tries) > d.retries.to_f64()! { .failure } else { .again }
 }
 
@@ -272,6 +278,7 @@ fn (mut d YoutubeDLDownloader) construct(params Value) !&youtube_dl.YoutubeDL {
 	mut reported_ref := &reported
 	module_ := python.Module{call('import_module', d.config('module'), value.func('error', fn [log, mut reported_ref] (args []Value) !Value {
 		log.error(args[0].str())
+		interrupt.check()!
 		unsafe {
 			*reported_ref = true
 		}
@@ -452,6 +459,7 @@ fn (mut d YoutubeDLDownloader) download_playlist(instance &youtube_dl.YoutubeDL,
 			}
 			d.log.traceback(err)
 			d.log.error('${exception.name(err)}: ${err.msg()}')
+			interrupt.check()!
 		}
 		python.release(entry)!
 	}

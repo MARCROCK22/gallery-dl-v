@@ -6,9 +6,11 @@ import sync
 import time
 import gallery_dl.config
 import gallery_dl.downloader
+import gallery_dl.exception
 import gallery_dl.extractor
 import gallery_dl.extractor.ytdl as ytdl_extractor
 import gallery_dl.hooks
+import gallery_dl.interrupt
 import gallery_dl.logging
 import gallery_dl.output
 import gallery_dl.path
@@ -467,6 +469,48 @@ fn test_errors() ! {
 		assert errors[0].contains('404') && errors[0].ends_with(' (1/2)'), errors[0]
 		assert !errors[0].contains('ERROR:')
 		assert errors[1].ends_with(' (2/2)')
+		f.close()
+	}
+}
+
+// What the actions of a log message raise ends a download, and so does a Ctrl+C.
+fn test_interrupt() ! {
+	for name in modules() {
+		mut f := new_fixture(name, {
+			'progress': v(0)
+		}, none)!
+		mut log := (f.dl as YoutubeDLDownloader).log
+		log.hook = fn (level int, message string) bool {
+			if message.ends_with('(2/5)') {
+				interrupt.raise(exception.abort('enough'))
+			}
+			return false
+		}
+		f.server.cuts = 9
+		mut res := ''
+		f.download('/video.mp4', {
+			'_ytdl_params': dict({
+				'retries': v(0)
+			})
+		}) or { res = '${exception.name(err)}: ${err.msg()}' }
+		log.hook = none
+		assert res == 'AbortExtraction: enough', '${name}: ${f.log}'
+		assert !interrupt.is_set()
+		f.close()
+
+		f = new_fixture(name, {
+			'progress': v(0)
+		}, none)!
+		f.job.out.progress = fn (total i64, done i64, speed i64) ! {
+			interrupt.set()
+		}
+		res = ''
+		f.download('/video.mp4', {}) or { res = exception.name(err) }
+		assert res == 'KeyboardInterrupt', '${name}: ${f.log}'
+		assert f.starts.len == 1
+		assert f.errors() == []
+		assert interrupt.take()
+		interrupt.check()!
 		f.close()
 	}
 }

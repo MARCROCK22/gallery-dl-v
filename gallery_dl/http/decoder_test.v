@@ -96,6 +96,13 @@ fn test_decoders() ! {
 	assert crc32.sum(text.bytes()) == 312577132
 }
 
+fn test_brotli_signed_contexts() ! {
+	// 16 bit numbers, which take the contexts for signed bytes
+	numbers := decoded('br', base64.decode('G48B+L8Mb6zgcp2y6xGMNsiCJCTRv3FPwJ1rG5jnYBxEe3op1V5vtX1vjwTTDA+SmxHIZiLJ4LwQ+/A/qQ/xMBsG55WcBl1CenwCBPzHfwBEQPjnv/9CyRRdHDCAIUWthZd5np3vHzea83NFx4KWmAiKmUa+Va2X6tl6OesaMgyS4Ge1lTZHQ8y41ILTkBAp7wcpAxhtIu+ajaJGGDKLyPD7r22fizLOuy7u5/F6/4//409Rq26iPFxyGutbxfpLDA6/RMnxPEq/3C+fV/WKx90PlaS4biqRqzc7+Xa1UoCCtMODBEiCGHjezL5OQatTDRe2WEkI/3clB5prn6sA'), 100, 100)!
+	assert numbers.len == 400
+	assert crc32.sum(numbers.bytes()) == 1076163000
+}
+
 fn test_decoder_ends() ! {
 	text := quick_fox()
 	one := base64.decode(gzip_text)

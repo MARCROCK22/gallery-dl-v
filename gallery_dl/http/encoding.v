@@ -307,7 +307,12 @@ fn decode_utf32(data []u8, big bool) (string, bool) {
 	mut valid := data.len % 4 == 0
 	for i := 0; i + 3 < data.len; i += 4 {
 		a, b, c, d := u32(data[i]), u32(data[i + 1]), u32(data[i + 2]), u32(data[i + 3])
-		code := if big { a << 24 | b << 16 | c << 8 | d } else { d << 24 | c << 16 | b << 8 | a }
+		code := if big {
+			// V bug: https://github.com/vlang/v/issues/35885
+			(a << 24) | (b << 16) | (c << 8) | d
+		} else {
+			(d << 24) | (c << 16) | (b << 8) | a
+		}
 		if code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff) {
 			valid = false
 			sb.write_string(replacement)

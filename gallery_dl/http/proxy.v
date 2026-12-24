@@ -304,13 +304,13 @@ fn (p &Proxy) socks4(mut s Stream, host string, port int, address ?net.Addr) ! {
 		request << 0
 	}
 	s.write(request)!
-	reply := read_exactly(mut s, 8)!
-	if reply[0] != 0 {
+	answer := read_exactly(mut s, 8)!
+	if answer[0] != 0 {
 		return socks_error('SOCKS4 proxy server sent invalid data')
 	}
-	if reply[1] != 0x5a {
-		text := socks4_errors[int(reply[1])] or { 'Unknown error' }
-		return socks_error('0x${reply[1]:02x}: ${text}')
+	if answer[1] != 0x5a {
+		text := socks4_errors[int(answer[1])] or { 'Unknown error' }
+		return socks_error('0x${answer[1]:02x}: ${text}')
 	}
 }
 
@@ -360,15 +360,15 @@ fn (p &Proxy) socks5(mut s Stream, host string, port int, address ?net.Addr) ! {
 	request << u8(port >> 8)
 	request << u8(port)
 	s.write(request)!
-	reply := read_exactly(mut s, 4)!
-	if reply[0] != 5 {
+	answer := read_exactly(mut s, 4)!
+	if answer[0] != 5 {
 		return socks_error('SOCKS5 proxy server sent invalid data')
 	}
-	if reply[1] != 0 {
-		text := socks5_errors[int(reply[1])] or { 'Unknown error' }
-		return socks_error('0x${reply[1]:02x}: ${text}')
+	if answer[1] != 0 {
+		text := socks5_errors[int(answer[1])] or { 'Unknown error' }
+		return socks_error('0x${answer[1]:02x}: ${text}')
 	}
-	length := match reply[3] {
+	length := match answer[3] {
 		1 { 4 }
 		3 { int(read_exactly(mut s, 1)![0]) }
 		4 { 16 }

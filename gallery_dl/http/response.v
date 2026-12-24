@@ -178,13 +178,14 @@ fn (r &Response) read_error(err IError) IError {
 
 // read reads from the body, without its Content-Encoding. It returns 0 at the end, which is also where
 // it is once content() has the body.
-pub fn (mut r Response) read(mut buf []u8) !int {
-	n := r.body.read(mut buf) or {
-		r.raw.close()
+pub fn (r &Response) read(mut buf []u8) !int {
+	mut self := unsafe { r }
+	n := self.body.read(mut buf) or {
+		self.raw.close()
 		return r.read_error(err)
 	}
 	if n == 0 && buf.len > 0 {
-		r.finish()!
+		self.finish()!
 	}
 	return n
 }
@@ -204,7 +205,7 @@ fn (mut r Response) finish() ! {
 
 // iter_content calls `f` with pieces of the body. They have `chunk_size` bytes but for the last one,
 // or fewer when the server sends smaller chunks.
-pub fn (mut r Response) iter_content(chunk_size int, f fn (chunk []u8) !) ! {
+pub fn (r &Response) iter_content(chunk_size int, f fn (chunk []u8) !) ! {
 	if r.consumed {
 		if !r.loaded {
 			return new_error(.stream_consumed, 'The content for this response was already consumed')
@@ -236,11 +237,12 @@ pub fn (mut r Response) iter_content(chunk_size int, f fn (chunk []u8) !) ! {
 		}
 		f(chunk[..size])!
 	}
-	r.consumed = true
+	mut self := unsafe { r }
+	self.consumed = true
 }
 
 // content returns the complete body.
-pub fn (mut r Response) content() ![]u8 {
+pub fn (r &Response) content() ![]u8 {
 	if !r.loaded {
 		if r.consumed {
 			return py_error('RuntimeError', 'The content for this response was already consumed')
@@ -260,23 +262,24 @@ pub fn (mut r Response) content() ![]u8 {
 			}
 			data << buf[..n]
 		}
-		r.buffer = data
-		r.loaded = true
-		r.consumed = true
+		mut self := unsafe { r }
+		self.buffer = data
+		self.loaded = true
+		self.consumed = true
 	}
 	return r.buffer
 }
 
 // text returns the body as text, in `encoding` or else in the one it seems to have. It is empty if the
 // body cannot be read, which can only be with `stream`: content() returns the error.
-pub fn (mut r Response) text() string {
+pub fn (r &Response) text() string {
 	data := r.content() or { return '' }
 	name := if r.encoding != '' { r.encoding } else { guess_encoding(data) }
 	text, _ := decode_text(data, name) or { return decode_utf8(data) }
 	return text
 }
 
-pub fn (mut r Response) json() !value.Value {
+pub fn (r &Response) json() !value.Value {
 	if r.null {
 		return value.new_dict()
 	}
@@ -318,8 +321,9 @@ fn guess_json_utf(data []u8) ?string {
 }
 
 // close lets go of the connection. What was not read of the body is lost.
-pub fn (mut r Response) close() {
-	r.raw.close()
+pub fn (r &Response) close() {
+	mut self := unsafe { r }
+	self.raw.close()
 }
 
 // ok tells if the status is no error of the client or the server.

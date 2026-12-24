@@ -117,6 +117,11 @@ fn read_until(mut w Wire, mut data []u8, end string) !string {
 			return error('closed')
 		}
 		data << buf[..n]
+		if data[0] == 0x16 {
+			// the start of a TLS handshake
+			w.write('HTTP/1.1 400 Bad Request\r\n\r\n'.bytes())!
+			return error('no HTTP')
+		}
 	}
 	return error('unreachable')
 }
@@ -201,7 +206,7 @@ const slow = 1500 * time.millisecond
 fn respond(mut w Wire, r Seen, connection int) bool {
 	method := r.line.split(' ')[0]
 	target := r.line.split(' ')[1]
-	path := target.all_before('?')
+	path := target.all_after('http://example.test').all_before('?')
 	// up to the first space the raw response, then what comes after a pause
 	mut raw := []u8{}
 	mut keep := true
@@ -434,8 +439,8 @@ fn testsuite_begin() {
 	}
 }
 
-// failure returns the class and the message of a failed request.
-fn failure(mut s Session, url string, o Options) string {
+// failed returns the class and the message of a failed request.
+fn failed(mut s Session, url string, o Options) string {
 	s.request('GET', url, o) or {
 		return if err is HttpError { '${err.name}: ${err.msg()}' } else { 'error: ${err.msg()}' }
 	}
@@ -444,11 +449,6 @@ fn failure(mut s Session, url string, o Options) string {
 
 fn get(mut s Session, url string) !&Response {
 	return s.request('GET', url)!
-}
-
-fn text_of(mut s Session, url string) !string {
-	mut r := s.request('GET', url)!
-	return r.text()
 }
 
 fn test_request() ! {
@@ -489,7 +489,7 @@ fn test_request() ! {
 	r = s.request('GET', server.url('/p'), auth: new_basic_auth('user', 'pass'))!
 	assert r.text().ends_with('\nAuthorization: Basic dXNlcjpwYXNz')
 	s.auth = new_basic_auth('a', 'b')
-	assert text_of(mut s, server.url('/p'))!.ends_with('\nAuthorization: Basic YTpi')
+	assert get(mut s, server.url('/p'))!.text().ends_with('\nAuthorization: Basic YTpi')
 	s.auth = none
 	r = get(mut s, 'http://u:p@127.0.0.1:${server.port}/')!
 	assert r.text().ends_with('\nAuthorization: Basic dTpw')
@@ -519,10 +519,10 @@ fn test_response() ! {
 	assert r.cookies.all().map(it.name) == ['a', 'b']
 	assert s.cookies.len() == 2
 	assert r.links()['next']['url'] == '/2'
-	assert text_of(mut s, server.url('/'))!.ends_with('\nCookie: a=1; b=2')
+	assert get(mut s, server.url('/'))!.text().ends_with('\nCookie: a=1; b=2')
 
-	assert text_of(mut s, server.url('/latin'))! == 'é'
-	assert text_of(mut s, server.url('/sjis'))! == '日'
+	assert get(mut s, server.url('/latin'))!.text() == 'é'
+	assert get(mut s, server.url('/sjis'))!.text() == '日'
 	r = get(mut s, server.url('/bytes'))!
 	assert r.encoding == ''
 	assert r.text() == 'ü'
@@ -533,7 +533,7 @@ fn test_response() ! {
 	r = get(mut s, server.url('/404'))!
 	r.json() or {
 		assert (err as value.PyError).name == 'JSONDecodeError'
-		assert text_of(mut s, server.url('/100'))! == 'after'
+		assert get(mut s, server.url('/100'))!.text() == 'after'
 		return
 	}
 	assert false
@@ -542,21 +542,20 @@ fn test_response() ! {
 fn test_bodies() ! {
 	mut server := start_server()!
 	mut s := new_session()
-	assert text_of(mut s, server.url('/chunked'))! == 'hello 0123456789'
-	assert text_of(mut s, server.url('/chunked-gzip'))! == 'chunked and compressed'
-	assert text_of(mut s, server.url('/gzip'))! == 'compressed'
-	assert text_of(mut s, server.url('/br'))!.contains('The government of the United States')
-	assert text_of(mut s, server.url('/zstd'))!.starts_with('0: The quick brown fox')
-	assert text_of(mut s, server.url('/large'))!.len == 1000000
-	assert text_of(mut s, server.url('/204'))! == ''
-	head := s.request('HEAD', server.url('/large'))!
-	assert head.headers.get_or('Content-Length', '') == '1000000'
-	mut r := head
+	assert get(mut s, server.url('/chunked'))!.text() == 'hello 0123456789'
+	assert get(mut s, server.url('/chunked-gzip'))!.text() == 'chunked and compressed'
+	assert get(mut s, server.url('/gzip'))!.text() == 'compressed'
+	assert get(mut s, server.url('/br'))!.text().contains('The government of the United States')
+	assert get(mut s, server.url('/zstd'))!.text().starts_with('0: The quick brown fox')
+	assert get(mut s, server.url('/large'))!.content()!.len == 1000000
+	assert get(mut s, server.url('/204'))!.text() == ''
+	r := s.request('HEAD', server.url('/large'))!
+	assert r.headers.get_or('Content-Length', '') == '1000000'
 	assert r.text() == ''
 	assert server.connections == 1
-	assert text_of(mut s, server.url('/until-close'))! == 'to the end'
-	assert text_of(mut s, server.url('/http10'))! == 'old'
-	assert text_of(mut s, server.url('/close'))! == 'bye'
+	assert get(mut s, server.url('/until-close'))!.text() == 'to the end'
+	assert get(mut s, server.url('/http10'))!.text() == 'old'
+	assert get(mut s, server.url('/close'))!.text() == 'bye'
 	assert get(mut s, server.url('/'))!.status == 200
 	assert server.connections == 4
 }
@@ -564,13 +563,13 @@ fn test_bodies() ! {
 fn test_broken_bodies() ! {
 	mut server := start_server()!
 	mut s := new_session()
-	assert failure(mut s, server.url('/short'), Options{}) == "ChunkedEncodingError: ('Connection broken: IncompleteRead(10 bytes read, 90 more expected)', IncompleteRead(10 bytes read, 90 more expected))"
-	assert failure(mut s, server.url('/chunked-short'), Options{}) == "ChunkedEncodingError: ('Connection broken: IncompleteRead(4 bytes read, 6 more expected)', IncompleteRead(4 bytes read, 6 more expected))"
-	assert failure(mut s, server.url('/chunked-end'), Options{}) == 'ChunkedEncodingError: Response ended prematurely'
-	assert failure(mut s, server.url('/chunked-bad'), Options{}) == 'ChunkedEncodingError: ("Connection broken: InvalidChunkLength(got length b\'zz\\\\r\\\\n\', 0 bytes read)", InvalidChunkLength(got length b\'zz\\r\\n\', 0 bytes read))'
-	assert failure(mut s, server.url('/gzip-bad'), Options{}) == "ContentDecodingError: ('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))"
-	assert failure(mut s, server.url('/nothing'), Options{}) == "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
-	assert failure(mut s, server.url('/garbage'), Options{}) == "ConnectionError: ('Connection aborted.', BadStatusLine('garbage\\r\\n'))"
+	assert failed(mut s, server.url('/short'), Options{}) == "ChunkedEncodingError: ('Connection broken: IncompleteRead(10 bytes read, 90 more expected)', IncompleteRead(10 bytes read, 90 more expected))"
+	assert failed(mut s, server.url('/chunked-short'), Options{}) == "ChunkedEncodingError: ('Connection broken: IncompleteRead(4 bytes read, 6 more expected)', IncompleteRead(4 bytes read, 6 more expected))"
+	assert failed(mut s, server.url('/chunked-end'), Options{}) == 'ChunkedEncodingError: Response ended prematurely'
+	assert failed(mut s, server.url('/chunked-bad'), Options{}) == 'ChunkedEncodingError: ("Connection broken: InvalidChunkLength(got length b\'zz\\\\r\\\\n\', 0 bytes read)", InvalidChunkLength(got length b\'zz\\r\\n\', 0 bytes read))'
+	assert failed(mut s, server.url('/gzip-bad'), Options{}) == "ContentDecodingError: ('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))"
+	assert failed(mut s, server.url('/nothing'), Options{}) == "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+	assert failed(mut s, server.url('/garbage'), Options{}) == "ConnectionError: ('Connection aborted.', BadStatusLine('garbage\\r\\n'))"
 }
 
 fn test_stream() ! {
@@ -623,7 +622,7 @@ fn test_stream() ! {
 	r.read(mut buf)!
 	r.close()
 	assert r.read(mut buf)! == 0
-	assert text_of(mut s, server.url('/x'))!.starts_with('GET /x ')
+	assert get(mut s, server.url('/x'))!.text().starts_with('GET /x ')
 }
 
 fn test_keep_alive() ! {
@@ -636,7 +635,7 @@ fn test_keep_alive() ! {
 	assert server.connections == 2
 	server.take()
 	// here it dies when the request is sent, which is then sent again
-	assert text_of(mut s, server.url('/drop-second'))! == 'first'
+	assert get(mut s, server.url('/drop-second'))!.text() == 'first'
 	assert server.take().map(it.connection) == [2, 3]
 	// sessions can share their connections
 	mut other := new_session()
@@ -649,7 +648,7 @@ fn test_redirects() ! {
 	mut server := start_server()!
 	mut s := new_session()
 	s.headers = Headers{}
-	mut r := get(mut s, server.url('/redirect?302&/redirect%3F301%26/end%2523x#frag'))!
+	mut r := get(mut s, server.url('/redirect?302&/redirect%3F301%26/end%252523x#frag'))!
 	assert r.url == server.url('/end%23x#frag')
 	assert r.status == 200
 	assert r.history.map(it.status) == [302, 301]
@@ -709,25 +708,25 @@ fn test_redirects() ! {
 	assert server.take()[1].header('Authorization') == 'again 302'
 	s.rebuild_auth = none
 
-	assert failure(mut s, server.url('/loop'), Options{}) == 'TooManyRedirects: Exceeded 30 redirects.'
+	assert failed(mut s, server.url('/loop'), Options{}) == 'TooManyRedirects: Exceeded 30 redirects.'
 	assert server.take().len == 31
-	assert failure(mut s, server.url('/redirect?302&ftp://x/y'), Options{}) == "InvalidSchema: No connection adapters were found for 'ftp://x/y'"
+	assert failed(mut s, server.url('/redirect?302&ftp://x/y'), Options{}) == "InvalidSchema: No connection adapters were found for 'ftp://x/y'"
 }
 
 fn test_timeouts() ! {
 	mut server := start_server()!
 	mut s := new_session()
-	assert failure(mut s, server.url('/slow'), timeout: value.v(0.2)) == "ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=${server.port}): Read timed out. (read timeout=0.2)"
-	assert failure(mut s, server.url('/slow-body'), timeout: value.json_loads('[null, 0.2]')!) == "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=${server.port}): Read timed out."
-	assert text_of(mut s, server.url('/slow'))! == 'late'
-	assert failure(mut s, server.url('/'), timeout: value.v(0)) == 'error: Attempted to set connect timeout to 0, but the timeout cannot be set to a value less than or equal to 0.'
+	assert failed(mut s, server.url('/slow'), timeout: value.v(0.2)) == "ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=${server.port}): Read timed out. (read timeout=0.2)"
+	assert failed(mut s, server.url('/slow-body'), timeout: value.json_loads('[null, 0.2]')!) == "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=${server.port}): Read timed out."
+	assert get(mut s, server.url('/slow'))!.text() == 'late'
+	assert failed(mut s, server.url('/'), timeout: value.v(0)) == 'error: Attempted to set connect timeout to 0, but the timeout cannot be set to a value less than or equal to 0.'
 
 	// a server that does not accept: its queue is full after the first connections
 	mut listener, port := listen_full()!
 	defer {
 		listener.close() or {}
 	}
-	message := failure(mut s, 'http://127.0.0.1:${port}/x', timeout: value.json_loads('[0.3, 5]')!)
+	message := failed(mut s, 'http://127.0.0.1:${port}/x', timeout: value.json_loads('[0.3, 5]')!)
 	assert message == "ConnectTimeout: HTTPConnectionPool(host='127.0.0.1', port=${port}): Max retries exceeded with url: /x (Caused by ConnectTimeoutError(HTTPConnection(host='127.0.0.1', port=${port}), 'Connection to 127.0.0.1 timed out. (connect timeout=0.3)'))"
 }
 
@@ -760,9 +759,9 @@ fn test_connection_errors() ! {
 		assert e.cause == 'NameResolutionError'
 		assert e.reason.starts_with("HTTPSConnection(host='host.invalid', port=443): Failed to resolve 'host.invalid' ([Errno -")
 	}
-	assert failure(mut s, 'nothing', Options{}) == "MissingSchema: Invalid URL 'nothing': No scheme supplied. Perhaps you meant https://nothing?"
-	assert failure(mut s, 'mailto:a@b', Options{}) == "InvalidSchema: No connection adapters were found for 'mailto:a@b'"
-	assert failure(mut s, 'http://127.0.0.1:${port}/',
+	assert failed(mut s, 'nothing', Options{}) == "MissingSchema: Invalid URL 'nothing': No scheme supplied. Perhaps you meant https://nothing?"
+	assert failed(mut s, 'mailto:a@b', Options{}) == "InvalidSchema: No connection adapters were found for 'mailto:a@b'"
+	assert failed(mut s, 'http://127.0.0.1:${port}/',
 		headers: {
 			'X': 'a\nb'
 		}
@@ -776,7 +775,7 @@ fn test_source_address() ! {
 	s.source_address = '127.0.0.2'
 	assert get(mut s, server.url('/'))!.status == 200
 	s.source_address = '192.0.2.1'
-	assert failure(mut s, server.url('/'), Options{}).contains('Failed to establish a new connection: [Errno 99] Cannot assign requested address')
+	assert failed(mut s, server.url('/'), Options{}).contains('Failed to establish a new connection: [Errno 99] Cannot assign requested address')
 }
 
 fn test_http_proxy() ! {
@@ -801,10 +800,10 @@ fn test_http_proxy() ! {
 	s.proxies = map[string]string{}
 	os.setenv('http_proxy', '127.0.0.1:${server.port}', true)
 	os.setenv('no_proxy', 'localhost', true)
-	assert text_of(mut s, 'http://example.test/')!.starts_with('GET http://example.test/ ')
-	assert text_of(mut s, 'http://localhost:${server.port}/')!.starts_with('GET / ')
+	assert get(mut s, 'http://example.test/')!.text().starts_with('GET http://example.test/ ')
+	assert get(mut s, 'http://localhost:${server.port}/')!.text().starts_with('GET / ')
 	s.trust_env = false
-	assert failure(mut s, 'http://example.invalid/', Options{}).contains('NameResolutionError')
+	assert failed(mut s, 'http://example.invalid/', Options{}).contains('NameResolutionError')
 	os.unsetenv('http_proxy')
 	os.unsetenv('no_proxy')
 
@@ -838,7 +837,8 @@ fn test_socks_proxy() ! {
 			}
 		)!
 		assert r.status == 200
-		assert <-asked == expected
+		request := <-asked
+		assert request == expected
 	}
 	for proxy, expected in {
 		'socks5://127.0.0.1:${port}': 'address 127.0.0.1'
@@ -850,15 +850,16 @@ fn test_socks_proxy() ! {
 			}
 		)!
 		assert r.text().starts_with('GET /x ')
-		assert <-asked == expected
+		request := <-asked
+		assert request == expected
 	}
-	message := failure(mut s, server.url('/x'),
+	message := failed(mut s, server.url('/x'),
 		proxies: {
 			'http': 'socks5h://u:wrong@127.0.0.1:${port}'
 		}
 	)
 	assert message.contains('Failed to establish a new connection: SOCKS5 authentication failed'), message
-	refused := failure(mut s, 'http://127.0.0.1:1/',
+	refused := failed(mut s, 'http://127.0.0.1:1/',
 		proxies: {
 			'http': 'socks5h://127.0.0.1:${port}'
 		}
@@ -890,22 +891,42 @@ fn test_tls() ! {
 		r = s.request('GET', url + '/large', verify: value.v(certificate))!
 		assert r.content()!.len == 1000000
 		assert s.request('GET', url + '/x', verify: value.v(false))!.status == 200
-		assert failure(mut s, url + '/x', Options{}).contains("(Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate')))")
+		assert failed(mut s, url + '/x', Options{}).contains("(Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate')))")
 	}
+	// one connection for each host and `verify`
+	assert server.connections == 4
+
+	// threads with a session each and a common adapter
+	mut threads := []thread int{}
+	for _ in 0 .. 4 {
+		threads << spawn fn (url string, certificate string, adapter &Adapter) int {
+			mut own := new_session()
+			own.adapter = adapter
+			mut size := 0
+			for _ in 0 .. 4 {
+				r := own.request('GET', url, verify: value.v(certificate)) or { return -1 }
+				size += (r.content() or { return -1 }).len
+			}
+			return size
+		}(name + '/large', certificate, s.adapter)
+	}
+	sizes := threads.wait()
+	assert sizes == [4000000, 4000000, 4000000, 4000000]
+
 	os.setenv('REQUESTS_CA_BUNDLE', certificate, true)
 	assert get(mut s, name + '/x')!.status == 200
 	os.unsetenv('REQUESTS_CA_BUNDLE')
-	assert failure(mut s, name, verify: value.v(dir + '/no.pem')) == 'error: Could not find a suitable TLS CA certificate bundle, invalid path: ${dir}/no.pem'
+	assert failed(mut s, name, verify: value.v(dir + '/no.pem')) == 'error: Could not find a suitable TLS CA certificate bundle, invalid path: ${dir}/no.pem'
 
 	// the name of the certificate has to be the one of the URL
 	proxy_port, _ := start_socks_server()!
-	message := failure(mut s, 'https://server.test:${server.port}/',
+	message := failed(mut s, 'https://server.test:${server.port}/',
 		verify:  value.v(certificate)
 		proxies: {
 			'https': 'socks5h://127.0.0.1:${proxy_port}'
 		}
 	)
-	assert message.contains("Hostname mismatch, certificate is not valid for \\'server.test\\'."), message
+	assert message.contains("Hostname mismatch, certificate is not valid for 'server.test'."), message
 
 	mut proxy := start_server()!
 	mut r := s.request('GET', name + '/x',
@@ -919,7 +940,7 @@ fn test_tls() ! {
 	seen := proxy.take()[0]
 	assert seen.line == 'CONNECT localhost:${server.port} HTTP/1.1'
 	assert seen.header('Proxy-Authorization') == 'Basic dTpw'
-	denied := failure(mut s, name + '/x',
+	denied := failed(mut s, name + '/x',
 		proxies: {
 			'https': 'http://bad:pass@127.0.0.1:${proxy.port}'
 		}
@@ -927,8 +948,8 @@ fn test_tls() ! {
 	assert denied == "ProxyError: HTTPSConnectionPool(host='localhost', port=${server.port}): Max retries exceeded with url: /x (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 407 Proxy Authentication Required')))"
 
 	// a server without TLS
-	plain := failure(mut s, 'https://127.0.0.1:${proxy.port}/', Options{})
-	assert plain.starts_with('SSLError: '), plain
+	plain := failed(mut s, 'https://127.0.0.1:${proxy.port}/', Options{})
+	assert plain == "SSLError: HTTPSConnectionPool(host='127.0.0.1', port=${proxy.port}): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SSL: WRONG_VERSION_NUMBER] wrong version number')))"
 }
 
 struct Canned {
@@ -993,14 +1014,15 @@ fn test_threads() ! {
 			return size
 		}(server.url('/large?${i}'))
 	}
-	assert threads.wait() == [5000000, 5000000, 5000000, 5000000]
+	sizes := threads.wait()
+	assert sizes == [5000000, 5000000, 5000000, 5000000]
 	assert server.connections == 4
 }
 
 // This one needs the internet. It says nothing when that is not there.
 fn test_internet() {
 	mut s := new_session()
-	timeout := value.v(20)
+	timeout := value.v(5)
 	mut r := s.request('GET', 'https://example.com/', timeout: timeout) or {
 		eprintln('example.com: ${err}')
 		return

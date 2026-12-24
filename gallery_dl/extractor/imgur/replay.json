@@ -1,0 +1,111 @@
+{
+ "cases": [
+  {"url": "https://imgur.com/abcdefg",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount", "json": {"id": "abcdefg", "title": "Test", "is_album": false, "created_at": "2016-11-10T14:24:35Z", "cover_id": "abcdefg", "ad_url": "", "ad_type": 0, "media": [{"id": "abcdefg", "ext": "jpeg", "name": "a name", "created_at": "2016-11-10T14:24:35Z", "size": 182, "metadata": {"title": "Title abcdefg", "description": "", "is_animated": false}}]}}
+   ]},
+  {"url": "i.imgur.com/abcdefgh.gifv",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount", "json": {"id": "abcdefg", "title": "Test", "is_album": false, "created_at": "2016-11-10T14:24:35Z", "cover_id": "abcdefg", "ad_type": 0, "media": [{"id": "abcdefg", "ext": "gif", "name": "a name", "created_at": "2016-11-10T14:24:35Z", "size": 182, "metadata": {"title": "Title abcdefg", "description": "", "is_animated": true}}]}}
+   ]},
+  {"url": "https://imgur.com/r/some_sub/abcde", "options": {"mp4": false, "client-id": "0123456789"},
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/media/abcde?include=media%2Ctags%2Caccount", "json": {"id": "abcde", "title": "Test", "is_album": false, "created_at": "2016-11-10T14:24:35Z", "cover_id": "abcde", "ad_url": "x", "media": [{"id": "abcde", "ext": "gif", "name": "a name", "created_at": "2016-11-10T14:24:35Z", "size": 182, "metadata": {"title": "Title abcde", "description": "", "is_animated": true}}]}}
+   ]},
+  {"url": "https://m.imgur.io/some-title-abcdefg",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount", "json": {"id": "abcdefg", "title": "Test", "is_album": false, "created_at": "2016-11-10T14:24:35Z", "cover_id": "abcdefg", "media": [{"id": "abcdefg", "ext": "gif", "name": "a name", "created_at": "2016-11-10T14:24:35Z", "size": 182, "metadata": {"title": "Title abcdefg", "description": "", "is_animated": false}}]}}
+   ]},
+  {"url": "https://imgur.com/abcdefg",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount", "json": {"id": "abcdefg", "media": []}}
+   ]},
+  {"url": "https://imgur.com/abcdefg",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount", "json": {"id": "abcdefg", "media": [{"id": "abcdefg", "ext": "png"}]}}
+   ]},
+  {"url": "https://imgur.com/abcdefg",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount", "text": "Imgur is over capacity", "status": 403, "reason": "Forbidden"},
+    {"url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount", "json": {"id": "abcdefg", "title": "Test", "is_album": false, "created_at": "2016-11-10T14:24:35Z", "cover_id": "abcdefg", "media": [{"id": "abcdefg", "ext": "png", "name": "a name", "created_at": "2016-11-10T14:24:35Z", "size": 182, "metadata": {"title": "Title abcdefg", "description": "", "is_animated": false}}]}}
+   ]},
+  {"url": "https://imgur.com/abcdefg", "options": {"retries": 0},
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount", "text": "over capacity", "status": 429, "reason": "Too Many Requests"},
+    {"url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount", "json": {"id": "abcdefg", "title": "Test", "is_album": false, "created_at": "2016-11-10T14:24:35Z", "cover_id": "abcdefg", "media": [{"id": "abcdefg", "ext": "png", "name": "a name", "created_at": "2016-11-10T14:24:35Z", "size": 182, "metadata": {"title": "Title abcdefg", "description": "", "is_animated": false}}]}}
+   ]},
+  {"url": "https://imgur.com/abcdefg",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount", "text": "no access", "status": 403, "reason": "Forbidden"}
+   ]},
+  {"url": "https://imgur.com/abcdefg",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount", "text": "over capacity", "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://imgur.com/a/some-title-abcde",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/albums/abcde?include=media%2Ctags%2Caccount", "json": {"id": "abcde", "title": "An Album", "is_album": true, "created_at": "2015-04-01T01:02:03Z", "ad_url": "", "ad_type": 0, "media": [{"id": "aaaaaaa", "ext": "jpeg", "name": "a name", "created_at": "2016-11-10T14:24:35Z", "size": 182, "metadata": {"title": "Title aaaaaaa", "description": "", "is_animated": false}}, {"id": "bbbbbbb", "ext": "mp4", "name": "a name", "created_at": "2016-11-10T14:24:35Z", "size": 182, "metadata": {"title": "Title bbbbbbb", "description": "", "is_animated": true}}]}}
+   ]},
+  {"url": "https://imgur.com/a/abcde",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/albums/abcde?include=media%2Ctags%2Caccount", "json": {"id": "abcde", "title": "", "is_album": true, "created_at": null, "media": [{"id": "aaaaaaa", "ext": "png", "name": "a name", "created_at": "2016-11-10T14:24:35Z", "size": 182, "metadata": {"title": "Title aaaaaaa", "description": "", "is_animated": false}}]}}
+   ]},
+  {"url": "https://imgur.com/a/abcde",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/albums/abcde?include=media%2Ctags%2Caccount", "json": {"id": "abcde"}}
+   ]},
+  {"url": "https://imgur.com/gallery/some-title-abcde",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/posts/abcde", "json": {"is_album": true}}
+   ]},
+  {"url": "https://imgur.com/t/some_tag/abcdefg",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/posts/abcdefg", "json": {"is_album": false}}
+   ]},
+  {"url": "https://imgur.com/user/Some_One",
+   "responses": [
+    {"url": "https://api.imgur.com/3/account/Some_One/submissions/0", "json": {"data": [{"id": "abcde", "title": "Item abcde", "is_album": true}, {"id": "abcdefg", "title": "Item abcdefg", "is_album": false}]}},
+    {"url": "https://api.imgur.com/3/account/Some_One/submissions/1", "json": {"data": [{"id": "bcdefgh", "title": "Item bcdefgh", "is_album": false}]}},
+    {"url": "https://api.imgur.com/3/account/Some_One/submissions/2", "json": {"data": []}}
+   ]},
+  {"url": "https://imgur.com/user/Some_One/submitted",
+   "responses": [
+    {"url": "https://api.imgur.com/3/account/Some_One/submissions/0", "json": {"success": false}}
+   ]},
+  {"url": "https://imgur.com/user/Some_One/favorites",
+   "responses": [
+    {"url": "https://api.imgur.com/3/account/Some_One/gallery_favorites/0", "json": {"data": [{"id": "abcde", "title": "Item abcde", "is_album": true}]}},
+    {"url": "https://api.imgur.com/3/account/Some_One/gallery_favorites/1", "json": {"data": null}}
+   ]},
+  {"url": "https://imgur.com/user/Some_One/favorites/folder/12345/title",
+   "responses": [
+    {"url": "https://api.imgur.com/3/account/Some_One/folders/12345/favorites?client_id=546c25a59c58ad7&page=0&sort=newest", "json": {"data": [{"id": "abcde", "title": "Item abcde", "is_album": true}]}},
+    {"url": "https://api.imgur.com/3/account/Some_One/folders/12345/favorites?client_id=546c25a59c58ad7&page=1&sort=newest", "json": {"data": [{"id": "abcdefg", "title": "Item abcdefg", "is_album": false}]}},
+    {"url": "https://api.imgur.com/3/account/Some_One/folders/12345/favorites?client_id=546c25a59c58ad7&page=2&sort=newest", "json": {"data": []}}
+   ]},
+  {"url": "https://imgur.com/user/me", "options": {"cookies": {"accesstoken": "abc"}},
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/accounts/me/all_posts?include=media%2Ctags%2Caccount&page=1&sort=-created_at&client_id=546c25a59c58ad7", "json": [{"id": "abcde", "title": "Item abcde", "is_album": true}, {"id": "abcdefg", "title": "Item abcdefg", "is_album": false}]},
+    {"url": "https://api.imgur.com/post/v1/accounts/me/all_posts?include=media%2Ctags%2Caccount&page=2&sort=-created_at&client_id=546c25a59c58ad7", "json": []}
+   ]},
+  {"url": "https://imgur.com/user/me/hidden",
+   "responses": [
+    {"url": "https://api.imgur.com/post/v1/accounts/me/hidden_albums?include=media%2Ctags%2Caccount&page=1&sort=-created_at&client_id=546c25a59c58ad7", "json": [{"id": "abcde", "title": "Item abcde", "is_album": true}]},
+    {"url": "https://api.imgur.com/post/v1/accounts/me/hidden_albums?include=media%2Ctags%2Caccount&page=2&sort=-created_at&client_id=546c25a59c58ad7", "json": []}
+   ]},
+  {"url": "https://imgur.com/r/some_sub",
+   "responses": [
+    {"url": "https://api.imgur.com/3/gallery/r/some_sub/0", "json": {"data": [{"id": "abcdefg", "title": "Item abcdefg", "is_album": false}]}},
+    {"url": "https://api.imgur.com/3/gallery/r/some_sub/1", "json": {"data": []}}
+   ]},
+  {"url": "https://imgur.com/t/some_tag",
+   "responses": [
+    {"url": "https://api.imgur.com/3/gallery/t/some_tag/0", "json": {"data": {"name": "some_tag", "items": [{"id": "abcdefg", "title": "Item abcdefg", "is_album": false}]}}},
+    {"url": "https://api.imgur.com/3/gallery/t/some_tag/1", "json": {"data": {"name": "some_tag", "items": []}}}
+   ]},
+  {"url": "https://imgur.com/search/score/all?q=some+thing%20else",
+   "responses": [
+    {"url": "https://api.imgur.com/3/gallery/search/0?q=some+thing+else", "json": {"data": [{"id": "abcdefg", "title": "Item abcdefg", "is_album": false}, {"id": "x"}]}}
+   ]}
+ ]
+}

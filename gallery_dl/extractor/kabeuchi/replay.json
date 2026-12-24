@@ -1,0 +1,41 @@
+{
+ "cases": [
+  {"url": "https://kabe-uchiroom.com/mypage/?id=123456789",
+   "responses": [
+    {"url": "https://kabe-uchiroom.com/mypage/?id=123456789", "text": "<script>var user_friend_id = \"4321\";</script>"},
+    {"url": "https://kabe-uchiroom.com/get_posts.php", "json": {"datas": [{"id": "9", "title": "title 9", "twitter_id": "some_one", "twitter_user_id": "123456789", "created_at": "2020-08-01 12:30:45", "image1": "a.jpg", "image2": "b.png", "image3": "c%20d.JPEG", "image4": null, "image5": null, "image6": null}, {"id": "8", "title": "title 8", "twitter_id": "some_one", "twitter_user_id": "123456789", "created_at": "2020-08-01 12:30:45", "image1": "ad.jpg", "image2": null, "image3": null, "image4": null, "image5": null, "image6": null, "is_ad": true}, {"id": "7", "title": "title 7", "twitter_id": "some_one", "twitter_user_id": "123456789", "created_at": "2020-08-01 12:30:45", "image1": "", "image2": null, "image3": null, "image4": null, "image5": null, "image6": null}, {"id": "6", "title": "title 6", "twitter_id": "some_one", "twitter_user_id": "123456789", "created_at": "2020-08-01 12:30:45", "image1": null, "image2": null, "image3": null, "image4": null, "image5": null, "image6": null}, {"id": "5", "title": "title 5", "twitter_id": "some_one", "twitter_user_id": "123456789", "created_at": "2020-08-01 12:30:45", "image1": "1.jpg", "image2": "2.jpg", "image3": "3.jpg", "image4": "4.jpg", "image5": "5.jpg", "image6": "6.jpg", "is_ad": false}], "last_data": "1"}, "method": "POST"},
+    {"url": "https://kabe-uchiroom.com/get_posts.php", "json": {"datas": [{"id": "1", "title": "title 1", "twitter_id": "some_one", "twitter_user_id": "123456789", "created_at": "unknown", "image1": "z.jpg", "image2": "", "image3": "y.jpg", "image4": null, "image5": null, "image6": null}], "last_data": "1"}, "method": "POST"}
+   ]},
+  {"url": "kabe-uchiroom.com/mypage?id=123456789",
+   "responses": [
+    {"url": "https://kabe-uchiroom.com/mypage/?id=123456789", "text": "<script>var user_friend_id = \"4321\";</script>"},
+    {"url": "https://kabe-uchiroom.com/get_posts.php", "json": {"datas": [{"id": 3, "title": "title 3", "twitter_id": "some_one", "twitter_user_id": "123456789", "created_at": "2020-08-01 12:30:45", "image1": "a.jpg", "image2": null, "image3": null, "image4": null, "image5": null, "image6": null}], "last_data": "3"}, "method": "POST"},
+    {"url": "https://kabe-uchiroom.com/get_posts.php", "json": {"datas": [], "last_data": null}, "method": "POST"}
+   ]},
+  {"url": "https://kabe-uchiroom.com/mypage/?id=123456789",
+   "responses": [
+    {"url": "https://kabe-uchiroom.com/mypage/?id=123456789", "text": "<script>var user_friend_id = \"4321\";</script>"},
+    {"url": "https://kabe-uchiroom.com/get_posts.php", "json": {"datas": {"a": 1}}, "method": "POST"}
+   ]},
+  {"url": "https://kabe-uchiroom.com/mypage/?id=123456789",
+   "responses": [
+    {"url": "https://kabe-uchiroom.com/mypage/?id=123456789", "text": "<script>var user_friend_id = \"4321\";</script>"},
+    {"url": "https://kabe-uchiroom.com/get_posts.php", "json": {"datas": false}, "method": "POST"}
+   ]},
+  {"url": "https://kabe-uchiroom.com/mypage/?id=123456789",
+   "responses": [
+    {"url": "https://kabe-uchiroom.com/mypage/?id=123456789", "text": "<script>var user_friend_id = \"4321\";</script>"},
+    {"url": "https://kabe-uchiroom.com/get_posts.php", "json": {"datas": [{"id": 1}], "last_data": 1}, "method": "POST"}
+   ]},
+  {"url": "https://kabe-uchiroom.com/mypage/?id=123456789",
+   "responses": [
+    {"url": "https://kabe-uchiroom.com/mypage/?id=123456789", "text": "<script>var user_friend_id = \"4321\";</script>"},
+    {"url": "https://kabe-uchiroom.com/get_posts.php", "json": {"error": 1}, "method": "POST"}
+   ]},
+  {"url": "https://kabe-uchiroom.com/mypage/?id=123456789",
+   "responses": [
+    {"url": "https://kabe-uchiroom.com/mypage/?id=123456789", "status": 302, "reason": "Found", "headers": {"Location": "/"}, "text": ""},
+    {"url": "https://kabe-uchiroom.com/", "text": "<html>top</html>"}
+   ]}
+ ]
+}

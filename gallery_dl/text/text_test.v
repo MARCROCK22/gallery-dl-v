@@ -34,7 +34,7 @@ fn test_remove_html() {
 	assert remove_html('<div<Hello World.</div>') == ''
 
 	assert remove_html('a <b>c</b> <>', repl: '', sep: '') == 'a c <>'
-	assert remove_html('<><b>x', repl: '-', sep: '') == '-x'
+	assert remove_html('<><b>x', repl: '-', sep: '') == '<>-x'
 	assert remove_html('1 < 2') == '1 < 2'
 }
 

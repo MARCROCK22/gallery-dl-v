@@ -238,11 +238,14 @@ pub fn (u Url) hostname() string {
 // str is urllib.parse.urlunsplit().
 pub fn (u Url) str() string {
 	mut url := u.path
-	if u.netloc != '' || (url.starts_with('//') && u.scheme != '') {
+	if u.netloc != '' {
 		if url != '' && !url.starts_with('/') {
 			url = '/' + url
 		}
 		url = '//' + u.netloc + url
+	} else if url.starts_with('//')
+		|| (u.scheme in schemes_with_netloc && (url == '' || url.starts_with('/'))) {
+		url = '//' + url
 	}
 	if u.scheme != '' {
 		url = u.scheme + ':' + url
@@ -255,6 +258,8 @@ pub fn (u Url) str() string {
 	}
 	return url
 }
+
+const schemes_with_netloc = ['http', 'https', 'ftp', 'file', 'sftp', 'ws', 'wss']
 
 // urljoin is urllib.parse.urljoin(base, url).
 pub fn urljoin(base string, url string) string {

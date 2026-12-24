@@ -1,0 +1,168 @@
+[{
+ "archive": "{gallery_key}_{image_key}",
+ "basecategory": "",
+ "category": "imagebam",
+ "class": "ImagebamGalleryExtractor",
+ "directory": ["{category}", "{title} {gallery_key}"],
+ "filename": "{num:>03} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "gallery_key": "GAAA1", "title": "x"}],
+  ["url", "https://images3.imagebam.com/aa/bb/cc/3.jpg", {"count": 3, "extension": "png", "filename": "three", "gallery_key": "GAAA1", "image_key": "M3", "num": 1, "title": "x", "url": "https://images3.imagebam.com/aa/bb/cc/3.jpg"}],
+  ["url", "https://images2.imagebam.com/aa/bb/cc/2.jpg", {"count": 3, "extension": "", "filename": "two", "gallery_key": "GAAA1", "image_key": "2", "num": 2, "title": "x", "url": "https://images2.imagebam.com/aa/bb/cc/2.jpg"}],
+  ["url", "https://images1.imagebam.com/aa/bb/cc/1.jpg", {"count": 3, "extension": "jpg", "filename": "one & 1", "gallery_key": "GAAA1", "image_key": "M1", "num": 3, "title": "x", "url": "https://images1.imagebam.com/aa/bb/cc/1.jpg"}]
+ ],
+ "order": [3, 4, 5, 6],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nsfw_inter=1; sfw_inter=1", "referer": "https://www.imagebam.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagebam.com/view/GAAA1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.imagebam.com/view/GAAA1?page=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.imagebam.com/view/M3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.imagebam.com/view/M3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.imagebam.com/image/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.imagebam.com/view/M1"}
+ ],
+ "root": "https://www.imagebam.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_key}_{image_key}",
+ "basecategory": "",
+ "category": "imagebam",
+ "class": "ImagebamGalleryExtractor",
+ "directory": ["{category}", "{title} {gallery_key}"],
+ "filename": "{num:>03} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "gallery_key": "abc", "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nsfw_inter=1; sfw_inter=1", "referer": "https://www.imagebam.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagebam.com/gallery/abc"}
+ ],
+ "root": "https://www.imagebam.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_key}_{image_key}",
+ "basecategory": "",
+ "category": "imagebam",
+ "class": "ImagebamGalleryExtractor",
+ "directory": ["{category}", "{title} {gallery_key}"],
+ "error": ["NotFoundError", "Requested gallery could not be found"],
+ "filename": "{num:>03} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nsfw_inter=1; sfw_inter=1", "referer": "https://www.imagebam.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagebam.com/gallery/missing"}
+ ],
+ "root": "https://www.imagebam.com",
+ "status": 4,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{image_key}",
+ "basecategory": "",
+ "category": "imagebam",
+ "class": "ImagebamImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "png", "filename": "a.b", "image_key": "94d56c502511890", "url": "https://images4.imagebam.com/aa/bb/cc/4.jpg"}],
+  ["url", "https://images4.imagebam.com/aa/bb/cc/4.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nsfw_inter=1; sfw_inter=1", "referer": "https://www.imagebam.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagebam.com/image/94d56c502511890"}
+ ],
+ "root": "https://www.imagebam.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{image_key}",
+ "basecategory": "",
+ "category": "imagebam",
+ "class": "ImagebamImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "", "filename": "a.averyveryverylongextension", "image_key": "94d56c502511890", "url": "https://images5.imagebam.com/aa/bb/cc/5.jpg"}],
+  ["url", "https://images5.imagebam.com/aa/bb/cc/5.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nsfw_inter=1; sfw_inter=1", "referer": "https://www.imagebam.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagebam.com/image/94d56c502511890"}
+ ],
+ "root": "https://www.imagebam.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{image_key}",
+ "basecategory": "",
+ "category": "imagebam",
+ "class": "ImagebamImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "gif", "filename": "c", "image_key": "ME8JOQP", "url": "https://images6.imagebam.com/aa/bb/cc/6.jpg"}],
+  ["url", "https://images6.imagebam.com/aa/bb/cc/6.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nsfw_inter=1; sfw_inter=1", "referer": "https://www.imagebam.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagebam.com/view/ME8JOQP"}
+ ],
+ "root": "https://www.imagebam.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{image_key}",
+ "basecategory": "",
+ "category": "imagebam",
+ "class": "ImagebamImageExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested image could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nsfw_inter=1; sfw_inter=1", "referer": "https://www.imagebam.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagebam.com/view/ME8JOQP"}
+ ],
+ "root": "https://www.imagebam.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{image_key}",
+ "basecategory": "",
+ "category": "imagebam",
+ "class": "ImagebamImageExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nsfw_inter=1; sfw_inter=1", "referer": "https://www.imagebam.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagebam.com/view/MNOALT"}
+ ],
+ "root": "https://www.imagebam.com",
+ "status": 0,
+ "subcategory": "image"
+}]

@@ -7,7 +7,7 @@
   {"url": "https://nijie.info/members_illust.php?id=77",
    "options": {"cookies": {"nijie_tok": "t"}},
    "responses": [
-    {"url": "https://nijie.info/members_illust.php?id=77&p=1", "text": "<title></title><br />some &amp; one<<a illust_id=\"1\"><a illust_id=\"2\"><a rel=\"next\" href=\"x\">"},
+    {"url": "https://nijie.info/members_illust.php?id=77&p=1", "text": "<title></title><br />some &amp; one<<a illust_id=\"1\"><a illust_id=\"1\"><a illust_id=\"2\"><a illust_id=\"1\"><a rel=\"next\" href=\"x\">"},
     {"url": "https://nijie.info/view.php?id=1", "text": "<meta name=\"keywords\" content=\"title ,artist,tag1,tag2,x&amp;y,nijie\" /><script>{\"description\": \"some &amp;lt;b&amp;gt; text\",\"datePublished\": \"Mon Jan 09 23:29:11 2023\"}</script><a href=\"/members.php?id=77\">x</a><img itemprop=\"image\" src=\"//x/before.png\"><div id=\"view-center\"><img itemprop=\"image\" src=\"//pic.nijie.net/01/1_0.jpg\">"},
     {"url": "https://nijie.info/view.php?id=2", "status": 404, "reason": "Not Found", "text": ""},
     {"url": "https://nijie.info/members_illust.php?id=77&p=2", "text": "<title></title><br />other<<a illust_id=\"3\">"},
@@ -80,16 +80,9 @@
   {"url": "https://nijie.info/view.php?id=1",
    "options": {"cookies": {"horne_tok": "t"}}},
   {"url": "https://nijie.info/view.php?id=1",
-   "options": {"username": "u", "password": "p"},
-   "responses": [
-    {"url": "https://nijie.info/login_int.php", "method": "POST", "headers": {"Set-Cookie": ["nijie_tok=abc; Domain=.nijie.info; Path=/; Expires=Fri, 15 Jan 2027 12:00:00 GMT", "NIJIEIJIEID=1; Path=/"]}, "text": "ok"},
-    {"url": "https://nijie.info/view.php?id=1", "text": "<meta name=\"keywords\" content=\"title ,artist,tag1,tag2,x&amp;y,nijie\" /><script>{\"description\": \"some &amp;lt;b&amp;gt; text\",\"datePublished\": \"Mon Jan 09 23:29:11 2023\"}</script><a href=\"/members.php?id=77\">x</a><img itemprop=\"image\" src=\"//x/before.png\"><div id=\"view-center\"><img itemprop=\"image\" src=\"//pic.nijie.net/01/1_0.jpg\">"}
-   ]},
+   "options": {"username": "u", "password": "p"}},
   {"url": "https://horne.red/view.php?id=1",
-   "options": {"username": "u", "password": "p"},
-   "responses": [
-    {"url": "https://horne.red/login_int.php", "method": "POST", "text": "<a href=\"/login.php\">"}
-   ]},
+   "options": {"username": "u", "password": "p"}},
   {"url": "https://nijie.info/like_my.php",
    "options": {"username": "u", "password": "p"},
    "cache": {"nijie._login_impl-u": {"nijie_tok": "cached"}},

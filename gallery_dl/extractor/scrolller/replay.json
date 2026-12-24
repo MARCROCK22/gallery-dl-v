@@ -42,22 +42,22 @@
    ]},
   {"url": "https://scrolller.com/reddit-user/some%20one",
    "responses": [
-    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getUserPosts": {"iterator": "it1", "items": [{"id": 1, "title": "T1", "subredditTitle": "pics", "albumContent": null, "mediaSources": [{"url": "https://images.scrolller.com/x/1-a.jpg", "width": 100, "height": 10, "isOptimized": true}, {"url": "https://images.scrolller.com/x/1-b.jpg", "width": 200, "height": 10, "isOptimized": true}, {"url": "https://images.scrolller.com/x/1-c.jpg", "width": 200, "height": 10, "isOptimized": false}, {"url": "https://images.scrolller.com/x/1-d.jpg", "width": 200, "height": 10, "isOptimized": false}], "posted_by": "x"}]}}}},
-    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getUserPosts": {"iterator": null, "items": [{"id": 2, "title": "T2", "subredditTitle": "pics", "albumContent": null, "mediaSources": [{"url": "https://images.scrolller.com/x/2-a.jpg", "width": 100, "height": 10, "isOptimized": true}, {"url": "https://images.scrolller.com/x/2-b.jpg", "width": 200, "height": 10, "isOptimized": true}, {"url": "https://images.scrolller.com/x/2-c.jpg", "width": 200, "height": 10, "isOptimized": false}, {"url": "https://images.scrolller.com/x/2-d.jpg", "width": 200, "height": 10, "isOptimized": false}], "posted_by": "x"}]}}}}
+    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getRedditUserPosts": {"iterator": "it1", "items": [{"id": 1, "title": "T1", "subredditTitle": "pics", "albumContent": null, "mediaSources": [{"url": "https://images.scrolller.com/x/1-a.jpg", "width": 100, "height": 10, "isOptimized": true}, {"url": "https://images.scrolller.com/x/1-b.jpg", "width": 200, "height": 10, "isOptimized": true}, {"url": "https://images.scrolller.com/x/1-c.jpg", "width": 200, "height": 10, "isOptimized": false}, {"url": "https://images.scrolller.com/x/1-d.jpg", "width": 200, "height": 10, "isOptimized": false}], "reddit_posted_by": "x"}]}}}},
+    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getRedditUserPosts": {"iterator": null, "items": [{"id": 2, "title": "T2", "subredditTitle": "pics", "albumContent": null, "mediaSources": [{"url": "https://images.scrolller.com/x/2-a.jpg", "width": 100, "height": 10, "isOptimized": true}, {"url": "https://images.scrolller.com/x/2-b.jpg", "width": 200, "height": 10, "isOptimized": true}, {"url": "https://images.scrolller.com/x/2-c.jpg", "width": 200, "height": 10, "isOptimized": false}, {"url": "https://images.scrolller.com/x/2-d.jpg", "width": 200, "height": 10, "isOptimized": false}], "reddit_posted_by": "x"}]}}}}
    ]},
   {"url": "https://scrolller.com/reddit-user/someone",
    "responses": [
-    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getUserPosts": {"iterator": null, "items": []}}}},
-    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getUserPosts": {"iterator": null, "items": [{"id": 1, "title": "T1", "subredditTitle": "pics", "albumContent": null, "mediaSources": [{"url": "https://images.scrolller.com/x/1-a.jpg", "width": 100, "height": 10, "isOptimized": true}, {"url": "https://images.scrolller.com/x/1-b.jpg", "width": 200, "height": 10, "isOptimized": true}, {"url": "https://images.scrolller.com/x/1-c.jpg", "width": 200, "height": 10, "isOptimized": false}, {"url": "https://images.scrolller.com/x/1-d.jpg", "width": 200, "height": 10, "isOptimized": false}], "posted_by": "x"}]}}}}
+    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getRedditUserPosts": {"iterator": null, "items": []}}}},
+    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getRedditUserPosts": {"iterator": null, "items": [{"id": 1, "title": "T1", "subredditTitle": "pics", "albumContent": null, "mediaSources": [{"url": "https://images.scrolller.com/x/1-a.jpg", "width": 100, "height": 10, "isOptimized": true}, {"url": "https://images.scrolller.com/x/1-b.jpg", "width": 200, "height": 10, "isOptimized": true}, {"url": "https://images.scrolller.com/x/1-c.jpg", "width": 200, "height": 10, "isOptimized": false}, {"url": "https://images.scrolller.com/x/1-d.jpg", "width": 200, "height": 10, "isOptimized": false}], "reddit_posted_by": "x"}]}}}}
    ]},
   {"url": "https://scrolller.com/reddit-user/none",
    "responses": [
-    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getUserPosts": null}}}
+    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getRedditUserPosts": null}}}
    ]},
   {"url": "https://scrolller.com/reddit-user/later",
    "responses": [
-    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getUserPosts": {"items": []}}}},
-    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getUserPosts": null}}}
+    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getRedditUserPosts": {"items": []}}}},
+    {"url": "https://api.scrolller.com/admin", "method": "POST", "json": {"data": {"getRedditUserPosts": null}}}
    ]},
   {"url": "https://scrolller.com/following",
    "responses": []},

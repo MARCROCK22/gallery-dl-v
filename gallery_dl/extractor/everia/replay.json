@@ -2,7 +2,18 @@
  "cases": [
   {"url": "https://everia.club/2024/09/23/some-%ec%a1%b0-t/",
    "responses": [
-    {"url": "https://everia.club/2024/09/23/some-%EC%A1%B0-t/", "text": "<body class=\"post-in-category-kOREA x\"><h1 itemprop=\"headline\">Some 조, &#8216;Title&#8217;</h1><a rel=\"tag\">[Tag]</a><a rel=\"tag\">Two 조</a><div itemprop=\"text\"><img alt=\"\" lazy-src=\"https://1.example.org/s0/%E9%9B%AF+%281%29.jpg\"><img lazy-src=\"https://1.example.org/s0/2.PNG\"><h3>x</h3><img lazy-src=\"https://1.example.org/no.jpg\">"}
+    {"url": "https://everia.club/2024/09/23/some-%EC%A1%B0-t/", "text": "<body class=\"post-in-category-kOREA x\"><h1 itemprop=\"headline\">Some 조, &#8216;Title&#8217;</h1><a rel=\"tag\">[Tag]</a><a rel=\"tag\">Two 조</a><div itemprop=\"text\"><img alt=\"\" lazy-src=\"https://1.example.org/s0/%E9%9B%AF+%281%29.jpg\"><img lazy-src=\"https://1.example.org/s0/2.PNG\"><h3>x</h3><img lazy-src=\"https://1.example.org/after.jpg\"></article><img src=\"https://1.example.org/no.jpg\">"}
+   ]},
+  {"url": "https://everia.club/2025/01/02/pages",
+   "responses": [
+    {"url": "https://everia.club/2025/01/02/pages/", "text": "<h1 itemprop=\"headline\">Pages</h1><article><div itemprop=\"text\"><img src=\"https://1.example.org/s0/1.jpg\"> <img alt=\"\" src=\"https://1.example.org/s0/1-small.jpg\" lazy-src=\"https://1.example.org/s0/2.jpg\"><h3>x</h3><img class=\"x\" src=\"https://1.example.org/s0/%E9%9B%AF.webp\">\n<img\nsrc=\"https://1.example.org/newline.jpg\"></article><img src=\"https://1.example.org/no.jpg\"><div class=\"page-links\">Pages: <span>1</span> <a href=\"https://everia.club/2025/01/02/pages/2/?a=1&amp;b=2\">2</a> <a href=\"https://everia.club/2025/01/02/pages/3/\">3</a></div>"},
+    {"url": "https://everia.club/2025/01/02/pages/2/?a=1&b=2", "text": "<div itemprop=\"text\"><img src=\"https://1.example.org/s0/4.jpg\"></article><div class=\"page-links\"><a href=\"https://everia.club/2025/01/02/pages/9/\">9</a></div>"},
+    {"url": "https://everia.club/2025/01/02/pages/3/", "text": "<div itemprop=\"text\"></article>"}
+   ]},
+  {"url": "https://everia.club/2025/01/02/gone",
+   "responses": [
+    {"url": "https://everia.club/2025/01/02/gone/", "text": "<div itemprop=\"text\"><img src=\"https://1.example.org/s0/1.jpg\"></article><div class=\"page-links\"><a href=\"https://everia.club/2025/01/02/gone/2/\">2</a></div>"},
+    {"url": "https://everia.club/2025/01/02/gone/2/", "status": 404, "reason": "Not Found", "text": ""}
    ]},
   {"url": "everia.club/2024/09/23/empty",
    "responses": [

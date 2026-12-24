@@ -296,6 +296,12 @@ fn test_timedelta() {
 	assert TimeDelta{1_500_000}.total_seconds() == 1.5
 	a := new_datetime(2020, 1, 1, 0, 0, 0, 0)!
 	assert a.add(TimeDelta{86400 * 1_000_000})!.str() == '2020-01-02 00:00:00'
+	if _ := invalid_datetime.add(TimeDelta{-1}) {
+		assert false
+	} else {
+		assert error_name(err) == 'OverflowError'
+		assert err.msg() == 'date value out of range'
+	}
 }
 
 fn count_to(n int, emit Emit) ! {

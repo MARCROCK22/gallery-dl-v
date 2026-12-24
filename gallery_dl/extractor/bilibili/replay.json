@@ -1,0 +1,45 @@
+{
+ "cases": [
+  {"url": "https://www.bilibili.com/opus/101",
+   "responses": [
+    {"url": "https://www.bilibili.com/opus/101", "text": "<script>window._riskdata_ = 1</script>"},
+    {"url": "https://www.bilibili.com/opus/101", "text": "<script>window.__INITIAL_STATE__={\"id\":\"101\",\"theme\":\"light\",\"detail\":{\"basic\":{\"uid\":7},\"modules\":[{\"module_type\":\"MODULE_TYPE_TOP\",\"module_top\":{\"display\":{\"album\":{\"pics\":[{\"url\":\"http://i0.example.org/bfs/top.jpg\",\"width\":712,\"height\":1068,\"size\":115.80999755859375}]}}}},{\"module_type\":\"MODULE_TYPE_AUTHOR\",\"module_author\":{\"name\":\"\u5e73\",\"mid\":7}},{\"module_type\":\"MODULE_TYPE_CONTENT\",\"module_content\":{\"paragraphs\":[{\"para_type\":1,\"text\":{}},{\"para_type\":2,\"pic\":{\"pics\":[{\"url\":\"http://i0.example.org/bfs/live.jpg\",\"live_url\":\"https://i0.example.org/video/clip.mp4\",\"width\":4096},{\"url\":\"http://i0.example.org/bfs/second.png\",\"live_url\":null}]}},{\"para_type\":2,\"pic\":null},{\"para_type\":2,\"pic\":{}}]}}]}};(function(){})()</script>"}
+   ]},
+  {"url": "https://t.bilibili.com/102",
+   "options": {"livephoto": false},
+   "responses": [
+    {"url": "https://www.bilibili.com/opus/102", "text": "<script>window.__INITIAL_STATE__={\"id\":\"102\",\"detail\":{\"modules\":[{\"module_type\":\"MODULE_TYPE_TOP\",\"module_top\":{\"display\":null}},{\"module_type\":\"MODULE_TYPE_AUTHOR\",\"module_author\":{}},{\"module_type\":\"MODULE_TYPE_CONTENT\",\"module_content\":{\"paragraphs\":[{\"pic\":{\"pics\":[{\"url\":\"http://i0.example.org/bfs/live.jpg\",\"live_url\":\"https://i0.example.org/video/clip.mp4\"}]}}]}}]}};</script>"}
+   ]},
+  {"url": "https://www.bilibili.com/opus/103",
+   "responses": [
+    {"url": "https://www.bilibili.com/opus/103", "text": "<script>window.__INITIAL_STATE__={\"id\":\"103\",\"detail\":{\"modules\":[{\"module_type\":\"MODULE_TYPE_BLOCKED\",\"module_blocked\":{\"hint_message\":\"exclusive\\nmembers only\"}},{\"module_type\":\"MODULE_TYPE_BLOCKED\",\"module_blocked\":{}},{\"module_type\":\"MODULE_TYPE_AUTHOR\",\"module_author\":{\"name\":\"n\",\"mid\":8}}]}};</script>"}
+   ]},
+  {"url": "https://www.bilibili.com/opus/104",
+   "responses": [{"url": "https://www.bilibili.com/opus/104", "text": "<html></html>"}]},
+  {"url": "https://www.bilibili.com/opus/105",
+   "responses": [{"url": "https://www.bilibili.com/opus/105", "text": "<script>window.__INITIAL_STATE__={\"id\":\"105\",\"detail\":{\"modules\":[{\"module_type\":\"MODULE_TYPE_TITLE\"}]}};</script>"}]},
+  {"url": "https://space.bilibili.com/7/article",
+   "responses": [
+    {"url": "https://api.bilibili.com/x/polymer/web-dynamic/v1/opus/feed/space?host_mid=7", "json": {"code": 0, "data": {"items": [{"opus_id": "11", "content": "a", "cover": {"url": "x"}}, {"opus_id": "12", "content": "b"}], "has_more": true}}},
+    {"url": "https://api.bilibili.com/x/polymer/web-dynamic/v1/opus/feed/space?host_mid=7&offset=12", "json": {"code": 0, "data": {"items": [{"opus_id": "13"}], "has_more": false}}}
+   ]},
+  {"url": "https://space.bilibili.com/8/upload/opus",
+   "responses": [
+    {"url": "https://api.bilibili.com/x/polymer/web-dynamic/v1/opus/feed/space?host_mid=8", "json": {"code": -352, "message": "-352", "data": null}}
+   ]},
+  {"url": "https://space.bilibili.com/9/dynamic",
+   "responses": [
+    {"url": "https://api.bilibili.com/x/polymer/web-dynamic/v1/opus/feed/space?host_mid=9", "json": {"message": "no code"}}
+   ]},
+  {"url": "https://space.bilibili.com/7/favlist?fid=opus",
+   "responses": [
+    {"url": "https://api.bilibili.com/x/polymer/web-dynamic/v1/opus/feed/fav?page=1&page_size=20", "json": {"code": 0, "data": {"items": [{"opus_id": 21}, {"opus_id": 22}], "has_more": true}}},
+    {"url": "https://api.bilibili.com/x/polymer/web-dynamic/v1/opus/feed/fav?page=2&page_size=20", "json": {"code": 0, "data": {"items": [{"opus_id": 23}]}}}
+   ]},
+  {"url": "https://space.bilibili.com/7/favlist?fid=opus",
+   "options": {"cookies": {"SESSDATA": "s"}},
+   "responses": [
+    {"url": "https://api.bilibili.com/x/polymer/web-dynamic/v1/opus/feed/fav?page=1&page_size=20", "json": {"code": 0, "data": {"items": [], "has_more": 0}}}
+   ]}
+ ]
+}

@@ -1,0 +1,243 @@
+[{
+ "archive": "{type}_{id}",
+ "basecategory": "",
+ "category": "topfaps",
+ "class": "TopfapsModelExtractor",
+ "directory": ["{category}", "{creator}"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "topfaps", "2: No image URL found"]
+ ],
+ "messages": [
+  ["directory", {"creator": "some-one", "date": {"$date": "2026-01-02T03:04:05"}, "extension": "webp", "filename": "ab1", "id": 1, "model_id": 7, "product_code": null, "thumbnail": "/t.jpg", "title": "A & B 1", "type": "photo", "views": 5}],
+  ["url", "https://topfaps.com/storage/images/7/1/ab1.webp", "="],
+  ["directory", {"creator": "some-one", "date": {"$date": null}, "extension": "jpg", "filename": "a b", "id": 3, "model_id": null, "product_code": null, "thumbnail": null, "title": "", "type": "photo", "views": null}],
+  ["url", "/x/a%20b.jpg", "="],
+  ["directory", {"_ytdl_manifest": "hls", "_ytdl_manifest_headers": {"Origin": "https://topfaps.com", "Referer": "https://topfaps.com/", "User-Agent": "test"}, "creator": "some-one", "date": {"$date": "2026-01-02T03:04:05"}, "extension": "mp4", "filename": "5", "id": 5, "model_id": 7, "product_code": null, "thumbnail": "/t.jpg", "title": "A & B 5", "type": "video", "views": 5}],
+  ["url", "ytdl:https://topfaps.example/m3u8/5.m3u8?time=1&sig=a", "="],
+  ["directory", {"_ytdl_manifest": "hls", "_ytdl_manifest_headers": {"Origin": "https://topfaps.com", "Referer": "https://topfaps.com/", "User-Agent": "test"}, "creator": "some-one", "date": {"$date": "2026-01-02T03:04:05"}, "extension": "mp4", "filename": "6", "id": 6, "model_id": 7, "product_code": null, "thumbnail": "/t.jpg", "title": "A & B 6", "type": "video", "views": 5}],
+  ["url", "ytdl:https://topfaps.example/m3u8/2.m3u8?time=1&sig=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&sig2=ü", "="]
+ ],
+ "order": [1, 1, 1, 1, 3, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.9", "referer": "https://topfaps.com/model/some-one", "user-agent": "test", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://topfaps.com/model/some-one?page=1&type=photos&order=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://topfaps.com/model/some-one?page=2&type=photos&order=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://topfaps.com/model/some-one?page=1&type=videos&order=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://topfaps.com/model/some-one?page=2&type=videos&order=0"}
+ ],
+ "root": "https://topfaps.com",
+ "status": 0,
+ "subcategory": "model"
+},
+{
+ "archive": "{type}_{id}",
+ "basecategory": "",
+ "category": "topfaps",
+ "class": "TopfapsModelExtractor",
+ "directory": ["{category}", "{creator}"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "topfaps", "1: Unable to decode video URL"],
+  ["warning", "topfaps", "2: Unable to decode video URL"],
+  ["warning", "topfaps", "3: Unable to decode video URL"],
+  ["warning", "topfaps", "4: Unable to decode video URL"],
+  ["warning", "topfaps", "5: Unable to decode video URL"],
+  ["warning", "topfaps", "7: Unable to decode video URL"]
+ ],
+ "messages": [
+  ["directory", {"_ytdl_manifest": "hls", "_ytdl_manifest_headers": {"Origin": "https://topfaps.com", "Referer": "https://topfaps.com/", "User-Agent": "test"}, "creator": "some-one", "date": {"$date": "2026-01-02T03:04:05"}, "extension": "mp4", "filename": "6", "id": 6, "model_id": 7, "product_code": null, "thumbnail": "/t.jpg", "title": "A & B 6", "type": "video", "views": 5}],
+  ["url", "ytdl:http", "="],
+  ["directory", {"_ytdl_manifest": "hls", "_ytdl_manifest_headers": {"Origin": "https://topfaps.com", "Referer": "https://topfaps.com/", "User-Agent": "test"}, "creator": "some-one", "date": {"$date": "2026-01-02T03:04:05"}, "extension": "mp4", "filename": "8", "id": 8, "model_id": 7, "product_code": null, "thumbnail": "/t.jpg", "title": "A & B 8", "type": "video", "views": 5}],
+  ["url", "ytdl:https://x", "="]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.9", "referer": "https://topfaps.com/model/some-one", "user-agent": "test", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://topfaps.com/model/some-one?page=1&type=videos&order=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://topfaps.com/model/some-one?page=2&type=videos&order=2"}
+ ],
+ "root": "https://topfaps.com",
+ "status": 0,
+ "subcategory": "model"
+},
+{
+ "archive": "{type}_{id}",
+ "basecategory": "",
+ "category": "topfaps",
+ "class": "TopfapsModelExtractor",
+ "directory": ["{category}", "{creator}"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.9", "referer": "https://topfaps.com/model/some-one", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://topfaps.com/model/some-one?page=1&type=photos&order=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://topfaps.com/model/some-one?page=1&type=videos&order=0"}
+ ],
+ "root": "https://topfaps.com",
+ "status": 0,
+ "subcategory": "model"
+},
+{
+ "archive": "{type}_{id}",
+ "basecategory": "",
+ "category": "topfaps",
+ "class": "TopfapsModelExtractor",
+ "directory": ["{category}", "{creator}"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "topfaps", "Unexpected non-JSON response (status 200, text/html; charset=utf-8): <html>äxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.9", "referer": "https://topfaps.com/model/some-one", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://topfaps.com/model/some-one?page=1&type=photos&order=0"}
+ ],
+ "root": "https://topfaps.com",
+ "status": 0,
+ "subcategory": "model"
+},
+{
+ "archive": "{type}_{id}",
+ "basecategory": "",
+ "category": "topfaps",
+ "class": "TopfapsModelExtractor",
+ "directory": ["{category}", "{creator}"],
+ "error": ["KeyError", "'id'"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.9", "referer": "https://topfaps.com/model/some-one", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://topfaps.com/model/some-one?page=1&type=photos&order=0"}
+ ],
+ "root": "https://topfaps.com",
+ "status": 0,
+ "subcategory": "model"
+},
+{
+ "archive": "{type}_{id}",
+ "basecategory": "",
+ "category": "topfaps",
+ "class": "TopfapsModelExtractor",
+ "directory": ["{category}", "{creator}"],
+ "error": ["HttpError", "'404 OK' for 'https://topfaps.com/model/some-one?page=1&type=photos&order=0'"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.9", "referer": "https://topfaps.com/model/some-one", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://topfaps.com/model/some-one?page=1&type=photos&order=0"}
+ ],
+ "root": "https://topfaps.com",
+ "status": 4,
+ "subcategory": "model"
+},
+{
+ "archive": "{type}_{id}",
+ "basecategory": "",
+ "category": "topfaps",
+ "class": "TopfapsPostExtractor",
+ "directory": ["{category}", "{creator}"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"creator": "some-one", "extension": "webp", "filename": "ab", "id": 12345, "title": "Some & title", "type": "photo"}],
+  ["url", "https://topfaps.example/storage/1/ab.webp", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://topfaps.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://topfaps.com/photo/12345"}
+ ],
+ "root": "https://topfaps.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{type}_{id}",
+ "basecategory": "",
+ "category": "topfaps",
+ "class": "TopfapsPostExtractor",
+ "directory": ["{category}", "{creator}"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"creator": "other", "extension": "webp", "filename": "a b", "id": 12345, "title": "Some & title", "type": "photo"}],
+  ["url", "https://topfaps.example/storage/1/a%20b.webp", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://topfaps.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://topfaps.com/photo/12345"}
+ ],
+ "root": "https://topfaps.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{type}_{id}",
+ "basecategory": "",
+ "category": "topfaps",
+ "class": "TopfapsPostExtractor",
+ "directory": ["{category}", "{creator}"],
+ "error": ["NotFoundError", "Requested photo could not be found"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://topfaps.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://topfaps.com/photo/12345"}
+ ],
+ "root": "https://topfaps.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{type}_{id}",
+ "basecategory": "",
+ "category": "topfaps",
+ "class": "TopfapsPostExtractor",
+ "directory": ["{category}", "{creator}"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_ytdl_manifest": "hls", "_ytdl_manifest_headers": {"Origin": "https://topfaps.com", "Referer": "https://topfaps.com/", "User-Agent": "test"}, "creator": "unknown", "extension": "mp4", "filename": "12345", "id": 12345, "title": "", "type": "video"}],
+  ["url", "ytdl:https://topfaps.example/m3u8/2.m3u8?time=1&sig=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&sig2=ü", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://topfaps.com/", "user-agent": "test"}, "method": "GET", "url": "https://topfaps.com/video/12345"}
+ ],
+ "root": "https://topfaps.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{type}_{id}",
+ "basecategory": "",
+ "category": "topfaps",
+ "class": "TopfapsPostExtractor",
+ "directory": ["{category}", "{creator}"],
+ "error": ["NotFoundError", "Requested video could not be found"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "topfaps", "12345: Unable to find video stream"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://topfaps.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://topfaps.com/video/12345"}
+ ],
+ "root": "https://topfaps.com",
+ "status": 0,
+ "subcategory": "post"
+}]

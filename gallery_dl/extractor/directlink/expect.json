@@ -130,4 +130,99 @@
  "root": "",
  "status": 0,
  "subcategory": "localhost"
+},
+{
+ "archive": "{domain}/{path}/{filename}.{extension}",
+ "basecategory": "",
+ "category": "directlink",
+ "class": "DirectlinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{domain}/{path}/{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": {"$bytes": "68747470733a2f2f6578616d706c652e6f72672f6261722f62617a2f61253230622e4a50473f646c3d3126783d312366"}}, "domain": "example.org", "extension": "jpg", "filename": "a b", "fragment": "f", "path": "bar/baz", "query": "dl=1&x=1"}],
+  ["url", "https://example.org/bar/baz/a%20b.JPG?dl=1&x=1#f", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{domain}/{path}/{filename}.{extension}",
+ "basecategory": "",
+ "category": "directlink",
+ "class": "DirectlinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{domain}/{path}/{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": {"$bytes": "68747470733a2f2f7777772e6578616d706c652e636f6d2f62e4722f2fe42e6a70673f713d6125323662"}}, "domain": "www.example.com", "extension": "jpg", "filename": "ä", "fragment": null, "path": "bär/☃", "query": "q=a&b"}],
+  ["url", "https://www.example.com/bär/☃/ä.jpg?q=a%26b", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{domain}/{path}/{filename}.{extension}",
+ "basecategory": "",
+ "category": "directlink",
+ "class": "DirectlinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{domain}/{path}/{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": {"$bytes": "68747470733a2f2f6578616d706c652e6f72672f666f6f2f612f"}}, "domain": "example.org", "extension": "jpg", "filename": "a", "fragment": null, "path": "foo", "query": "x=1"}],
+  ["url", "https://example.org/foo/a/", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{domain}/{path}/{filename}.{extension}",
+ "basecategory": "",
+ "category": "directlink",
+ "class": "DirectlinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{domain}/{path}/{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": {"$bytes": "68747470733a2f2f6578616d706c652e6f72672f666f6f2f612e6a7067"}}, "domain": "example.org", "extension": "jpg", "filename": "a", "fragment": null, "path": "foo", "query": null}],
+  ["url", "https://example.org/foo/a.jpg", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{domain}/{path}/{filename}.{extension}",
+ "basecategory": "",
+ "category": "directlink",
+ "class": "DirectlinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{domain}/{path}/{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": {"$bytes": "68747470733a2f2f6578616d706c652e6f72672f666f6f2f612e6a7067"}}, "domain": "example.org", "extension": "jpg", "filename": "a", "fragment": null, "path": "foo", "query": null}],
+  ["url", "https://example.org/foo/a.jpg", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "example.org"
 }]

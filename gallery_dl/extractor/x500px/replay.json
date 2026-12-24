@@ -1,106 +1,133 @@
 {
  "cases": [
-  {
-   "url": "https://500px.com/p/someone?view=photos",
-   "options": {"cookies": {"x-csrf-token": "token=="}},
+  {"url": "https://500px.com/p/someone?view=photos",
+   "fresh": true,
    "responses": [
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"user": {"id": "u", "photos": {"edges": [{"node": {"id": "n11", "legacyId": 11}, "cursor": "c11"}, {"node": {"id": "n12", "legacyId": 12}, "cursor": "c12"}, {"node": {"id": "n13", "legacyId": 13}, "cursor": "c13"}], "totalCount": 9, "pageInfo": {"endCursor": "cur1", "hasNextPage": true}}}}}, "method": "POST"},
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": {"13": {"id": 13, "name": "Photo 13", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/13/small"}, {"size": 4096, "url": "https://img.example.org/13/m%3D4096/v2?sig=ab"}]}, "11": {"id": 11, "name": "Photo 11", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/11/small"}, {"size": 4096, "url": "https://img.example.org/11/m%3D4096/v2?sig=ab"}]}}}},
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"userByUsername": {"photos": {"edges": [{"node": {"id": "n14", "legacyId": 14}, "cursor": "c14"}], "totalCount": 9, "pageInfo": {"endCursor": "cur2", "hasNextPage": true}}}}}, "method": "POST"},
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": {"14": {"id": 14, "name": "Photo 14", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/14/small"}, {"size": 4096, "url": "https://img.example.org/14/m%3D4096/v2?sig=ab"}]}}}},
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"userByUsername": {"photos": {"edges": [{"node": {"id": "n15", "legacyId": 15}, "cursor": "c15"}], "totalCount": 9, "pageInfo": {"endCursor": null, "hasNextPage": false}}}}}, "method": "POST"},
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": {"15": {"id": 15, "name": "Photo 15", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/15/small"}, {"size": 4096, "url": "https://img.example.org/15/m%3D4096/v2?sig=ab"}]}}}}
-   ]
-  },
-  {
-   "url": "web.500px.com/some-one/",
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getUserProfile": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User", "about": "x\ny", "contacts": []}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"pageResources": {"edges": [{"node": {"id": "P1", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 1", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/1/6.jpg", "size_4k": "https://img.example.org/photo/1/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}, "cursor": "c", "__typename": "Edge"}, {"node": {"id": "V2", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": null, "uploadedAt": "2026-09-15T05:57:50.000+00:00", "durationMs": 3862, "coverUrl": "https://img.example.org/photo/2/c.jpg", "videoUrl": "https://vid.example.org/video/2/1.mp4?expiry=1", "__typename": "Video"}, "cursor": "c", "__typename": "Edge"}, {"node": {"id": "G3", "title": "Group / 3", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "photoCount": 2, "uploadedAt": "2020-01-02T03:04:05.000+00:00", "__typename": "PhotoGroup"}, "cursor": "c", "__typename": "Edge"}, {"node": {"id": "P4", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 4", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/4/6.jpg", "size_4k": "https://img.example.org/photo/4/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}, "cursor": "c", "__typename": "Edge"}, {"node": {"id": "P5", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 5", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/5/6.jpg", "size_4k": "https://img.example.org/photo/5/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}, "cursor": "c", "__typename": "Edge"}], "totalCount": 9, "pageInfo": {"hasNextPage": true, "endCursor": "cur1", "__typename": "PageInfo"}}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotosByGroupId": [{"id": "P4", "title": "Photo 4", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/4/6.jpg", "size_4k": "https://img.example.org/photo/4/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}, {"id": "P6", "title": "Photo 6", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": null, "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/6/6.jpg", "size_4k": "https://img.example.org/photo/6/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}]}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"pageResources": {"edges": [{"node": {"id": "P6", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 6", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/6/6.jpg", "size_4k": "https://img.example.org/photo/6/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}, "cursor": "c", "__typename": "Edge"}, {"node": {"id": "P7", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 7", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/7/6.jpg", "size_4k": "https://img.example.org/photo/7/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}, "cursor": "c", "__typename": "Edge"}], "totalCount": 9, "pageInfo": {"hasNextPage": true, "endCursor": "cur2", "__typename": "PageInfo"}}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"pageResources": {"edges": [], "totalCount": 9, "pageInfo": {"hasNextPage": false, "endCursor": null, "__typename": "PageInfo"}}}}}
+   ]},
+  {"url": "https://500px.com/photo/P1",
+   "fresh": true,
+   "options": {"cookies": {"x-500px-device-id-prod": "dev-ice", "x-500px-csrf-token-prod": "csrf==", "x-500px-access-token-prod": "access"}},
+   "responses": [
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotoById": {"id": "P1", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 1", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/1/6.jpg", "size_4k": "https://img.example.org/photo/1/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}}}}
+   ]},
+  {"url": "https://500px.com/photo/P1",
+   "fresh": true,
+   "options": {"cookies": {"x-500px-device-id-prod": "dev-ice", "x-500px-csrf-token-prod": "csrf=="}},
+   "responses": [
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotoById": {"id": "P1", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 1", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/1/6.jpg", "size_4k": "https://img.example.org/photo/1/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}}}}
+   ]},
+  {"url": "https://500px.com/photo/P1",
+   "fresh": true,
+   "options": {"cookies": {"x-500px-access-token-prod": "access", "x-500px-device-id-prod": "dev-ice"}},
+   "responses": [
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotoById": {"id": "P1", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 1", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/1/6.jpg", "size_4k": "https://img.example.org/photo/1/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}}}}
+   ]},
+  {"url": "https://500px.com/photo/P1",
+   "responses": [
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotoById": {"id": "P1", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 1", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/1/6.jpg", "size_4k": "https://img.example.org/photo/1/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}}}}
+   ]},
+  {"url": "web.500px.com/some-one/",
    "limit": 2,
    "responses": [
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"user": {"photos": {"edges": [{"node": {"id": "n11", "legacyId": 11}, "cursor": "c11"}, {"node": {"id": "n12", "legacyId": 12}, "cursor": "c12"}], "totalCount": 9, "pageInfo": {"endCursor": "cur1", "hasNextPage": true}}}}}, "method": "POST"},
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": {"11": {"id": 11, "name": "Photo 11", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/11/small"}, {"size": 4096, "url": "https://img.example.org/11/m%3D4096/v2?sig=ab"}]}, "12": {"id": 12, "name": "Photo 12", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/12/small"}, {"size": 4096, "url": "https://img.example.org/12/m%3D4096/v2?sig=ab"}]}}}}
-   ]
-  },
-  {
-   "url": "https://500px.com/nobody",
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getUserProfile": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User", "about": "x\ny", "contacts": []}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"pageResources": {"edges": [{"node": {"id": "P1", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 1", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/1/6.jpg", "size_4k": "https://img.example.org/photo/1/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}, "cursor": "c", "__typename": "Edge"}, {"node": {"id": "P2", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 2", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/2/6.jpg", "size_4k": "https://img.example.org/photo/2/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}, "cursor": "c", "__typename": "Edge"}], "totalCount": 9, "pageInfo": {"hasNextPage": true, "endCursor": "cur1", "__typename": "PageInfo"}}}}}
+   ]},
+  {"url": "https://500px.com/someone",
+   "options": {"metadata": true},
    "responses": [
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"user": null}}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://500px.com/empty",
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getUserProfile": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User", "about": "x\ny", "contacts": []}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"pageResources": {"edges": [{"node": {"id": "P1", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 1", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/1/6.jpg", "size_4k": "https://img.example.org/photo/1/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}, "cursor": "c", "__typename": "Edge"}], "totalCount": 9, "pageInfo": null}}}}
+   ]},
+  {"url": "https://500px.com/nobody",
    "responses": [
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"user": {"photos": {"edges": [], "totalCount": 9, "pageInfo": {"endCursor": null, "hasNextPage": false}}}}}, "method": "POST"},
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": []}}
-   ]
-  },
-  {
-   "url": "https://500px.com/p/someone/galleries/some-gallery",
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getUserProfile": null}}}
+   ]},
+  {"url": "https://500px.com/empty",
    "responses": [
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"profile": {"legacyId": 7, "username": "someone", "displayName": "Some One"}}}, "method": "POST"},
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"galleries": null, "gallery": {"id": "g", "legacyId": 70, "name": "Some Gallery", "photos": {"edges": [{"node": {"id": "n21", "legacyId": 21}, "cursor": "c21"}, {"node": {"id": "n22", "legacyId": 22}, "cursor": "c22"}], "totalCount": 9, "pageInfo": {"endCursor": "cur1", "hasNextPage": true}}}}}, "method": "POST"},
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": {"21": {"id": 21, "name": "Photo 21", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/21/small"}, {"size": 4096, "url": "https://img.example.org/21/m%3D4096/v2?sig=ab"}]}, "22": {"id": 22, "name": "Photo 22", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/22/small"}, {"size": 4096, "url": "https://img.example.org/22/m%3D4096/v2?sig=ab"}]}}}},
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"galleryByOwnerIdAndSlugOrToken": {"photos": {"edges": [{"node": {"id": "n23", "legacyId": 23}, "cursor": "c23"}], "totalCount": 9, "pageInfo": {"endCursor": "cur2", "hasNextPage": true}}}}}, "method": "POST"},
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": {"23": {"id": 23, "name": "Photo 23", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/23/small"}, {"size": 4096, "url": "https://img.example.org/23/m%3D4096/v2?sig=ab"}]}}}},
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"galleryByOwnerIdAndSlugOrToken": {"photos": {"edges": [{"node": {"id": "n24", "legacyId": 24}, "cursor": "c24"}], "totalCount": 9, "pageInfo": {"endCursor": null, "hasNextPage": false}}}}}, "method": "POST"},
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": {"24": {"id": 24, "name": "Photo 24", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/24/small"}, {"size": 4096, "url": "https://img.example.org/24/m%3D4096/v2?sig=ab"}]}}}}
-   ]
-  },
-  {
-   "url": "https://500px.com/someone/galleries/other",
-   "options": {"cookies": {"x-csrf-token": "t"}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getUserProfile": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User", "about": "x\ny", "contacts": []}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"pageResources": null}}}
+   ]},
+  {"url": "https://500px.com/list",
    "responses": [
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"profile": {"legacyId": 7, "username": "someone"}}}, "method": "POST"},
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"gallery": {"name": "Other"}}}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://500px.com/someone/galleries/none",
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getUserProfile": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User", "about": "x\ny", "contacts": []}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"pageResources": [{"id": "P1", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 1", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/1/6.jpg", "size_4k": "https://img.example.org/photo/1/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}, {"id": "P2", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 2", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/2/6.jpg", "size_4k": "https://img.example.org/photo/2/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}]}}}
+   ]},
+  {"url": "https://500px.com/gone",
    "responses": [
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"profile": {"legacyId": 7}}}, "method": "POST"},
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"gallery": null}}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://500px.com/liked",
-   "options": {"cookies": {"x-csrf-token": "t"}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "status": 403, "reason": "Forbidden", "json": {"errors": []}}
+   ]},
+  {"url": "https://500px.com/gallery/g1?x",
    "responses": [
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"likedPhotos": {"edges": [{"node": {"id": "n31", "legacyId": 31}, "cursor": "c31"}], "totalCount": 9, "pageInfo": {"endCursor": "cur1", "hasNextPage": true}}}}, "method": "POST"},
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": {"31": {"id": 31, "name": "Photo 31", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/31/small"}, {"size": 4096, "url": "https://img.example.org/31/m%3D4096/v2?sig=ab"}]}}}},
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"likedPhotos": {"edges": [{"node": {"id": "n32", "legacyId": 32}, "cursor": "c32"}], "totalCount": 9, "pageInfo": {"endCursor": "cur2", "hasNextPage": true}}}}, "method": "POST"},
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": {"32": {"id": 32, "name": "Photo 32", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/32/small"}, {"size": 4096, "url": "https://img.example.org/32/m%3D4096/v2?sig=ab"}]}}}},
-    {"url": "https://api.500px.com/graphql", "json": {"data": {"likedPhotos": {"edges": [{"node": {"id": "n33", "legacyId": 33}, "cursor": "c33"}], "totalCount": 9, "pageInfo": {"endCursor": null, "hasNextPage": false}}}}, "method": "POST"},
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": {"33": {"id": 33, "name": "Photo 33", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/33/small"}, {"size": 4096, "url": "https://img.example.org/33/m%3D4096/v2?sig=ab"}]}}}}
-   ]
-  },
-  {
-   "url": "https://500px.com/photo/41/some-title",
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"GetGalleryById": {"id": "g1", "name": "A / gallery", "creator": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "itemCount": 3}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getUserProfile": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User", "about": "x\ny", "contacts": []}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"PageGalleryItems": {"edges": [{"node": {"id": "P1", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 1", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/1/6.jpg", "size_4k": "https://img.example.org/photo/1/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}, "cursor": "c", "__typename": "Edge"}, {"node": {"id": "P2", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 2", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/2/6.jpg", "size_4k": "https://img.example.org/photo/2/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}, "cursor": "c", "__typename": "Edge"}], "totalCount": 9, "pageInfo": {"hasNextPage": true, "endCursor": "cur1", "__typename": "PageInfo"}}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"PageGalleryItems": {"edges": [{"node": {"id": "G3", "title": "Group / 3", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "photoCount": 2, "uploadedAt": "2020-01-02T03:04:05.000+00:00", "__typename": "PhotoGroup"}, "cursor": "c", "__typename": "Edge"}, {"node": {"id": "V4", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": null, "uploadedAt": "2026-09-15T05:57:50.000+00:00", "durationMs": 3862, "coverUrl": "https://img.example.org/photo/4/c.jpg", "videoUrl": "https://vid.example.org/video/4/1.mp4?expiry=1", "__typename": "Video"}, "cursor": "c", "__typename": "Edge"}], "totalCount": 9, "pageInfo": {"hasNextPage": false, "__typename": "PageInfo"}}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotosByGroupId": [{"id": "P8", "title": "Photo 8", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/8/6.jpg", "size_4k": "https://img.example.org/photo/8/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}]}}}
+   ]},
+  {"url": "https://500px.com/gallery/g2",
    "responses": [
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": {"41": {"id": 41, "name": "Photo 41", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": [{"size": 1, "url": "https://img.example.org/41/small"}, {"size": 4096, "url": "https://img.example.org/41/m%3D4096/v2?sig=ab"}]}}}}
-   ]
-  },
-  {
-   "url": "https://500px.com/photo/42",
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"GetGalleryById": null}}}
+   ]},
+  {"url": "https://500px.com/photo-group/G1",
    "responses": [
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": {}}}
-   ]
-  },
-  {
-   "url": "https://500px.com/photo/43",
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotoGroupById": {"id": "G1", "title": "Group / 1", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "photoCount": 2, "uploadedAt": "2020-01-02T03:04:05.000+00:00", "__typename": "PhotoGroup"}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotosByGroupId": [{"id": "P1", "title": "Photo 1", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/1/6.jpg", "size_4k": "https://img.example.org/photo/1/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}, {"id": "P2", "title": "Photo 2", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/2/6.jpg", "size_4k": "https://img.example.org/photo/2/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}]}}}
+   ]},
+  {"url": "https://500px.com/photo-group/G2",
    "responses": [
-    {"url": "https://api.500px.com/v1/photos*", "json": {"photos": {"43": {"id": 43, "name": "Photo 43", "image_format": "jpg", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}, "images": []}}}}
-   ]
-  },
-  {
-   "url": "https://500px.com/photo/44",
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotoGroupById": {"id": "G2", "title": null, "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "photoCount": 2, "uploadedAt": "2020-01-02T03:04:05.000+00:00", "__typename": "PhotoGroup"}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotosByGroupId": []}}}
+   ]},
+  {"url": "https://500px.com/photo-group/G3",
    "responses": [
-    {"url": "https://api.500px.com/v1/photos*", "json": {"error": "Not found"}, "status": 404, "reason": "Not Found"}
-   ]
-  },
-  {
-   "url": "https://500px.com/photo/45",
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotoGroupById": {"id": "G3", "title": "Group / 3", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "photoCount": 2, "uploadedAt": "2020-01-02T03:04:05.000+00:00", "__typename": "PhotoGroup"}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotosByGroupId": null}}}
+   ]},
+  {"url": "https://500px.com/photo-group/G4",
    "responses": [
-    {"url": "https://api.500px.com/v1/photos*", "json": {"error": "none"}}
-   ]
-  }
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotoGroupById": null}}}
+   ]},
+  {"url": "https://500px.com/photo-group/G5",
+   "responses": [
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotoGroupById": {"id": "G5", "title": "Group / 5", "photoCount": 2, "uploadedAt": "2020-01-02T03:04:05.000+00:00", "__typename": "PhotoGroup"}}}},
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotosByGroupId": []}}}
+   ]},
+  {"url": "https://500px.com/video/V1",
+   "responses": [
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getVideoById": {"id": "V1", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": null, "uploadedAt": "2026-09-15T05:57:50.000+00:00", "durationMs": 3862, "coverUrl": "https://img.example.org/photo/1/c.jpg", "videoUrl": "https://vid.example.org/video/1/1.mp4?expiry=1", "__typename": "Video"}}}}
+   ]},
+  {"url": "https://500px.com/photo/P2",
+   "responses": [
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotoById": null}}}
+   ]},
+  {"url": "https://500px.com/photo/P3",
+   "responses": [
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotoById": {"id": "P3", "title": "Photo 3", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/3/6.jpg", "size_4k": "https://img.example.org/photo/3/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}}}}
+   ]},
+  {"url": "https://500px.com/photo/P4",
+   "responses": [
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotoById": {"id": "P4", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 4", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_4k": "none"}, "__typename": "Photo"}}}}
+   ]},
+  {"url": "https://500px.com/photo/P5",
+   "responses": [
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"getPhotoById": {"id": "P5", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 5", "uploadedAt": "yesterday", "takenAt": "", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_4k": "x/y"}, "__typename": "Photo"}}}}
+   ]},
+  {"url": "https://500px.com/photo/P6",
+   "responses": [
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {}}}
+   ]},
+  {"url": "https://500px.com/photo/P7",
+   "responses": [
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": null, "errors": [{"message": "no"}]}}
+   ]},
+  {"url": "https://500px.com/photo/P8",
+   "responses": [
+    {"url": "https://api-neo.500px.com/graphql", "method": "POST", "json": {"data": {"other": 1, "getPhotoById": {"id": "P8", "uploader": {"id": "u-someone", "displayName": "Some Öne", "username": "someone", "__typename": "User"}, "title": "Photo 8", "uploadedAt": "2017-08-01T08:40:05.000+00:00", "takenAt": "2017-05-04T17:36:51.000+02:00", "width": 4637, "height": 3111, "isNsfw": false, "urls": {"size_600": "https://img.example.org/photo/8/6.jpg", "size_4k": "https://img.example.org/photo/8/0.jpg?s=2&w=1&expiry=1&sig=a%2Fb", "__typename": "PhotoUrls"}, "__typename": "Photo"}}}}
+   ]}
  ]
 }

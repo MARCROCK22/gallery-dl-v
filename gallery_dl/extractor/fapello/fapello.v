@@ -54,13 +54,17 @@ pub const classes = [
 	},
 ]
 
-// Post is for individual posts on fapello.com
-struct Post {
+struct Fapello {
 	extractor.Extractor
 }
 
-fn (mut x Post) setup() ! {
+fn (mut x Fapello) setup() ! {
 	x.root = text.root_from_url(x.url)
+}
+
+// Post is for individual posts on fapello.com
+struct Post {
+	Fapello
 }
 
 fn (mut x Post) items() ! {
@@ -80,33 +84,45 @@ fn (mut x Post) items() ! {
 
 // Model is for all posts from a fapello model
 struct Model {
-	extractor.Extractor
-}
-
-fn (mut x Model) setup() ! {
-	x.root = text.root_from_url(x.url)
+	Fapello
 }
 
 fn (mut x Model) items() ! {
-	mut num := 1
+	model := x.group(0)
+
+	first := x.request('${x.root}/${model}/')!.text()
+	name, pos := text.extract(first, '<h2', '<')
+	if pos == 0 {
+		return value.new_error('AttributeError', "'NoneType' object has no attribute 'rfind'")
+	}
+	alias, _ := text.extract(first, '<p class="flex', '<', pos)
+
 	data := value.dict({
 		'_extractor': v('FapelloPostExtractor')
+		'model_name': v(text.unescape(name.all_after_last('>')))
+		'aliases':    if alias != '' {
+			v(text.unescape(alias.all_after_last('>')).split(', '))
+		} else {
+			value.tuple([])
+		}
 	})
+
+	mut num := 1
+	base := '${x.root}/ajax/model/${model}/page-'
 	for {
-		page := x.request('${x.root}/ajax/model/${x.group(0)}/page-${num}/')!.text()
+		page := x.request('${base}${num}/')!.text()
 		if page == '' {
-			return
+			break
 		}
 
 		urls := text.extract_iter(page, '<a href="', '"')
 		for url in urls {
-			if url == 'javascript:void(0);' {
-				continue
+			if url != 'javascript:void(0);' {
+				x.yield_queue(url, data)!
 			}
-			x.yield_queue(url, data)!
 		}
 		if urls.len == 0 {
-			return
+			break
 		}
 		num++
 	}
@@ -114,36 +130,23 @@ fn (mut x Model) items() ! {
 
 // Path is for models and posts from fapello.com paths
 struct Path {
-	extractor.Extractor
-mut:
-	path string
-}
-
-fn (mut x Path) setup() ! {
-	x.root = text.root_from_url(x.url)
-	x.path = x.group(0)
+	Fapello
 }
 
 fn (mut x Path) items() ! {
-	mut num := 1
-	mut cls := if x.path in ['top-likes', 'top-followers'] {
-		'FapelloModelExtractor'
-	} else {
-		'FapelloPostExtractor'
-	}
-
-	if x.root.contains('fapello.su') {
-		x.path = x.path.replace('-', '/')
-		if x.path == 'trending' {
-			cls = 'FapelloModelExtractor'
-		}
-	}
+	path := x.group(0)
 	data := value.dict({
-		'_extractor': v(cls)
+		'_extractor': v(if path in ['top-likes', 'top-followers'] {
+			'FapelloModelExtractor'
+		} else {
+			'FapelloPostExtractor'
+		})
 	})
 
+	mut num := 1
+	base := '${x.root}/ajax/${path}/page-'
 	for {
-		page := x.request('${x.root}/ajax/${x.path}/page-${num}/')!.text()
+		page := x.request('${base}${num}/')!.text()
 		if page == '' {
 			return
 		}

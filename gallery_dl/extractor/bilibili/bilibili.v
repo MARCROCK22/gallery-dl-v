@@ -5,11 +5,12 @@
 // Extractors for https://www.bilibili.com/
 module bilibili
 
+import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor { Class, Site }
 import gallery_dl.text
 import gallery_dl.util
-import gallery_dl.value { Emit, Value, dict, new_dict, v }
+import gallery_dl.value { Emit, Value, dict, new_dict, new_list, v }
 
 // site is what the classes have in common.
 const site = Class{
@@ -99,35 +100,54 @@ fn (mut x BilibiliArticle) items() ! {
 	article := x.api.article(article_id)!
 
 	// Flatten modules list
+	mut pics := []Value{}
 	modules := new_dict()
+	txt := new_list()
+	article.set('title', '')
+	article.set('content', txt)
 	for module_ in article.at('detail', 'modules')!.iter()! {
-		if module_.at('module_type')! == v('MODULE_TYPE_BLOCKED') {
-			x.log.warning('${article_id}: Blocked Article\n${module_.at('module_blocked')!.get('hint_message')}')
+		mut m := module_.get('module_author')
+		if m.truthy() {
+			article.set('username', m.get('name'))
+			article.set('user_id', m.get('mid'))
+			article.set('date', dt.parse_ts(m.get('pub_ts')))
 		}
+		m = module_.get('module_title')
+		if m.truthy() {
+			article.set('title', m.get('text'))
+			article.set('tags', m.get('tags'))
+		}
+		m = module_.get('module_topic')
+		if m.truthy() {
+			article.set('topic', m.get('name'))
+			article.set('topic_id', m.get('id'))
+			article.set('topic_url', m.get('jump_url'))
+		}
+		m = module_.get('module_blocked')
+		if m.truthy() {
+			x.log.warning('${article_id}: Blocked Article\n${m.get('hint_message')}')
+		}
+		m = module_.get('module_top')
+		if m.truthy() {
+			pics << album_pics(m) or { [] }
+		}
+		m = module_.get('module_content')
+		if m.truthy() {
+			for paragraph in m.at('paragraphs')!.iter()! {
+				if paragraph.has('pic') {
+					pics << paragraph_pics(paragraph) or { [] }
+				}
+				if paragraph.has('text') {
+					paragraph_text(paragraph, txt) or {}
+				}
+			}
+		}
+		module_.at('module_type')!
 		module_.delete('module_type')
 		modules.update(module_)
 	}
+
 	article.at('detail')!.set('modules', modules)
-
-	user := modules.at('module_author')!
-	article.set('username', user.get('name'))
-	article.set('user_id', user.get('mid'))
-
-	mut pics := []Value{}
-
-	if modules.has('module_top') {
-		pics << album_pics(modules.at('module_top')!) or { [] }
-	}
-
-	if modules.has('module_content') {
-		for paragraph in modules.at('module_content', 'paragraphs')!.iter()! {
-			if !paragraph.has('pic') {
-				continue
-			}
-			pics << paragraph_pics(paragraph) or { [] }
-		}
-	}
-
 	article.set('count', pics.len)
 	x.yield_directory(article)!
 
@@ -154,6 +174,25 @@ fn album_pics(module_top Value) ![]Value {
 
 fn paragraph_pics(paragraph Value) ![]Value {
 	return paragraph.at('pic', 'pics')!.iter()!
+}
+
+// paragraph_text adds the texts of a paragraph to `txt`, up to the first one that is not as expected.
+fn paragraph_text(paragraph Value, txt Value) ! {
+	for node in paragraph.at('text', 'nodes')!.iter()! {
+		if !node.is_dict() {
+			return value.new_error('AttributeError',
+				"'${node.type_name()}' object has no attribute 'get'")
+		}
+		word := node.get('word')
+		if word.truthy() {
+			txt.push(word.at('words')!)
+		}
+		rich := node.get('rich')
+		if rich.truthy() {
+			orig := rich.get('orig_text')
+			txt.push(if orig.truthy() { orig } else { rich.at('text')! })
+		}
+	}
 }
 
 // BilibiliUserArticles are a bilibili user's articles.

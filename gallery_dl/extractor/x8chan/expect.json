@@ -4,13 +4,21 @@
  "category": "8chan",
  "class": "_8chanThreadExtractor",
  "directory": ["{category}", "{boardUri}", "{threadId} {subject[:50]}"],
- "error": ["IndexError", "tuple index out of range"],
  "filename": "{postId}{num:?-//} {filename[:200]}.{extension}",
  "kwdict": {},
  "log": [],
- "messages": [],
- "order": [],
- "requests": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": "https://8chan.moe/vhs/res/4.html"}, "boardUri": "vhs", "files": [{"originalName": "one.PNG", "path": "/.media/a.png"}, {"originalName": "b", "path": "/.media/b"}], "postId": 4, "subject": "s", "threadId": 4}],
+  ["url", "https://8chan.moe/.media/a.png", {"_http_headers": {"Referer": "https://8chan.moe/vhs/res/4.html"}, "_http_validate": {"$func": true}, "boardUri": "vhs", "extension": "png", "filename": "one", "num": 0, "originalName": "one.PNG", "path": "/.media/a.png", "postId": 4, "subject": "s", "threadId": 4}],
+  ["url", "https://8chan.moe/.media/b", {"_http_headers": {"Referer": "https://8chan.moe/vhs/res/4.html"}, "_http_validate": {"$func": true}, "boardUri": "vhs", "extension": "", "filename": "b", "num": 1, "originalName": "b", "path": "/.media/b", "postId": 4, "subject": "s", "threadId": 4}],
+  ["url", "https://8chan.moe/.media/c.webm", {"_http_headers": {"Referer": "https://8chan.moe/vhs/res/4.html"}, "_http_validate": {"$func": true}, "boardUri": "vhs", "extension": "webm", "filename": "c d", "message": "m", "num": 0, "originalName": "c d.webm", "path": "/.media/c.webm", "postId": 6, "subject": "s", "threadId": 4}]
+ ],
+ "order": [3, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://8chan.moe/.static/pages/disclaimer.html", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8chan.moe/.static/pages/confirmed.html"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "TOS20260101=1; a=b", "origin": "https://8chan.moe", "referer": "https://8chan.moe/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8chan.moe/vhs/res/4.json"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "TOS20260101=1; a=b", "referer": "https://8chan.moe/vhs/res/4.html", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8chan.moe/captcha.js?d=Thu+Jan+15+2026+12%3A00%3A00+GMT%2B0000+%28UTC%29"}
+ ],
  "root": "https://8chan.moe",
  "status": 0,
  "subcategory": "thread"
@@ -21,15 +29,62 @@
  "category": "8chan",
  "class": "_8chanThreadExtractor",
  "directory": ["{category}", "{boardUri}", "{threadId} {subject[:50]}"],
- "error": ["IndexError", "tuple index out of range"],
+ "filename": "{postId}{num:?-//} {filename[:200]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "8chan", "Unable to determin TOS cookie name"]
+ ],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": "https://8chan.se/vhs/res/4.html"}, "boardUri": "vhs", "postId": 4, "threadId": 4}]
+ ],
+ "order": [3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "TOS20250418=1; else=2", "referer": "https://8chan.se/.static/pages/disclaimer.html", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8chan.se/.static/pages/confirmed.html"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "TOS20250418=1; else=2; TOS20250418=1", "origin": "https://8chan.se", "referer": "https://8chan.se/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8chan.se/vhs/res/4.json"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "TOS20250418=1; else=2; TOS20250418=1", "referer": "https://8chan.se/vhs/res/4.html", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8chan.se/captcha.js?d=Thu+Jan+15+2026+12%3A00%3A00+GMT%2B0000+%28UTC%29"}
+ ],
+ "root": "https://8chan.se",
+ "status": 4,
+ "subcategory": "thread"
+},
+{
+ "archive": "{boardUri}_{postId}_{num}",
+ "basecategory": "",
+ "category": "8chan",
+ "class": "_8chanThreadExtractor",
+ "directory": ["{category}", "{boardUri}", "{threadId} {subject[:50]}"],
+ "filename": "{postId}{num:?-//} {filename[:200]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": "https://8chan.st/vhs/res/8.html"}, "files": [{"originalName": "a.png", "path": "/.media/a.png"}], "postId": 8, "threadId": 8}],
+  ["url", "https://8chan.st/.media/a.png", {"_http_headers": {"Referer": "https://8chan.st/vhs/res/8.html"}, "_http_validate": {"$func": true}, "extension": "png", "filename": "a", "num": 0, "originalName": "a.png", "path": "/.media/a.png", "postId": 8, "threadId": 8}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "TOS20260202=1", "origin": "https://8chan.st", "referer": "https://8chan.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8chan.st/vhs/res/8.json"}
+ ],
+ "root": "https://8chan.st",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{boardUri}_{postId}_{num}",
+ "basecategory": "",
+ "category": "8chan",
+ "class": "_8chanThreadExtractor",
+ "directory": ["{category}", "{boardUri}", "{threadId} {subject[:50]}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://8chan.cc/vhs/res/404.json'"],
  "filename": "{postId}{num:?-//} {filename[:200]}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],
  "order": [],
- "requests": [],
- "root": "https://8chan.se",
- "status": 0,
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "TOS20260202=1", "origin": "https://8chan.cc", "referer": "https://8chan.cc/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8chan.cc/vhs/res/404.json"}
+ ],
+ "root": "https://8chan.cc",
+ "status": 4,
  "subcategory": "thread"
 },
 {
@@ -38,13 +93,17 @@
  "category": "8chan",
  "class": "_8chanBoardExtractor",
  "directory": ["{category}"],
- "error": ["IndexError", "tuple index out of range"],
  "filename": "{filename}.{extension}",
  "kwdict": {},
  "log": [],
- "messages": [],
- "order": [],
- "requests": [],
+ "messages": [
+  ["queue", "https://8chan.cc/vhs/res/1.html", {"_extractor": "_8chanThreadExtractor", "threadId": 1, "x": 1}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://8chan.cc/.static/pages/disclaimer.html", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8chan.cc/.static/pages/confirmed.html"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "tos=1", "origin": "https://8chan.cc", "referer": "https://8chan.cc/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8chan.cc/vhs/1.json"}
+ ],
  "root": "https://8chan.cc",
  "status": 0,
  "subcategory": "board"
@@ -55,13 +114,20 @@
  "category": "8chan",
  "class": "_8chanBoardExtractor",
  "directory": ["{category}"],
- "error": ["IndexError", "tuple index out of range"],
  "filename": "{filename}.{extension}",
  "kwdict": {},
  "log": [],
- "messages": [],
- "order": [],
- "requests": [],
+ "messages": [
+  ["queue", "https://8chan.moe/vhs/res/1.html", {"_extractor": "_8chanThreadExtractor", "threadId": 1}],
+  ["queue", "https://8chan.moe/vhs/res/2.html", {"_extractor": "_8chanThreadExtractor", "threadId": 2, "x": 1}],
+  ["queue", "https://8chan.moe/vhs/res/3.html", {"_extractor": "_8chanThreadExtractor", "threadId": 3}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "TOS20260202=1", "origin": "https://8chan.moe", "referer": "https://8chan.moe/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8chan.moe/vhs/2.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://8chan.moe/vhs/3.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://8chan.moe/vhs/4.json"}
+ ],
  "root": "https://8chan.moe",
  "status": 0,
  "subcategory": "board"

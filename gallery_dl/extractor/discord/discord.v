@@ -508,11 +508,15 @@ struct DiscordServer {
 }
 
 fn (mut x DiscordServer) items() ! {
-	x.build_server_and_channels(x.group(0))!
+	server_id := x.group(0)
+	x.build_server_and_channels(server_id)!
 
+	base := '${x.root}/channels/${server_id}/'
 	for channel in server_channels_metadata.values() {
 		if is_one_of(channel.at('channel_type')!, 0, 5, 15, 16) {
-			x.extract_channel(channel.at('channel_id')!.str(), true)!
+			channel.set('_extractor', 'DiscordChannelExtractor')
+			url := base + channel.at('channel_id')!.to_str()!
+			x.yield_queue(url, channel)!
 		}
 	}
 }
@@ -562,12 +566,12 @@ fn new_api(mut x Discord) &DiscordAPI {
 
 // get_server gets server information.
 fn (mut a DiscordAPI) get_server(server_id string) !Value {
-	return a.call('/guilds/${server_id}', value.none_)!
+	return a.cached_call('/guilds/${server_id}')!
 }
 
 // get_server_channels gets server channels.
 fn (mut a DiscordAPI) get_server_channels(server_id string) !Value {
-	return a.call('/guilds/${server_id}/channels', value.none_)!
+	return a.cached_call('/guilds/${server_id}/channels')!
 }
 
 // get_channel gets channel information.
@@ -635,6 +639,12 @@ fn (mut a DiscordAPI) get_message(channel_id string, message_id string) !Value {
 		'limit':  v(1)
 		'around': v(message_id)
 	}))!.idx(0)!
+}
+
+fn (mut a DiscordAPI) cached_call(endpoint string) !Value {
+	return a.extractor.cache('discord._call-${endpoint}', fn [mut a, endpoint] () !Value {
+		return a.call(endpoint, value.none_)!
+	})!
 }
 
 fn (mut a DiscordAPI) call(endpoint string, params Value) !Value {

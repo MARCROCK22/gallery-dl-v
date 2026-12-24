@@ -1114,4 +1114,119 @@
  "root": "https://bsky.app",
  "status": 0,
  "subcategory": "bookmark"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "bluesky",
+ "class": "BlueskyPostExtractor",
+ "directory": ["{category}", "{author[handle]}"],
+ "filename": "{createdAt[:19]}_{post_id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"$type": "app.bsky.feed.post", "author": {"did": "did:plc:aaa", "displayName": "Some One", "handle": "some.one.example.org", "instance": "example.org"}, "cid": "c9", "count": 3, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "embed": {"$type": "app.bsky.embed.gallery", "items": [{"alt": "one", "aspectRatio": {"height": 480, "width": 640}, "image": {"$type": "blob", "mimeType": "image/jpeg", "ref": {"$link": "i1"}, "size": 1}}, {"video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v1"}, "size": 1}}, {"alt": "neither"}, null, {"alt": "old", "image": {"cid": "i2", "mimeType": "image/png"}}]}, "instance": "bsky.app", "labels": [], "langs": ["en"], "likeCount": 3, "post_id": "9", "text": "a é", "uri": "at://did:plc:aaa/app.bsky.feed.post/9"}],
+  ["url", "https://pds.example.org/xrpc/com.atproto.sync.getBlob?did=did:plc:aaa&cid=i1", {"$type": "app.bsky.feed.post", "author": {"did": "did:plc:aaa", "displayName": "Some One", "handle": "some.one.example.org", "instance": "example.org"}, "cid": "c9", "count": 3, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "description": "one", "embed": {"$type": "app.bsky.embed.gallery", "items": [{"alt": "one", "aspectRatio": {"height": 480, "width": 640}, "image": {"$type": "blob", "mimeType": "image/jpeg", "ref": {"$link": "i1"}, "size": 1}}, {"video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v1"}, "size": 1}}, {"alt": "neither"}, null, {"alt": "old", "image": {"cid": "i2", "mimeType": "image/png"}}]}, "extension": "jpeg", "filename": "i1", "height": 480, "instance": "bsky.app", "labels": [], "langs": ["en"], "likeCount": 3, "num": 1, "post_id": "9", "text": "a é", "uri": "at://did:plc:aaa/app.bsky.feed.post/9", "width": 640}],
+  ["url", "https://pds.example.org/xrpc/com.atproto.sync.getBlob?did=did:plc:aaa&cid=v1", {"$type": "app.bsky.feed.post", "author": {"did": "did:plc:aaa", "displayName": "Some One", "handle": "some.one.example.org", "instance": "example.org"}, "cid": "c9", "count": 3, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "description": "", "embed": {"$type": "app.bsky.embed.gallery", "items": [{"alt": "one", "aspectRatio": {"height": 480, "width": 640}, "image": {"$type": "blob", "mimeType": "image/jpeg", "ref": {"$link": "i1"}, "size": 1}}, {"video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v1"}, "size": 1}}, {"alt": "neither"}, null, {"alt": "old", "image": {"cid": "i2", "mimeType": "image/png"}}]}, "extension": "mp4", "filename": "v1", "height": 0, "instance": "bsky.app", "labels": [], "langs": ["en"], "likeCount": 3, "num": 2, "post_id": "9", "text": "a é", "uri": "at://did:plc:aaa/app.bsky.feed.post/9", "width": 0}],
+  ["url", "https://pds.example.org/xrpc/com.atproto.sync.getBlob?did=did:plc:aaa&cid=i2", {"$type": "app.bsky.feed.post", "author": {"did": "did:plc:aaa", "displayName": "Some One", "handle": "some.one.example.org", "instance": "example.org"}, "cid": "c9", "count": 3, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "description": "old", "embed": {"$type": "app.bsky.embed.gallery", "items": [{"alt": "one", "aspectRatio": {"height": 480, "width": 640}, "image": {"$type": "blob", "mimeType": "image/jpeg", "ref": {"$link": "i1"}, "size": 1}}, {"video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v1"}, "size": 1}}, {"alt": "neither"}, null, {"alt": "old", "image": {"cid": "i2", "mimeType": "image/png"}}]}, "extension": "png", "filename": "i2", "height": 0, "instance": "bsky.app", "labels": [], "langs": ["en"], "likeCount": 3, "num": 3, "post_id": "9", "text": "a é", "uri": "at://did:plc:aaa/app.bsky.feed.post/9", "width": 0}]
+ ],
+ "order": [1, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
+ ],
+ "root": "https://bsky.app",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "bluesky",
+ "class": "BlueskyPostExtractor",
+ "directory": ["{category}", "{author[handle]}"],
+ "filename": "{createdAt[:19]}_{post_id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"$type": "app.bsky.feed.post", "author": {"did": "did:plc:aaa", "displayName": "Some One", "handle": "some.one.example.org", "instance": "example.org"}, "cid": "c9", "count": 4, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "embed": {"$type": "app.bsky.embed.recordWithMedia", "media": {"$type": "app.bsky.embed.gallery", "images": [{"image": {"$type": "blob", "mimeType": "image/webp", "ref": {"$link": "i0"}, "size": 1}}], "items": [{"alt": "one", "aspectRatio": {"height": 480, "width": 640}, "image": {"$type": "blob", "mimeType": "image/jpeg", "ref": {"$link": "i1"}, "size": 1}}, {"video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v1"}, "size": 1}}, {"alt": "neither"}, null, {"alt": "old", "image": {"cid": "i2", "mimeType": "image/png"}}], "video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v2"}, "size": 1}}, "record": {}}, "instance": "bsky.app", "labels": [], "langs": ["en"], "likeCount": 3, "post_id": "9", "text": "a é", "uri": "at://did:plc:aaa/app.bsky.feed.post/9"}],
+  ["url", "https://pds.example.org/xrpc/com.atproto.sync.getBlob?did=did:plc:aaa&cid=i0", {"$type": "app.bsky.feed.post", "author": {"did": "did:plc:aaa", "displayName": "Some One", "handle": "some.one.example.org", "instance": "example.org"}, "cid": "c9", "count": 4, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "description": "", "embed": {"$type": "app.bsky.embed.recordWithMedia", "media": {"$type": "app.bsky.embed.gallery", "images": [{"image": {"$type": "blob", "mimeType": "image/webp", "ref": {"$link": "i0"}, "size": 1}}], "items": [{"alt": "one", "aspectRatio": {"height": 480, "width": 640}, "image": {"$type": "blob", "mimeType": "image/jpeg", "ref": {"$link": "i1"}, "size": 1}}, {"video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v1"}, "size": 1}}, {"alt": "neither"}, null, {"alt": "old", "image": {"cid": "i2", "mimeType": "image/png"}}], "video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v2"}, "size": 1}}, "record": {}}, "extension": "webp", "filename": "i0", "height": 0, "instance": "bsky.app", "labels": [], "langs": ["en"], "likeCount": 3, "num": 1, "post_id": "9", "text": "a é", "uri": "at://did:plc:aaa/app.bsky.feed.post/9", "width": 0}],
+  ["url", "https://pds.example.org/xrpc/com.atproto.sync.getBlob?did=did:plc:aaa&cid=i1", {"$type": "app.bsky.feed.post", "author": {"did": "did:plc:aaa", "displayName": "Some One", "handle": "some.one.example.org", "instance": "example.org"}, "cid": "c9", "count": 4, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "description": "one", "embed": {"$type": "app.bsky.embed.recordWithMedia", "media": {"$type": "app.bsky.embed.gallery", "images": [{"image": {"$type": "blob", "mimeType": "image/webp", "ref": {"$link": "i0"}, "size": 1}}], "items": [{"alt": "one", "aspectRatio": {"height": 480, "width": 640}, "image": {"$type": "blob", "mimeType": "image/jpeg", "ref": {"$link": "i1"}, "size": 1}}, {"video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v1"}, "size": 1}}, {"alt": "neither"}, null, {"alt": "old", "image": {"cid": "i2", "mimeType": "image/png"}}], "video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v2"}, "size": 1}}, "record": {}}, "extension": "jpeg", "filename": "i1", "height": 480, "instance": "bsky.app", "labels": [], "langs": ["en"], "likeCount": 3, "num": 2, "post_id": "9", "text": "a é", "uri": "at://did:plc:aaa/app.bsky.feed.post/9", "width": 640}],
+  ["url", "https://pds.example.org/xrpc/com.atproto.sync.getBlob?did=did:plc:aaa&cid=v1", {"$type": "app.bsky.feed.post", "author": {"did": "did:plc:aaa", "displayName": "Some One", "handle": "some.one.example.org", "instance": "example.org"}, "cid": "c9", "count": 4, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "description": "", "embed": {"$type": "app.bsky.embed.recordWithMedia", "media": {"$type": "app.bsky.embed.gallery", "images": [{"image": {"$type": "blob", "mimeType": "image/webp", "ref": {"$link": "i0"}, "size": 1}}], "items": [{"alt": "one", "aspectRatio": {"height": 480, "width": 640}, "image": {"$type": "blob", "mimeType": "image/jpeg", "ref": {"$link": "i1"}, "size": 1}}, {"video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v1"}, "size": 1}}, {"alt": "neither"}, null, {"alt": "old", "image": {"cid": "i2", "mimeType": "image/png"}}], "video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v2"}, "size": 1}}, "record": {}}, "extension": "mp4", "filename": "v1", "height": 0, "instance": "bsky.app", "labels": [], "langs": ["en"], "likeCount": 3, "num": 3, "post_id": "9", "text": "a é", "uri": "at://did:plc:aaa/app.bsky.feed.post/9", "width": 0}],
+  ["url", "https://pds.example.org/xrpc/com.atproto.sync.getBlob?did=did:plc:aaa&cid=i2", {"$type": "app.bsky.feed.post", "author": {"did": "did:plc:aaa", "displayName": "Some One", "handle": "some.one.example.org", "instance": "example.org"}, "cid": "c9", "count": 4, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "description": "old", "embed": {"$type": "app.bsky.embed.recordWithMedia", "media": {"$type": "app.bsky.embed.gallery", "images": [{"image": {"$type": "blob", "mimeType": "image/webp", "ref": {"$link": "i0"}, "size": 1}}], "items": [{"alt": "one", "aspectRatio": {"height": 480, "width": 640}, "image": {"$type": "blob", "mimeType": "image/jpeg", "ref": {"$link": "i1"}, "size": 1}}, {"video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v1"}, "size": 1}}, {"alt": "neither"}, null, {"alt": "old", "image": {"cid": "i2", "mimeType": "image/png"}}], "video": {"$type": "blob", "mimeType": "video/mp4", "ref": {"$link": "v2"}, "size": 1}}, "record": {}}, "extension": "png", "filename": "i2", "height": 0, "instance": "bsky.app", "labels": [], "langs": ["en"], "likeCount": 3, "num": 4, "post_id": "9", "text": "a é", "uri": "at://did:plc:aaa/app.bsky.feed.post/9", "width": 0}]
+ ],
+ "order": [1, 2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
+ ],
+ "root": "https://bsky.app",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "cache": [["gallery_dl.extractor.bluesky._authenticate_impl-someone.bsky.social", "Bearer a"], ["gallery_dl.extractor.bluesky._refresh_token_cache-someone.bsky.social", "r"]],
+ "category": "bluesky",
+ "class": "BlueskyBookmarkExtractor",
+ "directory": ["{category}", "{author[handle]}"],
+ "filename": "{createdAt[:19]}_{post_id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "bluesky", "Logging in as someone.bsky.social"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"identifier\":\"someone.bsky.social\",\"password\":\"secret\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "56", "content-type": "application/json", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://bsky.social/xrpc/com.atproto.server.createSession"},
+  {"body": "{\"identifier\":\"someone.bsky.social\",\"password\":\"secret\",\"authFactorToken\":\"AAAAA-BBBBB\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "88", "content-type": "application/json", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://bsky.social/xrpc/com.atproto.server.createSession"},
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer a", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bsky.social/xrpc/app.bsky.bookmark.getBookmarks"}
+ ],
+ "root": "https://bsky.app",
+ "status": 0,
+ "subcategory": "bookmark"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "bluesky",
+ "class": "BlueskyBookmarkExtractor",
+ "directory": ["{category}", "{author[handle]}"],
+ "error": ["AuthenticationError", "\"AuthenticationRequired: Token is invalid\""],
+ "filename": "{createdAt[:19]}_{post_id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "bluesky", "Logging in as someone.bsky.social"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"identifier\":\"someone.bsky.social\",\"password\":\"secret\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "56", "content-type": "application/json", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://bsky.social/xrpc/com.atproto.server.createSession"},
+  {"body": "{\"identifier\":\"someone.bsky.social\",\"password\":\"secret\",\"authFactorToken\":\"wrong\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "82", "content-type": "application/json", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://bsky.social/xrpc/com.atproto.server.createSession"}
+ ],
+ "root": "https://bsky.app",
+ "status": 0,
+ "subcategory": "bookmark"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "bluesky",
+ "class": "BlueskyBookmarkExtractor",
+ "directory": ["{category}", "{author[handle]}"],
+ "error": ["TypeError", "'NoneType' object does not support item assignment"],
+ "filename": "{createdAt[:19]}_{post_id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "bluesky", "Refreshing access token for someone.bsky.social"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer refresh0", "content-length": "0", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://bsky.social/xrpc/com.atproto.server.refreshSession"}
+ ],
+ "root": "https://bsky.app",
+ "status": 0,
+ "subcategory": "bookmark"
 }]

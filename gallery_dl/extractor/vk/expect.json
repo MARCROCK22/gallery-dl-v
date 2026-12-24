@@ -296,4 +296,185 @@
  "root": "https://vk.com",
  "status": 0,
  "subcategory": "wall-post"
+},
+{
+ "archive": "{user[id]}_{id}",
+ "basecategory": "",
+ "category": "vk",
+ "class": "VkPhotosExtractor",
+ "directory": ["{category}", "{user[name]|user[id]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"user": {"group": true, "id": "", "info": "", "name": "", "nick": ""}}],
+  ["url", "https://sun9.userapi.com/s/v1/1.jpg?size=1", {"count": 1, "date": {"$date": "2020-09-13T12:26:40"}, "desc": "<div>D &amp; d</div>", "description": "D & d", "extension": "jpg", "filename": "1", "height": 453, "id": "1", "num": 1, "url": "https://sun9.userapi.com/s/v1/1.jpg?size=1", "user": {"group": true, "id": "", "info": "", "name": "", "nick": ""}, "width": 604, "x_": ["https://1", 604, 453], "x_src": "https://sun9.userapi.com/s/v1/1.jpg?size=1"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vk.ru/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vk.ru/id5"},
+  {"body": "act=show&al=1&direction=1&list=photos5%2Frev&offset=0", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "53", "content-type": "application/x-www-form-urlencoded", "origin": "https://vk.ru", "referer": "https://vk.ru/photos5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://vk.ru/al_photos.php"}
+ ],
+ "root": "https://vk.ru",
+ "status": 0,
+ "subcategory": "photos"
+},
+{
+ "archive": "{user[id]}_{id}",
+ "basecategory": "",
+ "category": "vk",
+ "class": "VkPhotosExtractor",
+ "directory": ["{category}", "{user[name]|user[id]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"user": {"group": true, "id": "", "info": "", "name": "", "nick": ""}}],
+  ["url", "https://sun9.userapi.com/s/v1/1.jpg?size=1", {"count": 1, "date": {"$date": "2020-09-13T12:26:40"}, "desc": "<div>D &amp; d</div>", "description": "D & d", "extension": "jpg", "filename": "1", "height": 453, "id": "1", "num": 1, "url": "https://sun9.userapi.com/s/v1/1.jpg?size=1", "user": {"group": true, "id": "", "info": "", "name": "", "nick": ""}, "width": 604, "x_": ["https://1", 604, 453], "x_src": "https://sun9.userapi.com/s/v1/1.jpg?size=1"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vk.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vk.com/id5"},
+  {"body": "act=show&al=1&direction=1&list=photos5&offset=0", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "47", "content-type": "application/x-www-form-urlencoded", "origin": "https://vk.com", "referer": "https://vk.com/photos5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://vk.com/al_photos.php"}
+ ],
+ "root": "https://vk.com",
+ "status": 0,
+ "subcategory": "photos"
+},
+{
+ "archive": "{user[id]}_{id}",
+ "basecategory": "",
+ "category": "vk",
+ "class": "VkPhotosExtractor",
+ "directory": ["{category}", "{user[name]|user[id]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"user": {"group": true, "id": "", "info": "", "name": "", "nick": ""}}],
+  ["url", "https://sun9.userapi.com/s/v1/1.jpg?size=1", {"count": 1, "date": {"$date": "2020-09-13T12:26:40"}, "desc": "<div>D &amp; d</div>", "description": "D & d", "extension": "jpg", "filename": "1", "height": 453, "id": "1", "num": 1, "url": "https://sun9.userapi.com/s/v1/1.jpg?size=1", "user": {"group": true, "id": "", "info": "", "name": "", "nick": ""}, "width": 604, "x_": ["https://1", 604, 453], "x_src": "https://sun9.userapi.com/s/v1/1.jpg?size=1"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vk.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vk.example.org/id5"},
+  {"body": "act=show&al=1&direction=1&list=photos5%2Frev&offset=0", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "53", "content-type": "application/x-www-form-urlencoded", "origin": "https://vk.example.org", "referer": "https://vk.example.org/photos5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://vk.example.org/al_photos.php"}
+ ],
+ "root": "https://vk.example.org",
+ "status": 0,
+ "subcategory": "photos"
+},
+{
+ "archive": "{user[id]}_{id}",
+ "basecategory": "",
+ "category": "vk",
+ "class": "VkAlbumExtractor",
+ "directory": ["{category}", "{user[id]}", "{album[id]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "vk", "5_1: Failed to extract metadata"]
+ ],
+ "messages": [
+  ["directory", {"album": {"id": "1"}, "user": {"id": "5"}}],
+  ["url", "https://sun9.userapi.com/s/v1/1.jpg?size=1", {"album": {"id": "1"}, "count": 1, "date": {"$date": "2020-09-13T12:26:40"}, "desc": "<div>D &amp; d</div>", "description": "D & d", "extension": "jpg", "filename": "1", "height": 453, "id": "1", "num": 1, "url": "https://sun9.userapi.com/s/v1/1.jpg?size=1", "user": {"id": "5"}, "width": 604, "x_": ["https://1", 604, 453], "x_src": "https://sun9.userapi.com/s/v1/1.jpg?size=1"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vk.ru/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vk.ru/album5_1"},
+  {"body": "act=show&al=1&direction=1&list=album5_1&offset=0", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "48", "content-type": "application/x-www-form-urlencoded", "origin": "https://vk.ru", "referer": "https://vk.ru/album5_1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://vk.ru/al_photos.php"}
+ ],
+ "root": "https://vk.ru",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{user[id]}_{id}",
+ "basecategory": "",
+ "category": "vk",
+ "class": "VkAlbumExtractor",
+ "directory": ["{category}", "{user[id]}", "{album[id]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "vk", "5_1: Failed to extract metadata"]
+ ],
+ "messages": [
+  ["directory", {"album": {"id": "1"}, "user": {"id": "5"}}],
+  ["url", "https://sun9.userapi.com/s/v1/1.jpg?size=1", {"album": {"id": "1"}, "count": 1, "date": {"$date": "2020-09-13T12:26:40"}, "desc": "<div>D &amp; d</div>", "description": "D & d", "extension": "jpg", "filename": "1", "height": 453, "id": "1", "num": 1, "url": "https://sun9.userapi.com/s/v1/1.jpg?size=1", "user": {"id": "5"}, "width": 604, "x_": ["https://1", 604, 453], "x_src": "https://sun9.userapi.com/s/v1/1.jpg?size=1"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vk.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vk.com/album5_1"},
+  {"body": "act=show&al=1&direction=1&list=album5_1%2Frev&offset=0", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "54", "content-type": "application/x-www-form-urlencoded", "origin": "https://vk.com", "referer": "https://vk.com/album5_1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://vk.com/al_photos.php"}
+ ],
+ "root": "https://vk.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{user[id]}_{id}",
+ "basecategory": "",
+ "category": "vk",
+ "class": "VkAlbumExtractor",
+ "directory": ["{category}", "{user[id]}", "{album[id]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "vk", "5_1: Failed to extract metadata"]
+ ],
+ "messages": [
+  ["directory", {"album": {"id": "1"}, "user": {"id": "5"}}],
+  ["url", "https://sun9.userapi.com/s/v1/1.jpg?size=1", {"album": {"id": "1"}, "count": 1, "date": {"$date": "2020-09-13T12:26:40"}, "desc": "<div>D &amp; d</div>", "description": "D & d", "extension": "jpg", "filename": "1", "height": 453, "id": "1", "num": 1, "url": "https://sun9.userapi.com/s/v1/1.jpg?size=1", "user": {"id": "5"}, "width": 604, "x_": ["https://1", 604, 453], "x_src": "https://sun9.userapi.com/s/v1/1.jpg?size=1"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vk.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vk.com/album5_1"},
+  {"body": "act=show&al=1&direction=1&list=album5_1%2Frev&offset=0", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "54", "content-type": "application/x-www-form-urlencoded", "origin": "https://vk.com", "referer": "https://vk.com/album5_1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://vk.com/al_photos.php"}
+ ],
+ "root": "https://vk.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{user[id]}_{id}",
+ "basecategory": "",
+ "category": "vk",
+ "class": "VkWallPostExtractor",
+ "directory": ["{category}", "{user[id]}", "wall"],
+ "filename": "{wall[id]}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"user": {"id": "5"}, "wall": {"description": "", "id": "1"}}],
+  ["url", "https://sun9.userapi.com/s/v1/1.jpg?size=1", {"count": 1, "date": {"$date": "2020-09-13T12:26:40"}, "desc": "<div>D &amp; d</div>", "description": "D & d", "extension": "jpg", "filename": "1", "height": 453, "id": "1", "num": 1, "url": "https://sun9.userapi.com/s/v1/1.jpg?size=1", "user": {"id": "5"}, "wall": {"description": "", "id": "1"}, "width": 604, "x_": ["https://1", 604, 453], "x_src": "https://sun9.userapi.com/s/v1/1.jpg?size=1"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vk.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vk.com/wall5_1"},
+  {"body": "act=show&al=1&direction=1&list=wall5_1&offset=0", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "47", "content-type": "application/x-www-form-urlencoded", "origin": "https://vk.com", "referer": "https://vk.com/wall5_1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://vk.com/al_photos.php"}
+ ],
+ "root": "https://vk.com",
+ "status": 0,
+ "subcategory": "wall-post"
+},
+{
+ "archive": "{user[id]}_{id}",
+ "basecategory": "",
+ "category": "vk",
+ "class": "VkTaggedExtractor",
+ "directory": ["{category}", "{user[id]}", "tags"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"user": {"id": "ru"}}],
+  ["url", "https://sun9.userapi.com/s/v1/1.jpg?size=1", {"count": 1, "date": {"$date": "2020-09-13T12:26:40"}, "desc": "<div>D &amp; d</div>", "description": "D & d", "extension": "jpg", "filename": "1", "height": 453, "id": "1", "num": 1, "url": "https://sun9.userapi.com/s/v1/1.jpg?size=1", "user": {"id": "ru"}, "width": 604, "x_": ["https://1", 604, 453], "x_src": "https://sun9.userapi.com/s/v1/1.jpg?size=1"}]
+ ],
+ "order": [0, 1],
+ "requests": [
+  {"body": "act=show&al=1&direction=1&list=tagru%2Frev&offset=0", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "51", "content-type": "application/x-www-form-urlencoded", "origin": "https://vk.ru", "referer": "https://vk.ru/tagru", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://vk.ru/al_photos.php"}
+ ],
+ "root": "https://vk.ru",
+ "status": 0,
+ "subcategory": "tagged"
 }]

@@ -183,4 +183,129 @@
  "root": "https://www.imagepond.net",
  "status": 0,
  "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "chevereto",
+ "category": "imagepond",
+ "class": "ImagepondFileExtractor",
+ "directory": ["{category}", "{user}", "{album}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album": "", "album_id": "", "date": {"$date": "2026-01-02T00:00:00"}, "extension": "mp4", "filename": "a b", "id": "exp1", "mime": "video/mp4", "title": "", "type": "video", "url": "https://media2.imagepond.net/videos/2026/a%20b.mp4", "user": "some"}],
+  ["url", "https://media2.imagepond.net/videos/2026/a%20b.mp4", "="]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.imagepond.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagepond.net/videos/exp1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.imagepond.net/i/exp1"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://www.imagepond.net/i/exp1/thumb/300"}
+ ],
+ "root": "https://www.imagepond.net",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "chevereto",
+ "category": "imagepond",
+ "class": "ImagepondFileExtractor",
+ "directory": ["{category}", "{user}", "{album}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album": "", "album_id": "", "date": {"$date": "2026-01-02T00:00:00"}, "extension": "png", "filename": "thumbnail_1_c", "id": "exp2", "mime": "image/png", "title": "", "type": "image", "url": "https://media.imagepond.net/media/thumbnail_1_c.png", "user": "some"}],
+  ["url", "https://media.imagepond.net/media/thumbnail_1_c.png", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.imagepond.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagepond.net/i/exp2"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://www.imagepond.net/i/exp2/thumb/300"}
+ ],
+ "root": "https://www.imagepond.net",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "chevereto",
+ "category": "imagepond",
+ "class": "ImagepondFileExtractor",
+ "directory": ["{category}", "{user}", "{album}"],
+ "error": ["AbortExtraction", "exp3:  &Content Expired "],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.imagepond.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagepond.net/i/exp3"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://www.imagepond.net/i/exp3/thumb/300"}
+ ],
+ "root": "https://www.imagepond.net",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "chevereto",
+ "category": "imagepond",
+ "class": "ImagepondFileExtractor",
+ "directory": ["{category}", "{user}", "{album}"],
+ "error": ["AbortExtraction", "exp4: Unable to find media"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.imagepond.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagepond.net/i/exp4"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://www.imagepond.net/i/exp4/thumb/300"}
+ ],
+ "root": "https://www.imagepond.net",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "chevereto",
+ "category": "imagepond",
+ "class": "ImagepondFileExtractor",
+ "directory": ["{category}", "{user}", "{album}"],
+ "error": ["AbortExtraction", "exp5:  &Content Expired "],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.imagepond.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagepond.net/i/exp5"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://www.imagepond.net/i/exp5/thumb/300"}
+ ],
+ "root": "https://www.imagepond.net",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "chevereto",
+ "category": "imagepond",
+ "class": "ImagepondFileExtractor",
+ "directory": ["{category}", "{user}", "{album}"],
+ "error": ["AbortExtraction", "exp6:  &Content Expired "],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.imagepond.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagepond.net/i/exp6"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://www.imagepond.net/i/exp6/thumb/300"}
+ ],
+ "root": "https://www.imagepond.net",
+ "status": 0,
+ "subcategory": "file"
 }]

@@ -99,7 +99,11 @@ fn (mut x Imhentai) pagination(first_url string) ! {
 
 	for {
 		mut page := x.request(url)!.text()
-		page = page.all_before('class="ranking_list"')
+		if pos := page.index('class="ranking_list"') {
+			page = page[..pos]
+		} else if pos := page.index('-home-ranking') {
+			page = page[..pos]
+		}
 
 		mut extr := text.extract_from(page)
 
@@ -116,6 +120,12 @@ fn (mut x Imhentai) pagination(first_url string) ! {
 		}
 
 		mut href := text.rextr(page, "class='page-link' href='", "'")
+		if href == '' {
+			next := text.iextr(page, 'rel="next"', '<', '>')
+			if next != '' {
+				href = text.unescape(text.extr(next, 'href="', '"'))
+			}
+		}
 		if href == '' || href == '#' {
 			return
 		}
@@ -133,6 +143,7 @@ struct ImhentaiGallery {
 	extractor.GalleryExtractor
 mut:
 	gallery_id string
+	pages      string // JSON; '' when it is in the reader's page only
 }
 
 fn (mut x ImhentaiGallery) setup() ! {
@@ -146,13 +157,21 @@ fn (mut x ImhentaiGallery) items() ! {
 
 fn (mut x ImhentaiGallery) metadata(page string) !Value {
 	mut extr := text.extract_from(page)
-	title := extr.get('<h1>', '<')
-	title_alt := extr.get('class="subtitle">', '<')
-	end := if extr.get('<ul class="galleries_info', '>') != '' { '</li>' } else { '</ul>' }
+
+	title := extr.get('<h1', '<')
+	mut title_alt, mut end := '', ''
+	x.pages = text.extr(page, "\$.parseJSON('", "'")
+	if x.pages != '' {
+		title_alt = extr.get('class="subtitle">', '<')
+		end = if extr.get('<ul class="galleries_info', '>') != '' { '</li' } else { '</ul' }
+	} else {
+		title_alt = extr.get('-gallery-description">', '<')
+		end = '</div'
+	}
 
 	data := value.new_dict()
 	data.set('gallery_id', text.parse_int(x.gallery_id))
-	data.set('title', text.unescape(title))
+	data.set('title', text.unescape(title[(title.index('>') or { -1 }) + 1..]))
 	data.set('title_alt', text.unescape(title_alt))
 	data.set('parody', split(extr.get('>Parodies', end)))
 	data.set('character', split(extr.get('>Characters', end)))
@@ -161,7 +180,7 @@ fn (mut x ImhentaiGallery) metadata(page string) !Value {
 	data.set('group', split(extr.get('>Groups', end)))
 	language := split(extr.get('>Languages', end))
 	data.set('language', language)
-	data.set('type', extr.get("href='/category/", '/'))
+	data.set('type', extr.get('/category/', '/'))
 
 	if language.len > 0 {
 		code := util.language_to_code(language[0])
@@ -175,7 +194,8 @@ fn split(html string) []string {
 	mut results := []string{}
 	for part in text.extract_iter(html, '>', '</a>') {
 		mut tag := text.remove_html(part)
-		if part.contains("badge'>") || part.contains("class='badge") {
+		if part.contains('-gallery-tag__count') || part.contains("badge'>")
+			|| part.contains("class='badge") {
 			tag, _, _ = text.rpartition(tag, ' ')
 		}
 		results << tag
@@ -193,10 +213,22 @@ const exts = {
 }
 
 fn (mut x ImhentaiGallery) images(page string, emit Emit) ! {
+	if x.pages == '' {
+		// extract from reader page
+		reader := x.request('${x.root}/g/${x.gallery_id}/1/')!.text()
+		base := text.extr(reader, 'data-reader-image-base="', '"')
+		data := util.json_loads(text.extr(reader, '="readerPagesJson">', '<'))!
+
+		for img in data.iter()! {
+			emit(extractor.image('${base}/${img.at('page')!}.${img.at('ext')!}', img))!
+		}
+		return
+	}
+
 	path, _, _ := text.rpartition(text.extr(page, 'data-src="', '"'), '/')
 	base := path + '/'
 
-	data := util.json_loads(text.extr(page, "\$.parseJSON('", "'")) or { value.none_ }
+	data := util.json_loads(x.pages) or { value.none_ }
 
 	if data.is_none() {
 		x.log.warning('${x.gallery_id}: Missing image data')

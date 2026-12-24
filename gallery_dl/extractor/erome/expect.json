@@ -296,4 +296,45 @@
  "root": "https://www.erome.com",
  "status": 0,
  "subcategory": "search"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeAlbumExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": "https://www.erome.com/a/AbC10"}, "album_id": "AbC10", "count": 1, "date": {"$date": "2023-11-14T22:13:20"}, "tags": [], "title": "A", "user": "one"}],
+  ["url", "https://s1.erome.com/1/a.jpg?v=1700000000", {"_http_headers": {"Referer": "https://www.erome.com/a/AbC10"}, "album_id": "AbC10", "count": 1, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "a", "num": 1, "tags": [], "title": "A", "user": "one"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/a/AbC10"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeUserExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.erome.com/a/c1", {"_extractor": "EromeAlbumExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/one?page=2&t=posts"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 0,
+ "subcategory": "user"
 }]

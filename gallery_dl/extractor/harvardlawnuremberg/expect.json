@@ -1,0 +1,105 @@
+[{
+ "archive": "{document_id}_{num}",
+ "basecategory": "",
+ "category": "harvardlawnuremberg",
+ "class": "HarvardlawnurembergDocumentExtractor",
+ "directory": ["{category}", "{document_id} {slug}"],
+ "filename": "{document_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "document_id": "00123", "slug": "some-slug", "title": "Letter & Reply"}],
+  ["url", "https://s3.amazonaws.com/nuremberg/f1.jpg", {"count": 3, "document_id": "00123", "extension": "jpg", "filename": "f1", "height": 1600, "num": 1, "slug": "some-slug", "title": "Letter & Reply", "width": 1200}],
+  ["url", "https://s3.amazonaws.com/nuremberg/f2.jpg", {"count": 3, "document_id": "00123", "extension": "jpg", "filename": "f2", "height": 0, "num": 2, "slug": "some-slug", "title": "Letter & Reply", "width": 0}],
+  ["url", "https://s3.amazonaws.com/nuremberg/f3.jpg", {"count": 3, "document_id": "00123", "extension": "jpg", "filename": "f3", "height": 1600, "num": 3, "slug": "some-slug", "title": "Letter & Reply", "width": 1200}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nuremberg.law.harvard.edu/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nuremberg.law.harvard.edu/documents/00123-some-slug?mode=image"}
+ ],
+ "root": "https://nuremberg.law.harvard.edu",
+ "status": 0,
+ "subcategory": "document"
+},
+{
+ "archive": "{document_id}_{num}",
+ "basecategory": "",
+ "category": "harvardlawnuremberg",
+ "class": "HarvardlawnurembergDocumentExtractor",
+ "directory": ["{category}", "{document_id} {slug}"],
+ "filename": "{document_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "document_id": "00123", "slug": "some-slug", "title": "Letter & Reply"}],
+  ["url", "https://s3.amazonaws.com/nuremberg/f2.jpg", {"count": 2, "document_id": "00123", "extension": "jpg", "filename": "f2", "height": 1600, "num": 2, "slug": "some-slug", "title": "Letter & Reply", "width": 1200}],
+  ["url", "https://s3.amazonaws.com/nuremberg/f1.jpg", {"count": 2, "document_id": "00123", "extension": "jpg", "filename": "f1", "height": 1600, "num": 1, "slug": "some-slug", "title": "Letter & Reply", "width": 1200}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nuremberg.law.harvard.edu/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nuremberg.law.harvard.edu/documents/00123-some-slug?mode=image"}
+ ],
+ "root": "https://nuremberg.law.harvard.edu",
+ "status": 0,
+ "subcategory": "document"
+},
+{
+ "archive": "{document_id}_{num}",
+ "basecategory": "",
+ "category": "harvardlawnuremberg",
+ "class": "HarvardlawnurembergDocumentExtractor",
+ "directory": ["{category}", "{document_id} {slug}"],
+ "filename": "{document_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "document_id": "00123", "slug": "some-slug", "title": ""}],
+  ["url", "", {"count": 1, "document_id": "00123", "extension": "", "filename": "", "height": 0, "num": 1, "slug": "some-slug", "title": "", "width": 0}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nuremberg.law.harvard.edu/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nuremberg.law.harvard.edu/documents/00123-some-slug?mode=image"}
+ ],
+ "root": "https://nuremberg.law.harvard.edu",
+ "status": 0,
+ "subcategory": "document"
+},
+{
+ "archive": "{document_id}_{num}",
+ "basecategory": "",
+ "category": "harvardlawnuremberg",
+ "class": "HarvardlawnurembergDocumentExtractor",
+ "directory": ["{category}", "{document_id} {slug}"],
+ "filename": "{document_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "document_id": "00123", "slug": "some-slug", "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nuremberg.law.harvard.edu/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nuremberg.law.harvard.edu/documents/00123-some-slug?mode=image"}
+ ],
+ "root": "https://nuremberg.law.harvard.edu",
+ "status": 0,
+ "subcategory": "document"
+},
+{
+ "archive": "{document_id}_{num}",
+ "basecategory": "",
+ "category": "harvardlawnuremberg",
+ "class": "HarvardlawnurembergDocumentExtractor",
+ "directory": ["{category}", "{document_id} {slug}"],
+ "error": ["NotFoundError", "Requested document could not be found"],
+ "filename": "{document_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nuremberg.law.harvard.edu/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nuremberg.law.harvard.edu/documents/00123-some-slug?mode=image"}
+ ],
+ "root": "https://nuremberg.law.harvard.edu",
+ "status": 4,
+ "subcategory": "document"
+}]

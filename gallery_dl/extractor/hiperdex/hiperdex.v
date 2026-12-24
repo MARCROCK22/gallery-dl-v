@@ -7,9 +7,10 @@
 // Extractors for https://hiperdex.com/
 module hiperdex
 
+import gallery_dl.dt
 import gallery_dl.extractor { Class, Site }
-import gallery_dl.re
 import gallery_dl.text
+import gallery_dl.util
 import gallery_dl.value { Emit, Value, v }
 
 const base_pattern = r'((?:https?://)?(?:www\.)?(?:1st)?hiper(?:dex|toon)\d?\.(?:com|net|info|top))'
@@ -58,56 +59,57 @@ pub const classes = [
 	},
 ]
 
-// manga_data gets the page of the manga unless there is one.
-fn manga_data(mut x extractor.Extractor, manga string, first string) !Value {
-	return x.cache('hiperdex.manga_data-${manga}', fn [mut x, manga, first] () !Value {
-		page := if first == '' {
-			x.request('${x.root}/manga/${manga}/')!.text()
-		} else {
-			first
-		}
-		return extract_manga(page)
+fn cached_manga_data(mut x extractor.Extractor, slug string) !Value {
+	return x.cache('hiperdex.manga_data-${slug}', fn [mut x, slug] () !Value {
+		return manga_data(mut x, slug)!
 	})!
 }
 
-fn extract_manga(page string) Value {
-	mut extr := text.extract_from(page)
-
-	return value.dict({
-		'url':         v(text.unescape(extr.get('property="og:url" content="', '"')))
-		'manga':       v(text.unescape(extr.get(' property="name" title="', '"')))
-		'score':       v(text.parse_float(extr.get('id="averagerate">', '<')))
-		'author':      v(text.remove_html(extr.get('class="author-content">', '</div>')))
-		'artist':      v(text.remove_html(extr.get('class="artist-content">', '</div>')))
-		'genre':       v(even(text.split_html(extr.get('class="genres-content">', '</div>'))))
-		'type':        v(text.strip(extr.get('class="summary-content">', '<')))
-		'release':     v(text.parse_int(text.remove_html(extr.get('class="summary-content">',
-			'</div>'))))
-		'status':      v(text.strip(extr.get('class="summary-content">', '<')))
-		'description': v(text.remove_html(text.unescape(extr.get('<div class="description-summary">',
-			'</div>'))))
-		'language':    v('English')
-		'lang':        v('en')
-	})
-}
-
-// even is a[::2].
-fn even(a []string) []string {
-	mut res := []string{}
-	for i, s in a {
-		if i % 2 == 0 {
-			res << s
-		}
+fn manga_data(mut x extractor.Extractor, slug string) !Value {
+	manga := request_api(mut x, 'series.bySlugWithGenres', v({
+		'slug': slug
+	}))!
+	if manga.is_none() {
+		return value.new_error('AttributeError', "'NoneType' object has no attribute 'pop'")
 	}
-	return res
+	manga.set('manga', manga.pop('title'))
+	manga.set('manga_id', manga.pop('id'))
+	manga.set('manga_slug', manga.pop('slug'))
+	manga.set('manga_cover', manga.pop('coverUrl'))
+	manga.set('description', manga.pop('synopsis'))
+	manga.set('author', manga.pop('authors'))
+	manga.set('artist', manga.pop('artists'))
+	manga.set('tags', manga.pop('genres'))
+	manga.set('manga_date', dt.parse_iso(manga.pop('createdAt')))
+	manga.set('manga_date_updated', dt.parse_iso(manga.pop('updatedAt')))
+
+	return manga
 }
 
 fn chapter_data(mut x extractor.Extractor, manga string, chapter_string string) !Value {
 	chapter, _, minor := text.partition(chapter_string.trim_string_left('chapter-'), '-')
-	return manga_data(mut x, text.lower(manga), '')!.merge(value.dict({
+	return cached_manga_data(mut x, text.lower(manga))!.merge(value.dict({
 		'chapter':       v(text.parse_int(chapter))
 		'chapter_minor': v(if minor != '' && minor != 'end' { '.' + minor } else { '' })
 	}))
+}
+
+fn request_api(mut x extractor.Extractor, endpoint string, params Value) !Value {
+	url := 'https://hiperdex.com/api/trpc/' + endpoint
+	input := util.json_dumps(value.dict({
+		'json': params
+	}))
+	headers := {
+		'x-cfg-auth': 'yceqt7qgu004'
+	}
+
+	result := x.request_json(url,
+		params:  v({
+			'input': input
+		})
+		headers: headers
+	)!
+	return result.at('result', 'data', 'json')!
 }
 
 struct HiperdexChapter {
@@ -120,7 +122,7 @@ mut:
 fn (mut x HiperdexChapter) setup() ! {
 	x.manga, x.chapter = x.group(2), x.group(3)
 	x.root = text.ensure_http_scheme(x.group(0))
-	x.page_url = x.root + x.group(1) + '/'
+	x.page_url = x.root + x.group(1)
 }
 
 fn (mut x HiperdexChapter) items() ! {
@@ -132,10 +134,28 @@ fn (mut x HiperdexChapter) metadata(_ string) !Value {
 	return chapter_data(mut base, x.manga, x.chapter)!
 }
 
-fn (mut x HiperdexChapter) images(page string, emit Emit) ! {
-	for url in re.re(r'id="image-\d+"\s+(?:data-)?src="([^"]+)').findall(page) {
-		emit(extractor.image(text.strip(url)))!
+fn (mut x HiperdexChapter) images(_ string, emit Emit) ! {
+	mut base := x.base()
+	pages := request_api(mut base, 'reader.chapterPages', value.dict({
+		'seriesSlug':    v(x.manga)
+		'chapterNumber': v(v(x.chapter).to_f64()!)
+	}))!
+	for page in sorted_pages(pages.iter()!)! {
+		emit(extractor.image(page.at('webpUrl')!.str(), page))!
 	}
+}
+
+// sorted_pages is `pages.sort(key=lambda x: x.get("pageOrder"))`.
+fn sorted_pages(pages []Value) ![]Value {
+	mut res := []Value{cap: pages.len}
+	for page in pages {
+		mut i := res.len
+		for i > 0 && page.get('pageOrder').compare(res[i - 1].get('pageOrder'))! < 0 {
+			i--
+		}
+		res.insert(i, page)
+	}
+	return res
 }
 
 struct HiperdexManga {
@@ -148,7 +168,7 @@ fn (mut x HiperdexManga) setup() ! {
 	x.manga = x.group(2)
 	x.root = text.ensure_http_scheme(x.group(0))
 	x.MangaExtractor.setup()!
-	x.page_url = x.root + x.group(1) + '/'
+	x.page_url = x.root + x.group(1)
 }
 
 fn (mut x HiperdexManga) items() ! {
@@ -157,22 +177,22 @@ fn (mut x HiperdexManga) items() ! {
 
 fn (mut x HiperdexManga) chapters(page string) ![]Value {
 	mut base := x.base()
-	data := manga_data(mut base, x.manga, page)!
-	x.page_url = data.at('url')!.str()
-
-	headers := {
-		'Accept':           '*/*'
-		'X-Requested-With': 'XMLHttpRequest'
-		'Origin':           x.root
-		'Referer':          'https://' + text.quote(value.slice(x.page_url, 8))
-	}
-	html := x.request(x.page_url + 'ajax/chapters/', method: 'POST', headers: headers)!.text()
+	manga := cached_manga_data(mut base, x.manga)!
+	manga_url := '${x.root}/manga/${manga.at('manga_slug')!}/'
+	chapters := request_api(mut base, 'series.chapters', value.dict({
+		'seriesId': manga.at('manga_id')!
+	}))!
 
 	mut results := []Value{}
-	for item in text.extract_iter(html, '<li class="wp-manga-chapter', '</li>') {
-		url := text.extr(item, 'href="', '"')
-		_, _, chapter := text.rpartition(url.trim_right('/'), '/')
-		results << extractor.chapter(url, chapter_data(mut base, x.manga, chapter)!)
+	for ch in chapters.iter()! {
+		number := ch.at('number')!.str()
+		data := value.dict({
+			'date':         v(dt.parse_iso(ch.pop('createdAt')))
+			'date_updated': v(dt.parse_iso(ch.pop('updatedAt')))
+		})
+		data.update(chapter_data(mut base, x.manga, number)!)
+		data.update(ch)
+		results << extractor.chapter(manga_url + number, data)
 	}
 	return results
 }

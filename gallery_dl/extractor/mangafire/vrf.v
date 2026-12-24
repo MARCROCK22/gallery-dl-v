@@ -11,116 +11,57 @@
 module mangafire
 
 import encoding.base64
-import gallery_dl.text
+import gallery_dl.util
 
 fn generate_vrf(input string) string {
-	mut data := text.quote(input).bytes()
+	mut data := input.bytes()
 
-	for r in rounds {
-		data = transform(rc4(base64.decode(r.key), data), base64.decode(r.seed),
-			base64.decode(r.prefix), r.schedule)
+	for stage in stages {
+		data = process_stage(data, base64.decode(stage.table), base64.decode(stage.key), stage.iv)
 	}
 
-	return base64.url_encode(data)
+	return util.b64encode(data).replace('+', '-').replace('/', '_')
 }
 
-fn transform(input []u8, seed []u8, prefix []u8, schedule []Step) []u8 {
-	mut out := []u8{cap: input.len + prefix.len}
-	for idx, c in input {
-		if idx < prefix.len {
-			out << prefix[idx]
-		}
-		out << schedule[idx % 10].apply(c ^ seed[idx % 32])
-	}
-	return out
-}
-
-fn rc4(key []u8, input []u8) []u8 {
-	mut j := 0
-	mut s := []int{len: 256, init: index}
-	for i in 0 .. 256 {
-		j = (j + s[i] + int(key[i % key.len])) & 255
-		s[i], s[j] = s[j], s[i]
-	}
-
+fn process_stage(input []u8, table []u8, key []u8, first u8) []u8 {
+	mut iv := first
 	mut out := []u8{cap: input.len}
-	mut i := 0
-	j = 0
-	for c in input {
-		i = (i + 1) & 255
-		j = (j + s[i]) & 255
-		s[i], s[j] = s[j], s[i]
-		k := s[(s[i] + s[j]) & 255]
-		out << u8(int(c) ^ k)
+	for idx, c in input {
+		iv = table[c ^ key[idx % key.len] ^ iv]
+		out << iv
 	}
 	return out
 }
 
-enum Op {
-	add
-	sub
-	xor
-	rotl
-	rotr
+struct Stage {
+	table string
+	key   string
+	iv    u8
 }
 
-struct Step {
-	op Op
-	n  int
-}
-
-fn (s Step) apply(b u8) u8 {
-	c := int(b)
-	return u8(match s.op {
-		.add { c + s.n }
-		.sub { c - s.n + 256 }
-		.xor { c ^ s.n }
-		.rotl { (c << s.n) | (c >> (8 - s.n)) }
-		.rotr { (c >> s.n) | (c << (8 - s.n)) }
-	} & 255)
-}
-
-struct Round {
-	key      string
-	seed     string
-	prefix   string
-	schedule []Step
-}
-
-const rounds = [
-	Round{
-		key:      'FgxyJUQDPUGSzwbAq/ToWn4/e8jYzvabE+dLMb1XU1o='
-		seed:     'yH6MXnMEcDVWO/9a6P9W92BAh1eRLVFxFlWTHUqQ474='
-		prefix:   'l9PavRg='
-		schedule: [Step{.sub, 223}, Step{.rotr, 4}, Step{.rotr, 4}, Step{.add, 234}, Step{.rotr, 7},
-			Step{.rotr, 2}, Step{.rotr, 7}, Step{.sub, 223}, Step{.rotr, 7}, Step{.rotr, 6}]
+const stages = [
+	Stage{
+		table: 'yINlmUNho8VYJT+ibTIP+9ESiULpVEtMOoD6U6lRE0R/xwXo/Xp9NrUgC4cw/Lmo33vUyjUE40kUoEWIr/fxfN' +
+			'Ncq2s79ShQ5NhNrFnJ4hXPwOu/SuXzIbuTQKGFvfm08E9jvCfqAtoDqvQq3dVWPQFmJjgvkISBeXY3BgANR+yV' +
+			'njGbcxZ47d6kLNfZPIayTq3/YGySb1KuVZodWp/WGNAO5pfMcpaK53Hhs0allBszaMaxuouOwdxbwgxIw6YunS' +
+			'sXjI05Yi0j9j4eHKfSXR8Ifo/Od+8iamRfCXTyvm7NGRGYdcQ0ywcK/u6RXhrbcCm4t2eCtrDgQVecJGkQ+A=='
+		key:   '0Ec58JOY3uBzJK9m3zqIOpdlF7UFiax9DmA='
+		iv:    0x5A
 	},
-	Round{
-		key:      'CQx3CLwswJAnM1VxOqX+y+f3eUns03ulxv8Z+0gUyik='
-		seed:     'RK7y4dZ0azs9Uqz+bbFB46Bx2K9EHg74ndxknY9uknA='
-		prefix:   'Ml2v7ag1Jg=='
-		schedule: [Step{.add, 19}, Step{.rotr, 7}, Step{.add, 19}, Step{.rotr, 6}, Step{.add, 19},
-			Step{.rotr, 1}, Step{.add, 19}, Step{.rotr, 6}, Step{.rotr, 7}, Step{.rotr, 4}]
+	Stage{
+		table: 'IUFltCxD3Oc2cwCgkJffthaOg9cgPUb0LgW6H/VtfcF0kc5F25t+aWj6JH9VOhOaY0rAFdUxlDnl5BLNvwEJvQ' +
+			'tP5qcw7vdb/K+chnbwnspSHT8mz5lqwz41TezG0hkO06FTjJZhsyNuFLDpD2ZZxQj/QIRcF90zpmQ7Byu483Ws' +
+			'QqUE0C342HL+JXngRB6fRzxRyVTaKu83h7UYTJ0QMt6ixFh6S3F8gqkKwrGTL3jHNBsD45UnifK8+RGtishQV2' +
+			'K3rujLKEkiZxpr2dYcudFW4oFsDKhad3CLBvuyTqsCo4B7mL5IKQ1vXo/MOOvq1I1d8ar9X6Ttu5KF4fZgiA=='
+		key:   'AAdjb1iPY8CiDmq9H34tKTBF8a3oDQ=='
+		iv:    0x35
 	},
-	Round{
-		key:      'fAS+otFLkKsKAJzu3yU+rGOlbbFVq+u+LaS6+s1eCJs='
-		seed:     'rqr9HeTQOg8TlFiIGZpJaxcvAaKHwMwrkqojJCpcvoc='
-		prefix:   'i/Va0UxrbMo='
-		schedule: [Step{.sub, 223}, Step{.rotr, 1}, Step{.add, 19}, Step{.sub, 223}, Step{.rotl, 2},
-			Step{.sub, 223}, Step{.add, 19}, Step{.rotl, 1}, Step{.rotl, 2}, Step{.rotl, 1}]
-	},
-	Round{
-		key:      'Oy45fQVK9kq9019+VysXVlz1F9S1YwYKgXyzGlZrijo='
-		seed:     '/4GPpmZXYpn5RpkP7FC/dt8SXz7W30nUZTe8wb+3xmU='
-		prefix:   'WFjKAHGEkQM='
-		schedule: [Step{.add, 19}, Step{.rotl, 1}, Step{.rotl, 1}, Step{.rotr, 1}, Step{.add, 234},
-			Step{.rotl, 1}, Step{.sub, 223}, Step{.rotl, 6}, Step{.rotl, 4}, Step{.rotl, 1}]
-	},
-	Round{
-		key:      'aoDIdXezm2l3HrcnQdkPJTDT8+W6mcl2/02ewBHfPzg='
-		seed:     'wsSGSBXKWA9q1oDJpjtJddVxH+evCfL5SO9HZnUDFU8='
-		prefix:   '5Rr27rWd'
-		schedule: [Step{.rotr, 1}, Step{.rotl, 1}, Step{.rotl, 6}, Step{.rotr, 1}, Step{.rotl, 2},
-			Step{.rotr, 4}, Step{.rotl, 1}, Step{.rotl, 1}, Step{.sub, 223}, Step{.rotl, 2}]
+	Stage{
+		table: 'NQHlu1/wVO5EmkwQymF810qqY2xG1k2obcas4Z9mCsPEIFl9pRIjFxbJ7ybMHbBckT5Ton85E0FOeHezbh/mjl' +
+			'EYpmpnlXOS8dgrqeq2KfxImTh1YK9y0PeMNhzA1OQzSY9brYOJq/l2QnE/hwOeZIhPixVSKIUlDb5vLcH6RWKx' +
+			'kIEMuP0bDwIqQ71AJJaEaMJL7A6YtyIwoRT+L5v4aZzodN/0+3nOGsfblFjgxSfPzVDjNFeNl5P26+kEC/8AHg' +
+			'drpAbt3hHz3HrRN1Y6e+JHgF7ncFWnoF0y3THL1S71WgWGCa6KtSzTCCG58n68nTyj2T3Sshk7utqCtMi/ZQ=='
+		key:   'DELOJgPsVaCcblDtTGMdHzM='
+		iv:    0xBA
 	},
 ]

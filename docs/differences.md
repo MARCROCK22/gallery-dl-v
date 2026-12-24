@@ -72,8 +72,8 @@ All of these are about data that sites do not send, or options with a value of t
 
 - A file URL that is `None` in gallery-dl is an empty URL or the text `None` here. Neither can be downloaded.
 - An option with a value of another type than it can have, such as a list for a number, is sometimes ignored
-  where gallery-dl ends with a `TypeError`. An invalid `max-posts` of `pixiv` and `kemono` is reported before
-  the first request.
+  where gallery-dl ends with a `TypeError`. An invalid `max-posts` of `pixiv`, `kemono` and `pawchive` is
+  reported before the first request.
 - **cien:** articles with a gallery work with the default order of the files; gallery-dl fails with a `TypeError`
   there, and only downloads galleries with `"order-files": "article"`.
 - **deviantart:** the types of files are those that Python 3.10 knows. Replies to several comments are
@@ -81,6 +81,12 @@ All of these are about data that sites do not send, or options with a value of t
 - **flickr:** IDs in `flic.kr` links have to fit into 64 bits.
 - **gelbooru:** a single favorite in reversed order works; gallery-dl fails with an `AttributeError`.
 - **leakgallery:** an error of the job itself is not logged as one of the page.
+- **onlyhaven:** posts of a creator that is not found are downloaded; gallery-dl ends with a `TypeError` after
+  its warning about it.
+- **reddit:** `pinned` can be `false` for users whose comments are listed without the submission; gallery-dl ends
+  with an `AttributeError`.
+- **weibo:** the metadata of the pictures in the text of a retweet can be written as JSON; gallery-dl ends with a
+  `RecursionError`, because it contains itself.
 
 Where gallery-dl has a bug, the port has it too, with a comment in the code: `chapter-reverse` has no effect on
 `manganelo`, and so on.

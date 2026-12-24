@@ -95,6 +95,14 @@
    "responses": [
     {"url": "https://api.35photo.pro/?method=photo.getData&photoId=753344", "json": {"data": {"753344": {"src": "https://m1.35photo.pro/1.jpg", "photo_id": 1}}}}
    ]
-  }
+  },
+  {"url": "https://35photo.pro/photo_1/", "responses": [
+   {"url": "https://api.35photo.pro/?method=photo.getData&photoId=1", "json": {"response": 403, "data": []}}]},
+  {"url": "https://35photo.pro/photo_2/", "responses": [
+   {"url": "https://api.35photo.pro/?method=photo.getData&photoId=2", "json": {"response": 400, "data": ""}}]},
+  {"url": "https://35photo.pro/photo_3/", "responses": [
+   {"url": "https://api.35photo.pro/?method=photo.getData&photoId=3", "json": {"response": 403, "data": "x"}}]},
+  {"url": "https://35photo.pro/photo_4/", "responses": [
+   {"url": "https://api.35photo.pro/?method=photo.getData&photoId=4", "json": []}]}
  ]
 }

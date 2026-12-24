@@ -73,8 +73,6 @@ fn (mut x XhamsterGallery) items() ! {
 		text.nameext_from_url(url, image)
 		image.set('num', x.num)
 		image.set('extension', 'webp')
-		image.at('modelName')!
-		image.delete('modelName')
 		x.yield_url(url, image)!
 	})!
 }
@@ -84,15 +82,17 @@ fn (mut x XhamsterGallery) metadata() !Value {
 
 	gallery := x.data.at('galleryPage')!
 	info := gallery.at('infoProps')!
-	model := gallery.at('galleryModel')!
 	author := info.at('authorInfoProps')!
+	button := info.at('subscribeButtonProps')!
+	crumbs := gallery.at('breadCrumbsProps', 'breadCrumbs')!
+	photos := gallery.at('photoItems')!
 
 	user := value.dict({
-		'id':          v(text.parse_int(model.at('userId')!))
+		'id':          v(text.parse_int(button.at('id')!))
 		'url':         author.at('authorLink')!
 		'name':        author.at('authorName')!
 		'verified':    v(author.get('verified').truthy())
-		'subscribers': info.at('subscribeButtonProps', 'subscribers')!
+		'subscribers': button.at('subscribers')!
 	})
 	id := text.parse_int(gallery.at('id')!)
 	tags := value.new_list()
@@ -104,13 +104,11 @@ fn (mut x XhamsterGallery) metadata() !Value {
 		'gallery': value.dict({
 			'id':          v(id)
 			'tags':        tags
-			'date':        v(dt.parse_ts(model.at('created')!))
-			'views':       v(text.parse_int(model.at('views')!))
-			'likes':       v(text.parse_int(model.at('rating', 'likes')!))
-			'dislikes':    v(text.parse_int(model.at('rating', 'dislikes')!))
-			'title':       model.at('title')!
-			'description': model.at('description')!
-			'thumbnail':   model.at('thumbURL')!
+			'date':        v(dt.parse_ts(author.at('createdDate')!))
+			'views':       v(text.parse_int(info.at('viewsInfoProps', 'views')!))
+			'title':       if crumbs.truthy() { crumbs.idx(-1)!.at('name')! } else { v('') }
+			'description': info.at('description')!
+			'thumbnail':   if photos.truthy() { photos.idx(0)!.at('imgSrcset')! } else { v('') }
 		})
 		'count':   v(text.parse_int(gallery.at('photosCount')!))
 	})
@@ -121,8 +119,16 @@ fn (mut x XhamsterGallery) images(emit Emit) ! {
 	x.data = value.none_
 
 	for {
-		for photo in data.at('photosGalleryModel', 'photos')!.iter()! {
-			emit(photo)!
+		for photo in data.at('galleryPage', 'photoItems')!.iter()! {
+			emit(value.dict({
+				'id':       photo.at('id')!
+				'imageURL': photo.at('imgSrc')!
+				'thumbURL': photo.at('imgSrcset')!
+				'pageURL':  photo.at('link')!
+				'comments': photo.at('commentsCount')!
+				'width':    photo.at('originWidth')!
+				'height':   photo.at('originHeight')!
+			}))!
 		}
 
 		pagination := data.at('galleryPage', 'paginationProps')!

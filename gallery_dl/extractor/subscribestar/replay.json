@@ -144,6 +144,13 @@
   {"url": "https://www.subscribestar.com/posts/5", "options": {"cookies": {"_personalization_id": "abc"}},
    "responses": [
     {"url": "https://www.subscribestar.com/posts/5", "text": "<a>redirected</a>                                                                                                                                                                                                                                                          "}
+   ]},
+  {"url": "https://subscribestar.art/posts/5", "options": {"username": "me@example.org", "password": "p&w"},
+   "responses": [
+    {"url": "https://subscribestar.art/login", "text": "<meta name=\"csrf-token\" content=\"a&amp;b=\" />"},
+    {"url": "https://subscribestar.art/session.json", "method": "POST", "headers": {"Set-Cookie": "first=1; Path=/"}, "json": {}},
+    {"url": "https://subscribestar.art/session/password.json", "method": "POST", "headers": {"Set-Cookie": ["_personalization_id=xyz; Path=/", "other=2; Path=/"]}, "json": {"errors": {}}},
+    {"url": "https://subscribestar.art/posts/5", "text": "<div class=\"post\" data-id=\"5\"><div class=\"section-title_date\">Mar 05, 2024 03:04 pm</div><div class=\"post-content\" data-role=\"post_content-text\"><p>text</p></div><div class=\"post-uploads for-youtube\"></div><div class=\"post_tags for-post\"><a href=\"/x?tag=t1\">x</a><div class=\"post-actions\"></div><a class=\"star_link\" href=\"/some&amp;one\"><img data-user-id=\"77\" alt=\"Some &lt;One&gt;\"></a></div>"}
    ]}
  ]
 }

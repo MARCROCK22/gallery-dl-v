@@ -1,0 +1,63 @@
+{
+ "cases": [
+  {"url": "https://goonbox.cr/img/some-name.iD1",
+   "responses": [
+    {"url": "https://goonbox.cr/api/images/iD1", "json": {"image": {"id": 1, "encoded_id": "iD1", "original_url": "https://img.goonbox.cr/2026/1.jpg", "original_filename": "name 1.jpeg", "created_at": "2026-01-02T03:04:05.000000Z", "updated_at": "2026-02-03T04:05:06.000000Z"}, "uploader": {"id": 7, "username": "someone"}, "album_nav": {"total": 5, "position": 2}}}
+   ]},
+  {"url": "www.goonbox.cr/img/iD2?x",
+   "responses": [
+    {"url": "https://goonbox.cr/api/images/iD2", "json": {"redirect": "https://goonbox.cr/api/images/iD3"}},
+    {"url": "https://goonbox.cr/api/images/iD3", "json": {"image": {"id": 3, "encoded_id": "iD3", "original_url": "https://img.goonbox.cr/2026/3.jpg", "original_filename": "no extension", "created_at": "2026-01-02T03:04:05.000000Z", "updated_at": "2026-02-03T04:05:06.000000Z"}, "album_nav": null}}
+   ]},
+  {"url": "https://goonbox.cr/img/iD4",
+   "responses": [
+    {"url": "https://goonbox.cr/api/images/iD4", "json": {"image": {"id": 4, "encoded_id": "iD4", "original_url": "https://img.goonbox.cr/2026/4.jpg", "original_filename": null, "created_at": null, "updated_at": "2026-02-03T04:05:06.000000Z"}, "album_nav": {"total": 5}}}
+   ]},
+  {"url": "https://goonbox.cr/img/iD5",
+   "responses": [
+    {"url": "https://goonbox.cr/api/images/iD5", "json": {"image": {"id": 5}}}
+   ]},
+  {"url": "https://goonbox.cr/img/iD6",
+   "responses": [
+    {"url": "https://goonbox.cr/api/images/iD6", "json": {"message": "x"}, "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://goonbox.cr/a/an-album.aB1",
+   "responses": [
+    {"url": "https://goonbox.cr/api/albums/aB1", "json": {"album": {"encoded_id": "aB1", "title": "An Album", "images_count": 3}, "images": [{"id": 1, "encoded_id": "iD1", "original_url": "https://img.goonbox.cr/2026/1.jpg", "original_filename": "name 1.jpeg", "created_at": "2026-01-02T03:04:05.000000Z", "updated_at": "2026-02-03T04:05:06.000000Z"}, {"id": 2, "encoded_id": "iD2", "original_url": "https://img.goonbox.cr/2026/2.jpg", "original_filename": "name 2.jpeg", "created_at": "2026-01-02T03:04:05.000000Z", "updated_at": "2026-02-03T04:05:06.000000Z"}], "pagination": {"current_page": 1, "last_page": 3}}},
+    {"url": "https://goonbox.cr/api/albums/aB1/images?page=2", "json": {"images": [{"id": 3, "encoded_id": "iD3", "original_url": "https://img.goonbox.cr/2026/3.jpg", "original_filename": "name 3.jpeg", "created_at": "2026-01-02T03:04:05.000000Z", "updated_at": "2026-02-03T04:05:06.000000Z"}], "pagination": {"current_page": 2, "last_page": 3}}},
+    {"url": "https://goonbox.cr/api/albums/aB1/images?page=3", "json": {"images": [], "pagination": {"current_page": 3, "last_page": 3}}}
+   ]},
+  {"url": "https://goonbox.cr/a/aB2",
+   "responses": [
+    {"url": "https://goonbox.cr/api/albums/aB2", "json": {"redirect": "https://goonbox.cr/api/albums/aB1"}},
+    {"url": "https://goonbox.cr/api/albums/aB1", "json": {"album": {"encoded_id": "aB1", "title": "An Album", "images_count": 3}, "images": [{"id": 1, "encoded_id": "iD1", "original_url": "https://img.goonbox.cr/2026/1.jpg", "original_filename": "name 1.jpeg", "created_at": "2026-01-02T03:04:05.000000Z", "updated_at": "2026-02-03T04:05:06.000000Z"}, {"id": 2}, {"id": 3, "encoded_id": "iD3", "original_url": "https://img.goonbox.cr/2026/3.jpg", "original_filename": "name 3.jpeg", "created_at": "2026-01-02T03:04:05.000000Z", "updated_at": "2026-02-03T04:05:06.000000Z"}]}}
+   ]},
+  {"url": "https://goonbox.cr/a/aB3",
+   "responses": [
+    {"url": "https://goonbox.cr/api/albums/aB3", "json": {"images": [{"id": 1, "encoded_id": "iD1", "original_url": "https://img.goonbox.cr/2026/1.jpg", "original_filename": "name 1.jpeg", "created_at": "2026-01-02T03:04:05.000000Z", "updated_at": "2026-02-03T04:05:06.000000Z"}], "pagination": {"current_page": 1}}}
+   ]},
+  {"url": "https://goonbox.cr/a/aB4",
+   "responses": [
+    {"url": "https://goonbox.cr/api/albums/aB4", "json": {"album": {"title": null}, "images": [{"id": 1, "encoded_id": "iD1", "original_url": "https://img.goonbox.cr/2026/1.jpg", "original_filename": "name 1.jpeg", "created_at": "2026-01-02T03:04:05.000000Z", "updated_at": "2026-02-03T04:05:06.000000Z"}], "pagination": null}}
+   ]},
+  {"url": "https://goonbox.cr/a/aB1", "limit": 2,
+   "responses": [
+    {"url": "https://goonbox.cr/api/albums/aB1", "json": {"album": {"encoded_id": "aB1", "title": "An Album", "images_count": 3}, "images": [{"id": 1, "encoded_id": "iD1", "original_url": "https://img.goonbox.cr/2026/1.jpg", "original_filename": "name 1.jpeg", "created_at": "2026-01-02T03:04:05.000000Z", "updated_at": "2026-02-03T04:05:06.000000Z"}], "pagination": {"current_page": 1, "last_page": 2}}}
+   ]},
+  {"url": "https://goonbox.cr/u/someone",
+   "responses": [
+    {"url": "https://goonbox.cr/api/users/someone", "json": {"user": {"id": 7, "username": "someone"}}},
+    {"url": "https://goonbox.cr/api/users/someone/images?page=1&per_page=100", "json": {"images": [{"id": 1, "encoded_id": "iD1", "original_url": "https://img.goonbox.cr/2026/1.jpg", "original_filename": "name 1.jpeg", "created_at": "2026-01-02T03:04:05.000000Z", "updated_at": "2026-02-03T04:05:06.000000Z"}, {"id": 2, "encoded_id": "iD2", "original_url": "https://img.goonbox.cr/2026/2.jpg", "original_filename": "name 2.jpeg", "created_at": "2026-01-02T03:04:05.000000Z", "updated_at": "2026-02-03T04:05:06.000000Z"}], "pagination": {"current_page": 1, "last_page": 2, "total": 3}}},
+    {"url": "https://goonbox.cr/api/users/someone/images?page=2&per_page=100", "json": {"images": [{"id": 3, "encoded_id": "iD3", "original_url": "https://img.goonbox.cr/2026/3.jpg", "original_filename": "name 3.jpeg", "created_at": "2026-01-02T03:04:05.000000Z", "updated_at": "2026-02-03T04:05:06.000000Z"}], "pagination": {"current_page": 2, "last_page": 2, "total": 4}}}
+   ]},
+  {"url": "https://goonbox.cr/u/nobody",
+   "responses": [
+    {"url": "https://goonbox.cr/api/users/nobody", "json": {}, "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://goonbox.cr/u/nothing",
+   "responses": [
+    {"url": "https://goonbox.cr/api/users/nothing", "json": {"user": {"id": 7, "username": "someone"}}},
+    {"url": "https://goonbox.cr/api/users/nothing/images?page=1&per_page=100", "json": {"images": [], "pagination": {"current_page": 1, "last_page": 0, "total": 0}}}
+   ]}
+ ]
+}

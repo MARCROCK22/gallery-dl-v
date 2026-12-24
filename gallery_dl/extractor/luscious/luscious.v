@@ -8,10 +8,9 @@
 module luscious
 
 import gallery_dl.dt
-import gallery_dl.exception
 import gallery_dl.extractor { Class, Site }
 import gallery_dl.text
-import gallery_dl.value { Emit, Value, new_list, v }
+import gallery_dl.value { Emit, Value, new_dict, new_list, v }
 
 // site is what the classes have in common.
 const site = Class{
@@ -46,35 +45,9 @@ pub const classes = [
 	},
 ]
 
-// Luscious is the base of the luscious extractors.
-struct Luscious {
-	extractor.Extractor
-}
-
-fn (mut x Luscious) request_graphql(opname string, variables Value) !Value {
-	data := value.dict({
-		'id':            v(1)
-		'operationName': v(opname)
-		'query':         v(graphql[opname])
-		'variables':     variables
-	})
-	response := x.request('${x.root}/graphql/nobatch/?operationName=${opname}',
-		method: 'POST'
-		json:   data
-		fatal:  .no
-	)!
-
-	if response.status >= 400 {
-		x.log.debug('Server response: ${response.text()}')
-		return exception.abort("GraphQL query failed ('${response.status} ${response.reason}')")
-	}
-
-	return response.json()!.at('data')!
-}
-
 // LusciousAlbum is for image albums from luscious.net
 struct LusciousAlbum {
-	Luscious
+	extractor.Extractor
 mut:
 	album_id string
 	gif      bool
@@ -88,6 +61,12 @@ fn (mut x LusciousAlbum) init() ! {
 
 fn (mut x LusciousAlbum) items() ! {
 	album := x.metadata()!
+
+	if album.get_or('number_of_pictures', 0).compare(v(1000))! > 0 && !x.logged_in() {
+		x.log.warning('Guest users can only access the first 1000 files of an album. ' +
+			'Provide authenticated cookies to be able to download all ${album.at('number_of_pictures')!} files')
+	}
+
 	x.yield_directory(value.dict({
 		'album': album
 	}))!
@@ -121,6 +100,15 @@ fn (mut x LusciousAlbum) items() ! {
 	})!
 }
 
+fn (x &LusciousAlbum) logged_in() bool {
+	for c in x.cookies.all() {
+		if c.domain == '.luscious.net' && c.value != '' && c.name.starts_with('sessionid-') {
+			return true
+		}
+	}
+	return false
+}
+
 fn first_url(thumbnails Value) !Value {
 	return thumbnails.idx(0)!.at('url')!
 }
@@ -135,14 +123,8 @@ fn values_of(items Value, key string) !Value {
 }
 
 fn (mut x LusciousAlbum) metadata() !Value {
-	variables := v({
-		'id': x.album_id
-	})
-
-	album := x.request_graphql('AlbumGet', variables)!.at('album', 'get')!
-	if album.has('errors') {
-		return exception.not_found('album')
-	}
+	url := '${x.root}/api/v1/album/get?id=${x.album_id}'
+	album := x.request_json(url, notfound: 'album')!
 
 	album.set('audiences', values_of(album.at('audiences')!, 'title')!)
 	album.set('genres', values_of(album.at('genres')!, 'title')!)
@@ -160,41 +142,61 @@ fn (mut x LusciousAlbum) metadata() !Value {
 }
 
 fn (mut x LusciousAlbum) images(emit Emit) ! {
+	url := x.root + '/api/v1/picture/list_in_album'
 	mut pnum := 1
 	filter := v({
 		'name':  'album_id'
 		'value': x.album_id
 	})
-	input := value.dict({
-		'filters': v([filter])
-		'display': v('position')
-		'page':    v(pnum)
-	})
-	variables := value.dict({
-		'input': input
+	body := value.dict({
+		'display':        v('position')
+		'filters':        v([filter])
+		'items_per_page': v('50')
+		'page':           v(pnum)
 	})
 
 	for {
-		data := x.request_graphql('AlbumListOwnPictures', variables)!
-		for image in data.at('picture', 'list', 'items')!.iter()! {
+		data := x.request_json(url, method: 'POST', json: body)!
+		for image in data.at('items')!.iter()! {
 			emit(image)!
 		}
 
-		if !data.at('picture', 'list', 'info', 'has_next_page')!.truthy() {
-			return
+		if !data.at('info', 'has_next_page')!.truthy() {
+			break
 		}
 		pnum++
-		input.set('page', pnum)
+		body.set('page', pnum)
 	}
 }
 
 // LusciousSearch is for album searches on luscious.net
 struct LusciousSearch {
-	Luscious
+	extractor.Extractor
 }
 
 fn (mut x LusciousSearch) items() ! {
-	query := text.parse_query(x.group(0))
+	path, qs := x.group(0), x.group(1)
+
+	query := new_dict()
+	if path != '' {
+		mut key := ?string(none)
+		for item in path.split('/') {
+			if name := key {
+				query.set(name, text.unquote(item))
+				key = none
+			} else {
+				key = match item {
+					'languages' { 'language_ids' }
+					'audiences' { 'audience_ids' }
+					else { item }
+				}
+			}
+		}
+	}
+	if qs != '' {
+		query.update(text.parse_query(qs))
+	}
+
 	display := query.get_or('display', 'date_newest')
 	query.delete('display')
 	mut pnum := text.parse_int(query.pop('page'), 1)
@@ -206,29 +208,28 @@ fn (mut x LusciousSearch) items() ! {
 			'value': val
 		}))
 	}
-	input := value.dict({
-		'display': display
-		'filters': filters
-		'page':    v(pnum)
-	})
-	variables := value.dict({
-		'input': input
+	list_url := x.root + '/api/v1/album/list'
+	body := value.dict({
+		'display':        display
+		'filters':        filters
+		'items_per_page': v('30')
+		'page':           v(pnum)
 	})
 
 	for {
-		data := x.request_graphql('AlbumListWithPeek', variables)!
+		data := x.request_json(list_url, method: 'POST', json: body)!
 
-		for album in data.at('album', 'list', 'items')!.iter()! {
+		for album in data.at('items')!.iter()! {
 			url := x.root + album.at('url')!.to_str()!
 			album.set('url', url)
 			album.set('_extractor', 'LusciousAlbumExtractor')
 			x.yield_queue(url, album)!
 		}
 
-		if !data.at('album', 'list', 'info', 'has_next_page')!.truthy() {
-			return
+		if !data.at('info', 'has_next_page')!.truthy() {
+			break
 		}
 		pnum++
-		input.set('page', pnum)
+		body.set('page', pnum)
 	}
 }

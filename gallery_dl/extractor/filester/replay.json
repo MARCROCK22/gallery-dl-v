@@ -1,30 +1,40 @@
 {
  "cases": [
-  {"url": "https://filester.me/d/AbC1",
-   "responses": [
-    {"url": "https://filester.me/d/AbC1", "text": "<meta property=\"og:title\" content=\"A%20file &amp; more.MP4\"/><div><span>UUID</span> <span class=\"x\">0123-45</span></div><div><span>Type</span><span>video/mp4</span></div><div><span>Uploaded</span><span class=\"x\">2025-12-24 01:02:03</span></div><div><span>Size</span><span>1.5 MB</span></div><div><span>SHA-256</span><span>abcdef</span></div>"},
-    {"url": "https://filester.me/api/public/download", "method": "POST", "json": {"download_url": "/v/one"}}
-   ]},
-  {"url": "www.filester.me/d/AbC2",
-   "responses": [
-    {"url": "https://filester.me/d/AbC2", "text": ""},
-    {"url": "https://filester.me/api/public/download", "method": "POST", "json": {"error": "x"}}
-   ]},
-  {"url": "https://filester.me/f/XyZ1",
-   "responses": [
-    {"url": "https://filester.me/f/XyZ1?page=1", "text": "<meta property=\"og:title\" content=\"A &amp; folder\"/><img src=\"/t/0123-45\"/><span>Created Dec 24, 2025</span><span>3 files</span><span>1.5 GB</span><button class=\"file-item\" data-name=\"one &amp; x.jpg\" data-size=\"100\" data-date=\"2025-12-24T01:02:03Z\" onclick=\"location.href='/d/1'\"><img src=\"/t/uuid1\"></button><button class=\"file-item\" data-name=\"two.tar.gz\" data-size=\"200\" data-date=\"2025-12-24T01:02:03Z\" onclick=\"location.href='/d/2'\"><img src=\"/t/uuid2\"></button><a href=\"?page=2\">→</a>"},
-    {"url": "https://filester.me/f/XyZ1?page=2", "text": "<button class=\"file-item\" data-name=\"three\" data-size=\"300\" data-date=\"2025-12-24T01:02:03Z\" onclick=\"location.href='/d/3'\"><img src=\"/t/uuid3\"></button>"},
-    {"url": "https://filester.me/api/public/download", "method": "POST", "json": {"download_url": "/v/one"}},
-    {"url": "https://filester.me/api/public/download", "method": "POST", "json": {"download_url": "/v/two"}},
-    {"url": "https://filester.me/api/public/download", "method": "POST", "json": {"download_url": "/v/three"}}
-   ]},
-  {"url": "https://filester.me/f/XyZ2",
-   "responses": [
-    {"url": "https://filester.me/f/XyZ2?page=1", "text": ""}
-   ]},
-  {"url": "https://filester.me/f/XyZ3",
-   "responses": [
-    {"url": "https://filester.me/f/XyZ3?page=1", "status": 404, "reason": "Not Found", "text": ""}
-   ]}
+  {"url": "https://filester.me/d/AbC1", "responses": [
+   {"url": "https://filester.me/d/AbC1", "text": "<meta property=\"og:title\" content=\"A%20file &amp; more.MP4\"/><div><span>UUID</span> <span class=\"x\">0123-45</span></div><div><span>Type</span><span>video/mp4</span></div><div><span>Uploaded</span><span class=\"x\">2025-12-24 01:02:03</span></div><div><span>Size</span><span>1.5 MB</span></div><div><span>SHA-256</span><span>abcdef</span></div>"},
+   {"url": "https://filester.me/v2/api/public/download", "method": "POST", "json": {"server": "https://cache1.example.org", "file": "one", "token": "t-one"}}]},
+  {"url": "www.filester.me/d/AbC2", "responses": [
+   {"url": "https://filester.me/d/AbC2", "text": ""},
+   {"url": "https://filester.me/v2/api/public/download", "method": "POST", "json": {"error": "x"}}]},
+  {"url": "https://filester.me/f/XyZ1", "responses": [
+   {"url": "https://filester.me/f/XyZ1?page=1", "text": "<meta property=\"og:title\" content=\"A &amp; folder\"/><img src=\"/t/0123-45\"/><span>Created Dec 24, 2025</span><span>3 files</span><span>1.5 GB</span><button class=\"file-item\" data-name=\"one &amp; x.jpg\" data-size=\"100\" data-date=\"2025-12-24T01:02:03Z\" onclick=\"location.href='/d/1'\"><img src=\"/t/uuid1\"></button><button class=\"file-item\" data-name=\"two.tar.gz\" data-size=\"200\" data-date=\"2025-12-24T01:02:03Z\" onclick=\"location.href='/d/2'\"><img src=\"/t/uuid2\"></button><a href=\"?page=2\">→</a>"},
+   {"url": "https://filester.me/f/XyZ1?page=2", "text": "<button class=\"file-item\" data-name=\"three\" data-size=\"300\" data-date=\"2025-12-24T01:02:03Z\" onclick=\"location.href='/d/3'\"><img src=\"/t/uuid3\"></button>"},
+   {"url": "https://filester.me/v2/api/public/download", "method": "POST", "json": {"server": "https://cache1.example.org", "file": "one", "token": "t-one"}},
+   {"url": "https://filester.me/v2/api/public/download", "method": "POST", "json": {"server": "https://cache1.example.org", "file": "two", "token": "t-two"}},
+   {"url": "https://filester.me/v2/api/public/download", "method": "POST", "json": {"server": "https://cache1.example.org", "file": "three", "token": "t-three"}}]},
+  {"url": "https://filester.me/f/XyZ2", "responses": [
+   {"url": "https://filester.me/f/XyZ2?page=1", "text": ""}]},
+  {"url": "https://filester.me/f/XyZ3", "responses": [
+   {"url": "https://filester.me/f/XyZ3?page=1", "status": 404, "reason": "Not Found", "text": ""}]},
+  {"url": "filester.sh/d/P1", "responses": [
+   {"url": "https://filester.me/d/P1", "text": "<html><head><title>Password Required</title></head><p>This &amp; that is protected.</p><form action=\"/v2/unlock?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"nonce\" value=\"N&amp;1\"></form>"}]},
+  {"url": "https://filester.gg/d/P2", "options": {"domain": "auto", "password": "pä ss"}, "responses": [
+   {"url": "https://filester.gg/d/P2", "text": "<html><head><title>Password Required</title></head><p>This &amp; that is protected.</p><form action=\"/v2/unlock?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"nonce\" value=\"N&amp;1\"></form>"},
+   {"url": "https://filester.gg/v2/unlock?a=1&b=2", "method": "POST", "text": "", "status": 303, "reason": "See Other", "headers": {"Location": "/"}},
+   {"url": "https://filester.gg/d/P2", "text": "<meta property=\"og:title\" content=\"a.png\"/>"},
+   {"url": "https://filester.gg/v2/api/public/download", "method": "POST", "json": {"server": "https://cache1.example.org", "file": "f1", "token": "x"}}]},
+  {"url": "https://filester.gg/d/P3", "options": {"domain": "filester.si", "password": "wrong"}, "responses": [
+   {"url": "https://filester.si/d/P3", "text": "<html><head><title>Password Required</title></head><p>This &amp; that is protected.</p><form action=\"/v2/unlock?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"nonce\" value=\"N&amp;1\"></form>"},
+   {"url": "https://filester.si/v2/unlock?a=1&b=2", "method": "POST", "text": "<p class=\"error\">Wrong &amp; password</p>"}]},
+  {"url": "https://filester.gg/f/P4", "responses": [
+   {"url": "https://filester.me/f/P4?page=1", "text": "<html><head><title>Password Required</title></head><p>This &amp; that is protected.</p><form action=\"/v2/unlock?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"nonce\" value=\"N&amp;1\"></form>"}]},
+  {"url": "https://filester.gg/f/P5", "options": {"domain": "http://filester.si", "password": 12}, "responses": [
+   {"url": "http://filester.si/f/P5?page=1", "text": "<html><head><title>Password Required</title></head><p>This &amp; that is protected.</p><form action=\"/v2/unlock?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"nonce\" value=\"N&amp;1\"></form>"},
+   {"url": "http://filester.si/v2/unlock?a=1&b=2", "method": "POST", "text": "", "status": 303, "reason": "See Other", "headers": {"Location": "/"}},
+   {"url": "http://filester.si/f/P5?page=1", "text": "<meta property=\"og:title\" content=\"a.png\"/><button class=\"file-item\" data-name=\"one.jpg\" data-size=\"1\" data-date=\"2025-12-24T01:02:03Z\" onclick=\"location.href='/d/1'\"><img src=\"/t/uuid1\"></button>"},
+   {"url": "http://filester.si/v2/api/public/download", "method": "POST", "json": {"server": "https://cache1.example.org", "file": "f1", "token": "x"}}]},
+  {"url": "https://filester.me/d/P6", "responses": [
+   {"url": "https://filester.me/d/P6", "text": "                                                              <html><head><title>Password Required</title></head><p>This &amp; that is protected.</p><form action=\"/v2/unlock?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"nonce\" value=\"N&amp;1\"></form><meta property=\"og:title\" content=\"a.png\"/>"},
+   {"url": "https://filester.me/v2/api/public/download", "method": "POST", "json": {"server": "https://cache1.example.org", "file": "f1", "token": "x"}}]}
  ]
 }

@@ -1,4 +1,4 @@
-// Copyright 2025 Mike Fährmann
+// Copyright 2025-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -91,11 +91,7 @@ fn (mut x Audiochan) audiochan() &Audiochan {
 fn (mut x Audiochan) init() ! {
 	x.user = false
 	x.headers_api = {
-		'content-type':   'application/json'
-		'Origin':         x.root
-		'Sec-Fetch-Dest': 'empty'
-		'Sec-Fetch-Mode': 'cors'
-		'Sec-Fetch-Site': 'same-site'
+		'content-type': 'application/json'
 	}
 	x.headers_dl = v({
 		'Accept':          'audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5'
@@ -110,14 +106,18 @@ fn (mut x Audiochan) init() ! {
 fn post_items(mut s AudiochanSite) ! {
 	mut x := s.audiochan()
 	s.posts(fn [mut x] (post Value) ! {
-		file := post.at('audioFile')!
+		post.set('date', dt.parse_iso(post.at('created_at')!))
+		post.set('date_updated', dt.parse_iso(post.at('updated_at')!))
 
-		post.set('_http_headers', x.headers_dl)
-		post.set('date', dt.parse_iso(file.at('created_at')!))
-		post.set('date_updated', dt.parse_iso(file.at('updated_at')!))
-		texts := new_list()
-		extract_description(post.at('description')!, texts)!
-		post.set('description', texts)
+		file := post.get('audioFile')
+		if file.truthy() {
+			post.set('_http_headers', x.headers_dl)
+			texts := new_list()
+			extract_description(post.at('description')!, texts)!
+			post.set('description', texts)
+		} else {
+			post.set('description', if post.has('teaser') { post.pop('teaser') } else { v('') })
+		}
 
 		tags := new_list()
 		for t in post.at('tags')!.iter()! {
@@ -127,18 +127,20 @@ fn post_items(mut s AudiochanSite) ! {
 		post.set('tags', tags)
 
 		if x.user {
-			post.set('user', post.at('credits')!.idx(0)!.at('user')!)
-		}
-
-		mut url := file.at('url')!
-		if !url.truthy() {
-			post.set('_http_segmented', 600000)
-			url = file.at('stream_url')!
+			for credit in post.at('credits')!.iter()! {
+				user := credit.get('user')
+				if user.truthy() {
+					post.set('user', user)
+					break
+				}
+			}
 		}
 
 		x.yield_directory(post)!
-		text.nameext_from_name(file.at('filename')!.str(), post)
-		x.yield_url(url.str(), post)!
+		if file.truthy() {
+			text.nameext_from_name(file.at('filename')!.str(), post)
+			x.yield_url(x.extract_url(post)!, post)!
+		}
 	})!
 }
 
@@ -166,9 +168,46 @@ fn (mut x Audiochan) pagination(endpoint string, params Value, key string, emit 
 		if !data.at('has_more')!.truthy() {
 			break
 		}
-		num++
-		params.set('page', num)
+
+		pagination := data.at('meta', 'pagination') or { break }
+		if !pagination.is_dict() {
+			break
+		}
+		cursor := pagination.get('next_cursor')
+		if cursor.truthy() {
+			params.set('cursor', cursor)
+			params.delete('page')
+		} else if params.has('page') {
+			num++
+			params.set('page', num)
+		} else {
+			break
+		}
 	}
+}
+
+fn (mut x Audiochan) extract_url(post Value) !string {
+	file := post.at('audioFile')!
+	url := file.get('url')
+	if url.truthy() {
+		return url.str()
+	}
+
+	base := '${root_api}/audios/${post.at('id')!}'
+	source_id := file.get('source_audio_file_id')
+	data := value.dict({
+		'file_id': if source_id.truthy() { source_id } else { file.at('id')! }
+	})
+	data.set('play_intent', x.request_json(base + '/play-intent',
+		method:  'POST'
+		headers: x.headers_api
+		json:    data
+	)!.at('play_intent')!)
+	return x.request_json(base + '/stream-url',
+		method:  'POST'
+		headers: x.headers_api
+		json:    data
+	)!.at('url')!.str()
 }
 
 // extract_description adds all texts of a description to the list `texts`.
@@ -216,10 +255,11 @@ fn (mut x AudiochanUser) posts(emit Emit) ! {
 	x.kwdict.set('user', x.request_api(endpoint, value.none_)!.at('data')!)
 
 	params := value.dict({
-		'sfw_only': v('false')
-		'sort':     v('new')
+		'type':         v('all')
+		'content_mode': v('all')
+		'sort':         v('new')
 	})
-	x.pagination(endpoint + '/audios', params, '', emit)!
+	x.pagination(endpoint + '/content', params, '', emit)!
 }
 
 struct AudiochanCollection {
@@ -232,12 +272,12 @@ fn (mut x AudiochanCollection) items() ! {
 
 fn (mut x AudiochanCollection) posts(emit Emit) ! {
 	slug := x.group(0)
-	col := x.request_api('/collections/' + slug, value.none_)!
+	col := x.request_api('/playlists/' + slug, value.none_)!
 	x.kwdict.set('collection', col)
 	col.delete('audios')
 	col.delete('items')
 
-	x.pagination('/collections/slug/${slug}/items', new_dict(), '', emit)!
+	x.pagination('/playlists/slug/${slug}/audios', new_dict(), '', emit)!
 }
 
 struct AudiochanSearch {
@@ -250,8 +290,13 @@ fn (mut x AudiochanSearch) items() ! {
 
 fn (mut x AudiochanSearch) posts(emit Emit) ! {
 	x.user = true
+
 	params := text.parse_query(x.group(0))
-	params.set('sfw_only', 'false')
+	type_ := if params.has('tab') { params.pop('tab').str() } else { 'audios' }
+	params.setdefault('type', type_)
+	params.setdefault('sort', 'new')
+	params.set('count_mode', 'none')
+
 	x.kwdict.set('search_tags', params.get('q'))
-	x.pagination('/search', params, 'audios', emit)!
+	x.pagination('/search', params, type_, emit)!
 }

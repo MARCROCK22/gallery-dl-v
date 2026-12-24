@@ -88,6 +88,25 @@
  "category": "imgur",
  "class": "ImgurImageExtractor",
  "directory": ["{category}"],
+ "error": ["KeyError", "'is_animated'"],
+ "filename": "{category}_{id}{title:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Client-ID 546c25a59c58ad7", "origin": "https://imgur.com", "referer": "https://imgur.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount"}
+ ],
+ "root": "https://imgur.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "imgur",
+ "class": "ImgurImageExtractor",
+ "directory": ["{category}"],
  "error": ["IndexError", "list index out of range"],
  "filename": "{category}_{id}{title:?_//}.{extension}",
  "kwdict": {},

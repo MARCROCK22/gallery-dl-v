@@ -43,6 +43,18 @@
   {"url": "https://pixeldrain.com/d/AbC",
    "responses": [
     {"url": "https://pixeldrain.com/api/filesystem/AbC?stat", "json": {"path": [{"type": "file", "path": "/AbC", "name": "AbC", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z", "id": "AbC"}], "base_index": 0}}
+   ]},
+  {"url": "https://pixeldrain.net/u/a",
+   "responses": [
+    {"url": "https://pixeldrain.com/api/file/a/info", "json": {"id": "a", "name": "one.JPG", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "", "availability_message": ""}}
+   ]},
+  {"url": "https://pixeldrain.net/l/abc#item=0",
+   "responses": [
+    {"url": "https://pixeldrain.com/api/list/abc", "json": {"id": "abc", "title": "An album", "date_created": "2025-12-24T01:02:03Z", "file_count": 1, "files": [{"id": "a", "name": "one.JPG", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "", "availability_message": ""}]}}
+   ]},
+  {"url": "pixeldrain.net/api/filesystem/AbC",
+   "responses": [
+    {"url": "https://pixeldrain.com/api/filesystem/AbC?stat", "json": {"path": [{"type": "file", "path": "/AbC", "name": "AbC", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z", "id": "AbC"}], "base_index": 0}}
    ]}
  ]
 }

@@ -20,9 +20,13 @@ mut:
 	model(model_id string) !Value
 	model_version(model_version_id Value) !Value
 	models(params Value, emit Emit) !
+	// models_raw is models(params, defaults=False)
+	models_raw(params Value, emit Emit) !
 	models_tag(tag string, emit Emit) !
 	post(post_id Value) !Value
 	posts(params Value, emit Emit) !
+	// posts_raw is posts(params, defaults=False)
+	posts_raw(params Value, emit Emit) !
 	collection(collection_id Value) !Value
 	collections(params Value, emit Emit) !
 	tag_getvotabletags(image_id Value) !Value
@@ -124,6 +128,10 @@ fn (mut a CivitaiRestAPI) images_raw(params Value, emit Emit) ! {
 	return value.new_error('TypeError', "CivitaiRestAPI.images() got an unexpected keyword argument 'defaults'")
 }
 
+fn (mut a CivitaiRestAPI) models_raw(params Value, emit Emit) ! {
+	return value.new_error('TypeError', "CivitaiRestAPI.models() got an unexpected keyword argument 'defaults'")
+}
+
 fn (mut a CivitaiRestAPI) image_generationdata(image_id Value) !Value {
 	return no_attribute('image_generationdata')
 }
@@ -137,6 +145,10 @@ fn (mut a CivitaiRestAPI) post(post_id Value) !Value {
 }
 
 fn (mut a CivitaiRestAPI) posts(params Value, emit Emit) ! {
+	return no_attribute('posts')
+}
+
+fn (mut a CivitaiRestAPI) posts_raw(params Value, emit Emit) ! {
 	return no_attribute('posts')
 }
 
@@ -205,11 +217,9 @@ mut:
 
 fn new_trpc_api(mut x Civitai) !&CivitaiTrpcAPI {
 	headers := v({
-		'content-type':     'application/json'
-		'x-client-version': '5.0.1386'
-		'x-client-date':    ''
 		'x-client':         'web'
-		'x-fingerprint':    'undefined'
+		'x-client-date':    ''
+		'x-client-version': '5.1.633'
 	})
 	add_api_key(mut x, headers)!
 
@@ -307,9 +317,7 @@ fn (mut a CivitaiTrpcAPI) model_version(model_version_id Value) !Value {
 }
 
 fn (mut a CivitaiTrpcAPI) models(params Value, emit Emit) ! {
-	endpoint := 'model.getAll'
-
-	a.pagination(endpoint, merge_params(params, dict({
+	a.models_raw(merge_params(params, dict({
 		'period':             a.param_period()!
 		'periodMode':         v('published')
 		'sort':               a.param_sort()!
@@ -320,7 +328,12 @@ fn (mut a CivitaiTrpcAPI) models(params Value, emit Emit) ! {
 		'fromPlatform':       v(false)
 		'supportsGeneration': v(false)
 		'browsingLevel':      a.nsfw
-	})), false, emit)!
+	})), emit)!
+}
+
+fn (mut a CivitaiTrpcAPI) models_raw(params Value, emit Emit) ! {
+	endpoint := 'model.getAll'
+	a.pagination(endpoint, params, false, emit)!
 }
 
 fn (mut a CivitaiTrpcAPI) models_tag(tag string, emit Emit) ! {
@@ -337,10 +350,8 @@ fn (mut a CivitaiTrpcAPI) post(post_id Value) !Value {
 	return a.call(endpoint, params, value.none_)!
 }
 
-fn (mut a CivitaiTrpcAPI) posts(params_ Value, emit Emit) ! {
-	endpoint := 'post.getInfinite'
-
-	params := type_params(merge_params(params_, dict({
+fn (mut a CivitaiTrpcAPI) posts(params Value, emit Emit) ! {
+	a.posts_raw(merge_params(params, dict({
 		'browsingLevel': a.nsfw
 		'period':        a.param_period()!
 		'periodMode':    v('published')
@@ -349,7 +360,12 @@ fn (mut a CivitaiTrpcAPI) posts(params_ Value, emit Emit) ! {
 		'draftOnly':     v(false)
 		'pending':       v(true)
 		'include':       v(['cosmetics'])
-	})))!
+	})), emit)!
+}
+
+fn (mut a CivitaiTrpcAPI) posts_raw(params_ Value, emit Emit) ! {
+	endpoint := 'post.getInfinite'
+	params := type_params(params_)!
 	a.pagination(endpoint, params, params.has('username'), emit)!
 }
 
@@ -410,24 +426,69 @@ fn (mut a CivitaiTrpcAPI) call(endpoint string, params Value, meta Value) !Value
 	}
 
 	a.headers.set('x-client-date', i64(dt.time() * 1000).str())
-	return a.extractor.request_json(url,
+	data := a.extractor.request_json(url,
 		params:  v({
 			'input': util.json_dumps(input)
 		})
 		headers: a.headers
-	)!.at('result', 'data', 'json')!
+	)!.at('result', 'data')!
+
+	return if data.is_str() { unpack(util.json_loads(data.s)!)! } else { data.at('json')! }
+}
+
+// unpack is the value of a list whose dicts and lists have the indices of their values in it.
+fn unpack(pack Value) !Value {
+	return resolve(pack, pack.idx(0)!)!
+}
+
+fn resolve(pack Value, item Value) !Value {
+	if item.is_dict() {
+		if item.values().all(is_index(it)) {
+			for key in item.keys() {
+				item.set(key, resolve_index(pack, item.at(key)!)!)
+			}
+		}
+	} else if item.is_list() && item.len() > 0 {
+		if item.idx(0)! == v('Date') {
+			return item.idx(1)!
+		}
+		if item.arr().all(is_index(it)) {
+			for i in 0 .. int(item.len()) {
+				item.set_idx(i, resolve_index(pack, item.idx(i)!)!)!
+			}
+		}
+	}
+	return item
+}
+
+fn is_index(x Value) bool {
+	return x.is_int() && !x.is_bool()
+}
+
+// resolve_index is None for a negative index.
+fn resolve_index(pack Value, index Value) !Value {
+	i := index.int()
+	if i < 0 {
+		return value.none_
+	}
+	return resolve(pack, pack.idx(if i > max_int { max_int } else { int(i) })!)!
 }
 
 // pagination emits all items. With `user`, there are none if they are not of the user in `params`.
 fn (mut a CivitaiTrpcAPI) pagination(endpoint string, params Value, user bool, emit Emit) ! {
-	if params.has('cursor') {
-		return value.new_error('UnboundLocalError', "local variable 'meta_' referenced before assignment")
-	}
-	params.set('cursor', value.none_)
+	mut meta := value.none_
 
-	mut data := a.call(endpoint, params, dict({
-		'cursor': v(['undefined'])
-	}))!
+	cursor := a.extractor.init_cursor()
+	if cursor.truthy() {
+		params.set('cursor', cursor)
+	} else if !params.has('cursor') {
+		params.set('cursor', value.none_)
+		meta = dict({
+			'cursor': v(['undefined'])
+		})
+	}
+
+	mut data := a.call(endpoint, params, meta)!
 	if user && data.at('items')!.truthy()
 		&& data.at('items')!.idx(0)!.at('user', 'username')! != params.at('username')! {
 		return
@@ -438,12 +499,12 @@ fn (mut a CivitaiTrpcAPI) pagination(endpoint string, params Value, user bool, e
 			emit(item)!
 		}
 
-		cursor := data.get('nextCursor')
-		if !cursor.truthy() {
+		next := data.get('nextCursor')
+		if !next.truthy() {
 			return
 		}
 
-		params.set('cursor', cursor)
+		params.set('cursor', a.extractor.update_cursor(next))
 		data = a.call(endpoint, params, value.none_)!
 	}
 }
@@ -458,8 +519,8 @@ fn merge_params(params_user Value, params_default Value) Value {
 fn type_params(params Value) !Value {
 	for name in params.keys() {
 		is_int := name in ['tags', 'tools', 'techniques', 'modelId', 'modelVersionId']
-		if !is_int && name !in ['remixesOnly', 'nonRemixesOnly', 'withMeta', 'fromPlatform',
-			'supportsGeneration'] {
+		if !is_int && name !in ['followed', 'newCreators', 'remixesOnly', 'nonRemixesOnly', 'withMeta',
+			'fromPlatform', 'supportsGeneration'] {
 			continue
 		}
 		val := params.at(name)!
@@ -501,7 +562,7 @@ fn (mut a CivitaiTrpcAPI) param_sort() !Value {
 
 struct CivitaiSearchAPI {
 	root    string
-	headers map[string]string
+	headers Value
 mut:
 	extractor &Civitai
 }
@@ -519,16 +580,12 @@ fn new_search_api(mut x Civitai) !CivitaiSearchAPI {
 	return CivitaiSearchAPI{
 		extractor: x.civitai()
 		root:      'https://search-new.civitai.com'
-		headers:   {
+		headers:   v({
 			'Authorization':        auth
 			'Content-Type':         'application/json'
 			'X-Meilisearch-Client': 'Meilisearch instant-meilisearch (v0.13.5) ; Meilisearch JavaScript (v0.34.0)'
-			'Origin':               x.root
-			'Sec-Fetch-Dest':       'empty'
-			'Sec-Fetch-Mode':       'cors'
-			'Sec-Fetch-Site':       'same-site'
 			'Priority':             'u=4'
-		}
+		})
 	}
 }
 

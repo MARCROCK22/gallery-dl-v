@@ -2,89 +2,89 @@
  "cases": [
   {"url": "https://someone.fanbox.cc/posts/11",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=11", "json": {"body": {"id": "11", "title": "Post 11", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": "https://pixiv.example.org/c/1200x630_90_a2_g5/fanbox/public/images/post/11/cover/abc.jpeg", "type": "article", "body": {"blocks": [{"type": "p", "text": "Hello"}, {"type": "p", "text": "link", "links": [{"offset": 0, "url": "https://example.org/a"}, {"url": "https://example.org/b"}]}, {"type": "image", "imageId": "i2"}, {"type": "image", "imageId": "i1"}, {"type": "image", "imageId": "i9"}, {"type": "file", "fileId": "f2"}, {"type": "file", "fileId": "f1"}, {"type": "file", "fileId": "f3"}], "imageMap": {"i1": {"id": "i1", "extension": "png", "width": 10, "height": 20, "originalUrl": "https://downloads.example.org/images/post/11/i1.png", "thumbnailUrl": "x"}, "i2": {"originalUrl": "https://downloads.example.org/images/post/11/i2.jpeg"}, "i3": {"id": "i3", "originalUrl": "https://downloads.example.org/images/post/11/unused.jpeg"}}, "fileMap": {"f1": {"id": "f1", "name": "My files", "extension": "ZIP", "size": 5, "url": "https://downloads.example.org/images/post/11/f1.zip"}, "f2": {"url": "https://downloads.example.org/images/post/11/f2.psd"}, "f3": {"id": "f3", "extension": "7z", "url": "https://downloads.example.org/images/post/11/f3"}}, "embedMap": {}, "urlEmbedMap": {}}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=11", "json": {"body": {"post": {"id": "11", "title": "Post 11", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": "https://pixiv.example.org/c/1200x630_90_a2_g5/fanbox/public/images/post/11/cover/abc.jpeg", "type": "article", "body": {"blocks": [{"type": "p", "text": "Hello"}, {"type": "p", "text": "link", "links": [{"offset": 0, "url": "https://example.org/a"}, {"url": "https://example.org/b"}]}, {"type": "image", "imageId": "i2"}, {"type": "image", "imageId": "i1"}, {"type": "image", "imageId": "i9"}, {"type": "file", "fileId": "f2"}, {"type": "file", "fileId": "f1"}, {"type": "file", "fileId": "f3"}], "imageMap": {"i1": {"id": "i1", "extension": "png", "width": 10, "height": 20, "originalUrl": "https://downloads.example.org/images/post/11/i1.png", "thumbnailUrl": "x"}, "i2": {"originalUrl": "https://downloads.example.org/images/post/11/i2.jpeg"}, "i3": {"id": "i3", "originalUrl": "https://downloads.example.org/images/post/11/unused.jpeg"}}, "fileMap": {"f1": {"id": "f1", "name": "My files", "extension": "ZIP", "size": 5, "url": "https://downloads.example.org/images/post/11/f1.zip"}, "f2": {"url": "https://downloads.example.org/images/post/11/f2.psd"}, "f3": {"id": "f3", "extension": "7z", "url": "https://downloads.example.org/images/post/11/f3"}}, "embedMap": {}, "urlEmbedMap": {}}}}}}
    ]},
   {"url": "https://www.fanbox.cc/@someone/posts/12", "options": {"cookies": {"FANBOXSESSID": "abc"}},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=12", "json": {"body": {"id": "12", "title": "Post 12", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "entry", "body": {"html": "<p><a href=\"https://fanbox.pixiv.net/images/entry/1/a.jpg\">x</a><a href=\"https://example.org/no\">y</a><a href=\"https://downloads.fanbox.cc/files/b%20c.zip\">z</a><img src=\"t.jpg\" data-src-original=\"https://pixiv.example.org/c/x/orig.png\"></p>", "text": "plain"}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=12", "json": {"body": {"post": {"id": "12", "title": "Post 12", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "entry", "body": {"html": "<p><a href=\"https://fanbox.pixiv.net/images/entry/1/a.jpg\">x</a><a href=\"https://example.org/no\">y</a><a href=\"https://downloads.fanbox.cc/files/b%20c.zip\">z</a><img src=\"t.jpg\" data-src-original=\"https://pixiv.example.org/c/x/orig.png\"></p>", "text": "plain"}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/13",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=13", "json": {"body": {"id": "13", "title": "Post 13", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "file", "body": {"text": "The text", "images": [{"id": "a", "extension": "gif", "width": 1, "height": 2, "originalUrl": "https://downloads.example.org/images/post/13/a.gif"}], "files": [{"id": "b", "name": "b.file", "extension": "mp4", "url": "https://downloads.example.org/images/post/13/b.mp4"}], "video": {"serviceProvider": "youtube", "videoId": "vid"}, "embedMap": {"s": {"id": "s", "serviceProvider": "soundcloud", "contentId": "artist/track"}, "y": {"id": "y", "serviceProvider": "youtube", "videoId": "abc", "contentId": "no"}, "v": {"id": "v", "serviceProvider": "vimeo", "contentId": "123"}, "f": {"id": "f", "serviceProvider": "fanbox", "contentId": "creator/5/post/6"}, "g": {"id": "g", "serviceProvider": "fanbox", "contentId": "gone"}, "e": {"id": "e", "serviceProvider": "fanbox", "contentId": "empty"}, "t": {"id": "t", "serviceProvider": "twitter", "contentId": "99"}, "o": {"id": "o", "serviceProvider": "google_forms", "contentId": "FORM"}, "u": {"id": "u", "serviceProvider": "unknown", "contentId": "1"}}}}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=13", "json": {"body": {"post": {"id": "13", "title": "Post 13", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "file", "body": {"text": "The text", "images": [{"id": "a", "extension": "gif", "width": 1, "height": 2, "originalUrl": "https://downloads.example.org/images/post/13/a.gif"}], "files": [{"id": "b", "name": "b.file", "extension": "mp4", "url": "https://downloads.example.org/images/post/13/b.mp4"}], "video": {"serviceProvider": "youtube", "videoId": "vid"}, "embedMap": {"s": {"id": "s", "serviceProvider": "soundcloud", "contentId": "artist/track"}, "y": {"id": "y", "serviceProvider": "youtube", "videoId": "abc", "contentId": "no"}, "v": {"id": "v", "serviceProvider": "vimeo", "contentId": "123"}, "f": {"id": "f", "serviceProvider": "fanbox", "contentId": "creator/5/post/6"}, "g": {"id": "g", "serviceProvider": "fanbox", "contentId": "gone"}, "e": {"id": "e", "serviceProvider": "fanbox", "contentId": "empty"}, "t": {"id": "t", "serviceProvider": "twitter", "contentId": "99"}, "o": {"id": "o", "serviceProvider": "google_forms", "contentId": "FORM"}, "u": {"id": "u", "serviceProvider": "unknown", "contentId": "1"}}}}}}},
     {"url": "https://www.pixiv.net/fanbox/creator/5/post/6", "status": 302, "reason": "Found", "headers": {"Location": "https://other.fanbox.cc/posts/6"}, "text": ""},
     {"url": "https://www.pixiv.net/fanbox/gone", "status": 404, "reason": "Not Found", "text": ""},
     {"url": "https://www.pixiv.net/fanbox/empty", "text": ""}
    ]},
   {"url": "https://someone.fanbox.cc/posts/13", "options": {"embeds": "ytdl"},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=13", "json": {"body": {"id": "13", "title": "Post 13", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "file", "body": {"text": "The text", "images": [{"id": "a", "extension": "gif", "width": 1, "height": 2, "originalUrl": "https://downloads.example.org/images/post/13/a.gif"}], "files": [{"id": "b", "name": "b.file", "extension": "mp4", "url": "https://downloads.example.org/images/post/13/b.mp4"}], "video": {"serviceProvider": "youtube", "videoId": "vid"}, "embedMap": {"s": {"id": "s", "serviceProvider": "soundcloud", "contentId": "artist/track"}, "y": {"id": "y", "serviceProvider": "youtube", "videoId": "abc", "contentId": "no"}, "v": {"id": "v", "serviceProvider": "vimeo", "contentId": "123"}, "f": {"id": "f", "serviceProvider": "fanbox", "contentId": "creator/5/post/6"}, "g": {"id": "g", "serviceProvider": "fanbox", "contentId": "gone"}, "e": {"id": "e", "serviceProvider": "fanbox", "contentId": "empty"}, "t": {"id": "t", "serviceProvider": "twitter", "contentId": "99"}, "o": {"id": "o", "serviceProvider": "google_forms", "contentId": "FORM"}, "u": {"id": "u", "serviceProvider": "unknown", "contentId": "1"}}}}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=13", "json": {"body": {"post": {"id": "13", "title": "Post 13", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "file", "body": {"text": "The text", "images": [{"id": "a", "extension": "gif", "width": 1, "height": 2, "originalUrl": "https://downloads.example.org/images/post/13/a.gif"}], "files": [{"id": "b", "name": "b.file", "extension": "mp4", "url": "https://downloads.example.org/images/post/13/b.mp4"}], "video": {"serviceProvider": "youtube", "videoId": "vid"}, "embedMap": {"s": {"id": "s", "serviceProvider": "soundcloud", "contentId": "artist/track"}, "y": {"id": "y", "serviceProvider": "youtube", "videoId": "abc", "contentId": "no"}, "v": {"id": "v", "serviceProvider": "vimeo", "contentId": "123"}, "f": {"id": "f", "serviceProvider": "fanbox", "contentId": "creator/5/post/6"}, "g": {"id": "g", "serviceProvider": "fanbox", "contentId": "gone"}, "e": {"id": "e", "serviceProvider": "fanbox", "contentId": "empty"}, "t": {"id": "t", "serviceProvider": "twitter", "contentId": "99"}, "o": {"id": "o", "serviceProvider": "google_forms", "contentId": "FORM"}, "u": {"id": "u", "serviceProvider": "unknown", "contentId": "1"}}}}}}},
     {"url": "https://www.pixiv.net/fanbox/creator/5/post/6", "status": 302, "reason": "Found", "headers": {"Location": "https://other.fanbox.cc/posts/6"}, "text": ""},
     {"url": "https://www.pixiv.net/fanbox/gone", "status": 404, "reason": "Not Found", "text": ""},
     {"url": "https://www.pixiv.net/fanbox/empty", "text": ""}
    ]},
   {"url": "https://someone.fanbox.cc/posts/13", "options": {"embeds": false},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=13", "json": {"body": {"id": "13", "title": "Post 13", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "file", "body": {"text": "The text", "images": [{"id": "a", "extension": "gif", "width": 1, "height": 2, "originalUrl": "https://downloads.example.org/images/post/13/a.gif"}], "files": [{"id": "b", "name": "b.file", "extension": "mp4", "url": "https://downloads.example.org/images/post/13/b.mp4"}], "video": {"serviceProvider": "youtube", "videoId": "vid"}, "embedMap": {"s": {"id": "s", "serviceProvider": "soundcloud", "contentId": "artist/track"}, "y": {"id": "y", "serviceProvider": "youtube", "videoId": "abc", "contentId": "no"}, "v": {"id": "v", "serviceProvider": "vimeo", "contentId": "123"}, "f": {"id": "f", "serviceProvider": "fanbox", "contentId": "creator/5/post/6"}, "g": {"id": "g", "serviceProvider": "fanbox", "contentId": "gone"}, "e": {"id": "e", "serviceProvider": "fanbox", "contentId": "empty"}, "t": {"id": "t", "serviceProvider": "twitter", "contentId": "99"}, "o": {"id": "o", "serviceProvider": "google_forms", "contentId": "FORM"}, "u": {"id": "u", "serviceProvider": "unknown", "contentId": "1"}}}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=13", "json": {"body": {"post": {"id": "13", "title": "Post 13", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "file", "body": {"text": "The text", "images": [{"id": "a", "extension": "gif", "width": 1, "height": 2, "originalUrl": "https://downloads.example.org/images/post/13/a.gif"}], "files": [{"id": "b", "name": "b.file", "extension": "mp4", "url": "https://downloads.example.org/images/post/13/b.mp4"}], "video": {"serviceProvider": "youtube", "videoId": "vid"}, "embedMap": {"s": {"id": "s", "serviceProvider": "soundcloud", "contentId": "artist/track"}, "y": {"id": "y", "serviceProvider": "youtube", "videoId": "abc", "contentId": "no"}, "v": {"id": "v", "serviceProvider": "vimeo", "contentId": "123"}, "f": {"id": "f", "serviceProvider": "fanbox", "contentId": "creator/5/post/6"}, "g": {"id": "g", "serviceProvider": "fanbox", "contentId": "gone"}, "e": {"id": "e", "serviceProvider": "fanbox", "contentId": "empty"}, "t": {"id": "t", "serviceProvider": "twitter", "contentId": "99"}, "o": {"id": "o", "serviceProvider": "google_forms", "contentId": "FORM"}, "u": {"id": "u", "serviceProvider": "unknown", "contentId": "1"}}}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/13",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=13", "json": {"body": {"id": "13", "title": "Post 13", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "file", "body": {"text": "The text", "images": [{"id": "a", "extension": "gif", "width": 1, "height": 2, "originalUrl": "https://downloads.example.org/images/post/13/a.gif"}], "files": [{"id": "b", "name": "b.file", "extension": "mp4", "url": "https://downloads.example.org/images/post/13/b.mp4"}], "video": {"serviceProvider": "youtube", "videoId": "vid"}, "embedMap": []}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=13", "json": {"body": {"post": {"id": "13", "title": "Post 13", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "file", "body": {"text": "The text", "images": [{"id": "a", "extension": "gif", "width": 1, "height": 2, "originalUrl": "https://downloads.example.org/images/post/13/a.gif"}], "files": [{"id": "b", "name": "b.file", "extension": "mp4", "url": "https://downloads.example.org/images/post/13/b.mp4"}], "video": {"serviceProvider": "youtube", "videoId": "vid"}, "embedMap": []}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/13",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=13", "json": {"body": {"id": "13", "title": "Post 13", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"video": {"serviceProvider": "vimeo"}}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=13", "json": {"body": {"post": {"id": "13", "title": "Post 13", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"video": {"serviceProvider": "vimeo"}}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/14",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": "https://pixiv.example.org/cover.png", "type": "image", "body": null}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"post": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": "https://pixiv.example.org/cover.png", "type": "image", "body": null}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/14",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"id": "14", "title": "Post 14", "feeRequired": 0, "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"post": {"id": "14", "title": "Post 14", "feeRequired": 0, "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/14",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "yesterday", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"text": null, "blocks": [], "imageMap": {"a": {"originalUrl": "x/y.png"}}, "fileMap": null}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"post": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "yesterday", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"text": null, "blocks": [], "imageMap": {"a": {"originalUrl": "x/y.png"}}, "fileMap": null}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/14",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "article", "body": {"html": null, "blocks": [{"type": "p", "text": "x"}], "imageMap": [], "fileMap": {}}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"post": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "article", "body": {"html": null, "blocks": [{"type": "p", "text": "x"}], "imageMap": [], "fileMap": {}}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/14",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"images": null}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"post": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"images": null}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/14",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"images": [{}]}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"post": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"images": [{}]}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/14",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"files": [{}]}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"post": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"files": [{}]}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/14",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"imageMap": null, "blocks": []}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"post": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"imageMap": null, "blocks": []}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/14",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "body": {"text": "x"}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"post": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "body": {"text": "x"}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/14",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"blocks": null}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"post": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"blocks": null}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/14",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"blocks": [{"text": null}]}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"post": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"blocks": [{"text": null}]}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/14",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"blocks": [{"links": [{}]}]}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"post": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"blocks": [{"links": [{}]}]}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/14",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"blocks": [{"fileId": "a"}], "fileMap": {"a": {"extension": null}}}}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=14", "json": {"body": {"post": {"id": "14", "title": "Post 14", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"blocks": [{"fileId": "a"}], "fileMap": {"a": {"extension": null}}}}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/15",
    "responses": [
@@ -104,43 +104,71 @@
    ]},
   {"url": "https://someone.fanbox.cc/",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "api.fanbox.cc/post.listCreator?creatorId=someone&p=2"]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "json": {"body": [{"id": "21", "feeRequired": 0, "title": "short"}, {"id": "22", "feeRequired": 0, "title": "short"}]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "json": {"body": [{"id": "23", "feeRequired": 0, "title": "short"}]}},
-    {"url": "https://api.fanbox.cc/post.info?postId=21", "json": {"body": {"id": "21", "title": "Post 21", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"images": [{"originalUrl": "https://downloads.example.org/images/post/21.png"}]}}}},
-    {"url": "https://api.fanbox.cc/post.info?postId=22", "json": {"body": {"id": "22", "title": "Post 22", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"images": [{"originalUrl": "https://downloads.example.org/images/post/22.png"}]}}}},
-    {"url": "https://api.fanbox.cc/post.info?postId=23", "json": {"body": {"id": "23", "title": "Post 23", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"images": [{"originalUrl": "https://downloads.example.org/images/post/23.png"}]}}}}
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "api.fanbox.cc/post.listCreator?creatorId=someone&p=2"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "json": {"body": {"posts": [{"id": "21", "feeRequired": 0, "title": "short"}, {"id": "22", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "json": {"body": {"posts": [{"id": "23", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=21", "json": {"body": {"post": {"id": "21", "title": "Post 21", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"images": [{"originalUrl": "https://downloads.example.org/images/post/21.png"}]}}}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=22", "json": {"body": {"post": {"id": "22", "title": "Post 22", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"images": [{"originalUrl": "https://downloads.example.org/images/post/22.png"}]}}}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=23", "json": {"body": {"post": {"id": "23", "title": "Post 23", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"images": [{"originalUrl": "https://downloads.example.org/images/post/23.png"}]}}}}}
    ]},
   {"url": "https://www.fanbox.cc/@someone/posts",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": []}}
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": []}}}
    ]},
   {"url": "https://someone.fanbox.cc", "options": {"fanbox": {"creator": {"offset": 22}}},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3"]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "json": {"body": [{"id": "120", "feeRequired": 0, "title": "short"}, {"id": "121", "feeRequired": 0, "title": "short"}, {"id": "122", "feeRequired": 0, "title": "short"}, {"id": "123", "feeRequired": 0, "title": "short"}]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3", "json": {"body": [{"id": "130", "feeRequired": 0, "title": "short"}, {"id": "131", "feeRequired": 0, "title": "short"}, {"id": "132", "feeRequired": 0, "title": "short"}, {"id": "133", "feeRequired": 0, "title": "short"}]}},
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "json": {"body": {"posts": [{"id": "120", "feeRequired": 0, "title": "short"}, {"id": "121", "feeRequired": 0, "title": "short"}, {"id": "122", "feeRequired": 0, "title": "short"}, {"id": "123", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3", "json": {"body": {"posts": [{"id": "130", "feeRequired": 0, "title": "short"}, {"id": "131", "feeRequired": 0, "title": "short"}, {"id": "132", "feeRequired": 0, "title": "short"}, {"id": "133", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.info*", "status": 404, "reason": "Not Found", "json": {}}
+   ]},
+  {"url": "https://someone.fanbox.cc/posts?page=2",
+   "responses": [
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "json": {"body": {"posts": [{"id": "120", "feeRequired": 0, "title": "short"}, {"id": "121", "feeRequired": 0, "title": "short"}, {"id": "122", "feeRequired": 0, "title": "short"}, {"id": "123", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3", "json": {"body": {"posts": [{"id": "130", "feeRequired": 0, "title": "short"}, {"id": "131", "feeRequired": 0, "title": "short"}, {"id": "132", "feeRequired": 0, "title": "short"}, {"id": "133", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.info*", "status": 404, "reason": "Not Found", "json": {}}
+   ]},
+  {"url": "https://www.fanbox.cc/@someone/?x=1&page=2", "options": {"offset": 5}, "skip": {"posts": 7},
+   "responses": [
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "json": {"body": {"posts": [{"id": "120", "feeRequired": 0, "title": "short"}, {"id": "121", "feeRequired": 0, "title": "short"}, {"id": "122", "feeRequired": 0, "title": "short"}, {"id": "123", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3", "json": {"body": {"posts": [{"id": "130", "feeRequired": 0, "title": "short"}, {"id": "131", "feeRequired": 0, "title": "short"}, {"id": "132", "feeRequired": 0, "title": "short"}, {"id": "133", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.info*", "status": 404, "reason": "Not Found", "json": {}}
+   ]},
+  {"url": "https://someone.fanbox.cc/?page=x&sort=new", "options": {"offset": 5}, "skip": {"posts": 22},
+   "responses": [
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "json": {"body": {"posts": [{"id": "120", "feeRequired": 0, "title": "short"}, {"id": "121", "feeRequired": 0, "title": "short"}, {"id": "122", "feeRequired": 0, "title": "short"}, {"id": "123", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3", "json": {"body": {"posts": [{"id": "130", "feeRequired": 0, "title": "short"}, {"id": "131", "feeRequired": 0, "title": "short"}, {"id": "132", "feeRequired": 0, "title": "short"}, {"id": "133", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.info*", "status": 404, "reason": "Not Found", "json": {}}
+   ]},
+  {"url": "https://someone.fanbox.cc/?sort=new", "options": {"offset": 10}, "skip": {"posts": 13},
+   "responses": [
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "json": {"body": {"posts": [{"id": "120", "feeRequired": 0, "title": "short"}, {"id": "121", "feeRequired": 0, "title": "short"}, {"id": "122", "feeRequired": 0, "title": "short"}, {"id": "123", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3", "json": {"body": {"posts": [{"id": "130", "feeRequired": 0, "title": "short"}, {"id": "131", "feeRequired": 0, "title": "short"}, {"id": "132", "feeRequired": 0, "title": "short"}, {"id": "133", "feeRequired": 0, "title": "short"}]}}},
     {"url": "https://api.fanbox.cc/post.info*", "status": 404, "reason": "Not Found", "json": {}}
    ]},
   {"url": "https://someone.fanbox.cc", "options": {"fanbox": {"creator": {"offset": 30}}},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3"]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3", "json": {"body": [{"id": "130", "feeRequired": 0, "title": "short"}, {"id": "131", "feeRequired": 0, "title": "short"}, {"id": "132", "feeRequired": 0, "title": "short"}, {"id": "133", "feeRequired": 0, "title": "short"}]}},
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3", "json": {"body": {"posts": [{"id": "130", "feeRequired": 0, "title": "short"}, {"id": "131", "feeRequired": 0, "title": "short"}, {"id": "132", "feeRequired": 0, "title": "short"}, {"id": "133", "feeRequired": 0, "title": "short"}]}}},
     {"url": "https://api.fanbox.cc/post.info*", "status": 404, "reason": "Not Found", "json": {}}
    ]},
   {"url": "https://someone.fanbox.cc", "options": {"fanbox": {"creator": {"offset": 3}}},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3"]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "json": {"body": [{"id": "100", "feeRequired": 0, "title": "short"}, {"id": "101", "feeRequired": 0, "title": "short"}, {"id": "102", "feeRequired": 0, "title": "short"}, {"id": "103", "feeRequired": 0, "title": "short"}]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "json": {"body": [{"id": "110", "feeRequired": 0, "title": "short"}, {"id": "111", "feeRequired": 0, "title": "short"}, {"id": "112", "feeRequired": 0, "title": "short"}, {"id": "113", "feeRequired": 0, "title": "short"}]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "json": {"body": [{"id": "120", "feeRequired": 0, "title": "short"}, {"id": "121", "feeRequired": 0, "title": "short"}, {"id": "122", "feeRequired": 0, "title": "short"}, {"id": "123", "feeRequired": 0, "title": "short"}]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3", "json": {"body": [{"id": "130", "feeRequired": 0, "title": "short"}, {"id": "131", "feeRequired": 0, "title": "short"}, {"id": "132", "feeRequired": 0, "title": "short"}, {"id": "133", "feeRequired": 0, "title": "short"}]}},
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "json": {"body": {"posts": [{"id": "100", "feeRequired": 0, "title": "short"}, {"id": "101", "feeRequired": 0, "title": "short"}, {"id": "102", "feeRequired": 0, "title": "short"}, {"id": "103", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "json": {"body": {"posts": [{"id": "110", "feeRequired": 0, "title": "short"}, {"id": "111", "feeRequired": 0, "title": "short"}, {"id": "112", "feeRequired": 0, "title": "short"}, {"id": "113", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "json": {"body": {"posts": [{"id": "120", "feeRequired": 0, "title": "short"}, {"id": "121", "feeRequired": 0, "title": "short"}, {"id": "122", "feeRequired": 0, "title": "short"}, {"id": "123", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3", "json": {"body": {"posts": [{"id": "130", "feeRequired": 0, "title": "short"}, {"id": "131", "feeRequired": 0, "title": "short"}, {"id": "132", "feeRequired": 0, "title": "short"}, {"id": "133", "feeRequired": 0, "title": "short"}]}}},
     {"url": "https://api.fanbox.cc/post.info*", "status": 404, "reason": "Not Found", "json": {}}
    ]},
   {"url": "https://someone.fanbox.cc", "options": {"fanbox": {"creator": {"offset": -8}}},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3"]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3", "json": {"body": [{"id": "130", "feeRequired": 0, "title": "short"}, {"id": "131", "feeRequired": 0, "title": "short"}, {"id": "132", "feeRequired": 0, "title": "short"}, {"id": "133", "feeRequired": 0, "title": "short"}]}},
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=0", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=2", "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=3", "json": {"body": {"posts": [{"id": "130", "feeRequired": 0, "title": "short"}, {"id": "131", "feeRequired": 0, "title": "short"}, {"id": "132", "feeRequired": 0, "title": "short"}, {"id": "133", "feeRequired": 0, "title": "short"}]}}},
     {"url": "https://api.fanbox.cc/post.info*", "status": 404, "reason": "Not Found", "json": {}}
    ]},
   {"url": "https://someone.fanbox.cc",
@@ -149,76 +177,106 @@
    ]},
   {"url": "https://someone.fanbox.cc", "options": {"fee-max": 100},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1"]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "json": {"body": [{"id": "31", "feeRequired": 500, "title": "short"}, {"id": "32", "feeRequired": 100, "title": "short", "body": null, "coverImageUrl": "https://pixiv.example.org/c/1_a/c.png"}, {"id": "33", "feeRequired": 0, "title": "short"}]}},
-    {"url": "https://api.fanbox.cc/post.info?postId=32", "json": {"body": {"id": "32", "title": "Post 32", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}},
-    {"url": "https://api.fanbox.cc/post.info?postId=33", "json": {"body": {"id": "33", "title": "Post 33", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "json": {"body": {"posts": [{"id": "31", "feeRequired": 500, "title": "short"}, {"id": "32", "feeRequired": 100, "title": "short", "body": null, "coverImageUrl": "https://pixiv.example.org/c/1_a/c.png"}, {"id": "33", "feeRequired": 0, "title": "short"}]}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=32", "json": {"body": {"post": {"id": "32", "title": "Post 32", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=33", "json": {"body": {"post": {"id": "33", "title": "Post 33", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}}
    ]},
   {"url": "https://someone.fanbox.cc", "options": {"fee-max": 100},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1"]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "json": {"body": [{"id": "31"}]}}
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "json": {"body": {"posts": [{"id": "31"}]}}}
    ]},
   {"url": "https://someone.fanbox.cc",
    "responses": [
-    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1"]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "json": {"body": [{"id": 31, "feeRequired": 0}, {"feeRequired": 0}]}}
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "json": {"body": {"posts": [{"id": 31, "feeRequired": 0}, {"feeRequired": 0}]}}}
+   ]},
+  {"url": "https://someone.fanbox.cc", "options": {"fee-min": 1, "fee-max": 100},
+   "responses": [
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "json": {"body": {"posts": [{"id": "31", "feeRequired": 0, "title": "short", "coverImageUrl": "https://pixiv.pximg.net/c/1200x630/cover.jpg", "body": null}, {"id": "32", "feeRequired": 100, "title": "short", "coverImageUrl": "https://pixiv.pximg.net/c/1200x630/cover.jpg", "body": null}, {"id": "33", "feeRequired": 500, "title": "short", "coverImageUrl": "https://pixiv.pximg.net/c/1200x630/cover.jpg", "body": null}]}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=32", "json": {"body": {"post": {"id": "32", "title": "Post 32", "feeRequired": 100, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"text": "t", "images": [{"id": "i", "extension": "png", "width": 1, "height": 2, "originalUrl": "https://downloads.fanbox.cc/images/post/32/i.png"}]}}}}}
+   ]},
+  {"url": "https://someone.fanbox.cc/posts/34", "options": {"fee-min": 500},
+   "responses": [
+    {"url": "https://api.fanbox.cc/post.info?postId=34", "json": {"body": {"post": {"id": "34", "title": "Post 34", "feeRequired": 300, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"text": "t", "images": [{"id": "i", "extension": "png", "width": 1, "height": 2, "originalUrl": "https://downloads.fanbox.cc/images/post/34/i.png"}]}}}}}
+   ]},
+  {"url": "https://someone.fanbox.cc/posts/34", "options": {"fee-max": 200},
+   "responses": [
+    {"url": "https://api.fanbox.cc/post.info?postId=34", "json": {"body": {"post": {"id": "34", "title": "Post 34", "feeRequired": 300, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"text": "t", "images": [{"id": "i", "extension": "png", "width": 1, "height": 2, "originalUrl": "https://downloads.fanbox.cc/images/post/34/i.png"}]}}}}}
+   ]},
+  {"url": "https://someone.fanbox.cc/posts/34", "options": {"fee-min": 300, "fee-max": 300},
+   "responses": [
+    {"url": "https://api.fanbox.cc/post.info?postId=34", "json": {"body": {"post": {"id": "34", "title": "Post 34", "feeRequired": 300, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image", "body": {"text": "t", "images": [{"id": "i", "extension": "png", "width": 1, "height": 2, "originalUrl": "https://downloads.fanbox.cc/images/post/34/i.png"}]}}}}}
+   ]},
+  {"url": "https://someone.fanbox.cc/posts/34", "options": {"fee-min": 300},
+   "responses": [
+    {"url": "https://api.fanbox.cc/post.info?postId=34", "json": {}, "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://someone.fanbox.cc/posts/34", "options": {"fee-max": 300},
+   "responses": [
+    {"url": "https://api.fanbox.cc/post.info?postId=34", "json": {"body": {"post": {"id": "34"}}}}
+   ]},
+  {"url": "https://someone.fanbox.cc/posts/34",
+   "responses": [
+    {"url": "https://api.fanbox.cc/post.info?postId=34", "json": {"body": {"post": null}}}
    ]},
   {"url": "https://someone.fanbox.cc", "options": {"metadata": true},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1"]}},
-    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "json": {"body": [{"id": "41", "feeRequired": 0, "title": "short"}, {"id": "42", "feeRequired": 0, "title": "short"}, {"id": "43", "feeRequired": 0, "title": "short"}, {"id": "44", "feeRequired": 0, "title": "short"}, {"id": "45", "feeRequired": 0, "title": "short"}, {"id": "46", "feeRequired": 0, "title": "short"}]}},
+    {"url": "https://api.fanbox.cc/post.paginateCreator?creatorId=someone", "json": {"body": {"pageUrls": ["https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1"]}}},
+    {"url": "https://api.fanbox.cc/post.listCreator?creatorId=someone&p=1", "json": {"body": {"posts": [{"id": "41", "feeRequired": 0, "title": "short"}, {"id": "42", "feeRequired": 0, "title": "short"}, {"id": "43", "feeRequired": 0, "title": "short"}, {"id": "44", "feeRequired": 0, "title": "short"}, {"id": "45", "feeRequired": 0, "title": "short"}, {"id": "46", "feeRequired": 0, "title": "short"}]}}},
     {"url": "https://api.fanbox.cc/creator.get?creatorId=someone", "json": {"body": {"user": {"userId": "7", "name": "Some One"}, "creatorId": "someone", "description": "x", "hasAdultContent": false}}},
-    {"url": "https://api.fanbox.cc/plan.listCreator?creatorId=someone", "json": {"body": [{"id": "500", "title": "Plan 500", "fee": 500, "user": {"userId": "7"}, "creatorId": "someone"}, {"id": "300", "title": "Plan 300", "fee": 300, "user": {"userId": "7"}, "creatorId": "someone"}, {"id": "1000", "title": "Plan 1000", "fee": 1000, "user": {"userId": "7"}, "creatorId": "someone"}]}},
-    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"id": "41", "title": "Post 41", "feeRequired": 300, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}},
-    {"url": "https://api.fanbox.cc/post.info?postId=42", "json": {"body": {"id": "42", "title": "Post 42", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}},
-    {"url": "https://api.fanbox.cc/post.info?postId=43", "json": {"body": {"id": "43", "title": "Post 43", "feeRequired": 400, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}},
-    {"url": "https://api.fanbox.cc/post.info?postId=44", "json": {"body": {"id": "44", "title": "Post 44", "feeRequired": 2000, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}},
-    {"url": "https://api.fanbox.cc/post.info?postId=45", "json": {"body": {"id": "45", "title": "Post 45", "feeRequired": null, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}},
-    {"url": "https://api.fanbox.cc/post.info?postId=46", "json": {"body": {"id": "46", "title": "Post 46", "feeRequired": 400, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": null, "commentCount": 0, "coverImageUrl": null, "type": "image"}}}
+    {"url": "https://api.fanbox.cc/plan.listCreator?creatorId=someone", "json": {"body": {"plans": [{"id": "500", "title": "Plan 500", "fee": 500, "user": {"userId": "7"}, "creatorId": "someone"}, {"id": "300", "title": "Plan 300", "fee": 300, "user": {"userId": "7"}, "creatorId": "someone"}, {"id": "1000", "title": "Plan 1000", "fee": 1000, "user": {"userId": "7"}, "creatorId": "someone"}]}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"post": {"id": "41", "title": "Post 41", "feeRequired": 300, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=42", "json": {"body": {"post": {"id": "42", "title": "Post 42", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=43", "json": {"body": {"post": {"id": "43", "title": "Post 43", "feeRequired": 400, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=44", "json": {"body": {"post": {"id": "44", "title": "Post 44", "feeRequired": 2000, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=45", "json": {"body": {"post": {"id": "45", "title": "Post 45", "feeRequired": null, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=46", "json": {"body": {"post": {"id": "46", "title": "Post 46", "feeRequired": 400, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": null, "commentCount": 0, "coverImageUrl": null, "type": "image"}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/41", "options": {"metadata": "user"},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"post": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}},
     {"url": "https://api.fanbox.cc/creator.get?creatorId=someone", "json": {"body": {"user": {"userId": "7", "name": "Some One"}, "creatorId": "someone", "description": "x", "hasAdultContent": false}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/41", "options": {"metadata": ["plan"]},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}},
-    {"url": "https://api.fanbox.cc/plan.listCreator?creatorId=someone", "json": {"body": []}}
+    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"post": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}},
+    {"url": "https://api.fanbox.cc/plan.listCreator?creatorId=someone", "json": {"body": {"plans": []}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/41", "options": {"metadata": "comments,user2"},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 3, "coverImageUrl": null, "type": "image"}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"post": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 3, "coverImageUrl": null, "type": "image"}}}},
     {"url": "https://api.fanbox.cc/post.getComments?limit=10&postId=41", "json": {"body": {"commentList": {"items": [{"id": "c1", "body": "one"}, {"id": "c2"}], "nextUrl": "api.fanbox.cc/post.getComments?limit=10&postId=41&offset=10"}}}},
     {"url": "https://api.fanbox.cc/post.getComments?limit=10&postId=41&offset=10", "json": {"body": {"commentList": {"items": [{"id": "c3", "replies": []}], "nextUrl": null}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/41", "options": {"comments": true},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"post": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/41", "options": {"comments": true},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 30, "coverImageUrl": null, "type": "image"}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"post": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 30, "coverImageUrl": null, "type": "image"}}}},
     {"url": "https://api.fanbox.cc/post.getComments?limit=10&postId=41", "json": {"body": {"commentList": {"items": [{"id": "c1"}], "nextUrl": "https://api.fanbox.cc/post.getComments?next"}}}},
     {"url": "https://api.fanbox.cc/post.getComments?next", "status": 400, "reason": "Bad Request", "json": {"error": "x"}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/41", "options": {"metadata": "user"},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"post": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}},
     {"url": "https://api.fanbox.cc/creator.get?creatorId=someone", "json": {"body": {"creatorId": "someone"}}}
    ]},
   {"url": "https://someone.fanbox.cc/posts/41", "options": {"metadata": "plan"},
    "responses": [
-    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}},
-    {"url": "https://api.fanbox.cc/plan.listCreator?creatorId=someone", "json": {"body": [{"fee": 1}]}}
+    {"url": "https://api.fanbox.cc/post.info?postId=41", "json": {"body": {"post": {"id": "41", "title": "Post 41", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}},
+    {"url": "https://api.fanbox.cc/plan.listCreator?creatorId=someone", "json": {"body": {"plans": [{"fee": 1}]}}}
    ]},
   {"url": "https://someone.fanbox.cc/tags/%E7%B5%B5%20a",
    "responses": [
     {"url": "https://api.fanbox.cc/post.listTagged?creatorId=someone&tag=%E7%B5%B5%20a", "json": {"body": {"items": [{"id": "51", "feeRequired": 0, "title": "short"}], "nextUrl": "api.fanbox.cc/post.listTagged?next=1"}}},
     {"url": "https://api.fanbox.cc/post.listTagged?next=1", "json": {"body": {"items": [{"id": "52", "feeRequired": 0, "title": "short"}], "nextUrl": null}}},
-    {"url": "https://api.fanbox.cc/post.info?postId=51", "json": {"body": {"id": "51", "title": "Post 51", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}},
-    {"url": "https://api.fanbox.cc/post.info?postId=52", "json": {"body": {"id": "52", "title": "Post 52", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=51", "json": {"body": {"post": {"id": "51", "title": "Post 51", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}},
+    {"url": "https://api.fanbox.cc/post.info?postId=52", "json": {"body": {"post": {"id": "52", "title": "Post 52", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}}
    ]},
   {"url": "https://fanbox.cc/@someone/tags/tag",
    "responses": [
@@ -227,12 +285,12 @@
   {"url": "https://fanbox.cc/",
    "responses": [
     {"url": "https://api.fanbox.cc/post.listHome?limit=10", "json": {"body": {"items": [{"id": "61", "feeRequired": 0, "title": "short"}], "nextUrl": null}}},
-    {"url": "https://api.fanbox.cc/post.info?postId=61", "json": {"body": {"id": "61", "title": "Post 61", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=61", "json": {"body": {"post": {"id": "61", "title": "Post 61", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}}
    ]},
   {"url": "https://www.fanbox.cc/home/supporting",
    "responses": [
     {"url": "https://api.fanbox.cc/post.listSupporting?limit=10", "json": {"body": {"items": [{"id": "62", "feeRequired": 0, "title": "short"}], "nextUrl": null}}},
-    {"url": "https://api.fanbox.cc/post.info?postId=62", "json": {"body": {"id": "62", "title": "Post 62", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}
+    {"url": "https://api.fanbox.cc/post.info?postId=62", "json": {"body": {"post": {"id": "62", "title": "Post 62", "feeRequired": 0, "publishedDatetime": "2024-03-05T15:00:00+09:00", "creatorId": "someone", "commentCount": 0, "coverImageUrl": null, "type": "image"}}}}
    ]},
   {"url": "https://www.pixiv.net/fanbox/creator/52336352",
    "responses": [

@@ -4,7 +4,7 @@
 // it under the terms of the GNU General Public License version 2 as
 // published by the Free Software Foundation.
 
-// Extractors for https://bunkr.si/
+// Extractors for https://bunkr.cr/
 module bunkr
 
 import gallery_dl.config
@@ -62,12 +62,14 @@ pub const classes = [
 		subcategory: 'direct-link'
 		pattern:     r'https://cdn\d*\.bunkr\.ru()()(/.+)'
 		example:     'https://cdn123.bunkr.ru/NAME-ID.EXT'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &BunkrDirectLink{}
+		}
 	},
 ]
 
-const root_dl = 'https://get.bunkrr.su'
-const root_api = 'https://apidl.bunkr.ru'
+const root_api = 'https://dl.bunkr.cr'
+const root_sign = 'https://glb-apisign.cdn.cr'
 
 // tlds_pattern is the pattern of a class: with the 'tlds' option, it accepts all top-level domains.
 fn tlds_pattern(path string) string {
@@ -100,14 +102,18 @@ mut:
 const state_ = &State{
 	domains: [
 		'bunkr.ac',
+		'bunkr.by',
 		'bunkr.ci',
 		'bunkr.cr',
+		'bunkr.cx',
 		'bunkr.fi',
+		'bunkr.lv',
 		'bunkr.ph',
 		'bunkr.pk',
 		'bunkr.ps',
 		'bunkr.si',
 		'bunkr.sk',
+		'bunkr.sx',
 		'bunkr.ws',
 		'bunkr.black',
 		'bunkr.red',
@@ -129,7 +135,13 @@ mut:
 
 fn (mut x BunkrAlbum) setup() ! {
 	x.LolisafeAlbum.setup()!
-	domain := if x.group(0) != '' { x.group(0) } else { x.group(1) }
+	domain := if x.group(0) != '' {
+		x.group(0)
+	} else if x.group(1) != '' {
+		x.group(1)
+	} else {
+		'bunkr.cr'
+	}
 	if domain !in legacy_domains {
 		x.root = 'https://' + domain
 	}
@@ -255,7 +267,7 @@ fn (mut x BunkrAlbum) extract_files(items []string) Files {
 				x.log.debug(item)
 				x.log.traceback(err)
 				if exc := exception.get(err) {
-					if exc.kind.is_a(.http) && exc.status == 400
+					if exc.kind == .http && exc.status == 400
 						&& exc.response.url.starts_with(root_api) {
 						return exception.abort('Album deleted')
 					}
@@ -276,17 +288,20 @@ fn (mut x BunkrAlbum) extract_item(item string) !Value {
 	file.set('uuid', text.extr(item, 'name: "', '.'))
 	file.set('size', text.parse_int(text.extr(item, 'size:  ', ' ,\n')))
 	file.set('date', dt.parse(text.extr(item, 'timestamp: "', '"'), '%H:%M:%S %d/%m/%Y'))
+	tn := text.extr(item, 'thumbnail: ', ',\n').replace("\\'", "'")
+	file.set('thumbnail', if tn != '' { util.json_loads(tn)! } else { value.none_ })
 
 	return file
 }
 
 fn (mut x BunkrAlbum) extract_file(data_id string) !Value {
-	referer := '${root_dl}/file/${data_id}'
-	headers := {
-		'Referer': referer
-		'Origin':  root_dl
-	}
-	data := x.request_json(x.endpoint,
+	// request_json() adds to these headers
+	headers := v({
+		'Referer': root_api + '/'
+		'Origin':  root_api
+	})
+
+	file := x.request_json(x.endpoint,
 		method:  'POST'
 		headers: headers
 		json:    v({
@@ -294,22 +309,36 @@ fn (mut x BunkrAlbum) extract_file(data_id string) !Value {
 		})
 	)!
 
-	mut file_url := data.at('url')!
-	if data.get('encrypted').truthy() {
-		key := 'SECRET_KEY_${data.at('timestamp')!.to_int()!.int() / 3600}'
-		file_url = v(util.decrypt_xor(file_url.str(), key.bytes())!)
+	path := file.at('path')!
+	sign := x.request_json(root_sign + '/sign',
+		params:  value.dict({
+			'path': path
+		})
+		headers: headers
+	)!
+	if file.has('original') {
+		sign.set('n', file.at('original')!)
 	}
 
+	headers.delete('Origin')
 	return value.dict({
-		'file':           file_url
+		'file':           v('${file.at('mediafiles')!}${path}?${build_query(sign)!}')
 		'id_url':         v(data_id)
-		'_http_headers':  v({
-			'Referer': referer
-		})
+		'_http_headers':  headers
 		'_http_validate': value.func('_validate', fn [mut x] (args []Value) !Value {
 			return v(x.validate(args[0]))
 		})
 	})
+}
+
+// build_query is text.build_query(), which cannot quote null, true and the like.
+fn build_query(params Value) !string {
+	for _, val in params.items() {
+		if !val.is_str() && (!val.is_int() || val.is_bool()) {
+			return value.new_error('TypeError', 'quote_from_bytes() expected bytes')
+		}
+	}
+	return text.build_query(params)
 }
 
 fn (mut x BunkrAlbum) validate(response Value) bool {
@@ -363,6 +392,8 @@ fn (mut x BunkrMedia) fetch_file(path string) !(string, Value) {
 	file.set('name', text.unquote(text.unescape(name)))
 	file.set('slug', path.all_after_last('/'))
 	file.set('uuid', text.extr(page, '/thumbs/', '.'))
+	tn := text.extr(page, 'property="og:image" content="', '"')
+	file.set('thumbnail', if tn != '' { v(text.unescape(tn)) } else { value.none_ })
 	return page, file
 }
 
@@ -379,4 +410,16 @@ fn (mut x BunkrMedia) album_info(album_id string) Value {
 		}
 	}
 	return v([v(album_id), v(''), v(-1)])
+}
+
+struct BunkrDirectLink {
+	BunkrMedia
+}
+
+fn (mut x BunkrDirectLink) items() ! {
+	lolisafe.items(mut x)!
+}
+
+fn (mut x BunkrDirectLink) fetch_album(path string) !(Files, Value) {
+	return x.BunkrMedia.fetch_album('/f' + path)!
 }

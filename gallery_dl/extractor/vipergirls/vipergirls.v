@@ -69,7 +69,7 @@ fn (mut x Vipergirls) vipergirls() &Vipergirls {
 	return unsafe { &x }
 }
 
-fn (mut x Vipergirls) init() ! {
+fn (mut x Vipergirls) initialize() ! {
 	mut domain := x.config('domain').str()
 	if x.config('domain').truthy() {
 		if pos := domain.index('://') {
@@ -91,8 +91,10 @@ fn thread_items(mut s ThreadSite) ! {
 	mut x := s.vipergirls()
 	x.login()!
 	root := s.posts()!
-	forum_title := attribute(root.idx(1)!, 'title')!
-	thread_title := attribute(root.idx(2)!, 'title')!
+
+	x.kwdict.set('forum_title', title(root.idx(1)!))
+	x.kwdict.set('thread_title', title(root.idx(2)!))
+	x.kwdict.set('thread_id', x.thread_id)
 
 	mut like := x.config('like').truthy()
 	mut user_hash := ''
@@ -130,9 +132,6 @@ fn thread_items(mut s ThreadSite) ! {
 		images := post.children
 
 		data := v(post.attrib)
-		data.set('forum_title', forum_title)
-		data.set('thread_id', x.thread_id)
-		data.set('thread_title', thread_title)
 		data.set('post_id', pop(data, 'id')!)
 		data.set('post_num', pop(data, 'number')!)
 		data.set('post_title', pop(data, 'title')!)
@@ -143,7 +142,9 @@ fn thread_items(mut s ThreadSite) ! {
 		if images.len > 0 {
 			for i, image in images {
 				data.set('num', i + 1)
-				x.yield_queue(attribute(image, 'main_url')!, data)!
+				x.yield_queue(image.attrib['main_url'] or {
+					return value.new_error('KeyError', "'main_url'")
+				}, data)!
 			}
 			if like {
 				x.like(data, user_hash)!
@@ -152,9 +153,8 @@ fn thread_items(mut s ThreadSite) ! {
 	}
 }
 
-// attribute is element.attrib[name].
-fn attribute(element &xml.Element, name string) !string {
-	return element.attrib[name] or { return value.new_error('KeyError', value.str_repr(name)) }
+fn title(element &xml.Element) Value {
+	return v(element.get('title') or { return value.none_ })
 }
 
 // pop is data.pop(key).
@@ -162,6 +162,29 @@ fn pop(data Value, key string) !Value {
 	val := data.at(key)!
 	data.delete(key)
 	return val
+}
+
+// request_api returns an element without children, which is false in Python, for a thread that is too
+// large: upstream returns None.
+fn (mut x Vipergirls) request_api(params Value) !&xml.Element {
+	// https://vipergirls.to/threads/16459526-Viper-Ripper-API
+	root := x.request_xml(x.root + '/vr.php', params: params)!
+
+	second := root.idx(1)!
+	if second.tag == 'error' {
+		msg := second.get('details', '') or { '' }
+		if value.slice(msg, 1).starts_with('hread too large') {
+			return &xml.Element{}
+		} else if msg.ends_with('Access Denied!') {
+			return exception.auth_required(['username & password', 'authenticated cookies'],
+				resource: 'thread'
+				message:  msg
+			)
+		}
+		return exception.abort(msg)
+	}
+
+	return root
 }
 
 fn (mut x Vipergirls) login() ! {
@@ -183,7 +206,9 @@ fn (mut x Vipergirls) login() ! {
 fn (mut x Vipergirls) login_impl(username string, password string) !Value {
 	x.log.info('Logging in as ${username}')
 
-	url := x.root + '/login.php?do=login'
+	root := if x.root == 'https://viper.click' { x.cls.root } else { x.root }
+
+	url := root + '/login.php?do=login'
 	data := v({
 		'vb_login_username': username
 		'vb_login_password': password
@@ -216,27 +241,48 @@ struct VipergirlsThread {
 	Vipergirls
 }
 
-fn (mut x VipergirlsThread) setup() ! {
-	x.thread_id, x.page = x.group(0), x.group(1)
-}
-
 fn (mut x VipergirlsThread) items() ! {
 	thread_items(mut x)!
 }
 
 fn (mut x VipergirlsThread) posts() !&xml.Element {
-	return x.request_xml('${x.root}/vr.php?t=${x.thread_id}')!
+	x.thread_id, x.page = x.group(0), x.group(1)
+
+	params := v({
+		't': x.thread_id
+	})
+	small := x.request_api(params)!
+	if small.len() > 0 {
+		return small
+	}
+
+	x.log.info('Collecting posts of thread ${x.thread_id}')
+	params.set('limit', '1000')
+	mut thread_ := x.request_api(params)!
+	if thread_.len() == 0 {
+		return value.new_error('TypeError', "'NoneType' object is not subscriptable")
+	}
+	mut root := unsafe { thread_ }
+
+	for {
+		pager := root.idx(-2)!
+		if pager.tag != 'pager' || pager.attrib['more'] != '1' {
+			break
+		}
+		params.set('since', if next := pager.get('next_after') { v(next) } else { value.none_ })
+		root = x.request_api(params)!
+		if root.len() == 0 {
+			return value.new_error('AttributeError', "'NoneType' object has no attribute 'iter'")
+		}
+		thread_.children << root.iter('post')
+	}
+
+	return thread_
 }
 
 // VipergirlsPost is for vipergirls posts.
 struct VipergirlsPost {
 	Vipergirls
-mut:
-	post_id string
-}
-
-fn (mut x VipergirlsPost) setup() ! {
-	x.thread_id, x.post_id = x.group(0), x.group(1)
 }
 
 fn (mut x VipergirlsPost) items() ! {
@@ -244,5 +290,8 @@ fn (mut x VipergirlsPost) items() ! {
 }
 
 fn (mut x VipergirlsPost) posts() !&xml.Element {
-	return x.request_xml('${x.root}/vr.php?p=${x.post_id}')!
+	x.thread_id = x.group(0)
+	return x.request_api(v({
+		'p': x.group(1)
+	}))!
 }

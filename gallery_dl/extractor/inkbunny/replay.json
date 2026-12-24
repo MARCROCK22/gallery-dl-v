@@ -146,6 +146,18 @@
    "responses": [
     {"url": "https://inkbunny.net/api_search.php?username=someone&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 1, "rid": "abcdef", "submissions": [{"submission_id": "1"}, {"submission_id": "1"}]}},
     {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "1", "username": "Someone", "user_id": "9", "title": "Title 1", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": [{"file_id": "11", "file_name": "11_someone_x.jpg", "deleted": "f", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/files/full/1/11_someone_x.jpg"}]}]}}
+   ]},
+  {"url": "https://inkbunny.net/submissionsviewall.php?mode=search", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_search.php?mode=search&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"page": 1, "pages_count": 3, "rid": "abcdef", "submissions": [{"submission_id": "1"}]}},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1", "json": {"submissions": [{"submission_id": "1", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [], "ratings": [], "files": []}]}},
+    {"url": "https://inkbunny.net/api_search.php?mode=search&page=2&submission_ids_only=yes&sid=SID1&rid=abcdef", "json": {"error_code": 4, "error_message": "No results found for Results ID sent as variable 'rid'"}},
+    {"url": "https://inkbunny.net/api_search.php?mode=search&page=2&submission_ids_only=yes&sid=SID1", "json": {"page": 2, "pages_count": 3, "submissions": [{"submission_id": "1"}]}},
+    {"url": "https://inkbunny.net/api_search.php?mode=search&page=3&submission_ids_only=yes&sid=SID1", "json": {"page": 3, "pages_count": 3, "submissions": []}}
+   ]},
+  {"url": "https://inkbunny.net/s/3", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=3&show_description=yes&show_pools=yes&sid=SID1", "json": {"error_code": "4"}}
    ]}
  ]
 }

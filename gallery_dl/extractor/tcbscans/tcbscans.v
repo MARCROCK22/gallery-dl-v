@@ -2,7 +2,7 @@
 // it under the terms of the GNU General Public License version 2 as
 // published by the Free Software Foundation.
 
-// Extractors for https://tcbscans.me/
+// Extractors for https://tcbonepiecechapters.com/
 module tcbscans
 
 import gallery_dl.extractor { Class, Site }
@@ -46,11 +46,6 @@ struct TcbscansChapter {
 	extractor.GalleryExtractor
 }
 
-fn (mut x TcbscansChapter) setup() ! {
-	x.root = text.root_from_url(x.url)
-	x.GalleryExtractor.setup()!
-}
-
 fn (mut x TcbscansChapter) items() ! {
 	extractor.gallery_items(mut x)!
 }
@@ -76,11 +71,6 @@ fn (mut x TcbscansChapter) metadata(page string) !Value {
 
 struct TcbscansManga {
 	extractor.MangaExtractor
-}
-
-fn (mut x TcbscansManga) setup() ! {
-	x.root = text.root_from_url(x.url)
-	x.MangaExtractor.setup()!
 }
 
 fn (mut x TcbscansManga) items() ! {

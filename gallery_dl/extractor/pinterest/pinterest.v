@@ -813,8 +813,14 @@ fn (mut a PinterestAPI) call(resource string, options Value) !Value {
 	if response.status == 404 {
 		return exception.not_found(a.extractor.subcategory.all_after_last('-'))
 	}
+
+	msg := if message := data.at('resource_response', 'error', 'message') {
+		'"${message}"'
+	} else {
+		'API request failed'
+	}
 	a.extractor.log.debug('Server response: ${response.text()}')
-	return exception.abort('API request failed')
+	return exception.abort(msg)
 }
 
 fn (mut a PinterestAPI) data(resource string, options Value) !Value {

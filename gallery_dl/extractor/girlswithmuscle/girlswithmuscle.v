@@ -6,7 +6,8 @@ module girlswithmuscle
 
 import gallery_dl.dt
 import gallery_dl.exception
-import gallery_dl.extractor { Class, Site }
+import gallery_dl.extractor { Class, RequestArgs, Site }
+import gallery_dl.http
 import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.value { Value, new_dict, v }
@@ -45,11 +46,30 @@ pub const classes = [
 	},
 ]
 
+const anubis_title = '<title>Making sure you&#39;re not a bot!</title>'
+
 const page_numbers = re.re(r'Page (\d+) of (\d+)')
 
 // Girlswithmuscle is the base of all extractors.
 struct Girlswithmuscle {
 	extractor.Extractor
+}
+
+fn (mut x Girlswithmuscle) init() ! {
+	x.on_request = fn [mut x] (url string, a RequestArgs) !&http.Response {
+		mut response := x.base_request(url, a)!
+
+		// `content.find(title, 0, 100) > 0`: all of it is in the first 100 bytes, but not at the start
+		content := response.content()!
+		start := content[..int_min(content.len, 100)].bytestr()
+		pos := start.index(anubis_title) or { 0 }
+		if pos > 0 {
+			x.log.info("Visit '${url}' in a browser and pass its extracted cookies to bypass the Anubis challenge")
+			return exception.challenge('Anubis challenge', response)
+		}
+
+		return response
+	}
 }
 
 fn (mut x Girlswithmuscle) login() ! {

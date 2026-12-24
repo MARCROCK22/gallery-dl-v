@@ -8,6 +8,7 @@
 module directlink
 
 import gallery_dl.extractor { Class, Site }
+import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.value { Value, new_dict, v }
 
@@ -33,14 +34,33 @@ mut:
 }
 
 fn (mut x Directlink) setup() ! {
-	x.data = new_dict()
-	for i, name in ['domain', 'path', 'query', 'fragment'] {
-		x.data.set(name, if x.has_group(i) { v(x.group(i)) } else { value.none_ })
-	}
+	x.data = groupdict(x.groups, x.matched)
 	x.set_category(x.cls.category, text.rsplit(x.group(0), '.', 2)#[-2..].join('.'))
 }
 
 fn (mut x Directlink) items() ! {
+	mut url := x.url
+
+	trfm := x.config('transform')
+	if trfm.truthy() {
+		pairs := if trfm.is_dict() {
+			trfm.keys().map(v([v(it), trfm.get(it)]))
+		} else {
+			trfm.iter()!
+		}
+		for pair in pairs {
+			regex := re.compile(pair.idx(0)!.str()) or { return value.new_error('error', err.msg()) }
+			sub := pair.idx(1)!.str()
+			regex.check_repl(sub) or { return value.new_error('error', err.msg()) }
+			url = regex.sub(sub, url)
+		}
+		if url != x.url {
+			if m := x.cls.match_(url) {
+				x.data = groupdict(m.groups(), [1, 2, 3, 4].map(m.has(it)))
+			}
+		}
+	}
+
 	data := x.data
 	for key, val in data.items() {
 		if val.truthy() {
@@ -54,11 +74,20 @@ fn (mut x Directlink) items() ! {
 	data.set('filename', filename)
 	data.set('extension', text.lower(ext))
 	data.set('_http_headers', value.dict({
-		'Referer': value.bytes(latin1(x.url))
+		'Referer': value.bytes(latin1(url))
 	}))
 
 	x.yield_directory(data)!
-	x.yield_url(x.url, data)!
+	x.yield_url(url, data)!
+}
+
+// groupdict has the groups of the pattern, None for those that did not take part.
+fn groupdict(groups []string, matched []bool) Value {
+	data := new_dict()
+	for i, name in ['domain', 'path', 'query', 'fragment'] {
+		data.set(name, if matched[i] { v(groups[i]) } else { value.none_ })
+	}
+	return data
 }
 
 // latin1 is `s.encode("latin-1", "ignore")`.

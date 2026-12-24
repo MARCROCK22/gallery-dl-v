@@ -1,0 +1,123 @@
+[{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "clonr",
+ "class": "ClonrFolderExtractor",
+ "directory": ["{category}", "{name} ({id})"],
+ "filename": "{num:?/ />02}{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "id": "AbC", "name": "A folder", "source_url": "https://mega.example/folder/x", "state": "done", "total_files": 3, "zip_url": "https://clonr.co/api/zip/abc/a-folder.zip?s=1"}],
+  ["url", "https://clonr.co/api/download/abc/1?s=x", {"count": 3, "extension": "webm", "filename": "one.two", "id": "AbC", "name": "one.two.WEBM", "num": 1, "poster": null, "size": 10, "source_url": "https://mega.example/folder/x", "state": "done", "total_files": 3, "url": "https://clonr.co/api/download/abc/1?s=x", "width": 640, "zip_url": "https://clonr.co/api/zip/abc/a-folder.zip?s=1"}],
+  ["url", "https://clonr.co/api/download/abc/noext.m4a?s=x", {"count": 3, "extension": "m4a", "filename": "noext", "id": "AbC", "name": "noext", "num": 2, "poster": null, "size": 20, "source_url": "https://mega.example/folder/x", "state": "done", "total_files": 3, "url": "https://clonr.co/api/download/abc/noext.m4a?s=x", "width": 640, "zip_url": "https://clonr.co/api/zip/abc/a-folder.zip?s=1"}],
+  ["url", "https://clonr.co/api/download/abc/3", {"count": 3, "extension": "", "filename": "nothing", "id": "other", "name": "nothing", "num": 3, "poster": null, "size": 0, "source_url": "https://mega.example/folder/x", "state": "done", "total_files": 3, "url": "https://clonr.co/api/download/abc/3", "width": 640, "zip_url": "https://clonr.co/api/zip/abc/a-folder.zip?s=1"}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://clonr.co", "referer": "https://clonr.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://clonr.co/api/clone/AbC"}
+ ],
+ "root": "https://clonr.co",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "clonr",
+ "class": "ClonrFolderExtractor",
+ "directory": ["{category}", "{name} ({id})"],
+ "filename": "{num:?/ />02}{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "id": "AbC", "name": "A folder", "source_url": "https://mega.example/folder/x", "state": "done", "total_files": 3, "zip_url": "https://clonr.co/api/zip/abc/a-folder.zip?s=1"}],
+  ["url", "https://clonr.co/api/zip/abc/a-folder.zip?s=1", {"count": 3, "extension": "zip", "filename": "a-folder", "id": "AbC", "name": "A folder", "num": 0, "source_url": "https://mega.example/folder/x", "state": "done", "total_files": 3, "zip_url": "https://clonr.co/api/zip/abc/a-folder.zip?s=1"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://clonr.co", "referer": "https://clonr.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://clonr.co/api/clone/AbC"}
+ ],
+ "root": "https://clonr.co",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "clonr",
+ "class": "ClonrFolderExtractor",
+ "directory": ["{category}", "{name} ({id})"],
+ "filename": "{num:?/ />02}{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "id": "AbC", "name": "Empty"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://clonr.co", "referer": "https://clonr.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://clonr.co/api/clone/AbC"}
+ ],
+ "root": "https://clonr.co",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "clonr",
+ "class": "ClonrFolderExtractor",
+ "directory": ["{category}", "{name} ({id})"],
+ "error": ["KeyError", "'zip_url'"],
+ "filename": "{num:?/ />02}{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "id": "AbC", "name": "Empty"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://clonr.co", "referer": "https://clonr.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://clonr.co/api/clone/AbC"}
+ ],
+ "root": "https://clonr.co",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "clonr",
+ "class": "ClonrFolderExtractor",
+ "directory": ["{category}", "{name} ({id})"],
+ "error": ["KeyError", "'files'"],
+ "filename": "{num:?/ />02}{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://clonr.co", "referer": "https://clonr.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://clonr.co/api/clone/AbC"}
+ ],
+ "root": "https://clonr.co",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "clonr",
+ "class": "ClonrFolderExtractor",
+ "directory": ["{category}", "{name} ({id})"],
+ "error": ["HttpError", "'404 Not Found' for 'https://clonr.co/api/clone/AbC'"],
+ "filename": "{num:?/ />02}{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://clonr.co", "referer": "https://clonr.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://clonr.co/api/clone/AbC"}
+ ],
+ "root": "https://clonr.co",
+ "status": 4,
+ "subcategory": "folder"
+}]

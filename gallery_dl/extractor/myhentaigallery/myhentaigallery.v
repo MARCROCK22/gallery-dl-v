@@ -52,7 +52,7 @@ mut:
 
 fn (mut x MyhentaigalleryGallery) setup() ! {
 	x.gallery_id = x.group(0)
-	x.page_url = '${x.root}/g/${x.gallery_id}'
+	x.page_url = '${x.root}/a/${x.gallery_id}'
 }
 
 fn (mut x MyhentaigalleryGallery) init() ! {
@@ -78,16 +78,16 @@ fn (mut x MyhentaigalleryGallery) metadata(page string) !Value {
 	data := new_dict()
 	data.set('title', text.unescape(title))
 	data.set('gallery_id', text.parse_int(x.gallery_id))
-	data.set('tags', text.split_html(extr.get('        Categories:', '</div>')))
-	data.set('artist', text.split_html(extr.get('        Artists:', '</div>')))
-	data.set('group', text.split_html(extr.get('        Groups:', '</div>')))
-	data.set('parodies', text.split_html(extr.get('        Parodies:', '</div>')))
+	data.set('tags', text.split_html(extr.get('>Categories:', '</div>')))
+	data.set('artist', text.split_html(extr.get('>Artists:', '</div>')))
+	data.set('group', text.split_html(extr.get('>Groups:', '</div>')))
+	data.set('parodies', text.split_html(extr.get('>Parodies:', '</div>')))
 	return data
 }
 
 fn (mut x MyhentaigalleryGallery) images(page string, emit Emit) ! {
 	for thumb in text.extract_iter(page, 'class="comic-thumb"', '</div>') {
-		url := text.unescape(text.extr(thumb, 'src="', '"'))
+		url := text.unescape(text.rextr(thumb, 'src="', '"'))
 		emit(extractor.image(url.replace('/thumbnail/', '/original/')))!
 	}
 }
@@ -108,12 +108,12 @@ fn (mut x MyhentaigalleryTag) items() ! {
 
 fn (mut x MyhentaigalleryTag) galleries(emit Emit) ! {
 	root := x.root
-	mut url := root + x.group(0)
+	mut url := '${root}/a/${x.group(0)}'
 
 	for {
 		page := x.request(url)!.text()
 
-		for inner in text.extract_iter(page, '<div class="comic-inner">', '<div') {
+		for inner in text.extract_iter(page, '<div class="comic-inner">', '</') {
 			emit(v(root + text.extr(inner, 'href="', '"')))!
 		}
 

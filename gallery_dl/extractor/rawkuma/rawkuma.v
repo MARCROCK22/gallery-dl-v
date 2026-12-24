@@ -7,6 +7,7 @@ module rawkuma
 
 import gallery_dl.dt
 import gallery_dl.extractor { Class, Site }
+import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.value { Emit, Value, v }
 
@@ -50,7 +51,7 @@ struct RawkumaChapter {
 }
 
 fn (mut x RawkumaChapter) setup() ! {
-	x.page_url = '${x.root}/${x.group(0)}/'
+	x.page_url = '${x.root}${x.group(0)}/'
 }
 
 fn (mut x RawkumaChapter) items() ! {
@@ -75,7 +76,7 @@ fn (mut x RawkumaChapter) metadata(page string) !Value {
 }
 
 fn (mut x RawkumaChapter) images(page string, emit Emit) ! {
-	for url in text.extract_iter(page, "<img src='", "'") {
+	for url in re.re(r'<img src=["\x27]([^"\x27]+)').findall(page) {
 		emit(extractor.image(url))!
 	}
 }

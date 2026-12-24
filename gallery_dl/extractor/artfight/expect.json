@@ -1,0 +1,351 @@
+[{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightUserExtractor",
+ "directory": ["{category}", "{artist}", "{type!c}s"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://artfight.net/~some%20%C3%B6ne/characters", {"_extractor": "ArtfightCharactersExtractor"}],
+  ["queue", "https://artfight.net/~some%20%C3%B6ne/attacks", {"_extractor": "ArtfightAttacksExtractor"}],
+  ["queue", "https://artfight.net/~some%20%C3%B6ne/defenses", {"_extractor": "ArtfightDefensesExtractor"}]
+ ],
+ "order": [0, 0, 0],
+ "requests": [],
+ "root": "https://artfight.net",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightUserExtractor",
+ "directory": ["{category}", "{artist}", "{type!c}s"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://artfight.net/~some/attacks", {"_extractor": "ArtfightAttacksExtractor"}]
+ ],
+ "order": [0],
+ "requests": [],
+ "root": "https://artfight.net",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "c{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightCharactersExtractor",
+ "directory": ["{category}", "{username}", "Characters"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {"username": "some öne"},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": "Some One", "count": 1, "date": {"$date": "2025-06-02T00:45:02"}, "description": "Ünï <i>x</i>", "id": "1", "page_url": "https://artfight.net/character/1.a", "tags": ["alien", "star & sky"], "title": "Enmity", "type": "character"}],
+  ["url", "https://images.artfight.net/character/1_0.png?t=2", {"artist": "Some One", "count": 1, "date": {"$date": "2025-06-02T00:45:02"}, "description": "Ünï <i>x</i>", "extension": "png", "filename": "1_0", "id": "1", "num": 1, "page_url": "https://artfight.net/character/1.a", "tags": ["alien", "star & sky"], "title": "Enmity", "type": "character"}],
+  ["directory", {"artist": "Some One", "count": 3, "date": {"$date": "2025-06-02T00:45:02"}, "description": "Ünï <i>x</i>", "id": "2", "page_url": "https://artfight.net/character/2.b", "tags": ["alien", "star & sky"], "title": "Enmity", "type": "character"}],
+  ["url", "https://images.artfight.net/character/2_0.png?t=2", {"artist": "Some One", "count": 3, "date": {"$date": "2025-06-02T00:45:02"}, "description": "Ünï <i>x</i>", "extension": "png", "filename": "2_0", "id": "2", "num": 1, "page_url": "https://artfight.net/character/2.b", "tags": ["alien", "star & sky"], "title": "Enmity", "type": "character"}],
+  ["url", "https://images.artfight.net/character/2_1.png?t=2", {"artist": "Some One", "count": 3, "date": {"$date": "2025-06-02T00:45:02"}, "description": "Ünï <i>x</i>", "extension": "png", "filename": "2_1", "id": "2", "num": 2, "page_url": "https://artfight.net/character/2.b", "tags": ["alien", "star & sky"], "title": "Enmity", "type": "character"}],
+  ["url", "https://images.artfight.net/character/2_2.png?t=2", {"artist": "Some One", "count": 3, "date": {"$date": "2025-06-02T00:45:02"}, "description": "Ünï <i>x</i>", "extension": "png", "filename": "2_2", "id": "2", "num": 3, "page_url": "https://artfight.net/character/2.b", "tags": ["alien", "star & sky"], "title": "Enmity", "type": "character"}],
+  ["directory", {"artist": "", "count": 0, "date": {"$date": null}, "description": "", "id": "3", "page_url": "https://artfight.net/character/3.c", "tags": [], "title": "", "type": "character"}]
+ ],
+ "order": [2, 2, 3, 3, 3, 3, 5],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/~some%20%C3%B6ne/characters?page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://artfight.net/character/1.a"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://artfight.net/character/2.b"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://artfight.net/~some?page=2&x=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://artfight.net/character/3.c"}
+ ],
+ "root": "https://artfight.net",
+ "status": 0,
+ "subcategory": "characters"
+},
+{
+ "archive": "a{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightAttacksExtractor",
+ "directory": ["{category}", "{username}", "Attacks"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {"username": "some öne"},
+ "log": [
+  ["warning", "artfight", "Failed to process 'https://artfight.net/attack/12.b' (HttpError: '404 Not Found' for 'https://artfight.net/attack/12.b')"],
+  ["warning", "artfight", "Failed to process '/attack/13.c' (HttpError: MissingSchema: Invalid URL '/attack/13.c': No scheme supplied. Perhaps you meant https:///attack/13.c?)"]
+ ],
+ "messages": [
+  ["directory", {"artist": "some & one", "count": 1, "date": {"$date": "2022-07-01T20:04:02"}, "description": "<p>Some <b>text</b></p>", "from": "some one", "id": "11", "page_url": "https://artfight.net/attack/11.a", "team": "Wither", "title": "First \"attack\" by me", "to": "Other", "type": "attack"}],
+  ["url", "https://images.artfight.net/attack/11.jpeg?t=1", {"artist": "some & one", "count": 1, "date": {"$date": "2022-07-01T20:04:02"}, "description": "<p>Some <b>text</b></p>", "extension": "jpeg", "filename": "11", "from": "some one", "id": "11", "num": 1, "page_url": "https://artfight.net/attack/11.a", "team": "Wither", "title": "First \"attack\" by me", "to": "Other", "type": "attack"}],
+  ["directory", {"artist": "some & one", "count": 0, "date": {"$date": "2022-07-01T20:04:02"}, "description": "<p>Some <b>text</b></p>", "from": "some one", "id": "14", "page_url": "https://artfight.net/attack/14.d", "team": "Wither", "title": "First \"attack\" by me", "to": "Other", "type": "attack"}]
+ ],
+ "order": [2, 2, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/~some%20%C3%B6ne/attacks?page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://artfight.net/attack/11.a"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://artfight.net/attack/12.b"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://artfight.net/attack/14.d"}
+ ],
+ "root": "https://artfight.net",
+ "status": 4,
+ "subcategory": "attacks"
+},
+{
+ "archive": "d{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightDefensesExtractor",
+ "directory": ["{category}", "{username}Defenses"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {"username": "some öne"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/~some%20%C3%B6ne/defenses?page=1"}
+ ],
+ "root": "https://artfight.net",
+ "status": 0,
+ "subcategory": "defenses"
+},
+{
+ "archive": "a{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightAttacksExtractor",
+ "directory": ["{category}", "{username}", "Attacks"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {"username": "some öne"},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": "some & one", "count": 1, "date": {"$date": "2022-07-01T20:04:02"}, "description": "<p>Some <b>text</b></p>", "from": "some one", "id": "23", "page_url": "https://artfight.net/attack/23.x", "team": "Wither", "title": "First \"attack\" by me", "to": "Other", "type": "attack"}],
+  ["url", "https://images.artfight.net/attack/23.jpeg?t=1", {"artist": "some & one", "count": 1, "date": {"$date": "2022-07-01T20:04:02"}, "description": "<p>Some <b>text</b></p>", "extension": "jpeg", "filename": "23", "from": "some one", "id": "23", "num": 1, "page_url": "https://artfight.net/attack/23.x", "team": "Wither", "title": "First \"attack\" by me", "to": "Other", "type": "attack"}],
+  ["directory", {"artist": "some & one", "count": 1, "date": {"$date": "2022-07-01T20:04:02"}, "description": "<p>Some <b>text</b></p>", "from": "some one", "id": "24", "page_url": "https://artfight.net/attack/24.x", "team": "Wither", "title": "First \"attack\" by me", "to": "Other", "type": "attack"}],
+  ["url", "https://images.artfight.net/attack/24.jpeg?t=1", {"artist": "some & one", "count": 1, "date": {"$date": "2022-07-01T20:04:02"}, "description": "<p>Some <b>text</b></p>", "extension": "jpeg", "filename": "24", "from": "some one", "id": "24", "num": 1, "page_url": "https://artfight.net/attack/24.x", "team": "Wither", "title": "First \"attack\" by me", "to": "Other", "type": "attack"}]
+ ],
+ "order": [2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/~some%20%C3%B6ne/attacks?page=3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://artfight.net/attack/23.x"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://artfight.net/attack/24.x"}
+ ],
+ "root": "https://artfight.net",
+ "skipped": {"posts": 62},
+ "status": 0,
+ "subcategory": "attacks"
+},
+{
+ "archive": "c{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightCharactersExtractor",
+ "directory": ["{category}", "{username}", "Characters"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {"username": "some öne"},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": "Some One", "count": 1, "date": {"$date": "2025-06-02T00:45:02"}, "description": "Ünï <i>x</i>", "id": "34", "page_url": "https://artfight.net/character/34.x", "tags": ["alien", "star & sky"], "title": "Enmity", "type": "character"}],
+  ["url", "https://images.artfight.net/character/34_0.png?t=2", {"artist": "Some One", "count": 1, "date": {"$date": "2025-06-02T00:45:02"}, "description": "Ünï <i>x</i>", "extension": "png", "filename": "34_0", "id": "34", "num": 1, "page_url": "https://artfight.net/character/34.x", "tags": ["alien", "star & sky"], "title": "Enmity", "type": "character"}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/~some%20%C3%B6ne/characters?page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://artfight.net/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://artfight.net/character/34.x"}
+ ],
+ "root": "https://artfight.net",
+ "skipped": {"posts": 3},
+ "status": 0,
+ "subcategory": "characters"
+},
+{
+ "archive": "c{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightCharactersExtractor",
+ "directory": ["{category}", "{username}", "Characters"],
+ "error": ["HttpError", "'403 Forbidden' for 'https://artfight.net/~some%20%C3%B6ne/characters?page=1'"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {"username": "some öne"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/~some%20%C3%B6ne/characters?page=1"}
+ ],
+ "root": "https://artfight.net",
+ "status": 4,
+ "subcategory": "characters"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightPostExtractor",
+ "directory": ["{category}", "{artist}", "{type!c}s"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {"username": ""},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": "some & one", "count": 1, "date": {"$date": "2022-07-01T20:04:02"}, "description": "<p>Some <b>text</b></p>", "from": "some one", "id": "12345", "page_url": "https://artfight.net/attack/12345.some-slug", "team": "Wither", "title": "First \"attack\" by me", "to": "Other", "type": "attack"}],
+  ["url", "https://images.artfight.net/attack/1.jpeg?t=1", {"artist": "some & one", "count": 1, "date": {"$date": "2022-07-01T20:04:02"}, "description": "<p>Some <b>text</b></p>", "extension": "jpeg", "filename": "1", "from": "some one", "id": "12345", "num": 1, "page_url": "https://artfight.net/attack/12345.some-slug", "team": "Wither", "title": "First \"attack\" by me", "to": "Other", "type": "attack"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/attack/12345.some-slug"}
+ ],
+ "root": "https://artfight.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightPostExtractor",
+ "directory": ["{category}", "{artist}", "{type!c}s"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {"username": ""},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": "some & one", "count": 1, "date": {"$date": "2022-07-01T20:04:02"}, "description": "", "from": "some one", "id": "1234", "page_url": "https://artfight.net/attack/12345", "team": "Wither", "title": "First \"attack\" by me", "to": "Other", "type": "attack"}],
+  ["url", "https://images.artfight.net/attack/1.jpeg?t=1", {"artist": "some & one", "count": 1, "date": {"$date": "2022-07-01T20:04:02"}, "description": "", "extension": "jpeg", "filename": "1", "from": "some one", "id": "1234", "num": 1, "page_url": "https://artfight.net/attack/12345", "team": "Wither", "title": "First \"attack\" by me", "to": "Other", "type": "attack"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/attack/12345"}
+ ],
+ "root": "https://artfight.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightPostExtractor",
+ "directory": ["{category}", "{artist}", "{type!c}s"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {"username": ""},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": "some & one", "count": 1, "date": {"$date": "2022-07-01T20:04:02"}, "description": "</div>", "from": "some one", "id": "12346.a", "page_url": "https://artfight.net/attack/12346.a.b", "team": "Wither", "title": "First \"attack\" by me", "to": "Other", "type": "attack"}],
+  ["url", "https://images.artfight.net/attack/1.jpeg?t=1", {"artist": "some & one", "count": 1, "date": {"$date": "2022-07-01T20:04:02"}, "description": "</div>", "extension": "jpeg", "filename": "1", "from": "some one", "id": "12346.a", "num": 1, "page_url": "https://artfight.net/attack/12346.a.b", "team": "Wither", "title": "First \"attack\" by me", "to": "Other", "type": "attack"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/attack/12346.a.b"}
+ ],
+ "root": "https://artfight.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightPostExtractor",
+ "directory": ["{category}", "{artist}", "{type!c}s"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {"username": ""},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": "Some One", "count": 2, "date": {"$date": "2025-06-02T00:45:02"}, "description": "89 abc</p>", "id": "12347", "page_url": "https://artfight.net/character/12347.x", "tags": ["alien", "star & sky"], "title": "Enmity", "type": "character"}],
+  ["url", "https://images.artfight.net/character/1_0.png?t=2", {"artist": "Some One", "count": 2, "date": {"$date": "2025-06-02T00:45:02"}, "description": "89 abc</p>", "extension": "png", "filename": "1_0", "id": "12347", "num": 1, "page_url": "https://artfight.net/character/12347.x", "tags": ["alien", "star & sky"], "title": "Enmity", "type": "character"}],
+  ["url", "https://images.artfight.net/character/1_1.png?t=2", {"artist": "Some One", "count": 2, "date": {"$date": "2025-06-02T00:45:02"}, "description": "89 abc</p>", "extension": "png", "filename": "1_1", "id": "12347", "num": 2, "page_url": "https://artfight.net/character/12347.x", "tags": ["alien", "star & sky"], "title": "Enmity", "type": "character"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/character/12347.x"}
+ ],
+ "root": "https://artfight.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightPostExtractor",
+ "directory": ["{category}", "{artist}", "{type!c}s"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {"username": ""},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": "Some One", "count": 1, "date": {"$date": "2025-06-02T00:45:02"}, "description": "äöü 0123456789 ab", "id": "12348", "page_url": "https://artfight.net/character/12348.x", "tags": ["alien", "star & sky"], "title": "Enmity", "type": "character"}],
+  ["url", "https://images.artfight.net/character/1_0.png?t=2", {"artist": "Some One", "count": 1, "date": {"$date": "2025-06-02T00:45:02"}, "description": "äöü 0123456789 ab", "extension": "png", "filename": "1_0", "id": "12348", "num": 1, "page_url": "https://artfight.net/character/12348.x", "tags": ["alien", "star & sky"], "title": "Enmity", "type": "character"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/character/12348.x"}
+ ],
+ "root": "https://artfight.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightPostExtractor",
+ "directory": ["{category}", "{artist}", "{type!c}s"],
+ "filename": "{id}_{num}_{title}.{extension}",
+ "kwdict": {"username": ""},
+ "log": [
+  ["warning", "artfight", "Failed to process 'https://artfight.net/character/12349.x' (HttpError: '404 Not Found' for 'https://artfight.net/character/12349.x')"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/character/12349.x"}
+ ],
+ "root": "https://artfight.net",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "art_assets/{filename}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightAssetsExtractor",
+ "directory": ["{category}", "Art Assets"],
+ "filename": "{num:>03}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "date": {"$date": "2025-06-30T07:00:00"}, "id": 0, "page_url": "https://artfight.net/info/art-assets", "title": "Art & Assets"}],
+  ["url", "https://images.artfight.net/a/logo.png", {"count": 2, "date": {"$date": "2025-06-30T07:00:00"}, "extension": "png", "file": "https://images.artfight.net/a/logo.png", "filename": "logo", "id": 0, "num": 1, "page_url": "https://artfight.net/info/art-assets", "title": "Art & Assets"}],
+  ["url", "https://images.artfight.net/a/2.svg?1", {"count": 2, "date": {"$date": "2025-06-30T07:00:00"}, "extension": "svg", "file": "https://images.artfight.net/a/2.svg?1", "filename": "2", "id": 0, "num": 2, "page_url": "https://artfight.net/info/art-assets", "title": "Art & Assets"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/info/art-assets"}
+ ],
+ "root": "https://artfight.net",
+ "status": 0,
+ "subcategory": "assets"
+},
+{
+ "archive": "art_assets/{filename}",
+ "basecategory": "",
+ "category": "artfight",
+ "class": "ArtfightAssetsExtractor",
+ "directory": ["{category}", "Art Assets"],
+ "filename": "{num:>03}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "date": {"$date": null}, "id": 0, "page_url": "https://artfight.net/info/art-assets", "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://artfight.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://artfight.net/info/art-assets"}
+ ],
+ "root": "https://artfight.net",
+ "status": 0,
+ "subcategory": "assets"
+}]

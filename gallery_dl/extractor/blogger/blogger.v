@@ -9,6 +9,7 @@ module blogger
 
 import gallery_dl.dt
 import gallery_dl.extractor { Class, Instance, Site }
+import gallery_dl.random
 import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.util
@@ -114,7 +115,7 @@ fn (mut x Blogger) init() ! {
 	x.videos = x.config('videos', v(true)).truthy()
 }
 
-const video_pattern = r"src=[" + '"' + r"'](https?://www\.blogger\.com/video\.g\?token=[^" + '"' + r"']+)"
+const video_pattern = r"src=[" + '"' + r"']https?://www\.blogger\.com/video\.g\?token=([^" + '"' + r"']+)"
 const image_pattern = r'src="(https?://(?:blogger\.googleusercontent\.com/img|lh\d+(?:-\w+)?\.googleusercontent\.com|\d+\.bp\.blogspot\.com)/[^"]+)'
 
 // blog_items is BloggerExtractor.items().
@@ -178,20 +179,51 @@ fn (mut x Blogger) extract_videos(mut files []string, post Value) ! {
 	data := x.request_json(url, params: v(params))!
 	html := data.at('entry', 'content', r'$t')!.str()
 
-	for video_url in re.re(video_pattern).findall(html) {
-		page := x.request(video_url)!.text()
-		video_config := util.json_loads(text.extr(page, 'var VIDEO_CONFIG =', '\n'))!
-		files << best_stream(video_config.at('streams')!)!.at('play_url')!.str()
+	video_params := {
+		'rpcids':      'WcwnYd'
+		'source-path': '/video.g'
+		// randint(1_000_000_000_000_000_000, 9_999_999_999_999_999_999)
+		'f.sid':       (u64(1_000_000_000_000_000_000) +
+			u64(random.randint(0, 8_999_999_999_999_999_999))).str()
+		'bl':          'boq_bloggeruiserver_20260428.03_p0'
+		'hl':          'en-US'
+		'rt':          'c'
+	}
+
+	for token in re.re(video_pattern).findall(html) {
+		files << x.extract_video(token, v(video_params)) or {
+			x.log.traceback(err)
+			x.log.warning("${post.at('id')!}: Failed to extract video '${token}'")
+			continue
+		}
 	}
 }
 
-fn best_stream(streams Value) !Value {
-	mut best := streams.idx(0) or {
+fn (mut x Blogger) extract_video(token string, params Value) !string {
+	url := 'https://www.blogger.com/_/BloggerVideoPlayerUi/data/batchexecute'
+	page := x.request(url,
+		method: 'POST'
+		params: params
+		data:   v({
+			'f.req': '[[["WcwnYd","[\\"${token}\\",\\"\\",0]",null,"generic"]]]'
+		})
+	)!.text()
+	data := util.json_loads('[[' + text.extr(page, '\n[[', ']]\n') + ']]')!
+	info := data.idx(0)!.idx(2)!
+	if !info.is_str() {
+		return value.new_error('TypeError',
+			'the JSON object must be str, bytes or bytearray, not ${info.type_name()}')
+	}
+	return best_format(util.json_loads(info.s)!.idx(2)!)!.idx(0)!.str()
+}
+
+fn best_format(formats Value) !Value {
+	mut best := formats.idx(0) or {
 		return value.new_error('ValueError', 'max() arg is an empty sequence')
 	}
-	for stream in streams.arr() {
-		if stream.at('format_id')!.compare(best.at('format_id')!)! > 0 {
-			best = stream
+	for format in formats.iter()! {
+		if format.idx(1)!.compare(best.idx(1)!)! > 0 {
+			best = format
 		}
 	}
 	return best

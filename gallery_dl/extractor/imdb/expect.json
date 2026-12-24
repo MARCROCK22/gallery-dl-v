@@ -1,0 +1,199 @@
+[{
+ "archive": "{name}.{id}",
+ "basecategory": "",
+ "category": "imdb",
+ "class": "ImdbNameImagesExtractor",
+ "directory": ["{category}", "{name}", "Photos"],
+ "filename": "{num:>03}{titles:J - /? //} ({id}).{extension}",
+ "kwdict": {"count": 3, "name": "Some One"},
+ "log": [],
+ "messages": [
+  ["directory", {"caption": {"plainText": "Some One in A Title (1999)"}, "countries": ["Nowhere"], "height": 20, "id": "rm1", "languages": ["Volapük"], "names": ["Some One", "Other"], "num": 1, "titles": ["A Title"], "type": "still_frame", "url": "https://m.media-amazon.example/images/M/MV5B1@._V1_.jpg", "width": 10}],
+  ["url", "https://m.media-amazon.example/images/M/MV5B1@._V1_.jpg", {"caption": {"plainText": "Some One in A Title (1999)"}, "countries": ["Nowhere"], "extension": "jpg", "filename": "MV5B1@._V1_", "height": 20, "id": "rm1", "languages": ["Volapük"], "names": ["Some One", "Other"], "num": 1, "titles": ["A Title"], "type": "still_frame", "url": "https://m.media-amazon.example/images/M/MV5B1@._V1_.jpg", "width": 10}],
+  ["directory", {"caption": {"plainText": "Some One in A Title (1999)"}, "countries": [], "height": 20, "id": "rm2", "languages": ["Volapük"], "names": [], "num": 2, "titles": [], "type": "still_frame", "url": "https://m.media-amazon.example/images/M/MV5B2@._V1_.jpg", "width": 10}],
+  ["url", "https://m.media-amazon.example/images/M/MV5B2@._V1_.jpg", {"caption": {"plainText": "Some One in A Title (1999)"}, "countries": [], "extension": "jpg", "filename": "MV5B2@._V1_", "height": 20, "id": "rm2", "languages": ["Volapük"], "names": [], "num": 2, "titles": [], "type": "still_frame", "url": "https://m.media-amazon.example/images/M/MV5B2@._V1_.jpg", "width": 10}],
+  ["directory", {"countries": [], "id": "rm3", "languages": [], "names": [], "num": 0, "titles": [], "url": "https://m.media-amazon.example/images/M/3.png"}],
+  ["url", "https://m.media-amazon.example/images/M/3.png", {"countries": [], "extension": "png", "filename": "3", "id": "rm3", "languages": [], "names": [], "num": 0, "titles": [], "url": "https://m.media-amazon.example/images/M/3.png"}]
+ ],
+ "order": [1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/graphql+json, application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.imdb.com", "referer": "https://www.imdb.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-imdb-client-name": "imdb-web-next-localized", "x-imdb-consent-info": "eyJwdXJwb3NlcyI6W10sInZlbmRvcnMiOltdLCJhZ2TaWduYWwiOiJBRFVMVCIsImlzR2RwciI6dHJ1ZX0", "x-imdb-user-country": "US", "x-imdb-user-language": "en-US"}, "method": "GET", "url": "https://api.graphql.imdb.com/?operationName=NameImages&variables=%7B%22after%22%3A%22%22%2C%22first%22%3A20%2C%22firstYes%22%3Atrue%2C%22id%22%3A%22nm012345%22%2C%22lastYes%22%3Afalse%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%224223ddf53fc6196821daf52d9ce5bb3080cae25db60f76bb8fd4ff7bd1ff94ce%22%2C%22version%22%3A1%7D%7D"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.graphql.imdb.com/?operationName=NameImages&variables=%7B%22after%22%3A%22cur%3D%3D%22%2C%22first%22%3A20%2C%22firstYes%22%3Atrue%2C%22id%22%3A%22nm012345%22%2C%22lastYes%22%3Afalse%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%224223ddf53fc6196821daf52d9ce5bb3080cae25db60f76bb8fd4ff7bd1ff94ce%22%2C%22version%22%3A1%7D%7D"}
+ ],
+ "root": "https://www.imdb.com",
+ "status": 0,
+ "subcategory": "name-images"
+},
+{
+ "archive": "{title}.{id}",
+ "basecategory": "",
+ "category": "imdb",
+ "class": "ImdbTitleImagesExtractor",
+ "directory": ["{category}", "{title}", "Photos"],
+ "filename": "{num:>03}{names:J - /? //} ({id}).{extension}",
+ "kwdict": {"count": 3, "status": "PUBLISHED", "title": "A Title", "year": 1999},
+ "log": [],
+ "messages": [
+  ["directory", {"caption": {"plainText": "Some One in A Title (1999)"}, "countries": ["Nowhere"], "height": 20, "id": "rm1", "languages": ["Volapük"], "names": ["Some One", "Other"], "num": 1, "titles": ["A Title"], "type": "still_frame", "url": "https://m.media-amazon.example/images/M/MV5B1@._V1_.jpg", "width": 10}],
+  ["url", "https://m.media-amazon.example/images/M/MV5B1@._V1_.jpg", {"caption": {"plainText": "Some One in A Title (1999)"}, "countries": ["Nowhere"], "extension": "jpg", "filename": "MV5B1@._V1_", "height": 20, "id": "rm1", "languages": ["Volapük"], "names": ["Some One", "Other"], "num": 1, "titles": ["A Title"], "type": "still_frame", "url": "https://m.media-amazon.example/images/M/MV5B1@._V1_.jpg", "width": 10}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/graphql+json, application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.imdb.com", "referer": "https://www.imdb.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-imdb-client-name": "imdb-web-next-localized", "x-imdb-consent-info": "eyJwdXJwb3NlcyI6W10sInZlbmRvcnMiOltdLCJhZ2TaWduYWwiOiJBRFVMVCIsImlzR2RwciI6dHJ1ZX0", "x-imdb-user-country": "US", "x-imdb-user-language": "en-US"}, "method": "GET", "url": "https://api.graphql.imdb.com/?operationName=TitleImages&variables=%7B%22after%22%3A%22%22%2C%22first%22%3A20%2C%22firstYes%22%3Atrue%2C%22id%22%3A%22tt012345%22%2C%22lastYes%22%3Afalse%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%221e5d5f0f8f7a27bad078b4eb915554a92f0123750f6e39abdd16ac981ef8a84c%22%2C%22version%22%3A1%7D%7D"}
+ ],
+ "root": "https://www.imdb.com",
+ "status": 0,
+ "subcategory": "title-images"
+},
+{
+ "archive": "{title}.{id}",
+ "basecategory": "",
+ "category": "imdb",
+ "class": "ImdbTitleImagesExtractor",
+ "directory": ["{category}", "{title}", "Photos"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{num:>03}{names:J - /? //} ({id}).{extension}",
+ "kwdict": {"title": "A Title"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/graphql+json, application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.imdb.com", "referer": "https://www.imdb.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-imdb-client-name": "imdb-web-next-localized", "x-imdb-consent-info": "eyJwdXJwb3NlcyI6W10sInZlbmRvcnMiOltdLCJhZ2TaWduYWwiOiJBRFVMVCIsImlzR2RwciI6dHJ1ZX0", "x-imdb-user-country": "US", "x-imdb-user-language": "en-US"}, "method": "GET", "url": "https://api.graphql.imdb.com/?operationName=TitleImages&variables=%7B%22after%22%3A%22%22%2C%22first%22%3A20%2C%22firstYes%22%3Atrue%2C%22id%22%3A%22tt012345%22%2C%22lastYes%22%3Afalse%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%221e5d5f0f8f7a27bad078b4eb915554a92f0123750f6e39abdd16ac981ef8a84c%22%2C%22version%22%3A1%7D%7D"}
+ ],
+ "root": "https://www.imdb.com",
+ "status": 0,
+ "subcategory": "title-images"
+},
+{
+ "archive": "{title}.{id}",
+ "basecategory": "",
+ "category": "imdb",
+ "class": "ImdbTitleImagesExtractor",
+ "directory": ["{category}", "{title}", "Photos"],
+ "error": ["KeyError", "'publicationStatus'"],
+ "filename": "{num:>03}{names:J - /? //} ({id}).{extension}",
+ "kwdict": {"title": "A Title", "year": 1999},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/graphql+json, application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.imdb.com", "referer": "https://www.imdb.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-imdb-client-name": "imdb-web-next-localized", "x-imdb-consent-info": "eyJwdXJwb3NlcyI6W10sInZlbmRvcnMiOltdLCJhZ2TaWduYWwiOiJBRFVMVCIsImlzR2RwciI6dHJ1ZX0", "x-imdb-user-country": "US", "x-imdb-user-language": "en-US"}, "method": "GET", "url": "https://api.graphql.imdb.com/?operationName=TitleImages&variables=%7B%22after%22%3A%22%22%2C%22first%22%3A20%2C%22firstYes%22%3Atrue%2C%22id%22%3A%22tt012345%22%2C%22lastYes%22%3Afalse%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%221e5d5f0f8f7a27bad078b4eb915554a92f0123750f6e39abdd16ac981ef8a84c%22%2C%22version%22%3A1%7D%7D"}
+ ],
+ "root": "https://www.imdb.com",
+ "status": 0,
+ "subcategory": "title-images"
+},
+{
+ "archive": "{title}.{id}",
+ "basecategory": "",
+ "category": "imdb",
+ "class": "ImdbTitleImagesExtractor",
+ "directory": ["{category}", "{title}", "Photos"],
+ "error": ["KeyError", "'total'"],
+ "filename": "{num:>03}{names:J - /? //} ({id}).{extension}",
+ "kwdict": {"status": "PUBLISHED", "title": "A Title", "year": 1999},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/graphql+json, application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.imdb.com", "referer": "https://www.imdb.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-imdb-client-name": "imdb-web-next-localized", "x-imdb-consent-info": "eyJwdXJwb3NlcyI6W10sInZlbmRvcnMiOltdLCJhZ2TaWduYWwiOiJBRFVMVCIsImlzR2RwciI6dHJ1ZX0", "x-imdb-user-country": "US", "x-imdb-user-language": "en-US"}, "method": "GET", "url": "https://api.graphql.imdb.com/?operationName=TitleImages&variables=%7B%22after%22%3A%22%22%2C%22first%22%3A20%2C%22firstYes%22%3Atrue%2C%22id%22%3A%22tt012345%22%2C%22lastYes%22%3Afalse%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%221e5d5f0f8f7a27bad078b4eb915554a92f0123750f6e39abdd16ac981ef8a84c%22%2C%22version%22%3A1%7D%7D"}
+ ],
+ "root": "https://www.imdb.com",
+ "status": 0,
+ "subcategory": "title-images"
+},
+{
+ "archive": "{title}.{id}",
+ "basecategory": "",
+ "category": "imdb",
+ "class": "ImdbTitleImagesExtractor",
+ "directory": ["{category}", "{title}", "Photos"],
+ "error": ["KeyError", "'url'"],
+ "filename": "{num:>03}{names:J - /? //} ({id}).{extension}",
+ "kwdict": {"count": 3, "status": "PUBLISHED", "title": "A Title", "year": 1999},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/graphql+json, application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.imdb.com", "referer": "https://www.imdb.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-imdb-client-name": "imdb-web-next-localized", "x-imdb-consent-info": "eyJwdXJwb3NlcyI6W10sInZlbmRvcnMiOltdLCJhZ2TaWduYWwiOiJBRFVMVCIsImlzR2RwciI6dHJ1ZX0", "x-imdb-user-country": "US", "x-imdb-user-language": "en-US"}, "method": "GET", "url": "https://api.graphql.imdb.com/?operationName=TitleImages&variables=%7B%22after%22%3A%22%22%2C%22first%22%3A20%2C%22firstYes%22%3Atrue%2C%22id%22%3A%22tt012345%22%2C%22lastYes%22%3Afalse%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%221e5d5f0f8f7a27bad078b4eb915554a92f0123750f6e39abdd16ac981ef8a84c%22%2C%22version%22%3A1%7D%7D"}
+ ],
+ "root": "https://www.imdb.com",
+ "status": 0,
+ "subcategory": "title-images"
+},
+{
+ "archive": "{name}.{id}",
+ "basecategory": "",
+ "category": "imdb",
+ "class": "ImdbNameImagesExtractor",
+ "directory": ["{category}", "{name}", "Photos"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{num:>03}{titles:J - /? //} ({id}).{extension}",
+ "kwdict": {"count": 3, "name": "Some One"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/graphql+json, application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.imdb.com", "referer": "https://www.imdb.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-imdb-client-name": "imdb-web-next-localized", "x-imdb-consent-info": "eyJwdXJwb3NlcyI6W10sInZlbmRvcnMiOltdLCJhZ2TaWduYWwiOiJBRFVMVCIsImlzR2RwciI6dHJ1ZX0", "x-imdb-user-country": "US", "x-imdb-user-language": "en-US"}, "method": "GET", "url": "https://api.graphql.imdb.com/?operationName=NameImages&variables=%7B%22after%22%3A%22%22%2C%22first%22%3A20%2C%22firstYes%22%3Atrue%2C%22id%22%3A%22nm012345%22%2C%22lastYes%22%3Afalse%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%224223ddf53fc6196821daf52d9ce5bb3080cae25db60f76bb8fd4ff7bd1ff94ce%22%2C%22version%22%3A1%7D%7D"}
+ ],
+ "root": "https://www.imdb.com",
+ "status": 0,
+ "subcategory": "name-images"
+},
+{
+ "archive": "{name}.{id}",
+ "basecategory": "",
+ "category": "imdb",
+ "class": "ImdbNameImagesExtractor",
+ "directory": ["{category}", "{name}", "Photos"],
+ "error": ["KeyError", "'popitem(): dictionary is empty'"],
+ "filename": "{num:>03}{titles:J - /? //} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/graphql+json, application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.imdb.com", "referer": "https://www.imdb.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-imdb-client-name": "imdb-web-next-localized", "x-imdb-consent-info": "eyJwdXJwb3NlcyI6W10sInZlbmRvcnMiOltdLCJhZ2TaWduYWwiOiJBRFVMVCIsImlzR2RwciI6dHJ1ZX0", "x-imdb-user-country": "US", "x-imdb-user-language": "en-US"}, "method": "GET", "url": "https://api.graphql.imdb.com/?operationName=NameImages&variables=%7B%22after%22%3A%22%22%2C%22first%22%3A20%2C%22firstYes%22%3Atrue%2C%22id%22%3A%22nm012345%22%2C%22lastYes%22%3Afalse%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%224223ddf53fc6196821daf52d9ce5bb3080cae25db60f76bb8fd4ff7bd1ff94ce%22%2C%22version%22%3A1%7D%7D"}
+ ],
+ "root": "https://www.imdb.com",
+ "status": 0,
+ "subcategory": "name-images"
+},
+{
+ "archive": "{name}.{id}",
+ "basecategory": "",
+ "category": "imdb",
+ "class": "ImdbNameImagesExtractor",
+ "directory": ["{category}", "{name}", "Photos"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'popitem'"],
+ "filename": "{num:>03}{titles:J - /? //} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/graphql+json, application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.imdb.com", "referer": "https://www.imdb.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-imdb-client-name": "imdb-web-next-localized", "x-imdb-consent-info": "eyJwdXJwb3NlcyI6W10sInZlbmRvcnMiOltdLCJhZ2TaWduYWwiOiJBRFVMVCIsImlzR2RwciI6dHJ1ZX0", "x-imdb-user-country": "US", "x-imdb-user-language": "en-US"}, "method": "GET", "url": "https://api.graphql.imdb.com/?operationName=NameImages&variables=%7B%22after%22%3A%22%22%2C%22first%22%3A20%2C%22firstYes%22%3Atrue%2C%22id%22%3A%22nm012345%22%2C%22lastYes%22%3Afalse%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%224223ddf53fc6196821daf52d9ce5bb3080cae25db60f76bb8fd4ff7bd1ff94ce%22%2C%22version%22%3A1%7D%7D"}
+ ],
+ "root": "https://www.imdb.com",
+ "status": 0,
+ "subcategory": "name-images"
+},
+{
+ "archive": "{name}.{id}",
+ "basecategory": "",
+ "category": "imdb",
+ "class": "ImdbNameImagesExtractor",
+ "directory": ["{category}", "{name}", "Photos"],
+ "error": ["KeyError", "'data'"],
+ "filename": "{num:>03}{titles:J - /? //} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/graphql+json, application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.imdb.com", "referer": "https://www.imdb.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-imdb-client-name": "imdb-web-next-localized", "x-imdb-consent-info": "eyJwdXJwb3NlcyI6W10sInZlbmRvcnMiOltdLCJhZ2TaWduYWwiOiJBRFVMVCIsImlzR2RwciI6dHJ1ZX0", "x-imdb-user-country": "US", "x-imdb-user-language": "en-US"}, "method": "GET", "url": "https://api.graphql.imdb.com/?operationName=NameImages&variables=%7B%22after%22%3A%22%22%2C%22first%22%3A20%2C%22firstYes%22%3Atrue%2C%22id%22%3A%22nm012345%22%2C%22lastYes%22%3Afalse%7D&extensions=%7B%22persistedQuery%22%3A%7B%22sha256Hash%22%3A%224223ddf53fc6196821daf52d9ce5bb3080cae25db60f76bb8fd4ff7bd1ff94ce%22%2C%22version%22%3A1%7D%7D"}
+ ],
+ "root": "https://www.imdb.com",
+ "status": 0,
+ "subcategory": "name-images"
+}]

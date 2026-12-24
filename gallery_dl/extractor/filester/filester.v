@@ -8,10 +8,11 @@
 module filester
 
 import gallery_dl.dt
+import gallery_dl.exception
 import gallery_dl.extractor { Class, Site }
-import gallery_dl.random
 import gallery_dl.text
-import gallery_dl.value { new_dict, v }
+import gallery_dl.util
+import gallery_dl.value { Value, new_dict, v }
 
 const base_pattern = r'(?:https?://)?(?:www\.)?filester\.(?:me|s[hi]|gg)'
 
@@ -48,19 +49,55 @@ pub const classes = [
 	},
 ]
 
+// Filester is the base of the filester extractors.
 struct Filester {
 	extractor.Extractor
 }
 
+fn (mut x Filester) init() ! {
+	domain := x.config('domain')
+	if domain.truthy() {
+		x.root = if domain == v('auto') {
+			text.root_from_url(x.url)
+		} else {
+			text.ensure_http_scheme(domain.str())
+		}
+	}
+}
+
 fn (mut x Filester) download_url(slug string) !string {
-	url := x.root + '/api/public/download'
+	url := x.root + '/v2/api/public/download'
 	data := x.request_json(url,
 		method: 'POST'
 		json:   v({
 			'file_slug': slug
 		})
 	)!
-	return 'https://cache${random.choice([1, 6])}.filester.me${data.at('download_url')!}?download=true'
+	server, file, token := data.at('server')!, data.at('file')!, data.at('token')!
+	return '${server}/v2/${file}?token=${token}&download=true'
+}
+
+// password_required tells whether a page is the form for a password.
+fn password_required(page string) bool {
+	return value.slice(page, 0, 100).contains('<title>Password Required</title>')
+}
+
+fn (mut x Filester) submit_password(page string, password Value) ! {
+	mut extr := text.extract_from(page)
+	path := text.unescape(extr.get('action="', '"'))
+	nonce := text.unescape(extr.get('="nonce" value="', '"'))
+	payload := '${password}|${i64(dt.time() * 1000)}|${nonce}'
+
+	body := v({
+		'nonce':    nonce
+		'password': util.b64rencode(payload.bytes())
+	})
+
+	response := x.request(x.root + path, method: 'POST', data: body, allow_redirects: false)!
+	if response.status != 303 {
+		msg := text.extr(response.text(), 'class="error">', '<')
+		return exception.authorization("'${text.unescape(msg)}'")
+	}
 }
 
 struct FilesterFile {
@@ -70,9 +107,22 @@ struct FilesterFile {
 fn (mut x FilesterFile) items() ! {
 	file_slug := x.group(0)
 
-	page := x.request('${x.root}/d/${file_slug}')!.text()
-	mut extr := text.extract_from(page)
+	url := '${x.root}/d/${file_slug}'
+	mut page := x.request(url)!.text()
 
+	if password_required(page) {
+		password := x.config('password')
+		if !password.truthy() {
+			return exception.auth_required(['password'],
+				resource: 'file'
+				message:  text.unescape(text.extr(page, '<p>', '<'))
+			)
+		}
+		x.submit_password(page, password)!
+		page = x.request(url)!.text()
+	}
+
+	mut extr := text.extract_from(page)
 	name := text.unquote(text.unescape(extr.get('property="og:title" content="', '"')))
 	file := text.nameext_from_name(name, value.dict({
 		'id':   v(file_slug)
@@ -99,10 +149,24 @@ fn (mut x FilesterFolder) items() ! {
 	params := value.dict({
 		'page': v(1)
 	})
-	for first := true; true; first = false {
+	mut first := true
+	for {
 		page := x.request(url, params: params)!.text()
 
 		if first {
+			if password_required(page) {
+				password := x.config('password')
+				if !password.truthy() {
+					return exception.auth_required(['password'],
+						resource: 'folder'
+						message:  text.unescape(text.extr(page, '<p>', '<'))
+					)
+				}
+				x.submit_password(page, password)!
+				continue
+			}
+
+			first = false
 			mut extr := text.extract_from(page)
 			kw := x.kwdict
 			kw.set('folder_id', folder_slug)

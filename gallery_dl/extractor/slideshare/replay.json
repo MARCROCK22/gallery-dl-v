@@ -1,0 +1,28 @@
+{
+ "cases": [
+  {"url": "https://www.slideshare.net/Some%20One/some-title",
+   "responses": [
+    {"url": "https://www.slideshare.net/Some%20One/some-title", "text": "<script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"slideshow\": {\"username\": \"Someone\", \"title\": \" A title \", \"description\": \" text\\n\", \"views\": 12, \"likes\": 3, \"createdAt\": \"2015-05-20 17:38:21 UTC\", \"totalSlides\": 3, \"slides\": {\"host\": \"https://image.example.org\", \"imageLocation\": \"some-1/2\", \"title\": \"Some-Title\"}}}}}</script>"}
+   ]},
+  {"url": "https://www.slideshare.net/mobile/someone/some-title?x=1", "options": {"page-reverse": true},
+   "responses": [
+    {"url": "https://www.slideshare.net/someone/some-title", "text": "<script id='__NEXT_DATA__' type='application/json'>{\"props\": {\"pageProps\": {\"slideshow\": {\"username\": \"Someone\", \"title\": \" A title \", \"description\": \" text\\n\", \"views\": null, \"likes\": 3, \"createdAt\": \"x\", \"totalSlides\": 3, \"slides\": {\"host\": \"https://image.example.org\", \"imageLocation\": \"some-1/2\", \"title\": \"Some-Title\"}}}}}</script>"}
+   ]},
+  {"url": "https://www.slideshare.net/someone/null",
+   "responses": [
+    {"url": "https://www.slideshare.net/someone/null", "text": "<script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"slideshow\": {\"username\": \"Someone\", \"title\": \" A title \", \"description\": null, \"views\": 12, \"likes\": 3, \"createdAt\": \"2015-05-20 17:38:21 UTC\", \"totalSlides\": 3, \"slides\": {\"host\": \"https://image.example.org\", \"imageLocation\": \"some-1/2\", \"title\": \"Some-Title\"}}}}}</script>"}
+   ]},
+  {"url": "https://www.slideshare.net/someone/empty",
+   "responses": [
+    {"url": "https://www.slideshare.net/someone/empty", "text": "<script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"slideshow\": {\"username\": \"Someone\", \"title\": \" A title \", \"description\": \" text\\n\", \"views\": 12, \"likes\": 3, \"createdAt\": \"2015-05-20 17:38:21 UTC\", \"totalSlides\": 0, \"slides\": {\"host\": \"https://image.example.org\", \"imageLocation\": \"some-1/2\", \"title\": \"Some-Title\"}}}}}</script>"}
+   ]},
+  {"url": "https://www.slideshare.net/someone/gone",
+   "responses": [
+    {"url": "https://www.slideshare.net/someone/gone", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://www.slideshare.net/someone/other",
+   "responses": [
+    {"url": "https://www.slideshare.net/someone/other", "text": "<html></html>"}
+   ]}
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "cases": [
+  {"url": "https://some-one.slickpic.com/albums/Some%20Album/",
+   "responses": [
+    {"url": "https://some-one.slickpic.com/albums/Some%20Album/?wallpaper", "text": "<title>One &amp;amp; by two by Some &amp;amp; One</title><script>tk = \"a+b\"; shd = \"s\"</script><div data-aid=\"12\" data-uid=\"34\"></div>"},
+    {"url": "https://some-one.slickpic.com/xhr/photo/get/list", "method": "POST", "json": {"list": [{"id": "1", "fname": "one%20.JPG", "url_rsz": "https://stored.example.org/1/p", "width": "100", "height": 200, "title": "T1", "descr": ""}, {"id": "2", "fname": "two", "url_rsz": "https://stored.example.org/2/p", "width": null, "height": 200, "title": null, "descr": ""}]}}
+   ]},
+  {"url": "some-one.slickpic.com/albums/x?y",
+   "responses": [
+    {"url": "https://some-one.slickpic.com/albums/x/?wallpaper", "text": "<title>No name</title>"},
+    {"url": "https://some-one.slickpic.com/xhr/photo/get/list", "method": "POST", "json": {"list": []}}
+   ]},
+  {"url": "https://some-one.slickpic.com/albums/x",
+   "responses": [
+    {"url": "https://some-one.slickpic.com/albums/x/?wallpaper", "text": "<title>x by y</title><script>tk = \"a+b\"; shd = \"s\"</script><div data-aid=\"12\" data-uid=\"34\"></div>"},
+    {"url": "https://some-one.slickpic.com/xhr/photo/get/list", "method": "POST", "json": {"error": 1}}
+   ]},
+  {"url": "https://some-one.slickpic.com/gallery/",
+   "responses": [
+    {"url": "https://some-one.slickpic.com/gallery?viewer", "text": "<a href=\"https://some-one.slickpic.com/albums/one/?x\"><a href=\"https://some-one.slickpic.com/other\"><a href=\"https://some-one.slickpic.com/albums/two/\">"}
+   ]},
+  {"url": "https://some-one.slickpic.com/",
+   "responses": [
+    {"url": "https://some-one.slickpic.com/gallery?viewer", "text": ""}
+   ]}
+ ]
+}

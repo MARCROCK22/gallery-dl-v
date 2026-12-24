@@ -1,0 +1,292 @@
+[{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "poringa",
+ "class": "PoringaPostExtractor",
+ "directory": ["{category}", "{user}", "{post_id}"],
+ "filename": "{post_id}_{title}_{num:>03}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/12345"}, "count": 2, "post_id": "12345", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/one.JPG", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/12345"}, "count": 2, "extension": "jpg", "filename": "one", "num": 1, "post_id": "12345", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/two.png?x=1", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/12345"}, "count": 2, "extension": "png", "filename": "two", "num": 2, "post_id": "12345", "title": "A & title", "user": "some one"}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://www.poringa.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://www.poringa.net/posts/imagenes/12345"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "b=2; a=1", "referer": "http://www.poringa.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://www.poringa.net/posts/imagenes/12345"}
+ ],
+ "root": "http://www.poringa.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "poringa",
+ "class": "PoringaPostExtractor",
+ "directory": ["{category}", "{user}", "{post_id}"],
+ "filename": "{post_id}_{title}_{num:>03}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/1"}, "count": 0, "post_id": "1", "title": "A & title", "user": "poringa"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "x=y", "referer": "http://www.poringa.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://www.poringa.net/posts/imagenes/1"}
+ ],
+ "root": "http://www.poringa.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "poringa",
+ "class": "PoringaPostExtractor",
+ "directory": ["{category}", "{user}", "{post_id}"],
+ "filename": "{post_id}_{title}_{num:>03}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/2"}, "count": 1, "post_id": "2", "title": "A & title", "user": "poringa"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/2"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "2", "title": "A & title", "user": "poringa"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://www.poringa.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://www.poringa.net/posts/imagenes/2"}
+ ],
+ "root": "http://www.poringa.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "poringa",
+ "class": "PoringaPostExtractor",
+ "directory": ["{category}", "{user}", "{post_id}"],
+ "filename": "{post_id}_{title}_{num:>03}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "poringa", "Private post '3'"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://www.poringa.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://www.poringa.net/posts/imagenes/3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/registro-login?origin=x"}
+ ],
+ "root": "http://www.poringa.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "poringa",
+ "class": "PoringaPostExtractor",
+ "directory": ["{category}", "{user}", "{post_id}"],
+ "filename": "{post_id}_{title}_{num:>03}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "poringa", "Unable to fetch posts for '4' ('404 Not Found' for 'http://www.poringa.net/posts/imagenes/4')"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://www.poringa.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://www.poringa.net/posts/imagenes/4"}
+ ],
+ "root": "http://www.poringa.net",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "poringa",
+ "class": "PoringaPostExtractor",
+ "directory": ["{category}", "{user}", "{post_id}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{post_id}_{title}_{num:>03}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://www.poringa.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://www.poringa.net/posts/imagenes/5"}
+ ],
+ "root": "http://www.poringa.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "poringa",
+ "class": "PoringaPostExtractor",
+ "directory": ["{category}", "{user}", "{post_id}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'url'"],
+ "filename": "{post_id}_{title}_{num:>03}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://www.poringa.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://www.poringa.net/posts/imagenes/6"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/6"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/6"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/6"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/6"}
+ ],
+ "root": "http://www.poringa.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "poringa",
+ "class": "PoringaPostExtractor",
+ "directory": ["{category}", "{user}", "{post_id}"],
+ "filename": "{post_id}_{title}_{num:>03}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/7"}, "count": 1, "post_id": "7", "title": "A & title", "user": "poringa"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/7"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "7", "title": "A & title", "user": "poringa"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://www.poringa.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://www.poringa.net/posts/imagenes/7"}
+ ],
+ "root": "http://www.poringa.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "poringa",
+ "class": "PoringaUserExtractor",
+ "directory": ["{category}", "{user}", "{post_id}"],
+ "filename": "{post_id}_{title}_{num:>03}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "poringa", "Unable to fetch posts for '3' ('410 Gone' for 'http://www.poringa.net/posts/imagenes/3')"]
+ ],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/1"}, "count": 1, "post_id": "1", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/1"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "1", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/2"}, "count": 1, "post_id": "2", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/2"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "2", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/4"}, "count": 1, "post_id": "4", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/4"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "4", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/5"}, "count": 1, "post_id": "5", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/5"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "5", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/6"}, "count": 1, "post_id": "6", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/6"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "6", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/7"}, "count": 1, "post_id": "7", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/7"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "7", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/8"}, "count": 1, "post_id": "8", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/8"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "8", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/9"}, "count": 1, "post_id": "9", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/9"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "9", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/10"}, "count": 1, "post_id": "10", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/10"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "10", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/11"}, "count": 1, "post_id": "11", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/11"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "11", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/12"}, "count": 1, "post_id": "12", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/12"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "12", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/13"}, "count": 1, "post_id": "13", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/13"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "13", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/14"}, "count": 1, "post_id": "14", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/14"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "14", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/15"}, "count": 1, "post_id": "15", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/15"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "15", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/16"}, "count": 1, "post_id": "16", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/16"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "16", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/17"}, "count": 1, "post_id": "17", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/17"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "17", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/18"}, "count": 1, "post_id": "18", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/18"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "18", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/19"}, "count": 1, "post_id": "19", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/19"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "19", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/1"}, "count": 1, "post_id": "1", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/1"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "1", "title": "A & title", "user": "some one"}],
+  ["directory", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/20"}, "count": 1, "post_id": "20", "title": "A & title", "user": "some one"}],
+  ["url", "http://img-1.example.org/1.jpg", {"_http_headers": {"Referer": "http://www.poringa.net/posts/imagenes/20"}, "count": 1, "extension": "jpg", "filename": "1", "num": 1, "post_id": "20", "title": "A & title", "user": "some one"}]
+ ],
+ "order": [2, 2, 3, 3, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 22, 22, 23, 23],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://www.poringa.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://www.poringa.net/buscar/?q=someone&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/4"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/5"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/6"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/7"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/8"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/9"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/10"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/11"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/13"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/14"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/15"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/16"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/17"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/18"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/19"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/buscar/?q=someone&p=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/posts/imagenes/20"}
+ ],
+ "root": "http://www.poringa.net",
+ "status": 4,
+ "subcategory": "user"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "poringa",
+ "class": "PoringaSearchExtractor",
+ "directory": ["{category}", "{user}", "{post_id}"],
+ "filename": "{post_id}_{title}_{num:>03}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://www.poringa.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://www.poringa.net/buscar/?q=two%2520words&p=1"}
+ ],
+ "root": "http://www.poringa.net",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "poringa",
+ "class": "PoringaSearchExtractor",
+ "directory": ["{category}", "{user}", "{post_id}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'text'"],
+ "filename": "{post_id}_{title}_{num:>03}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://www.poringa.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://www.poringa.net/buscar/?q=word&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/buscar/?q=word&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/buscar/?q=word&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/buscar/?q=word&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.poringa.net/buscar/?q=word&p=1"}
+ ],
+ "root": "http://www.poringa.net",
+ "status": 0,
+ "subcategory": "search"
+}]

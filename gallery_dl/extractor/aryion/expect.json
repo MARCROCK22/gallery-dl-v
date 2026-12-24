@@ -1,0 +1,735 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionGalleryExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "User", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="],
+  ["queue", "https://aryion.com/g4/view/4", {"_extractor": "AryionPostExtractor"}],
+  ["queue", "https://aryion.com/g4/view/8", "="],
+  ["queue", "https://aryion.com/g4/view/5", "="],
+  ["directory", {"_extractor": "AryionPostExtractor", "_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 2", "extension": "", "favorites": 67, "filename": "noextension", "height": 1619, "id": 2, "path": ["Folder", "Sub & Folder"], "size": 0, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=2", "user": "User", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=2", "="],
+  ["directory", {"_extractor": "AryionPostExtractor", "_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "No Artist", "comments": 0, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 3", "extension": "", "favorites": 0, "filename": "", "height": 0, "id": 3, "path": [], "size": 0, "tags": [], "title": "", "url": "https://aryion.com/g4/data.php?id=3", "user": "User", "views": 0, "width": 0}],
+  ["url", "https://aryion.com/g4/data.php?id=3", "="]
+ ],
+ "order": [3, 3, 5, 5, 6, 8, 8, 11, 11],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/gallery/User?p=1"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=9"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/9?p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/9?p=2"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/gallery/User?p=2"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/3"}
+ ],
+ "root": "https://aryion.com",
+ "skipped": {"files": 0},
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionGalleryExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "User", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="],
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 2", "extension": "", "favorites": 67, "filename": "noextension", "height": 1619, "id": 2, "path": ["Folder", "Sub & Folder"], "size": 0, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=2", "user": "User", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=2", "="],
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "No Artist", "comments": 0, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 3", "extension": "", "favorites": 0, "filename": "", "height": 0, "id": 3, "path": [], "size": 0, "tags": [], "title": "", "url": "https://aryion.com/g4/data.php?id=3", "user": "User", "views": 0, "width": 0}],
+  ["url", "https://aryion.com/g4/data.php?id=3", "="]
+ ],
+ "order": [3, 3, 5, 5, 8, 8],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/latest.php?name=User"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/latest.php?name=User&p=2"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/3"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionGalleryExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "No Artist", "comments": 0, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 3", "extension": "", "favorites": 0, "filename": "", "height": 0, "id": 3, "path": [], "size": 0, "tags": [], "title": "", "url": "https://aryion.com/g4/data.php?id=3", "user": "User", "views": 0, "width": 0}],
+  ["url", "https://aryion.com/g4/data.php?id=3", "="]
+ ],
+ "order": [4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/latest.php?name=User"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/latest.php?name=User&p=2"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/3"}
+ ],
+ "root": "https://aryion.com",
+ "skipped": {"files": 2},
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionGalleryExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "User", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="]
+ ],
+ "order": [4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/latest.php?name=User"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=9"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionGalleryExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "aryion", "Unable to fetch post 100 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 101 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 102 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 103 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 104 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 105 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 106 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 107 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 108 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 109 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 110 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 111 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 112 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 113 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 114 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 115 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 116 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 117 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 118 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 119 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 120 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 121 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 122 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 123 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 124 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 125 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 126 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 127 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 128 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 129 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 130 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 131 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 132 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 133 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 134 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 135 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 136 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 137 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 138 ('403 Forbidden')"],
+  ["warning", "aryion", "Unable to fetch post 139 ('403 Forbidden')"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/gallery/User?p=1"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=100"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=101"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=102"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=103"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=104"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=105"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=106"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=107"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=108"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=109"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=110"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=111"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=112"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=113"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=114"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=115"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=116"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=117"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=118"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=119"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=120"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=121"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=122"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=123"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=124"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=125"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=126"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=127"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=128"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=129"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=130"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=131"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=132"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=133"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=134"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=135"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=136"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=137"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=138"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=139"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/gallery/User?p=2"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "f_{user}_{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionFavoriteExtractor",
+ "directory": ["{category}", "{user!l}", "favorites", "{folder}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {"folder": ""},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "User", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="],
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 +0200", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 5", "extension": "jpg", "favorites": 67, "filename": "artist-5-name", "height": 1619, "id": 5, "path": [], "size": 0, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=5", "user": "User", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=5", "="],
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 4", "extension": "jpg", "favorites": 67, "filename": "artist-4-name", "height": 1619, "id": 4, "path": [], "size": 0, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=4", "user": "User", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=4", "="],
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 2", "extension": "", "favorites": 67, "filename": "noextension", "height": 1619, "id": 2, "path": ["Folder", "Sub & Folder"], "size": 0, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=2", "user": "User", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=2", "="],
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "No Artist", "comments": 0, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 3", "extension": "", "favorites": 0, "filename": "", "height": 0, "id": 3, "path": [], "size": 0, "tags": [], "title": "", "url": "https://aryion.com/g4/data.php?id=3", "user": "User", "views": 0, "width": 0}],
+  ["url", "https://aryion.com/g4/data.php?id=3", "="]
+ ],
+ "order": [3, 3, 7, 7, 9, 9, 11, 11, 14, 14],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/favorites/User?p=1"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/favorites/User/Some%20Folder?p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/favorites/User/Some%20Folder/Deep?p=1"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=5"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/5"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=4"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/4"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/favorites/User?p=2"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/3"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "f_{user}_{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionFavoriteExtractor",
+ "directory": ["{category}", "{user!l}", "favorites", "{folder}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {"folder": ""},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "User", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="],
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 2", "extension": "", "favorites": 67, "filename": "noextension", "height": 1619, "id": 2, "path": ["Folder", "Sub & Folder"], "size": 0, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=2", "user": "User", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=2", "="],
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "No Artist", "comments": 0, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 3", "extension": "", "favorites": 0, "filename": "", "height": 0, "id": 3, "path": [], "size": 0, "tags": [], "title": "", "url": "https://aryion.com/g4/data.php?id=3", "user": "User", "views": 0, "width": 0}],
+  ["url", "https://aryion.com/g4/data.php?id=3", "="]
+ ],
+ "order": [3, 3, 5, 5, 8, 8],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/favorites/User?p=1"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/favorites/User?p=2"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/3"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "f_{user}_{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionFavoriteExtractor",
+ "directory": ["{category}", "{user!l}", "favorites", "{folder}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {"folder": ""},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 4", "extension": "jpg", "favorites": 67, "filename": "artist-4-name", "height": 1619, "id": 4, "path": [], "size": 0, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=4", "user": "User", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=4", "="]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/favorites/User/Elf%27s%20Folder?p=1"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=4"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/4"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionWatchExtractor",
+ "directory": ["{category}", "{user!l}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "artist", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "phpbb3_rl7a3_sid=sid; g4p_msgpage_style=plain", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/messagepage.php?p=1"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=9"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/9?p=1"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "watch"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionWatchExtractor",
+ "directory": ["{category}", "{user!l}"],
+ "error": ["AuthRequired", "username & password or authenticated cookies needed to access watched Submissions"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "watch"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionTagExtractor",
+ "directory": ["{category}", "tags", "{search_tags}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "search_tags": "star wars", "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "artist", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="],
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 2", "extension": "", "favorites": 67, "filename": "noextension", "height": 1619, "id": 2, "path": ["Folder", "Sub & Folder"], "search_tags": "star wars", "size": 0, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=2", "user": "artist", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=2", "="]
+ ],
+ "order": [3, 3, 6, 6],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/tags.php?tag=star+wars&p=28"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/tags.php?tag=star+wars&p=29"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/2"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionTagExtractor",
+ "directory": ["{category}", "tags", "{search_tags}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "search_tags": null, "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "artist", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/tags.php?x=y&p=1"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "s_{search[prefix]}{search[q]|search[tags]|search[user]}_{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionSearchExtractor",
+ "directory": ["{category}", "searches", "{search[prefix]}{search[q]|search[tags]|search[user]}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "search": {"prefix": "", "q": "forest", "tags": "a"}, "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "q=forest&tags=a", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/search.php?q=forest&tags=a"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "s_{search[prefix]}{search[q]|search[tags]|search[user]}_{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionSearchExtractor",
+ "directory": ["{category}", "searches", "{search[prefix]}{search[q]|search[tags]|search[user]}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "search": {"prefix": "t_", "q": "", "tags": "water, ", "user": ""}, "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "q=&tags=water%2C+&user=", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/search.php?q=&tags=water%2C+&user="},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "s_{search[prefix]}{search[q]|search[tags]|search[user]}_{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionSearchExtractor",
+ "directory": ["{category}", "searches", "{search[prefix]}{search[q]|search[tags]|search[user]}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "search": {"prefix": "u_", "user": "me"}, "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "user=me", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/search.php?user=me"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "s_{search[prefix]}{search[q]|search[tags]|search[user]}_{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionSearchExtractor",
+ "directory": ["{category}", "searches", "{search[prefix]}{search[q]|search[tags]|search[user]}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "search": {"prefix": "", "sort": "x"}, "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "sort=x&prefix=y", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://aryion.com/g4/search.php?sort=x&prefix=y"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionPostExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 2", "extension": "", "favorites": 67, "filename": "noextension", "height": 1619, "id": 2, "path": ["Folder", "Sub & Folder"], "size": 0, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=2", "user": "artist", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=2", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/2"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionPostExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "No Artist", "comments": 0, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 3", "extension": "", "favorites": 0, "filename": "", "height": 0, "id": 3, "path": [], "size": 0, "tags": [], "title": "", "url": "https://aryion.com/g4/data.php?id=3", "user": "No Artist", "views": 0, "width": 0}],
+  ["url", "https://aryion.com/g4/data.php?id=3", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/3"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionPostExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://aryion.com/g4/view/1", {"_extractor": "AryionPostExtractor"}],
+  ["queue", "https://aryion.com/g4/view/2", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=8"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/8?p=1"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionPostExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "aryion", "Unable to fetch post 7 ('404 Not Found')"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=7"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionPostExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "error": ["KeyError", "'last-modified'"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=7"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionPostExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "error": ["IndexError", "string index out of range"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=7"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionPostExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=7"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/7"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionPostExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "aryion", "Logging in as u"]
+ ],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "artist", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "username=u&password=p&login=Login", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "33", "content-type": "application/x-www-form-urlencoded", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://aryion.com/forum/ucp.php?mode=login"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "phpbb3_rl7a3_sid=abc; phpbb3_rl7a3_u=1", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionPostExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "error": ["AuthenticationError", "Invalid login credentials"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "aryion", "Logging in as u"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "username=u&password=p&login=Login", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "33", "content-type": "application/x-www-form-urlencoded", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://aryion.com/forum/ucp.php?mode=login"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionPostExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "error": ["KeyError", "\"name='phpbb3_rl7a3_sid', domain=None, path=None\""],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "aryion", "Logging in as u"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "username=u&password=p&login=Login", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "33", "content-type": "application/x-www-form-urlencoded", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://aryion.com/forum/ucp.php?mode=login"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "aryion",
+ "class": "AryionPostExtractor",
+ "directory": ["{category}", "{user!l}", "{path:I}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_lastmodified": "Sat, 16 Feb 2019 19:30:34 GMT", "artist": "artist", "comments": 5, "date": {"$date": "2019-02-16T19:30:34"}, "description": "It's 1", "extension": "jpg", "favorites": 67, "filename": "artist-1-name", "height": 1619, "id": 1, "path": [], "size": 784239, "tags": ["Tag", ",", "Other & tag"], "title": "A & B by the sea", "url": "https://aryion.com/g4/data.php?id=1", "user": "artist", "views": 1234, "width": 1665}],
+  ["url", "https://aryion.com/g4/data.php?id=1", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "phpbb3_rl7a3_sid=cached", "referer": "https://aryion.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://aryion.com/g4/data.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://aryion.com/g4/view/1"}
+ ],
+ "root": "https://aryion.com",
+ "status": 0,
+ "subcategory": "post"
+}]

@@ -1,0 +1,134 @@
+[{
+ "archive": "{id}",
+ "basecategory": "shopify",
+ "category": "fashionnova",
+ "class": "ShopifyCollectionExtractor",
+ "directory": ["{category}", "{collection[title]}"],
+ "filename": "{product[title]}_{num:>02}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"collection": {"id": 1, "title": "New"}}],
+  ["url", "https://cdn.shopify.com/s/files/1/1/0%20a.jpg?v=1", {"collection": {"id": 1, "title": "New"}, "extension": "jpg", "filename": "0 a", "id": 10, "num": 1, "product": {"id": 1, "image": {"id": 1}, "title": "P1"}, "product_id": 1, "src": "https://cdn.shopify.com/s/files/1/1/0%20a.jpg?v=1"}],
+  ["url", "https://cdn.shopify.com/s/files/1/1/1%20a.jpg?v=1", {"collection": {"id": 1, "title": "New"}, "extension": "jpg", "filename": "1 a", "id": 11, "num": 2, "product": {"id": 1, "image": {"id": 1}, "title": "P1"}, "product_id": 1, "src": "https://cdn.shopify.com/s/files/1/1/1%20a.jpg?v=1"}],
+  ["url", "https://cdn.shopify.com/s/files/1/3/0%20a.jpg?v=1", {"collection": {"id": 1, "title": "New"}, "extension": "jpg", "filename": "0 a", "id": 30, "num": 1, "product": {"id": 3, "image": {"id": 1}, "title": "P3"}, "product_id": 3, "src": "https://cdn.shopify.com/s/files/1/3/0%20a.jpg?v=1"}]
+ ],
+ "order": [1, 2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.fashionnova.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.fashionnova.com/collections/new-in.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.fashionnova.com/collections/new-in/products.json?page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.fashionnova.com/collections/new-in/products.json?page=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.fashionnova.com/collections/new-in/products.json?page=3"}
+ ],
+ "root": "https://www.fashionnova.com",
+ "status": 0,
+ "subcategory": "collection"
+},
+{
+ "archive": "{id}",
+ "basecategory": "shopify",
+ "category": "loungeunderwear",
+ "class": "ShopifyCollectionExtractor",
+ "directory": ["{category}", "{collection[title]}"],
+ "error": ["KeyError", "'images'"],
+ "filename": "{product[title]}_{num:>02}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"collection": {"title": "S"}, "src": "https://other/x.png"}],
+  ["url", "https://other/x.png", {"collection": {"title": "S"}, "extension": "jpg", "filename": "0 a", "id": 10, "num": 1, "product": {"id": 1, "image": {"id": 1}, "title": "P1"}, "product_id": 1, "src": "https://other/x.png"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://loungeunderwear.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://loungeunderwear.com/collections/sale.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://loungeunderwear.com/collections/sale/products.json?page=1"}
+ ],
+ "root": "https://loungeunderwear.com",
+ "status": 0,
+ "subcategory": "collection"
+},
+{
+ "archive": "{id}",
+ "basecategory": "shopify",
+ "category": "chelseacrew",
+ "class": "ShopifyProductExtractor",
+ "directory": ["{category}", "Products"],
+ "filename": "{product[title]}_{num:>02}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {}],
+  ["url", "https://cdn.shopify.com/s/files/1/5/0%20a.jpg?v=1", {"extension": "jpg", "filename": "0 a", "id": 50, "num": 1, "product": {"id": 5, "title": "P5"}, "product_id": 5, "src": "https://cdn.shopify.com/s/files/1/5/0%20a.jpg?v=1"}],
+  ["url", "https://cdn.shopify.com/s/files/1/5/1%20a.jpg?v=1", {"extension": "jpg", "filename": "1 a", "id": 51, "num": 2, "product": {"id": 5, "title": "P5"}, "product_id": 5, "src": "https://cdn.shopify.com/s/files/1/5/1%20a.jpg?v=1"}]
+ ],
+ "order": [0, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://chelseacrew.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://chelseacrew.com/collections/a/products/b-c.json"}
+ ],
+ "root": "https://chelseacrew.com",
+ "status": 0,
+ "subcategory": "product"
+},
+{
+ "archive": "{id}",
+ "basecategory": "shopify",
+ "category": "michaelscameras",
+ "class": "ShopifyProductExtractor",
+ "directory": ["{category}", "Products"],
+ "error": ["KeyError", "'image'"],
+ "filename": "{product[title]}_{num:>02}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://michaels.com.au/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://michaels.com.au/products/x.json"}
+ ],
+ "root": "https://michaels.com.au",
+ "status": 0,
+ "subcategory": "product"
+},
+{
+ "archive": "{id}",
+ "basecategory": "shopify",
+ "category": "modcloth",
+ "class": "ShopifyProductExtractor",
+ "directory": ["{category}", "Products"],
+ "error": ["HttpError", "'404 Not Found' for 'https://modcloth.com/products/y.json'"],
+ "filename": "{product[title]}_{num:>02}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://modcloth.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://modcloth.com/products/y.json"}
+ ],
+ "root": "https://modcloth.com",
+ "status": 4,
+ "subcategory": "product"
+},
+{
+ "archive": "{id}",
+ "basecategory": "shopify",
+ "category": "shop.example.org",
+ "class": "ShopifyProductExtractor",
+ "directory": ["{category}", "Products"],
+ "filename": "{product[title]}_{num:>02}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {}],
+  ["url", "https://cdn.shopify.com/s/files/1/6/0%20a.jpg?v=1", {"extension": "jpg", "filename": "0 a", "id": 60, "num": 1, "product": {"id": 6, "title": "P6"}, "product_id": 6, "src": "https://cdn.shopify.com/s/files/1/6/0%20a.jpg?v=1"}]
+ ],
+ "order": [0, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://shop.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://shop.example.org/products/z.json"}
+ ],
+ "root": "https://shop.example.org",
+ "status": 0,
+ "subcategory": "product"
+}]

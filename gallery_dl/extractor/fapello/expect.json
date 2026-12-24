@@ -1,0 +1,213 @@
+[{
+ "archive": "{type}_{model}_{id}",
+ "basecategory": "",
+ "category": "fapello",
+ "class": "FapelloPostExtractor",
+ "directory": ["{category}", "{model}"],
+ "filename": "{model}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"id": 530, "model": "some-one", "thumbnail": "", "type": "photo"}],
+  ["url", "https://fapello.com/content/s/some-one/some-one_0530.jpg", {"extension": "jpg", "filename": "some-one_0530", "id": 530, "model": "some-one", "thumbnail": "", "type": "photo"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fapello.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fapello.com/some-one/530/"}
+ ],
+ "root": "https://fapello.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{type}_{model}_{id}",
+ "basecategory": "",
+ "category": "fapello",
+ "class": "FapelloPostExtractor",
+ "directory": ["{category}", "{model}"],
+ "filename": "{model}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"id": 693, "model": "some-one", "thumbnail": "https://x.example.org/t.jpg", "type": "video"}],
+  ["url", "https://cdn.example.org/some-one_0693.mp4", {"extension": "mp4", "filename": "some-one_0693", "id": 693, "model": "some-one", "thumbnail": "https://x.example.org/t.jpg", "type": "video"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.fapello.su/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.fapello.su/some-one/0693/"}
+ ],
+ "root": "https://www.fapello.su",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{type}_{model}_{id}",
+ "basecategory": "",
+ "category": "fapello",
+ "class": "FapelloPostExtractor",
+ "directory": ["{category}", "{model}"],
+ "error": ["NotFoundError", "Requested post could not be found"],
+ "filename": "{model}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://fapello.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://fapello.com/some-one/000/"}
+ ],
+ "root": "http://fapello.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "fapello",
+ "class": "FapelloModelExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://fapello.com/some-one/3/", {"_extractor": "FapelloPostExtractor"}],
+  ["queue", "https://fapello.com/some-one/2/", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fapello.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fapello.com/ajax/model/some-one/page-1/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://fapello.com/ajax/model/some-one/page-2/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://fapello.com/ajax/model/some-one/page-3/"}
+ ],
+ "root": "https://fapello.com",
+ "status": 0,
+ "subcategory": "model"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "fapello",
+ "class": "FapelloModelExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://fapello.su/some-one/3/", {"_extractor": "FapelloPostExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fapello.su/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fapello.su/ajax/model/some-one/page-1/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://fapello.su/ajax/model/some-one/page-2/"}
+ ],
+ "root": "https://fapello.su",
+ "status": 0,
+ "subcategory": "model"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "fapello",
+ "class": "FapelloPathExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://fapello.com/one/", {"_extractor": "FapelloModelExtractor"}],
+  ["queue", "https://fapello.com/two/", "="],
+  ["queue", "https://fapello.com/three/", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fapello.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fapello.com/ajax/top-likes/page-1/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://fapello.com/ajax/top-likes/page-2/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://fapello.com/ajax/top-likes/page-3/"}
+ ],
+ "root": "https://fapello.com",
+ "status": 0,
+ "subcategory": "path"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "fapello",
+ "class": "FapelloPathExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://fapello.su/one/", {"_extractor": "FapelloModelExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fapello.su/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fapello.su/ajax/top/followers/page-1/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://fapello.su/ajax/top/followers/page-2/"}
+ ],
+ "root": "https://fapello.su",
+ "status": 0,
+ "subcategory": "path"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "fapello",
+ "class": "FapelloPathExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://fapello.com/one/1/", {"_extractor": "FapelloPostExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fapello.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fapello.com/ajax/trending/page-1/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://fapello.com/ajax/trending/page-2/"}
+ ],
+ "root": "https://fapello.com",
+ "status": 0,
+ "subcategory": "path"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "fapello",
+ "class": "FapelloPathExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://fapello.su/one/", {"_extractor": "FapelloModelExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fapello.su/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fapello.su/ajax/trending/page-1/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://fapello.su/ajax/trending/page-2/"}
+ ],
+ "root": "https://fapello.su",
+ "status": 0,
+ "subcategory": "path"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "fapello",
+ "class": "FapelloPathExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://fapello.su/one/1/", {"_extractor": "FapelloPostExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fapello.su/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fapello.su/ajax/popular_videos/twelve/hours/page-1/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://fapello.su/ajax/popular_videos/twelve/hours/page-2/"}
+ ],
+ "root": "https://fapello.su",
+ "status": 0,
+ "subcategory": "path"
+}]

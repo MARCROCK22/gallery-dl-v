@@ -1,0 +1,40 @@
+{
+ "responses": [
+  {"url": "https://fuskator.com/ajax/auth.aspx", "method": "POST", "text": "some/auth"}
+ ],
+ "cases": [
+  {"url": "https://fuskator.com/thumbs/d0GnIzXrSKU/",
+   "responses": [
+    {"url": "https://fuskator.com/thumbs/d0GnIzXrSKU/index.html", "text": "<title>\n Some &amp; Séries with 22 images - Fuskator #473023 </title>"},
+    {"url": "https://fuskator.com/ajax/gal.aspx?X-Auth=some%2Fauth&hash=d0GnIzXrSKU&_=1768478400", "json": {"hits": 1234, "rating": 9.5, "tags": "one,two tags,é", "images": [{"imageUrl": "//i1.example.org/large/d0/one.jpg", "index": 1, "width": 100}, {"imageUrl": "//i1.example.org/large/d0/two.jpg", "extension": "x"}]}}
+   ]},
+  {"url": "fuskator.com/expanded/gXp/index.html", "options": {"page-reverse": true},
+   "responses": [
+    {"url": "https://fuskator.com/thumbs/gXp/index.html", "text": "<title>no number</title>"},
+    {"url": "https://fuskator.com/ajax/gal.aspx?X-Auth=some%2Fauth&hash=gXp&_=1768478400", "json": {"tags": null, "images": [{"imageUrl": "//i1.example.org/1"}, {"imageUrl": "//i1.example.org/2.png"}]}}
+   ]},
+  {"url": "https://fuskator.com/thumbs/a/",
+   "responses": [
+    {"url": "https://fuskator.com/thumbs/a/index.html", "text": "<title>\n Some &amp; Séries with 22 images - Fuskator #473023 </title>"},
+    {"url": "https://fuskator.com/ajax/gal.aspx?X-Auth=some%2Fauth&hash=a&_=1768478400", "json": {"tags": "", "images": [{"imageUrl": null}]}}
+   ]},
+  {"url": "https://fuskator.com/thumbs/b/",
+   "responses": [
+    {"url": "https://fuskator.com/thumbs/b/index.html", "text": "<title>\n Some &amp; Séries with 22 images - Fuskator #473023 </title>"},
+    {"url": "https://fuskator.com/ajax/gal.aspx?X-Auth=some%2Fauth&hash=b&_=1768478400", "json": {"error": "x"}}
+   ]},
+  {"url": "https://fuskator.com/thumbs/c/",
+   "responses": [
+    {"url": "https://fuskator.com/thumbs/c/index.html", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://fuskator.com/search/red_swimsuit/",
+   "responses": [
+    {"url": "https://fuskator.com/search/red_swimsuit/", "text": "<div class=\"pic_pad\"><a href=\"/thumbs/a/x.html\">a</a><div class=\"pic_pad\"><a href=\"/thumbs/b/\"><div class=\"pages\"><span>1</span><a href=\"/page/2/red_swimsuit/\">2</a><a href=\"/page/2/red_swimsuit/quality/\">&gt;&gt;</a>"},
+    {"url": "https://fuskator.com/page/2/red_swimsuit/quality/", "text": "<div class=\"pic_pad\"><a href=\"/thumbs/c/\"><div class=\"pages\"><span>2</span>"}
+   ]},
+  {"url": "https://fuskator.com/page/3/swimsuit/quality/",
+   "responses": [
+    {"url": "https://fuskator.com/page/3/swimsuit/quality/", "text": ""}
+   ]}
+ ]
+}

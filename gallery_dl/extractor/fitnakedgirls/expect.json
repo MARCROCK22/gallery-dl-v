@@ -1,0 +1,153 @@
+[{
+ "archive": "{gallery_id}_{filename}",
+ "basecategory": "",
+ "category": "fitnakedgirls",
+ "class": "FitnakedgirlsGalleryExtractor",
+ "directory": ["{category}", "{title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "date": {"$date": "2025-08-01T08:11:12"}, "gallery_id": 419511, "gallery_slug": "some-one-nude", "model": "Some & One", "title": "Some & One"}],
+  ["url", "https://fitnakedgirls.com/photos/wp-content/uploads/2025/08/v.mp4", {"count": 2, "date": {"$date": "2025-08-01T08:11:12"}, "extension": "mp4", "filename": "v", "gallery_id": 419511, "gallery_slug": "some-one-nude", "model": "Some & One", "num": 1, "title": "Some & One"}],
+  ["url", "https://fitnakedgirls.com/photos/wp-content/uploads/2025/08/a.jpg", {"count": 2, "date": {"$date": "2025-08-01T08:11:12"}, "extension": "jpg", "filename": "a", "gallery_id": 419511, "gallery_slug": "some-one-nude", "model": "Some & One", "num": 2, "title": "Some & One"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fitnakedgirls.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fitnakedgirls.com/photos/gallery/some-one-nude/"}
+ ],
+ "root": "https://fitnakedgirls.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{filename}",
+ "basecategory": "",
+ "category": "fitnakedgirls",
+ "class": "FitnakedgirlsGalleryExtractor",
+ "directory": ["{category}", "{title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "date": {"$date": null}, "gallery_id": 0, "gallery_slug": "old", "model": "Old nude", "title": "Old nude"}],
+  ["url", "https://fitnakedgirls.com/photos/wp-content/uploads/2025/08/2.jpg", {"count": 2, "date": {"$date": null}, "extension": "jpg", "filename": "2", "gallery_id": 0, "gallery_slug": "old", "model": "Old nude", "num": 2, "title": "Old nude"}],
+  ["url", "https://fitnakedgirls.com/photos/wp-content/uploads/2025/08/1.jpg", {"count": 2, "date": {"$date": null}, "extension": "jpg", "filename": "1", "gallery_id": 0, "gallery_slug": "old", "model": "Old nude", "num": 1, "title": "Old nude"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fitnakedgirls.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fitnakedgirls.com/photos/gallery/old/"}
+ ],
+ "root": "https://fitnakedgirls.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "fitnakedgirls",
+ "class": "FitnakedgirlsCategoryExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://fitnakedgirls.com/photos/gallery/a/", {"_extractor": "FitnakedgirlsGalleryExtractor"}],
+  ["queue", "https://fitnakedgirls.com/photos/gallery/b/", "="],
+  ["queue", "https://fitnakedgirls.com/photos/gallery/c/", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fitnakedgirls.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fitnakedgirls.com/photos/gallery/category/some-cat/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://fitnakedgirls.com/photos/gallery/category/some-cat/page/2/"}
+ ],
+ "root": "https://fitnakedgirls.com",
+ "status": 0,
+ "subcategory": "category"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "fitnakedgirls",
+ "class": "FitnakedgirlsTagExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://fitnakedgirls.com/photos/gallery/d/", {"_extractor": "FitnakedgirlsGalleryExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fitnakedgirls.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fitnakedgirls.com/photos/gallery/tag/blonde/"}
+ ],
+ "root": "https://fitnakedgirls.com",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{video_id}_{filename}",
+ "basecategory": "",
+ "category": "fitnakedgirls",
+ "class": "FitnakedgirlsVideoExtractor",
+ "directory": ["{category}", "{title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2025-08-01T08:11:12"}, "slug": "some-video", "title": "Some - Video | x", "video_id": 0}],
+  ["url", "https://fitnakedgirls.com/photos/wp-content/uploads/2025/08/one%20two.mp4", {"date": {"$date": "2025-08-01T08:11:12"}, "extension": "mp4", "filename": "one two", "slug": "some-video", "title": "Some - Video | x", "video_id": 0}],
+  ["url", "https://fitnakedgirls.com/photos/wp-content/uploads/2025/08/2.MP4", {"date": {"$date": "2025-08-01T08:11:12"}, "extension": "mp4", "filename": "2", "slug": "some-video", "title": "Some - Video | x", "video_id": 0}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fitnakedgirls.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fitnakedgirls.com/videos/2025/08/some-video/"}
+ ],
+ "root": "https://fitnakedgirls.com",
+ "status": 0,
+ "subcategory": "video"
+},
+{
+ "archive": "{post_id}_{filename}",
+ "basecategory": "",
+ "category": "fitnakedgirls",
+ "class": "FitnakedgirlsBlogExtractor",
+ "directory": ["{category}", "{title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2025-08-01T08:11:12"}, "post_id": 165409, "slug": "some-one-2", "title": "Some One"}],
+  ["url", "https://fitnakedgirls.com/photos/wp-content/uploads/2025/08/a-1024.jpg", {"date": {"$date": "2025-08-01T08:11:12"}, "extension": "jpg", "filename": "a-1024", "post_id": 165409, "slug": "some-one-2", "title": "Some One"}],
+  ["url", "https://fitnakedgirls.com/photos/wp-content/uploads/2025/08/b.png", {"date": {"$date": "2025-08-01T08:11:12"}, "extension": "png", "filename": "b", "post_id": 165409, "slug": "some-one-2", "title": "Some One"}],
+  ["url", "https://fitnakedgirls.com/photos/wp-content/uploads/2025/08/c.jpg", {"date": {"$date": "2025-08-01T08:11:12"}, "extension": "jpg", "filename": "c", "post_id": 165409, "slug": "some-one-2", "title": "Some One"}],
+  ["url", "https://fitnakedgirls.com/photos/wp-content/uploads/2025/08/e.jpg", {"date": {"$date": "2025-08-01T08:11:12"}, "extension": "jpg", "filename": "e", "post_id": 165409, "slug": "some-one-2", "title": "Some One"}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fitnakedgirls.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fitnakedgirls.com/fitblog/some-one-2/"}
+ ],
+ "root": "https://fitnakedgirls.com",
+ "status": 0,
+ "subcategory": "blog"
+},
+{
+ "archive": "{post_id}_{filename}",
+ "basecategory": "",
+ "category": "fitnakedgirls",
+ "class": "FitnakedgirlsBlogExtractor",
+ "directory": ["{category}", "{title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": null}, "post_id": 0, "slug": "empty", "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fitnakedgirls.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fitnakedgirls.com/fitblog/empty/"}
+ ],
+ "root": "https://fitnakedgirls.com",
+ "status": 0,
+ "subcategory": "blog"
+}]

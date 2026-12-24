@@ -89,10 +89,8 @@ fn (mut x Paheal) extract_post(post_id string) !Value {
 	tags := extr.get(': ', '<')
 	post.set('id', post_id)
 	post.set('tags', tags)
-	mut file_url := extr.get("id='main_image' src='", "'")
-	if file_url == '' {
-		file_url = extr.get("<source src='", "'")
-	}
+	extr.get("id='main_image'", '')
+	file_url := extr.get("src='", "'")
 	post.set('file_url', file_url)
 	post.set('uploader', text.unquote(extr.get("class='username' href='/user/", "'")))
 	post.set('date', dt.parse_iso(extr.get("datetime='", "'")))
@@ -218,7 +216,7 @@ fn (mut x PahealTag) extract_data(post string) !Value {
 		'duration':  v(duration)
 		'tags':      v(text.unescape(tags))
 		'size':      v(text.parse_bytes(value.slice(size, 0, -1)))
-		'date':      v(dt.parse(date, '%B %d, %Y; %H:%M'))
+		'date':      v(dt.parse_iso(date))
 		'filename':  v('${pid} - ${tags}')
 		'extension': v(ext)
 	})

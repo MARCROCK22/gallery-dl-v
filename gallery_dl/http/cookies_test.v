@@ -209,6 +209,10 @@ fn test_jar() {
 	other.set('a', '3', '.b.com')
 	jar.update(other)
 	assert jar.get('a', '.b.com') or { '' } == '3'
+	assert jar.remove('.b.com', '/', 'a')
+	assert !jar.remove('.b.com', '/', 'a')
+	assert !jar.remove('.c.com', '/', 'a')
+	assert jar.get('a') or { '' } == '1'
 	jar.delete('a')
 	assert jar.len() == 1
 	jar.clear()

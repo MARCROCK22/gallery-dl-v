@@ -8,7 +8,7 @@
 module szurubooru
 
 import gallery_dl.dt
-import gallery_dl.extractor { Class, Instance, Site }
+import gallery_dl.extractor { Class, Instance, RequestArgs, Site }
 import gallery_dl.extractor.booru
 import gallery_dl.http
 import gallery_dl.text
@@ -76,9 +76,19 @@ pub const classes = [
 
 struct Szurubooru {
 	booru.BooruExtractor
+mut:
+	headers Value
 }
 
 fn (mut x Szurubooru) init() ! {
+	x.headers = v({
+		'Accept':       'application/json'
+		'Content-Type': 'application/json'
+	})
+	x.on_request = fn [mut x] (url string, a RequestArgs) !&http.Response {
+		return x.accepted_request(url, a)!
+	}
+
 	username := x.config('username')
 	if username.truthy() {
 		x.log.debug("Using HTTP Basic Auth for account '${username}'")
@@ -89,15 +99,34 @@ fn (mut x Szurubooru) init() ! {
 	}
 }
 
-fn (mut x Szurubooru) api_request(endpoint string, params Value) !Value {
+// accepted_request is request() of upstream's class, which accepts that an instance has adult content.
+fn (mut x Szurubooru) accepted_request(url string, a RequestArgs) !&http.Response {
+	response := x.base_request(url, a)!
+	content_type := response.headers.get('Content-Type') or {
+		return value.new_error('KeyError', "'content-type'")
+	}
+	if content_type.starts_with('text/html')
+		&& response.content()!.bytestr().contains('onsent to viewing adult content<') {
+		// the headers of the next requests are the same dict upstream
+		x.headers.delete('Content-Type')
+		mut headers := a.headers.headers()
+		headers.delete('Content-Type')
+		return x.base_request(x.root + '/.gatekeeper/cmd/accept18plusUnverified', RequestArgs{
+			...a
+			method:  'POST'
+			headers: headers
+			data:    v({
+				'originalUrl': response.url[x.root.len..]
+				'consent':     'on'
+			})
+		})!
+	}
+	return response
+}
+
+fn (mut x Szurubooru) request_api(endpoint string, params Value) !Value {
 	url := '${x.root}/api${endpoint}'
-	return x.request_json(url,
-		headers: {
-			'Accept':       'application/json'
-			'Content-Type': 'application/json'
-		}
-		params:  params
-	)!
+	return x.request_json(url, headers: x.headers, params: params)!
 }
 
 fn (mut x Szurubooru) pagination(endpoint string, params Value, emit Emit) ! {
@@ -106,7 +135,7 @@ fn (mut x Szurubooru) pagination(endpoint string, params Value, emit Emit) ! {
 	params.set('limit', x.per_page)
 
 	for {
-		data := x.api_request(endpoint, params)!
+		data := x.request_api(endpoint, params)!
 		results := data.at('results')!
 
 		for post in results.iter()! {
@@ -182,5 +211,5 @@ fn (mut x SzurubooruPost) items() ! {
 }
 
 fn (mut x SzurubooruPost) posts(emit Emit) ! {
-	emit(x.api_request('/post/' + x.group(-1), value.none_)!)!
+	emit(x.request_api('/post/' + x.group(-1), value.none_)!)!
 }

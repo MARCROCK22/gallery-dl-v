@@ -680,4 +680,23 @@
  "root": "https://www.idolcomplex.com",
  "status": 0,
  "subcategory": "pool"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "idolcomplex",
+ "class": "IdolcomplexTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["KeyError", "'next'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://www.idolcomplex.com", "referer": "https://www.idolcomplex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://i.sankakuapi.com/v2/posts/keyset?tags=y&lang=en&limit=100"}
+ ],
+ "root": "https://www.idolcomplex.com",
+ "status": 0,
+ "subcategory": "tag"
 }]

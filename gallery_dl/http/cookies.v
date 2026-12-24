@@ -161,11 +161,14 @@ pub fn (mut j CookieJar) delete(name string, domain ...string) {
 	}
 }
 
-// remove is Python's `jar.clear(domain, path, name)`, without its KeyError.
-fn (mut j CookieJar) remove(domain string, path string, name string) {
-	if domain in j.cookies && path in j.cookies[domain] {
-		j.cookies[domain][path].delete(name)
+// remove is Python's `jar.clear(domain, path, name)`. Instead of a KeyError, it returns false if there is
+// no such cookie.
+pub fn (mut j CookieJar) remove(domain string, path string, name string) bool {
+	if domain !in j.cookies || path !in j.cookies[domain] || name !in j.cookies[domain][path] {
+		return false
 	}
+	j.cookies[domain][path].delete(name)
+	return true
 }
 
 pub fn (mut j CookieJar) clear() {

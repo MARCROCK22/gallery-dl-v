@@ -340,4 +340,67 @@
  "root": "https://twibooru.org",
  "status": 0,
  "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "philomena",
+ "category": "twibooru",
+ "class": "TwibooruPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comment_count": 1, "comments": {"comments": [{"body": "wub", "id": 1}], "total": 1}, "created_at": "2012-06-29T16:07:57Z", "date": {"$date": "2012-06-29T16:07:57"}, "extension": "png", "filename": "20", "format": "png", "id": 20, "view_url": "https://cdn.example.org/20.png"}],
+  ["url", "https://cdn.example.org/20.png", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://twibooru.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://twibooru.org/api/v3/posts/20"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://twibooru.org/api/v3/posts/20/comments"}
+ ],
+ "root": "https://twibooru.org",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "philomena",
+ "category": "twibooru",
+ "class": "TwibooruPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comment_count": 0, "comments": [], "created_at": "2012-06-29T16:07:57Z", "date": {"$date": "2012-06-29T16:07:57"}, "extension": "png", "filename": "21", "format": "png", "id": 21, "view_url": "https://cdn.example.org/21.png"}],
+  ["url", "https://cdn.example.org/21.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://twibooru.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://twibooru.org/api/v3/posts/21"}
+ ],
+ "root": "https://twibooru.org",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "philomena",
+ "category": "twibooru",
+ "class": "TwibooruPostExtractor",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://twibooru.org/api/v3/posts/22/comments'"],
+ "filename": "{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://twibooru.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://twibooru.org/api/v3/posts/22"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://twibooru.org/api/v3/posts/22/comments"}
+ ],
+ "root": "https://twibooru.org",
+ "status": 0,
+ "subcategory": "post"
 }]

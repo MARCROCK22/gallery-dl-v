@@ -235,7 +235,6 @@ pub fn (mut x SankakuTag) setup() ! {
 	}
 }
 
-
 fn (mut x SankakuTag) items() ! {
 	booru.items(mut x)!
 }

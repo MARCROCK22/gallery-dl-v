@@ -269,6 +269,7 @@ fn test_datetime() {
 	assert d.yearday() == 60
 	assert d.ordinal() == 738945
 	assert d.strftime('%Y-%m-%dT%H:%M:%S %a %A %b %B %j %I%p %y %f %% %U %W %V') == '2024-02-29T13:05:09 Thu Thursday Feb February 060 01PM 24 000120 % 08 09 09'
+	assert invalid_datetime.strftime('%Y-%m-%dT%H:%M:%S') == '1-01-01T00:00:00'
 	assert d.repr() == 'datetime.datetime(2024, 2, 29, 13, 5, 9, 120)'
 	assert DateTime{
 		...d

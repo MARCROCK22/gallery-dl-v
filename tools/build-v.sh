@@ -17,4 +17,6 @@ sh ./cmd/tools/vc_compat.sh ./vc/v.c cc -DCUSTOM_DEFINE_v1_fallback -std=c99 -w 
 ./v1 -no-parallel -o v2 -gc none cmd/v
 ./v2 -nocache -o v -gc none cmd/v
 rm -f v1 v2
+# TCC, which compiles debug builds, and the garbage collector.
+make latest_tcc
 ./v -version

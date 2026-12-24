@@ -331,6 +331,38 @@ case("compare", runs=[
 case("actions", files=config({"extractor": {"actions": {
     "error": "exit 5", "warning:.*": "status |= 2", "info": "print $URL"}}}),
     args=CONF + [IMAGE, "$URL/404.jpg", "$URL/image/2.jpg"])
+for name, actions, *args in (
+    ("start", {"debug:^Using": "abort not today"}, IMAGE, IMAGE),
+    ("start-exit", {"debug:^Using": ["print bye", "exit 7"]}, IMAGE, IMAGE),
+    ("exit-message", {"error": "exit no more files"}, "$URL/404.jpg", IMAGE),
+    ("terminate", {"error:Failed to download": "terminate"}, "$URL/404.jpg", IMAGE),
+    ("raise", {"error": "raise ValueError a value"}, "$URL/404.jpg", IMAGE),
+    ("raise-own", {"error": "raise AuthorizationError"}, "$URL/404.jpg", IMAGE),
+    ("no-results", {"info:^No results": "raise RuntimeError"}, "moebooru:$URL/post?tags=nothing",
+     IMAGE),
+    ("api-error", {"error:JSON": "exit 9"}, "moebooru:$URL/post?tags=broken", IMAGE),
+    ("api-error-status", {"error:JSON": ["status = 32", "status |= 1"]},
+     "moebooru:$URL/post?tags=broken", IMAGE),
+    ("range", {"warning:range": "abort"}, "--range", "x", IMAGE, "$URL/image/2.jpg"),
+    ("fallback", {"info:fallback": "abort"}, "-o", "url=[\"missing\", \"file_url\"]",
+     "moebooru:$URL/post?tags=missing", IMAGE),
+    ("scheme", {"*:not supported": "status |= 16"}, "-o", "downloader.http.enabled=false", IMAGE),
+    ("postprocessor", {"warning:not found": "exit 11"}, "-P", "nothing", IMAGE),
+    ("postprocessor-fails", {"error:initialization": "abort"}, "-P", "compare", "-O",
+     "action=nothing", "-P", "exec", IMAGE),
+    ("postprocessor-list", {"debug:^Active": "print active"}, "--mtime", "date", IMAGE),
+    ("flag", {"debug:^Active": "flag download"}, "--mtime", "date", ALL),
+    ("flag-file", {"debug:^Active": "flag file"}, "--mtime", "date", ALL, IMAGE),
+    ("flag-post", {"debug:^Active": "flag post"}, "--mtime", "date", ALL, IMAGE),
+    ("level", {"error": "level ~warning", "warning": "level debug"}, "$URL/404.jpg"),
+    ("keyword", {"debug:^Using": ["keyword name {\"a\": [1, 2]}", "keyword other text"]},
+     "-K", IMAGE),
+    ("wait", {"debug:^Using": "wait 0.1"}, IMAGE),
+    ("wait-input", {"debug:^Using": "wait"}, IMAGE, "$URL/image/2.jpg"),
+    ("exec", {"error": "exec echo error"}, "$URL/404.jpg"),
+):
+    case("actions-" + name, *CONF, *args, files=config({"extractor": {"actions": actions}}),
+         stdin="\n")
 
 # --------------------------------------------------------------------
 # configuration

@@ -113,6 +113,7 @@ fn (mut j Job) setup(site extractor.Site, parent &Job) ! {
 	}
 	extr.log = j.wrap_logger(extr.log)
 	extr.log.debug("Using ${extr.name} for '${extr.url}'")
+	interrupt.check()!
 
 	j.metadata_url = option_name(extr.config2('metadata-url', 'url-metadata', v('_url')))
 	j.metadata_http = option_name(extr.config2('metadata-http', 'http-metadata'))
@@ -240,9 +241,10 @@ pub fn run_job(mut r Runner) !int {
 	if found := dispatch(mut r) {
 		if !found {
 			log.info('No results for ${extr.url}')
+			interrupt.check() or { raised = err }
 		}
 	} else {
-		raised = j.failed(err, log)
+		j.failed(err, log) or { raised = err }
 	}
 
 	if extr.status != 0 {
@@ -257,9 +259,9 @@ pub fn run_job(mut r Runner) !int {
 	return j.status
 }
 
-// failed is what is done about an error of the extractor or of the job. It returns the error if it
-// has to go on to the caller.
-fn (mut j Job) failed(err IError, log &logging.Logger) ?IError {
+// failed is what is done about an error of the extractor or of the job. Its own error is one that has
+// to go on to the caller.
+fn (mut j Job) failed(err IError, log &logging.Logger) ! {
 	extr := j.extractor
 	name := exception.name(err)
 	if exc := exception.get(err) {
@@ -273,11 +275,13 @@ fn (mut j Job) failed(err IError, log &logging.Logger) ?IError {
 		} else if exc.kind == .abort {
 			log.traceback(err)
 			log.error(exc.message)
+			interrupt.check()!
 			j.status |= exc.code()
 		} else if exc.kind in [.terminate, .restart] {
 			return err
 		} else {
 			log.error('${name}: ${err.msg()}')
+			interrupt.check()!
 			log.traceback(err)
 			j.status |= exc.code()
 		}
@@ -285,10 +289,12 @@ fn (mut j Job) failed(err IError, log &logging.Logger) ?IError {
 		log.traceback(err)
 		if name == 'JSONDecodeError' {
 			log.error('Failed to parse JSON data:  ${name}: ${err.msg()}')
+			interrupt.check()!
 			j.status |= 1
 		} else {
 			// regular OSError
 			log.error('Unable to download data:  ${name}: ${err.msg()}')
+			interrupt.check()!
 			j.status |= 128
 		}
 	} else if is_exit(err) {
@@ -296,10 +302,10 @@ fn (mut j Job) failed(err IError, log &logging.Logger) ?IError {
 		return err
 	} else {
 		log.error('An unexpected error occurred: ${name} - ${err.msg()}. Please run gallery-dl again with the --verbose flag, copy its output and report this issue on https://github.com/MARCROCK22/gallery-dl-v/issues .')
+		interrupt.check()!
 		log.traceback(err)
 		j.status |= 1
 	}
-	return none
 }
 
 // Dispatcher calls the handlers of a job for the messages of its extractor.
@@ -487,7 +493,7 @@ fn (mut j Job) prepare_predicates(target string, alt string, skip fn (num int) !
 		if whitelist.truthy() || blacklist.truthy() {
 			mut tags := whitelist.or_(blacklist)
 			if tags == v('/import') {
-				tags = j.import_blacklist(tags)
+				tags = j.import_blacklist(tags)!
 			}
 			predicates << util.predicate_tags(tags, whitelist.truthy())!
 		}
@@ -502,6 +508,7 @@ fn (mut j Job) prepare_predicates(target string, alt string, skip fn (num int) !
 				return err
 			}
 			extr.log.warning(err.msg())
+			interrupt.check()!
 		}
 	}
 
@@ -519,21 +526,24 @@ fn (mut j Job) prepare_predicates(target string, alt string, skip fn (num int) !
 				return err
 			}
 			extr.log.warning('invalid ${target} range: ${err.msg()}')
+			interrupt.check()!
 		}
 	}
 
 	return util.predicate_build(predicates)
 }
 
-fn (mut j Job) import_blacklist(tags Value) Value {
+fn (mut j Job) import_blacklist(tags Value) !Value {
 	log := j.extractor.log
 	// those that can do it log 'Importing account blacklist' themselves
 	imported := j.site.import_blacklist() or {
 		log.error('${exception.name(err)}: ${err.msg()}')
+		interrupt.check()!
 		return value.new_list()
 	}
 	if imported.is_none() {
 		log.warning('Blacklist import unsupported')
+		interrupt.check()!
 		return tags
 	}
 	return imported

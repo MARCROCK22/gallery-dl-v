@@ -41,6 +41,9 @@ pub fn run(args []string, a RunArgs) int {
 
 	return main_(args, a) or {
 		if err is exception.Exit {
+			if message := err.message {
+				output.stderr_write(message + '\n') or {}
+			}
 			return err.code()
 		}
 		name := exception.name(err)

@@ -6,6 +6,7 @@ import gallery_dl.downloader
 import gallery_dl.exception
 import gallery_dl.extractor
 import gallery_dl.hooks
+import gallery_dl.interrupt
 import gallery_dl.logging
 import gallery_dl.output
 import gallery_dl.path
@@ -220,6 +221,7 @@ fn (mut j DownloadJob) download_or_fallback(url string, kwdict Value, mut last &
 		}
 		util.remove_file(j.pathfmt.temppath)
 		j.log.info('Trying fallback URL #${num}')
+		interrupt.check()!
 		if j.download(fallback_url)! {
 			return true
 		}
@@ -381,6 +383,7 @@ fn (mut j DownloadJob) download_instead(kwdict Value) ! {
 		return
 	}
 	j.extractor.log.info('Downloading fallback URL')
+	interrupt.check()!
 	text.nameext_from_url(url, kwdict)
 	filename := kwdict.get('filename').str()
 	if filename.starts_with('HLS') || filename.starts_with('DASH') {
@@ -448,6 +451,7 @@ pub fn (mut j DownloadJob) download(url string) !bool {
 			return err
 		}
 		j.log.warning('${exception.name(err)}: ${err.msg()}')
+		interrupt.check()!
 		return false
 	}
 }
@@ -475,6 +479,7 @@ fn (mut j DownloadJob) get_downloader(scheme string) !(downloader.Downloader, bo
 		}
 	}
 	j.log.error("'${scheme}:' URLs are not supported/enabled")
+	interrupt.check()!
 	for name in schemes {
 		j.unavailable[name] = true
 	}
@@ -506,7 +511,7 @@ pub fn (mut j DownloadJob) initialize(kwdict Value) ! {
 
 	archive_path := extr.config('archive')
 	if archive_path.truthy() {
-		j.open_archive(archive_path)
+		j.open_archive(archive_path)!
 	}
 
 	skip := extr.config('skip', v(true))
@@ -545,7 +550,7 @@ pub fn (mut j DownloadJob) initialize(kwdict Value) ! {
 	}
 }
 
-fn (mut j DownloadJob) open_archive(location Value) {
+fn (mut j DownloadJob) open_archive(location Value) ! {
 	extr := j.extractor
 	table := extr.config('archive-table')
 	prefix := extr.config('archive-prefix').or_none(v(if table.is_none() {
@@ -562,9 +567,11 @@ fn (mut j DownloadJob) open_archive(location Value) {
 		pathfmt: j.pathfmt
 	) or {
 		extr.log.warning("Failed to open download archive at '${location}' (${exception.name(err)}: ${err.msg()})")
+		interrupt.check()!
 		return
 	}
 	extr.log.debug("Using download archive '${location}'")
+	interrupt.check()!
 
 	mut events := extr.config('archive-event')
 	if events.is_none() {
@@ -627,11 +634,13 @@ fn (mut j DownloadJob) init_postprocessors(postprocessors []Value) ! {
 
 		new_postprocessor := postprocessor.find(name) or {
 			log.warning("module '${name}' not found")
+			interrupt.check()!
 			continue
 		}
 		pp := new_postprocessor(mut j.ctx, options) or {
 			log.traceback(err)
 			log.error("'${name}' initialization failed:  ${exception.name(err)}: ${err.msg()}")
+			interrupt.check()!
 			continue
 		}
 		active << pp.repr()

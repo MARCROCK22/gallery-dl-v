@@ -180,11 +180,12 @@ pub fn initialize() int {
 }
 
 fn create(path string) ! {
-	os.mkdir_all(os.dir(path))!
-	if os.exists(path) {
-		return error("File exists: '${path}'")
+	util.makedirs_exist_ok(os.dir(path))!
+	mut fp := util.open_file(path, 'x')!
+	defer {
+		fp.close()
 	}
-	os.write_file(path, basic_config)!
+	fp.write_string(basic_config)!
 }
 
 // open_extern opens a configuration file with an external program, and returns the exit status.

@@ -34,6 +34,10 @@ CHAIN = TRACEBACK + r"(?:.+\n)+\n(?:During handling|The above exception).*:\n\n"
 
 def normalize(text, case):
     """Remove what has to be different"""
+    if "\r\n" in text:
+        # one line about the line ends of Windows is enough
+        mixed = text.count("\r\n") != text.count("\n")
+        text = text.replace("\r\n", "\n") + ("mixed line ends" if mixed else "CRLF")
     # the versions of Python and its modules, and the system
     text = re.sub(
         r"(?m)^\[gallery-dl\]\[debug\] "
@@ -163,7 +167,7 @@ def lines(result):
     out = [f"status {result['status']}"]
     for key in ("stdout", "stderr"):
         for i, text in enumerate(result[key]):
-            out += [f"{key} {i} | {line}" for line in text.split("\n")]
+            out += [f"{key} {i} | {line}" for line in text.replace("\r", "\\r").split("\n")]
     for name, content in result["files"].items():
         out += [f"file {name} | {line}" for line in content.split("\n")]
     for method, path, headers, body in result["requests"]:
@@ -182,6 +186,7 @@ def main():
     parser.add_argument("cases", nargs="*")
     args = parser.parse_args()
 
+    sys.stdout.reconfigure(encoding="utf-8")
     names = args.cases or list(CASES)
     base = tempfile.mkdtemp(prefix="compare-").replace(os.sep, "/")
     upstream = os.path.abspath(args.upstream)

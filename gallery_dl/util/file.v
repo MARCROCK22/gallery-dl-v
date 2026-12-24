@@ -35,7 +35,7 @@ pub fn open_file(path string, mode string) !os.File {
 		}
 	}
 	// Python's 'x' is for writing on its own
-	return os.open_file(path, if mode.contains('x') { mode + 'w' } else { mode }) or {
+	return os.open_file(path, if mode.contains('x') { 'w' + mode } else { mode }) or {
 		return file_error(err, path)
 	}
 }
@@ -50,7 +50,7 @@ pub fn read_file(path string) !string {
 
 // write_file is `with open(path, "w", encoding="utf-8") as fp: fp.write(data)`.
 pub fn write_file(path string, data string) ! {
-	mut fp := open_file(path, 'wb')!
+	mut fp := open_file(path, 'w')!
 	defer {
 		fp.close()
 	}

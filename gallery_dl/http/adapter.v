@@ -250,9 +250,9 @@ fn (mut a Adapter) connect(t &Target) !&Connection {
 fn (t &Target) open_socket(host string, port int) !Stream {
 	addresses := resolve(host, port) or {
 		if t.conn_name.starts_with('SOCKS') {
-			return t.new_connection_error(net_error(.os, '[Errno ${err.code()}] ${err.msg().all_after_last(': ')}', ''))
+			return t.new_connection_error(net_error(.os, address_error(err), ''))
 		}
-		message := "${t.conn_name}: Failed to resolve '${host}' ([Errno ${err.code()}] ${err.msg().all_after_last(': ')})"
+		message := "${t.conn_name}: Failed to resolve '${host}' (${address_error(err)})"
 		return net_error(.name_resolution, message, 'NameResolutionError(${value.str_repr(message)})')
 	}
 	s := t.settings
@@ -262,6 +262,12 @@ fn (t &Target) open_socket(host string, port int) !Stream {
 		}
 		return t.new_connection_error(err)
 	}
+}
+
+// address_error is the text of a socket.gaierror.
+fn address_error(err IError) string {
+	message := $if windows { 'getaddrinfo failed' } $else { err.msg().all_after_last(': ') }
+	return '[Errno ${err.code()}] ${message}'
 }
 
 fn (t &Target) connect_timeout(host string) IError {

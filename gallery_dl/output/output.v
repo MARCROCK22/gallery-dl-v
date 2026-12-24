@@ -66,6 +66,14 @@ pub mut:
 
 const the_streams = &Streams{}
 
+// what ends a line of text
+const line_end = if util.windows { '\r\n' } else { '\n' }
+
+fn init() {
+	translate_line_ends(1, true)
+	translate_line_ends(2, true)
+}
+
 pub fn streams() &Streams {
 	return unsafe { the_streams }
 }
@@ -124,22 +132,29 @@ pub fn configure_standard_streams() {
 		}
 		encoding := options.get('encoding').or_(v('utf-8')).str()
 		errors := options.get('errors').or_(v('replace')).str()
-		newline := options.get('newline').or_(v('\n')).str()
+		newline := options.get('newline').or_(v(line_end)).str()
 
 		if name == 'stdin' {
 			s.stdin_encoding = encoding
 			s.stdin_errors = errors
 			continue
 		}
-		if encoding.to_lower() in ['utf-8', 'utf8'] && newline == '\n' {
+		if encoding.to_lower() in ['utf-8', 'utf8'] && newline == line_end {
 			continue
 		}
-		write := fn [name, encoding, errors, newline] (s string) ! {
-			text := if newline == '\n' { s } else { s.replace('\n', newline) }
+		fd := if name == 'stdout' { 1 } else { 2 }
+		write := fn [fd, encoding, errors, newline] (s string) ! {
+			text := if newline in ['', '\n'] { s } else { s.replace('\n', newline) }
 			data := expr.encode(text, encoding, errors)!
-			mut fp := if name == 'stdout' { os.stdout() } else { os.stderr() }
-			fp.write(data)!
-			fp.flush()
+			translate_line_ends(fd, false)
+			defer {
+				translate_line_ends(fd, true)
+			}
+			if fd == 1 {
+				write_stdout(data.bytestr())!
+			} else {
+				write_stderr(data.bytestr())!
+			}
 		}
 		if name == 'stdout' {
 			s.stdout = write

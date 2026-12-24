@@ -101,8 +101,21 @@ fn replace_file(path_tmp string, path string, content string) ! {
 	os.rename(path_tmp, path)!
 }
 
-// cookies_update updates the session's cookiejar with name-value pairs from a dict.
+// cookies_update updates the session's cookiejar with name-value pairs from a dict, or with the cookies
+// of a cookie_list().
 pub fn (mut x Extractor) cookies_update(pairs Value, domain ...string) {
+	if pairs.is_list() {
+		for c in pairs.arr() {
+			expires := c.get('expires')
+			x.cookies.set_cookie(http.new_cookie(c.get('name').str(), c.get('value').str(),
+				domain:  c.get('domain').str()
+				path:    c.get('path').str()
+				secure:  c.get('secure').truthy()
+				expires: if expires.is_none() { ?i64(none) } else { ?i64(expires.int()) }
+			))
+		}
+		return
+	}
 	x.cookies_update_dict(pairs, domain[0] or { x.cookies_domain })
 }
 
@@ -166,4 +179,16 @@ pub fn cookie_dict(jar &http.CookieJar) Value {
 		d.set(cookie.name, cookie.value)
 	}
 	return d
+}
+
+// cookie_list makes a list of cookies with their domains and all else, to cache a cookiejar.
+pub fn cookie_list(jar &http.CookieJar) Value {
+	return value.list(jar.all().map(value.dict({
+		'name':    v(it.name)
+		'value':   v(it.value)
+		'domain':  v(it.domain)
+		'path':    v(it.path)
+		'secure':  v(it.secure)
+		'expires': if expires := it.expires { v(expires) } else { value.none_ }
+	})))
 }

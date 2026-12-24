@@ -80,6 +80,7 @@ fn test_caught() {
 		assert name(err) == 'AbortExtraction'
 		assert err.msg() == 'x'
 	}
+	fails(abort()) or { assert err.msg() == 'None' }
 	fails(error('x')) or {
 		assert !is_a(err, .gallery_dl)
 		assert get(err) == none

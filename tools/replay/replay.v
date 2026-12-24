@@ -353,7 +353,7 @@ fn plain(x Value, lazy bool) Value {
 			}
 			return res
 		}
-		.list {
+		.list, .tuple {
 			res := new_list()
 			for val in x.arr() {
 				res.push(plain(val, false))

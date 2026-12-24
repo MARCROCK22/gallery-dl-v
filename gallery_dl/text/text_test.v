@@ -291,6 +291,9 @@ fn test_extract_iter() {
 	assert extract_iter(txt, '[', ']') == ['c', 'b', 'a', 'd']
 	assert extract_iter(txt, 'X', 'X') == []
 	assert extract_iter(txt, '[', ']', 6) == ['a', 'd']
+	assert extract_iter(txt, '[', ']', -1) == []
+	assert extract_iter(txt, '[', ']', -5) == ['d']
+	assert extract_iter(txt, '[', ']', -99) == ['c', 'b', 'a', 'd']
 }
 
 fn test_extract_from() {

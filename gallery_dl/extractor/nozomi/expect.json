@@ -420,4 +420,154 @@
  "root": "https://nozomi.la",
  "status": 0,
  "subcategory": "search"
+},
+{
+ "archive": "{dataid}",
+ "basecategory": "",
+ "category": "nozomi",
+ "class": "NozomiIndexExtractor",
+ "directory": ["{category}"],
+ "filename": "{postid} {dataid}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://nozomi.la", "range": "bytes=768-1023", "referer": "https://nozomi.la/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://n.nozomi.la/index.nozomi"}
+ ],
+ "root": "https://nozomi.la",
+ "status": 4,
+ "subcategory": "index"
+},
+{
+ "archive": "{dataid}",
+ "basecategory": "",
+ "category": "nozomi",
+ "class": "NozomiIndexExtractor",
+ "directory": ["{category}"],
+ "filename": "{postid} {dataid}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["someone (x)"], "character": [], "copyright": [], "dataid": "x", "date": {"$date": "2016-07-26T07:32:03"}, "height": 768, "postid": 1, "tags": ["a hat", "coat"], "type": "jpg", "width": 1024}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://nozomi.la", "range": "bytes=0-255", "referer": "https://nozomi.la/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://n.nozomi.la/index.nozomi"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://nozomi.la", "referer": "https://nozomi.la/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://j.gold-usergeneratedcontent.net/post/1//1.json"}
+ ],
+ "root": "https://nozomi.la",
+ "status": 0,
+ "subcategory": "index"
+},
+{
+ "archive": "{dataid}",
+ "basecategory": "",
+ "category": "nozomi",
+ "class": "NozomiIndexExtractor",
+ "directory": ["{category}"],
+ "filename": "{postid} {dataid}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["someone (x)"], "character": [], "copyright": [], "dataid": "x", "date": {"$date": "2016-07-26T07:32:03"}, "height": 768, "postid": 333, "tags": ["a hat", "coat"], "type": "jpg", "width": 1024}]
+ ],
+ "order": [3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://nozomi.la", "range": "bytes=0-255", "referer": "https://nozomi.la/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://n.nozomi.la/index.nozomi"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://nozomi.la", "range": "bytes=256-511", "referer": "https://nozomi.la/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://n.nozomi.la/index.nozomi"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://nozomi.la", "referer": "https://nozomi.la/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://j.gold-usergeneratedcontent.net/post/3/33/333.json"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://nozomi.la", "range": "bytes=512-767", "referer": "https://nozomi.la/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://n.nozomi.la/index.nozomi"}
+ ],
+ "root": "https://nozomi.la",
+ "skipped": {"posts": 3},
+ "status": 4,
+ "subcategory": "index"
+},
+{
+ "archive": "t_{search_tags}_{dataid}",
+ "basecategory": "",
+ "category": "nozomi",
+ "class": "NozomiTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{postid} {dataid}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["someone (x)"], "character": [], "copyright": [], "dataid": "x", "date": {"$date": "2016-07-26T07:32:03"}, "height": 768, "postid": 22, "search_tags": "tag", "tags": ["a hat", "coat"], "type": "jpg", "width": 1024}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://nozomi.la", "range": "bytes=768-1023", "referer": "https://nozomi.la/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://n.nozomi.la/nozomi/tag.nozomi"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://nozomi.la", "referer": "https://nozomi.la/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://j.gold-usergeneratedcontent.net/post/2/2/22.json"}
+ ],
+ "root": "https://nozomi.la",
+ "skipped": {"posts": 129},
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{dataid}",
+ "basecategory": "",
+ "category": "nozomi",
+ "class": "NozomiIndexExtractor",
+ "directory": ["{category}"],
+ "filename": "{postid} {dataid}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["someone (x)"], "character": [], "copyright": [], "dataid": "x", "date": {"$date": "2016-07-26T07:32:03"}, "height": 768, "postid": 1, "tags": ["a hat", "coat"], "type": "jpg", "width": 1024}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://nozomi.la", "range": "bytes=256-511", "referer": "https://nozomi.la/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://n.nozomi.la/index.nozomi"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://nozomi.la", "referer": "https://nozomi.la/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://j.gold-usergeneratedcontent.net/post/1//1.json"}
+ ],
+ "root": "https://nozomi.la",
+ "skipped": {"posts": 64},
+ "status": 0,
+ "subcategory": "index"
+},
+{
+ "archive": "{dataid}",
+ "basecategory": "",
+ "category": "nozomi",
+ "class": "NozomiIndexExtractor",
+ "directory": ["{category}"],
+ "filename": "{postid} {dataid}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://nozomi.la", "range": "bytes=0-255", "referer": "https://nozomi.la/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://n.nozomi.la/index.nozomi"}
+ ],
+ "root": "https://nozomi.la",
+ "skipped": {"posts": 5},
+ "status": 0,
+ "subcategory": "index"
+},
+{
+ "archive": "t_{search_tags}_{dataid}",
+ "basecategory": "",
+ "category": "nozomi",
+ "class": "NozomiSearchExtractor",
+ "directory": ["{category}", "{search_tags:J }"],
+ "filename": "{postid} {dataid}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["someone (x)"], "character": [], "copyright": [], "dataid": "x", "date": {"$date": "2016-07-26T07:32:03"}, "height": 768, "postid": 22, "search_tags": ["one"], "tags": ["a hat", "coat"], "type": "jpg", "width": 1024}],
+  ["directory", {"artist": ["someone (x)"], "character": [], "copyright": [], "dataid": "x", "date": {"$date": "2016-07-26T07:32:03"}, "height": 768, "postid": 1, "search_tags": ["one"], "tags": ["a hat", "coat"], "type": "jpg", "width": 1024}]
+ ],
+ "order": [2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://nozomi.la", "referer": "https://nozomi.la/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://j.gold-usergeneratedcontent.net/nozomi/one.nozomi"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://j.gold-usergeneratedcontent.net/post/2/2/22.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://j.gold-usergeneratedcontent.net/post/1//1.json"}
+ ],
+ "root": "https://nozomi.la",
+ "skipped": {"posts": 1},
+ "status": 0,
+ "subcategory": "search"
 }]

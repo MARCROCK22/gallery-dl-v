@@ -4,7 +4,7 @@
 // it under the terms of the GNU General Public License version 2 as
 // published by the Free Software Foundation.
 
-// Extractors for https://motherless.com/
+// Extractors for https://motherless.xxx/
 module motherless
 
 import gallery_dl.dt
@@ -255,7 +255,7 @@ fn (mut x Motherless) thumb_items(url string, category string) ! {
 	})!
 }
 
-// MotherlessMedia is for a single image/video from motherless.com
+// MotherlessMedia is for a single image/video from motherless.xxx
 struct MotherlessMedia {
 	Motherless
 }
@@ -267,7 +267,7 @@ fn (mut x MotherlessMedia) items() ! {
 	x.yield_url(url, text.nameext_from_url(url, file))!
 }
 
-// MotherlessGallery is for a motherless.com gallery
+// MotherlessGallery is for a motherless.xxx gallery
 struct MotherlessGallery {
 	Motherless
 }

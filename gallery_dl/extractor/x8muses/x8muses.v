@@ -34,18 +34,11 @@ pub const classes = [
 // Album is for image albums on comics.8muses.com
 struct Album {
 	extractor.Extractor
-mut:
-	path   string
-	params string
-}
-
-fn (mut x Album) setup() ! {
-	x.path = x.group(0)
-	x.params = x.group(1)
 }
 
 fn (mut x Album) items() ! {
-	mut url := x.root + x.path + x.params
+	mut path, params := x.group(0), x.group(1)
+	mut url := '${x.root}/porn/${path}${params}'
 
 	for {
 		data := unobfuscate(text.extr(x.request(url)!.text(),
@@ -61,7 +54,7 @@ fn (mut x Album) items() ! {
 			}))!
 			for i, image in images.arr() {
 				hash := image.at('publicUri')!
-				url = x.root + '/image/fl/' + hash.to_str()!
+				url = '${x.root}/image/fl/${hash}'
 				x.yield_url(url, value.dict({
 					'url':       v(url)
 					'page':      v(i + 1)
@@ -80,11 +73,11 @@ fn (mut x Album) items() ! {
 				continue
 			}
 
-			url = x.root + '/comics/album/' + permalink.to_str()!
+			url = '${x.root}/porn/album/${permalink}'
 			x.yield_queue(url, value.dict({
 				'url':        v(url)
-				'name':       album.at('name')!
-				'private':    album.at('isPrivate')!
+				'name':       album.get('name').or_(album.get('displayName'))
+				'private':    album.get('isPrivate')
 				'_extractor': v('_8musesAlbumExtractor')
 			}))!
 		}
@@ -92,11 +85,11 @@ fn (mut x Album) items() ! {
 		if data.at('page')!.compare(data.at('pages')!)! >= 0 {
 			return
 		}
-		mut path, _, num := text.rpartition(x.path.trim_right('/'), '/')
-		if re.re(r'\d+').fullmatch(num) == none {
-			path = x.path
+		tail, _, head := text.rpartition(path.trim_right('/'), '/')
+		if re.re(r'\d+').fullmatch(head) != none {
+			path = tail
 		}
-		url = '${x.root}${path}/${data.at('page')!.int() + 1}${x.params}'
+		url = '${x.root}/porn/${path}/${data.at('page')!.int() + 1}${params}'
 	}
 }
 
@@ -106,7 +99,7 @@ fn (x &Album) make_album(album Value) !Value {
 	res.set('path', album.at('path')!.as_str('split')!.split('/'))
 	res.set('title', album.at('name')!)
 	res.set('private', album.at('isPrivate')!)
-	res.set('url', x.root + '/comics/album/' + album.at('permalink')!.to_str()!)
+	res.set('url', '${x.root}/porn/album/${album.at('permalink')!}')
 	res.set('parent', text.parse_int(album.at('parentId')!))
 	res.set('views', text.parse_int(album.at('numberViews')!))
 	res.set('likes', text.parse_int(album.at('numberLikes')!))

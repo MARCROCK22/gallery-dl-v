@@ -242,6 +242,187 @@
  "archive": "",
  "basecategory": "",
  "category": "pornhub",
+ "class": "PornhubUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.pornhub.com/channels/some-one/avatar", {"_extractor": "PornhubAssetExtractor"}],
+  ["queue", "https://www.pornhub.com/channels/some-one/background", "="],
+  ["queue", "https://www.pornhub.com/channels/some-one/photos", {"_extractor": "PornhubPhotosExtractor"}],
+  ["queue", "https://www.pornhub.com/channels/some-one/gifs", {"_extractor": "PornhubGifsExtractor"}]
+ ],
+ "order": [0, 0, 0, 0],
+ "requests": [],
+ "root": "https://www.pornhub.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{user}/{type}/{id}",
+ "basecategory": "",
+ "category": "pornhub",
+ "class": "PornhubAssetExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{type} {id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "(m=x)(mh=y)1", "id": "123", "type": "avatar", "user": "Some One"}],
+  ["url", "https://ei.example.net/users/a/b/c/avatar123/(m=x)(mh=y)1.jpg?a=1&b=2", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "accessAgeDisclaimerPH=1", "referer": "https://www.pornhub.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornhub.com/model/some-one"}
+ ],
+ "root": "https://www.pornhub.com",
+ "status": 0,
+ "subcategory": "avatar"
+},
+{
+ "archive": "{user}/{type}/{id}",
+ "basecategory": "",
+ "category": "pornhub",
+ "class": "PornhubAssetExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{type} {id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "png", "filename": "(m=x)(mh=y)Ab-12_3", "id": "Ab-12_3", "type": "avatar", "user": ""}],
+  ["url", "https://ei.example.net/a/(m=x)(mh=y)Ab-12_3.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "accessAgeDisclaimerPH=1", "referer": "https://www.pornhub.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornhub.com/model/some-one"}
+ ],
+ "root": "https://www.pornhub.com",
+ "status": 0,
+ "subcategory": "avatar"
+},
+{
+ "archive": "{user}/{type}/{id}",
+ "basecategory": "",
+ "category": "pornhub",
+ "class": "PornhubAssetExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{type} {id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "7", "id": "456", "type": "background", "user": ""}],
+  ["url", "https://ei.example.net/users/a/b/c/cover456/7.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "accessAgeDisclaimerPH=1", "referer": "https://www.pornhub.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornhub.com/channels/some-one"}
+ ],
+ "root": "https://www.pornhub.com",
+ "status": 0,
+ "subcategory": "background"
+},
+{
+ "archive": "{user}/{type}/{id}",
+ "basecategory": "",
+ "category": "pornhub",
+ "class": "PornhubAssetExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{type} {id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "webp", "filename": "banner", "id": "/banner", "type": "background", "user": ""}],
+  ["url", "/banner.webp", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "accessAgeDisclaimerPH=1", "referer": "https://www.pornhub.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornhub.com/pornstar/some-one"}
+ ],
+ "root": "https://www.pornhub.com",
+ "status": 0,
+ "subcategory": "background"
+},
+{
+ "archive": "{user}/{type}/{id}",
+ "basecategory": "",
+ "category": "pornhub",
+ "class": "PornhubAssetExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{type} {id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "accessAgeDisclaimerPH=1", "referer": "https://www.pornhub.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornhub.com/users/some-one"}
+ ],
+ "root": "https://www.pornhub.com",
+ "status": 0,
+ "subcategory": "background"
+},
+{
+ "archive": "{user}/{type}/{id}",
+ "basecategory": "",
+ "category": "pornhub",
+ "class": "PornhubAssetExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{type} {id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "accessAgeDisclaimerPH=1", "referer": "https://www.pornhub.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornhub.com/users/some-one"}
+ ],
+ "root": "https://www.pornhub.com",
+ "status": 0,
+ "subcategory": "background"
+},
+{
+ "archive": "{user}/{type}/{id}",
+ "basecategory": "",
+ "category": "pornhub",
+ "class": "PornhubAssetExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{type} {id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "", "filename": "none", "id": "non", "type": "avatar", "user": "Some One"}],
+  ["url", "none", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "accessAgeDisclaimerPH=1", "referer": "https://www.pornhub.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornhub.com/users/some-one"}
+ ],
+ "root": "https://www.pornhub.com",
+ "status": 0,
+ "subcategory": "avatar"
+},
+{
+ "archive": "{user}/{type}/{id}",
+ "basecategory": "",
+ "category": "pornhub",
+ "class": "PornhubAssetExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://www.pornhub.com/users/gone'"],
+ "filename": "{type} {id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "accessAgeDisclaimerPH=1", "referer": "https://www.pornhub.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornhub.com/users/gone"}
+ ],
+ "root": "https://www.pornhub.com",
+ "status": 4,
+ "subcategory": "avatar"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "pornhub",
  "class": "PornhubPhotosExtractor",
  "directory": ["{category}"],
  "filename": "{filename}.{extension}",

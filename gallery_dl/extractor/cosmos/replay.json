@@ -1,0 +1,110 @@
+{
+ "cases": [
+  {"url": "https://www.cosmos.so/e/691358393",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetElementDetails", "method": "POST", "json": {"data": {"elementView": {"element": {"id": 691358393, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": {"text": "A <n>caption</n>"}, "hasMoreMedia": false, "media": {"url": "https://cdn.example.org/c5a21487-a213", "width": 624, "height": 600}, "multipleMedia": null}}}}}
+   ]},
+  {"url": "cosmos.so/e/2", "options": {"format": "avif"},
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetElementDetails", "method": "POST", "json": {"data": {"other": 1, "elementView": {"element": {"id": 2, "createdAt": null, "generatedCaption": {"x": 1}, "hasMoreMedia": false, "media": {"url": "https://cdn.example.org/dir/two..", "width": 624, "height": 600, "num": 3, "id": 5}}}}}}
+   ]},
+  {"url": "https://cosmos.so/e/3", "options": {"format": null},
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetElementDetails", "method": "POST", "json": {"data": {"elementView": {"element": {"id": 3, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": null, "hasMoreMedia": true, "media": {"url": "https://cdn.example.org/one", "width": 624, "height": 600}, "multipleMedia": [{"url": "https://cdn.example.org/one", "width": 624, "height": 600}, {"url": "https://cdn.example.org/two.mp4", "width": 624, "height": 600, "mux": {"playbackUrl": "https://stream.example.org/2.m3u8", "downloadableUrl": "https://stream.example.org/2/high.mp4", "mp4Url": "https://stream.example.org/2/low.mp4"}}, {"url": "https://cdn.example.org/three.mp4", "width": 624, "height": 600, "mux": {"playbackUrl": "https://stream.example.org/3.m3u8", "downloadableUrl": null, "mp4Url": "https://stream.example.org/3/low.mp4"}}, {"url": "https://cdn.example.org/four.mp4", "width": 624, "height": 600, "mux": {"playbackUrl": "https://stream.example.org/4.m3u8"}}, {"url": "https://cdn.example.org/five.mp4", "width": 624, "height": 600, "mux": null}, {"url": "https://cdn.example.org/abc", "width": 624, "height": 600, "mux": null}]}}}}}
+   ]},
+  {"url": "https://cosmos.so/e/4",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetElementDetails", "method": "POST", "json": {"data": {"elementView": {"element": {"id": 4, "multipleMedia": [{"url": "https://cdn.example.org/one", "width": 624, "height": 600}]}}}}}
+   ]},
+  {"url": "https://cosmos.so/e/5",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetElementDetails", "method": "POST", "json": {"data": {"elementView": {"element": {"id": 5, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": null, "hasMoreMedia": false, "media": {"url": "https://cdn.example.org/v.mp4", "width": 624, "height": 600, "mux": {"x": 1}}}}}}}
+   ]},
+  {"url": "https://cosmos.so/e/6",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetElementDetails", "method": "POST", "json": {"data": {"elementView": {"element": {"id": 6, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": null, "hasMoreMedia": false, "media": {"url": null}}}}}}
+   ]},
+  {"url": "https://cosmos.so/e/7",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetElementDetails", "method": "POST", "json": {"data": null}}
+   ]},
+  {"url": "https://cosmos.so/e/8",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetElementDetails", "method": "POST", "json": {"data": {}}}
+   ]},
+  {"url": "https://cosmos.so/e/9",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetElementDetails", "method": "POST", "json": {"data": {"elementView": null}}}
+   ]},
+  {"url": "https://cosmos.so/e/10",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetElementDetails", "method": "POST", "status": 400, "reason": "Bad Request", "json": {"errors": []}}
+   ]},
+  {"url": "https://www.cosmos.so/search/elements/red%20car+x?sort=y",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=SearchGlobalElements", "method": "POST", "json": {"data": {"searchGlobalElements": {"items": [{"id": 11, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": null, "hasMoreMedia": false, "media": {"url": "https://cdn.example.org/a", "width": 624, "height": 600}}, {"id": 12, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": null, "hasMoreMedia": false, "media": {"url": "https://cdn.example.org/b", "width": 624, "height": 600}}], "meta": {"nextPageCursor": "c=2"}}}}},
+    {"url": "https://api.cosmos.so/graphql?q=SearchGlobalElements", "method": "POST", "json": {"data": {"searchGlobalElements": {"items": [{"id": 13, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": null, "hasMoreMedia": false, "media": {"url": "https://cdn.example.org/c", "width": 624, "height": 600}}], "meta": {"nextPageCursor": "c=3"}}}}},
+    {"url": "https://api.cosmos.so/graphql?q=SearchGlobalElements", "method": "POST", "json": {"data": {"searchGlobalElements": {"items": [], "meta": {}}}}}
+   ]},
+  {"url": "https://www.cosmos.so/search/elements/none",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=SearchGlobalElements", "method": "POST", "json": {"data": {"searchGlobalElements": {"items": [{"id": 11, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": null, "hasMoreMedia": false, "media": {"url": "https://cdn.example.org/a", "width": 624, "height": 600}}]}}}}
+   ]},
+  {"url": "https://www.cosmos.so/search/elements/none",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=SearchGlobalElements", "method": "POST", "json": {"data": {"searchGlobalElements": {"items": [], "meta": null}}}}
+   ]},
+  {"url": "https://www.cosmos.so/search/elements/none",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=SearchGlobalElements", "method": "POST", "json": {"data": {"searchGlobalElements": {"meta": null}}}}
+   ]},
+  {"url": "https://cosmos.so/some.one/collections?x=y",
+   "responses": [
+    {"url": "https://www.cosmos.so/some.one", "text": "<script>{\"other\":{\"data\":{\"user\":{\"no\":1}}},\"result\":{\"data\":{\"user\":{\"id\":77,\"username\":\"some.one\",\"bio\":\"x\"}},\"networkStatus\":7}}</script>"},
+    {"url": "https://api.cosmos.so/graphql?q=GetUserClusters", "method": "POST", "json": {"data": {"userClusters": {"items": [{"id": 1, "slug": "first", "name": "First"}, {"id": 2, "slug": "second"}], "meta": {"nextPageCursor": "p2"}}}}},
+    {"url": "https://api.cosmos.so/graphql?q=GetUserClusters", "method": "POST", "json": {"data": {"userClusters": {"items": [{"id": 3, "slug": "third"}], "meta": {"nextPageCursor": null}}}}}
+   ]},
+  {"url": "https://cosmos.so/gone/collections",
+   "responses": [
+    {"url": "https://www.cosmos.so/gone", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://cosmos.so/some.one/collections#x",
+   "responses": [
+    {"url": "https://www.cosmos.so/some.one", "text": "<script>{\"other\":{\"data\":{\"user\":{\"no\":1}}},\"result\":{\"data\":{\"user\":{\"id\":77,\"a\":1,\"x\":{\"name\":\"x\",\"username\":\"y\"}}},\"networkStatus\":7}}</script>"}
+   ]},
+  {"url": "https://cosmos.so/some.one/caf%C3%A9-chairs",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetClusterBasic", "method": "POST", "json": {"data": {"cluster": {"id": 225, "name": "Café", "slug": "café-chairs", "owner": {"id": 77, "username": "some.one", "bio": "x"}}}}},
+    {"url": "https://api.cosmos.so/graphql?q=GetClusterElements", "method": "POST", "json": {"data": {"clusterElements": {"items": [{"element": {"id": 21, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": null, "hasMoreMedia": false, "media": {"url": "https://cdn.example.org/a", "width": 624, "height": 600}}}, {"element": {"id": 22, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": null, "hasMoreMedia": false, "media": {"url": "https://cdn.example.org/b", "width": 624, "height": 600}}}], "meta": {"nextPageCursor": "p2"}}}}},
+    {"url": "https://api.cosmos.so/graphql?q=GetClusterElements", "method": "POST", "json": {"data": {"clusterElements": {"items": [{"element": {"id": 23, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": null, "hasMoreMedia": false, "media": {"url": "https://cdn.example.org/c", "width": 624, "height": 600}}, "x": 1}], "meta": {"nextPageCursor": ""}}}}}
+   ]},
+  {"url": "https://cosmos.so/some%20one/second",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetClusterBasic", "method": "POST", "json": {"data": {"cluster": {"id": 226}}}},
+    {"url": "https://api.cosmos.so/graphql?q=GetClusterElements", "method": "POST", "json": {"data": {"clusterElements": {"items": [{"x": 1}], "meta": {}}}}}
+   ]},
+  {"url": "https://cosmos.so/some.one/third",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetClusterBasic", "method": "POST", "json": {"data": {"cluster": {"name": "x"}}}}
+   ]},
+  {"url": "https://cosmos.so/some.one/fourth",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetClusterBasic", "method": "POST", "json": {"data": {"cluster": null}}}
+   ]},
+  {"url": "https://www.cosmos.so/some.one?x=y",
+   "responses": [
+    {"url": "https://www.cosmos.so/some.one", "text": "<script>{\"other\":{\"data\":{\"user\":{\"no\":1}}},\"result\":{\"data\":{\"user\":{\"id\":77,\"username\":\"some.one\",\"bio\":\"x\"}},\"networkStatus\":7}}</script>"},
+    {"url": "https://api.cosmos.so/graphql?q=GetUserPublicElementsV2", "method": "POST", "json": {"data": {"elements": {"items": [{"id": 31, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": null, "hasMoreMedia": false, "media": {"url": "https://cdn.example.org/a", "width": 624, "height": 600}}], "meta": {"nextPageCursor": "p2"}}}}},
+    {"url": "https://api.cosmos.so/graphql?q=GetUserPublicElementsV2", "method": "POST", "json": {"data": {"elements": {"items": [{"id": 32, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": null, "hasMoreMedia": false, "media": {"url": "https://cdn.example.org/b", "width": 624, "height": 600}}], "meta": {"nextPageCursor": null}}}}}
+   ]},
+  {"url": "https://www.cosmos.so/id:12345678901",
+   "responses": [
+    {"url": "https://api.cosmos.so/graphql?q=GetUserPublicElementsV2", "method": "POST", "json": {"data": {"elements": {"items": [{"id": 33, "createdAt": "2024-02-12T11:04:51.267675Z", "generatedCaption": null, "hasMoreMedia": false, "media": {"url": "https://cdn.example.org/a", "width": 624, "height": 600}}], "meta": {}}}}}
+   ]},
+  {"url": "https://www.cosmos.so/id:abc"},
+  {"url": "https://www.cosmos.so/nobody",
+   "responses": [
+    {"url": "https://www.cosmos.so/nobody", "text": "<html></html>"}
+   ]}
+ ]
+}

@@ -6,6 +6,11 @@
   {"url": "https://example.org/%27%3C%23/%23%3E%27.jpg?key=%3C%26%3E"},
   {"url": "https://example.org/a/2.JPG?#"},
   {"url": "https://räksmörgås.josefsson.org/räks/Ω.tar.zip"},
-  {"url": "HTTPS://localhost/a%FF/.mp4"}
+  {"url": "HTTPS://localhost/a%FF/.mp4"},
+  {"url": "https://example.org/foo/a%20b.JPG?dl=0&x=1#f", "options": {"transform": {"/foo": "/bar/baz", "([?&])dl=0\\b": "\\1dl=1"}}},
+  {"url": "https://example.org/foo/ä.jpg", "options": {"directlink": {"transform": [["/foo", "/bär/☃"], ["example\\.org", "www.example.com"], ["$", "?q=a%26b"]]}}},
+  {"url": "https://example.org/foo/a.jpg?x=1", "options": {"transform": [["\\.jpg.*", "/"]]}},
+  {"url": "https://example.org/foo/a.jpg", "options": {"transform": {"/bar": "/foo"}}},
+  {"url": "https://example.org/foo/a.jpg", "options": {"transform": []}}
  ]
 }

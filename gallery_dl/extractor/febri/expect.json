@@ -1,0 +1,126 @@
+[{
+ "archive": "{slug}-{num}",
+ "basecategory": "",
+ "category": "febri",
+ "class": "FebriArticleExtractor",
+ "directory": ["{category}", "{date:%Y.%m.%d} {title}"],
+ "filename": "{num:>02}{caption:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "date": {"$date": "2023-07-01T03:05:15"}, "description": "Some \"description\"", "slug": "some_あ", "summary": "A <b>summary</b>", "tags": ["one", "two & 2"], "title": "A & “title”", "url": "https://febri.jp/topics/some_%E3%81%82/"}],
+  ["url", "https://febri.jp/wp/uploads/banner_2400.jpg", {"count": 3, "date": {"$date": "2023-07-01T03:05:15"}, "description": "Some \"description\"", "extension": "jpg", "filename": "banner_2400", "height": 1600, "num": 1, "slug": "some_あ", "summary": "A <b>summary</b>", "tags": ["one", "two & 2"], "title": "A & “title”", "type": "banner", "url": "https://febri.jp/topics/some_%E3%81%82/", "width": 2400}],
+  ["url", "https://febri.jp/wp/uploads/one.jpg", {"caption": "A <caption> <br>", "count": 3, "date": {"$date": "2023-07-01T03:05:15"}, "description": "Some \"description\"", "extension": "jpg", "filename": "one", "num": 2, "slug": "some_あ", "summary": "A <b>summary</b>", "tags": ["one", "two & 2"], "title": "A & “title”", "type": "image", "url": "https://febri.jp/topics/some_%E3%81%82/"}],
+  ["url", "https://febri.jp/wp/uploads/two.PNG?x=1", {"caption": "", "count": 3, "date": {"$date": "2023-07-01T03:05:15"}, "description": "Some \"description\"", "extension": "png", "filename": "two", "num": 3, "slug": "some_あ", "summary": "A <b>summary</b>", "tags": ["one", "two & 2"], "title": "A & “title”", "type": "image", "url": "https://febri.jp/topics/some_%E3%81%82/"}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://febri.jp/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://febri.jp/topics/some_%E3%81%82/"}
+ ],
+ "root": "https://febri.jp",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{slug}-{num}",
+ "basecategory": "",
+ "category": "febri",
+ "class": "FebriArticleExtractor",
+ "directory": ["{category}", "{date:%Y.%m.%d} {title}"],
+ "filename": "{num:>02}{caption:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "date": {"$date": null}, "description": "Some \"description\"", "slug": "plain", "summary": "", "tags": [], "title": "A & “title”", "url": "https://febri.jp/topics/some_%E3%81%82/"}],
+  ["url", "https://febri.jp/wp/uploads/banner_2400.jpg", {"count": 1, "date": {"$date": null}, "description": "Some \"description\"", "extension": "jpg", "filename": "banner_2400", "height": 1600, "num": 1, "slug": "plain", "summary": "", "tags": [], "title": "A & “title”", "type": "banner", "url": "https://febri.jp/topics/some_%E3%81%82/", "width": 2400}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://febri.jp/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://febri.jp/topics/plain/"}
+ ],
+ "root": "https://febri.jp",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{slug}-{num}",
+ "basecategory": "",
+ "category": "febri",
+ "class": "FebriArticleExtractor",
+ "directory": ["{category}", "{date:%Y.%m.%d} {title}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://febri.jp/topics/gone/'"],
+ "filename": "{num:>02}{caption:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://febri.jp/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://febri.jp/topics/gone/"}
+ ],
+ "root": "https://febri.jp",
+ "status": 4,
+ "subcategory": "article"
+},
+{
+ "archive": "{slug}-{num}",
+ "basecategory": "",
+ "category": "febri",
+ "class": "FebriTopicsExtractor",
+ "directory": ["{category}", "{date:%Y.%m.%d} {title}"],
+ "filename": "{num:>02}{caption:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://febri.jp/topics/one/", {"_extractor": "FebriArticleExtractor"}],
+  ["queue", "https://febri.jp/topics/two/?a=1&b=2", "="],
+  ["queue", "https://febri.jp/topics/three/", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://febri.jp/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://febri.jp/topics/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://febri.jp/topics/page/2/"}
+ ],
+ "root": "https://febri.jp",
+ "status": 0,
+ "subcategory": "topics"
+},
+{
+ "archive": "{slug}-{num}",
+ "basecategory": "",
+ "category": "febri",
+ "class": "FebriTopicsExtractor",
+ "directory": ["{category}", "{date:%Y.%m.%d} {title}"],
+ "filename": "{num:>02}{caption:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "", {"_extractor": "FebriArticleExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://febri.jp/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://febri.jp/topics/page/3/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://febri.jp/topics/page/4/"}
+ ],
+ "root": "https://febri.jp",
+ "status": 0,
+ "subcategory": "topics"
+},
+{
+ "archive": "{slug}-{num}",
+ "basecategory": "",
+ "category": "febri",
+ "class": "FebriTopicsExtractor",
+ "directory": ["{category}", "{date:%Y.%m.%d} {title}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://febri.jp/topics/'"],
+ "filename": "{num:>02}{caption:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://febri.jp/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://febri.jp/topics/"}
+ ],
+ "root": "https://febri.jp",
+ "status": 4,
+ "subcategory": "topics"
+}]

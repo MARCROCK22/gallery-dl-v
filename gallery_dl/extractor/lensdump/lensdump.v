@@ -56,6 +56,10 @@ pub const classes = [
 	},
 ]
 
+fn accept_nsfw(mut x extractor.Extractor) {
+	x.cookies.set('ld_nsfw_ok', '1', 'lensdump.com')
+}
+
 fn pagination(mut x extractor.Extractor, first string, begin string, end string, emit Emit) ! {
 	mut page := first
 	for {
@@ -63,13 +67,13 @@ fn pagination(mut x extractor.Extractor, first string, begin string, end string,
 			emit(v(item))!
 		}
 
-		next := text.extr(page, ' data-pagination="next"', '>')
+		pos := page.index(' data-load-more ') or { break }
+		next := text.rextr(page, 'data-src="', '"', pos: pos)
 		if next == '' {
-			return
+			break
 		}
 
-		url := text.urljoin(x.root, text.extr(next, 'href="', '"'))
-		page = x.request(url)!.text()
+		page = x.request(x.root + text.unescape(next))!.text()
 	}
 }
 
@@ -90,6 +94,11 @@ fn (mut x LensdumpAlbum) setup() ! {
 	}
 }
 
+fn (mut x LensdumpAlbum) init() ! {
+	mut base := x.base()
+	accept_nsfw(mut base)
+}
+
 fn (mut x LensdumpAlbum) items() ! {
 	extractor.gallery_items(mut x)!
 }
@@ -104,36 +113,52 @@ fn (mut x LensdumpAlbum) metadata(page string) !Value {
 
 fn (mut x LensdumpAlbum) images(page string, emit Emit) ! {
 	mut base := x.base()
-	pagination(mut base, page, ' class="list-item ', '>', fn [emit] (item Value) ! {
-		image := item.str()
-		mut object := text.extr(image, "data-object='", "'")
+	pagination(mut base, page, '<a class="tile" ', '>', fn [emit] (item Value) ! {
+		tile := item.str()
+		mut object := text.extr(tile, "data-object='", "'")
 		if object == '' {
-			object = text.extr(image, 'data-object="', '"')
+			object = text.extr(tile, 'data-object="', '"')
 		}
 		data := util.json_loads(text.unquote(object))!
-		image_id := data.get('name')
-		image_url := data.get('url')
+		image := data.at('image')!
+		user := data.get('user')
+		name := data.get('filename').as_str('rfind')!
+
+		// without a dot in the name, that is all but its last character
+		image_id := if dot := name.last_index('.') { name[..dot] } else { value.slice(name, 0, -1) }
+		image_url := image.get('url')
 		mut image_title := data.get('title')
 		if !image_title.is_none() {
 			image_title = v(text.unescape(image_title.str()))
 		}
 
 		emit(extractor.image(image_url.str(), value.dict({
-			'id':        image_id
+			'id':        v(image_id)
 			'url':       image_url
 			'title':     image_title
 			'name':      data.get('filename')
-			'filename':  image_id
+			'filename':  v(image_id)
 			'extension': data.get('extension')
 			'width':     v(text.parse_int(data.get('width')))
 			'height':    v(text.parse_int(data.get('height')))
+			'size':      v(text.parse_int(image.get('size')))
+			'user':      if user.truthy() { user.get('username') } else { v('') }
 		})))!
 	})!
 }
 
+struct Lensdump {
+	extractor.Extractor
+}
+
+fn (mut x Lensdump) init() ! {
+	mut base := x.base()
+	accept_nsfw(mut base)
+}
+
 // LensdumpAlbums is for album lists from lensdump.com
 struct LensdumpAlbums {
-	extractor.Extractor
+	Lensdump
 }
 
 fn (mut x LensdumpAlbums) items() ! {
@@ -149,19 +174,19 @@ fn (mut x LensdumpAlbums) items() ! {
 	}
 	page := x.request(url, params: params)!.text()
 
+	base_url := x.root + '/a/'
 	data := v({
 		'_extractor': 'LensdumpAlbumExtractor'
 	})
 	mut base := x.base()
-	pagination(mut base, page, 'data-url-short="', '"', fn [mut x, data] (album_path Value) ! {
-		album_url := text.urljoin(x.root, album_path.str())
-		x.yield_queue(album_url, data)!
+	pagination(mut base, page, 'data-code="', '"', fn [mut x, base_url, data] (album_code Value) ! {
+		x.yield_queue(base_url + album_code.str(), data)!
 	})!
 }
 
 // LensdumpImage is for individual images on lensdump.com
 struct LensdumpImage {
-	extractor.Extractor
+	Lensdump
 }
 
 fn (mut x LensdumpImage) items() ! {
@@ -174,9 +199,9 @@ fn (mut x LensdumpImage) items() ! {
 	data.set('title', text.unescape(extr.get('property="og:title" content="', '"')))
 	url := extr.get('property="og:image" content="', '"')
 	data.set('url', url)
-	data.set('width', text.parse_int(extr.get('property="image:width" content="', '"')))
-	data.set('height', text.parse_int(extr.get('property="image:height" content="', '"')))
-	data.set('date', dt.parse_iso(extr.get('<span title="', '"')))
+	data.set('width', text.parse_int(extr.get('property="og:image:width" content="', '"')))
+	data.set('height', text.parse_int(extr.get('property="og:image:height" content="', '"')))
+	data.set('date', dt.parse_iso(extr.get('datetime="', '"')))
 
 	text.nameext_from_url(url, data)
 	x.yield_directory(data)!

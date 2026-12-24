@@ -162,13 +162,7 @@ fn (mut x Scrolller) login_impl(username string, password string) !Value {
 }
 
 fn (mut x Scrolller) request_graphql(opname string, variables Value, admin bool) !Value {
-	mut headers := {
-		'Content-Type':   ''
-		'Origin':         x.root
-		'Sec-Fetch-Dest': 'empty'
-		'Sec-Fetch-Mode': 'cors'
-		'Sec-Fetch-Site': 'same-site'
-	}
+	mut headers := map[string]string{}
 	data := value.dict({
 		'query':         v(graphql[opname])
 		'variables':     variables
@@ -270,7 +264,7 @@ fn (mut x ScrolllerSubreddit) posts(emit Emit) ! {
 		'filter':      filter
 		'sortBy':      v(sort)
 		'limit':       v(50)
-		'isNsfw':      subreddit.at('isNsfw')!
+		'nsfw':        v(if subreddit.at('isNsfw')!.truthy() { 'NSFW' } else { 'SFW' })
 	})
 	x.pagination('SubredditChildrenQuery', variables, subreddit.at('children')!, emit)!
 }
@@ -285,23 +279,23 @@ fn (mut x ScrolllerUser) items() ! {
 }
 
 fn (mut x ScrolllerUser) posts(emit Emit) ! {
-	query := 'UserPostsQuery'
+	query := 'RedditUserPostsQuery'
 	variables := value.dict({
 		'username': v(text.unquote(x.group(0)))
 		'iterator': value.none_
 		'limit':    v(40)
 		'filter':   value.none_
 		'sortBy':   v('RANDOM')
-		'isNsfw':   v(true)
+		'nsfw':     v('NSFW')
 	})
 
-	mut posts := x.request_graphql(query, variables, true)!.at('getUserPosts')!
+	mut posts := x.request_graphql(query, variables, true)!.at('getRedditUserPosts')!
 	if !posts.is_dict() {
 		return value.new_error('AttributeError', "'${posts.type_name()}' object has no attribute 'get'")
 	}
 	if !posts.get('items').truthy() {
 		posts = value.none_
-		variables.set('isNsfw', false)
+		variables.set('nsfw', 'SFW')
 	}
 
 	x.pagination(query, variables, posts, emit)!
@@ -323,7 +317,7 @@ fn (mut x ScrolllerFollowing) items() ! {
 		'iterator': value.none_
 		'filter':   value.none_
 		'limit':    v(10)
-		'isNsfw':   v(false)
+		'nsfw':     v('SFW')
 		'sortBy':   v('RANDOM')
 	})
 

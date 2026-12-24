@@ -82,13 +82,7 @@ pub const classes = [
 
 fn request_api(mut x extractor.Extractor, endpoint string, params Value) !Value {
 	url := '${root_api}/v3${endpoint}'
-	return x.request_json(url,
-		params:  params
-		headers: {
-			'Referer': x.root + '/'
-			'Origin':  x.root
-		}
-	)!
+	return x.request_json(url, params: params)!
 }
 
 struct Simplyhentai {

@@ -91,23 +91,23 @@ fn (mut x Tapas) login_impl(username string, password util.Secret) !Value {
 		'Referer': url
 	}
 	data := v({
-		'from':     'https://tapas.io/'
+		'from':     x.root + '/'
 		'email':    username
 		'password': password.str()
 	})
-	response := x.request(url, method: 'POST', headers: headers, data: data)!
+	response := x.request(url,
+		method:          'POST'
+		headers:         headers
+		data:            data
+		allow_redirects: false
+	)!
 
-	if response.history.len == 0 || response.history.last().url.contains('/account/signin_fail') {
+	location := response.headers.get_or('location', '')
+	if location == '' || location.contains('/account/signin_fail') {
 		return exception.authentication()
 	}
 
-	return value.dict({
-		'_cpc_': if cookie := response.history[0].cookies.get('_cpc_') {
-			v(cookie)
-		} else {
-			value.none_
-		}
-	})
+	return extractor.cookie_dict(response.cookies)
 }
 
 fn (mut x Tapas) request_api(url string, params Value) !Value {

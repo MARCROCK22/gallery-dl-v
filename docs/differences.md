@@ -74,11 +74,15 @@ All of these are about data that sites do not send, or options with a value of t
 - An option with a value of another type than it can have, such as a list for a number, is sometimes ignored
   where gallery-dl ends with a `TypeError`. An invalid `max-posts` of `pixiv`, `kemono` and `pawchive` is
   reported before the first request.
+- **cien:** articles with a gallery work with the default order of the files; gallery-dl fails with a `TypeError`
+  there, and only downloads galleries with `"order-files": "article"`.
 - **deviantart:** the types of files are those that Python 3.10 knows. Replies to several comments are
   fetched in the order of the comments, not in that of a Python set.
 - **flickr:** IDs in `flic.kr` links have to fit into 64 bits.
 - **gelbooru:** a single favorite in reversed order works; gallery-dl fails with an `AttributeError`.
 - **leakgallery:** an error of the job itself is not logged as one of the page.
+- **reddit:** `pinned` can be `false` for users whose comments are listed without the submission; gallery-dl ends
+  with an `AttributeError`.
 
 Where gallery-dl has a bug, the port has it too, with a comment in the code: `chapter-reverse` has no effect on
 `manganelo`, and so on.

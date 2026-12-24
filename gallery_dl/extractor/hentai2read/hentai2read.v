@@ -1,4 +1,4 @@
-// Copyright 2016-2025 Mike Fährmann
+// Copyright 2016-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -7,8 +7,8 @@
 // Extractors for https://hentai2read.com/
 module hentai2read
 
+import gallery_dl.dt
 import gallery_dl.extractor { Class, Site }
-import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.util
 import gallery_dl.value { Emit, Value, v }
@@ -46,8 +46,44 @@ pub const classes = [
 	},
 ]
 
+fn manga_info(mut x extractor.Extractor, manga_id Value, page_ ?string) !Value {
+	return x.cache('hentai2read._manga_info-${manga_id}', fn [mut x, manga_id, page_] () !Value {
+		page := page_ or { x.request('${x.root}/original/${manga_id}')!.text() }
+
+		data := extract_data(page)!
+		book := data.at('book')!
+		jsonld := data.get('jsonLd').idx(0)!
+		manga_url := book.get('url').or_(v('')).to_str()!
+
+		mut authors := []Value{}
+		for a in jsonld.get('author').or_(value.new_list()).iter()! {
+			authors << a.at('name')!
+		}
+		return value.dict({
+			'manga':       book.get('title')
+			'manga_id':    book.get('id')
+			'manga_url':   v(x.root + manga_url)
+			'manga_slug':  v(manga_url[(manga_url.index('-') or { -1 }) + 1..])
+			'manga_cover': book.get('cover')
+			'description': book.get('description')
+			'type':        book.at('type')!.at('label')!
+			'status':      book.at('status')!.at('label')!
+			'author':      v(authors)
+			'tags':        jsonld.get('genre')
+			'lang':        jsonld.get('inLanguage')
+			'manga_date':  v(dt.parse_iso(jsonld.get('dateModified')))
+		})
+	})!
+}
+
+fn extract_data(page string) !Value {
+	return util.json_loads(text.extr(page, 'data-page="app" type="application/json">', '<'))!.at('props')!
+}
+
 struct Hentai2readChapter {
 	extractor.GalleryExtractor
+mut:
+	data Value
 }
 
 fn (mut x Hentai2readChapter) items() ! {
@@ -55,43 +91,24 @@ fn (mut x Hentai2readChapter) items() ! {
 }
 
 fn (mut x Hentai2readChapter) metadata(page string) !Value {
-	title_, mut pos := text.extract(page, '<title>', '</title>')
-	if pos == 0 {
-		return value.new_error('TypeError', 'expected string or bytes-like object')
-	}
-	mut manga_id, mut chapter_id := '', ''
-	manga_id, pos = text.extract(page, 'data-mid="', '"', pos)
-	chapter_id, pos = text.extract(page, 'data-cid="', '"', pos)
-	chapter, sep, minor := text.partition(x.group(1), '.')
-
-	mut manga, mut type_, mut author, mut title := '', '', v(''), ''
-	if m := re.re(r'Reading (.+) \(([^)]+)\) Hentai(?: by (.*))? - ([^:]+): (.+) . Page 1 ').match_(title_) {
-		manga, type_, title = m.group(1), m.group(2), m.group(5)
-		author = if m.has(3) { v(m.group(3)) } else { value.none_ }
-	} else {
-		x.log.warning("Failed to extract 'manga', 'type', 'author', and 'title' metadata")
-	}
-
-	return value.dict({
-		'manga':         v(manga)
-		'manga_id':      v(text.parse_int(manga_id))
+	data := extract_data(page)!
+	x.data = data
+	ch := data.at('chapter')!
+	chapter, sep, minor := text.partition(ch.at('number')!.as_str('partition')!, '.')
+	mut base := x.base()
+	manga := manga_info(mut base, data.at('book', 'id')!, none)!
+	_, _, title := text.partition(ch.at('label')!.as_str('partition')!, ': ')
+	return manga.merge(value.dict({
 		'chapter':       v(text.parse_int(chapter))
 		'chapter_minor': v(sep + minor)
-		'chapter_id':    v(text.parse_int(chapter_id))
-		'type':          v(type_)
-		'author':        author
+		'chapter_id':    ch.at('id')!
 		'title':         v(title)
-		'lang':          v('en')
-		'language':      v('English')
-	})
+	}))
 }
 
 fn (mut x Hentai2readChapter) images(page string, emit Emit) ! {
-	images := text.extr_opt(page, "'images' : ", ',\n') or {
-		return value.new_error('TypeError', 'expected string or bytes-like object')
-	}
-	for part in util.json_loads(images)!.iter()! {
-		emit(extractor.image('https://hentaicdn.com/hentai' + part.to_str()!))!
+	for url in x.data.at('images')!.iter()! {
+		emit(extractor.image(url.str()))!
 	}
 }
 
@@ -104,42 +121,19 @@ fn (mut x Hentai2readManga) items() ! {
 }
 
 fn (mut x Hentai2readManga) chapters(page string) ![]Value {
+	data := extract_data(page)!
+	mut base := x.base()
+	manga := manga_info(mut base, data.at('book', 'id')!, page)!
+
 	mut results := []Value{}
-
-	start := (page.index('itemscope itemtype="http://schema.org/Book') or { -1 }) + 1
-	manga, manga_end := text.extract(page, '<span itemprop="name">', '</span>', start)
-	mtype, mtype_end := text.extract(page, '<small class="text-danger">[', ']</small>', manga_end)
-	manga_id, _ := text.extract(page, 'data-mid="', '"', mtype_end)
-
-	mut pos := mtype_end
-	for {
-		mut chapter_id, mut url := '', ''
-		chapter_id, pos = text.extract(page, ' data-cid="', '"', pos)
-		if chapter_id == '' {
-			return results
-		}
-		_, pos = text.extract(page, ' href="', '"', pos)
-		url, pos = text.extract(page, ' href="', '"', pos)
-
-		name, end := text.extract(page, '>', '<', pos)
-		if end == pos {
-			return value.new_error('TypeError', "argument of type 'NoneType' is not iterable")
-		}
-		pos = end
-		number, _, title := text.partition(text.strip(text.unescape(name)), ' - ')
-		chapter, sep, minor := text.partition(number, '.')
-
-		results << extractor.chapter(url, value.dict({
-			'manga':         if manga_end == start { value.none_ } else { v(manga) }
-			'manga_id':      v(text.parse_int(manga_id))
+	for ch in data.at('chapters')!.iter()! {
+		chapter, sep, minor := text.partition(ch.at('number')!.as_str('partition')!, '.')
+		results << extractor.chapter(x.root + ch.at('url')!.to_str()!, ch.merge(manga).merge(value.dict({
 			'chapter':       v(text.parse_int(chapter))
 			'chapter_minor': v(sep + minor)
-			'chapter_id':    v(text.parse_int(chapter_id))
-			'type':          if mtype_end == manga_end { value.none_ } else { v(mtype) }
-			'title':         v(title)
-			'lang':          v('en')
-			'language':      v('English')
-		}))
+			'chapter_id':    ch.at('id')!
+			'date':          v(dt.parse(ch.at('date')!, '%b %d, %Y'))
+		})))
 	}
 	return results
 }

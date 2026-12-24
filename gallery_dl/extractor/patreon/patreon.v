@@ -10,7 +10,7 @@ module patreon
 import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor { Class, Extractor, Site }
-import gallery_dl.http
+import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.util
 import gallery_dl.value { DateTime, Emit, Value, new_dict, new_list, v }
@@ -97,7 +97,6 @@ type EmitFile = fn (File) !
 struct Patreon {
 	Extractor
 mut:
-	logged_in  bool
 	images_fmt string  // '' for 'download_url'
 	cursor     string  // '' where upstream has None
 	no_cursor  bool    // update_cursor() does nothing
@@ -105,10 +104,7 @@ mut:
 }
 
 fn (mut x Patreon) init() ! {
-	if x.cookies_check(['session_id'], subdomains: true) {
-		x.logged_in = true
-	} else {
-		x.logged_in = false
+	if !x.cookies_check(['session_id'], subdomains: true) {
 		mut s := state()
 		if s.warning {
 			s.warning = false
@@ -251,18 +247,33 @@ fn (mut x Patreon) attachments(post Value, emit EmitFile) ! {
 fn (mut x Patreon) content(post Value, emit EmitFile) ! {
 	content := post.get('content')
 	if content.truthy() {
-		for img in text.extract_iter(content.str(), '><figure><img src="', '>') {
-			url := text.unescape(if end := img.index('"') {
-				img[..end]
+		pattern := re.re(r'><(?:figure><img|video|audio) src="([^"]+)([^>]*)')
+		for groups in pattern.findall_groups(content.str()) {
+			url := text.unescape(groups[0])
+			if url.starts_with('https://www.patreon.com/api/media/') {
+				media := x.media_file(url) or {
+					x.log.debug('Failed to extract media file ${url.all_after_last('/')} (${exception.name(err)}: ${err.msg()})')
+					continue
+				}
+				emit(media)!
 			} else {
-				value.slice(img, 0, -1)
-			})
-			data := v({
-				'media_id': text.extr(img, 'media_id="', '"')
-			})
-			emit(File{'content', data, url, x.name_of(value.none_, url)!})!
+				data := v({
+					'media_id': text.extr(groups[1], 'media_id="', '"')
+				})
+				emit(File{'content', data, url, x.name_of(value.none_, url)!})!
+			}
 		}
 	}
+}
+
+fn (mut x Patreon) media_file(api_url string) !File {
+	data := x.request_json(api_url)!
+	attr := data.at('data', 'attributes')!
+	mut url := attr.get('download_url')
+	if !url.truthy() {
+		url = attr.at('display', 'url')!
+	}
+	return File{'content', data, url.str(), attr.get('file_name').or_(url)}
 }
 
 fn (mut x Patreon) pagination(first string, emit Emit) ! {
@@ -561,7 +572,15 @@ fn (mut x PatreonCollection) posts(emit Emit) ! {
 	collection_id := x.group(0)
 	collection := x.collection(collection_id)!
 	x.kwdict.set('collection', collection)
-	campaign_id := text.extr(collection.at('thumbnail', 'url')!.str(), '/campaign/', '/')
+	mut campaign_id := text.extr(collection.at('thumbnail', 'url')!.str(), '/campaign/', '/')
+
+	if campaign_id == '' && collection.get('post_ids').truthy() {
+		// On failure to extract campaign ID from thumbnail,
+		// extract it from one of the posts in the collection
+		post_id := collection.at('post_ids')!.idx(0)!
+		data := x.request_json('${x.root}/api/posts/${post_id}?fields[post]=id')!
+		campaign_id = data.at('data', 'relationships', 'campaign', 'data', 'id')!.str()
+	}
 
 	// patreon returns '400 Bad Request' without campaign_id filter
 	url := x.build_url('posts', x.order('collection_order'), '&filter[campaign_id]=${campaign_id}' +
@@ -581,6 +600,24 @@ fn (x &PatreonCollection) order(sort string) string {
 		}
 	}
 	return '&sort=' + sort
+}
+
+// PatreonPost extracts media from a single post.
+struct PatreonPost {
+	Patreon
+}
+
+fn (mut x PatreonPost) items() ! {
+	x.post_items(fn [mut x] (emit Emit) ! {
+		x.posts(emit)!
+	})!
+}
+
+fn (mut x PatreonPost) posts(emit Emit) ! {
+	url := x.build_url('/posts/' + x.group(0), '', '')
+	post := x.request_json(url, notfound: x.cls.subcategory)!
+	included := transform(post.at('included')!)!
+	emit(x.process(post.at('data')!, included)!)!
 }
 
 // PatreonCreator extracts a creator's works.
@@ -636,7 +673,17 @@ fn (mut x PatreonCreator) get_campaign_id(params Value) !Value {
 	}
 
 	// Next.js 13
-	cid := text.extr(page, r'{\"value\":{\"campaign\":{\"data\":{\"id\":\"', r'\"')
+	mut cid := text.extr(page, r'{\"value\":{\"campaign\":{\"data\":{\"id\":\"', r'\"')
+	if cid != '' {
+		return v(cid)
+	}
+
+	cid = text.extr(text.extr(page, '"contentUrl":', ','), '/campaign/', '/')
+	if cid != '' {
+		return v(cid)
+	}
+
+	cid = text.extr(page, r'\"id\":\"NavigationBar_', r'\"')
 	if cid != '' {
 		return v(cid)
 	}
@@ -688,41 +735,4 @@ fn (mut x PatreonUser) posts(emit Emit) ! {
 	url := x.build_url('stream', x.order(''), '&filter[is_following]=true' +
 		'&json-api-use-default-includes=false')
 	x.pagination(url, emit)!
-}
-
-// PatreonPost extracts media from a single post.
-struct PatreonPost {
-	Patreon
-}
-
-fn (mut x PatreonPost) items() ! {
-	x.post_items(fn [mut x] (emit Emit) ! {
-		x.posts(emit)!
-	})!
-}
-
-fn (mut x PatreonPost) posts(emit Emit) ! {
-	mut headers := http.Headers{}
-	if !x.logged_in && x.session.headers.get_or('User-Agent', '') == x.useragent {
-		// enable `.m3u8` manifest downloads
-		headers.set('User-Agent', 'Patreon/14.2.1 (Android; Android 11; Scale/2.10)')
-	}
-
-	url := '${x.root}/posts/${x.group(0)}'
-	page := x.request(url, headers: headers, notfound: x.cls.subcategory)!.text()
-	bootstrap := x.extract_bootstrap(page)!
-
-	post := bootstrap.at('post') or {
-		if exception.name(err) != 'KeyError' {
-			return err
-		}
-		x.log.debug(bootstrap.str())
-		if bootstrap.get('campaignDisciplinaryStatus') == v('suspended') {
-			x.log.warning('Account suspended')
-		}
-		return
-	}
-
-	included := transform(post.at('included')!)!
-	emit(x.process(post.at('data')!, included)!)!
 }

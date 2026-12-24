@@ -46,6 +46,7 @@ def freeze():
     random.randint = lambda a, b: a
     random.randrange = lambda a, b=None, step=1: 0 if b is None else a
     random.choice = lambda items: items[0]
+    random.choices = lambda items, weights=None, *, cum_weights=None, k=1: [items[0]] * k
     random.getrandbits = lambda n: 0
 
     # a job gives its extractors loggers with this method
@@ -146,7 +147,7 @@ class Adapter:
         raw = HTTPResponse(
             body=io.BytesIO(data), headers=h, status=r.get("status", 200),
             reason=r.get("reason", "OK"), preload_content=False, original_response=original,
-            request_method=request.method)  # the answer to HEAD has a length, but no body
+            request_method=request.method)
         return HTTPAdapter().build_response(request, raw)
 
 

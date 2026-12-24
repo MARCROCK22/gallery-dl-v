@@ -1,6 +1,7 @@
 module python
 
 import os
+import gallery_dl.channel
 import gallery_dl.exception
 import gallery_dl.interrupt
 import gallery_dl.logging
@@ -37,10 +38,7 @@ main(requests, output, eval(requests.readline()))
 @[heap]
 struct Server {
 mut:
-	process &os.Process = unsafe { nil }
-	input   int // where the requests go
-	output  int
-	unread  string
+	channel &channel.Channel = unsafe { nil }
 	broken  string // why there is no process anymore
 	// Python knows by a number what only this side can do something with, such as functions. Those of
 	// a request are gone after it, unless keep() has them.
@@ -73,54 +71,23 @@ fn find_python() !string {
 }
 
 fn (mut s Server) start() ! {
-	path := find_python()!
-	requests := os.pipe()!
-	replies := os.pipe()!
-	keep_from_children(requests.write_fd)
-	keep_from_children(replies.read_fd)
-
-	s.process = os.new_process(path)
-	mut args := ['-c', boot, for_child(requests.read_fd), for_child(replies.write_fd)]
-	args << os.args
-	s.process.set_args(args)
-	s.process.run()
-	os.fd_close(requests.read_fd)
-	os.fd_close(replies.write_fd)
-	s.input = requests.write_fd
-	s.output = replies.read_fd
-
-	// as in Python, where writing to a process that has ended is an error and not the end
-	$if !windows {
-		os.signal_opt(.pipe, fn (_ os.Signal) {})!
-	}
+	s.channel = channel.start('python3', find_python()!, fn (input string, output string) []string {
+		mut args := ['-c', boot, input, output]
+		args << os.args
+		return args
+	}, fn [mut s] () ! {
+		s.interrupt()
+	})!
 	for source in [server_source, exception_source] {
-		os.fd_write(s.input, value.json_dumps(v(source)) + '\n')
+		s.channel.write(value.json_dumps(v(source)))
 	}
 }
 
 fn (mut s Server) read_line() !string {
-	mut parts := [s.unread]
-	for {
-		if i := parts.last().index('\n') {
-			last := parts.pop()
-			s.unread = last[i + 1..]
-			return parts.join('') + last[..i]
-		}
-		s.interrupt()
-		if interrupt.is_active() && !wait_channel(s.output) {
-			continue
-		}
-		chunk, n := os.fd_read(s.output, 65536)
-		if n <= 0 {
-			break
-		}
-		parts << chunk
+	return s.channel.read_line() or {
+		s.broken = err.msg()
+		return err
 	}
-	os.fd_close(s.input)
-	os.fd_close(s.output)
-	s.process.wait()
-	s.broken = 'python3 has ended with status ${s.process.code}'
-	return new_error('RuntimeError', s.broken)
 }
 
 // interrupt makes Python raise the error that interrupt.check() returns, in the function that is running.
@@ -135,8 +102,7 @@ fn (mut s Server) interrupt() {
 		}
 		s.interrupted = true
 		s.sent = err
-		os.fd_write(s.input, value.json_dumps(new_dict_of('interrupt', error_dict(err, sent_number))) +
-			'\n')
+		s.channel.write(value.json_dumps(new_dict_of('interrupt', error_dict(err, sent_number))))
 	}
 }
 
@@ -184,7 +150,7 @@ fn (mut s Server) answer(number int, args []Value) {
 		s.errors[s.last] = err
 		new_dict_of('e', error_dict(err, s.last))
 	}
-	os.fd_write(s.input, value.json_dumps(reply) + '\n')
+	s.channel.write(value.json_dumps(reply))
 }
 
 fn (mut s Server) call(number int, args []Value) !Value {
@@ -223,7 +189,7 @@ fn (mut s Server) request(name string, args []Value) !Value {
 	if s.broken != '' {
 		return new_error('RuntimeError', s.broken)
 	}
-	if isnil(s.process) {
+	if isnil(s.channel) {
 		s.start()!
 	}
 
@@ -235,10 +201,10 @@ fn (mut s Server) request(name string, args []Value) !Value {
 	mut codec := Codec{
 		server: s
 	}
-	os.fd_write(s.input, value.json_dumps(dict({
+	s.channel.write(value.json_dumps(dict({
 		'f': v(name)
 		'a': value.list(args.map(codec.encode(it)))
-	})) + '\n')
+	})))
 	for {
 		reply := value.json_loads(s.read_line()!)!
 		if reply.has('log') {

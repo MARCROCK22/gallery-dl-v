@@ -128,6 +128,12 @@ fn (mut s State) file() !string {
 		}
 		return value.new_error('TypeError', 'expected str, bytes or os.PathLike object, not ${file.type_name()}')
 	}
+	s.path = os.join_path(directory()!, 'cache.sqlite3')
+	return s.path
+}
+
+// directory is where the database is by default.
+pub fn directory() !string {
 	parent := if util.windows {
 		os.getenv_opt('APPDATA') or { '~' }
 	} else {
@@ -135,8 +141,7 @@ fn (mut s State) file() !string {
 	}
 	cachedir := util.expand_path(os.join_path(parent, 'gallery-dl'))
 	fs.makedirs_exist_ok(cachedir)!
-	s.path = os.join_path(cachedir, 'cache.sqlite3')
-	return s.path
+	return cachedir
 }
 
 // error logs why there is no database.

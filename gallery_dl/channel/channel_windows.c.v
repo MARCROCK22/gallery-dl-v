@@ -1,4 +1,4 @@
-module python
+module channel
 
 import time
 
@@ -9,8 +9,8 @@ fn C._get_osfhandle(fd int) voidptr
 fn C.SetHandleInformation(handle voidptr, mask u32, flags u32) bool
 fn C.PeekNamedPipe(pipe voidptr, buffer voidptr, size i32, read voidptr, available voidptr, left voidptr) bool
 
-// wait_channel waits a moment for something to read. It returns false if there is nothing.
-fn wait_channel(fd int) bool {
+// wait waits a moment for something to read. It returns false if there is nothing.
+fn wait(fd int) bool {
 	handle := C._get_osfhandle(fd)
 	mut available := u32(0)
 	for i in 0 .. 20 {

@@ -63,6 +63,8 @@ Python module becomes a V module, and its functions keep their names, so `text.e
 | `expr` | `eval` | Python expressions, for filters and `\fE` |
 | `util` | `util.py` | everything else that is shared |
 | `python` | - | the user's own Python modules, Jinja templates and yt-dlp, which run in a `python3` process |
+| `script` | - | the user's own scripts in V, which run in a process of their own; [gallery-dl has none](v-scripts.md) |
+| `channel` | - | the pipes to the processes of `python` and `script` |
 | `fs` | `os` | functions for files and directories, with Python's exceptions |
 | `netrc` | `netrc` | the names and passwords of `~/.netrc` |
 | `config`, `cache`, `cookies`, `ytdl` | the same | the same |

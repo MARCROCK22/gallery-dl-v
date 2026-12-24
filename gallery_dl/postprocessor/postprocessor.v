@@ -32,6 +32,7 @@ pub fn find(name string) ?Constructor {
 		'python' { new_python }
 		'rename' { new_rename }
 		'ugoira' { new_ugoira }
+		'v' { new_v }
 		'zip' { new_zip }
 		else { none }
 	}

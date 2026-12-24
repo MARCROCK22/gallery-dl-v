@@ -165,6 +165,57 @@ fn test_find() {
 }
 
 // --------------------------------------------------------------------
+// v
+
+fn test_v() {
+	os.setenv(if util.windows { 'APPDATA' } else { 'XDG_CACHE_HOME' }, os.join_path(basedir, 'cache'), true)
+	os.write_file(os.join_path(basedir, 'media.v'), "import json2
+
+fn process(mut meta map[string]json2.Any) ! {
+	if 'fail' in meta {
+		return error('no')
+	}
+	meta['path'] = meta['_path'] or { return error('no path') }
+	meta['private'] = json2.Any('_private' in meta)
+	meta['_path'] = json2.Any('x')
+	meta['_new'] = json2.Any(1)
+	meta.delete('extension')
+}
+")!
+	date := value.json_loads('"2026-12-24"')!
+	mut m := new_mock({
+		'_private': v(1)
+		'date':     date
+	})
+	defer {
+		m.restore()
+	}
+	pp := m.create('v', '{"function": "GDL/media.v:process", "archive": ":memory:", "archive-format": "{n}"}'.replace('GDL',
+		basedir.replace('\\', '/')))!
+	assert pp.repr() == 'VPP'
+	m.job.pathfmt.kwdict.set('n', v(1))
+	m.trigger('after')!
+	assert m.get('path') == v(m.job.pathfmt.path)
+	assert m.get('private') == v(false)
+	assert m.get('_private') == v(1)
+	assert m.get('_new') == v(1)
+	assert !m.job.pathfmt.kwdict.has('_path')
+	assert !m.job.pathfmt.kwdict.has('extension')
+
+	// the archive has it
+	m.job.pathfmt.kwdict.delete('path')
+	m.trigger('after')!
+	assert !m.job.pathfmt.kwdict.has('path')
+
+	m.job.pathfmt.kwdict.set('n', v(2))
+	m.job.pathfmt.kwdict.set('fail', v(true))
+	for _ in 0 .. 2 {
+		m.trigger('after')!
+		assert m.lines().last().ends_with("media.v:process' failed (RuntimeError: no)")
+	}
+}
+
+// --------------------------------------------------------------------
 // actions
 
 fn test_actions() {

@@ -16,5 +16,6 @@ runs:
       run: dpkg -s libsqlite3-dev >/dev/null 2>&1 || (sudo apt-get update -q && sudo apt-get install -qy libsqlite3-dev)
     - shell: bash
       run: |
-        echo "$PWD/vendor/v" >> "$GITHUB_PATH"
+        # for Windows, C:\... and not /c/...: V itself looks for programs in PATH
+        echo "$(cygpath -w "$PWD/vendor/v" 2>/dev/null || echo "$PWD/vendor/v")" >> "$GITHUB_PATH"
         echo "V_C_ERROR_BUG_REPORT_DISABLED=1" >> "$GITHUB_ENV"

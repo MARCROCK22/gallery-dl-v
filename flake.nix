@@ -42,6 +42,7 @@
         in
         {
           default = callPackage ./nix/package.nix { inherit v; };
+          inherit v;
         }
       );
     };

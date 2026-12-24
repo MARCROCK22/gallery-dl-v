@@ -1,4 +1,4 @@
-module python
+module channel
 
 #include <poll.h>
 
@@ -14,9 +14,9 @@ $if macos || ios || freebsd || openbsd || dragonfly || android || termux {
 	fn C.poll(fds &C.pollfd, nfds uint, timeout i32) i32
 }
 
-// wait_channel waits a moment, or until a signal, for something to read. It returns false if there is
+// wait waits a moment, or until a signal, for something to read. It returns false if there is
 // nothing.
-fn wait_channel(fd int) bool {
+fn wait(fd int) bool {
 	mut descriptor := C.pollfd{
 		fd:     i32(fd)
 		events: i16(C.POLLIN)

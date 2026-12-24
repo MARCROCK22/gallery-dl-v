@@ -19,6 +19,7 @@ import gallery_dl.python
 import gallery_dl.text
 import gallery_dl.util
 import gallery_dl.value { Value, new_dict, v }
+// V bug: https://github.com/vlang/v/issues/35936
 import gallery_dl.ytdl as youtube_dl
 
 const source = $embed_file('ytdl.py').to_string()

@@ -1,0 +1,146 @@
+[{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "dankefuerslesen",
+ "class": "DankefuerslesenChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": "Two", "author": "One", "chapter": 2, "chapter_minor": "", "count": 2, "date": {"$date": "2025-02-09T19:03:08"}, "description": "<p>x</p>", "group": ["Good Scans", "Others"], "group_id": 69, "lang": [], "language": [], "manga": "Some Manga", "manga_slug": "some-manga", "title": "T", "volume": 1}],
+  ["url", "https://danke.moe/media/manga/some-manga/chapters/0002_x/69/01.png", {"artist": "Two", "author": "One", "chapter": 2, "chapter_minor": "", "count": 2, "date": {"$date": "2025-02-09T19:03:08"}, "description": "<p>x</p>", "extension": "png", "filename": "01", "group": ["Good Scans", "Others"], "group_id": 69, "lang": [], "language": [], "manga": "Some Manga", "manga_slug": "some-manga", "page": 1, "title": "T", "volume": 1}],
+  ["url", "https://danke.moe/media/manga/some-manga/chapters/0002_x/69/02.jpg", {"artist": "Two", "author": "One", "chapter": 2, "chapter_minor": "", "count": 2, "date": {"$date": "2025-02-09T19:03:08"}, "description": "<p>x</p>", "extension": "jpg", "filename": "02", "group": ["Good Scans", "Others"], "group_id": 69, "lang": [], "language": [], "manga": "Some Manga", "manga_slug": "some-manga", "page": 2, "title": "T", "volume": 1}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danke.moe/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://danke.moe/api/series/some-manga/"}
+ ],
+ "root": "https://danke.moe",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "dankefuerslesen",
+ "class": "DankefuerslesenChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": "Two", "author": "One", "chapter": 2, "chapter_minor": ".5", "count": 1, "date": {"$date": "2025-02-09T19:03:08"}, "description": "<p>x</p>", "group": ["Solo"], "group_id": 70, "lang": [], "language": [], "manga": "Some Manga", "manga_slug": "some-manga", "title": "", "volume": 0}],
+  ["url", "https://danke.moe/media/manga/some-manga/chapters/0002-5_x/70/01.png", {"artist": "Two", "author": "One", "chapter": 2, "chapter_minor": ".5", "count": 1, "date": {"$date": "2025-02-09T19:03:08"}, "description": "<p>x</p>", "extension": "png", "filename": "01", "group": ["Solo"], "group_id": 70, "lang": [], "language": [], "manga": "Some Manga", "manga_slug": "some-manga", "page": 1, "title": "", "volume": 0}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danke.moe/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://danke.moe/api/series/some-manga/"}
+ ],
+ "root": "https://danke.moe",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "dankefuerslesen",
+ "class": "DankefuerslesenChapterExtractor",
+ "directory": ["{category}", "{manga}"],
+ "filename": "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": "Two", "author": "One", "chapter": 2, "chapter_minor": ".5", "count": 0, "date": {"$date": "2025-02-09T19:03:08"}, "description": "<p>x</p>", "group": ["Solo"], "group_id": 70, "lang": [], "language": [], "manga": "Some Manga", "manga_slug": "some-manga", "title": "", "volume": 0}],
+  ["url", "https://danke.moe/api/download_chapter/some-manga/2-5/", {"artist": "Two", "author": "One", "chapter": 2, "chapter_minor": ".5", "count": 0, "date": {"$date": "2025-02-09T19:03:08"}, "description": "<p>x</p>", "extension": "zip", "group": ["Solo"], "group_id": 70, "lang": [], "language": [], "manga": "Some Manga", "manga_slug": "some-manga", "page": 0, "title": "", "type": "archive", "url": "https://danke.moe/api/download_chapter/some-manga/2-5/", "volume": 0}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danke.moe/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://danke.moe/api/series/some-manga/"}
+ ],
+ "root": "https://danke.moe",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "dankefuerslesen",
+ "class": "DankefuerslesenChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["RuntimeError", "generator raised StopIteration"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danke.moe/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://danke.moe/api/series/some-manga/"}
+ ],
+ "root": "https://danke.moe",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "dankefuerslesen",
+ "class": "DankefuerslesenChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'99'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danke.moe/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://danke.moe/api/series/some-manga/"}
+ ],
+ "root": "https://danke.moe",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "dankefuerslesen",
+ "class": "DankefuerslesenMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://danke.moe/read/manga/some-manga/2/1/", {"_extractor": "DankefuerslesenChapterExtractor", "artist": "Two", "author": "One", "chapter": 2, "chapter_minor": "", "description": "<p>x</p>", "folder": "0002_x", "groups": {"69": ["01.png", "02.jpg"]}, "lang": [], "language": [], "release_date": {"69": 1739127788}, "slug": "some-manga", "title": "T", "volume": "1"}],
+  ["queue", "https://danke.moe/read/manga/some-manga/2-5/1/", {"_extractor": "DankefuerslesenChapterExtractor", "artist": "Two", "author": "One", "chapter": 2, "chapter_minor": ".5", "description": "<p>x</p>", "folder": "0002-5_x", "groups": {"70": ["01.png"]}, "lang": [], "language": [], "release_date": {"70": 1739127788}, "slug": "some-manga", "title": "", "volume": null}],
+  ["queue", "https://danke.moe/read/manga/some-manga/3/1/", {"_extractor": "DankefuerslesenChapterExtractor", "artist": "Two", "author": "One", "chapter": 3, "chapter_minor": "", "description": "<p>x</p>", "folder": "0003", "groups": {}, "lang": [], "language": [], "release_date": {"69": 1739127788}, "slug": "some-manga", "title": "T", "volume": "1"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danke.moe/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://danke.moe/api/series/some-manga/"}
+ ],
+ "root": "https://danke.moe",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "dankefuerslesen",
+ "class": "DankefuerslesenMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://danke.moe/read/manga/some-manga/3/1/", {"_extractor": "DankefuerslesenChapterExtractor", "artist": "Two", "author": "One", "chapter": 3, "chapter_minor": "", "description": "<p>x</p>", "folder": "0003", "groups": {}, "lang": [], "language": [], "release_date": {"69": 1739127788}, "slug": "some-manga", "title": "T", "volume": "1"}],
+  ["queue", "https://danke.moe/read/manga/some-manga/2-5/1/", {"_extractor": "DankefuerslesenChapterExtractor", "artist": "Two", "author": "One", "chapter": 2, "chapter_minor": ".5", "description": "<p>x</p>", "folder": "0002-5_x", "groups": {"70": ["01.png"]}, "lang": [], "language": [], "release_date": {"70": 1739127788}, "slug": "some-manga", "title": "", "volume": null}],
+  ["queue", "https://danke.moe/read/manga/some-manga/2/1/", {"_extractor": "DankefuerslesenChapterExtractor", "artist": "Two", "author": "One", "chapter": 2, "chapter_minor": "", "description": "<p>x</p>", "folder": "0002_x", "groups": {"69": ["01.png", "02.jpg"]}, "lang": [], "language": [], "release_date": {"69": 1739127788}, "slug": "some-manga", "title": "T", "volume": "1"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danke.moe/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://danke.moe/api/series/some-manga/"}
+ ],
+ "root": "https://danke.moe",
+ "status": 0,
+ "subcategory": "manga"
+}]

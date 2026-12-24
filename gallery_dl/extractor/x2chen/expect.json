@@ -1,0 +1,180 @@
+[{
+ "archive": "{board}_{thread}_{no}_{time}",
+ "basecategory": "2chen",
+ "category": "sturdychan",
+ "class": "_2chenThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{time} {filename}.{extension}",
+ "kwdict": {"board": "tv", "thread": "268929", "title": "「/ttg/ & more」"},
+ "log": [],
+ "messages": [
+  ["directory", {}],
+  ["url", "https://sturdychan.help/assets/images/src/abc.png", {"date": {"$date": "2024-01-23T10:20:30"}, "extension": "png", "filename": "some & name", "hash": "0000000000000000000000000000000000000001", "name": "Anonymous", "no": "1", "time": 1706005230, "url": "https://sturdychan.help/assets/images/src/abc.png"}],
+  ["url", "https://cdn.example.org/src/def.webm", {"date": {"$date": "2024-02-01T00:00:00"}, "extension": "webm", "filename": "clip one", "hash": "0000000000000000000000000000000000000003", "name": "Tom <3", "no": "3", "time": 1706745600, "url": "https://cdn.example.org/src/def.webm"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sturdychan.help/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sturdychan.help/tv/268929"}
+ ],
+ "root": "https://sturdychan.help",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{no}_{time}",
+ "basecategory": "2chen",
+ "category": "sturdychan",
+ "class": "_2chenThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["ValueError", "year 0 is out of range"],
+ "filename": "{time} {filename}.{extension}",
+ "kwdict": {"board": "tv", "thread": "303786", "title": "t"},
+ "log": [],
+ "messages": [
+  ["directory", {}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sturdychan.help/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sturdychan.help/jp/303786"}
+ ],
+ "root": "https://sturdychan.help",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{no}_{time}",
+ "basecategory": "2chen",
+ "category": "schan",
+ "class": "_2chenThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{time} {filename}.{extension}",
+ "kwdict": {"board": null, "thread": "12", "title": "first"},
+ "log": [],
+ "messages": [
+  ["directory", {}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://schan.help/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://schan.help/jp/12"}
+ ],
+ "root": "https://schan.help",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{no}_{time}",
+ "basecategory": "2chen",
+ "category": "schan",
+ "class": "_2chenThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{time} {filename}.{extension}",
+ "kwdict": {"board": "jp", "thread": "13"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://schan.help/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://schan.help/jp/13"}
+ ],
+ "root": "https://schan.help",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{no}_{time}",
+ "basecategory": "2chen",
+ "category": "chan.example.org",
+ "class": "_2chenThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{time} {filename}.{extension}",
+ "kwdict": {"board": "jp", "thread": "14", "title": "own"},
+ "log": [],
+ "messages": [
+  ["directory", {}],
+  ["url", "https://chan.example.org/b.jpg", {"date": {"$date": "2024-01-23T10:20:30"}, "extension": "", "filename": "b", "hash": "0000000000000000000000000000000000000006", "name": "Anonymous", "no": "6", "time": 1706005230, "url": "https://chan.example.org/b.jpg"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://chan.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://chan.example.org/jp/14"}
+ ],
+ "root": "https://chan.example.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{no}_{time}",
+ "basecategory": "2chen",
+ "category": "schan",
+ "class": "_2chenThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["NotFoundError", "Requested thread could not be found"],
+ "filename": "{time} {filename}.{extension}",
+ "kwdict": {"thread": "404"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://schan.help/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://schan.help/jp/404"}
+ ],
+ "root": "https://schan.help",
+ "status": 4,
+ "subcategory": "thread"
+},
+{
+ "archive": "",
+ "basecategory": "2chen",
+ "category": "sturdychan",
+ "class": "_2chenBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://sturdychan.help/co/1", {"_extractor": "_2chenThreadExtractor"}],
+  ["queue", "https://sturdychan.help/co/2", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sturdychan.help/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sturdychan.help/co/catalog"}
+ ],
+ "root": "https://sturdychan.help",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "2chen",
+ "category": "sturdychan",
+ "class": "_2chenBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sturdychan.help/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sturdychan.help/tv/catalog"}
+ ],
+ "root": "https://sturdychan.help",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "2chen",
+ "category": "schan",
+ "class": "_2chenBoardExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested board could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://schan.help/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://schan.help/tv/catalog"}
+ ],
+ "root": "https://schan.help",
+ "status": 4,
+ "subcategory": "board"
+}]

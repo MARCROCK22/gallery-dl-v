@@ -1,0 +1,125 @@
+[{
+ "archive": "{board}_{thread}_{no}",
+ "basecategory": "",
+ "category": "4chanarchives",
+ "class": "_4chanarchivesThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} - {title}"],
+ "filename": "{no}-{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a", "com": "x > <b>y</b>", "extension": "JPG", "filename": "some name.1", "fsize": "1.2 MB", "h": 480, "name": "Anon", "no": 12345, "thread": "12345", "time": "23/01/24(Tue)10:20:30", "title": "Tom & Jerry", "url": "https://i.example.org/1/some.name.JPG", "w": 640}],
+  ["url", "https://i.example.org/1/some.name.JPG", "="],
+  ["directory", {"board": "a", "com": "no file", "name": "Anon", "no": 12346, "thread": "12345", "time": "23/01/24(Tue)10:20:30", "title": "Tom & Jerry"}],
+  ["directory", {"board": "a", "com": "", "extension": "org/2", "filename": "", "fsize": "12 KB", "h": 0, "name": "Anon", "no": 12347, "thread": "12345", "time": "23/01/24(Tue)10:20:30", "title": "Tom & Jerry", "url": "https://i.example.org/2", "w": 0}],
+  ["url", "https://i.example.org/2", "="],
+  ["directory", {"board": "a", "com": "", "name": "Anon", "no": 0, "thread": "12345", "time": "23/01/24(Tue)10:20:30", "title": "Tom & Jerry"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://4chanarchives.com/board/a/thread/12345"}
+ ],
+ "root": "https://4chanarchives.com",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{no}",
+ "basecategory": "",
+ "category": "4chanarchives",
+ "class": "_4chanarchivesThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} - {title}"],
+ "filename": "{no}-{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a", "com": "A <b>bold</b> title & <br>more words 'until' the 50th character — ends it", "name": "Anon", "no": 12346, "thread": "12346", "time": "23/01/24(Tue)10:20:30", "title": "A bold title & more words 'until' the 50th charact"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://4chanarchives.com/board/a/thread/12346"}
+ ],
+ "root": "https://4chanarchives.com",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{no}",
+ "basecategory": "",
+ "category": "4chanarchives",
+ "class": "_4chanarchivesThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} - {title}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{no}-{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://4chanarchives.com/board/a/thread/12347"}
+ ],
+ "root": "https://4chanarchives.com",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{no}",
+ "basecategory": "",
+ "category": "4chanarchives",
+ "class": "_4chanarchivesThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} - {title}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://4chanarchives.com/board/a/thread/404'"],
+ "filename": "{no}-{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://4chanarchives.com/board/a/thread/404"}
+ ],
+ "root": "https://4chanarchives.com",
+ "status": 4,
+ "subcategory": "thread"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "4chanarchives",
+ "class": "_4chanarchivesBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://4chanarchives.com/board/a/thread/1", {"_extractor": "_4chanarchivesThreadExtractor"}],
+  ["queue", "https://4chanarchives.com/board/a/thread/2/some-title", "="],
+  ["queue", "https://4chanarchives.com/board/a/thread/3", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://4chanarchives.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://4chanarchives.com/board/a/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://4chanarchives.com/board/a/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://4chanarchives.com/board/a/3"}
+ ],
+ "root": "https://4chanarchives.com",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "4chanarchives",
+ "class": "_4chanarchivesBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://4chanarchives.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://4chanarchives.com/board/a/10"}
+ ],
+ "root": "https://4chanarchives.com",
+ "status": 0,
+ "subcategory": "board"
+}]

@@ -263,7 +263,7 @@ def run(case, shared):
     output.stdout_write = stdout.append
     if module := sys.modules.get("gallery_dl.extractor.oauth"):
         module.stdout_write = stdout.append
-    builtins.input = lambda prompt: case["input"]
+    builtins.input = lambda prompt: case.get("input", "")
     if "callback" in case:
         browser = Browser(case)
         browser.start()

@@ -234,11 +234,11 @@ fn run_case(case Value, shared Value) (Value, string) {
 	root.handlers = [
 		&logging.Handler{
 			level:  logging.info
-			format: fn [log] (r &logging.Record) string {
+			format: fn [log] (r &logging.Record) !string {
 				log.push(v([v(r.levelname.to_lower()), v(r.name), v(r.message)]))
 				return ''
 			}
-			write:  fn (line string) {}
+			write:  fn (line string) ! {}
 		},
 	]
 	root.level = logging.debug

@@ -38,31 +38,65 @@ pub fn (r &Record) attr(name string) ?value.Value {
 	}
 }
 
+// dict are the attributes of the record, for the format strings of `formatter`.
+pub fn (r &Record) dict() value.Value {
+	d := value.new_dict()
+	for name in ['name', 'msg', 'levelname', 'levelno', 'created', 'msecs', 'process', 'message'] {
+		if x := r.attr(name) {
+			d.set(name, x)
+		}
+	}
+	d.set('exc_text', if r.exc_text == '' { value.none_ } else { value.v(r.exc_text) })
+	for name, x in r.extra {
+		d.set(name, x)
+	}
+	return d
+}
+
+// format_time is Python's logging.Formatter().formatTime(record, datefmt).
+pub fn (r &Record) format_time(datefmt string) string {
+	t := r.created.local()
+	d := value.new_datetime(t.year, t.month, t.day, t.hour, t.minute, t.second, 0) or { return '' }
+	if datefmt == '' {
+		return d.strftime('%Y-%m-%d %H:%M:%S') + ',${t.nanosecond / 1_000_000:03}'
+	}
+	offset := time.offset() / 60
+	sign := if offset < 0 { '-' } else { '+' }
+	minutes := if offset < 0 { -offset } else { offset }
+	return d.strftime(datefmt.replace('%z', '${sign}${minutes / 60:02}${minutes % 60:02}'))
+}
+
 // Handler writes the records of its level and above.
 @[heap]
 pub struct Handler {
 pub mut:
 	level  int
-	format fn (r &Record) string = default_format
-	write  fn (line string)      = write_stderr
-	close  fn ()                 = fn () {}
+	format fn (r &Record) !string = default_format
+	write  fn (line string) !     = write_stderr
+	close  fn ()                  = fn () {}
 }
 
-fn default_format(r &Record) string {
+fn default_format(r &Record) !string {
 	return r.message
 }
 
-fn write_stderr(line string) {
+fn write_stderr(line string) ! {
 	eprintln(line)
 	flush_stderr()
 }
 
 pub fn (h &Handler) emit(r &Record) {
-	mut line := h.format(r)
+	h.handle(r) or {
+		eprintln('--- Logging error ---\n${value.error_name(err)}: ${err.msg()}\nMessage: ${value.str_repr(r.message)}')
+	}
+}
+
+fn (h &Handler) handle(r &Record) ! {
+	mut line := h.format(r)!
 	if r.exc_text != '' {
 		line += '\n' + r.exc_text
 	}
-	h.write(line)
+	h.write(line)!
 }
 
 // Root is the root logger: it holds the handlers.
@@ -212,11 +246,12 @@ pub fn parse_level(x value.Value) !int {
 	}
 	if x.is_str() {
 		return match x.str().to_lower() {
+			'notset' { 0 }
 			'debug' { debug }
 			'info' { info }
-			'warning' { warning }
+			'warning', 'warn' { warning }
 			'error' { error }
-			'critical' { critical }
+			'critical', 'fatal' { critical }
 			else { value.new_error('ValueError', 'Unknown level: ${x.repr()}') }
 		}
 	}

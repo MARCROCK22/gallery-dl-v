@@ -281,10 +281,10 @@ fn catch_log() &Log {
 	root.level = logging.debug
 	root.handlers = [
 		&logging.Handler{
-			format: fn (r &logging.Record) string {
+			format: fn (r &logging.Record) !string {
 				return '${r.levelname}:${r.name}:${r.message}'
 			}
-			write:  fn [mut log] (line string) {
+			write:  fn [mut log] (line string) ! {
 				log.lines << line
 			}
 		},

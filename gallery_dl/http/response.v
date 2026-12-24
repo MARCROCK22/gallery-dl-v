@@ -326,6 +326,22 @@ pub fn (r &Response) close() {
 	self.raw.close()
 }
 
+// str and attr make a value.Object of a response, for the functions in metadata that get one, such as
+// `_http_validate`.
+pub fn (r &Response) str() string {
+	return '<Response [${r.status}]>'
+}
+
+pub fn (r &Response) attr(name string) ?value.Value {
+	return match name {
+		'status_code' { value.v(r.status) }
+		'reason' { value.v(r.reason) }
+		'url' { value.v(r.url) }
+		'history' { value.list(r.history.map(value.object(it))) }
+		else { none }
+	}
+}
+
 // ok tells if the status is no error of the client or the server.
 pub fn (r &Response) ok() bool {
 	return !r.null && (r.status < 400 || r.status >= 600)

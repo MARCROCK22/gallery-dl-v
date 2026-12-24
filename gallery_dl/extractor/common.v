@@ -561,17 +561,24 @@ fn (mut x Extractor) check_input_allowed(prompt string) ! {
 	}
 }
 
+@[params]
+pub struct AuthInfoArgs {
+pub:
+	password bool // there is only a password, without a username
+}
+
 // get_auth_info returns the username and password of the options. The password is one that the user
 // is asked for when it is needed, if there is a username without one.
-pub fn (mut x Extractor) get_auth_info() !(string, util.Secret) {
+pub fn (mut x Extractor) get_auth_info(a AuthInfoArgs) !(string, util.Secret) {
 	username := x.config('username')
-	if username.truthy() {
+	if username.truthy() || a.password {
+		name := if username.truthy() { username.str() } else { '' }
 		password := x.config('password')
 		if password.truthy() {
-			return username.str(), util.secret(password.str())
+			return name, util.secret(password.str())
 		}
 		x.check_input_allowed('password')!
-		return username.str(), util.lazy_prompt()
+		return name, util.lazy_prompt()
 	}
 	if x.config('netrc', v(false)).truthy() {
 		file := netrc.netrc() or {

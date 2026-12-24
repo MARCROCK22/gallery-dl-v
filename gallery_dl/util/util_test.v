@@ -70,6 +70,18 @@ fn test_b36() {
 fn test_decrypt_xor() {
 	assert decrypt_xor('CQAVBwY=', 'ab'.bytes())! == 'hbteg'
 	assert decrypt_xor('0a07', 'ab'.bytes(), base64: false, fromhex: true)! == 'ke'
+
+	assert xor_error('CQAVBwY') == 'Error: Incorrect padding'
+	assert xor_error('nw==') == "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xfe in position 0: invalid start byte"
+	assert xor_error('eng=', fromhex: true).starts_with('ValueError: non-hexadecimal number found in fromhex() arg')
+	assert xor_error('MDA0', fromhex: true).starts_with('ValueError: ')
+}
+
+fn xor_error(encrypted string, a DecryptXorArgs) string {
+	res := decrypt_xor(encrypted, 'ab'.bytes(), a) or {
+		return '${value.error_name(err)}: ${err.msg()}'
+	}
+	return 'no error: ${res}'
 }
 
 fn test_unique() {

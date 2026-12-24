@@ -1,0 +1,18 @@
+{
+ "cases": [
+  {"url": "https://catbox.moe/c/abcdef",
+   "responses": [
+    {"url": "https://catbox.moe/c/abcdef", "text": "<h1>An &amp; album</h1><p>Created December 24 2025</p><p>Some &lt;words&gt;</p><a href=\"x\">https://files.catbox.moe/one12.jpg</a><a href=\"x\">https://files.catbox.moe/two34.tar.GZ</a><a href=\"x\">https://files.catbox.moe/three</a>"}
+   ]},
+  {"url": "www.catbox.moe/c/empty", "options": {"page-reverse": true},
+   "responses": [
+    {"url": "https://catbox.moe/c/empty", "text": "<html></html>"}
+   ]},
+  {"url": "https://catbox.moe/c/gone",
+   "responses": [
+    {"url": "https://catbox.moe/c/gone", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://files.catbox.moe/abc123.PNG"},
+  {"url": "litter.catbox.moe/some%20name?x=1"}
+ ]
+}

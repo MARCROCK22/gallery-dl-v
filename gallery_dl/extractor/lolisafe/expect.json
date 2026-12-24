@@ -1,0 +1,107 @@
+[{
+ "archive": "{album_id}_{id}",
+ "basecategory": "lolisafe",
+ "category": "example.org",
+ "class": "LolisafeAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "album1", "album_name": "One & two", "count": 8}],
+  ["url", "https://cdn.example.org/one-AbCd1234.JPG", {"album_id": "album1", "album_name": "One & two", "count": 8, "extension": "jpg", "file": "https://cdn.example.org/one-AbCd1234.JPG", "filename": "one-AbCd1234", "id": "AbCd1234", "name": "one", "num": 1, "size": 1}],
+  ["url", "https://cdn.example.org/two.png", {"album_id": "album1", "album_name": "One & two", "count": 8, "extension": "png", "file": "https://cdn.example.org/two.png", "filename": "two", "id": "", "name": "two", "num": 2}],
+  ["url", "https://cdn.example.org/three-0123456789ab.png", {"album_id": "album1", "album_name": "One & two", "count": 8, "extension": "png", "file": "https://cdn.example.org/three-0123456789ab.png", "filename": "three", "id": 3, "name": "three", "num": 3}],
+  ["url", "https://cdn.example.org/four%20x.png?a=b", {"album_id": "album1", "album_name": "One & two", "count": 8, "extension": "png", "file": "https://cdn.example.org/four%20x.png?a=b", "filename": "four x-4", "id": "4", "name": "four x", "num": 4}],
+  ["url", "https://cdn.example.org/five.png", {"album_id": "album1", "album_name": "One & two", "count": 8, "extension": "png", "file": "https://cdn.example.org/five.png", "filename": "five", "id": "five", "name": "five", "num": 5}],
+  ["url", "https://cdn.example.org/six-a-b.png", {"album_id": "album1", "album_name": "One & two", "count": 8, "extension": "png", "file": "https://cdn.example.org/six-a-b.png", "filename": "six-a-b", "id": "b", "name": "six-a", "num": 6}],
+  ["url", "https://cdn.example.org/seven.png", {"album_id": "album1", "album_name": "One & two", "count": 8, "extension": "png", "file": "https://cdn.example.org/seven.png", "filename": "seven", "id": "seven", "name": "", "num": 7}],
+  ["url", "https://cdn.example.org/eight", {"album_id": "album1", "album_name": "One & two", "count": 8, "extension": "gif", "file": "https://cdn.example.org/eight", "filename": ".gif-12", "id": "12", "name": ".gif", "num": 8}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/api/album/get/album1"}
+ ],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id}",
+ "basecategory": "lolisafe",
+ "category": "example.org",
+ "class": "LolisafeAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "album2", "album_name": "", "count": 0}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://files.example.org/api/album/get/album2"}
+ ],
+ "root": "https://files.example.org",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id}",
+ "basecategory": "lolisafe",
+ "category": "example.org",
+ "class": "LolisafeAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "error": ["KeyError", "'file'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "album3", "album_name": "three", "count": 1}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/api/album/get/album3"}
+ ],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id}",
+ "basecategory": "lolisafe",
+ "category": "example.org",
+ "class": "LolisafeAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "error": ["KeyError", "'title'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/api/album/get/album4"}
+ ],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id}",
+ "basecategory": "lolisafe",
+ "category": "example.org",
+ "class": "LolisafeAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "error": ["HttpError", "'404 Not Found' for 'https://example.org/api/album/get/album5'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/api/album/get/album5"}
+ ],
+ "root": "https://example.org",
+ "status": 4,
+ "subcategory": "album"
+}]

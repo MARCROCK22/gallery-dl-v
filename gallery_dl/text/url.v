@@ -110,6 +110,32 @@ pub fn valid_utf8(s string) string {
 	return out.bytestr()
 }
 
+// decode_utf8 is bytes.decode(): a UnicodeDecodeError for what is not UTF-8.
+pub fn decode_utf8(data []u8) !string {
+	s := data.bytestr()
+	mut i := 0
+	for i < s.len {
+		n := sequence_len(s, i)
+		if n < 0 {
+			reason := if s[i] < 0xc2 || s[i] > 0xf4 {
+				'invalid start byte'
+			} else if i - n >= s.len {
+				'unexpected end of data'
+			} else {
+				'invalid continuation byte'
+			}
+			what := if n == -1 {
+				'byte 0x${s[i]:02x} in position ${i}'
+			} else {
+				'bytes in position ${i}-${i - n - 1}'
+			}
+			return value.new_error('UnicodeDecodeError', "'utf-8' codec can't decode ${what}: ${reason}")
+		}
+		i += n
+	}
+	return s
+}
+
 // sequence_len is the length of the character at s[i]; when it is not valid, the negated number of
 // bytes that one U+FFFD replaces.
 fn sequence_len(s string, i int) int {

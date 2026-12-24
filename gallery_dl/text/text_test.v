@@ -2,6 +2,7 @@
 // the types, except for those that take a Value.
 module text
 
+import encoding.hex
 import gallery_dl.value { Value, new_dict, new_list, v }
 
 fn nameext(name string, ext string) string {
@@ -473,4 +474,22 @@ fn test_build_query() {
 		'ä&': 'あと'
 		'#':  '?'
 	})) == '%C3%A4%26=%E3%81%82%E3%81%A8&%23=%3F'
+}
+
+fn test_decode_utf8() {
+	assert decode_utf8('aé—😀'.bytes())! == 'aé—😀'
+	assert decode_utf8([]u8{})! == ''
+	for data, message in {
+		'9f':     'byte 0x9f in position 0: invalid start byte'
+		'61e282': 'bytes in position 1-2: unexpected end of data'
+		'e220':   'byte 0xe2 in position 0: invalid continuation byte'
+		'e28241': 'bytes in position 0-1: invalid continuation byte'
+	} {
+		decode_utf8(hex.decode(data)!) or {
+			assert value.error_name(err) == 'UnicodeDecodeError'
+			assert err.msg() == "'utf-8' codec can't decode ${message}"
+			continue
+		}
+		assert false, data
+	}
 }

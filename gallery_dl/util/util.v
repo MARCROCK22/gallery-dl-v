@@ -15,6 +15,7 @@ import encoding.hex
 import os
 import os.user
 import time
+import gallery_dl.aes
 import gallery_dl.dt
 import gallery_dl.text
 import gallery_dl.value { Value, new_dict, v }
@@ -60,14 +61,29 @@ pub:
 }
 
 pub fn decrypt_xor(encrypted string, key []u8, a DecryptXorArgs) !string {
-	mut data := if a.base64 { base64.decode(encrypted) } else { encrypted.bytes() }
+	mut data := if a.base64 {
+		aes.a2b_base64(encrypted) or { return value.new_error('Error', err.msg()) }
+	} else {
+		encrypted.bytes()
+	}
 	if a.fromhex {
-		data = hex.decode(data.bytestr())!
+		data = unhex(data.bytestr())!
 	}
 	for i in 0 .. data.len {
 		data[i] ^= key[i % key.len]
 	}
-	return data.bytestr()
+	return text.decode_utf8(data)!
+}
+
+// unhex is Python's bytes.fromhex().
+fn unhex(s string) ![]u8 {
+	digits := text.split_ws(s).join('')
+	for i, c in digits {
+		if !c.is_hex_digit() || digits.len % 2 == 1 && i == digits.len - 1 {
+			return value.new_error('ValueError', 'non-hexadecimal number found in fromhex() arg at position ${i}')
+		}
+	}
+	return hex.decode(digits)!
 }
 
 // unique are the unique elements, in their order.

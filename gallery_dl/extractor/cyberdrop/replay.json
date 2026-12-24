@@ -1,0 +1,31 @@
+{
+ "responses": [
+  {"url": "https://api.cyberdrop.cr/api/file/info/aaa", "json": {"id": 1, "name": "one-two-AbCd12.JPG", "size": 100, "auth_url": "https://api.cyberdrop.cr/api/file/auth/aaa"}},
+  {"url": "https://api.cyberdrop.cr/api/file/auth/aaa", "json": {"url": "https://k1.example.org/one?token=1"}}
+ ],
+ "cases": [
+  {"url": "https://cyberdrop.cr/a/album1",
+   "responses": [
+    {"url": "https://cyberdrop.cr/a/album1", "text": "<head><meta property=\"og:description\" content=\"Words &amp;amp; more [Read the rest]\"/></head><body><h1 id=\"title\" class=\"x\" title=\"An &amp; album\">An</h1><p class=\"title\">12.5 MB</p><p class=\"title\">24.12.2025</p><a id=\"file\" href=\"/f/aaa\" title=\"a\">a</a><a id=\"file\" href=\"/f/bbb\">b</a><a id=\"file\" href=\"/f/ccc\">c</a><a id=\"file\" href=\"/f/ddd\">d</a><a id=\"file\" href=\"/f/eee\">e</a></body>"},
+    {"url": "https://api.cyberdrop.cr/api/file/info/bbb", "json": {"name": "nodash", "auth_url": "https://api.cyberdrop.cr/api/file/auth/bbb"}},
+    {"url": "https://api.cyberdrop.cr/api/file/auth/bbb", "json": {"url": "https://k1.example.org/two"}},
+    {"url": "https://api.cyberdrop.cr/api/file/info/ccc", "status": 404, "reason": "Not Found", "text": ""},
+    {"url": "https://api.cyberdrop.cr/api/file/info/ddd", "json": {"name": "x"}},
+    {"url": "https://api.cyberdrop.cr/api/file/info/eee", "text": "<html>"}
+   ]},
+  {"url": "cyberdrop.me/a/album2#x",
+   "responses": [
+    {"url": "https://cyberdrop.cr/a/album2", "text": "<meta property=\"og:description\" content=\"A privacy-focused censorship-resistant file sharing platform free for everyone. [R\"/><h1 id=\"title\" title=\"Empty\"></h1>"}
+   ]},
+  {"url": "https://cyberdrop.to/a/album3",
+   "responses": [
+    {"url": "https://cyberdrop.cr/a/album3", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://cyberdrop.cr/f/aaa"},
+  {"url": "https://cyberdrop.cr/e/bbb",
+   "responses": [
+    {"url": "https://api.cyberdrop.cr/api/file/info/bbb", "json": {"name": "b.jpg", "auth_url": "https://api.cyberdrop.cr/api/file/auth/bbb"}},
+    {"url": "https://api.cyberdrop.cr/api/file/auth/bbb", "json": {}}
+   ]}
+ ]
+}

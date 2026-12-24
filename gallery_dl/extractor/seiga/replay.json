@@ -78,14 +78,14 @@
     {"url": "https://account.nicovideo.jp/login/redirector?site=seiga&x=1", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "/mfa?site=seiga"}, "text": ""},
     {"url": "https://account.nicovideo.jp/mfa?site=seiga", "text": "<span class=\"userAccount\">u***@example.org</span><form action=\"/mfa?a=1&amp;b=2\">"}
    ]},
-  {"url": "https://seiga.nicovideo.jp/seiga/im1", "options": {"username": "u@example.org", "password": "p w", "input": true},
+  {"url": "https://seiga.nicovideo.jp/seiga/im1", "options": {"username": "u@example.org", "password": "p w", "input": true}, "input": "000000",
    "responses": [
     {"url": "https://account.nicovideo.jp/login?site=seiga", "headers": {"Set-Cookie": ["nicosid=1; Path=/; Domain=.nicovideo.jp; Expires=Fri, 15 Jan 2027 12:00:00 GMT"]}, "text": "<form action=\"/login/redirector?site=seiga&amp;x=1\" method=\"POST\">"},
     {"url": "https://account.nicovideo.jp/login/redirector?site=seiga&x=1", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "/mfa?site=seiga"}, "text": ""},
     {"url": "https://account.nicovideo.jp/mfa?site=seiga", "text": "<span class=\"userAccount\">u***@example.org</span><form action=\"/mfa?a=1&amp;b=2\">"},
     {"url": "https://account.nicovideo.jp/mfa?a=1&b=2", "method": "POST", "text": "<p>Confirmation code is incorrect</p>"}
    ]},
-  {"url": "https://seiga.nicovideo.jp/seiga/im1", "options": {"username": "u@example.org", "password": "p w", "input": true},
+  {"url": "https://seiga.nicovideo.jp/seiga/im1", "options": {"username": "u@example.org", "password": "p w", "input": true}, "input": "123456",
    "responses": [
     {"url": "https://account.nicovideo.jp/login?site=seiga", "headers": {"Set-Cookie": ["nicosid=1; Path=/; Domain=.nicovideo.jp; Expires=Fri, 15 Jan 2027 12:00:00 GMT"]}, "text": "<form action=\"/login/redirector?site=seiga&amp;x=1\" method=\"POST\">"},
     {"url": "https://account.nicovideo.jp/login/redirector?site=seiga&x=1", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "/mfa?site=seiga"}, "text": ""},

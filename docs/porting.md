@@ -144,6 +144,8 @@ A method cannot be stored in a variable: use a closure, `fn [mut x] (emit Emit) 
 | `self._get_auth_info()` | `username, password := x.get_auth_info()!`; `password.str()` asks for it |
 | `self.cache(self._login_impl, username, password, _exp=N, _mem=False)` | `x.cache('site._login_impl-${username}', fn [mut x] () !Value {...}, exp: N, mem: false)!` |
 | `self.cookies_check(("a",))`, `cookies_update(d)`, `self.cookies.set(...)` | `x.cookies_check(['a'])`, `x.cookies_update(d)`, `x.cookies.set(...)` |
+| `return self.cookies` in a cached `_login_impl` | `return extractor.cookie_jar(x.cookies)`: a `Value` that `x.cookies_update()` takes |
+| `AsynchronousMixin` | nothing: the messages are the same without its thread |
 | `self.wait(seconds=60)`, `time.time()`, `time.sleep(n)` | `x.wait(seconds: 60)!`, `dt.time()`, `dt.sleep(n)` |
 | `random.choice(x)`, `random.randrange(1, 6)` | `random.choice(x)`, `random.randrange(1, 6)` of `gallery_dl.random` |
 | `self.log.warning("%s: %s", a, b)` | `x.log.warning('${a}: ${b}')` |

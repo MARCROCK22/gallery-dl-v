@@ -1,0 +1,211 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "imageshack",
+ "class": "ImageshackImageExtractor",
+ "directory": ["{category}", "{owner[username]}"],
+ "filename": "{date:%Y-%m-%d} {id}{title:? - //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"creation_date": 1700000001, "date": {"$date": "2023-11-14T22:13:21"}, "direct_link": "imagizer.example.org/v2/xq90/1/abc1.jpg", "extension": "jpg", "filename": "IMG 1", "id": "i1", "original_filename": "IMG 1.JPG", "owner": {"username": "someone"}, "title": "Image 1"}],
+  ["url", "https://imagizer.example.org/v2/xq90/1/abc1.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "priority": "u=0", "referer": "https://imageshack.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://imageshack.com/rest_api//v2/images/abc1?ts=1768478400"}
+ ],
+ "root": "https://imageshack.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "imageshack",
+ "class": "ImageshackImageExtractor",
+ "directory": ["{category}", "{owner[username]}"],
+ "filename": "{date:%Y-%m-%d} {id}{title:? - //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"creation_date": null, "date": {"$date": null}, "direct_link": "//imagizer.example.org/a.b/c%20d.PNG?x=1", "extension": "png", "filename": "c d", "id": "i2", "original_filename": null, "owner": {"username": "someone"}, "title": "Image 2"}],
+  ["url", "https://imagizer.example.org/a.b/c%20d.PNG?x=1", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "priority": "u=0", "referer": "https://imageshack.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://imageshack.com/rest_api//v2/images/abc2?ts=1768478400"}
+ ],
+ "root": "https://imageshack.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "imageshack",
+ "class": "ImageshackImageExtractor",
+ "directory": ["{category}", "{owner[username]}"],
+ "filename": "{date:%Y-%m-%d} {id}{title:? - //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"creation_date": 1700000003, "date": {"$date": "2023-11-14T22:13:23"}, "direct_link": "http://imagizer.example.org/e.GIF", "extension": "gif", "filename": "name", "id": "i3", "original_filename": "name", "owner": {"username": "someone"}, "title": "Image 3"}],
+  ["url", "http://imagizer.example.org/e.GIF", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "priority": "u=0", "referer": "https://imageshack.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://imageshack.com/rest_api//v2/images/abc3?ts=1768478400"}
+ ],
+ "root": "https://imageshack.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "imageshack",
+ "class": "ImageshackImageExtractor",
+ "directory": ["{category}", "{owner[username]}"],
+ "error": ["KeyError", "'result'"],
+ "filename": "{date:%Y-%m-%d} {id}{title:? - //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "priority": "u=0", "referer": "https://imageshack.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://imageshack.com/rest_api//v2/images/abc4?ts=1768478400"}
+ ],
+ "root": "https://imageshack.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "imageshack",
+ "class": "ImageshackImageExtractor",
+ "directory": ["{category}", "{owner[username]}"],
+ "error": ["KeyError", "'creation_date'"],
+ "filename": "{date:%Y-%m-%d} {id}{title:? - //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "priority": "u=0", "referer": "https://imageshack.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://imageshack.com/rest_api//v2/images/abc5?ts=1768478400"}
+ ],
+ "root": "https://imageshack.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{gallery[id]}/{id}",
+ "basecategory": "",
+ "category": "imageshack",
+ "class": "ImageshackGalleryExtractor",
+ "directory": ["{category}", "{owner[username]}", "{gallery[title]} ({gallery[id]})"],
+ "filename": "{date:%Y-%m-%d} {id}{title:? - //[:230]}.{extension}",
+ "kwdict": {"gallery": {"date": {"$date": "2023-11-14T22:13:20"}, "description": "", "id": "GAL", "owner": {"username": "someone"}, "title": "Gallery"}, "total": 42},
+ "log": [],
+ "messages": [
+  ["directory", {"creation_date": 1700000001, "date": {"$date": "2023-11-14T22:13:21"}, "direct_link": "imagizer.example.org/v2/xq90/1/abc1.jpg", "extension": "jpg", "filename": "IMG 1", "id": "i1", "original_filename": "IMG 1.JPG", "owner": {"username": "someone"}, "title": "Image 1"}],
+  ["url", "https://imagizer.example.org/v2/xq90/1/abc1.jpg", "="],
+  ["directory", {"creation_date": 1700000002, "date": {"$date": "2023-11-14T22:13:22"}, "direct_link": "imagizer.example.org/v2/xq90/2/abc2.jpg", "extension": "jpg", "filename": "IMG 2", "id": "i2", "original_filename": "IMG 2.JPG", "owner": {"username": "someone"}, "title": "Image 2"}],
+  ["url", "https://imagizer.example.org/v2/xq90/2/abc2.jpg", "="],
+  ["directory", {"creation_date": 1700000003, "date": {"$date": "2023-11-14T22:13:23"}, "direct_link": "imagizer.example.org/v2/xq90/3/abc3.jpg", "extension": "jpg", "filename": "IMG 3", "id": "i3", "original_filename": "IMG 3.JPG", "owner": {"username": "someone"}, "title": "Image 3"}],
+  ["url", "https://imagizer.example.org/v2/xq90/3/abc3.jpg", "="]
+ ],
+ "order": [1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "priority": "u=0", "referer": "https://imageshack.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://imageshack.com/rest_api//v2/albums/GAL?limit=40&offset=0&hide_empty=true&show_private=false&ts=1768478400"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imageshack.com/rest_api//v2/albums/GAL?limit=40&offset=40&hide_empty=true&show_private=false&ts=1768478400"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imageshack.com/rest_api//v2/albums/GAL?limit=40&offset=80&hide_empty=true&show_private=false&ts=1768478400"}
+ ],
+ "root": "https://imageshack.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery[id]}/{id}",
+ "basecategory": "",
+ "category": "imageshack",
+ "class": "ImageshackGalleryExtractor",
+ "directory": ["{category}", "{owner[username]}", "{gallery[title]} ({gallery[id]})"],
+ "filename": "{date:%Y-%m-%d} {id}{title:? - //[:230]}.{extension}",
+ "kwdict": {"gallery": {"date": {"$date": null}, "description": null, "id": null, "owner": null, "title": null}, "total": null},
+ "log": [],
+ "messages": [
+  ["directory", {"creation_date": 1700000001, "date": {"$date": "2023-11-14T22:13:21"}, "direct_link": "imagizer.example.org/v2/xq90/1/abc1.jpg", "extension": "jpg", "filename": "IMG 1", "id": "i1", "original_filename": "IMG 1.JPG", "owner": {"username": "someone"}, "title": "Image 1"}],
+  ["url", "https://imagizer.example.org/v2/xq90/1/abc1.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "priority": "u=0", "referer": "https://imageshack.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://imageshack.com/rest_api//v2/albums/GAL?limit=40&offset=0&hide_empty=true&show_private=false&ts=1768478400"}
+ ],
+ "root": "https://imageshack.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery[id]}/{id}",
+ "basecategory": "",
+ "category": "imageshack",
+ "class": "ImageshackGalleryExtractor",
+ "directory": ["{category}", "{owner[username]}", "{gallery[title]} ({gallery[id]})"],
+ "filename": "{date:%Y-%m-%d} {id}{title:? - //[:230]}.{extension}",
+ "kwdict": {"gallery": {"date": {"$date": null}, "description": null, "id": null, "owner": null, "title": null}, "total": 5},
+ "log": [],
+ "messages": [
+  ["directory", {"creation_date": 1700000001, "date": {"$date": "2023-11-14T22:13:21"}, "direct_link": "imagizer.example.org/v2/xq90/1/abc1.jpg", "extension": "jpg", "filename": "IMG 1", "id": "i1", "original_filename": "IMG 1.JPG", "owner": {"username": "someone"}, "title": "Image 1"}],
+  ["url", "https://imagizer.example.org/v2/xq90/1/abc1.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "priority": "u=0", "referer": "https://imageshack.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://imageshack.com/rest_api//v2/albums/GAL?limit=40&offset=0&hide_empty=true&show_private=false&ts=1768478400"}
+ ],
+ "root": "https://imageshack.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "imageshack",
+ "class": "ImageshackUserExtractor",
+ "directory": ["{category}", "{owner[username]}"],
+ "filename": "{date:%Y-%m-%d} {id}{title:? - //[:230]}.{extension}",
+ "kwdict": {"total": 45},
+ "log": [],
+ "messages": [
+  ["directory", {"creation_date": 1700000001, "date": {"$date": "2023-11-14T22:13:21"}, "direct_link": "imagizer.example.org/v2/xq90/1/abc1.jpg", "extension": "jpg", "filename": "IMG 1", "id": "i1", "original_filename": "IMG 1.JPG", "owner": {"username": "someone"}, "title": "Image 1"}],
+  ["url", "https://imagizer.example.org/v2/xq90/1/abc1.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "priority": "u=0", "referer": "https://imageshack.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://imageshack.com/rest_api//v2/images?username=some%2520one&limit=40&offset=45&hide_empty=true&ts=1768478400"}
+ ],
+ "root": "https://imageshack.com",
+ "skipped": {"files": 40, "posts": 5},
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "imageshack",
+ "class": "ImageshackUserExtractor",
+ "directory": ["{category}", "{owner[username]}"],
+ "error": ["KeyError", "'images'"],
+ "filename": "{date:%Y-%m-%d} {id}{title:? - //[:230]}.{extension}",
+ "kwdict": {"total": 0},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "priority": "u=0", "referer": "https://imageshack.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://imageshack.com/rest_api//v2/images?username=nobody&limit=40&offset=0&hide_empty=true&ts=1768478400"}
+ ],
+ "root": "https://imageshack.com",
+ "status": 0,
+ "subcategory": "user"
+}]

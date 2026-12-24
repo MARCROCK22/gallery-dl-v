@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {"url": "https://ibb.co/album/ALB?sort=date_desc&page=1", "options": {"cookies": {"PHPSESSID": "a", "LID": "b"}},
+   "responses": [
+    {"url": "https://ibb.co/album/ALB?sort=date_desc&page=1", "text": "<meta property=\"og:url\" content=\"https://ibb.co/album/ALB\"><meta property=\"og:title\" content=\"Album &amp; one\"><meta property=\"og:description\" content=\"d &lt;\"><a data-text=\"album-name\" href=\"https://ibb.co/album/ALB\">x</a><span data-text=\"image-count\">1</span><div data-seek=\"seek1\">PF.obj.config.auth_token=\"tok\";CHV.obj.resource={\"user\": {\"id\": \"u1\", \"name\": \"Some\"}};<div data-object='%7B%22id_encoded%22%3A%20%22id1%22%2C%20%22title%22%3A%20%22Title%201%20%5Cu00e9%22%2C%20%22width%22%3A%20%22800%22%2C%20%22height%22%3A%20600%2C%20%22image%22%3A%20%7B%22filename%22%3A%20%22title-1.jpg%22%2C%20%22name%22%3A%20%22title-1%22%2C%20%22extension%22%3A%20%22jpg%22%2C%20%22size%22%3A%20%2212345%22%2C%20%22url%22%3A%20%22https%3A//i.ibb.co/h1/title-1.jpg%22%7D%7D'></div><div data-object='%7B%22id_encoded%22%3A%20%22id2%22%2C%20%22title%22%3A%20%22Title%202%20%5Cu00e9%22%2C%20%22width%22%3A%20%22800%22%2C%20%22height%22%3A%20600%2C%20%22image%22%3A%20%7B%22filename%22%3A%20%22title-2.jpg%22%2C%20%22name%22%3A%20%22title-2%22%2C%20%22extension%22%3A%20%22jpg%22%2C%20%22size%22%3A%20%2212345%22%2C%20%22url%22%3A%20%22https%3A//i.ibb.co/h2/title-2.jpg%22%7D%7D'></div><li class=\"pagination-next\">"},
+    {"url": "https://ibb.co/json", "method": "POST", "json": {"html": "<div data-object='%7B%22id_encoded%22%3A%20%22id3%22%2C%20%22title%22%3A%20%22Title%203%20%5Cu00e9%22%2C%20%22width%22%3A%20%22800%22%2C%20%22height%22%3A%20600%2C%20%22image%22%3A%20%7B%22filename%22%3A%20%22title-3.jpg%22%2C%20%22name%22%3A%20%22title-3%22%2C%20%22extension%22%3A%20%22jpg%22%2C%20%22size%22%3A%20%2212345%22%2C%20%22url%22%3A%20%22https%3A//i.ibb.co/h3/title-3.jpg%22%7D%7D'></div>", "seekEnd": "seek2"}},
+    {"url": "https://ibb.co/json", "method": "POST", "json": {"html": "<div data-object='%7B%22id_encoded%22%3A%20%22id4%22%2C%20%22title%22%3A%20%22Title%204%20%5Cu00e9%22%2C%20%22width%22%3A%20%22800%22%2C%20%22height%22%3A%20600%2C%20%22image%22%3A%20%7B%22filename%22%3A%20%22title-4.jpg%22%2C%20%22name%22%3A%20%22title-4%22%2C%20%22extension%22%3A%20%22jpg%22%2C%20%22size%22%3A%20%2212345%22%2C%20%22url%22%3A%20%22https%3A//i.ibb.co/h4/title-4.jpg%22%7D%7D'></div>", "seekEnd": "seek3"}},
+    {"url": "https://ibb.co/json", "method": "POST", "json": {"html": "", "seekEnd": "seek3"}}
+   ]},
+  {"url": "https://ibb.co/album/ALB/", "options": {"username": "user@example.org", "password": "secret"},
+   "responses": [
+    {"url": "https://imgbb.com/login", "method": "GET", "text": "name=\"auth_token\" value=\"t1\""},
+    {"url": "https://imgbb.com/login", "status": 302, "reason": "Found", "headers": {"Location": "https://imgbb.com/", "Set-Cookie": ["PHPSESSID=s1; path=/; domain=.imgbb.com; secure", "LID=l1; path=/; expires=Fri, 01-Jan-2027 00:00:00 GMT"]}, "method": "POST", "text": ""},
+    {"url": "https://imgbb.com/", "text": "home"},
+    {"url": "https://ibb.co/album/ALB", "text": "<meta property=\"og:url\" content=\"https://ibb.co/album/ALB\"><meta property=\"og:title\" content=\"Album &amp; one\"><meta property=\"og:description\" content=\"d &lt;\"><a data-text=\"album-name\" href=\"https://ibb.co/album/ALB\">x</a><span data-text=\"image-count\">1</span><div data-seek=\"seek1\">PF.obj.config.auth_token=\"tok\";CHV.obj.resource={\"user\": {\"id\": \"u1\", \"name\": \"Some\"}};<div data-object='%7B%22id_encoded%22%3A%20%22id1%22%2C%20%22title%22%3A%20%22Title%201%20%5Cu00e9%22%2C%20%22width%22%3A%20%22800%22%2C%20%22height%22%3A%20600%2C%20%22image%22%3A%20%7B%22filename%22%3A%20%22title-1.jpg%22%2C%20%22name%22%3A%20%22title-1%22%2C%20%22extension%22%3A%20%22jpg%22%2C%20%22size%22%3A%20%2212345%22%2C%20%22url%22%3A%20%22https%3A//i.ibb.co/h1/title-1.jpg%22%7D%7D'></div>"}
+   ]},
+  {"url": "https://user.imgbb.com", "options": {"username": "user@example.org", "password": "secret"},
+   "responses": [
+    {"url": "https://imgbb.com/login", "method": "GET", "text": "name=\"auth_token\" value=\"t1\""},
+    {"url": "https://imgbb.com/login", "status": 302, "reason": "Found", "headers": {"Location": "https://imgbb.com/", "Set-Cookie": ["PHPSESSID=s1; path=/", "LID=l1; path=/; domain=imgbb.com"]}, "method": "POST", "text": ""},
+    {"url": "https://imgbb.com/", "text": "home"},
+    {"url": "https://user.imgbb.com/", "text": "<meta property=\"og:url\" content=\"https://ibb.co/album/ALB\"><meta property=\"og:title\" content=\"Album &amp; one\"><meta property=\"og:description\" content=\"d &lt;\"><a data-text=\"album-name\" href=\"https://ibb.co/album/ALB\">x</a><span data-text=\"image-count\">1</span>PF.obj.config.auth_token=\"tok\";CHV.obj.resource={\"user\": {\"id\": \"u1\", \"name\": \"Some\"}};<div data-object='%7B%22id_encoded%22%3A%20%22id1%22%2C%20%22title%22%3A%20%22Title%201%20%5Cu00e9%22%2C%20%22width%22%3A%20%22800%22%2C%20%22height%22%3A%20600%2C%20%22image%22%3A%20%7B%22filename%22%3A%20%22title-1.jpg%22%2C%20%22name%22%3A%20%22title-1%22%2C%20%22extension%22%3A%20%22jpg%22%2C%20%22size%22%3A%20%2212345%22%2C%20%22url%22%3A%20%22https%3A//i.ibb.co/h1/title-1.jpg%22%7D%7D'></div><li class=\"pagination-next\">"}
+   ]},
+  {"url": "https://ibb.co/album/ALB", "options": {"username": "user@example.org", "password": "secret"},
+   "responses": [
+    {"url": "https://imgbb.com/login", "method": "GET", "text": "x"},
+    {"url": "https://imgbb.com/login", "method": "POST", "text": "wrong"}
+   ]},
+  {"url": "https://ibb.co/album/ALB", "cache": {"imgbb._login_impl-user@example.org": {"PHPSESSID": "c1"}}, "options": {"username": "user@example.org", "password": "secret"},
+   "responses": [
+    {"url": "https://ibb.co/album/ALB", "text": "<meta property=\"og:url\" content=\"https://ibb.co/album/ALB\"><meta property=\"og:title\" content=\"Album &amp; one\"><meta property=\"og:description\" content=\"d &lt;\"><a data-text=\"album-name\" href=\"https://ibb.co/album/ALB\">x</a><span data-text=\"image-count\">1</span><div data-seek=\"seek1\">CHV.obj.resource={};<div data-object='%7B%22id_encoded%22%3A%20%22id1%22%2C%20%22title%22%3A%20%22Title%201%20%5Cu00e9%22%2C%20%22width%22%3A%20%22800%22%2C%20%22height%22%3A%20600%2C%20%22image%22%3A%20%7B%22filename%22%3A%20%22title-1.jpg%22%2C%20%22name%22%3A%20%22title-1%22%2C%20%22extension%22%3A%20%22jpg%22%2C%20%22size%22%3A%20%2212345%22%2C%20%22url%22%3A%20%22https%3A//i.ibb.co/h1/title-1.jpg%22%7D%7D'></div><li class=\"pagination-next\">"},
+    {"url": "https://ibb.co/json", "method": "POST", "json": {"html": "<div data-object='%7B%22id_encoded%22%3A%20%22id2%22%2C%20%22title%22%3A%20%22Title%202%20%5Cu00e9%22%2C%20%22width%22%3A%20%22800%22%2C%20%22height%22%3A%20600%2C%20%22image%22%3A%20%7B%22filename%22%3A%20%22title-2.jpg%22%2C%20%22name%22%3A%20%22title-2%22%2C%20%22extension%22%3A%20%22jpg%22%2C%20%22size%22%3A%20%2212345%22%2C%20%22url%22%3A%20%22https%3A//i.ibb.co/h2/title-2.jpg%22%7D%7D'></div>", "seekEnd": ""}}
+   ]},
+  {"url": "https://ibb.co/album/ALB",
+   "responses": [
+    {"url": "https://ibb.co/album/ALB", "text": "nothing"}
+   ]},
+  {"url": "https://ibb.co/album/ALB",
+   "responses": [
+    {"url": "https://ibb.co/album/ALB", "text": "<meta property=\"og:url\" content=\"https://ibb.co/album/ALB\"><meta property=\"og:title\" content=\"Album &amp; one\"><meta property=\"og:description\" content=\"d &lt;\"><a data-text=\"album-name\" href=\"https://ibb.co/album/ALB\">x</a><span data-text=\"image-count\">1</span><div data-seek=\"seek1\">PF.obj.config.auth_token=\"tok\";CHV.obj.resource={\"user\": {\"id\": \"u1\", \"name\": \"Some\"}};<div data-object='%7B%7D'></div><li class=\"pagination-next\">"}
+   ]},
+  {"url": "https://ibb.co/album/ALB",
+   "responses": [
+    {"url": "https://ibb.co/album/ALB", "text": "<meta property=\"og:url\" content=\"https://ibb.co/album/ALB\"><meta property=\"og:title\" content=\"Album &amp; one\"><meta property=\"og:description\" content=\"d &lt;\"><a data-text=\"album-name\" href=\"https://ibb.co/album/ALB\">x</a><span data-text=\"image-count\">1</span><div data-seek=\"seek1\">PF.obj.config.auth_token=\"tok\";CHV.obj.resource={\"user\": {\"id\": \"u1\", \"name\": \"Some\"}};<li class=\"pagination-next\">"},
+    {"url": "https://ibb.co/json", "method": "POST", "json": {"error": 1}}
+   ]},
+  {"url": "https://ibb.co/ABC",
+   "responses": [
+    {"url": "https://ibb.co/ABC", "text": "<meta property=\"og:url\" content=\"https://ibb.co/ABC\"><meta property=\"og:title\" content=\"A &amp; b hosted at ImgBB\"><meta property=\"og:image\" content=\"https://i.ibb.co/x/a-b.png\"><meta property=\"og:image:width\" content=\"10\"><meta property=\"og:image:height\" content=\"20\">Added to <a href=\"https://ibb.co/album/ALB\">Album &amp; one</a><span title=\"2024-01-02 03:04:05\">x</span>CHV.obj.resource={\"user\":{\"id\":\"u1\",\"name\":\"Some\"}};"}
+   ]},
+  {"url": "ibb.co/ABC",
+   "responses": [
+    {"url": "https://ibb.co/ABC", "text": "<meta property=\"og:url\" content=\"https://ibb.co/ABC\"><meta property=\"og:title\" content=\"A &amp; b hosted at ImgBB\"><meta property=\"og:image\" content=\"https://i.ibb.co/x/a-b.png\"><meta property=\"og:image:width\" content=\"10\"><meta property=\"og:image:height\" content=\"20\"><span title=\"2024-01-02 03:04:05\">x</span>CHV.obj.resource={\"user\":{\"id\":\"u1\",\"name\":\"Some\"}};"}
+   ]},
+  {"url": "https://ibb.co/ABC",
+   "responses": [
+    {"url": "https://ibb.co/ABC", "text": "<meta property=\"og:url\" content=\"https://ibb.co/ABC\"><meta property=\"og:title\" content=\"A &amp; b hosted at ImgBB\"><meta property=\"og:image\" content=\"https://i.ibb.co/x/a-b.png\"><meta property=\"og:image:width\" content=\"10\"><meta property=\"og:image:height\" content=\"20\"><span title=\"2024-01-02 03:04:05\">x</span>"}
+   ]},
+  {"url": "https://some-user.imgbb.com/?list=images",
+   "responses": [
+    {"url": "https://some-user.imgbb.com/?list=images", "text": "<meta property=\"og:url\" content=\"https://ibb.co/album/ALB\"><meta property=\"og:title\" content=\"Album &amp; one\"><meta property=\"og:description\" content=\"d &lt;\"><a data-text=\"album-name\" href=\"https://ibb.co/album/ALB\">x</a><span data-text=\"image-count\">1</span><div data-seek=\"seek1\">PF.obj.config.auth_token=\"tok\";CHV.obj.resource={\"user\": {\"id\": \"u1\", \"name\": \"Some\"}};<div data-object='%7B%22id_encoded%22%3A%20%22id1%22%2C%20%22title%22%3A%20%22Title%201%20%5Cu00e9%22%2C%20%22width%22%3A%20%22800%22%2C%20%22height%22%3A%20600%2C%20%22image%22%3A%20%7B%22filename%22%3A%20%22title-1.jpg%22%2C%20%22name%22%3A%20%22title-1%22%2C%20%22extension%22%3A%20%22jpg%22%2C%20%22size%22%3A%20%2212345%22%2C%20%22url%22%3A%20%22https%3A//i.ibb.co/h1/title-1.jpg%22%7D%7D'></div><li class=\"pagination-next\">"},
+    {"url": "https://some-user.imgbb.com/json", "method": "POST", "json": {"html": "<div data-object='%7B%22id_encoded%22%3A%20%22id2%22%2C%20%22title%22%3A%20%22Title%202%20%5Cu00e9%22%2C%20%22width%22%3A%20%22800%22%2C%20%22height%22%3A%20600%2C%20%22image%22%3A%20%7B%22filename%22%3A%20%22title-2.jpg%22%2C%20%22name%22%3A%20%22title-2%22%2C%20%22extension%22%3A%20%22jpg%22%2C%20%22size%22%3A%20%2212345%22%2C%20%22url%22%3A%20%22https%3A//i.ibb.co/h2/title-2.jpg%22%7D%7D'></div>", "seekEnd": null}}
+   ]},
+  {"url": "https://user.imgbb.com/",
+   "responses": [
+    {"url": "https://user.imgbb.com/", "status": 301, "reason": "Moved Permanently", "headers": {"Location": "https://imgbb.com/"}, "text": ""}
+   ]},
+  {"url": "https://user.imgbb.com/",
+   "responses": [
+    {"url": "https://user.imgbb.com/", "status": 302, "reason": "Found", "headers": {"Location": "https://imgbb.com/login"}, "text": ""}
+   ]},
+  {"url": "https://user.imgbb.com/",
+   "responses": [
+    {"url": "https://user.imgbb.com/", "status": 307, "reason": "Temporary Redirect", "headers": {"Location": "/x"}, "text": ""}
+   ]},
+  {"url": "https://user.imgbb.com/",
+   "responses": [
+    {"url": "https://user.imgbb.com/", "status": 304, "reason": "Not Modified", "text": ""}
+   ]}
+ ]
+}

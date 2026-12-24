@@ -1,0 +1,127 @@
+[{
+ "archive": "{gallery_key}_{image_key}",
+ "basecategory": "",
+ "category": "imgbox",
+ "class": "ImgboxGalleryExtractor",
+ "directory": ["{category}", "{title} - {gallery_key}"],
+ "filename": "{num:>03}-{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": "3", "gallery_key": "12345abcde", "title": "Some & title - part"}],
+  ["url", "https://images2.imgbox.com/aa/bb/1_o.jpg", {"count": "3", "extension": "jpg", "filename": "one", "gallery_key": "12345abcde", "image_key": "key00001", "num": "1", "title": "Some & title - part"}],
+  ["url", "https://images2.imgbox.com/aa/bb/3_o.jpg", {"count": "3", "extension": "", "filename": "three", "gallery_key": "12345abcde", "image_key": "key00003", "num": "3", "title": "Some & title - part"}]
+ ],
+ "order": [1, 2, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgbox.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgbox.com/g/12345abcde"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imgbox.com/key00001"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imgbox.com/key00002"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imgbox.com/key00003"}
+ ],
+ "root": "https://imgbox.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_key}_{image_key}",
+ "basecategory": "",
+ "category": "imgbox",
+ "class": "ImgboxGalleryExtractor",
+ "directory": ["{category}", "{title} - {gallery_key}"],
+ "error": ["NotFoundError", "Requested gallery could not be found"],
+ "filename": "{num:>03}-{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgbox.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgbox.com/g/12345abcde"}
+ ],
+ "root": "https://imgbox.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_key}_{image_key}",
+ "basecategory": "",
+ "category": "imgbox",
+ "class": "ImgboxGalleryExtractor",
+ "directory": ["{category}", "{title} - {gallery_key}"],
+ "filename": "{num:>03}-{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": "u", "gallery_key": "12345abcdf", "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgbox.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgbox.com/g/12345abcdf"}
+ ],
+ "root": "https://imgbox.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{image_key}",
+ "basecategory": "",
+ "category": "imgbox",
+ "class": "ImgboxImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {}],
+  ["url", "https://images2.imgbox.com/aa/bb/1234abcd_o.png", {"extension": "png", "filename": "a b", "image_key": "1234abcd", "num": null}]
+ ],
+ "order": [0, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgbox.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgbox.com/1234abcd"}
+ ],
+ "root": "https://imgbox.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{image_key}",
+ "basecategory": "",
+ "category": "imgbox",
+ "class": "ImgboxImageExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested image could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgbox.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgbox.com/1234abcd"}
+ ],
+ "root": "https://imgbox.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{image_key}",
+ "basecategory": "",
+ "category": "imgbox",
+ "class": "ImgboxImageExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested image could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgbox.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgbox.com/1234abcd"}
+ ],
+ "root": "https://imgbox.com",
+ "status": 0,
+ "subcategory": "image"
+}]

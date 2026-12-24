@@ -405,6 +405,7 @@ def load_source(name, source):
     """Make a module out of source code of gallery-dl's own"""
     module = types.ModuleType(name)
     module.exception = SERVER.exception
+    module.import_file = import_file
     sys.modules[name] = module
     exec(compile(source, f"<{name}>", "exec"), module.__dict__)
     return module

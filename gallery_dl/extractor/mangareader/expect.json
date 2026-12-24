@@ -1,0 +1,251 @@
+[{
+ "archive": "{manga_id}_{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangareader",
+ "class": "MangareaderChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}{chapter:?c//>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}{volume:?_v//>02}{chapter:?_c//>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_chapters": {"en": {"1": {"chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "lang": "en", "title": ""}, "10.5": {"chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "lang": "en", "title": "A: B & C"}}, "pt-br": {"2": {"chapter": 2, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", "lang": "pt", "title": "Olá"}}}, "_volumes": {"en": {"1": {"chapter": 0, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-1", "lang": "en", "volume": 1, "volume_cover": "https://img.example.org/v1.jpg"}, "2": {"chapter": 0, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "lang": "en", "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}}, "ja": {}}, "author": ["One, A", "Two"], "chapter": 10, "chapter_id": 456, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "count": 2, "description": "First \"line\"<br>x", "lang": "en", "manga": "Some & Manga", "manga_alt": "なにか <1>", "manga_id": 123, "manga_slug": "some-manga-name", "manga_url": "https://mangareader.to/some-manga-name-123", "published": "Jan 1, 2000 to ?", "score": 7.85, "status": "Finished", "tags": ["Action", "Boys & Girls"], "title": "A: B & C", "type": "Manga", "views": 1234567}],
+  ["url", "https://img.example.org/a/1.jpg?x=1", {"_chapters": {"en": {"1": {"chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "lang": "en", "title": ""}, "10.5": {"chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "lang": "en", "title": "A: B & C"}}, "pt-br": {"2": {"chapter": 2, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", "lang": "pt", "title": "Olá"}}}, "_volumes": {"en": {"1": {"chapter": 0, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-1", "lang": "en", "volume": 1, "volume_cover": "https://img.example.org/v1.jpg"}, "2": {"chapter": 0, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "lang": "en", "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}}, "ja": {}}, "author": ["One, A", "Two"], "chapter": 10, "chapter_id": 456, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "count": 2, "description": "First \"line\"<br>x", "extension": "jpg", "filename": "1", "lang": "en", "manga": "Some & Manga", "manga_alt": "なにか <1>", "manga_id": 123, "manga_slug": "some-manga-name", "manga_url": "https://mangareader.to/some-manga-name-123", "page": 1, "published": "Jan 1, 2000 to ?", "score": 7.85, "status": "Finished", "tags": ["Action", "Boys & Girls"], "title": "A: B & C", "type": "Manga", "views": 1234567}],
+  ["url", "https://img.example.org/a/2.png", {"_chapters": {"en": {"1": {"chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "lang": "en", "title": ""}, "10.5": {"chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "lang": "en", "title": "A: B & C"}}, "pt-br": {"2": {"chapter": 2, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", "lang": "pt", "title": "Olá"}}}, "_volumes": {"en": {"1": {"chapter": 0, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-1", "lang": "en", "volume": 1, "volume_cover": "https://img.example.org/v1.jpg"}, "2": {"chapter": 0, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "lang": "en", "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}}, "ja": {}}, "author": ["One, A", "Two"], "chapter": 10, "chapter_id": 456, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "count": 2, "description": "First \"line\"<br>x", "extension": "png", "filename": "2", "lang": "en", "manga": "Some & Manga", "manga_alt": "なにか <1>", "manga_id": 123, "manga_slug": "some-manga-name", "manga_url": "https://mangareader.to/some-manga-name-123", "page": 2, "published": "Jan 1, 2000 to ?", "score": 7.85, "status": "Finished", "tags": ["Action", "Boys & Girls"], "title": "A: B & C", "type": "Manga", "views": 1234567}]
+ ],
+ "order": [3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "mr_settings={\"readingMode\":\"vertical\",\"readingDirection\":\"rtl\",\"quality\":\"high\"}", "referer": "https://mangareader.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangareader.to/some-manga-name-123"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "mr_settings={\"readingMode\":\"vertical\",\"readingDirection\":\"rtl\",\"quality\":\"high\"}", "referer": "https://mangareader.to/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://mangareader.to/ajax/image/list/chap/456?mode=vertical%2C&quality=high%2C&hozPageSize=1%2C"}
+ ],
+ "root": "https://mangareader.to",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga_id}_{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangareader",
+ "class": "MangareaderChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}{chapter:?c//>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}{volume:?_v//>02}{chapter:?_c//>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_chapters": {"en": {"1": {"chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "lang": "en", "title": ""}, "10.5": {"chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "lang": "en", "title": "A: B & C"}}, "pt-br": {"2": {"chapter": 2, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", "lang": "pt", "title": "Olá"}}}, "_volumes": {"en": {"1": {"chapter": 0, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-1", "lang": "en", "volume": 1, "volume_cover": "https://img.example.org/v1.jpg"}, "2": {"chapter": 0, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "lang": "en", "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}}, "ja": {}}, "author": ["One, A", "Two"], "chapter": 0, "chapter_id": 78, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "count": 2, "description": "First \"line\"<br>x", "lang": "en", "manga": "Some & Manga", "manga_alt": "なにか <1>", "manga_id": 123, "manga_slug": "some-manga-name", "manga_url": "https://mangareader.to/some-manga-name-123", "published": "Jan 1, 2000 to ?", "score": 7.85, "status": "Finished", "tags": ["Action", "Boys & Girls"], "type": "Manga", "views": 1234567, "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}],
+  ["url", "https://img.example.org/a/2.png", {"_chapters": {"en": {"1": {"chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "lang": "en", "title": ""}, "10.5": {"chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "lang": "en", "title": "A: B & C"}}, "pt-br": {"2": {"chapter": 2, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", "lang": "pt", "title": "Olá"}}}, "_volumes": {"en": {"1": {"chapter": 0, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-1", "lang": "en", "volume": 1, "volume_cover": "https://img.example.org/v1.jpg"}, "2": {"chapter": 0, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "lang": "en", "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}}, "ja": {}}, "author": ["One, A", "Two"], "chapter": 0, "chapter_id": 78, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "count": 2, "description": "First \"line\"<br>x", "extension": "png", "filename": "2", "lang": "en", "manga": "Some & Manga", "manga_alt": "なにか <1>", "manga_id": 123, "manga_slug": "some-manga-name", "manga_url": "https://mangareader.to/some-manga-name-123", "page": 2, "published": "Jan 1, 2000 to ?", "score": 7.85, "status": "Finished", "tags": ["Action", "Boys & Girls"], "type": "Manga", "views": 1234567, "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}],
+  ["url", "https://img.example.org/a/1.jpg?x=1", {"_chapters": {"en": {"1": {"chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "lang": "en", "title": ""}, "10.5": {"chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "lang": "en", "title": "A: B & C"}}, "pt-br": {"2": {"chapter": 2, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", "lang": "pt", "title": "Olá"}}}, "_volumes": {"en": {"1": {"chapter": 0, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-1", "lang": "en", "volume": 1, "volume_cover": "https://img.example.org/v1.jpg"}, "2": {"chapter": 0, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "lang": "en", "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}}, "ja": {}}, "author": ["One, A", "Two"], "chapter": 0, "chapter_id": 78, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "count": 2, "description": "First \"line\"<br>x", "extension": "jpg", "filename": "1", "lang": "en", "manga": "Some & Manga", "manga_alt": "なにか <1>", "manga_id": 123, "manga_slug": "some-manga-name", "manga_url": "https://mangareader.to/some-manga-name-123", "page": 1, "published": "Jan 1, 2000 to ?", "score": 7.85, "status": "Finished", "tags": ["Action", "Boys & Girls"], "type": "Manga", "views": 1234567, "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}]
+ ],
+ "order": [3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "mr_settings={\"readingMode\":\"vertical\",\"readingDirection\":\"rtl\",\"quality\":\"high\"}", "referer": "https://mangareader.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangareader.to/read/some-manga-name-123/en/volume-2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangareader.to/some-manga-name-123"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "mr_settings={\"readingMode\":\"vertical\",\"readingDirection\":\"rtl\",\"quality\":\"high\"}", "referer": "https://mangareader.to/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://mangareader.to/ajax/image/list/vol/78?mode=vertical%2C&quality=high%2C&hozPageSize=1%2C"}
+ ],
+ "root": "https://mangareader.to",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga_id}_{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangareader",
+ "class": "MangareaderChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}{chapter:?c//>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}{volume:?_v//>02}{chapter:?_c//>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_chapters": {"en": {"1": {"chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "lang": "en", "title": ""}, "10.5": {"chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "lang": "en", "title": "A: B & C"}}, "pt-br": {"2": {"chapter": 2, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", "lang": "pt", "title": "Olá"}}}, "_volumes": {"en": {"1": {"chapter": 0, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-1", "lang": "en", "volume": 1, "volume_cover": "https://img.example.org/v1.jpg"}, "2": {"chapter": 0, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "lang": "en", "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}}, "ja": {}}, "author": ["One, A", "Two"], "chapter": 10, "chapter_id": 0, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "count": 0, "description": "First \"line\"<br>x", "lang": "en", "manga": "Some & Manga", "manga_alt": "なにか <1>", "manga_id": 123, "manga_slug": "some-manga-name", "manga_url": "https://mangareader.to/some-manga-name-123", "published": "Jan 1, 2000 to ?", "score": 7.85, "status": "Finished", "tags": ["Action", "Boys & Girls"], "title": "A: B & C", "type": "Manga", "views": 1234567}]
+ ],
+ "order": [3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "mr_settings={\"readingMode\":\"vertical\",\"readingDirection\":\"rtl\",\"quality\":\"high\"}", "referer": "https://mangareader.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangareader.to/some-manga-name-123"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "mr_settings={\"readingMode\":\"vertical\",\"readingDirection\":\"rtl\",\"quality\":\"high\"}", "referer": "https://mangareader.to/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://mangareader.to/ajax/image/list/chap/?mode=vertical%2C&quality=high%2C&hozPageSize=1%2C"}
+ ],
+ "root": "https://mangareader.to",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga_id}_{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangareader",
+ "class": "MangareaderChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}{chapter:?c//>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'html'"],
+ "filename": "{manga}{volume:?_v//>02}{chapter:?_c//>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "mr_settings={\"readingMode\":\"vertical\",\"readingDirection\":\"rtl\",\"quality\":\"high\"}", "referer": "https://mangareader.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangareader.to/some-manga-name-123"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "mr_settings={\"readingMode\":\"vertical\",\"readingDirection\":\"rtl\",\"quality\":\"high\"}", "referer": "https://mangareader.to/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://mangareader.to/ajax/image/list/chap/456?mode=vertical%2C&quality=high%2C&hozPageSize=1%2C"}
+ ],
+ "root": "https://mangareader.to",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga_id}_{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangareader",
+ "class": "MangareaderChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}{chapter:?c//>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'fr'"],
+ "filename": "{manga}{volume:?_v//>02}{chapter:?_c//>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "mr_settings={\"readingMode\":\"vertical\",\"readingDirection\":\"rtl\",\"quality\":\"high\"}", "referer": "https://mangareader.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangareader.to/read/some-manga-name-123/fr/chapter-1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangareader.to/some-manga-name-123"}
+ ],
+ "root": "https://mangareader.to",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga_id}_{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangareader",
+ "class": "MangareaderChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}{chapter:?c//>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'11'"],
+ "filename": "{manga}{volume:?_v//>02}{chapter:?_c//>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "mr_settings={\"readingMode\":\"vertical\",\"readingDirection\":\"rtl\",\"quality\":\"high\"}", "referer": "https://mangareader.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangareader.to/read/some-manga-name-123/en/chapter-11"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangareader.to/some-manga-name-123"}
+ ],
+ "root": "https://mangareader.to",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga_id}_{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangareader",
+ "class": "MangareaderChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}{chapter:?c//>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'en'"],
+ "filename": "{manga}{volume:?_v//>02}{chapter:?_c//>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "mr_settings={\"readingMode\":\"vertical\",\"readingDirection\":\"rtl\",\"quality\":\"high\"}", "referer": "https://mangareader.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangareader.to/read/some-manga-name-123/en/volume-9"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangareader.to/some-manga-name-123"}
+ ],
+ "root": "https://mangareader.to",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangareader",
+ "class": "MangareaderMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangareader.to/read/some-manga-name-123/en/chapter-1", {"_chapters": {"en": {"1": {"chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "lang": "en", "title": ""}, "10.5": {"chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "lang": "en", "title": "A: B & C"}}, "pt-br": {"2": {"chapter": 2, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", "lang": "pt", "title": "Olá"}}}, "_extractor": "MangareaderChapterExtractor", "_volumes": {"en": {"1": {"chapter": 0, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-1", "lang": "en", "volume": 1, "volume_cover": "https://img.example.org/v1.jpg"}, "2": {"chapter": 0, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "lang": "en", "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}}, "ja": {}}, "author": ["One, A", "Two"], "chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "description": "First \"line\"<br>x", "lang": "en", "manga": "Some & Manga", "manga_alt": "なにか <1>", "manga_id": 123, "manga_slug": "some-manga-name", "manga_url": "https://mangareader.to/some-manga-name-123", "published": "Jan 1, 2000 to ?", "score": 7.85, "status": "Finished", "tags": ["Action", "Boys & Girls"], "title": "", "type": "Manga", "views": 1234567}],
+  ["queue", "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", {"_chapters": {"en": {"1": {"chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "lang": "en", "title": ""}, "10.5": {"chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "lang": "en", "title": "A: B & C"}}, "pt-br": {"2": {"chapter": 2, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", "lang": "pt", "title": "Olá"}}}, "_extractor": "MangareaderChapterExtractor", "_volumes": {"en": {"1": {"chapter": 0, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-1", "lang": "en", "volume": 1, "volume_cover": "https://img.example.org/v1.jpg"}, "2": {"chapter": 0, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "lang": "en", "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}}, "ja": {}}, "author": ["One, A", "Two"], "chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "description": "First \"line\"<br>x", "lang": "en", "manga": "Some & Manga", "manga_alt": "なにか <1>", "manga_id": 123, "manga_slug": "some-manga-name", "manga_url": "https://mangareader.to/some-manga-name-123", "published": "Jan 1, 2000 to ?", "score": 7.85, "status": "Finished", "tags": ["Action", "Boys & Girls"], "title": "A: B & C", "type": "Manga", "views": 1234567}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangareader.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangareader.to/some-manga-name-123"}
+ ],
+ "root": "https://mangareader.to",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangareader",
+ "class": "MangareaderMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", {"_chapters": {"en": {"1": {"chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "lang": "en", "title": ""}, "10.5": {"chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "lang": "en", "title": "A: B & C"}}, "pt-br": {"2": {"chapter": 2, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", "lang": "pt", "title": "Olá"}}}, "_extractor": "MangareaderChapterExtractor", "_volumes": {"en": {"1": {"chapter": 0, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-1", "lang": "en", "volume": 1, "volume_cover": "https://img.example.org/v1.jpg"}, "2": {"chapter": 0, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "lang": "en", "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}}, "ja": {}}, "author": ["One, A", "Two"], "chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "description": "First \"line\"<br>x", "lang": "en", "manga": "Some & Manga", "manga_alt": "なにか <1>", "manga_id": 123, "manga_slug": "some-manga-name", "manga_url": "https://mangareader.to/some-manga-name-123", "published": "Jan 1, 2000 to ?", "score": 7.85, "status": "Finished", "tags": ["Action", "Boys & Girls"], "title": "A: B & C", "type": "Manga", "views": 1234567}],
+  ["queue", "https://mangareader.to/read/some-manga-name-123/en/chapter-1", {"_chapters": {"en": {"1": {"chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "lang": "en", "title": ""}, "10.5": {"chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "lang": "en", "title": "A: B & C"}}, "pt-br": {"2": {"chapter": 2, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", "lang": "pt", "title": "Olá"}}}, "_extractor": "MangareaderChapterExtractor", "_volumes": {"en": {"1": {"chapter": 0, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-1", "lang": "en", "volume": 1, "volume_cover": "https://img.example.org/v1.jpg"}, "2": {"chapter": 0, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "lang": "en", "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}}, "ja": {}}, "author": ["One, A", "Two"], "chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "description": "First \"line\"<br>x", "lang": "en", "manga": "Some & Manga", "manga_alt": "なにか <1>", "manga_id": 123, "manga_slug": "some-manga-name", "manga_url": "https://mangareader.to/some-manga-name-123", "published": "Jan 1, 2000 to ?", "score": 7.85, "status": "Finished", "tags": ["Action", "Boys & Girls"], "title": "", "type": "Manga", "views": 1234567}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangareader.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangareader.to/some-manga-name-123"}
+ ],
+ "root": "https://mangareader.to",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangareader",
+ "class": "MangareaderMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", {"_chapters": {"en": {"1": {"chapter": 1, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-1", "lang": "en", "title": ""}, "10.5": {"chapter": 10, "chapter_minor": ".5", "chapter_string": "10.5", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/chapter-10.5", "lang": "en", "title": "A: B & C"}}, "pt-br": {"2": {"chapter": 2, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", "lang": "pt", "title": "Olá"}}}, "_extractor": "MangareaderChapterExtractor", "_volumes": {"en": {"1": {"chapter": 0, "chapter_minor": "", "chapter_string": "1", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-1", "lang": "en", "volume": 1, "volume_cover": "https://img.example.org/v1.jpg"}, "2": {"chapter": 0, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/en/volume-2", "lang": "en", "volume": 2, "volume_cover": "https://img.example.org/v2.jpg"}}, "ja": {}}, "author": ["One, A", "Two"], "chapter": 2, "chapter_minor": "", "chapter_string": "2", "chapter_url": "https://mangareader.to/read/some-manga-name-123/pt-br/chapter-2", "description": "First \"line\"<br>x", "lang": "pt", "manga": "Some & Manga", "manga_alt": "なにか <1>", "manga_id": 123, "manga_slug": "some-manga-name", "manga_url": "https://mangareader.to/some-manga-name-123", "published": "Jan 1, 2000 to ?", "score": 7.85, "status": "Finished", "tags": ["Action", "Boys & Girls"], "title": "Olá", "type": "Manga", "views": 1234567}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangareader.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangareader.to/some-manga-name-123"}
+ ],
+ "root": "https://mangareader.to",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangareader",
+ "class": "MangareaderMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'xx'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangareader.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangareader.to/some-manga-name-123"}
+ ],
+ "root": "https://mangareader.to",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangareader",
+ "class": "MangareaderMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://mangareader.to/some-manga-name-123'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangareader.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangareader.to/some-manga-name-123"}
+ ],
+ "root": "https://mangareader.to",
+ "status": 4,
+ "subcategory": "manga"
+}]

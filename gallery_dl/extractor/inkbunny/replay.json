@@ -1,0 +1,151 @@
+{
+ "responses": [],
+ "cases": [
+  {"url": "https://inkbunny.net/someone",
+   "responses": [
+    {"url": "https://inkbunny.net/api_login.php", "json": {"sid": "SID1", "user_id": 1}, "method": "POST"},
+    {"url": "https://inkbunny.net/api_userrating.php?tag%5B2%5D=yes&tag%5B3%5D=yes&tag%5B4%5D=yes&tag%5B5%5D=yes&sid=SID1", "json": {"sid": "SID1"}},
+    {"url": "https://inkbunny.net/api_search.php?username=someone&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 2, "rid": "abcdef", "submissions": [{"submission_id": "1"}, {"submission_id": "2"}]}},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1%2C2&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "2", "username": "Someone", "user_id": "9", "title": "Title 2", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "t", "files": [{"file_id": "21", "file_name": "21_someone_x.jpg", "deleted": "f", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/files/full/1/21_someone_x.jpg"}, {"file_id": "22", "file_name": "22_someone_y.jpg", "deleted": "t", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/private_files/full/1/22_someone_y.jpg"}]}, {"submission_id": "1", "username": "Someone", "user_id": "9", "title": "Title 1", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "f", "scraps": "f", "files": []}]}},
+    {"url": "https://inkbunny.net/api_search.php?username=someone&page=2&submission_ids_only=yes&sid=SID1&rid=abcdef", "json": {"page": 2, "pages_count": 3, "rid": "abcdef", "submissions": [{"submission_id": "3"}]}},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=3&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "3", "username": "Someone", "user_id": "9", "title": "Title 3", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": [{"file_id": "31", "file_name": "31_someone_a%20b.jpg", "deleted": "f", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/files/full/1/31_someone_a%20b.jpg"}]}]}},
+    {"url": "https://inkbunny.net/api_search.php?username=someone&page=3&submission_ids_only=yes&sid=SID1&rid=abcdef", "json": {"page": 3, "pages_count": 3, "rid": "abcdef", "submissions": []}}
+   ]},
+  {"url": "https://inkbunny.net/gallery/someone", "options": {"orderby": "unread_datetime", "username": "me", "password": "secret"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_login.php", "json": {"sid": "SID1", "user_id": 1}, "method": "POST"},
+    {"url": "https://inkbunny.net/api_search.php?username=someone&scraps=no&orderby=unread_datetime&unread_submissions=yes&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 1, "rid": "abcdef", "submissions": [{"submission_id": "1"}]}},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "1", "username": "Someone", "user_id": "9", "title": "Title 1", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": [{"file_id": "11", "file_name": "11_someone_x.jpg", "deleted": "f", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/files/full/1/11_someone_x.jpg"}]}]}}
+   ]},
+  {"url": "https://inkbunny.net/scraps/someone?x=1", "options": {"inkbunny": {"scraps": {"orderby": "views"}, "username": "me", "password": "secret"}}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_search.php?username=someone&scraps=only&orderby=views&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 1, "rid": "abcdef", "submissions": [{"submission_id": "1"}]}},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "1", "username": "Someone", "user_id": "9", "title": "Title 1", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": [{"file_id": "11", "file_name": "11_someone_x.jpg", "deleted": "f", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/files/full/1/11_someone_x.jpg"}]}]}}
+   ]},
+  {"url": "https://inkbunny.net/someone", "options": {"orderby": 5, "username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"}},
+  {"url": "https://inkbunny.net/poolview_process.php?pool_id=55", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_search.php?pool_id=55&orderby=pool_order&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 1, "rid": "abcdef", "submissions": [{"submission_id": "1"}]}},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "1", "username": "Someone", "user_id": "9", "title": "Title 1", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": [{"file_id": "11", "file_name": "11_someone_x.jpg", "deleted": "f", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/files/full/1/11_someone_x.jpg"}]}]}}
+   ]},
+  {"url": "https://inkbunny.net/submissionsviewall.php?rid=ffff&mode=pool&pool_id=56&page=1&orderby=title&random=no", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_search.php?pool_id=56&orderby=title&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 1, "rid": "abcdef", "submissions": []}}
+   ]},
+  {"url": "https://inkbunny.net/submissionsviewall.php?mode=pool", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_search.php?orderby=pool_order&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 1, "rid": "abcdef", "submissions": []}}
+   ]},
+  {"url": "https://inkbunny.net/userfavorites_process.php?favs_user_id=9", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/userfavorites_process.php?favs_user_id=9", "text": "<a href=\"/x\"></a><a rel=\"author\" class=\"y\" href=\"/Some_One\">Some_One</a>"},
+    {"url": "https://inkbunny.net/api_search.php?favs_user_id=9&orderby=fav_datetime&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 1, "rid": "abcdef", "submissions": [{"submission_id": "1"}]}},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "1", "username": "Someone", "user_id": "9", "title": "Title 1", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": [{"file_id": "11", "file_name": "11_someone_x.jpg", "deleted": "f", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/files/full/1/11_someone_x.jpg"}]}]}}
+   ]},
+  {"url": "https://inkbunny.net/userfavorites_process.php?favs_user_id=9", "options": {"orderby": "unread_datetime", "username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/userfavorites_process.php?favs_user_id=9", "text": "<html></html>"},
+    {"url": "https://inkbunny.net/api_search.php?favs_user_id=9&orderby=unread_datetime&unread_submissions=yes&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 1, "rid": "abcdef", "submissions": []}}
+   ]},
+  {"url": "https://inkbunny.net/submissionsviewall.php?rid=ffff&mode=userfavs&random=no&orderby=title&page=1&user_id=9", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/userfavorites_process.php?favs_user_id=9", "text": ""},
+    {"url": "https://inkbunny.net/api_search.php?favs_user_id=9&orderby=title&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 1, "rid": "abcdef", "submissions": []}}
+   ]},
+  {"url": "https://inkbunny.net/submissionsviewall.php?mode=userfavs", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/userfavorites_process.php?favs_user_id=None", "text": ""},
+    {"url": "https://inkbunny.net/api_search.php?orderby=fav_datetime&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 1, "rid": "abcdef", "submissions": []}}
+   ]},
+  {"url": "https://inkbunny.net/submissionsviewall.php?rid=ffff&mode=unreadsubs&page=7&orderby=unread_datetime", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_search.php?page=1&orderby=unread_datetime&unread_submissions=yes&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"page": 1, "pages_count": 1, "submissions": [{"submission_id": "1"}]}},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "1", "username": "Someone", "user_id": "9", "title": "Title 1", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": [{"file_id": "11", "file_name": "11_someone_x.jpg", "deleted": "f", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/files/full/1/11_someone_x.jpg"}]}]}}
+   ]},
+  {"url": "https://inkbunny.net/submissionsviewall.php?rid=ffff&mode=search&page=1&text=cute+thing&stringtype=and&days=3&artist=some&favsby=Other", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/Other", "text": "<a href='/x.php?user_id=77&amp;y=1'>x</a>"},
+    {"url": "https://inkbunny.net/api_search.php?mode=search&page=1&text=cute+thing&string_join_type=and&dayslimit=3&username=some&favs_user_id=77&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"page": 1, "pages_count": 1, "submissions": [{"submission_id": "1"}]}},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "1", "username": "Someone", "user_id": "9", "title": "Title 1", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": [{"file_id": "11", "file_name": "11_someone_x.jpg", "deleted": "f", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/files/full/1/11_someone_x.jpg"}]}]}}
+   ]},
+  {"url": "https://inkbunny.net/submissionsviewall.php?mode=search", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_search.php?mode=search&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 1, "rid": "abcdef", "submissions": []}}
+   ]},
+  {"url": "https://inkbunny.net/watchlist_process.php?mode=watching&user_id=9",
+   "responses": [
+    {"url": "https://inkbunny.net/watchlist_process.php?mode=watching&user_id=9", "status": 302, "reason": "Found", "headers": {"Location": "https://inkbunny.net/usersviewall.php?rid=ffff&mode=watching&page=1&user_id=9"}, "text": ""},
+    {"url": "https://inkbunny.net/usersviewall.php?rid=ffff&mode=watching&page=1&user_id=9", "text": "<a class=\"widget_userNameSmall\" href=\"/before\"></a><form id=\"changethumboriginal_form\"></form><a class=\"widget_userNameSmall\" href=\"/one\">x</a><a class=\"widget_userNameSmall\" href=\"/two\">x</a><a title='next page' href='x'>n</a>"},
+    {"url": "https://inkbunny.net/usersviewall.php?rid=ffff&mode=watching&page=2&user_id=9", "text": "<a class=\"widget_userNameSmall\" href=\"/before\"></a><form id=\"changethumboriginal_form\"></form><a class=\"widget_userNameSmall\" href=\"/three\">x</a>"}
+   ]},
+  {"url": "https://inkbunny.net/usersviewall.php?rid=ffff&mode=watching&user_id=10",
+   "responses": [
+    {"url": "https://inkbunny.net/watchlist_process.php?mode=watching&user_id=10", "text": "<a class=\"widget_userNameSmall\" href=\"/before\"></a><form id=\"changethumboriginal_form\"></form>"}
+   ]},
+  {"url": "https://inkbunny.net/usersviewall.php?mode=watching",
+   "responses": [
+    {"url": "https://inkbunny.net/watchlist_process.php?mode=watching", "text": "<html></html>"}
+   ]},
+  {"url": "https://inkbunny.net/s/1",
+   "responses": [
+    {"url": "https://inkbunny.net/api_login.php", "json": {"sid": "SID1", "user_id": 1}, "method": "POST"},
+    {"url": "https://inkbunny.net/api_userrating.php?tag%5B2%5D=yes&tag%5B3%5D=yes&tag%5B4%5D=yes&tag%5B5%5D=yes&sid=SID1", "json": {"sid": "SID1"}},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1", "json": {"error_code": 2, "error_message": "Invalid Session ID"}},
+    {"url": "https://inkbunny.net/api_login.php", "json": {"sid": "SID2", "user_id": 1}, "method": "POST"},
+    {"url": "https://inkbunny.net/api_userrating.php?tag%5B2%5D=yes&tag%5B3%5D=yes&tag%5B4%5D=yes&tag%5B5%5D=yes&sid=SID2", "json": {"sid": "SID2"}},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID2", "json": {"sid": "SID2", "submissions": [{"submission_id": "1", "username": "Someone", "user_id": "9", "title": "Title 1", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": [{"file_id": "11", "file_name": "11_someone_x.jpg", "deleted": "f", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/private_files/full/1/11_someone_x.jpg"}]}]}}
+   ]},
+  {"url": "https://inkbunny.net/s/1", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1", "json": {"error_code": "2"}},
+    {"url": "https://inkbunny.net/api_login.php", "json": {"sid": "SID2", "user_id": 1}, "method": "POST"},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID2", "json": {"sid": "SID2", "submissions": [{"submission_id": "1", "username": "Someone", "user_id": "9", "title": "Title 1", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": [{"file_id": "11", "file_name": "11_someone_x.jpg", "deleted": "f", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/private_files/full/1/11_someone_x.jpg"}]}]}}
+   ]},
+  {"url": "https://inkbunny.net/s/2", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": []}}
+   ]},
+  {"url": "https://inkbunny.net/s/2", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1", "json": {"error_code": 7, "error_message": "Some error"}}
+   ]},
+  {"url": "https://inkbunny.net/s/2", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1", "json": {"error_code": 7}}
+   ]},
+  {"url": "https://inkbunny.net/s/2", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "3", "username": "Someone", "user_id": "9", "title": "Title 3", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": []}]}}
+   ]},
+  {"url": "https://inkbunny.net/s/2", "options": {"username": "me", "password": "secret"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_login.php", "json": {"error_code": 0, "error_message": "Wrong password"}, "method": "POST"}
+   ]},
+  {"url": "https://inkbunny.net/s/2", "options": {"username": "me", "password": "secret"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_login.php", "json": {"error_code": 0}, "method": "POST"}
+   ]},
+  {"url": "https://inkbunny.net/s/2", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "2", "username": "Someone", "user_id": "9", "title": "Title 2", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "public": "t", "files": [{"file_id": "21", "file_name": "21_someone_x.jpg", "deleted": "f", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/files/full/1/21_someone_x.jpg"}]}]}}
+   ]},
+  {"url": "https://inkbunny.net/s/2", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "2", "username": "Someone", "user_id": "9", "title": "Title 2", "create_datetime": null, "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": []}]}}
+   ]},
+  {"url": "https://inkbunny.net/someone", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_search.php?username=someone&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 1, "rid": "abcdef", "submissions": [{"submission_id": "1"}, {"submission_id": "2"}]}},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1%2C2&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "2", "username": "Someone", "user_id": "9", "title": "Title 2", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": []}]}}
+   ]},
+  {"url": "https://inkbunny.net/someone", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_search.php?username=someone&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"submissions": [{"submission_id": 1}]}}
+   ]},
+  {"url": "https://inkbunny.net/someone", "options": {"username": "me", "password": "secret"}, "cache": {"inkbunny._authenticate_impl-me": "SID1"},
+   "responses": [
+    {"url": "https://inkbunny.net/api_search.php?username=someone&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1", "json": {"sid": "SID1", "page": 1, "pages_count": 1, "rid": "abcdef", "submissions": [{"submission_id": "1"}, {"submission_id": "1"}]}},
+    {"url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1", "json": {"sid": "SID1", "submissions": [{"submission_id": "1", "username": "Someone", "user_id": "9", "title": "Title 1", "create_datetime": "2022-01-02 03:04:05.678+00", "keywords": [{"keyword_id": "1", "keyword_name": "one"}, {"keyword_id": "2", "keyword_name": "two"}], "ratings": [{"content_tag_id": "2", "name": "Nudity"}], "deleted": "f", "favorite": "t", "friends_only": "f", "guest_block": "f", "hidden": "f", "public": "t", "scraps": "f", "files": [{"file_id": "11", "file_name": "11_someone_x.jpg", "deleted": "f", "create_datetime": "2023-01-02 03:04:05.678+00", "file_url_full": "https://nl.example.net/files/full/1/11_someone_x.jpg"}]}]}}
+   ]}
+ ]
+}

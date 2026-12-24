@@ -1,0 +1,61 @@
+{
+ "responses": [],
+ "cases": [
+  {"url": "https://booth.pm/ja/items/1",
+   "responses": [
+    {"url": "https://booth.pm/ja/items/1", "text": "<meta name=\"csrf-token\" content=\"tok+en==\" /><img data-origin=\"https://booth.example.net/792d497b-0000/i/1/aa-bb.jpg\"><img data-origin=\"https://booth.example.net/792d497b-0000/i/1/c%20c.PNG?x=1\">"},
+    {"url": "https://booth.pm/ja/items/1.json", "json": {"id": 1, "name": "Some Item", "category": {"id": 1, "name": "Comics"}, "published_at": "2023-04-16T23:25:29.000+09:00", "tags": [{"name": "one", "url": "x"}, {"name": "two", "url": "y"}], "shop": {"name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg"}, "images": [{"original": "https://booth.example.net/792d497b-0000/i/1/aa-bb_base_resized.jpg", "resized": "x"}, {"original": "https://booth.example.net/792d497b-0000/i/1/cc.jpg"}]}}
+   ]},
+  {"url": "https://some-shop.booth.pm/items/1", "options": {"strategy": "fallback"},
+   "responses": [
+    {"url": "https://booth.pm/ja/items/1.json", "json": {"id": 1, "name": "Some Item", "category": {"id": 1, "name": "Comics"}, "published_at": "2023-04-16T23:25:29.000+09:00", "tags": [{"name": "one", "url": "x"}, {"name": "two", "url": "y"}], "shop": {"name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg"}, "images": [{"original": "https://booth.example.net/792d497b-0000/i/1/aa-bb_base_resized.jpg", "resized": "x"}, {"original": "https://booth.example.net/792d497b-0000/i/1/cc.jpg"}]}}
+   ]},
+  {"url": "https://booth.pm/zh-tw/items/1",
+   "responses": [
+    {"url": "https://booth.pm/ja/items/1", "text": "<html></html>"},
+    {"url": "https://booth.pm/ja/items/1.json", "json": {"id": 1, "name": "Some Item", "published_at": null, "tags": [], "shop": {"name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg"}, "images": [{"original": "https://booth.example.net/792d497b-0000/i/1/aa-bb_base_resized.jpg", "resized": "x"}, {"original": "https://booth.example.net/792d497b-0000/i/1/cc.jpg"}]}}
+   ]},
+  {"url": "https://booth.pm/items/1", "options": {"booth": {"strategy": "fallback"}},
+   "responses": [
+    {"url": "https://booth.pm/ja/items/1.json", "json": {"id": 1, "name": "Some Item", "category": {"id": 1, "name": "Comics"}, "published_at": "2023-04-16T23:25:29.000+09:00", "tags": [{"name": "one", "url": "x"}, {"name": "two", "url": "y"}], "shop": {"name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg"}, "images": []}}
+   ]},
+  {"url": "https://booth.pm/items/1",
+   "responses": [
+    {"url": "https://booth.pm/ja/items/1", "text": "<meta name=\"csrf-token\" content=\"tok+en==\" /><img data-origin=\"https://booth.example.net/792d497b-0000/i/1/aa-bb.jpg\"><img data-origin=\"https://booth.example.net/792d497b-0000/i/1/c%20c.PNG?x=1\">"},
+    {"url": "https://booth.pm/ja/items/1.json", "json": {"id": 1, "name": "Some Item", "category": {"id": 1, "name": "Comics"}, "published_at": "2023-04-16T23:25:29.000+09:00", "tags": [{"name": "one", "url": "x"}, {"name": "two", "url": "y"}], "shop": {"name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg"}}}
+   ]},
+  {"url": "https://booth.pm/items/1",
+   "responses": [
+    {"url": "https://booth.pm/ja/items/1", "text": "<meta name=\"csrf-token\" content=\"tok+en==\" /><img data-origin=\"https://booth.example.net/792d497b-0000/i/1/aa-bb.jpg\"><img data-origin=\"https://booth.example.net/792d497b-0000/i/1/c%20c.PNG?x=1\">"},
+    {"url": "https://booth.pm/ja/items/1.json", "json": {"id": 1, "name": "Some Item", "category": {"id": 1, "name": "Comics"}, "published_at": "2023-04-16T23:25:29.000+09:00", "tags": [{"name": "one", "url": "x"}, {"name": "two", "url": "y"}], "shop": {"name": "x", "thumbnail_url": "abc"}, "images": [{"original": "https://booth.example.net/792d497b-0000/i/1/aa-bb_base_resized.jpg", "resized": "x"}, {"original": "https://booth.example.net/792d497b-0000/i/1/cc.jpg"}]}}
+   ]},
+  {"url": "https://booth.pm/items/1",
+   "responses": [
+    {"url": "https://booth.pm/ja/items/1", "text": "<meta name=\"csrf-token\" content=\"tok+en==\" /><img data-origin=\"https://booth.example.net/792d497b-0000/i/1/aa-bb.jpg\"><img data-origin=\"https://booth.example.net/792d497b-0000/i/1/c%20c.PNG?x=1\">"},
+    {"url": "https://booth.pm/ja/items/1.json", "json": {"id": 1, "name": "Some Item", "category": {"id": 1, "name": "Comics"}, "published_at": "2023-04-16T23:25:29.000+09:00", "tags": [{"name": "one", "url": "x"}, {"name": "two", "url": "y"}], "shop": {"name": "x", "thumbnail_url": null}, "images": [{"original": "https://booth.example.net/792d497b-0000/i/1/aa-bb_base_resized.jpg", "resized": "x"}, {"original": "https://booth.example.net/792d497b-0000/i/1/cc.jpg"}]}}
+   ]},
+  {"url": "https://booth.pm/items/1",
+   "responses": [
+    {"url": "https://booth.pm/ja/items/1", "text": "<img data-origin=\"//a\">"},
+    {"url": "https://booth.pm/ja/items/1.json", "json": {"id": 1, "name": "Some Item", "category": {"id": 1, "name": "Comics"}, "published_at": "2023-04-16T23:25:29.000+09:00", "tags": [{"name": "one", "url": "x"}, {"name": "two", "url": "y"}], "shop": {"name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg"}, "images": [{"original": "https://booth.example.net/792d497b-0000/i/1/aa-bb_base_resized.jpg", "resized": "x"}, {"original": "https://booth.example.net/792d497b-0000/i/1/cc.jpg"}]}}
+   ]},
+  {"url": "https://booth.pm/items/1", "options": {"strategy": "fallback"},
+   "responses": [
+    {"url": "https://booth.pm/ja/items/1.json", "json": {"id": 1, "name": "Some Item", "category": {"id": 1, "name": "Comics"}, "published_at": "2023-04-16T23:25:29.000+09:00", "tags": [{"name": "one", "url": "x"}, {"name": "two", "url": "y"}], "shop": {"name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg"}, "images": [{"original": null}]}}
+   ]},
+  {"url": "https://some-shop.booth.pm/",
+   "responses": [
+    {"url": "https://some-shop.booth.pm/items", "text": "<li class=\"item\" data-item=\"{&quot;id&quot;: 1, &quot;name&quot;: &quot;a \\&quot;b\\&quot; &amp; c&quot;, &quot;shop_item_url&quot;: &quot;https://some-shop.booth.pm/items/1&quot;}\"></li><li class=\"item\" data-item=\"{&quot;id&quot;: 2, &quot;shop_item_url&quot;: &quot;https://some-shop.booth.pm/items/2&quot;}\"></li><a rel=\"next\" class=\"nav-item\" href=\"/items?page=2&amp;sort=new\">Next</a>"},
+    {"url": "https://some-shop.booth.pm/items?page=2&sort=new", "text": "<li class=\"item\" data-item=\"{&quot;id&quot;: 3, &quot;shop_item_url&quot;: &quot;https://some-shop.booth.pm/items/3&quot;}\"></li>"}
+   ]},
+  {"url": "some-shop.booth.pm/",
+   "responses": [
+    {"url": "https://some-shop.booth.pm/items", "text": "<html></html>"}
+   ]},
+  {"url": "https://booth.pm/ja/browse/Some%20Name?sort=new",
+   "responses": [
+    {"url": "https://booth.pm/ja/browse/Some%20Name?sort=new", "text": "<div class=\"item-card__title\"><a href=\"https://booth.pm/ja/items/1\">x</a></div><div class=\"item-card__title\"><a href=\"https://booth.pm/ja/items/2?a=1&amp;b=2\">x</a></div><a rel=\"next\" class=\"nav-item\" href=\"/ja/browse/Some%20Name?page=2\">Next</a>"},
+    {"url": "https://booth.pm/ja/browse/Some%20Name?page=2", "text": "<div class=\"item-card__title\"><a href=\"https://booth.pm/ja/items/3\">x</a></div>"}
+   ]}
+ ]
+}

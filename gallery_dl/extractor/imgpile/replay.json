@@ -1,0 +1,29 @@
+{
+ "cases": [
+  {"url": "https://imgpile.com/p/AbCdEfG",
+   "responses": [
+    {"url": "https://imgpile.com/p/AbCdEfG", "text": "<title>A &amp; b - imgpile</title><div data-post-id=\"12\"><a href=\"/u/someone\">x</a><span class=\"post-score\"><b> 34 </b></span><i class=\"meta-value\">1,234</i> <!-- Tags --><a>one</a> <a>two &amp; three</a><!-- \"x\" --><div class=\"post-media\" data-id=\"slug1\" data-media-id=\"1\"><a href=\"https://cdn.imgpile.com/f/slug1.png\">x</a></div><div class=\"post-media\" data-id=\"slug2\" data-media-id=\"2\"><a href=\"https://cdn.imgpile.com/f/slug2.png\">x</a></div>"}
+   ]},
+  {"url": "www.imgpile.com/p/none",
+   "responses": [
+    {"url": "https://imgpile.com/p/none", "text": "nothing"}
+   ]},
+  {"url": "https://imgpile.com/p/gone",
+   "responses": [
+    {"url": "https://imgpile.com/p/gone", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://imgpile.com/u/some%20one",
+   "responses": [
+    {"url": "https://imgpile.com/api/v1/posts?limit=100&sort=latest&period=all&visibility=public&username=some%2520one", "json": {"data": [{"id": 1, "slug": "aaa"}, {"id": 2, "slug": "bbb"}], "meta": {"total": 3}, "links": {"next": "https://imgpile.com/api/v1/posts?page=2"}}},
+    {"url": "https://imgpile.com/api/v1/posts?page=2", "json": {"data": [{"id": 3, "slug": "ccc"}], "links": {"next": null}}}
+   ]},
+  {"url": "https://imgpile.com/u/empty",
+   "responses": [
+    {"url": "https://imgpile.com/api/v1/posts?limit=100&sort=latest&period=all&visibility=public&username=empty", "json": {"data": [], "meta": {"total": 0}, "links": {}}}
+   ]},
+  {"url": "https://imgpile.com/u/broken",
+   "responses": [
+    {"url": "https://imgpile.com/api/v1/posts?limit=100&sort=latest&period=all&visibility=public&username=broken", "json": {"data": []}}
+   ]}
+ ]
+}

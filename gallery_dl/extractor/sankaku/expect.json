@@ -1,0 +1,730 @@
+[{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "sankaku", "Unable to download post a3 (deleted)"],
+  ["warning", "sankaku", "Unable to fetch download URL for post a3 (md5: 0123456789abcdef0123456789abcdef)"],
+  ["warning", "sankaku", "Login required to download 'contentious_content' posts"],
+  ["warning", "sankaku", "Unable to fetch download URL for post a4 (md5: 0123456789abcdef0123456789abcdef)"],
+  ["warning", "sankaku", "Unable to fetch download URL for post a5 (md5: 0123456789abcdef0123456789abcdef)"],
+  ["warning", "sankaku", "Unable to fetch download URL for post a7 (md5: 0123456789abcdef0123456789abcdef)"]
+ ],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "filename": "a1", "id": "a1", "md5": "0123456789abcdef0123456789abcdef", "search_tags": "some tag ä", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "="],
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "png", "file_url": "http://v.example.org/a2.png", "filename": "a2", "id": "a2", "md5": "0123456789abcdef0123456789abcdef", "search_tags": "some tag ä", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/a2.png", "="],
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a6.jpg?e=1768500000&m=x", "filename": "a6", "id": "a6", "md5": "0123456789abcdef0123456789abcdef", "search_tags": "some tag ä", "status": "active", "tag_string": "", "tags": []}],
+  ["url", "https://v.example.org/data/a6.jpg?e=1768500000&m=x", "="]
+ ],
+ "order": [1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=some+tag+%C3%A4&lang=en&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=some+tag+%C3%A4&lang=en&limit=100&next=abc"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x+date%3A2023-02-01T00%3A00..2023-03-04+date%3A2023-06-05T00%3A00+date%3A2023-07-08T01%3A00&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["KeyError", "'next'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=date%3A2023-07-08T00%3A00&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a0.jpg?e=1768500000&m=x", "filename": "a0", "has_notes": true, "id": "a0", "md5": "0123456789abcdef0123456789abcdef", "notes": [{"body": "x", "created_at": 1, "id": 1, "updated_at": 2}], "search_tags": "parent:a0 x", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/a0.jpg?e=1768500000&m=x", "="],
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "filename": "a1", "has_notes": false, "id": "a1", "md5": "0123456789abcdef0123456789abcdef", "notes": [], "search_tags": "parent:a0 x", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "="],
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a2.jpg?e=1768500000&m=x", "filename": "a2", "id": "a2", "md5": "0123456789abcdef0123456789abcdef", "notes": [], "search_tags": "parent:a0 x", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/a2.jpg?e=1768500000&m=x", "="]
+ ],
+ "order": [2, 2, 3, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=id_range%3Aa0+x&lang=en&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/posts/a0/notes?lang=en"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=parent%3Aa0+x&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "sankaku", "Logging in as u"]
+ ],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "filename": "a1", "id": "a1", "md5": "0123456789abcdef0123456789abcdef", "search_tags": "x", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "{\"login\":\"u\",\"password\":\"p\"}", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "content-length": "28", "content-type": "application/json", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://sankakuapi.com/auth/token"},
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer TOKEN", "content-type": "application/json", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "sankaku", "Logging in as u"]
+ ],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "filename": "a1", "id": "a1", "md5": "0123456789abcdef0123456789abcdef", "search_tags": "x", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "="]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer OLD", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"},
+  {"body": "{\"login\":\"u\",\"password\":\"p\"}", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "content-length": "28", "content-type": "application/json", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://sankakuapi.com/auth/token"},
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer TOKEN", "content-type": "application/json", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["AuthenticationError", "Invalid login"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "sankaku", "Logging in as u"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"login\":\"u\",\"password\":\"p\"}", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "content-length": "28", "content-type": "application/json", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://sankakuapi.com/auth/token"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["AuthenticationError", "Invalid login credentials"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "sankaku", "Logging in as u"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"login\":\"u\",\"password\":\"p\"}", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "content-length": "28", "content-type": "application/json", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://sankakuapi.com/auth/token"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "blacklist": ["one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "one two", "three"],
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "sankaku", "Logging in as u"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"login\":\"u\",\"password\":\"p\"}", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "content-length": "28", "content-type": "application/json", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://sankakuapi.com/auth/token"},
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer TOKEN", "content-type": "application/json", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/users/blacklist?entity=tags&lang=en&page=1&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/users/blacklist?entity=tags&lang=en&page=2&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["TypeError", "object of type 'NoneType' has no len()"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/users/blacklist?entity=tags&lang=en&page=1&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["AbortExtraction", "'some error message'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["AbortExtraction", "None"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["AttributeError", "'int' object has no attribute 'endswith'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["AbortExtraction", "''"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["AuthorizationError", "Search tag limit exceeded"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "sankaku", "Waiting for 10 minutes until 12:10:00 (rate limit)"],
+  ["info", "sankaku", "Waiting for 1h 0min until 13:00:00 (rate limit)"]
+ ],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "filename": "a1", "id": "a1", "md5": "0123456789abcdef0123456789abcdef", "search_tags": "x", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "="]
+ ],
+ "order": [4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["KeyError", "'data'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "sankaku", "'502 Bad Gateway' for 'https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100'"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "sankaku", "Unable to download post a1 (deleted)"],
+  ["warning", "sankaku", "Unable to fetch download URL for post a1 (md5: 0123456789abcdef0123456789abcdef)"],
+  ["warning", "sankaku", "Unable to fetch download URL for post b0 (md5: 0123456789abcdef0123456789abcdef)"]
+ ],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a2.jpg?e=1768500000&m=x", "filename": "a2", "id": "a2", "md5": "0123456789abcdef0123456789abcdef", "search_tags": "r", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/a2.jpg?e=1768500000&m=x", "="],
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a3.jpg?e=1768500000&m=x", "filename": "a3", "id": "a3", "md5": "0123456789abcdef0123456789abcdef", "search_tags": "r", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/a3.jpg?e=1768500000&m=x", "="],
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/b1.jpg?e=1768500000&m=x", "filename": "b1", "id": "b1", "md5": "0123456789abcdef0123456789abcdef", "search_tags": "r", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/b1.jpg?e=1768500000&m=x", "="],
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/b2.jpg?e=1768500000&m=x", "filename": "b2", "id": "b2", "md5": "0123456789abcdef0123456789abcdef", "search_tags": "r", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/b2.jpg?e=1768500000&m=x", "="],
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/c1.jpg", "filename": "c1", "id": "c1", "md5": "0123456789abcdef0123456789abcdef", "search_tags": "r", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/c1.jpg", "="],
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/c2.jpg?e=1768500000&m=x", "filename": "c2", "id": "c2", "md5": "0123456789abcdef0123456789abcdef", "search_tags": "r", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/c2.jpg?e=1768500000&m=x", "="]
+ ],
+ "order": [1, 1, 1, 1, 3, 3, 3, 3, 4, 4, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=r&lang=en&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=r&lang=en&limit=100&next=n"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=r&lang=en&limit=100&next=n"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=r&lang=en&limit=100&next=m"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "filename": "a1", "id": "a1", "md5": "0123456789abcdef0123456789abcdef", "status": "active", "tag_string": "one two_three", "tag_string_": "f", "tag_string_artist": "some_ägypt_one", "tag_string_general": "x t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75 t76 t77 t78 t79 t80 t81 t82 t83 t84 t85 t86 t87 t88 t89", "tag_string_meta": "m", "tags": ["one", "two_three"], "tags_": ["f"], "tags_artist": ["some_ägypt_one"], "tags_general": ["x", "t0", "t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18", "t19", "t20", "t21", "t22", "t23", "t24", "t25", "t26", "t27", "t28", "t29", "t30", "t31", "t32", "t33", "t34", "t35", "t36", "t37", "t38", "t39", "t40", "t41", "t42", "t43", "t44", "t45", "t46", "t47", "t48", "t49", "t50", "t51", "t52", "t53", "t54", "t55", "t56", "t57", "t58", "t59", "t60", "t61", "t62", "t63", "t64", "t65", "t66", "t67", "t68", "t69", "t70", "t71", "t72", "t73", "t74", "t75", "t76", "t77", "t78", "t79", "t80", "t81", "t82", "t83", "t84", "t85", "t86", "t87", "t88", "t89"], "tags_meta": ["m"]}],
+  ["url", "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "="]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts?lang=en&page=1&limit=1&tags=id_range%3Aa1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/posts/a1/tags?lang=en&page=1&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/posts/a1/tags?lang=en&page=2&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a2.jpg?e=1768500000&m=x", "filename": "a2", "id": "a2", "md5": "0123456789abcdef0123456789abcdef", "status": "active", "tag_string": "one two_three", "tag_string_medium": "t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75 t76 t77 t78 t79", "tags": ["one", "two_three"], "tags_medium": ["t0", "t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18", "t19", "t20", "t21", "t22", "t23", "t24", "t25", "t26", "t27", "t28", "t29", "t30", "t31", "t32", "t33", "t34", "t35", "t36", "t37", "t38", "t39", "t40", "t41", "t42", "t43", "t44", "t45", "t46", "t47", "t48", "t49", "t50", "t51", "t52", "t53", "t54", "t55", "t56", "t57", "t58", "t59", "t60", "t61", "t62", "t63", "t64", "t65", "t66", "t67", "t68", "t69", "t70", "t71", "t72", "t73", "t74", "t75", "t76", "t77", "t78", "t79"]}],
+  ["url", "https://v.example.org/data/a2.jpg?e=1768500000&m=x", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts?lang=en&page=1&limit=1&tags=id_range%3Aa2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/posts/a2/tags?lang=en&page=1&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a3.jpg?e=1768500000&m=x", "filename": "a3", "id": "a3", "md5": "0123456789abcdef0123456789abcdef", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/a3.jpg?e=1768500000&m=x", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts?lang=en&page=1&limit=1&tags=id_range%3Aa3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/posts/a3/tags?lang=en&page=1&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuPostExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "10"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts?lang=en&page=1&limit=1&tags=id_range%3Aa4"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/posts/a4/tags?lang=en&page=1&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a5.jpg?e=1768500000&m=x", "filename": "a5", "id": "a5", "md5": "0123456789abcdef0123456789abcdef", "status": "active", "tag_string": "one two_three", "tag_string_artist": "some_one", "tag_string_fashion": "a&b c", "tags": ["one", "two_three"], "tags_artist": ["some_one"], "tags_fashion": ["a&b", "c"]}],
+  ["url", "https://v.example.org/data/a5.jpg?e=1768500000&m=x", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts?lang=en&page=1&limit=1&tags=id_range%3Aa5"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://chan.sankakucomplex.com/posts/a5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://chan.sankakucomplex.com/posts/a5"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "created_at": null, "date": {"$date": null}, "extension": "jpg", "file_url": "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "filename": "a1", "id": "a1", "md5": "0123456789abcdef0123456789abcdef", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts?lang=en&page=1&limit=1&tags=md5%3A0123456789abcdef0123456789abcdef"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuPostExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'created_at'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts?lang=en&page=1&limit=1&tags=id_range%3Aa6"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts?lang=en&page=1&limit=1&tags=id_range%3Aa7"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "p_{pool}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuPoolExtractor",
+ "directory": ["{category}", "pool", "{pool[id]} {pool[name_en]}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "filename": "a1", "id": "a1", "md5": "0123456789abcdef0123456789abcdef", "num": 1, "pool": {"artist_tags": [], "id": "p1", "name_en": "Some Pool", "tags": ["x"]}, "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/a1.jpg?e=1768500000&m=x", "="],
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/a2.jpg?e=1768500000&m=x", "filename": "a2", "id": "a2", "md5": "0123456789abcdef0123456789abcdef", "num": 2, "pool": {"artist_tags": [], "id": "p1", "name_en": "Some Pool", "tags": ["x"]}, "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/a2.jpg?e=1768500000&m=x", "="]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/pools/p1?lang=en"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "p_{pool}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuPoolExtractor",
+ "directory": ["{category}", "pool", "{pool[id]} {pool[name_en]}"],
+ "error": ["KeyError", "'posts'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/pools/p2?lang=en"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts/keyset?tags=x&lang=en&limit=100"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "p_{pool}_{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuPoolExtractor",
+ "directory": ["{category}", "pool", "{pool[id]} {pool[name_en]}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/pools/9?lang=en"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "sankaku", "b1: Failed to extract extended tag categories (HttpError: '404 Not Found' for 'https://chan.sankakucomplex.com/posts/b1')"],
+  ["warning", "sankaku", "2: Failed to extract extended tag categories (TypeError: can only concatenate str (not \"int\") to str)"]
+ ],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/b1.jpg?e=1768500000&m=x", "filename": "b1", "id": "b1", "md5": "0123456789abcdef0123456789abcdef", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/b1.jpg?e=1768500000&m=x", "="],
+  ["directory", {"_http_validate": {"$func": true}, "created_at": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "file_url": "https://v.example.org/data/2.jpg?e=1768500000&m=x", "filename": "2", "id": 2, "md5": "0123456789abcdef0123456789abcdef", "status": "active", "tag_string": "one two_three", "tags": ["one", "two_three"]}],
+  ["url", "https://v.example.org/data/2.jpg?e=1768500000&m=x", "="]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/v2/posts?lang=en&page=1&limit=1&tags=id_range%3Ab1"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://chan.sankakucomplex.com/posts/b1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://chan.sankakucomplex.com/posts/b1"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "",
+ "basecategory": "booru",
+ "category": "sankaku",
+ "class": "SankakuBooksExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://sankaku.app/books/p1", {"_extractor": "SankakuPoolExtractor", "id": "p1", "name_en": "x"}],
+  ["queue", "https://sankaku.app/books/p2", {"_extractor": "SankakuPoolExtractor", "id": "p2"}],
+  ["queue", "https://sankaku.app/books/p3", {"_extractor": "SankakuPoolExtractor", "id": "p3"}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/vnd.sankaku.api+json;v=2", "accept-language": "en-US,en;q=0.5", "origin": "https://sankaku.app", "referer": "https://sankaku.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sankakuapi.com/pools/keyset?tags=some+book&pool_type=0&lang=en&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sankakuapi.com/pools/keyset?tags=some+book&pool_type=0&lang=en&limit=100&next=n1"}
+ ],
+ "root": "https://sankaku.app",
+ "status": 0,
+ "subcategory": "books"
+}]

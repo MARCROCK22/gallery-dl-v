@@ -1,0 +1,53 @@
+{
+ "responses": [],
+ "cases": [
+  {"url": "https://www.mangatown.com/manga/some_manga/v01/c010.5/3.html", "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga/v01/c010.5/1.html", "text": "<meta property=\"og:title\" content=\"Some &amp; Manga\"><script>var total_pages = 3;var series_id=456;var chapter_id=789;</script><img src=\"//no.example.org/x.jpg\"><img id=\"image\" src=\"//img.example.org/a/001.jpg?token=1\">"},
+    {"url": "https://www.mangatown.com/manga/some_manga/v01/c010.5/2.html", "text": "<img src=\"http://img.example.org/a/002.jpg\">"},
+    {"url": "https://www.mangatown.com/manga/some_manga/v01/c010.5/3.html", "text": "<img id=\"image\" src=\"https://img.example.org/a/003.jpg\">"}
+  ]},
+  {"url": "mangatown.com/manga/some_manga/c001", "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga/c001/1.html", "text": "<meta property=\"og:title\" content=\"Some &amp; Manga\"><script>var total_pages = 5;var series_id=456;var chapter_id=789;</script><img src=\"//no.example.org/x.jpg\"><img id=\"image\" src=\"//img.example.org/a/001.jpg?token=1\">"},
+    {"url": "https://www.mangatown.com/manga/some_manga/c001/2.html", "text": "<p>"}
+  ]},
+  {"url": "https://www.mangatown.com/manga/some_manga/c001/", "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga/c001/1.html", "text": "<meta property=\"og:title\" content=\"Some &amp; Manga\"><script>var total_pages = x;var series_id=456;var chapter_id=789;</script><img src=\"//no.example.org/x.jpg\"><img id=\"image\" src=\"//img.example.org/a/001.jpg?token=1\">"}
+  ]},
+  {"url": "https://www.mangatown.com/manga/some_manga/c001/", "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga/c001/1.html", "text": "<script>var total_pages = 3;var series_id=456;var chapter_id=789;</script><img src=\"//no.example.org/x.jpg\"><img id=\"image\" src=\"//img.example.org/a/001.jpg?token=1\">"}
+  ]},
+  {"url": "https://www.mangatown.com/manga/some_manga/c001/", "options": {"page-reverse": true}, "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga/c001/1.html", "text": "<meta property=\"og:title\" content=\"Some &amp; Manga\"><script>var total_pages = 2;var series_id=456;var chapter_id=789;</script><img src=\"//no.example.org/x.jpg\"><img id=\"image\" src=\"//img.example.org/a/001.jpg?token=1\">"},
+    {"url": "https://www.mangatown.com/manga/some_manga/c001/2.html", "text": "<img src=\"//img.example.org/a/002.jpg\">"}
+  ]},
+  {"url": "https://www.mangatown.com/manga/some_manga/c001/", "options": {"page-reverse": true}, "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga/c001/1.html", "text": "<meta property=\"og:title\" content=\"Some &amp; Manga\"><script>var total_pages = 4;var series_id=456;var chapter_id=789;</script><img src=\"//no.example.org/x.jpg\"><img id=\"image\" src=\"//img.example.org/a/001.jpg?token=1\">"},
+    {"url": "https://www.mangatown.com/manga/some_manga/c001/2.html", "text": "<img src=\"//img.example.org/a/002.jpg\">"},
+    {"url": "https://www.mangatown.com/manga/some_manga/c001/3.html", "text": ""}
+  ]},
+  {"url": "https://www.mangatown.com/manga/some_manga/c001/", "options": {"page-reverse": true}, "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga/c001/1.html", "text": "<meta property=\"og:title\" content=\"Some &amp; Manga\"><script>var total_pages = 0;var series_id=456;var chapter_id=789;</script><img src=\"//no.example.org/x.jpg\"><img id=\"image\" src=\"//img.example.org/a/001.jpg?token=1\">"}
+  ]},
+  {"url": "https://www.mangatown.com/manga/some_manga/c001/", "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga/c001/1.html", "text": "<meta property=\"og:title\" content=\"X\">"}
+  ]},
+  {"url": "https://www.mangatown.com/manga/some_manga/c001/", "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga/c001/1.html", "text": "", "status": 404, "reason": "Not Found"}
+  ]},
+  {"url": "https://www.mangatown.com/manga/some_manga", "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga", "text": "<title>Read Some Read &amp; Manga Manga Online</title><ul class=\"chapter_list\"><li><a href=\"/manga/some_manga/v02/c010.5/\">Some 10.5</a><span>Vol &amp; 2</span><span class=\"time\">Oct 1, 2020</span></li><li><a href=\"/manga/some_manga/c002/\">Some 2</a><span class=\"time\">Sep 1, 2020</span></li><li><a href=\"/manga/some_manga/extra/\">Extra</a></li></ul>"}
+  ]},
+  {"url": "http://mangatown.com/manga/some_manga/", "options": {"chapter-reverse": true}, "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga", "text": "<title>Other Title</title><ul class=\"chapter_list\"><li><a href=\"/manga/some_manga/v02/c010.5/\">Some 10.5</a><span>Vol &amp; 2</span><span class=\"time\">Oct 1, 2020</span></li><li><a href=\"/manga/some_manga/c002/\">Some 2</a><span class=\"time\">Sep 1, 2020</span></li></ul>"}
+  ]},
+  {"url": "https://www.mangatown.com/manga/some_manga", "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga", "text": "<title>Read X Manga</title>"}
+  ]},
+  {"url": "https://www.mangatown.com/manga/some_manga", "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga", "text": "<ul class=\"chapter_list\"><li><a href=\"/manga/some_manga/v02/c010.5/\">Some 10.5</a><span>Vol &amp; 2</span><span class=\"time\">Oct 1, 2020</span></li></ul>"}
+  ]},
+  {"url": "https://www.mangatown.com/manga/some_manga", "responses": [
+    {"url": "https://www.mangatown.com/manga/some_manga", "text": "<title>Read Some Read &amp; Manga Manga Online</title><ul class=\"chapter_list\"><li><b>x</b></li></ul>"}
+  ]}
+ ]
+}

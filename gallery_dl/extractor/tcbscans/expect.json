@@ -1,0 +1,145 @@
+[{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "tcbscans",
+ "class": "TcbscansChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 12, "chapter_minor": ".5", "count": 2, "lang": "en", "language": "English", "manga": "Some & Manga"}],
+  ["url", "https://img.example.org/a/1.png", {"chapter": 12, "chapter_minor": ".5", "count": 2, "extension": "png", "filename": "1", "lang": "en", "language": "English", "manga": "Some & Manga", "page": 1}],
+  ["url", "https://img.example.org/a/2.png", {"chapter": 12, "chapter_minor": ".5", "count": 2, "extension": "png", "filename": "2", "lang": "en", "language": "English", "manga": "Some & Manga", "page": 2}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tcbscans.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tcbscans.me/chapters/7890/some-manga-chapter-12"}
+ ],
+ "root": "https://tcbscans.me",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "tcbscans",
+ "class": "TcbscansChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 12, "chapter_minor": "", "count": 2, "lang": "en", "language": "English", "manga": "Some - Chapter 1"}],
+  ["url", "https://img.example.org/a/2.png", {"chapter": 12, "chapter_minor": "", "count": 2, "extension": "png", "filename": "2", "lang": "en", "language": "English", "manga": "Some - Chapter 1", "page": 2}],
+  ["url", "https://img.example.org/a/1.png", {"chapter": 12, "chapter_minor": "", "count": 2, "extension": "png", "filename": "1", "lang": "en", "language": "English", "manga": "Some - Chapter 1", "page": 1}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://onepiecechapters.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://onepiecechapters.com/chapters/7890/some-manga-chapter-12"}
+ ],
+ "root": "https://onepiecechapters.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "tcbscans",
+ "class": "TcbscansChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 0, "chapter_minor": "", "count": 0, "lang": "en", "language": "English", "manga": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://tcb-backup.bihar-mirchi.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://tcb-backup.bihar-mirchi.com/chapters/7890/some-manga-chapter-12"}
+ ],
+ "root": "http://tcb-backup.bihar-mirchi.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "tcbscans",
+ "class": "TcbscansChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["NotFoundError", "Requested chapter could not be found"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tcbscans.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tcbscans.me/chapters/7890/some-manga-chapter-12"}
+ ],
+ "root": "https://tcbscans.me",
+ "status": 4,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "tcbscans",
+ "class": "TcbscansMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://tcbscans.me", {"_extractor": "TcbscansChapterExtractor", "chapter": 0, "chapter_minor": "", "lang": "en", "language": "English", "manga": "Some & Manga", "title": ""}],
+  ["queue", "https://tcbscans.me/chapters/7000/some-manga-chapter-2", {"_extractor": "TcbscansChapterExtractor", "chapter": 2, "chapter_minor": "", "lang": "en", "language": "English", "manga": "Some & Manga", "title": ""}],
+  ["queue", "https://tcbscans.me/chapters/7890/some-manga-chapter-12.5", {"_extractor": "TcbscansChapterExtractor", "chapter": 12, "chapter_minor": ".5", "lang": "en", "language": "English", "manga": "Some & Manga", "title": "The \"Title\""}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tcbscans.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tcbscans.me/mangas/5/some-manga"}
+ ],
+ "root": "https://tcbscans.me",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "tcbscans",
+ "class": "TcbscansMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://tcbscans.com/chapters/7890/some-manga-chapter-12.5", {"_extractor": "TcbscansChapterExtractor", "chapter": 12, "chapter_minor": ".5", "lang": "en", "language": "English", "manga": "Some & Manga", "title": "The \"Title\""}],
+  ["queue", "https://tcbscans.com/chapters/7000/some-manga-chapter-2", {"_extractor": "TcbscansChapterExtractor", "chapter": 2, "chapter_minor": "", "lang": "en", "language": "English", "manga": "Some & Manga", "title": ""}],
+  ["queue", "https://tcbscans.com", {"_extractor": "TcbscansChapterExtractor", "chapter": 0, "chapter_minor": "", "lang": "en", "language": "English", "manga": "Some & Manga", "title": ""}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tcbscans.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tcbscans.com/mangas/5/some-manga"}
+ ],
+ "root": "https://tcbscans.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "tcbscans",
+ "class": "TcbscansMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tcbscans.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tcbscans.me/mangas/5/some-manga"}
+ ],
+ "root": "https://tcbscans.me",
+ "status": 0,
+ "subcategory": "manga"
+}]

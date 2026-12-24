@@ -1,0 +1,188 @@
+[{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "hatenablog",
+ "class": "HatenablogEntryExtractor",
+ "directory": ["{category}", "{domain}"],
+ "filename": "{category}_{domain}_{entry}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "date": {"$date": "2024-01-02T03:04:05"}, "domain": "blog1.hatenablog.com", "entry": "2024/01/02/030405?a=1&b=2", "title": "One & two"}],
+  ["url", "https://cdn.example.org/a/20240102030405.jpg", {"count": 2, "date": {"$date": "2024-01-02T03:04:05"}, "domain": "blog1.hatenablog.com", "entry": "2024/01/02/030405?a=1&b=2", "extension": "jpg", "filename": "20240102030405", "num": 1, "title": "One & two"}],
+  ["url", "https://cdn.example.org/b%20c.png?a=1&b=2", {"count": 2, "date": {"$date": "2024-01-02T03:04:05"}, "domain": "blog1.hatenablog.com", "entry": "2024/01/02/030405?a=1&b=2", "extension": "png", "filename": "b c", "num": 2, "title": "One & two"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://blog1.hatenablog.com/entry/2024/01/02/030405"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "entry"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "hatenablog",
+ "class": "HatenablogEntryExtractor",
+ "directory": ["{category}", "{domain}"],
+ "filename": "{category}_{domain}_{entry}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "date": {"$date": null}, "domain": "blog.example.org", "entry": "", "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://blog.example.org/entry/abc"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "entry"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "hatenablog",
+ "class": "HatenablogEntryExtractor",
+ "directory": ["{category}", "{domain}"],
+ "filename": "{category}_{domain}_{entry}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "date": {"$date": null}, "domain": "blog2.hatenadiary.com", "entry": "", "title": "No path"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://blog2.hatenadiary.com/entry/1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "entry"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "hatenablog",
+ "class": "HatenablogHomeExtractor",
+ "directory": ["{category}", "{domain}"],
+ "filename": "{category}_{domain}_{entry}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "date": {"$date": "2024-01-02T03:04:05"}, "domain": "blog1.hatenablog.com", "entry": "1", "title": "First"}],
+  ["url", "https://cdn.example.org/a/20240102030405.jpg", {"count": 2, "date": {"$date": "2024-01-02T03:04:05"}, "domain": "blog1.hatenablog.com", "entry": "1", "extension": "jpg", "filename": "20240102030405", "num": 1, "title": "First"}],
+  ["url", "https://cdn.example.org/b%20c.png?a=1&b=2", {"count": 2, "date": {"$date": "2024-01-02T03:04:05"}, "domain": "blog1.hatenablog.com", "entry": "1", "extension": "png", "filename": "b c", "num": 2, "title": "First"}],
+  ["directory", {"count": 0, "date": {"$date": "2024-01-02T03:04:05"}, "domain": "blog1.hatenablog.com", "entry": "2", "title": "Second"}],
+  ["directory", {"count": 2, "date": {"$date": "2024-01-02T03:04:05"}, "domain": "blog1.hatenablog.com", "entry": "3", "title": "Third"}],
+  ["url", "https://cdn.example.org/a/20240102030405.jpg", {"count": 2, "date": {"$date": "2024-01-02T03:04:05"}, "domain": "blog1.hatenablog.com", "entry": "3", "extension": "jpg", "filename": "20240102030405", "num": 1, "title": "Third"}],
+  ["url", "https://cdn.example.org/b%20c.png?a=1&b=2", {"count": 2, "date": {"$date": "2024-01-02T03:04:05"}, "domain": "blog1.hatenablog.com", "entry": "3", "extension": "png", "filename": "b c", "num": 2, "title": "Third"}],
+  ["directory", {"count": 0, "date": {"$date": null}, "domain": "blog1.hatenablog.com", "entry": "", "title": ""}]
+ ],
+ "order": [1, 1, 1, 1, 2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://blog1.hatenablog.com/?page=170"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://blog1.hatenablog.com/?page=160&x=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "home"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "hatenablog",
+ "class": "HatenablogHomeExtractor",
+ "directory": ["{category}", "{domain}"],
+ "filename": "{category}_{domain}_{entry}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://blog3.hateblo.jp/"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "home"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "hatenablog",
+ "class": "HatenablogArchiveExtractor",
+ "directory": ["{category}", "{domain}"],
+ "filename": "{category}_{domain}_{entry}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "hatenablog:https://blog1.hatenablog.com/entry/1?a&b", {"_extractor": "HatenablogEntryExtractor"}],
+  ["queue", "hatenablog:https://blog1.hatenablog.com/entry/2", "="],
+  ["queue", "hatenablog:https://blog1.hatenablog.com/entry/3", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://blog1.hatenablog.com/archive/2024/01?page=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://blog1.hatenablog.com/archive/2024/01?page=3"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "archive"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "hatenablog",
+ "class": "HatenablogArchiveExtractor",
+ "directory": ["{category}", "{domain}"],
+ "filename": "{category}_{domain}_{entry}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://blog.example.org/archive/category/a%20b"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "archive"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "hatenablog",
+ "class": "HatenablogSearchExtractor",
+ "directory": ["{category}", "{domain}"],
+ "filename": "{category}_{domain}_{entry}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "hatenablog:https://blog1.hatenablog.com/entry/9", {"_extractor": "HatenablogEntryExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://blog1.hatenablog.com/search?q=some+thing&page=2"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "hatenablog",
+ "class": "HatenablogEntryExtractor",
+ "directory": ["{category}", "{domain}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://blog1.hatenablog.com/entry/missing'"],
+ "filename": "{category}_{domain}_{entry}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://blog1.hatenablog.com/entry/missing"}
+ ],
+ "root": "",
+ "status": 4,
+ "subcategory": "entry"
+}]

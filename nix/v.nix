@@ -13,6 +13,8 @@ stdenv.mkDerivation {
   version = v-src.shortRev;
   src = v-src;
   nativeBuildInputs = [ makeWrapper ];
+  # it compiles with -O2, which takes minutes for each of the three
+  hardeningDisable = [ "fortify" ];
 
   buildPhase = ''
     runHook preBuild

@@ -587,7 +587,7 @@ fn get_block(data []u8, i int) []u8 {
 
 // a2b_base64 is Python's binascii.a2b_base64: characters that are not of base64 are ignored, and
 // what follows the padding, too.
-fn a2b_base64(data string) ![]u8 {
+pub fn a2b_base64(data string) ![]u8 {
 	mut bin_data := []u8{cap: data.len / 4 * 3 + 3}
 	mut quad_pos := 0
 	mut leftchar := u8(0)

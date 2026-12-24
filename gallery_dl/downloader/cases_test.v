@@ -9,6 +9,7 @@ import gallery_dl.config
 import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor
+import gallery_dl.fs
 import gallery_dl.hooks
 import gallery_dl.logging
 import gallery_dl.output
@@ -238,7 +239,7 @@ fn (mut r Run) hook(name string, results Value) Value {
 		}
 		result := left.pop_idx(0)!
 		if result.has('remove') {
-			util.unlink('${r.dir}/${result.get('remove')}')!
+			fs.unlink('${r.dir}/${result.get('remove')}')!
 			return v(true)
 		}
 		if result.has('raise') {

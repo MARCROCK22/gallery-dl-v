@@ -1,6 +1,6 @@
 {
  "responses": [
-  {"url": "https://www.flickr.com/prints", "text": "<script>root.YUI_config.flickr.api.site_key = \"0a1b2c\";</script>"}
+  {"url": "https://www.flickr.com/photos/", "headers": {"Set-Cookie": ["xb=abc; Domain=.flickr.com; Path=/; Expires=Thu, 14 Jan 2027 12:00:00 GMT", "ccc=x; Path=/"]}, "text": "<script>root.YUI_config.flickr.api.site_key = \"0a1b2c\";</script>"}
  ],
  "cases": [
   {"url": "https://www.flickr.com/photos/someone/101", "options": {"contexts": true, "exif": true, "profile": true}, "responses": [
@@ -137,6 +137,22 @@
   ]},
   {"url": "https://flickr.com/search/?text=pages", "options": {"size-max": []}, "responses": [
     {"url": "https://api.flickr.com/services/rest/?text=pages&extras=*", "json": {"photos": {"photo": null, "pages": 1}}}
-  ]}
+  ]},
+  {"url": "https://www.flickr.com/photos/someone/", "options": {"urls": "download"},
+   "responses": [
+    {"url": "https://api.flickr.com/services/rest/?url=https%3A%2F%2Fwww.flickr.com%2Fphotos%2Fsomeone*", "json": {"user": {"id": "11@N01", "username": {"_content": "Some One"}}, "stat": "ok"}},
+    {"url": "https://api.flickr.com/services/rest/?user_id=11%40N01&extras=*", "json": {"photos": {"page": 1, "pages": 1, "photo": [{"id": "301", "secret": "5ec", "title": "P", "description": {"_content": ""}, "views": "2", "dateupload": "1462097013", "tags": "", "media": "photo", "pathalias": "someone", "ownername": "Some One", "owner": "11@N01", "url_o": "https://live.staticflickr.com/1/301_o.jpg", "width_o": 9, "height_o": 6}]}, "stat": "ok"}}
+   ]},
+  {"url": "https://www.flickr.com/photos/someone/", "options": {"urls": "other"}, "cache": {"flickr._extract_apikey": ["cachedkey", {"$cookies": "# Netscape HTTP Cookie File\n.flickr.com\tTRUE\t/\tFALSE\t1800000000\txb\tcached\n"}]},
+   "responses": [
+    {"url": "https://api.flickr.com/services/rest/?url=https%3A%2F%2Fwww.flickr.com%2Fphotos%2Fsomeone*", "json": {"user": {"id": "11@N01", "username": {"_content": "Some One"}}, "stat": "ok"}},
+    {"url": "https://api.flickr.com/services/rest/?user_id=11%40N01&extras=*", "json": {"photos": {"page": 1, "pages": 1, "photo": [{"id": "302", "secret": "5ec", "title": "P", "description": {"_content": ""}, "views": "2", "dateupload": "1462097013", "tags": "", "media": "photo", "pathalias": "someone", "ownername": "Some One", "owner": "11@N01", "url_o": "https://live.staticflickr.com/1/302_o.jpg", "width_o": 9, "height_o": 6}]}, "stat": "ok"}}
+   ]},
+  {"url": "https://www.flickr.com/photos/someone/103", "options": {"urls": "download"},
+   "responses": [
+    {"url": "https://api.flickr.com/services/rest/?photo_id=103&method=flickr.photos.getInfo*", "json": {"photo": {"id": "103", "secret": "", "owner": {"nsid": "11@N01", "username": "Some One", "path_alias": "someone"}, "title": {"_content": "Photo 103"}, "description": {"_content": "A <b>photo</b>"}, "comments": {"_content": "3"}, "views": "1500", "dateuploaded": "1462097013", "tags": {"tag": [{"id": "1", "raw": "Blue Sky", "_content": "bluesky"}, {"id": "2", "raw": "sea"}]}, "media": "video"}, "stat": "ok"}},
+    {"url": "https://api.flickr.com/services/rest/?photo_id=103&method=flickr.photos.getInfo*", "json": {"photo": {"id": "103", "secret": "5ec", "owner": {"nsid": "11@N01", "username": "Some One", "path_alias": "someone"}, "title": {"_content": "Photo 103"}, "description": {"_content": "A <b>photo</b>"}, "comments": {"_content": "3"}, "views": "1500", "dateuploaded": "1462097013", "tags": {"tag": [{"id": "1", "raw": "Blue Sky", "_content": "bluesky"}, {"id": "2", "raw": "sea"}]}, "media": "photo"}, "stat": "ok"}},
+    {"url": "https://api.flickr.com/services/rest/?photo_id=103&method=flickr.video.getStreamInfo*", "json": {"streams": {"stream": [{"type": 1080, "_content": "https://live.staticflickr.com/video/103/5ec/n.mp4"}, {"type": "700", "_content": "https://live.staticflickr.com/video/103/5ec/700.mp4?s=a"}, {"type": "1080p", "_content": "https://live.staticflickr.com/video/103/5ec/1080p.mp4?s=b"}, {"type": "new", "_content": "https://live.staticflickr.com/video/103/5ec/new.mp4?s=c"}]}, "stat": "ok"}}
+   ]}
  ]
 }

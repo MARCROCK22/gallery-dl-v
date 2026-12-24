@@ -129,6 +129,9 @@ fn (mut x Facebook) init() ! {
 	headers.set('Sec-Fetch-Site', 'same-origin')
 
 	x.fallback_retries = x.config('fallback-retries', v(2)).int()
+	if x.fallback_retries < 0 {
+		x.fallback_retries = max_i64
+	}
 	x.videos = x.config('videos', v(true))
 	x.author_followups = x.config('author-followups', v(false)).truthy()
 	x.detect_jump = true
@@ -143,7 +146,7 @@ fn first_of(a string, b string) string {
 	return if a != '' { a } else { b }
 }
 
-fn parse_set_page(set_page string) !Value {
+fn (mut x Facebook) parse_set_page(set_page string) !Value {
 	directory := dict({
 		'set_id':         v(first_of(text.extr(set_page, '"mediaSetToken":"', '"'), text.extr(set_page,
 			'"mediasetToken":"', '"')))
@@ -152,12 +155,21 @@ fn parse_set_page(set_page string) !Value {
 			'"actors":[{"__typename":"User","name":"', '","')))!)
 		'user_id':        v(text.extr(set_page, '"owner":{"__typename":"User","id":"', '"'))
 		'user_pfbid':     v('')
-		'title':          v(decode_all(text.extr(set_page, '"title":{"text":"', '"'))!)
+		'title':          v(text.extr(set_page, '"title":{"', '}'))
 		'first_photo_id': v(first_of(text.extr(set_page,
 			'{"__typename":"Photo","__isMedia":"Photo","', '","creation_story"').all_after_last('"id":"'),
 			text.extr(set_page, '{"__typename":"Photo","id":"', '"')))
 	})
 
+	title := directory.get('title').s
+	if title != '' {
+		if data := util.json_loads('{"' + title + '}') {
+			directory.set('title', data.get('text'))
+		} else {
+			x.log.debug("Failed to extract 'title' metadata")
+			x.log.traceback(err)
+		}
+	}
 	user_id := directory.get('user_id').s
 	if user_id.starts_with('pfbid') {
 		directory.set('user_pfbid', user_id)
@@ -189,14 +201,21 @@ fn parse_photo_page(photo_page string) !Value {
 		'date':          v(dt.parse_ts(first_of(text.extr(photo_page, r'\"publish_time\":',
 			','), text.extr(photo_page, '"created_time":', ','))))
 		'url':           v(url)
-		'next_photo_id': v(text.extr(photo_page,
-			'"nextMediaAfterNodeId":{"__typename":"Photo","id":"', '"'))
+		'next_photo_id': v(first_of(text.extr(photo_page,
+			'"nextMediaAfterNodeId":{"__typename":"Photo","id":"', '"'), text.extr(photo_page,
+			'"nextMedia":{"edges":[{"node":{"__typename":"Photo","id":"', '"')))
 	})
 
 	user_id := photo.get('user_id').s
 	if user_id.starts_with('pfbid') {
 		photo.set('user_pfbid', user_id)
 		photo.set('user_id', text.extr(photo_page, r'\"content_owner_id_new\":\"', r'\"'))
+	}
+
+	if !photo.get('next_photo_id').truthy() {
+		photo.set('_next_video', true)
+		photo.set('next_photo_id', text.extr(photo_page,
+			'"nextMedia":{"edges":[{"node":{"__typename":"Video","id":"', '"'))
 	}
 
 	text.nameext_from_url(url, photo)
@@ -213,37 +232,37 @@ fn parse_photo_page(photo_page string) !Value {
 	return photo
 }
 
-// parse_post_page returns the ID of a post's set, if it has several photos, and the URL of its first
-// photo.
-fn parse_post_page(post_page string) (string, string) {
+fn parse_post_page(post_page string) !Value {
 	first_photo_url := text.extr(text.extr(post_page, '"__isMedia":"Photo"', '"target_group"'),
-		'"url":"', ',')
+		'"url":"', ',').replace(r'\/', '/').trim_right('"}')
 
-	set_id := if post_page.count('"__isMedia":"Photo"') > 2 {
-		first_of(text.extr(post_page, '{"mediaset_token":"', '"'), text.extr(first_photo_url,
-			'set=', '"').all_before_last('&'))
+	post := new_dict()
+	if post_page.count('"__isMedia":"Photo"') > 2 {
+		// Upstream finds nothing in the URL: it looks for a quotation mark that is not there any more.
+		post.set('set_id', first_of(text.extr(post_page, '{"mediaset_token":"', '"'), text.extr(first_photo_url,
+			'set=', '"').all_before_last('&')))
 	} else {
-		''
+		post.set('set_id', value.none_)
 	}
-	return set_id, first_photo_url
+
+	txt := text.extr(post_page, ',"text":"', '"},')
+	post.set('post_text', util.json_loads('"' + txt + '"')!)
+	post.set('post_photo', first_photo_url)
+	return post
 }
 
 // parse_video_page returns the metadata of a video and of its audio.
 fn parse_video_page(video_page string) !(Value, Value) {
-	user_id := text.extr(video_page, '"owner":{"__typename":"User","id":"', '"')
+	user := first_of(text.extr(video_page, '"video_owner":{"__typename":"User",', '],'), text.extr(video_page,
+		'"media":{"__typename":"Video","owner":{"__typename":"User",', '},'))
+
 	video := dict({
 		'id':       v(text.extr(video_page, r'\"video_id\":\"', r'\"'))
-		'username': v(decode_all(text.extr(video_page, '"actors":[{"__typename":"User","name":"',
-			'","'))!)
-		'user_id':  v(user_id)
 		'date':     v(dt.parse_ts(text.extr(video_page, r'\"publish_time\":', ',')))
+		'username': v(decode_all(text.extr(user, '"name":"', '","'))!)
+		'user_id':  v(text.extr(user, '"id":"', '"'))
 		'type':     v('video')
 	})
-
-	if !video.get('username').truthy() {
-		video.set('username', decode_all(text.extr(video_page,
-			'"__typename":"User","id":"' + user_id + '","name":"', '","'))!)
-	}
 
 	first_video_raw := text.extr(video_page, '"permalink_url"', r'\/Period>\u003C\/MPD>')
 
@@ -264,23 +283,28 @@ fn parse_video_page(video_page string) !(Value, Value) {
 		urls.set(resolution, decode_all(base_url)!)
 	}
 
-	if !urls.truthy() {
-		return video, audio
-	}
+	if urls.truthy() {
+		mut url := ''
+		mut best := i64(min_i64)
+		for resolution, val in urls.items() {
+			height := text.parse_int(value.slice(resolution, 0, -1))
+			if height > best {
+				url, best = val.s, height
+			}
+		}
+		video.set('url', url)
 
-	mut url := ''
-	mut best := i64(min_i64)
-	for resolution, val in urls.items() {
-		height := text.parse_int(value.slice(resolution, 0, -1))
-		if height > best {
-			url, best = val.s, height
+		text.nameext_from_url(url, video)
+		audio.set('filename', video.at('filename')!)
+		audio.set('extension', 'm4a')
+	} else {
+		native_url := text.extr(video_page, '"browser_native_hd_url":"', '"')
+		if native_url != '' {
+			url := util.json_loads('"' + native_url + '"')!
+			video.set('url', url)
+			text.nameext_from_url(url.str(), video)
 		}
 	}
-	video.set('url', url)
-
-	text.nameext_from_url(url, video)
-	audio.set('filename', video.at('filename')!)
-	audio.set('extension', 'm4a')
 
 	return video, audio
 }
@@ -313,10 +337,19 @@ fn (mut x Facebook) photo_page_request_wrapper(url string) !string {
 fn (mut x Facebook) extract_set(set_data Value) ! {
 	set_id := set_data.at('set_id')!.str()
 	mut all_photo_ids := [set_data.at('first_photo_id')!.str()]
+	mut videos := []string{}
 
-	for i := 0; i < all_photo_ids.len; i++ {
+	mut retries := i64(0)
+	mut i := 0
+
+	for i < all_photo_ids.len {
 		photo_id := all_photo_ids[i]
-		photo_url := '${x.root}/photo/?fbid=${photo_id}&set=${set_id}'
+		is_video := photo_id in videos
+		photo_url := if is_video {
+			'${x.root}/${set_data.at('user_id')!}/videos/${set_id}/${photo_id}'
+		} else {
+			'${x.root}/photo/?fbid=${photo_id}&set=${set_id}'
+		}
 		photo_page := x.photo_page_request_wrapper(photo_url)!
 
 		photo := parse_photo_page(photo_page)!
@@ -331,18 +364,21 @@ fn (mut x Facebook) extract_set(set_data Value) ! {
 			}
 		}
 
-		if !photo.at('url')!.truthy() {
-			if x.fallback_retries > 0 && x.interval_429.set {
-				// Upstream wants to wait and to try again, but calls the function for the seconds
-				// without its argument, which ends the extractor.
-				return value.new_error('TypeError',
-					"build_duration_func_ex.<locals>.<lambda>() missing 1 required positional argument: '_'")
-			}
-			x.log.error('Failed to find photo download URL for ${photo_url}. Skipping.')
-		} else {
+		if photo.at('url')!.truthy() {
+			retries = 0
 			photo.update(set_data)
 			x.yield_directory(photo)!
 			x.yield_url(photo.at('url')!.str(), photo)!
+		} else if !is_video {
+			if retries < x.fallback_retries && x.interval_429.set {
+				seconds := x.interval_429.get(int(retries + 1))
+				x.log.warning('Failed to find photo download URL for ${photo_url}. Retrying in ${v(seconds)} seconds.')
+				x.wait(seconds: seconds, reason: '429 Too Many Requests')!
+				retries++
+				continue
+			}
+			x.log.error('Failed to find photo download URL for ${photo_url}. Skipping.')
+			retries = 0
 		}
 
 		id := photo.at('id')!
@@ -353,31 +389,32 @@ fn (mut x Facebook) extract_set(set_data Value) ! {
 			if next_photo_id != id {
 				x.log.debug("Detected a loop in the set, it's likely finished. Extraction is over.")
 			}
-		} else if x.detect_jump && !set_id.starts_with('pcb.')
-			&& next_photo_id.to_int()!.int() > id.to_int()!.int() + i * 120 {
-			x.log.info('Detected jump to the beginning of the set. (${id} -> ${next_photo_id})')
-			if x.config('loop', v(false)).truthy() {
+		} else if x.detect_jump && !set_id.starts_with('pcb.') && !is_video && id.truthy()
+			&& (next_photo_id.to_int()!.int() >> 1) > id.to_int()!.int() {
+			x.log.info('Detected possible jump to the beginning of the set. (${id} -> ${next_photo_id})')
+			if x.config('loop', v(true)).truthy() {
 				all_photo_ids << next_photo_id.s
 			}
 		} else {
 			all_photo_ids << next_photo_id.s
+			if photo.get('_next_video').truthy() {
+				videos << next_photo_id.s
+			}
 		}
+
+		i++
 	}
 }
 
-// profile is the cached _extract_profile(). Its key does not tell whether the ID of the set is wanted.
-fn (mut x Facebook) profile(name string, set_id bool) !Value {
-	return x.cache('facebook._extract_profile-${name}', fn [mut x, name, set_id] () !Value {
-		return x.extract_profile_page(if set_id {
-			'${x.root}/${name}/photos_by'
-		} else {
-			'${x.root}/${name}'
-		})!
+// profile is the cached extract_profile_page().
+fn (mut x Facebook) profile(url string) !Value {
+	return x.cache('facebook._extract_profile_page-${url}', fn [mut x, url] () !Value {
+		return x.extract_profile_page(url)!
 	})!
 }
 
 fn (mut x Facebook) extract_profile_page(url string) !Value {
-	for _ in 0 .. x.fallback_retries + 1 {
+	for tries := i64(0); tries <= x.fallback_retries; tries++ {
 		page := x.request(url)!.text()
 
 		if (value.slice(page, 0, 3000).index('>Page Not Found</title>') or { 0 }) > 0 {
@@ -457,7 +494,7 @@ fn (mut x Facebook) photo_items(photo_id string) ! {
 	set_url := '${x.root}/media/set/?set=${photo.at('set_id')!}'
 	set_page := x.request(set_url)!.text()
 
-	directory := parse_set_page(set_page)!
+	directory := x.parse_set_page(set_page)!
 
 	for key in ['set_id', 'title', 'user_id', 'user_pfbid', 'username'] {
 		if !directory.get(key).truthy() {
@@ -497,14 +534,16 @@ fn (mut x FacebookSet) items() ! {
 	path, first_pid := x.group(1), x.group(2)
 	mut set_id := first_of(x.group(0), x.group(3))
 
+	mut post := value.none_
 	if path != '' {
 		post_url := '${x.root}/${path}'
 		post_page := x.request(post_url)!.text()
-		post_set_id, post_photo := parse_post_page(post_page)
+		post = parse_post_page(post_page)!
 
-		set_id = post_set_id
+		set_id = post.get('set_id').or_none(v('')).s
 		if set_id == '' {
-			_, _, query := text.partition(post_photo, '?')
+			x.kwdict.update(post)
+			_, _, query := text.partition(post.get('post_photo').s, '?')
 			x.photo_items(text.parse_query(query).at('fbid')!.str())!
 			return
 		}
@@ -515,9 +554,12 @@ fn (mut x FacebookSet) items() ! {
 
 	set_url := '${x.root}/media/set/?set=${set_id}'
 	set_page := x.request(set_url)!.text()
-	set_data := parse_set_page(set_page)!
+	set_data := x.parse_set_page(set_page)!
 	if first_pid != '' {
 		set_data.set('first_photo_id', first_pid)
+	}
+	if post.truthy() {
+		set_data.update(post)
 	}
 
 	x.extract_set(set_data)!
@@ -528,8 +570,7 @@ struct FacebookVideo {
 }
 
 fn (mut x FacebookVideo) items() ! {
-	video_id := x.group(0)
-	video_url := x.root + '/watch/?v=' + video_id
+	video_url := '${x.root}/reel/${x.group(1)}'
 	video_page := x.request(video_url)!.text()
 
 	video, audio := parse_video_page(video_page)!
@@ -556,8 +597,8 @@ struct FacebookInfo {
 }
 
 fn (mut x FacebookInfo) items() ! {
-	user := x.profile(x.group(0), false)!
-	x.yield_directory(user)!
+	user := x.profile('${x.root}/${x.group(0)}')!
+	x.yield_directory(user.copy())!
 }
 
 struct FacebookAlbums {
@@ -599,14 +640,15 @@ struct FacebookPhotos {
 }
 
 fn (mut x FacebookPhotos) items() ! {
-	set_id := x.profile(x.group(0), true)!.at('set_id')!.str()
-	if set_id == '' {
+	set_id := x.profile('${x.root}/${x.group(0)}/photos_by')!.get('set_id')
+	if !set_id.truthy() {
+		x.log.warning("Failed to extract profile 'set_id'")
 		return
 	}
 
 	set_url := '${x.root}/media/set/?set=${set_id}'
 	set_page := x.request(set_url)!.text()
-	set_data := parse_set_page(set_page)!
+	set_data := x.parse_set_page(set_page)!
 	x.extract_set(set_data)!
 }
 
@@ -615,7 +657,7 @@ struct FacebookAvatar {
 }
 
 fn (mut x FacebookAvatar) items() ! {
-	user := x.profile(x.group(0), false)!
+	user := x.profile('${x.root}/${x.group(0)}/photos_by')!
 	mut avatar := value.none_
 	mut directory := value.none_
 
@@ -631,7 +673,7 @@ fn (mut x FacebookAvatar) items() ! {
 
 		set_url := '${x.root}/media/set/?set=${avatar.at('set_id')!}'
 		set_page := x.request(set_url)!.text()
-		directory = parse_set_page(set_page)!
+		directory = x.parse_set_page(set_page)!
 	} else {
 		mut url := ''
 		for key in ['profilePicLarge', 'profilePicMedium', 'profilePicSmall'] {

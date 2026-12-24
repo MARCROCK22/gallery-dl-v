@@ -191,6 +191,37 @@
    "responses": [
     {"url": "https://example.org/api/notes/show", "method": "POST", "json": {"id": "n1", "createdAt": "2025-01-02T03:04:05.678Z", "text": "a é", "user": {"id": "u1", "username": "someone", "host": null}, "files": [{"id": "f1", "createdAt": "2025-01-01T01:02:03.000Z", "url": "https://media.example.org/io/file%201.JPG?sensitive=true"}]}}
    ]
-  }
+  },
+  {"url": "https://misskey.io/users/9xyz", "options": {"include": "all"}},
+  {"url": "https://misskey.io/users/9xyz/notes",
+   "responses": [
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": [{"id": "n6", "createdAt": "2025-01-02T03:04:05.678Z", "user": {"id": "9xyz", "username": "someone", "host": null}, "files": []}]},
+    {"url": "https://misskey.io/api/users/notes", "method": "POST", "json": []}
+   ]},
+  {"url": "https://misskey.io/users/9xyz/info",
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "9xyz", "username": "someone", "host": null, "avatarUrl": "https://media.example.org/io/abc.png", "bannerUrl": "https://media.example.org/io/def.png"}}
+   ]},
+  {"url": "https://misskey.io/users/9xyz/avatar",
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "9xyz", "username": "someone", "host": null, "avatarUrl": "https://media.example.org/io/abc.png", "bannerUrl": "https://media.example.org/io/def.png"}}
+   ]},
+  {"url": "https://misskey.io/users/9xyz/background",
+   "responses": [
+    {"url": "https://misskey.io/api/users/show", "method": "POST", "json": {"id": "9xyz", "username": "someone", "host": null, "avatarUrl": "https://media.example.org/io/abc.png", "bannerUrl": "https://media.example.org/io/def.png"}}
+   ]},
+  {"url": "https://misskey.io/users/9xyz/following",
+   "responses": [
+    {"url": "https://misskey.io/api/users/following", "method": "POST", "json": [{"id": "a", "followee": {"id": "u1", "username": "one", "host": "example.org"}}]},
+    {"url": "https://misskey.io/api/users/following", "method": "POST", "json": []}
+   ]},
+  {"url": "https://sushi.ski/about",
+   "responses": [
+    {"url": "https://sushi.ski/api/emojis", "method": "GET", "json": {"emojis": [{"aliases": ["a", ""], "name": "smile", "category": "Faces/One", "url": "https://media.example.org/emoji/smile%201.PNG"}, {"aliases": [], "name": "none", "category": null, "url": "https://media.example.org/emoji/none.webp?x=1"}, {"aliases": [], "name": "other", "url": "https://media.example.org/files/noext"}]}}
+   ]},
+  {"url": "https://misskey.io/about#emojis",
+   "responses": [
+    {"url": "https://misskey.io/api/emojis", "json": {"emojis": []}}
+   ]}
  ]
 }

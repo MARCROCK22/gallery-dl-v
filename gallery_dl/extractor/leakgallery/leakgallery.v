@@ -5,12 +5,13 @@
 // Extractors for https://leakgallery.com
 module leakgallery
 
+import gallery_dl.dt
 import gallery_dl.extractor { Class, Site }
-import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.value { Value, v }
 
 const base_pattern = r'(?:https?://)?(?:www\.)?leakgallery\.com'
+const root_api = 'https://api.leakgallery.com'
 
 // site is what the classes have in common.
 const site = Class{
@@ -92,8 +93,8 @@ fn prepare_media(media Value, creator ?string, mut seen map[string]bool) !string
 }
 
 // medias are the media items of a page, and nothing after the last one.
-fn (mut x Leakgallery) medias(url string, params Value) ![]Value {
-	data := x.request_json(url, params: params)!
+fn (mut x Leakgallery) medias(url string, params Value, headers map[string]string) ![]Value {
+	data := x.request_json(url, params: params, headers: headers)!
 
 	if !data.truthy() {
 		return []
@@ -107,8 +108,24 @@ fn (mut x Leakgallery) medias(url string, params Value) ![]Value {
 
 fn (mut x Leakgallery) pagination(typ string, base string, params Value, creator ?string) ! {
 	mut pnum := 1
+	mut expires := 0.0
+	mut headers := map[string]string{}
+
 	for {
-		medias := x.medias(base + pnum.str(), params) or {
+		now := dt.time()
+		if expires < now {
+			expires = now + 720.0 // 12 * 60
+			x.log.debug("Refreshing 'APP_TOKEN")
+			response := x.request(x.root + '/') or {
+				x.log.error('Failed to retrieve ${typ} page ${pnum}: ${err.msg()}')
+				return
+			}
+			headers = {
+				'X-App-Token': text.extr(response.text(), '"APP_TOKEN":"', '"')
+			}
+		}
+
+		medias := x.medias(base + pnum.str(), params, headers) or {
 			x.log.error('Failed to retrieve ${typ} page ${pnum}: ${err.msg()}')
 			return
 		}
@@ -139,10 +156,12 @@ struct LeakgalleryUser {
 
 fn (mut x LeakgalleryUser) items() ! {
 	creator, mtype, msort := x.group(0), x.group(1), x.group(2)
-	base := 'https://api.leakgallery.com/profile/${creator}/'
+	base := '${root_api}/profile/${creator}/'
 	params := v({
 		'type': if mtype != '' { mtype } else { 'All' }
 		'sort': if msort != '' { msort } else { 'MostRecent' }
+		'fake': 'true'
+		'tag':  '0'
 	})
 	x.pagination(creator, base, params, creator)!
 }
@@ -154,7 +173,7 @@ struct LeakgalleryTrending {
 
 fn (mut x LeakgalleryTrending) items() ! {
 	period := if x.group(0) != '' { x.group(0) } else { 'Last-Hour' }
-	base := 'https://api.leakgallery.com/popular/media/${period}/'
+	base := '${root_api}/popular/media/${period}/'
 	x.pagination('trending', base, value.none_, none)!
 }
 
@@ -164,7 +183,7 @@ struct LeakgalleryMostliked {
 }
 
 fn (mut x LeakgalleryMostliked) items() ! {
-	base := 'https://api.leakgallery.com/most-liked/'
+	base := root_api + '/most-liked/'
 	x.pagination('most-liked', base, value.none_, none)!
 }
 
@@ -174,31 +193,34 @@ struct LeakgalleryPost {
 }
 
 fn (mut x LeakgalleryPost) items() ! {
-	creator, post_id := x.group(0), x.group(1)
+	creator, path := x.group(0), x.group(1)
 
-	response := x.request('https://leakgallery.com/${creator}/${post_id}') or {
-		x.log.error('Failed to extract post page ${creator}/${post_id}: ${err.msg()}')
+	post := x.post('${x.root}/${creator}/${path}') or {
+		x.log.error('Failed to extract post page ${creator}/${path}: ${err.msg()}')
 		return
 	}
-	page := response.text()
-	video_pattern := r'https://cdn\.leakgallery\.com/content[^/?#]*/(?:compressed_)?watermark_[^"]+\.(?:mp4|mov|m4a|webm)'
-	image_pattern := r'https://cdn\.leakgallery\.com/content[^/?#]*/watermark_[^"]+\.(?:jpe?g|png)'
-	mut urls := re.re(video_pattern).findall(page)
-	urls << re.re(image_pattern).findall(page)
+	x.yield_directory(post)!
+	x.yield_url(post.at('url')!.str(), post)!
+}
 
-	mut seen := map[string]bool{}
-	for url in urls {
-		if url in seen {
-			continue
-		}
-		seen[url] = true
-		data := v({
-			'id':      post_id
-			'creator': creator
-			'url':     url
-		})
-		text.nameext_from_url(url, data)
-		x.yield_directory(data)!
-		x.yield_url(url, data)!
+fn (mut x LeakgalleryPost) post(page_url string) !Value {
+	page := x.request(page_url)!.text()
+	data := x.extract_jsonld(page)!
+
+	url := data.at('contentUrl')!
+	post := text.nameext_from_url(url.str(), value.dict({
+		'id':          data.at('identifier')!
+		'creator':     data.at('creator', 'name')!
+		'date':        v(dt.parse_iso(data.get('datePublished')))
+		'description': data.get('description')
+		'duration':    data.get('duration')
+		'url':         url
+	}))
+	stats := data.get('interactionStatistic')
+	if stats.truthy() {
+		post.set('views', stats.idx(0)!.at('userInteractionCount')!)
+		post.set('likes', stats.idx(1)!.at('userInteractionCount')!)
+		post.set('dislikes', stats.idx(2)!.at('userInteractionCount')!)
 	}
+	return post
 }

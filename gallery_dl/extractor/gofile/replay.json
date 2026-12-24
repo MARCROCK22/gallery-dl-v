@@ -3,11 +3,11 @@
   {"url": "https://gofile.io/d/AbC1", "options": {"user-agent": "Agent/1.0"},
    "responses": [
     {"url": "https://api.gofile.io/accounts", "method": "POST", "json": {"status": "ok", "data": {"id": "1", "token": "abctoken"}}},
-    {"url": "https://api.gofile.io/contents/AbC1?*", "json": {"status": "ok", "data": {"id": "0-1", "name": "root", "code": "AbC1", "type": "folder", "children": {"a": {"id": "a", "type": "file", "name": "one.two.JPG", "link": "https://store1.gofile.io/download/a/one.two.JPG", "size": 12}, "b": {"id": "b", "type": "folder", "name": "sub"}, "c": {"id": "c", "type": "file", "name": "noext", "link": "https://store1.gofile.io/download/c/noext"}, "d": {"id": "d", "type": "link", "name": "x"}, "e": {"type": "other"}}}}}
+    {"url": "https://api.gofile.io/contents/AbC1?*", "json": {"status": "ok", "data": {"id": "0-1", "name": "root", "code": "AbC1", "type": "folder", "canAccess": true, "children": {"a": {"id": "a", "type": "file", "name": "one.two.JPG", "link": "https://store1.gofile.io/download/a/one.two.JPG", "size": 12}, "b": {"id": "b", "type": "folder", "name": "sub"}, "c": {"id": "c", "type": "file", "name": "noext", "link": "https://store1.gofile.io/download/c/noext"}, "d": {"id": "d", "type": "link", "name": "x"}, "e": {"type": "other"}}}}}
    ]},
   {"url": "https://www.gofile.io/d/AbC2", "options": {"user-agent": "Agent/1.0", "api-token": "mytoken", "password": "päss", "recursive": false},
    "responses": [
-    {"url": "https://api.gofile.io/contents/AbC2?*", "json": {"status": "ok", "data": {"id": "0-1", "name": "root", "code": "AbC2", "type": "folder", "children": {"a": {"id": "a", "type": "file", "name": "one.two.JPG", "link": "https://store1.gofile.io/download/a/one.two.JPG", "size": 12}, "b": {"id": "b", "type": "folder", "name": "sub"}, "c": {"id": "c", "type": "file", "name": "noext", "link": "https://store1.gofile.io/download/c/noext"}, "d": {"id": "d", "type": "link", "name": "x"}, "e": {"type": "other"}}}}}
+    {"url": "https://api.gofile.io/contents/AbC2?*", "json": {"status": "ok", "data": {"id": "0-1", "name": "root", "code": "AbC2", "type": "folder", "canAccess": true, "children": {"a": {"id": "a", "type": "file", "name": "one.two.JPG", "link": "https://store1.gofile.io/download/a/one.two.JPG", "size": 12}, "b": {"id": "b", "type": "folder", "name": "sub"}, "c": {"id": "c", "type": "file", "name": "noext", "link": "https://store1.gofile.io/download/c/noext"}, "d": {"id": "d", "type": "link", "name": "x"}, "e": {"type": "other"}}}}}
    ]},
   {"url": "https://gofile.io/d/AbC3", "options": {"user-agent": "Agent/1.0"}, "cache": {"gofile._create_account": "cachedtoken"},
    "responses": [
@@ -31,7 +31,19 @@
    ]},
   {"url": "https://gofile.io/d/AbC8", "options": {"user-agent": "Agent/1.0", "api-token": "t"},
    "responses": [
-    {"url": "https://api.gofile.io/contents/AbC8?*", "json": {"status": "ok", "data": {"id": "0-1", "name": "root", "code": "AbC8", "type": "folder", "children": {"a": {"id": "a", "type": "file", "name": "x"}}}}}
+    {"url": "https://api.gofile.io/contents/AbC8?*", "json": {"status": "ok", "data": {"id": "0-1", "name": "root", "code": "AbC8", "type": "folder", "canAccess": true, "children": {"a": {"id": "a", "type": "file", "name": "x"}}}}}
+   ]},
+  {"url": "https://gofile.io/d/AbC9", "options": {"user-agent": "Agent/1.0", "api-token": "t", "salt": "mysalt"},
+   "responses": [
+    {"url": "https://api.gofile.io/contents/AbC9?*", "json": {"status": "ok", "data": {"id": "f1", "name": "one.two.JPG", "code": "AbC9", "type": "file", "canAccess": true, "link": "https://store1.gofile.io/download/f1/one.two.JPG"}}}
+   ]},
+  {"url": "https://gofile.io/d/AbCa", "options": {"user-agent": "Agent/1.0", "api-token": "t"},
+   "responses": [
+    {"url": "https://api.gofile.io/contents/AbCa?*", "json": {"status": "ok", "data": {"id": "f2", "name": "sub", "code": "AbCa", "type": "folder", "canAccess": true}}}
+   ]},
+  {"url": "https://gofile.io/d/AbCb", "options": {"user-agent": "Agent/1.0", "api-token": "t", "salt": ""},
+   "responses": [
+    {"url": "https://api.gofile.io/contents/AbCb?*", "json": {"status": "ok", "data": {"id": "f3", "name": "sub", "code": "AbCb", "type": "folder", "canAccess": false, "children": {"a": {"id": "a", "type": "file", "name": "x", "link": "y"}}}}}
    ]}
  ]
 }

@@ -350,9 +350,7 @@ fn new_api(mut x Redgifs) &RedgifsAPI {
 		extractor: x.redgifs()
 		headers:   value.dict({
 			'Accept':        v('application/json, text/plain, */*')
-			'Referer':       v(x.root + '/')
 			'Authorization': value.none_
-			'Origin':        v(x.root)
 		})
 	}
 }

@@ -251,8 +251,8 @@ a response or an option can reach: a line that is not reached is a line whose po
 - A response has `json`, `text` or `base64`. It is used once, in the order of the list; the last one for
   a URL is used again when all are used up. A `*` at the end of `url` stands for anything.
 - `cache` sets cached values: `{"site._login_impl-u": ...}`; `{"$cookies": "..."}` is a cached cookie jar
-  with the cookies of that text of a cookies.txt file. `skip` calls `skip_files` and the like
-  after the initialization: `{"files": 100}`, and `"import_blacklist": true` calls that method.
+  with the cookies of that text of a cookies.txt file, alone or in a list. `skip` calls `skip_files`
+  and the like after the initialization: `{"files": 100}`, and `"import_blacklist": true` calls that method.
   `limit` ends a case after so many messages. `class` names the extractor class where the URL alone
   does not choose it. `"fresh": true` gives a case a process of its own, for an extractor that does
   something only the first time.

@@ -4,14 +4,16 @@
  "category": "gofile",
  "class": "GofileFolderExtractor",
  "directory": ["{category}", "{name} ({code})"],
- "error": ["AuthorizationError", "Password required"],
  "filename": "{filename}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"children": {"a": {"id": "a", "link": "https://store1.gofile.io/download/a/one.two.JPG", "name": "one.two.JPG", "size": 12, "type": "file"}, "b": {"id": "b", "name": "sub", "type": "folder"}, "c": {"id": "c", "link": "https://store1.gofile.io/download/c/noext", "name": "noext", "type": "file"}, "d": {"id": "d", "name": "x", "type": "link"}, "e": {"type": "other"}}, "code": "AbC1", "id": "0-1", "name": "root", "type": "folder"}]
+  ["directory", {"canAccess": true, "children": {"a": {"id": "a", "link": "https://store1.gofile.io/download/a/one.two.JPG", "name": "one.two.JPG", "size": 12, "type": "file"}, "b": {"id": "b", "name": "sub", "type": "folder"}, "c": {"id": "c", "link": "https://store1.gofile.io/download/c/noext", "name": "noext", "type": "file"}, "d": {"id": "d", "name": "x", "type": "link"}, "e": {"type": "other"}}, "code": "AbC1", "id": "0-1", "name": "root", "type": "folder"}],
+  ["url", "https://store1.gofile.io/download/a/one.two.JPG", {"extension": "JPG", "filename": "one.two", "folder": {"canAccess": true, "code": "AbC1", "id": "0-1", "name": "root", "type": "folder"}, "id": "a", "link": "https://store1.gofile.io/download/a/one.two.JPG", "name": "one.two.JPG", "num": 1, "size": 12, "type": "file"}],
+  ["queue", "https://gofile.io/d/b", {"_extractor": "GofileFolderExtractor", "folder": {"canAccess": true, "code": "AbC1", "id": "0-1", "name": "root", "type": "folder"}, "id": "b", "name": "sub", "type": "folder"}],
+  ["url", "https://store1.gofile.io/download/c/noext", {"extension": "noext", "filename": "", "folder": {"canAccess": true, "code": "AbC1", "id": "0-1", "name": "root", "type": "folder"}, "id": "c", "link": "https://store1.gofile.io/download/c/noext", "name": "noext", "num": 2, "type": "file"}]
  ],
- "order": [2],
+ "order": [2, 2, 2, 2],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "0", "origin": "https://gofile.io", "referer": "https://gofile.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Agent/1.0"}, "method": "POST", "url": "https://api.gofile.io/accounts"},
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abctoken", "cookie": "accountToken=abctoken", "origin": "https://gofile.io", "referer": "https://gofile.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Agent/1.0", "x-bl": "en-US", "x-website-token": "655b3c3fdde87f4a641d59d5d9c5b7ac93d6e5f2f13daf3794fe46435cc5ffee"}, "method": "GET", "url": "https://api.gofile.io/contents/AbC1?contentFilter=&page=1&pageSize=1000&sortField=name&sortDirection=1"}
@@ -26,14 +28,15 @@
  "category": "gofile",
  "class": "GofileFolderExtractor",
  "directory": ["{category}", "{name} ({code})"],
- "error": ["AuthorizationError", "Password required"],
  "filename": "{filename}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"children": {"a": {"id": "a", "link": "https://store1.gofile.io/download/a/one.two.JPG", "name": "one.two.JPG", "size": 12, "type": "file"}, "b": {"id": "b", "name": "sub", "type": "folder"}, "c": {"id": "c", "link": "https://store1.gofile.io/download/c/noext", "name": "noext", "type": "file"}, "d": {"id": "d", "name": "x", "type": "link"}, "e": {"type": "other"}}, "code": "AbC2", "id": "0-1", "name": "root", "type": "folder"}]
+  ["directory", {"canAccess": true, "children": {"a": {"id": "a", "link": "https://store1.gofile.io/download/a/one.two.JPG", "name": "one.two.JPG", "size": 12, "type": "file"}, "b": {"id": "b", "name": "sub", "type": "folder"}, "c": {"id": "c", "link": "https://store1.gofile.io/download/c/noext", "name": "noext", "type": "file"}, "d": {"id": "d", "name": "x", "type": "link"}, "e": {"type": "other"}}, "code": "AbC2", "id": "0-1", "name": "root", "type": "folder"}],
+  ["url", "https://store1.gofile.io/download/a/one.two.JPG", {"extension": "JPG", "filename": "one.two", "folder": {"canAccess": true, "code": "AbC2", "id": "0-1", "name": "root", "type": "folder"}, "id": "a", "link": "https://store1.gofile.io/download/a/one.two.JPG", "name": "one.two.JPG", "num": 1, "size": 12, "type": "file"}],
+  ["url", "https://store1.gofile.io/download/c/noext", {"extension": "noext", "filename": "", "folder": {"canAccess": true, "code": "AbC2", "id": "0-1", "name": "root", "type": "folder"}, "id": "c", "link": "https://store1.gofile.io/download/c/noext", "name": "noext", "num": 2, "type": "file"}]
  ],
- "order": [1],
+ "order": [1, 1, 1],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer mytoken", "cookie": "accountToken=mytoken", "origin": "https://gofile.io", "referer": "https://gofile.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Agent/1.0", "x-bl": "en-US", "x-website-token": "a37669ddaefa7f638063b24944c89d27b2d4ed89ce10db584110dd23a88dddc1"}, "method": "GET", "url": "https://api.gofile.io/contents/AbC2?contentFilter=&page=1&pageSize=1000&sortField=name&sortDirection=1&password=73c2e2fd2aec66e50135a01b2a007fcc23e4d35010637f98541e453a8665d25d"}
  ],
@@ -144,16 +147,79 @@
  "category": "gofile",
  "class": "GofileFolderExtractor",
  "directory": ["{category}", "{name} ({code})"],
+ "error": ["KeyError", "'link'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"canAccess": true, "children": {"a": {"id": "a", "name": "x", "type": "file"}}, "code": "AbC8", "id": "0-1", "name": "root", "type": "folder"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer t", "cookie": "accountToken=t", "origin": "https://gofile.io", "referer": "https://gofile.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Agent/1.0", "x-bl": "en-US", "x-website-token": "5d6ca6fd7559164d6b9a69f68828ef51a8430a60ebcdd4c71fefc60955a42bc8"}, "method": "GET", "url": "https://api.gofile.io/contents/AbC8?contentFilter=&page=1&pageSize=1000&sortField=name&sortDirection=1"}
+ ],
+ "root": "https://gofile.io",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "gofile",
+ "class": "GofileFolderExtractor",
+ "directory": ["{category}", "{name} ({code})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"canAccess": true, "code": "AbC9", "id": "f1", "link": "https://store1.gofile.io/download/f1/one.two.JPG", "name": "one.two.JPG", "type": "file"}],
+  ["url", "https://store1.gofile.io/download/f1/one.two.JPG", {"canAccess": true, "code": "AbC9", "extension": "JPG", "filename": "one.two", "folder": null, "id": "f1", "link": "https://store1.gofile.io/download/f1/one.two.JPG", "name": "one.two.JPG", "num": 1, "type": "file"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer t", "cookie": "accountToken=t", "origin": "https://gofile.io", "referer": "https://gofile.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Agent/1.0", "x-bl": "en-US", "x-website-token": "2e3beecbae9f25970432382f62fdf3ed8eeb1a945df85f7eb697e4f939c87c00"}, "method": "GET", "url": "https://api.gofile.io/contents/AbC9?contentFilter=&page=1&pageSize=1000&sortField=name&sortDirection=1"}
+ ],
+ "root": "https://gofile.io",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "gofile",
+ "class": "GofileFolderExtractor",
+ "directory": ["{category}", "{name} ({code})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"canAccess": true, "code": "AbCa", "id": "f2", "name": "sub", "type": "folder"}],
+  ["queue", "https://gofile.io/d/f2", {"_extractor": "GofileFolderExtractor", "canAccess": true, "code": "AbCa", "folder": null, "id": "f2", "name": "sub", "type": "folder"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer t", "cookie": "accountToken=t", "origin": "https://gofile.io", "referer": "https://gofile.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Agent/1.0", "x-bl": "en-US", "x-website-token": "5d6ca6fd7559164d6b9a69f68828ef51a8430a60ebcdd4c71fefc60955a42bc8"}, "method": "GET", "url": "https://api.gofile.io/contents/AbCa?contentFilter=&page=1&pageSize=1000&sortField=name&sortDirection=1"}
+ ],
+ "root": "https://gofile.io",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "gofile",
+ "class": "GofileFolderExtractor",
+ "directory": ["{category}", "{name} ({code})"],
  "error": ["AuthorizationError", "Password required"],
  "filename": "{filename}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"children": {"a": {"id": "a", "name": "x", "type": "file"}}, "code": "AbC8", "id": "0-1", "name": "root", "type": "folder"}]
+  ["directory", {"canAccess": false, "children": {"a": {"id": "a", "link": "y", "name": "x", "type": "file"}}, "code": "AbCb", "id": "f3", "name": "sub", "type": "folder"}]
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer t", "cookie": "accountToken=t", "origin": "https://gofile.io", "referer": "https://gofile.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Agent/1.0", "x-bl": "en-US", "x-website-token": "5d6ca6fd7559164d6b9a69f68828ef51a8430a60ebcdd4c71fefc60955a42bc8"}, "method": "GET", "url": "https://api.gofile.io/contents/AbC8?contentFilter=&page=1&pageSize=1000&sortField=name&sortDirection=1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer t", "cookie": "accountToken=t", "origin": "https://gofile.io", "referer": "https://gofile.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Agent/1.0", "x-bl": "en-US", "x-website-token": "5d6ca6fd7559164d6b9a69f68828ef51a8430a60ebcdd4c71fefc60955a42bc8"}, "method": "GET", "url": "https://api.gofile.io/contents/AbCb?contentFilter=&page=1&pageSize=1000&sortField=name&sortDirection=1"}
  ],
  "root": "https://gofile.io",
  "status": 0,

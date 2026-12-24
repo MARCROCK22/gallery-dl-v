@@ -9,7 +9,7 @@ import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor { Class, Instance, Site }
 import gallery_dl.text
-import gallery_dl.value { Emit, Value, dict, new_list, v }
+import gallery_dl.value { Emit, Value, dict, new_dict, new_list, v }
 
 const family = extractor.new_family('misskey', [
 	Instance{
@@ -141,7 +141,9 @@ pub const classes = [
 		archive_fmt:   'E/{filename}'
 		pattern:       '/about'
 		example:       'https://misskey.io/about'
-		new:           extractor.unported
+		new:           fn () Site {
+			return &MisskeyEmoji{}
+		}
 	},
 ]
 
@@ -245,7 +247,7 @@ struct MisskeyUser {
 }
 
 fn (mut x MisskeyUser) items() ! {
-	base := '${x.root}/@${x.group(-1)}/'
+	base := '${x.root}/${x.group(-1)}/'
 	x.dispatch_extractors([
 		['MisskeyInfoExtractor', base + 'info'],
 		['MisskeyAvatarExtractor', base + 'avatar'],
@@ -264,7 +266,7 @@ fn (mut x MisskeyNotes) items() ! {
 }
 
 fn (mut x MisskeyNotes) notes(emit Emit) ! {
-	x.api.users_notes(x.api.user_id_by_username(x.group(-1))!, emit)!
+	x.api.users_notes(x.group(-1), emit)!
 }
 
 // MisskeyInfo is for a Misskey user's profile data.
@@ -273,8 +275,8 @@ struct MisskeyInfo {
 }
 
 fn (mut x MisskeyInfo) items() ! {
-	user := x.api.users_show(x.group(-1))!
-	x.yield_directory(user)!
+	user := x.api.user(x.group(-1))!
+	x.yield_directory(user.copy())!
 }
 
 // MisskeyImage is for a Misskey user's avatar or banner image.
@@ -289,7 +291,7 @@ fn (mut x MisskeyImage) items() ! {
 }
 
 fn (mut x MisskeyImage) notes(emit Emit) ! {
-	user := x.api.users_show(x.group(-1))!
+	user := x.api.user(x.group(-1))!
 	url := user.get(x.key)
 	if url.truthy() {
 		emit(make_note(x.type_, user, url.str()))!
@@ -302,8 +304,7 @@ struct MisskeyFollowing {
 }
 
 fn (mut x MisskeyFollowing) items() ! {
-	user_id := x.api.user_id_by_username(x.group(-1))!
-	x.api.users_following(user_id, fn [mut x] (following Value) ! {
+	x.api.users_following(x.group(-1), fn [mut x] (following Value) ! {
 		user := following.at('followee')!
 		mut url := '${x.root}/@${user.at('username')!}'
 		host := user.at('host')!
@@ -341,6 +342,28 @@ fn (mut x MisskeyFavorite) notes(emit Emit) ! {
 	x.api.i_favorites(emit)!
 }
 
+// MisskeyEmoji is for instance emojis.
+struct MisskeyEmoji {
+	Misskey
+}
+
+fn (mut x MisskeyEmoji) items() ! {
+	emojis := x.api.emojis()!
+	data := dict({
+		'instance': v(x.instance)
+		'count':    v(emojis.len())
+	})
+
+	for i, emoji in emojis.iter()! {
+		data.set('num', i + 1)
+		url := emoji.at('url')!.str()
+		emoji.set('emoji_category', emoji.pop('category'))
+		emoji.update(data)
+		x.yield_directory(emoji)!
+		x.yield_url(url, text.nameext_from_url(url, emoji))!
+	}
+}
+
 // MisskeyAPI is an interface for the Misskey API.
 //
 // https://github.com/misskey-dev/misskey
@@ -362,34 +385,43 @@ fn new_api(mut x Misskey) &MisskeyAPI {
 	}
 }
 
-fn (mut a MisskeyAPI) user_id_by_username(username string) !Value {
-	return a.users_show(username)!.at('id')!
-}
-
-fn (mut a MisskeyAPI) users_following(user_id Value, emit Emit) ! {
+fn (mut a MisskeyAPI) users_following(handle string, emit Emit) ! {
 	a.pagination('/users/following', dict({
-		'userId': user_id
+		'userId': a.userid(handle)!
 	}), emit)!
 }
 
-fn (mut a MisskeyAPI) users_notes(user_id Value, emit Emit) ! {
+fn (mut a MisskeyAPI) users_notes(handle string, emit Emit) ! {
 	a.pagination('/users/notes', dict({
-		'userId': user_id
+		'userId': a.userid(handle)!
 	}), emit)!
 }
 
-fn (mut a MisskeyAPI) users_show(username string) !Value {
-	return a.extractor.cache('misskey._users_show_impl-${username}', fn [mut a, username] () !Value {
-		return a.users_show_impl(username)!
+// user is the user of a handle: '@NAME', '@NAME@HOST' or 'users/ID'.
+fn (mut a MisskeyAPI) user(handle string) !Value {
+	return a.extractor.cache('misskey.users_show-${handle}', fn [mut a, handle] () !Value {
+		return a.users_show(handle)!
 	})!
 }
 
-fn (mut a MisskeyAPI) users_show_impl(username string) !Value {
-	name, _, host := text.partition(username, '@')
-	return a.call('/users/show', dict({
-		'username': v(name)
-		'host':     if host != '' { v(host) } else { value.none_ }
-	}))!
+fn (mut a MisskeyAPI) userid(handle string) !Value {
+	return if handle[0] == `@` { a.user(handle)!.at('id')! } else { v(handle[6..]) }
+}
+
+fn (mut a MisskeyAPI) users_show(handle string) !Value {
+	data := new_dict()
+	if handle[0] == `@` {
+		name, _, host := text.partition(handle[1..], '@')
+		data.set('username', name)
+		data.set('host', if host != '' { v(host) } else { value.none_ })
+	} else {
+		data.set('userId', handle[6..])
+	}
+	return a.call('/users/show', data)!
+}
+
+fn (mut a MisskeyAPI) emojis() !Value {
+	return a.call('/emojis', value.none_)!.get('emojis')
 }
 
 fn (mut a MisskeyAPI) notes_show(note_id string) !Value {
@@ -408,8 +440,10 @@ fn (mut a MisskeyAPI) i_favorites(emit Emit) ! {
 }
 
 fn (mut a MisskeyAPI) call(endpoint string, data Value) !Value {
-	url := '${a.root}/api${endpoint}'
-	return a.extractor.request_json(url, method: 'POST', json: data)!
+	return a.extractor.request_json('${a.root}/api${endpoint}',
+		method: if data.is_none() { 'GET' } else { 'POST' }
+		json:   data
+	)!
 }
 
 fn (mut a MisskeyAPI) pagination(endpoint string, data Value, emit Emit) ! {

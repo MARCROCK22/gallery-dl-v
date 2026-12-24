@@ -179,7 +179,9 @@ def plain(x, lazy=False):
                 # the next message can have the same dict, or the extractor itself needs the values
                 x[key] = list(val)
         # youtube-dl's dicts are in themselves
-        return {str(k): plain(v, k == "_fallback") if v is not x else {"$object": "dict"}
+        return {str(k): {"$object": "dict"} if v is x else
+                versionless(v) if k == "User-Agent" and isinstance(v, str) else
+                plain(v, k == "_fallback")
                 for k, v in x.items()}
     if isinstance(x, (list, tuple)):
         return [plain(v) for v in x]
@@ -229,9 +231,19 @@ class Browser(threading.Thread):
                 pass
 
 
+def cached(val):
+    """A value of the cache, which can be or have cookie jars"""
+    from gallery_dl import util
+    if isinstance(val, dict) and "$cookies" in val:
+        return util.cookiestxt_load(val["$cookies"].splitlines())
+    if isinstance(val, list):
+        return [cached(v) for v in val]
+    return val
+
+
 def run(case, shared):
     """Run a case, and return what the extractor did"""
-    from gallery_dl import extractor, config, cache, output, util
+    from gallery_dl import extractor, config, cache, output
     from gallery_dl.extractor import common
     import requests
 
@@ -250,9 +262,7 @@ def run(case, shared):
             db.execute("DELETE FROM data")
     common.Extractor.request_timestamp = 0.0
     for key, val in case.get("cache", {}).items():
-        if isinstance(val, dict) and "$cookies" in val:
-            val = util.cookiestxt_load(val["$cookies"].splitlines())
-        common.CACHE_MEMORY["gallery_dl.extractor." + key] = val, 0
+        common.CACHE_MEMORY["gallery_dl.extractor." + key] = cached(val), 0
 
     adapter = Adapter(case, shared)
     requests.Session.get_adapter = lambda self, url: adapter

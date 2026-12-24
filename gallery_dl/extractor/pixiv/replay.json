@@ -386,6 +386,32 @@
     {"url": "https://app-api.pixiv.net/v1/illust/detail?illust_id=11", "json": {}, "status": 500, "reason": "Internal Server Error"}]},
   {"url": "https://www.pixiv.net/artworks/11", "options": {"refresh-token": "r"},
    "responses": [
-    {"url": "https://app-api.pixiv.net/v1/illust/detail?illust_id=11", "text": "<html>"}]}
+    {"url": "https://app-api.pixiv.net/v1/illust/detail?illust_id=11", "text": "<html>"}]},
+  {"url": "https://www.pixiv.net/artworks/11", "options": {"refresh-token": "r", "metadata": true, "metadata-bookmark": true, "comments": true, "captions": true},
+   "responses": [
+    {"url": "https://app-api.pixiv.net/v1/illust/detail?illust_id=11", "json": {"illust": {"id": 11, "title": "t11", "type": "illust", "caption": "", "user": {"id": 1, "name": "Name", "account": "acc", "profile_image_urls": {"medium": "https://i.pximg.net/user-profile/img/2008/06/17/01/28/01/171_fc06-ef_170.jpg"}}, "tags": [{"name": "One", "translated_name": "uno"}, {"name": "Two", "translated_name": null}, {"name": "Uno", "translated_name": "uno"}], "create_date": "2024-01-02T03:04:05+09:00", "page_count": 1, "x_restrict": 0, "total_comments": 0, "is_bookmarked": false, "image_urls": {"large": "https://i.pximg.net/img-master/img/2024/01/02/03/04/05/11_p0_master1200.jpg"}, "meta_single_page": {"original_image_url": "https://s.pximg.net/common/images/limit_unknown_360.png"}, "meta_pages": []}}}
+   ]},
+  {"url": "https://www.pixiv.net/artworks/11", "options": {"refresh-token": "r", "metadata": true, "metadata-bookmark": true, "comments": true, "captions": true},
+   "responses": [
+    {"url": "https://app-api.pixiv.net/v1/illust/detail?illust_id=11", "json": {"illust": {"id": 11, "title": "t11", "type": "illust", "caption": "c", "user": {"id": 1, "name": "Name", "account": "acc", "profile_image_urls": {"medium": "https://i.pximg.net/user-profile/img/2008/06/17/01/28/01/171_fc06-ef_170.jpg"}}, "tags": [{"name": "One", "translated_name": "uno"}, {"name": "Two", "translated_name": null}, {"name": "Uno", "translated_name": "uno"}], "create_date": "2024-01-02T03:04:05+09:00", "page_count": 1, "x_restrict": 0, "is_bookmarked": false, "image_urls": {"large": "https://i.pximg.net/img-master/img/2024/01/02/03/04/05/11_p0_master1200.jpg"}, "meta_single_page": {"original_image_url": "https://i.pximg.net/img-original/img/2024/01/02/03/04/05/11_p0.png"}, "meta_pages": []}}}
+   ]},
+  {"url": "https://www.pixiv.net/novel/show.php?id=21", "options": {"refresh-token": "r", "metadata": true, "metadata-bookmark": true, "comments": true, "captions": true, "tags": "original"},
+   "responses": [
+    {"url": "https://app-api.pixiv.net/v2/novel/detail?novel_id=21", "json": {"novel": {"id": 21, "title": "n21", "caption": "", "create_date": "2024-01-02T03:04:05+09:00", "x_restrict": 1, "user": {"id": 1, "name": "Name", "account": "acc", "profile_image_urls": {"medium": "https://i.pximg.net/user-profile/img/2008/06/17/01/28/01/171_fc06-ef_170.jpg"}}, "series": {}, "tags": [{"name": "One", "translated_name": "uno"}, {"name": "Two", "translated_name": null}, {"name": "Uno", "translated_name": "uno"}], "is_bookmarked": false, "image_urls": {"large": "https://i.pximg.net/c/600x600/novel-cover-master/img/2024/01/02/03/04/05/ci21_0a_master1200.jpg"}}}},
+    {"url": "https://app-api.pixiv.net/webview/v2/novel?id=21&viewer_version=20221031_ai", "text": "x {\n  novel: {\"id\": \"21\", \"text\": \"Text\"},\n  isOwnWork: false"}
+   ]},
+  {"url": "https://www.pixiv.net/search?q=a%20b&s_mode=tag", "options": {"refresh-token": "r"},
+   "responses": [
+    {"url": "https://app-api.pixiv.net/v1/search/illust?word=a+b&search_target=partial_match_for_tags&sort=date_desc", "json": {"illusts": [], "next_url": null}}
+   ]},
+  {"url": "https://www.pixiv.net/search?q=&word=b&s_mode=tc", "options": {"refresh-token": "r"},
+   "responses": [
+    {"url": "https://app-api.pixiv.net/v1/search/illust?word=b&search_target=title_and_caption&sort=date_desc", "json": {"illusts": [], "next_url": null}}
+   ]},
+  {"url": "https://www.pixiv.net/search?q=", "options": {"refresh-token": "r"}},
+  {"url": "https://www.pixiv.net/search.php?q=a&s_mode=tag_full&order=popular_male_d", "options": {"refresh-token": "r"},
+   "responses": [
+    {"url": "https://app-api.pixiv.net/v1/search/illust?word=a&search_target=exact_match_for_tags&sort=popular_male_desc", "json": {"illusts": [], "next_url": null}}
+   ]}
  ]
 }

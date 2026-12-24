@@ -50,14 +50,20 @@ fn (mut x GofileFolder) items() ! {
 	folder := x.get_content(x.group(0), password)!
 	x.yield_directory(folder)!
 
-	if !folder.has('children') {
+	if !folder.get('canAccess').truthy() {
 		return exception.authorization('Password required')
 	}
-	contents := folder.pop('children')
+
+	mut contents := [folder]
+	mut parent := value.none_
+	if folder.has('children') {
+		contents = folder.pop('children').values()
+		parent = folder
+	}
 
 	mut num := 0
-	for content in contents.values() {
-		content.set('folder', folder)
+	for content in contents {
+		content.set('folder', parent)
 
 		typ := content.at('type')!.str()
 		if typ == 'file' {
@@ -82,14 +88,7 @@ fn (mut x GofileFolder) items() ! {
 }
 
 fn (mut x GofileFolder) request_api(endpoint string, a RequestArgs) !Value {
-	mut headers := a.headers.headers()
-	headers.set('Referer', x.root + '/')
-	headers.set('Origin', x.root)
-
-	response := x.request_json('https://api.gofile.io' + endpoint, RequestArgs{
-		...a
-		headers: headers
-	})!
+	response := x.request_json('https://api.gofile.io' + endpoint, a)!
 
 	status := response.at('status')!.str()
 	if status != 'ok' {
@@ -113,7 +112,8 @@ fn (mut x GofileFolder) create_account() !Value {
 fn (mut x GofileFolder) generate_website_token(lang string) string {
 	// https://gofile.io/dist/js/wt.obf.js
 	useragent := x.session.headers.get_or('User-Agent', '')
-	return sha256.hexhash('${useragent}::${lang}::${x.api_token}::${i64(dt.time() / 14400)}::5d4f7g8sd45fsd')
+	salt := x.config('salt').or_(v('12af056dacea0b'))
+	return sha256.hexhash('${useragent}::${lang}::${x.api_token}::${i64(dt.time() / 14400)}::${salt}')
 }
 
 fn (mut x GofileFolder) get_content(content_id string, password Value) !Value {

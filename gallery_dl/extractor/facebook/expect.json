@@ -3,7 +3,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookPhotoExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
@@ -25,15 +25,15 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookPhotoExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
   ["directory", {"first_photo_id": "101", "set_id": "a.1", "title": "Album / One", "user_id": "100", "user_pfbid": "pfbid0Abc", "username": "Some Éne"}],
-  ["url", "https://scontent.example.net/v/102_n.JPG?a=1&b=%2", {"caption": "", "date": {"$date": "2016-05-01T10:03:34"}, "extension": "jpg", "filename": "102_n", "followups_ids": ["301", "303"], "id": "102", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/102_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "pfbid0Abc", "username": "Some Éne"}],
-  ["url", "https://scontent.example.net/v/301_n.JPG?a=1&b=%2", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "301_n", "followups_ids": [], "id": "301", "next_photo_id": "", "num": 2, "set_id": "a.1", "url": "https://scontent.example.net/v/301_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
-  ["url", "", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "", "filename": "", "followups_ids": [], "id": "303", "next_photo_id": "", "num": 3, "set_id": "a.1", "url": "", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}]
+  ["url", "https://scontent.example.net/v/102_n.JPG?a=1&b=%2", {"_next_video": true, "caption": "", "date": {"$date": "2016-05-01T10:03:34"}, "extension": "jpg", "filename": "102_n", "followups_ids": ["301", "303"], "id": "102", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/102_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "pfbid0Abc", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/301_n.JPG?a=1&b=%2", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "301_n", "followups_ids": [], "id": "301", "next_photo_id": "", "num": 2, "set_id": "a.1", "url": "https://scontent.example.net/v/301_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "", "filename": "", "followups_ids": [], "id": "303", "next_photo_id": "", "num": 3, "set_id": "a.1", "url": "", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}]
  ],
  "order": [2, 2, 3, 4],
  "requests": [
@@ -51,7 +51,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookPhotoExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "error": ["AuthRequired", "You must be logged in to continue viewing images."],
  "filename": "{id}.{extension}",
  "kwdict": {},
@@ -71,7 +71,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookPhotoExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "error": ["AbortExtraction", "You've been temporarily blocked from viewing images.\nPlease try using a different account, using a VPN or waiting before you retry."],
  "filename": "{id}.{extension}",
  "kwdict": {},
@@ -90,7 +90,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookPhotoExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "error": ["UnicodeDecodeError", "'unicodeescape' codec can't decode byte 0x5c in position 2: \\ at end of string"],
  "filename": "{id}.{extension}",
  "kwdict": {},
@@ -109,7 +109,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookPhotoExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "error": ["UnicodeDecodeError", "'utf-16-le' codec can't decode bytes in position 16-17: illegal UTF-16 surrogate"],
  "filename": "{id}.{extension}",
  "kwdict": {},
@@ -128,7 +128,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
@@ -156,26 +156,23 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [
-  ["info", "facebook", "Detected jump to the beginning of the set. (212 -> 453)"]
+  ["info", "facebook", "Detected possible jump to the beginning of the set. (92 -> 212)"]
  ],
  "messages": [
   ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "92", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="],
   ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "92_n", "first_photo_id": "101", "followups_ids": [], "id": "92", "next_photo_id": "212", "num": 2, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/92_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
-  ["url", "https://scontent.example.net/v/92_n.JPG?a=1&b=%2", "="],
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "212_n", "first_photo_id": "101", "followups_ids": [], "id": "212", "next_photo_id": "453", "num": 3, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/212_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
-  ["url", "https://scontent.example.net/v/212_n.JPG?a=1&b=%2", "="]
+  ["url", "https://scontent.example.net/v/92_n.JPG?a=1&b=%2", "="]
  ],
- "order": [2, 2, 3, 3, 4, 4],
+ "order": [2, 2, 3, 3],
  "requests": [
   {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=92&set=a.1"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=212&set=a.1"}
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=92&set=a.1"}
  ],
  "root": "https://www.facebook.com",
  "status": 0,
@@ -186,11 +183,11 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [
-  ["info", "facebook", "Detected jump to the beginning of the set. (101 -> 500)"]
+  ["info", "facebook", "Detected possible jump to the beginning of the set. (101 -> 500)"]
  ],
  "messages": [
   ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "500", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
@@ -216,16 +213,16 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
   ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": ["301", "92"], "id": "101", "next_photo_id": "92", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="],
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "301_n", "first_photo_id": "101", "followups_ids": ["301"], "id": "301", "next_photo_id": "", "num": 2, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/301_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "301_n", "first_photo_id": "101", "followups_ids": ["301"], "id": "301", "next_photo_id": "", "num": 2, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/301_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/301_n.JPG?a=1&b=%2", "="],
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "92_n", "first_photo_id": "101", "followups_ids": [], "id": "92", "next_photo_id": "", "num": 3, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/92_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "92_n", "first_photo_id": "101", "followups_ids": [], "id": "92", "next_photo_id": "", "num": 3, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/92_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/92_n.JPG?a=1&b=%2", "="]
  ],
  "order": [2, 2, 3, 3, 4, 4],
@@ -244,15 +241,24 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
- "error": ["TypeError", "build_duration_func_ex.<locals>.<lambda>() missing 1 required positional argument: '_'"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
- "log": [],
- "messages": [],
- "order": [],
+ "log": [
+  ["warning", "facebook", "Failed to find photo download URL for https://www.facebook.com/photo/?fbid=101&set=a.1. Retrying in 60.0 seconds."],
+  ["info", "facebook", "Waiting for 1 minutes until 12:01:00 (429 Too Many Requests)"],
+  ["warning", "facebook", "Failed to find photo download URL for https://www.facebook.com/photo/?fbid=101&set=a.1. Retrying in 60.0 seconds."],
+  ["info", "facebook", "Waiting for 1 minutes until 12:01:00 (429 Too Many Requests)"]
+ ],
+ "messages": [
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
+ ],
+ "order": [4, 4],
  "requests": [
   {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"}
  ],
  "root": "https://www.facebook.com",
@@ -264,14 +270,14 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [
   ["error", "facebook", "Failed to find photo download URL for https://www.facebook.com/photo/?fbid=101&set=a.1. Skipping."]
  ],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "92_n", "first_photo_id": "101", "followups_ids": [], "id": "92", "next_photo_id": "", "num": 2, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/92_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "92_n", "first_photo_id": "101", "followups_ids": [], "id": "92", "next_photo_id": "", "num": 2, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/92_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/92_n.JPG?a=1&b=%2", "="]
  ],
  "order": [3, 3],
@@ -289,14 +295,14 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [
   ["error", "facebook", "Failed to find photo download URL for https://www.facebook.com/photo/?fbid=101&set=a.1. Skipping."]
  ],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "92_n", "first_photo_id": "101", "followups_ids": [], "id": "92", "next_photo_id": "", "num": 2, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/92_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "92_n", "first_photo_id": "101", "followups_ids": [], "id": "92", "next_photo_id": "", "num": 2, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/92_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/92_n.JPG?a=1&b=%2", "="]
  ],
  "order": [3, 3],
@@ -314,7 +320,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "error": ["AbortExtraction", "You've been temporarily blocked from viewing images.\nPlease try using a different account, using a VPN or waiting before you retry.\nYou can use this URL to continue from where you left off (added \"&setextract\"): \nhttps://www.facebook.com/photo/?fbid=92&set=a.1&setextract"],
  "filename": "{id}.{extension}",
  "kwdict": {},
@@ -338,7 +344,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "error": ["AuthRequired", "You must be logged in to continue viewing images.\nYou can use this URL to continue from where you left off (added \"&setextract\"): \nhttps://www.facebook.com/photo/?fbid=92&set=a.1&setextract"],
  "filename": "{id}.{extension}",
  "kwdict": {},
@@ -363,19 +369,21 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
- "error": ["ValueError", "invalid literal for int() with base 10: ''"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
   ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "_n", "first_photo_id": "101", "followups_ids": [], "id": "", "next_photo_id": "102", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
-  ["url", "https://scontent.example.net/v/_n.JPG?a=1&b=%2", "="]
+  ["url", "https://scontent.example.net/v/_n.JPG?a=1&b=%2", "="],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "102_n", "first_photo_id": "101", "followups_ids": [], "id": "102", "next_photo_id": "", "num": 2, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/102_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/102_n.JPG?a=1&b=%2", "="]
  ],
- "order": [2, 2],
+ "order": [2, 2, 3, 3],
  "requests": [
   {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"}
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=102&set=a.1"}
  ],
  "root": "https://www.facebook.com",
  "status": 0,
@@ -386,12 +394,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "55_n", "first_photo_id": "55", "followups_ids": [], "id": "55", "next_photo_id": "", "num": 1, "set_id": "a.2", "title": "Album / One", "url": "https://scontent.example.net/v/55_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Actor"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "55_n", "first_photo_id": "55", "followups_ids": [], "id": "55", "next_photo_id": "", "num": 1, "set_id": "a.2", "title": "Album / One", "url": "https://scontent.example.net/v/55_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Actor"}],
   ["url", "https://scontent.example.net/v/55_n.JPG?a=1&b=%2", "="]
  ],
  "order": [2, 2],
@@ -408,12 +416,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "pfbid0X", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "pfbid0X", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
  ],
  "order": [2, 2],
@@ -430,12 +438,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "pfbid0X", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "pfbid0X", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
  ],
  "order": [2, 2],
@@ -452,12 +460,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1.100", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "1", "user_pfbid": "pfbid0X", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1.100", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "1", "user_pfbid": "pfbid0X", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
  ],
  "order": [2, 2],
@@ -474,7 +482,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "error": ["IndexError", "list index out of range"],
  "filename": "{id}.{extension}",
  "kwdict": {},
@@ -493,12 +501,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "105_n", "first_photo_id": "105", "followups_ids": [], "id": "105", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/105_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "105_n", "first_photo_id": "105", "followups_ids": [], "id": "105", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/105_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/105_n.JPG?a=1&b=%2", "="]
  ],
  "order": [2, 2],
@@ -515,19 +523,19 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "9000", "num": 1, "set_id": "pcb.55", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "9000", "num": 1, "post_photo": "x", "post_text": "Post Éne 😀\nline", "set_id": "pcb.55", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="],
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "9000_n", "first_photo_id": "101", "followups_ids": [], "id": "9000", "next_photo_id": "", "num": 2, "set_id": "pcb.55", "title": "Album / One", "url": "https://scontent.example.net/v/9000_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "9000_n", "first_photo_id": "101", "followups_ids": [], "id": "9000", "next_photo_id": "", "num": 2, "post_photo": "x", "post_text": "Post Éne 😀\nline", "set_id": "pcb.55", "title": "Album / One", "url": "https://scontent.example.net/v/9000_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/9000_n.JPG?a=1&b=%2", "="]
  ],
  "order": [3, 3, 4, 4],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/pfbid0Post"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone/posts/pfbid0Post"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/media/set/?set=pcb.55"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=pcb.55"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=9000&set=pcb.55"}
@@ -541,22 +549,19 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
- "kwdict": {},
+ "kwdict": {"post_photo": "https://www.facebook.com/photo/?fbid=101&set=a.1&type=3", "post_text": "", "set_id": ""},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "9000", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
-  ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="],
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "9000_n", "first_photo_id": "101", "followups_ids": [], "id": "9000", "next_photo_id": "", "num": 2, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/9000_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
-  ["url", "https://scontent.example.net/v/9000_n.JPG?a=1&b=%2", "="]
+  ["directory", {"first_photo_id": "101", "set_id": "a.1", "title": "Album / One", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}]
  ],
- "order": [3, 3, 4, 4],
+ "order": [3, 3],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/pfbid0Post2"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=9000&set=a.1"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone/posts/pfbid0Post2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"}
  ],
  "root": "https://www.facebook.com",
  "status": 0,
@@ -567,17 +572,17 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
- "kwdict": {},
+ "kwdict": {"post_photo": "https://www.facebook.com/photo/?fbid=108&set=a.1&type=3", "post_text": "One photo", "set_id": null},
  "log": [],
  "messages": [
   ["directory", {"first_photo_id": "101", "set_id": "a.1", "title": "Album / One", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
-  ["url", "https://scontent.example.net/v/108_n.JPG?a=1&b=%2", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "108_n", "followups_ids": [], "id": "108", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/108_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}]
+  ["url", "https://scontent.example.net/v/108_n.JPG?a=1&b=%2", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "108_n", "followups_ids": [], "id": "108", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/108_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}]
  ],
  "order": [3, 3],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/pfbid0Post3"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone/posts/pfbid0Post3"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=108&set="},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"}
  ],
@@ -590,15 +595,15 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "error": ["KeyError", "'fbid'"],
  "filename": "{id}.{extension}",
- "kwdict": {},
+ "kwdict": {"post_photo": "", "post_text": "", "set_id": null},
  "log": [],
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/pfbid0Post4"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone/posts/pfbid0Post4"}
  ],
  "root": "https://www.facebook.com",
  "status": 0,
@@ -609,12 +614,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "pcb.777", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "pcb.777", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
  ],
  "order": [2, 2],
@@ -631,12 +636,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "pcb.778", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "pcb.778", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
  ],
  "order": [2, 2],
@@ -653,12 +658,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "pcb.779&id=100", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "pcb.779&id=100", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
  ],
  "order": [2, 2],
@@ -675,12 +680,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookSetExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "pcb.780", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "pcb.780", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
  ],
  "order": [2, 2],
@@ -702,13 +707,13 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "extension": "mp4", "filename": "v1080", "id": "401", "type": "video", "url": "https://video.example.net/v/v1080.mp4?x=1&y=2", "urls": {"1080p": "https://video.example.net/v/v1080.mp4?x=1&y=2", "360p": "https://video.example.net/v/v360.mp4?x=1&y=2", "720p": "https://video.example.net/v/v720.mp4?x=1&y=2", "Source": "https://video.example.net/v/src.mp4?x=1&y=2"}, "user_id": "100", "username": "Some One"}],
+  ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "extension": "mp4", "filename": "v1080", "id": "401", "type": "video", "url": "https://video.example.net/v/v1080.mp4?x=1&y=2", "urls": {"1080p": "https://video.example.net/v/v1080.mp4?x=1&y=2", "360p": "https://video.example.net/v/v360.mp4?x=1&y=2", "720p": "https://video.example.net/v/v720.mp4?x=1&y=2", "Source": "https://video.example.net/v/src.mp4?x=1&y=2"}, "user_id": "100", "username": "Some Öne"}],
   ["url", "https://video.example.net/v/v1080.mp4?x=1&y=2", "="],
-  ["url", "https://video.example.net/a.mp4?x=1&y=2", {"date": {"$date": "2016-05-01T10:03:33"}, "extension": "m4a", "filename": "v1080", "id": "401", "type": "audio", "url": "https://video.example.net/a.mp4?x=1&y=2", "user_id": "100", "username": "Some One"}]
+  ["url", "https://video.example.net/a.mp4?x=1&y=2", {"date": {"$date": "2016-05-01T10:03:33"}, "extension": "m4a", "filename": "v1080", "id": "401", "type": "audio", "url": "https://video.example.net/a.mp4?x=1&y=2", "user_id": "100", "username": "Some Öne"}]
  ],
  "order": [1, 1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/watch/?v=401"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/reel/401"}
  ],
  "root": "https://www.facebook.com",
  "status": 0,
@@ -724,12 +729,12 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "extension": "mp4", "filename": "v1080", "id": "401", "type": "video", "url": "https://video.example.net/v/v1080.mp4?x=1&y=2", "urls": {"1080p": "https://video.example.net/v/v1080.mp4?x=1&y=2", "360p": "https://video.example.net/v/v360.mp4?x=1&y=2", "720p": "https://video.example.net/v/v720.mp4?x=1&y=2", "Source": "https://video.example.net/v/src.mp4?x=1&y=2"}, "user_id": "100", "username": "Other Name"}],
+  ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "extension": "mp4", "filename": "v1080", "id": "401", "type": "video", "url": "https://video.example.net/v/v1080.mp4?x=1&y=2", "urls": {"1080p": "https://video.example.net/v/v1080.mp4?x=1&y=2", "360p": "https://video.example.net/v/v360.mp4?x=1&y=2", "720p": "https://video.example.net/v/v720.mp4?x=1&y=2", "Source": "https://video.example.net/v/src.mp4?x=1&y=2"}, "user_id": "200", "username": "Other Name"}],
   ["url", "https://video.example.net/v/v1080.mp4?x=1&y=2", "="]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/watch/?v=401"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/reel/401"}
  ],
  "root": "https://www.facebook.com",
  "status": 0,
@@ -745,12 +750,12 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "extension": "mp4", "filename": "v1080", "id": "401", "type": "video", "url": "https://video.example.net/v/v1080.mp4?x=1&y=2", "urls": {"1080p": "https://video.example.net/v/v1080.mp4?x=1&y=2", "360p": "https://video.example.net/v/v360.mp4?x=1&y=2", "720p": "https://video.example.net/v/v720.mp4?x=1&y=2", "Source": "https://video.example.net/v/src.mp4?x=1&y=2"}, "user_id": "100", "username": "Some One"}],
-  ["url", "ytdl:https://www.facebook.com/watch/?v=401", "="]
+  ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "extension": "mp4", "filename": "v1080", "id": "401", "type": "video", "url": "https://video.example.net/v/v1080.mp4?x=1&y=2", "urls": {"1080p": "https://video.example.net/v/v1080.mp4?x=1&y=2", "360p": "https://video.example.net/v/v360.mp4?x=1&y=2", "720p": "https://video.example.net/v/v720.mp4?x=1&y=2", "Source": "https://video.example.net/v/src.mp4?x=1&y=2"}, "user_id": "100", "username": "Some Öne"}],
+  ["url", "ytdl:https://www.facebook.com/reel/401", "="]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/watch/?v=401"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/reel/401"}
  ],
  "root": "https://www.facebook.com",
  "status": 0,
@@ -766,11 +771,11 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "extension": "mp4", "filename": "v1080", "id": "401", "type": "video", "url": "https://video.example.net/v/v1080.mp4?x=1&y=2", "urls": {"1080p": "https://video.example.net/v/v1080.mp4?x=1&y=2", "360p": "https://video.example.net/v/v360.mp4?x=1&y=2", "720p": "https://video.example.net/v/v720.mp4?x=1&y=2", "Source": "https://video.example.net/v/src.mp4?x=1&y=2"}, "user_id": "100", "username": "Some One"}]
+  ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "extension": "mp4", "filename": "v1080", "id": "401", "type": "video", "url": "https://video.example.net/v/v1080.mp4?x=1&y=2", "urls": {"1080p": "https://video.example.net/v/v1080.mp4?x=1&y=2", "360p": "https://video.example.net/v/v360.mp4?x=1&y=2", "720p": "https://video.example.net/v/v720.mp4?x=1&y=2", "Source": "https://video.example.net/v/src.mp4?x=1&y=2"}, "user_id": "100", "username": "Some Öne"}]
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/watch/?v=401"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/reel/401"}
  ],
  "root": "https://www.facebook.com",
  "status": 0,
@@ -788,7 +793,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/watch/?v=401"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/reel/401"}
  ],
  "root": "https://www.facebook.com",
  "status": 0,
@@ -807,7 +812,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/watch/?v=401"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/reel/401"}
  ],
  "root": "https://www.facebook.com",
  "status": 0,
@@ -1040,7 +1045,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookAlbumsExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
@@ -1061,7 +1066,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookAlbumsExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
@@ -1081,7 +1086,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookAlbumsExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
@@ -1099,7 +1104,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookAlbumsExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "error": ["TypeError", "unsupported operand type(s) for +: 'NoneType' and 'str'"],
  "filename": "{id}.{extension}",
  "kwdict": {},
@@ -1118,7 +1123,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookAlbumsExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "error": ["KeyError", "'title'"],
  "filename": "{id}.{extension}",
  "kwdict": {},
@@ -1137,12 +1142,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookPhotosExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "pb.100.-2207520000", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "pb.100.-2207520000", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
  ],
  "order": [3, 3],
@@ -1160,12 +1165,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookPhotosExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.7", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.7", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
  ],
  "order": [3, 3],
@@ -1183,10 +1188,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookPhotosExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
- "log": [],
+ "log": [
+  ["warning", "facebook", "Failed to extract profile 'set_id'"]
+ ],
  "messages": [],
  "order": [],
  "requests": [
@@ -1201,11 +1208,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookPhotosExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
- "error": ["KeyError", "'set_id'"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
- "log": [],
+ "log": [
+  ["warning", "facebook", "Failed to extract profile 'set_id'"]
+ ],
  "messages": [],
  "order": [],
  "requests": [
@@ -1222,12 +1230,12 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookPhotosExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
   ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
  ],
  "order": [2, 2],
@@ -1244,17 +1252,17 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookAvatarExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
   ["directory", {"first_photo_id": "101", "set_id": "a.9", "title": "Album / One", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
-  ["url", "https://scontent.example.net/v/109_n.JPG?a=1&b=%2", {"caption": "A caption 😀 & more\nline", "count": 1, "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "109_n", "followups_ids": [], "id": "109", "next_photo_id": "", "num": 1, "set_id": "a.9", "type": "avatar", "url": "https://scontent.example.net/v/109_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}]
+  ["url", "https://scontent.example.net/v/109_n.JPG?a=1&b=%2", {"_next_video": true, "caption": "A caption 😀 & more\nline", "count": 1, "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "109_n", "followups_ids": [], "id": "109", "next_photo_id": "", "num": 1, "set_id": "a.9", "type": "avatar", "url": "https://scontent.example.net/v/109_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}]
  ],
  "order": [3, 3],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone/photos_by"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=109&set=a.9"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.9"}
  ],
@@ -1267,7 +1275,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookAvatarExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
@@ -1277,7 +1285,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone/photos_by"}
  ],
  "root": "https://www.facebook.com",
  "status": 0,
@@ -1288,7 +1296,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookAvatarExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
@@ -1298,7 +1306,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone/photos_by"}
  ],
  "root": "https://www.facebook.com",
  "status": 0,
@@ -1309,14 +1317,14 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookAvatarExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone/photos_by"}
  ],
  "root": "https://www.facebook.com",
  "status": 0,
@@ -1327,7 +1335,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookUserExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
@@ -1345,7 +1353,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookUserExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
@@ -1366,7 +1374,7 @@
  "basecategory": "",
  "category": "facebook",
  "class": "FacebookUserExtractor",
- "directory": ["{category}", "{username}", "{title}{set_id:? (/)/}"],
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [
@@ -1381,4 +1389,337 @@
  "root": "https://www.facebook.com",
  "status": 0,
  "subcategory": "user"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookSetExtractor",
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "102", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "102_n", "first_photo_id": "101", "followups_ids": [], "id": "102", "next_photo_id": "190", "num": 2, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/102_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/102_n.JPG?a=1&b=%2", "="],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "103_n", "first_photo_id": "101", "followups_ids": [], "id": "103", "next_photo_id": "104", "num": 4, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/103_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/103_n.JPG?a=1&b=%2", "="]
+ ],
+ "order": [2, 2, 3, 3, 5, 5],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=102&set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/100/videos/a.1/190"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=103&set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/100/videos/a.1/104"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/100/videos/a.1/105"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookSetExtractor",
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "facebook", "Failed to find photo download URL for https://www.facebook.com/photo/?fbid=101&set=a.1. Retrying in 5.0 seconds."],
+  ["info", "facebook", "Waiting for 6 seconds until 12:00:05 (429 Too Many Requests)"],
+  ["error", "facebook", "Failed to find photo download URL for https://www.facebook.com/photo/?fbid=101&set=a.1. Skipping."],
+  ["warning", "facebook", "Failed to find photo download URL for https://www.facebook.com/photo/?fbid=92&set=a.1. Retrying in 5.0 seconds."],
+  ["info", "facebook", "Waiting for 6 seconds until 12:00:05 (429 Too Many Requests)"],
+  ["error", "facebook", "Failed to find photo download URL for https://www.facebook.com/photo/?fbid=92&set=a.1. Skipping."]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=92&set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=92&set=a.1"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookSetExtractor",
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "facebook", "Failed to find photo download URL for https://www.facebook.com/photo/?fbid=101&set=a.1. Retrying in 2.5 seconds."],
+  ["info", "facebook", "Waiting for 3 seconds until 12:00:02 (429 Too Many Requests)"],
+  ["warning", "facebook", "Failed to find photo download URL for https://www.facebook.com/photo/?fbid=101&set=a.1. Retrying in 5.0 seconds."],
+  ["info", "facebook", "Waiting for 6 seconds until 12:00:05 (429 Too Many Requests)"],
+  ["warning", "facebook", "Failed to find photo download URL for https://www.facebook.com/photo/?fbid=101&set=a.1. Retrying in 10.0 seconds."],
+  ["info", "facebook", "Waiting for 11 seconds until 12:00:10 (429 Too Many Requests)"],
+  ["warning", "facebook", "Failed to find photo download URL for https://www.facebook.com/photo/?fbid=101&set=a.1. Retrying in 20.0 seconds."],
+  ["info", "facebook", "Waiting for 21 seconds until 12:00:20 (429 Too Many Requests)"]
+ ],
+ "messages": [
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
+ ],
+ "order": [6, 6],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookSetExtractor",
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "facebook", "Detected possible jump to the beginning of the set. (101 -> 900)"]
+ ],
+ "messages": [
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "900", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="],
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "900_n", "first_photo_id": "101", "followups_ids": [], "id": "900", "next_photo_id": "", "num": 2, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/900_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/900_n.JPG?a=1&b=%2", "="]
+ ],
+ "order": [2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=900&set=a.1"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookSetExtractor",
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "text\":\"Album \\x One\"", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookSetExtractor",
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": null, "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookSetExtractor",
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "😀 &amp; \"One\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=a.1"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookSetExtractor",
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "101_n", "first_photo_id": "101", "followups_ids": [], "id": "101", "next_photo_id": "", "num": 1, "post_photo": "x", "post_text": "Post Éne 😀\nline", "set_id": "pcb.55", "title": "Album / One", "url": "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/101_n.JPG?a=1&b=%2", "="]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone/posts/a-slug/123"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/media/set/?set=pcb.55"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=101&set=pcb.55"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookSetExtractor",
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
+ "error": ["JSONDecodeError", "Invalid \\escape: line 1 column 7 (char 6)"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone/posts/pfbid0Post"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookSetExtractor",
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_next_video": true, "caption": "A caption 😀 & more\nline", "date": {"$date": "2016-05-01T10:03:33"}, "extension": "jpg", "filename": "105_n", "first_photo_id": "105", "followups_ids": [], "id": "105", "next_photo_id": "", "num": 1, "set_id": "a.1", "title": "Album / One", "url": "https://scontent.example.net/v/105_n.JPG?a=1&b=%2", "user_id": "100", "user_pfbid": "", "username": "Some Éne"}],
+  ["url", "https://scontent.example.net/v/105_n.JPG?a=1&b=%2", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/media/set/?set=a.1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.facebook.com/photo/?fbid=105&set=a.1"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookVideoExtractor",
+ "directory": ["{category}", "{username}", "{subcategory}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "extension": "mp4", "filename": "v1080", "id": "401", "type": "video", "url": "https://video.example.net/v/v1080.mp4?x=1&y=2", "urls": {"1080p": "https://video.example.net/v/v1080.mp4?x=1&y=2", "360p": "https://video.example.net/v/v360.mp4?x=1&y=2", "720p": "https://video.example.net/v/v720.mp4?x=1&y=2", "Source": "https://video.example.net/v/src.mp4?x=1&y=2"}, "user_id": "200", "username": "Other Name"}],
+  ["url", "https://video.example.net/v/v1080.mp4?x=1&y=2", "="],
+  ["url", "https://video.example.net/a.mp4?x=1&y=2", {"date": {"$date": "2016-05-01T10:03:33"}, "extension": "m4a", "filename": "v1080", "id": "401", "type": "audio", "url": "https://video.example.net/a.mp4?x=1&y=2", "user_id": "200", "username": "Other Name"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/reel/401"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "video"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookVideoExtractor",
+ "directory": ["{category}", "{username}", "{subcategory}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "extension": "mp4", "filename": "native", "id": "401", "type": "video", "url": "https://video.example.net/v/native.mp4?a=1&b=2", "urls": {}, "user_id": "100", "username": "Some Öne"}],
+  ["url", "https://video.example.net/v/native.mp4?a=1&b=2", "="],
+  ["url", "https://video.example.net/a.mp4?x=1&y=2", {"date": {"$date": "2016-05-01T10:03:33"}, "id": "401", "type": "audio", "url": "https://video.example.net/a.mp4?x=1&y=2", "user_id": "100", "username": "Some Öne"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/reel/401"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "video"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookVideoExtractor",
+ "directory": ["{category}", "{username}", "{subcategory}"],
+ "error": ["JSONDecodeError", "Invalid \\escape: line 1 column 48 (char 47)"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/reel/401"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "video"
+},
+{
+ "archive": "{id}.{extension}",
+ "basecategory": "",
+ "category": "facebook",
+ "class": "FacebookAvatarExtractor",
+ "directory": ["{category}", "{username}", "{title[:220]}{set_id:? (/)/}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/png,image/svg+xml,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "referer": "https://www.facebook.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.facebook.com/someone/photos_by"}
+ ],
+ "root": "https://www.facebook.com",
+ "status": 0,
+ "subcategory": "avatar"
 }]

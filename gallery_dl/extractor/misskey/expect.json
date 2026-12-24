@@ -585,4 +585,172 @@
  "root": "https://example.org",
  "status": 0,
  "subcategory": "note"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyUserExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://misskey.io/users/9xyz/info", {"_extractor": "MisskeyInfoExtractor"}],
+  ["queue", "https://misskey.io/users/9xyz/avatar", {"_extractor": "MisskeyAvatarExtractor"}],
+  ["queue", "https://misskey.io/users/9xyz/banner", {"_extractor": "MisskeyBackgroundExtractor"}],
+  ["queue", "https://misskey.io/users/9xyz/notes", {"_extractor": "MisskeyNotesExtractor"}]
+ ],
+ "order": [0, 0, 0, 0],
+ "requests": [],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNotesExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "n6", "instance": "misskey.io", "instance_remote": null, "user": {"host": null, "id": "9xyz", "username": "someone"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "{\"userId\":\"9xyz\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "66", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
+  {"body": "{\"userId\":\"9xyz\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"n6\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "81", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "notes"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyInfoExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"avatarUrl": "https://media.example.org/io/abc.png", "bannerUrl": "https://media.example.org/io/def.png", "host": null, "id": "9xyz", "username": "someone"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "{\"userId\":\"9xyz\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "17", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "info"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyAvatarExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createdAt": "", "date": {"$date": null}, "id": "avatar", "instance": "misskey.io", "instance_remote": null, "user": {"avatarUrl": "https://media.example.org/io/abc.png", "bannerUrl": "https://media.example.org/io/def.png", "host": null, "id": "9xyz", "username": "someone"}}],
+  ["url", "https://media.example.org/io/abc.png", {"count": 1, "createdAt": "", "date": {"$date": null}, "extension": "png", "file": {"createdAt": "", "date": {"$date": null}, "id": "abc", "url": "https://media.example.org/io/abc.png"}, "filename": "abc", "id": "avatar", "instance": "misskey.io", "instance_remote": null, "num": 1, "user": {"avatarUrl": "https://media.example.org/io/abc.png", "bannerUrl": "https://media.example.org/io/def.png", "host": null, "id": "9xyz", "username": "someone"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "{\"userId\":\"9xyz\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "17", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "avatar"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyBackgroundExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createdAt": "", "date": {"$date": null}, "id": "background", "instance": "misskey.io", "instance_remote": null, "user": {"avatarUrl": "https://media.example.org/io/abc.png", "bannerUrl": "https://media.example.org/io/def.png", "host": null, "id": "9xyz", "username": "someone"}}],
+  ["url", "https://media.example.org/io/def.png", {"count": 1, "createdAt": "", "date": {"$date": null}, "extension": "png", "file": {"createdAt": "", "date": {"$date": null}, "id": "def", "url": "https://media.example.org/io/def.png"}, "filename": "def", "id": "background", "instance": "misskey.io", "instance_remote": null, "num": 1, "user": {"avatarUrl": "https://media.example.org/io/abc.png", "bannerUrl": "https://media.example.org/io/def.png", "host": null, "id": "9xyz", "username": "someone"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "{\"userId\":\"9xyz\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "17", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "background"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyFollowingExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://misskey.io/@one@example.org", {"_extractor": "MisskeyUserExtractor", "host": "example.org", "id": "u1", "username": "one"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "{\"userId\":\"9xyz\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "66", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/following"},
+  {"body": "{\"userId\":\"9xyz\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"a\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "80", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/following"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "E/{filename}",
+ "basecategory": "misskey",
+ "category": "sushi.ski",
+ "class": "MisskeyEmojiExtractor",
+ "directory": ["misskey", "{instance}", "Emoji", "{emoji_category|''}"],
+ "filename": "{name|filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"aliases": ["a", ""], "count": 3, "emoji_category": "Faces/One", "instance": "sushi.ski", "name": "smile", "num": 1, "url": "https://media.example.org/emoji/smile%201.PNG"}],
+  ["url", "https://media.example.org/emoji/smile%201.PNG", {"aliases": ["a", ""], "count": 3, "emoji_category": "Faces/One", "extension": "png", "filename": "smile 1", "instance": "sushi.ski", "name": "smile", "num": 1, "url": "https://media.example.org/emoji/smile%201.PNG"}],
+  ["directory", {"aliases": [], "count": 3, "emoji_category": null, "instance": "sushi.ski", "name": "none", "num": 2, "url": "https://media.example.org/emoji/none.webp?x=1"}],
+  ["url", "https://media.example.org/emoji/none.webp?x=1", {"aliases": [], "count": 3, "emoji_category": null, "extension": "webp", "filename": "none", "instance": "sushi.ski", "name": "none", "num": 2, "url": "https://media.example.org/emoji/none.webp?x=1"}],
+  ["directory", {"aliases": [], "count": 3, "emoji_category": null, "instance": "sushi.ski", "name": "other", "num": 3, "url": "https://media.example.org/files/noext"}],
+  ["url", "https://media.example.org/files/noext", {"aliases": [], "count": 3, "emoji_category": null, "extension": "", "filename": "noext", "instance": "sushi.ski", "name": "other", "num": 3, "url": "https://media.example.org/files/noext"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://sushi.ski", "referer": "https://sushi.ski/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sushi.ski/api/emojis"}
+ ],
+ "root": "https://sushi.ski",
+ "status": 0,
+ "subcategory": "emoji"
+},
+{
+ "archive": "E/{filename}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyEmojiExtractor",
+ "directory": ["misskey", "{instance}", "Emoji", "{emoji_category|''}"],
+ "filename": "{name|filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://misskey.io/api/emojis"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "emoji"
 }]

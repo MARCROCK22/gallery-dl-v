@@ -7,7 +7,6 @@
 // Extractors for https://www.deviantart.com/
 module deviantart
 
-import encoding.base64
 import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor { Class, RequestArgs, Site }
@@ -402,10 +401,45 @@ fn (mut x Deviantart) login_impl(username string, password util.Secret) !Value {
 	mut url := 'https://www.deviantart.com/users/login'
 	page := x.request(url)!.text()
 
+	// username
+	mut data := x.hidden_inputs(page)
+	data.set('username', username)
+	data.set('password', '')
+	data.set('remember', 'on')
+
+	x.sleep(2.0, 'login (username)')
+	url = 'https://www.deviantart.com/_sisu/do/step2'
+	mut response := x.request(url, method: 'POST', data: data)!
+	if response.url.contains('st_err=user') {
+		return exception.authorization()
+	}
+
+	// password
+	data = x.hidden_inputs(response.text())
+	data.set('username', '')
+	data.set('password', password.str())
+	data.set('remember', 'on')
+
+	x.sleep(2.0, 'login (password)')
+	url = 'https://www.deviantart.com/_sisu/do/signin'
+	response = x.request(url, method: 'POST', data: data)!
+
+	if response.history.len == 0 {
+		if response.content()!.bytestr().contains('<title>Access to this page has been deni') {
+			return exception.authorization('CAPTCHA required')
+		}
+		return exception.authentication()
+	}
+
+	return extractor.cookie_dict(x.cookies)
+}
+
+// hidden_inputs are the names and values of the hidden fields of a form.
+fn (mut x Deviantart) hidden_inputs(html string) Value {
 	data := value.new_dict()
-	for item in text.extract_iter(page, '<input type="hidden" name="', '"/>') {
+	for item in text.extract_iter(html, '<input type="hidden" name="', '"/>') {
 		name, _, val := text.partition(item, '" value="')
-		data.set(name, val)
+		data.set(name, text.unescape(val))
 	}
 
 	challenge := data.get('challenge')
@@ -413,20 +447,7 @@ fn (mut x Deviantart) login_impl(username string, password util.Secret) !Value {
 		x.log.warning('Login requires solving a CAPTCHA')
 		x.log.debug(challenge.str())
 	}
-
-	data.set('username', username)
-	data.set('password', password.str())
-	data.set('remember', 'on')
-
-	x.sleep(2.0, 'login')
-	url = 'https://www.deviantart.com/_sisu/do/signin'
-	response := x.request(url, method: 'POST', data: data)!
-
-	if response.history.len == 0 {
-		return exception.authentication()
-	}
-
-	return extractor.cookie_dict(x.cookies)
+	return data
 }
 
 // deviation_items is DeviantartExtractor.items().
@@ -487,7 +508,7 @@ fn deviation_item(mut s DeviationSite, deviation Value) ! {
 		content := x.extract_content(deviation)!
 		x.commit(deviation, content)!
 	} else if x.original && deviation.at('is_downloadable')!.truthy() {
-		content := x.api.deviation_download(deviation.at('deviationid')!.str(), none)!
+		content := x.api.deviation_download(deviation, none)!
 		deviation.set('is_original', true)
 		x.commit(deviation, content)!
 	}
@@ -614,7 +635,7 @@ fn (mut x Deviantart) prepare(deviation Value) ! {
 	sub := re.re(r'\W')
 	title := text.lower(deviation.at('title')!.as_str('lower')!)
 	author := text.lower(deviation.at('author', 'username')!.as_str('lower')!)
-	deviation.set('filename', sub.sub('_', title) + '_by_' + sub.sub('_', author) + '-d' +
+	deviation.set('filename', sub.sub('_', title) + '_by_' + sub.sub('_', author) + '_d' +
 		deviation.at('index_base36')!.str())
 }
 
@@ -748,11 +769,23 @@ fn (mut x Deviantart) extract_journal(deviation Value) !Value {
 			})
 		}
 
+		viewer := ' data-editor-viewer="1"'
+		if pos := page.index(viewer) {
+			if value.slice(page[pos + viewer.len..], 1).contains(viewer) {
+				content := text.rextr(page, '>', '</div></div></div><div class="', pos: pos)
+				if content != '' {
+					return value.dict({
+						'html': v(content)
+					})
+				}
+			}
+		}
+
 		x.log.debug('${deviation.at('index')!}: Failed to extract journal HTML from webpage. Falling back to __INITIAL_STATE__ markup.')
 
 		// parse __INITIAL_STATE__ as fallback
 		initial_state := util.json_loads(text.extr(page, 'window.__INITIAL_STATE__ = JSON.parse("',
-			'");').replace('\\\\', '\\').replace("\\'", "'").replace('\\"', '"'))!
+			'");\n').replace('\\\\', '\\').replace("\\'", "'").replace('\\"', '"'))!
 		deviations := initial_state.at('@@entities', 'deviation')!.values()
 		if deviations.len == 0 {
 			return value.new_error('KeyError', "'popitem(): dictionary is empty'")
@@ -841,7 +874,7 @@ fn (mut x Deviantart) extract_content(deviation Value) !Value {
 
 fn (mut x Deviantart) find_folder(folders Value, name string, uuid string) !Value {
 	if uuid != '' && uuid.runes().all(unicodedata.is_decimal(it)) {
-		pattern := re.compile('(?i)' + name.replace('-', '[^a-z0-9]+') + '$') or {
+		pattern := re.compile('(?i)' + re.escape(name).replace(r'\-', '[^a-z0-9]+') + '$') or {
 			return value.new_error('error', err.msg())
 		}
 		for folder in folders.arr() {
@@ -888,13 +921,13 @@ fn (mut x Deviantart) update_content_default(deviation Value, content Value) ! {
 		public = false
 	}
 
-	data := x.api.deviation_download(deviation.at('deviationid')!.str(), public)!
+	data := x.api.deviation_download(deviation, public)!
 	content.update(data)
 	deviation.set('is_original', true)
 }
 
 fn (mut x Deviantart) update_content_image(deviation Value, content Value) ! {
-	data := x.api.deviation_download(deviation.at('deviationid')!.str(), none)!
+	data := x.api.deviation_download(deviation, none)!
 	url := data.at('src')!.as_str('partition')!.all_before('?')
 	mtype := mimetypes.guess_type(url) or { '' }
 	if mtype.starts_with('image/') {
@@ -924,7 +957,7 @@ fn (mut x Deviantart) update_token(deviation Value, content Value) ! {
 
 	deviation.set('_fallback', [src])
 	deviation.set('is_original', true)
-	pl := base64.encode_str(payload).trim_right('=')
+	pl := util.b64encode(payload.bytes())
 	// base64 of 'header' is precomputed as 'eyJ0eX...'
 	content.set('src', '${url}?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0.${pl}.')
 }
@@ -1147,8 +1180,8 @@ fn (mut x DeviantartAvatar) deviations(emit Emit) ! {
 		if format != '' {
 			format = '-' + format
 		}
-		first := v(name).idx(0)!
-		second := v(name).idx(1)!
+		first := v(name).idx(0)!.s.replace('-', '_')
+		second := v(name).idx(1)!.s.replace('-', '_')
 		url := 'https://a.deviantart.net/avatars${format}/${first}/${second}/${name}.${ext}?${index}'
 		results << make_avatar(url, user, index, format)
 	}
@@ -1201,7 +1234,7 @@ mut:
 fn (mut x DeviantartFolder) setup() ! {
 	x.Deviantart.setup()!
 	x.folder_id = x.group(2)
-	x.folder_name = x.group(3)
+	x.folder_name = text.unquote(x.group(3))
 }
 
 fn (mut x DeviantartFolder) items() ! {
@@ -1355,7 +1388,7 @@ mut:
 fn (mut x DeviantartCollection) setup() ! {
 	x.Deviantart.setup()!
 	x.collection_id = x.group(2)
-	x.collection_name = x.group(3)
+	x.collection_name = text.unquote(x.group(3))
 }
 
 fn (mut x DeviantartCollection) items() ! {
@@ -1537,8 +1570,10 @@ fn (mut x DeviantartDeviation) deviations(emit Emit) ! {
 		x.group(3)
 	} else if x.group(4) != '' {
 		x.group(4)
+	} else if x.group(5).starts_with('d') {
+		util.b36decode(x.group(5)[1..])!.str()
 	} else {
-		util.b36decode(x.group(5))!.str()
+		x.group(5)
 	}
 
 	mut url := '${x.root}/view/${deviation_id}/'
@@ -1547,6 +1582,7 @@ fn (mut x DeviantartDeviation) deviations(emit Emit) ! {
 		url = '${x.root}/${x.user}/${type_}/${deviation_id}'
 	}
 
+	x.login()!
 	page := x.limited_request(url, notfound: x.cls.subcategory)!.text()
 	uuid := text.extr(page, '"deviationUuid\\":\\"', '\\')
 	if uuid == '' {
@@ -1569,17 +1605,64 @@ fn (mut x DeviantartDeviation) deviations(emit Emit) ! {
 	x.archive_fmt = 'g_{_username}_{index}{index_file:?_//}.{extension}'
 
 	posts := util.json_loads(unescape_json(additional_media) + '}]')!
-	deviation.set('count', 1 + posts.len())
+	deviation.set('count', 1)
+	mut medias := value.new_dict()
+	mut original := value.none_
+	if posts.truthy() {
+		for post in posts.iter()! {
+			if get(post, 'type')! == v('video') {
+				mut eclipse_api := new_eclipse_api(mut x.deviantart())
+				medias = eclipse_api.deviation_media(deviation_id)!
+				break
+			}
+		}
+		deviation.set('count', 1 + posts.len())
+		original = deviation.copy()
+		original.delete('content')
+		original.delete('videos')
+		original.delete('flash')
+	}
 	emit(deviation)!
 
-	for post in posts.iter()! {
-		uri, _ := eclipse_media(post.at('media')!, 'fullview')!
-		deviation.at('content')!.set('src', uri)
-		deviation.set('num', deviation.at('num')!.int() + 1)
-		deviation.set('index_file', post.at('fileId')!)
-		// Download only works on purchased materials - no way to check
-		deviation.set('is_downloadable', false)
-		emit(deviation)!
+	for i, post in posts.iter()! {
+		file_id := post.at('fileId')!
+		dev := original.copy()
+		dev.set('num', i + 2)
+		dev.set('index_file', file_id)
+		dev.set('is_downloadable', false)
+
+		// the keys of `medias` are str
+		mut media := if file_id.is_str() { get(medias, file_id.s)! } else { value.none_ }
+		if !media.truthy() {
+			media = post.at('media')!
+		}
+		mut videos := []Value{}
+		types := get(media, 'types')!
+		if types.truthy() {
+			for fmt in types.iter()! {
+				if get(fmt, 't')! != v('video') {
+					continue
+				}
+				videos << value.dict({
+					'src':      fmt.at('b')!
+					'quality':  fmt.get('q').or_(v('${fmt.get_or('h', 0)}p'))
+					'duration': fmt.get('d')
+					'filesize': fmt.get('f')
+				})
+			}
+		}
+		if videos.len > 0 {
+			dev.set('videos', videos)
+		} else {
+			uri, _ := eclipse_media(post.at('media')!, 'fullview')!
+			dev.set('content', value.dict({
+				'src': v(uri)
+			}))
+			if post.get('type') == v('video') {
+				x.log.warning('${deviation_id}: Unable to extract video URL of file ${post.get('filename').or_(file_id)}; falling back to preview image. Provide login credentials or session cookies to be able to access it.')
+			}
+		}
+		emit(dev)!
 	}
 }
 

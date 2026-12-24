@@ -1,0 +1,70 @@
+{
+ "files": ["booru.py"],
+ "responses": [],
+ "cases": [
+  {"url": "https://anime-pictures.net/posts/334?by_tag=1&lang=en",
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/posts/334", "json": {"post": {"id": 334, "md5": "0000000000000000000000000000014e", "ext": ".jpg", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "334-10x20-x.jpg", "spoiler": false}, "tags": [{"relation": {"removetime": null}, "tag": {"id": 1, "tag": "a b", "type": 1}}, {"relation": {"removetime": null}, "tag": {"id": 1, "tag": "x", "type": 5}}, {"relation": {"removetime": null}, "tag": {"id": 1, "tag": "c", "type": 1}}, {"relation": {"removetime": null}, "tag": {"id": 1, "tag": "hat", "type": 7}}], "favorites_users": [], "user": {"id": 1}}}
+   ]},
+  {"url": "https://www.anime-pictures.net/posts/335", "options": {"tags": true},
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/posts/335", "json": {"post": {"id": 335, "md5": "0000000000000000000000000000014f", "ext": ".png", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "335-10x20-x.jpg"}, "tags": [{"relation": {"removetime": null}, "tag": {"id": 1, "tag": "a b", "type": 1}}, {"relation": {"removetime": null}, "tag": {"id": 1, "tag": "x", "type": 5}}, {"relation": {"removetime": null}, "tag": {"id": 1, "tag": "c", "type": 1}}, {"relation": {"removetime": null}, "tag": {"id": 1, "tag": "hat", "type": 7}}], "favorites_users": [], "user": {"id": 1}}}
+   ]},
+  {"url": "https://anime-pictures.net/posts/336", "options": {"tags": true},
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/posts/336", "json": {"post": {"id": 336, "md5": "00000000000000000000000000000150", "ext": ".jpg", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "336-10x20-x.jpg"}, "tags": [{"relation": {"removetime": null}, "tag": {"id": 1, "tag": "a", "type": 1}}, {"relation": {"removetime": null}, "tag": {"id": 1, "tag": "b", "type": 9}}]}}
+   ]},
+  {"url": "https://anime-pictures.net/posts/337",
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/posts/337", "json": {"success": false}}
+   ]},
+  {"url": "https://anime-pictures.net/posts/338",
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/posts/338", "json": {"post": {"id": 338, "md5": null, "ext": ".jpg", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "338-10x20-x.jpg"}}}
+   ]},
+  {"url": "https://anime-pictures.net/posts/339",
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/posts/339", "status": 404, "reason": "Not Found", "json": {}}
+   ]},
+  {"url": "https://anime-pictures.net/posts?search_tag=some+tag",
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/posts?search_tag=some+tag&page=0", "json": {"posts": [{"id": 1, "md5": "00000000000000000000000000000001", "ext": ".jpg", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "1-10x20-x.jpg"}, {"id": 2, "md5": "00000000000000000000000000000002", "ext": ".jpg", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "2-10x20-x.jpg"}], "max_pages": 1}},
+    {"url": "https://api.anime-pictures.net/api/v3/posts?search_tag=some+tag&page=1", "json": {"posts": [{"id": 3, "md5": "00000000000000000000000000000003", "ext": ".jpg", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "3-10x20-x.jpg"}], "max_pages": 1}}
+   ]},
+  {"url": "https://anime-pictures.net/posts?page=2&search_tag=^+^&order_by=date&ldate=0&lang=en",
+   "options": {"tags": true},
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/posts?page=2&search_tag=%5E+%5E&order_by=date&ldate=0&lang=en", "json": {"posts": [{"id": 1, "md5": "00000000000000000000000000000001", "ext": ".jpg", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "1-10x20-x.jpg"}], "max_pages": 2}},
+    {"url": "https://api.anime-pictures.net/api/v3/posts/1", "json": {"post": {"id": 1, "width": 99}, "tags": [{"relation": {"removetime": null}, "tag": {"id": 1, "tag": "a b", "type": 1}}, {"relation": {"removetime": null}, "tag": {"id": 1, "tag": "x", "type": 5}}, {"relation": {"removetime": null}, "tag": {"id": 1, "tag": "c", "type": 1}}, {"relation": {"removetime": null}, "tag": {"id": 1, "tag": "hat", "type": 7}}], "favorites_users": [], "user": {"id": 1}}}
+   ]},
+  {"url": "https://anime-pictures.net/posts?lang=en",
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/posts?lang=en&page=0", "json": {"posts": [], "max_pages": 0}}
+   ]},
+  {"url": "https://anime-pictures.net/posts?lang=ru",
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/posts?lang=ru&page=0", "json": {"posts": [{"id": 1, "md5": "00000000000000000000000000000001", "ext": ".jpg", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "1-10x20-x.jpg"}], "max_pages": null}}
+   ]},
+  {"url": "https://anime-pictures.net/posts?favorite_by=1&favorite_folder=default&lang=en",
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/posts?favorite_by=1&favorite_folder=default&lang=en&page=0", "json": {"posts": [{"id": 5, "md5": "00000000000000000000000000000005", "ext": ".gif", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "5-10x20-x.jpg"}], "max_pages": 0}}
+   ]},
+  {"url": "https://anime-pictures.net/posts?favorite_by=2",
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/posts?favorite_by=2&page=0", "json": {"posts": [{"id": 5, "md5": "00000000000000000000000000000005", "ext": ".jpg", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "5-10x20-x.jpg"}], "max_pages": 0}}
+   ]},
+  {"url": "https://anime-pictures.net/stars",
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/scores?offset=0&limit=50", "json": {"scores": [{"score": {"id": 1, "post": 1, "score": 5, "addtime": "2026-01-02T03:04:05"}, "user": {"id": 7}, "post": {"id": 1, "md5": "00000000000000000000000000000001", "ext": ".jpg", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "1-10x20-x.jpg"}}, {"score": {"id": 2, "post": 2, "score": 5, "addtime": "2026-01-02T03:04:05"}, "user": {"id": 7}, "post": {"id": 2, "md5": "00000000000000000000000000000002", "ext": ".jpg", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "2-10x20-x.jpg"}}], "limit": 2}},
+    {"url": "https://api.anime-pictures.net/api/v3/scores?offset=2&limit=50", "json": {"scores": [{"score": {"id": 3, "post": 3, "score": 5, "addtime": "2026-01-02T03:04:05"}, "user": {"id": 7}, "post": {"id": 3, "md5": "00000000000000000000000000000003", "ext": ".jpg", "datetime": "2009-10-11T04:28:04.090651", "width": 10, "height": 20, "file_url": "3-10x20-x.jpg"}}], "limit": 2}}
+   ]},
+  {"url": "https://anime-pictures.net/stars?page=2&lang=en",
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/scores?lang=en&offset=100&limit=50", "json": {"scores": [], "limit": 50}}
+   ]},
+  {"url": "https://anime-pictures.net/stars?offset=30&limit=10",
+   "responses": [
+    {"url": "https://api.anime-pictures.net/api/v3/scores?offset=30&limit=10", "json": {"scores": [{"score": {}}], "limit": 10}}
+   ]}
+ ]
+}

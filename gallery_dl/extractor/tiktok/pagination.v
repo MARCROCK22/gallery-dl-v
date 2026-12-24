@@ -6,6 +6,7 @@
 module tiktok
 
 import gallery_dl.dt
+import gallery_dl.exception
 import gallery_dl.expr
 import gallery_dl.random
 import gallery_dl.text
@@ -23,7 +24,6 @@ mut:
 }
 
 struct TiktokTimeCursor {
-	name string
 	// If we expect the cursor to go up or down as we go to the next page.
 	// True for down, false for up.
 	reverse      bool
@@ -51,8 +51,7 @@ fn (mut c TiktokTimeCursor) next_page(data Value, _ Value) !bool {
 			new_cursor = c.fallback_cursor(data)
 		}
 	} else if no_cursor {
-		// upstream wants to raise an ExtractionError: 'Could not extract next cursor'
-		return no_exc(c.name)
+		return exception.extraction('Could not extract next cursor')
 	}
 	c.cursor = new_cursor
 	return !data.get(c.has_more_key).truthy()
@@ -75,27 +74,18 @@ fn last_create_time(data Value) !i64 {
 	return data.at('itemList')!.idx(-1)!.at('createTime')!.to_int()!.int()
 }
 
-// no_exc is the error of `self.exc` in classes that are no extractors: only those have it.
-fn no_exc(name string) IError {
-	return value.new_error('AttributeError', "'${name}' object has no attribute 'exc'")
-}
-
 fn new_forward_time_cursor() PaginationCursor {
-	return &TiktokTimeCursor{
-		name: 'TiktokForwardTimeCursor'
-	}
+	return &TiktokTimeCursor{}
 }
 
 fn new_backward_time_cursor() PaginationCursor {
 	return &TiktokTimeCursor{
-		name:    'TiktokBackwardTimeCursor'
 		reverse: true
 	}
 }
 
 fn new_popular_time_cursor() PaginationCursor {
 	return &TiktokTimeCursor{
-		name:    'TiktokPopularTimeCursor'
 		reverse: true
 		popular: true
 	}
@@ -103,7 +93,6 @@ fn new_popular_time_cursor() PaginationCursor {
 
 fn new_story_time_cursor() PaginationCursor {
 	return &TiktokTimeCursor{
-		name:         'TiktokStoryTimeCursor'
 		has_more_key: 'HasMoreAfter'
 		cursor_key:   'MaxCursor'
 	}
@@ -194,16 +183,14 @@ mut:
 }
 
 struct TiktokPaginationRequest {
-	name     string // of the class
 	endpoint string
 mut:
 	device_id string
 	items     Value
 }
 
-fn new_pagination_request(name string, endpoint string) TiktokPaginationRequest {
+fn new_pagination_request(endpoint string) TiktokPaginationRequest {
 	return TiktokPaginationRequest{
-		name:      name
 		endpoint:  endpoint
 		device_id: new_device_id()
 		items:     new_dict()
@@ -272,8 +259,7 @@ fn execute_page(mut r PaginationRequest, mut x Tiktok, url string, cursor_ ?Pagi
 		// This request has no cursor: return immediately.
 		return true
 	}
-	final_page_reached := cursor.next_page(data, final_parameters)!
-	return r.exit_early(mut x, url) || final_page_reached
+	return r.exit_early(mut x, url) || cursor.next_page(data, final_parameters)!
 }
 
 fn check(condition bool) ! {
@@ -302,7 +288,7 @@ fn (mut r TiktokPaginationRequest) request_data(mut x Tiktok, cursor ?Pagination
 	mut retries := 0
 	for {
 		url, final_parameters := r.build_api_request_url(cursor, query_parameters)
-		mut response := x.request(url)!
+		mut response := x.request(url, headers: generate_headers())!
 		data := util.json_loads(response.text()) or {
 			if retries == 1 {
 				return err
@@ -366,8 +352,7 @@ fn (mut r TiktokPaginationRequest) detect_duplicate_pages(mut x Tiktok, url stri
 		// a bad device ID. Generate a new one and try again.
 		r.device_id = new_device_id()
 		x.log.warning('${url}: TikTok API keeps sending the same page. Taking measures to avoid an infinite loop')
-		// upstream wants to raise an ExtractionError: 'TikTok API keeps sending the same page'
-		return no_exc(r.name)
+		return exception.extraction('TikTok API keeps sending the same page')
 	}
 }
 
@@ -379,9 +364,9 @@ mut:
 	exit_early_due_to_no_items bool
 }
 
-fn new_item_list_request(name string, endpoint string, type_of_items string, range_predicate []util.Range) TiktokItemListRequest {
+fn new_item_list_request(endpoint string, type_of_items string, range_predicate []util.Range) TiktokItemListRequest {
 	return TiktokItemListRequest{
-		TiktokPaginationRequest: new_pagination_request(name, endpoint)
+		TiktokPaginationRequest: new_pagination_request(endpoint)
 		type_of_items:           type_of_items
 		range_predicate:         range_predicate
 	}
@@ -389,13 +374,14 @@ fn new_item_list_request(name string, endpoint string, type_of_items string, ran
 
 fn (mut r TiktokItemListRequest) extract_items(data Value) !Value {
 	items := new_dict()
-	if !expr.contains(data, v('itemList'))! {
-		if !get(data, 'hasMorePrevious', get(data, 'hasMore')!)!.truthy() {
+	list := get(data, 'itemList')!
+	if !list.truthy() {
+		if !r.items.truthy() {
 			r.exit_early_due_to_no_items = true
 		}
 		return items
 	}
-	for item in data.at('itemList')!.iter()! {
+	for item in list.iter()! {
 		items.set_key(item.at('id')!, item)!
 	}
 	return items
@@ -476,8 +462,7 @@ struct TiktokCreatorItemListRequest {
 
 fn new_creator_item_list_request(range_predicate []util.Range) &TiktokCreatorItemListRequest {
 	return &TiktokCreatorItemListRequest{
-		TiktokItemListRequest: new_item_list_request('TiktokCreatorItemListRequest',
-			'creator/item_list', 'posts', range_predicate)
+		TiktokItemListRequest: new_item_list_request('creator/item_list', 'posts', range_predicate)
 	}
 }
 
@@ -510,8 +495,7 @@ struct TiktokPostItemListRequest {
 
 fn new_post_item_list_request(range_predicate []util.Range) &TiktokPostItemListRequest {
 	return &TiktokPostItemListRequest{
-		TiktokItemListRequest: new_item_list_request('TiktokPostItemListRequest', 'post/item_list',
-			'posts', range_predicate)
+		TiktokItemListRequest: new_item_list_request('post/item_list', 'posts', range_predicate)
 	}
 }
 
@@ -551,8 +535,7 @@ struct TiktokFavoriteItemListRequest {
 
 fn new_favorite_item_list_request(range_predicate []util.Range) &TiktokFavoriteItemListRequest {
 	return &TiktokFavoriteItemListRequest{
-		TiktokItemListRequest: new_item_list_request('TiktokFavoriteItemListRequest',
-			'favorite/item_list', 'liked posts', range_predicate)
+		TiktokItemListRequest: new_item_list_request('favorite/item_list', 'liked posts', range_predicate)
 	}
 }
 
@@ -579,8 +562,7 @@ struct TiktokRepostItemListRequest {
 
 fn new_repost_item_list_request(range_predicate []util.Range) &TiktokRepostItemListRequest {
 	return &TiktokRepostItemListRequest{
-		TiktokItemListRequest: new_item_list_request('TiktokRepostItemListRequest',
-			'repost/item_list', 'reposts', range_predicate)
+		TiktokItemListRequest: new_item_list_request('repost/item_list', 'reposts', range_predicate)
 	}
 }
 
@@ -607,8 +589,7 @@ struct TiktokSavedPostItemListRequest {
 
 fn new_saved_post_item_list_request(range_predicate []util.Range) &TiktokSavedPostItemListRequest {
 	return &TiktokSavedPostItemListRequest{
-		TiktokItemListRequest: new_item_list_request('TiktokSavedPostItemListRequest',
-			'user/collect/item_list', 'saved posts', range_predicate)
+		TiktokItemListRequest: new_item_list_request('user/collect/item_list', 'saved posts', range_predicate)
 	}
 }
 
@@ -631,8 +612,7 @@ struct TiktokStoryItemListRequest {
 
 fn new_story_item_list_request() &TiktokStoryItemListRequest {
 	return &TiktokStoryItemListRequest{
-		TiktokItemListRequest: new_item_list_request('TiktokStoryItemListRequest',
-			'story/item_list', 'stories', [])
+		TiktokItemListRequest: new_item_list_request('story/item_list', 'stories', [])
 	}
 }
 
@@ -653,8 +633,7 @@ struct TiktokStoryBatchItemListRequest {
 
 fn new_story_batch_item_list_request() &TiktokStoryBatchItemListRequest {
 	return &TiktokStoryBatchItemListRequest{
-		TiktokItemListRequest: new_item_list_request('TiktokStoryBatchItemListRequest',
-			'story/batch/item_list', 'stories', [])
+		TiktokItemListRequest: new_item_list_request('story/batch/item_list', 'stories', [])
 	}
 }
 
@@ -686,6 +665,9 @@ fn (mut r TiktokStoryBatchItemListRequest) extract_items(data Value) !Value {
 	for user_stories in lists.arr() {
 		items.update(r.TiktokItemListRequest.extract_items(user_stories)!)
 	}
+	if items.truthy() {
+		r.exit_early_due_to_no_items = false
+	}
 	return items
 }
 
@@ -697,8 +679,7 @@ mut:
 
 fn new_story_user_list_request() &TiktokStoryUserListRequest {
 	return &TiktokStoryUserListRequest{
-		TiktokPaginationRequest: new_pagination_request('TiktokStoryUserListRequest',
-			'story/user_list')
+		TiktokPaginationRequest: new_pagination_request('story/user_list')
 	}
 }
 

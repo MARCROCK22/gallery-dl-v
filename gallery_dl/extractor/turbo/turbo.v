@@ -61,13 +61,13 @@ fn (mut x TurboAlbum) fetch_album(album_id string) !(Files, Value) {
 	mut extr := text.extract_from(x.request(url)!.text())
 	title := extr.get('<h1 ', '<')
 	descr := extr.get('<p ', '<')
-	tbody := extr.get('id="fileTbody"', '</tbody>')
+	tbody := extr.get('const FILES = [', '\n  ];')
 	headers := v({
 		'Referer': url
 	})
 
 	mut size := i64(0)
-	for bytes in text.extract_iter(tbody, 'data-size="', '"') {
+	for bytes in text.extract_iter(tbody, ', size:', ',') {
 		size += text.parse_int(bytes)
 	}
 	return x.extract_files(tbody, headers), value.dict({
@@ -75,20 +75,20 @@ fn (mut x TurboAlbum) fetch_album(album_id string) !(Files, Value) {
 		'album_name':    v(text.unescape(title.all_after('>')))
 		'description':   v(text.unescape(descr.all_after('>')))
 		'album_size':    v(size)
-		'count':         v(tbody.count('data-id='))
+		'count':         v(tbody.count(', size:'))
 		'_http_headers': headers
 	})
 }
 
 fn (mut x TurboAlbum) extract_files(body string, headers Value) Files {
 	return fn [mut x, body, headers] (emit Emit) ! {
-		for file in text.extract_iter(body, '<tr', '</tr>') {
-			data_id := text.extr(file, 'data-id="', '"')
+		for file in text.extract_iter(body, ' {', '},\n') {
+			data_id := text.extr(file, 'id:"', '"')
 			data := x.sign(data_id, headers)!
 			emit(nameext(data, value.dict({
 				'id':            v(data_id)
 				'file':          data.get('url')
-				'size':          v(text.parse_int(text.extr(file, 'data-size="', '"')))
+				'size':          v(text.parse_int(text.extr(file, ', size:', ',')))
 				'_http_headers': headers
 			}))!)!
 		}
@@ -137,8 +137,8 @@ fn (mut x TurboMedia) extract_file(data_id string) !Value {
 	})
 	page := x.request(url)!.text()
 	size := text.extr(page, 'id="fileSizeBytes">', '<')
-	// upstream searches from the last character on without a "File ID:"
-	date, _ := text.extract(page, '<span>', '<', page.index('File ID:') or { page.len - 1 })
+	// upstream searches from the last character on without a ">ID:"
+	date, _ := text.extract(page, '<span>', '<', page.index('>ID:') or { page.len - 1 })
 
 	data := x.sign(data_id, headers)!
 	return nameext(data, value.dict({

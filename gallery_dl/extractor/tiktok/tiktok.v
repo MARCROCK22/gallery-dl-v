@@ -6,9 +6,7 @@
 module tiktok
 
 import crypto.sha256
-import encoding.base64
 import math
-import gallery_dl.aes
 import gallery_dl.config
 import gallery_dl.dt
 import gallery_dl.exception
@@ -16,6 +14,7 @@ import gallery_dl.expr
 import gallery_dl.extractor { Class, Site }
 import gallery_dl.http
 import gallery_dl.python
+import gallery_dl.random
 import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.util
@@ -387,7 +386,7 @@ fn (mut x Tiktok) extract_rehydration_data(url string, a RehydrationArgs) !Value
 	mut tries := i64(0)
 	mut challenge_attempt := false
 	for {
-		mut response := x.request(url)!
+		mut response := x.request(url, headers: generate_headers())!
 		if response.history.len > 0 && response.url.contains('/login') {
 			return exception.authorization("HTTP redirect to login page ('${response.url.all_before('?')}')")
 		}
@@ -489,12 +488,12 @@ fn (mut x Tiktok) ensure_rehydration_data_app_context_cache_is_populated() ! {
 
 fn (mut x Tiktok) solve_challenge(html string) ! {
 	cs := text.extr(text.extr(html, 'id="cs"', '>'), 'class="', '"')
-	c := util.json_loads(text.decode_utf8(aes.a2b_base64(cs + '==')!)!)!
+	c := util.json_loads(util.b64decode(cs)!)!
 
 	// find index of expected digest
-	expected := aes.a2b_base64(c.at('v', 'c')!.to_str()! + '==')!
+	expected := util.b64rdecode(c.at('v', 'c')!.to_str()! + '==')!
 	mut base := sha256.new()
-	base.write(aes.a2b_base64(c.at('v', 'a')!.to_str()! + '==')!)!
+	base.write(util.b64rdecode(c.at('v', 'a')!.to_str()! + '==')!)!
 	mut test := sha256.new()
 	mut digest := []u8{len: sha256.size}
 	mut idx := 0
@@ -519,8 +518,8 @@ fn (mut x Tiktok) solve_challenge(html string) ! {
 	// set cookie values
 	domain := x.cookies_domain
 	expires := i64(dt.time()) + 5
-	c.set('d', base64.encode_str(idx.str()))
-	x.cookies.set_cookie(http.new_cookie(wci, base64.encode_str(util.json_dumps(c)),
+	c.set('d', util.b64rencode(idx.str().bytes()))
+	x.cookies.set_cookie(http.new_cookie(wci, util.b64rencode(util.json_dumps(c).bytes()),
 		domain:  domain
 		expires: expires
 	))
@@ -600,6 +599,9 @@ fn extract_video_urls(video Value) ![]Value {
 		}
 		mut bitrate_urls := map[i64][]Value{}
 		for video_info in bitrate_info.arr() {
+			if text.lower(get(video_info, 'Format', v(''))!.as_str('lower')!) == 'dash' {
+				continue
+			}
 			play_addr := video_info.at('PlayAddr')!
 			width := text.parse_int(get(play_addr, 'Width')!)
 			height := text.parse_int(play_addr.get('Height'))
@@ -1212,4 +1214,24 @@ fn (mut x TiktokFollowing) is_current_user(user_id Value) !bool {
 		return false
 	}
 	return context.at('user', 'uid')! == user_id
+}
+
+// generate_headers randomizes the fingerprint of the HTTP headers in an attempt to avoid being blocked
+// with HTTP Error 403.
+fn generate_headers() map[string]string {
+	mut headers := map[string]string{}
+	for _ in 0 .. random.randint(3, 8) {
+		name := randletters(8, 24)
+		headers[name] = randletters(16, 32)
+	}
+	return headers
+}
+
+fn randletters(min i64, max i64) string {
+	letters := 'bcdfghjklmnpqrstvwxz'
+	mut s := ''
+	for _ in 0 .. random.randint(min, max) {
+		s += random.choice(letters.split(''))
+	}
+	return s
 }

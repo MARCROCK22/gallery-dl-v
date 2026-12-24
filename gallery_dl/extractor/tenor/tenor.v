@@ -161,13 +161,9 @@ fn (mut x Tenor) search_results(query string, emit Emit) ! {
 		'pos':           value.none_
 		'component':     v('web_desktop')
 	})
-	headers := {
-		'Referer': x.root + '/'
-		'Origin':  x.root
-	}
 
 	for {
-		data := x.request_json(url, params: params, headers: headers)!
+		data := x.request_json(url, params: params)!
 
 		for gif in data.at('results')!.iter()! {
 			emit(gif)!

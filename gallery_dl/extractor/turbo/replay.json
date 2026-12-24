@@ -3,10 +3,15 @@
  "cases": [
   {"url": "https://turbo.cr/a/AbC",
    "responses": [
-    {"url": "https://turbo.cr/a/AbC", "text": "<h1 class=\"x\">An &amp; album</h1><p class=\"y\">Some &lt;words&gt;</p><table><tbody id=\"fileTbody\"><tr data-id=\"one\" data-size=\"100\"><td>x</td></tr><tr data-id=\"two\" data-size=\"x\"><td>x</td></tr><tr data-id=\"three\" data-size=\"23\"><td>x</td></tr></tbody></table>"},
+    {"url": "https://turbo.cr/a/AbC", "text": "<h1 class=\"x\">An &amp; album</h1><p class=\"y\">Some &lt;words&gt;</p><script>\n  const FILES = [\n    {id:\"one\", name:\"A {name}\", size:100, date:\"x\"},\n    {id:\"two\", size:x, date:\"y\"},\n    {id:\"three\", size:23, date:\"z\"},\n\n  ];\n</script>"},
     {"url": "https://turbo.cr/api/sign?v=one", "json": {"url": "https://dl.example.org/one.mp4?a=b", "original_filename": "A-name-AbCd.MP4", "filename": "one.mp4"}},
     {"url": "https://turbo.cr/api/sign?v=two", "json": {"url": "https://dl.example.org/two", "original_filename": "", "filename": "two"}},
     {"url": "https://turbo.cr/api/sign?v=three", "json": {"success": false}}
+   ]},
+  {"url": "https://turbo.cr/a/Last",
+   "responses": [
+    {"url": "https://turbo.cr/a/Last", "text": "<h1 class=\"x\">Last</h1><script>const FILES = [\n    {id:\"one\", size:100, date:\"x\"},\n    {id:\"two\", size:7, date:\"y\"},\n  ];\n</script>"},
+    {"url": "https://turbo.cr/api/sign?v=one", "json": {"url": "https://dl.example.org/one.mp4?a=b", "filename": "one.mp4"}}
    ]},
   {"url": "https://saint2.su/a/Empty",
    "responses": [
@@ -18,7 +23,7 @@
    ]},
   {"url": "https://turbo.cr/embed/one",
    "responses": [
-    {"url": "https://turbo.cr/d/one", "text": "<span>no</span><b id=\"fileSizeBytes\">1.5e&#43;06</b><p>File ID: <span>2025-12-24T01:02:03Z</span></p>"},
+    {"url": "https://turbo.cr/d/one", "text": "<span>no</span><b id=\"fileSizeBytes\">1.5e&#43;06</b><p>ID: <span>2025-12-24T01:02:03Z</span></p>"},
     {"url": "https://turbo.cr/api/sign?v=one", "json": {"url": "https://dl.example.org/one.mp4", "filename": "one.mp4"}}
    ]},
   {"url": "https://turbovid.cr/v/two",
@@ -28,7 +33,7 @@
    ]},
   {"url": "https://saint.to/d/three",
    "responses": [
-    {"url": "https://turbo.cr/d/three", "text": "<span>no</span><b id=\"fileSizeBytes\">12</b><p>File ID: <span>2025-12-24T01:02:03Z</span></p>"},
+    {"url": "https://turbo.cr/d/three", "text": "<span>no</span><b id=\"fileSizeBytes\">12</b><p>ID: <span>2025-12-24T01:02:03Z</span></p>"},
     {"url": "https://turbo.cr/api/sign?v=three", "json": {"success": false}}
    ]},
   {"url": "https://turbo.cr/d/four",

@@ -4,15 +4,43 @@
  "category": "turbo",
  "class": "TurboAlbumExtractor",
  "directory": ["{category}", "{album_name} ({album_id})"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'rpartition'"],
  "filename": "{filename}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"_http_headers": {"Referer": "https://turbo.cr/a/AbC"}, "album_id": "AbC", "album_name": "An & album", "album_size": 0, "count": 0, "description": "Some <words>"}]
+  ["directory", {"_http_headers": {"Referer": "https://turbo.cr/a/AbC"}, "album_id": "AbC", "album_name": "An & album", "album_size": 123, "count": 3, "description": "Some <words>"}],
+  ["url", "https://dl.example.org/one.mp4?a=b", {"_http_headers": {"Origin": "https://turbo.cr", "Referer": "https://turbo.cr/a/AbC", "Sec-Fetch-Dest": "empty", "Sec-Fetch-Mode": "cors", "Sec-Fetch-Site": "same-site"}, "album_id": "AbC", "album_name": "An & album", "album_size": 123, "count": 3, "description": "Some <words>", "extension": "mp4", "file": "https://dl.example.org/one.mp4?a=b", "filename": "A-name-AbCd-one", "id": "one", "name": "A-name-AbCd", "num": 1, "size": 100}],
+  ["url", "https://dl.example.org/two", {"_http_headers": {"Origin": "https://turbo.cr", "Referer": "https://turbo.cr/a/AbC", "Sec-Fetch-Dest": "empty", "Sec-Fetch-Mode": "cors", "Sec-Fetch-Site": "same-site"}, "album_id": "AbC", "album_name": "An & album", "album_size": 123, "count": 3, "description": "Some <words>", "extension": "", "file": "https://dl.example.org/two", "filename": "two", "id": "two", "name": "two", "num": 2, "size": 0}]
  ],
- "order": [1],
+ "order": [1, 2, 3],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://turbo.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://turbo.cr/a/AbC"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://turbo.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://turbo.cr/a/AbC"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://turbo.cr", "referer": "https://turbo.cr/a/AbC", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://turbo.cr/api/sign?v=one"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://turbo.cr/api/sign?v=two"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://turbo.cr/api/sign?v=three"}
+ ],
+ "root": "https://turbo.cr",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id}",
+ "basecategory": "lolisafe",
+ "category": "turbo",
+ "class": "TurboAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": "https://turbo.cr/a/Last"}, "album_id": "Last", "album_name": "Last", "album_size": 107, "count": 2, "description": ""}],
+  ["url", "https://dl.example.org/one.mp4?a=b", {"_http_headers": {"Origin": "https://turbo.cr", "Referer": "https://turbo.cr/a/Last", "Sec-Fetch-Dest": "empty", "Sec-Fetch-Mode": "cors", "Sec-Fetch-Site": "same-site"}, "album_id": "Last", "album_name": "Last", "album_size": 107, "count": 2, "description": "", "extension": "mp4", "file": "https://dl.example.org/one.mp4?a=b", "filename": "one", "id": "one", "name": "one", "num": 1, "size": 100}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://turbo.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://turbo.cr/a/Last"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://turbo.cr", "referer": "https://turbo.cr/a/Last", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://turbo.cr/api/sign?v=one"}
  ],
  "root": "https://turbo.cr",
  "status": 0,
@@ -68,7 +96,7 @@
  "log": [],
  "messages": [
   ["directory", {"album_id": "", "album_name": "", "album_size": -1, "count": 1, "description": ""}],
-  ["url", "https://dl.example.org/one.mp4", {"_http_headers": {"Origin": "https://turbo.cr", "Referer": "https://turbo.cr/d/one", "Sec-Fetch-Dest": "empty", "Sec-Fetch-Mode": "cors", "Sec-Fetch-Site": "same-site"}, "album_id": "", "album_name": "", "album_size": -1, "count": 1, "date": {"$date": null}, "description": "", "extension": "mp4", "file": "https://dl.example.org/one.mp4", "filename": "one", "id": "one", "name": "one", "num": 1, "size": 1500000}]
+  ["url", "https://dl.example.org/one.mp4", {"_http_headers": {"Origin": "https://turbo.cr", "Referer": "https://turbo.cr/d/one", "Sec-Fetch-Dest": "empty", "Sec-Fetch-Mode": "cors", "Sec-Fetch-Site": "same-site"}, "album_id": "", "album_name": "", "album_size": -1, "count": 1, "date": {"$date": "2025-12-24T01:02:03"}, "description": "", "extension": "mp4", "file": "https://dl.example.org/one.mp4", "filename": "one", "id": "one", "name": "one", "num": 1, "size": 1500000}]
  ],
  "order": [2, 2],
  "requests": [

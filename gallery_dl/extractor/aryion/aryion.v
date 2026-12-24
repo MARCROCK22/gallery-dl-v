@@ -57,7 +57,9 @@ pub const classes = [
 		archive_fmt:   '{id}'
 		pattern:       base_pattern + r'/messagepage\.php()'
 		example:       'https://aryion.com/g4/messagepage.php'
-		new:           extractor.unported
+		new:           fn () Site {
+			return &AryionMessagepage{}
+		}
 	},
 	Class{
 		...site
@@ -111,9 +113,6 @@ pub const classes = [
 ]
 
 const cookies_names = ['phpbb3_rl7a3_sid']
-
-const folder_types = ['application/x-folder', 'application/x-comic-folder',
-	'application/x-comic-folder-nomerge']
 
 struct Aryion {
 	extractor.Extractor
@@ -170,7 +169,12 @@ fn (mut x Aryion) login_impl(username string, password string) !Value {
 
 	response := x.request(url, method: 'POST', data: data)!
 	if !response.content()!.bytestr().contains('You have been successfully logged in.') {
-		return exception.authentication()
+		err := text.extr(response.text(), '<div class="error">', '<')
+		return if err != '' {
+			exception.authentication("'${text.unescape(err)}'")
+		} else {
+			exception.authentication()
+		}
 	}
 	cookies := new_dict()
 	for name in cookies_names {
@@ -247,7 +251,7 @@ fn (mut x Aryion) pagination_next(url_ string, emit Emit) ! {
 		}
 
 		pos := page.index('Next &gt;&gt;') or { return }
-		url = x.root + text.rextr(page, "href='", "'", pos: pos)
+		url = x.root + text.unescape(text.rextr(page, "href='", "'", pos: pos))
 	}
 }
 
@@ -298,24 +302,41 @@ fn (mut x Aryion) pagination_folders(url_ string, folder_ string, seen Value, em
 	x.kwdict.set('folder', '')
 }
 
+// pagination_users emits the paths of users.
+fn (mut x Aryion) pagination_users(url string, params Value, emit Emit) ! {
+	mut num := 1
+	for {
+		page := x.request(url, params: params)!.text()
+		// upstream searches from the last character on when there is no gallery
+		pos := page.index("id='gallery-items'") or { -1 }
+
+		for path in text.extract_iter(page, "class='user-link' href='", "'", pos) {
+			emit(v(path))!
+		}
+
+		if !page.contains('>Next &gt;&gt;<') {
+			break
+		}
+		num++
+		params.set('p', num)
+	}
+}
+
 // parse_post returns the metadata of a post, False for a folder, and None after an error.
 fn (mut x Aryion) parse_post(post_id string) !Value {
 	url := '${x.root}/g4/data.php?id=${post_id}'
-	response := x.request(url, method: 'HEAD', fatal: .no)!
+	response := x.request(url, method: 'HEAD', fatal: .no, allow_redirects: false)!
 
 	if response.status >= 400 {
 		x.log.warning("Unable to fetch post ${post_id} ('${response.status} ${response.reason}')")
 		return value.none_
 	}
-	headers := response.headers
-
-	// folder
-	content_type := headers.get('content-type') or {
-		return value.new_error('KeyError', "'content-type'")
-	}
-	if content_type in folder_types {
+	if response.status >= 300 {
+		// folder
 		return v(false)
 	}
+
+	headers := response.headers
 
 	// get filename from 'Content-Disposition' header
 	mut fname, _, mut ext := text.rpartition(text.filename_from_contentdisposition(headers.get_or('content-disposition',
@@ -348,7 +369,7 @@ fn (mut x Aryion) parse_post(post_id string) !Value {
 	post.set('id', text.parse_int(post_id))
 	post.set('url', url)
 	post.set('user', if x.user != '' { x.user } else { artist })
-	post.set('title', title)
+	post.set('title', text.unescape(title))
 	post.set('artist', artist)
 	post.set('description', text.unescape(extr.get('property="og:description" content="', '"')))
 	crumbs := text.split_html(extr.get("cookiecrumb'>", '</span'))
@@ -364,12 +385,20 @@ fn (mut x Aryion) parse_post(post_id string) !Value {
 		...date
 		offset: none
 	})
+	mut uploaded := extr.get('<b>Uploaded</b>:', '<')
+	if uploaded != '' {
+		uploaded = extr.get("title='", "'").replace('1st', '1th').replace('2nd', '2th').replace('3rd',
+			'3th')
+	}
+	post.set('date_uploaded', dt.parse(uploaded, '%b %dth, %Y %I:%M %p').add(dt.timedelta(
+		seconds: 18000
+	))!)
 	post.set('size', text.parse_int(clen))
 	post.set('views', text.parse_int(extr.get('Views</b>:', '<').replace(',', '')))
 	post.set('width', text.parse_int(extr.get('Resolution</b>:', 'x')))
 	post.set('height', text.parse_int(extr.get('', '<')))
-	post.set('comments', text.parse_int(extr.get('Comments</b>:', '<')))
 	post.set('favorites', text.parse_int(extr.get('Favorites</b>:', '<')))
+	post.set('comments', text.parse_int(extr.get('Comments</b>:', '<')))
 	post.set('tags', text.split_html(extr.get("class='taglist'>", '</span>')))
 	post.set('filename', fname)
 	post.set('extension', ext)
@@ -435,16 +464,16 @@ fn (mut x AryionFavorite) posts(emit Emit) ! {
 	x.pagination_folders(url, x.group(1), value.new_set([])!, emit)!
 }
 
-// AryionWatch is for your watched users and tags.
-struct AryionWatch {
+// AryionMessagepage is for submissions by watched users and tags.
+struct AryionMessagepage {
 	Aryion
 }
 
-fn (mut x AryionWatch) items() ! {
+fn (mut x AryionMessagepage) items() ! {
 	post_items(mut x)!
 }
 
-fn (mut x AryionWatch) posts(emit Emit) ! {
+fn (mut x AryionMessagepage) posts(emit Emit) ! {
 	if !x.cookies_check(cookies_names) {
 		return exception.auth_required(['username & password', 'authenticated cookies'],
 			resource: 'watched Submissions'
@@ -525,4 +554,24 @@ fn (mut x AryionPost) posts(emit Emit) ! {
 	post_id := x.user
 	x.user = ''
 	emit(v(post_id))!
+}
+
+// AryionWatch is for watched users.
+struct AryionWatch {
+	Aryion
+}
+
+fn (mut x AryionWatch) items() ! {
+	data := value.dict({
+		'_extractor': v('AryionGalleryExtractor')
+	})
+
+	url := x.root + '/g4/watch.php'
+	params := value.dict({
+		'id': v(x.user)
+		'p':  v(1)
+	})
+	x.pagination_users(url, params, fn [mut x, data] (path Value) ! {
+		x.yield_queue(x.root + path.s, data)!
+	})!
 }

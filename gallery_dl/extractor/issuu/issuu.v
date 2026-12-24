@@ -1,4 +1,4 @@
-// Copyright 2019-2025 Mike Fährmann
+// Copyright 2019-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -58,11 +58,13 @@ fn (mut x IssuuPublication) items() ! {
 }
 
 fn (mut x IssuuPublication) metadata(page string) !Value {
-	html := text.extr(page, r'{\"documentTextVersion\":', r']\n"])</script>')
-	data := util.json_loads(text.unescape('{"":' + html.replace(r'\"', '"')))!
+	html := text.extr(page, r'\"initialDocumentData\":', r',\"initialPageNumber')
+	data := util.json_loads(text.unescape(html.replace(r'\"', '"')))!
 
-	doc := data.at('initialDocumentData', 'document')!
+	doc := data.at('document')!
 	doc.set('date', dt.parse_iso(doc.at('originalPublishDateInISOString')!))
+
+	split_path(doc) or { x.log.traceback(err) }
 
 	x.count = int(text.parse_int(doc.at('pageCount')!))
 	x.base_ = 'https://image.isu.pub/${doc.at('revisionId')!}-${doc.at('publicationId')!}/jpg/page_'
@@ -70,6 +72,14 @@ fn (mut x IssuuPublication) metadata(page string) !Value {
 	return value.dict({
 		'document': doc
 	})
+}
+
+// split_path replaces the 'path' of a document with its parts.
+fn split_path(doc Value) ! {
+	path := doc.at('path')!
+	doc.delete('path')
+	doc.set('username', path.at('username')!)
+	doc.set('documentName', path.at('documentName')!)
 }
 
 fn (mut x IssuuPublication) images(page string, emit Emit) ! {
@@ -83,7 +93,7 @@ struct IssuuUser {
 }
 
 fn (mut x IssuuUser) items() ! {
-	base := x.root + '/' + x.group(0)
+	base := '${x.root}/${x.group(0)}'
 	mut pnum := text.parse_int(x.group(1), 1)
 
 	for {
@@ -107,6 +117,6 @@ fn (mut x IssuuUser) items() ! {
 
 fn (mut x IssuuUser) docs(url string) !Value {
 	html := x.request(url)!.text()
-	data := text.extr(html, r'\"docs\":', r'}]\n"]')
-	return util.json_loads(data.replace(r'\"', '"'))!
+	data := text.extr(html, r'\"docs\":', '}],')
+	return util.json_loads(data.replace(r'\"', '"') + '}]')!
 }

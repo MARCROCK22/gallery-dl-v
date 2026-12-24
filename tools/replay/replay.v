@@ -28,8 +28,10 @@ const base = 'gallery_dl/extractor'
 
 fn main() {
 	mut args := os.args[1..].clone()
-	if args.len == 2 && args[0] == '--site' {
-		exit(if replay_site(args[1])! { 0 } else { 1 })
+	if args.len >= 2 && args[0] == '--site' {
+		// with the number of a case: only that one
+		only := if args.len > 2 { args[2].int() } else { -1 }
+		exit(if replay_site(args[1], only)! { 0 } else { 1 })
 	}
 	if args.len == 0 {
 		args = os.ls(base)!.filter(os.exists('${base}/${it}/replay.json'))
@@ -179,7 +181,7 @@ fn is_text(s string) bool {
 // --------------------------------------------------------------------
 // a case
 
-fn replay_site(site string) !bool {
+fn replay_site(site string, only int) !bool {
 	sites.load()
 	dt.freeze(now)
 	random.freeze(true)
@@ -192,6 +194,17 @@ fn replay_site(site string) !bool {
 		return false
 	}
 	for i, case in cases.arr() {
+		if only >= 0 && i != only {
+			continue
+		}
+		if only < 0 && case.get('fresh').truthy() {
+			res := os.exec([os.executable(), '--site', site, i.str()])
+			if res.exit_code != 0 {
+				ok = false
+				println(res.output)
+			}
+			continue
+		}
 		expect := expects.idx(i)!
 		mut differences := []string{}
 		got, missing := run_case(case, replay.get('responses'))

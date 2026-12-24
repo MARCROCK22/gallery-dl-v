@@ -1,0 +1,127 @@
+[{
+ "archive": "{uid}_{id}_{num}",
+ "basecategory": "",
+ "category": "naver-chzzk",
+ "class": "NaverChzzkCommentExtractor",
+ "directory": ["{category}", "{user[userNickname]}"],
+ "filename": "{uid}_{id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"commentId": 77, "content": "text", "count": 3, "createdDate": "20240102030405", "date": {"$date": "2024-01-02T03:04:05"}, "id": 77, "objectId": "abc123", "uid": "abc123", "user": {"userIdHash": "abc123", "userNickname": "nick"}}],
+  ["url", "https://nng-phinf.example.net/a/one.PNG?type=x", {"commentId": 77, "content": "text", "count": 3, "createdDate": "20240102030405", "date": {"$date": "2024-01-02T03:04:05"}, "extension": "png", "file": {"attachType": "PHOTO", "attachValue": "https://nng-phinf.example.net/a/one.PNG?type=x", "createdDate": "2024-01-02T03:04:05.123+09:00", "date": {"$date": "2024-01-01T18:04:05"}, "date_updated": {"$date": "2024-01-03T05:06:07"}, "extraJson": "{\"width\": 10, \"height\": 20}", "height": 20, "updatedDate": "2024-01-03T05:06:07", "width": 10}, "filename": "one", "id": 77, "num": 1, "objectId": "abc123", "uid": "abc123", "user": {"userIdHash": "abc123", "userNickname": "nick"}}],
+  ["url", "https://nng-phinf.example.net/a/two.PNG?type=x", {"commentId": 77, "content": "text", "count": 3, "createdDate": "20240102030405", "date": {"$date": "2024-01-02T03:04:05"}, "extension": "png", "file": {"attachType": "PHOTO", "attachValue": "https://nng-phinf.example.net/a/two.PNG?type=x", "createdDate": "2024-01-02T03:04:05.123+09:00", "date": {"$date": "2024-01-01T18:04:05"}, "date_updated": {"$date": "2024-01-03T05:06:07"}, "extraJson": "", "updatedDate": "2024-01-03T05:06:07"}, "filename": "two", "id": 77, "num": 2, "objectId": "abc123", "uid": "abc123", "user": {"userIdHash": "abc123", "userNickname": "nick"}}],
+  ["url", "https://nng-phinf.example.net/a/three.PNG?type=x", {"commentId": 77, "content": "text", "count": 3, "createdDate": "20240102030405", "date": {"$date": "2024-01-02T03:04:05"}, "extension": "png", "file": {"attachType": "PHOTO", "attachValue": "https://nng-phinf.example.net/a/three.PNG?type=x", "createdDate": "2024-01-02T03:04:05.123+09:00", "date": {"$date": "2024-01-01T18:04:05"}, "date_updated": {"$date": null}, "extraJson": null, "updatedDate": null}, "filename": "three", "id": 77, "num": 3, "objectId": "abc123", "uid": "abc123", "user": {"userIdHash": "abc123", "userNickname": "nick"}}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/77"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "comment"
+},
+{
+ "archive": "{uid}_{id}_{num}",
+ "basecategory": "",
+ "category": "naver-chzzk",
+ "class": "NaverChzzkCommentExtractor",
+ "directory": ["{category}", "{user[userNickname]}"],
+ "filename": "{uid}_{id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"commentId": 78, "content": "text", "count": 0, "createdDate": "20240102030405", "date": {"$date": "2024-01-02T03:04:05"}, "id": 78, "objectId": "abc123", "uid": "abc123", "user": {"userIdHash": "abc123", "userNickname": "nick"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/78"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "comment"
+},
+{
+ "archive": "{uid}_{id}_{num}",
+ "basecategory": "",
+ "category": "naver-chzzk",
+ "class": "NaverChzzkCommentExtractor",
+ "directory": ["{category}", "{user[userNickname]}"],
+ "error": ["KeyError", "'content'"],
+ "filename": "{uid}_{id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/79"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "comment"
+},
+{
+ "archive": "{uid}_{id}_{num}",
+ "basecategory": "",
+ "category": "naver-chzzk",
+ "class": "NaverChzzkCommentExtractor",
+ "directory": ["{category}", "{user[userNickname]}"],
+ "error": ["KeyError", "'attaches'"],
+ "filename": "{uid}_{id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/80"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "comment"
+},
+{
+ "archive": "{uid}_{id}_{num}",
+ "basecategory": "",
+ "category": "naver-chzzk",
+ "class": "NaverChzzkCommunityExtractor",
+ "directory": ["{category}", "{user[userNickname]}"],
+ "filename": "{uid}_{id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"commentId": 1, "content": "text", "count": 0, "createdDate": "20240102030405", "date": {"$date": "2024-01-02T03:04:05"}, "id": 1, "objectId": "abc123", "uid": "abc123", "user": {"userIdHash": "abc123", "userNickname": "nick"}}],
+  ["directory", {"commentId": 2, "content": "text", "count": 1, "createdDate": "20240102030405", "date": {"$date": "2024-01-02T03:04:05"}, "id": 2, "objectId": "abc123", "uid": "abc123", "user": {"userIdHash": "abc123", "userNickname": "nick"}}],
+  ["url", "https://nng-phinf.example.net/a/a.PNG?type=x", {"commentId": 2, "content": "text", "count": 1, "createdDate": "20240102030405", "date": {"$date": "2024-01-02T03:04:05"}, "extension": "png", "file": {"attachType": "PHOTO", "attachValue": "https://nng-phinf.example.net/a/a.PNG?type=x", "createdDate": "2024-01-02T03:04:05.123+09:00", "date": {"$date": "2024-01-01T18:04:05"}, "date_updated": {"$date": "2024-01-03T05:06:07"}, "extraJson": null, "updatedDate": "2024-01-03T05:06:07"}, "filename": "a", "id": 2, "num": 1, "objectId": "abc123", "uid": "abc123", "user": {"userIdHash": "abc123", "userNickname": "nick"}}],
+  ["directory", {"commentId": 3, "content": "text", "count": 1, "createdDate": "20240102030405", "date": {"$date": "2024-01-02T03:04:05"}, "id": 3, "objectId": "abc123", "uid": "abc123", "user": {"userIdHash": "abc123", "userNickname": "nick"}}],
+  ["url", "https://nng-phinf.example.net/a/b.PNG?type=x", {"commentId": 3, "content": "text", "count": 1, "createdDate": "20240102030405", "date": {"$date": "2024-01-02T03:04:05"}, "extension": "png", "file": {"attachType": "PHOTO", "attachValue": "https://nng-phinf.example.net/a/b.PNG?type=x", "createdDate": "2024-01-02T03:04:05.123+09:00", "date": {"$date": "2024-01-01T18:04:05"}, "date_updated": {"$date": "2024-01-03T05:06:07"}, "extraJson": null, "updatedDate": "2024-01-03T05:06:07"}, "filename": "b", "id": 3, "num": 1, "objectId": "abc123", "uid": "abc123", "user": {"userIdHash": "abc123", "userNickname": "nick"}}]
+ ],
+ "order": [1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/?limit=10&offset=0&pagingType=PAGE"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/?limit=10&offset=10&pagingType=PAGE"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/?limit=10&offset=20&pagingType=PAGE"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "community"
+},
+{
+ "archive": "{uid}_{id}_{num}",
+ "basecategory": "",
+ "category": "naver-chzzk",
+ "class": "NaverChzzkCommunityExtractor",
+ "directory": ["{category}", "{user[userNickname]}"],
+ "filename": "{uid}_{id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"commentId": 4, "content": "text", "count": 0, "createdDate": "20240102030405", "date": {"$date": "2024-01-02T03:04:05"}, "id": 4, "objectId": "abc123", "uid": "abc123", "user": {"userIdHash": "abc123", "userNickname": "nick"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/?limit=10&offset=30&pagingType=PAGE"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "community"
+}]

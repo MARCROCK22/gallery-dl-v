@@ -2,6 +2,7 @@ module value
 
 import math
 import strings
+import gallery_dl.unicodedata
 
 // --------------------------------------------------------------------
 // decoding
@@ -203,7 +204,7 @@ fn (mut p JsonParser) string() !string {
 						p.i = save
 					}
 				}
-				write_code_point(mut sb, r)
+				unicodedata.write_code_point(mut sb, r)
 			}
 			else {
 				return p.fail('Invalid \\escape', p.i - 2)
@@ -211,25 +212,6 @@ fn (mut p JsonParser) string() !string {
 		}
 	}
 	return p.fail('Unterminated string starting at', start - 1)
-}
-
-// write_code_point writes a code point as UTF-8; half of a surrogate pair too, as its three bytes.
-fn write_code_point(mut sb strings.Builder, r u32) {
-	if r < 0x80 {
-		sb.write_u8(u8(r))
-	} else if r < 0x800 {
-		sb.write_u8(u8(0xc0 | (r >> 6)))
-		sb.write_u8(u8(0x80 | (r & 0x3f)))
-	} else if r < 0x10000 {
-		sb.write_u8(u8(0xe0 | (r >> 12)))
-		sb.write_u8(u8(0x80 | ((r >> 6) & 0x3f)))
-		sb.write_u8(u8(0x80 | (r & 0x3f)))
-	} else {
-		sb.write_u8(u8(0xf0 | (r >> 18)))
-		sb.write_u8(u8(0x80 | ((r >> 12) & 0x3f)))
-		sb.write_u8(u8(0x80 | ((r >> 6) & 0x3f)))
-		sb.write_u8(u8(0x80 | (r & 0x3f)))
-	}
 }
 
 fn (mut p JsonParser) hex4() !u32 {
@@ -335,6 +317,7 @@ pub:
 	sort_keys    bool
 	item_sep     string = ','
 	key_sep      string = ':'
+	indent_with  string = ' ' // what every one of `indent` is
 }
 
 // json_dumps is gallery-dl's util.json_dumps: without spaces unless `indent` is given.
@@ -352,18 +335,29 @@ pub fn json_dumps(x Value, o JsonOptions) string {
 	return sb.str()
 }
 
-fn json_newline(mut sb strings.Builder, indent int, level int) {
-	if indent >= 0 {
+fn json_newline(mut sb strings.Builder, o JsonOptions, level int) {
+	if o.indent >= 0 {
 		sb.write_u8(`\n`)
-		for _ in 0 .. indent * level {
-			sb.write_u8(` `)
+		for _ in 0 .. o.indent * level {
+			sb.write_string(o.indent_with)
 		}
+	}
+}
+
+// json_key is the string that json.dumps writes for a key that is not a string.
+fn json_key(k Value) string {
+	return match k.kind {
+		.null, .custom_none { 'null' }
+		.boolean {
+			if k.num != 0 { 'true' } else { 'false' }
+		}
+		else { k.str() }
 	}
 }
 
 fn json_write(mut sb strings.Builder, x Value, o JsonOptions, level int) {
 	match x.kind {
-		.null {
+		.null, .custom_none {
 			sb.write_string('null')
 		}
 		.boolean {
@@ -387,7 +381,7 @@ fn json_write(mut sb strings.Builder, x Value, o JsonOptions, level int) {
 				float_repr(f)
 			})
 		}
-		.list {
+		.list, .tuple {
 			a := x.list_ref().a
 			if a.len == 0 {
 				sb.write_string('[]')
@@ -398,10 +392,10 @@ fn json_write(mut sb strings.Builder, x Value, o JsonOptions, level int) {
 				if i > 0 {
 					sb.write_string(o.item_sep)
 				}
-				json_newline(mut sb, o.indent, level + 1)
+				json_newline(mut sb, o, level + 1)
 				json_write(mut sb, e, o, level + 1)
 			}
-			json_newline(mut sb, o.indent, level)
+			json_newline(mut sb, o, level)
 			sb.write_u8(`]`)
 		}
 		.dict {
@@ -416,12 +410,12 @@ fn json_write(mut sb strings.Builder, x Value, o JsonOptions, level int) {
 				if i > 0 {
 					sb.write_string(o.item_sep)
 				}
-				json_newline(mut sb, o.indent, level + 1)
-				json_write_string(mut sb, k, o.ensure_ascii)
+				json_newline(mut sb, o, level + 1)
+				json_write_string(mut sb, if key := d.keys[k] { json_key(key) } else { k }, o.ensure_ascii)
 				sb.write_string(o.key_sep)
 				json_write(mut sb, d.m[k] or { none_ }, o, level + 1)
 			}
-			json_newline(mut sb, o.indent, level)
+			json_newline(mut sb, o, level)
 			sb.write_u8(`}`)
 		}
 		else {
@@ -436,7 +430,7 @@ fn json_write_string(mut sb strings.Builder, s string, ensure_ascii bool) {
 	for i < s.len {
 		c := s[i]
 		if c >= 0x80 {
-			r, n := decode_utf8(s, i)
+			r, n := unicodedata.decode_utf8(s, i)
 			if !ensure_ascii {
 				unsafe { sb.write_ptr(s.str + i, n) }
 			} else if r >= 0x10000 {
@@ -481,35 +475,4 @@ fn json_write_string(mut sb strings.Builder, s string, ensure_ascii bool) {
 		i++
 	}
 	sb.write_u8(`"`)
-}
-
-// decode_utf8 is the code point at s[i] and the number of its bytes; U+FFFD for an invalid byte.
-fn decode_utf8(s string, i int) (u32, int) {
-	c := u32(s[i])
-	n := if c < 0x80 {
-		1
-	} else if c >= 0xf0 && c < 0xf8 {
-		4
-	} else if c >= 0xe0 {
-		3
-	} else if c >= 0xc0 {
-		2
-	} else {
-		0
-	}
-	if n == 1 {
-		return c, 1
-	}
-	if n == 0 || c >= 0xf8 || i + n > s.len {
-		return 0xfffd, 1
-	}
-	mut r := c & (u32(0x7f) >> n)
-	for j in 1 .. n {
-		b := u32(s[i + j])
-		if b & 0xc0 != 0x80 {
-			return 0xfffd, 1
-		}
-		r = (r << 6) | (b & 0x3f)
-	}
-	return r, n
 }

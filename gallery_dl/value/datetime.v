@@ -257,119 +257,22 @@ pub fn (d DateTime) repr() string {
 	if d.microsecond != 0 {
 		parts << d.microsecond
 	}
-	return 'datetime.datetime(' + parts.map(it.str()).join(', ') + ')'
-}
-
-// strftime formats the date as Python's strftime does in the C locale.
-pub fn (d DateTime) strftime(format string) string {
-	if d.invalid {
-		return '[Invalid DateTime]'
+	off := d.offset or { return 'datetime.datetime(' + parts.map(it.str()).join(', ') + ')' }
+	tz := if off == 0 {
+		'datetime.timezone.utc'
+	} else {
+		'datetime.timezone(' + TimeDelta{i64(off) * 1_000_000}.repr() + ')'
 	}
-	mut out := []u8{cap: format.len * 2}
-	mut i := 0
-	for i < format.len {
-		c := format[i]
-		if c != `%` || i + 1 >= format.len {
-			out << c
-			i++
-			continue
-		}
-		i++
-		mut pad := true
-		if format[i] == `-` && i + 1 < format.len {
-			pad = false
-			i++
-		}
-		f := format[i]
-		i++
-		h12 := if d.hour % 12 == 0 { 12 } else { d.hour % 12 }
-		s := match f {
-			`Y` { d.year.str() }
-			`G` { iso_year(d) }
-			`C` { two(d.year / 100, pad) }
-			`y` { two(d.year % 100, pad) }
-			`g` { two(iso_year(d).int() % 100, pad) }
-			`m` { two(d.month, pad) }
-			`d` { two(d.day, pad) }
-			`e` {
-				if pad { '${d.day:2}' } else { d.day.str() }
-			}
-			`H` { two(d.hour, pad) }
-			`k` {
-				if pad { '${d.hour:2}' } else { d.hour.str() }
-			}
-			`I` { two(h12, pad) }
-			`l` {
-				if pad { '${h12:2}' } else { h12.str() }
-			}
-			`M` { two(d.minute, pad) }
-			`S` { two(d.second, pad) }
-			`f` { '${d.microsecond:06}' }
-			`j` {
-				if pad { '${d.yearday():03}' } else { d.yearday().str() }
-			}
-			`p` {
-				if d.hour < 12 { 'AM' } else { 'PM' }
-			}
-			`P` {
-				if d.hour < 12 { 'am' } else { 'pm' }
-			}
-			`b`, `h` { month_names[d.month - 1][..3] }
-			`B` { month_names[d.month - 1] }
-			`a` { day_names[d.weekday()][..3] }
-			`A` { day_names[d.weekday()] }
-			`w` { ((d.weekday() + 1) % 7).str() }
-			`u` { (d.weekday() + 1).str() }
-			`U` { two((d.yearday() + 6 - (d.weekday() + 1) % 7) / 7, pad) }
-			`W` { two((d.yearday() + 6 - d.weekday()) / 7, pad) }
-			`V` { iso_week(d, pad) }
-			`s` { d.timestamp().str() }
-			`D`, `x` { d.strftime('%m/%d/%y') }
-			`F` { d.strftime('%Y-%m-%d') }
-			`T`, `X` { d.strftime('%H:%M:%S') }
-			`R` { d.strftime('%H:%M') }
-			`r` { d.strftime('%I:%M:%S %p') }
-			`c` { d.strftime('%a %b %e %H:%M:%S %Y') }
-			`z` { d.offset_str('') }
-			`Z` {
-				if d.offset == none {
-					''
-				} else if d.offset or { 0 } == 0 {
-					'UTC'
-				} else {
-					'UTC' + d.offset_str(':')
-				}
-			}
-			`n` { '\n' }
-			`t` { '\t' }
-			`%` { '%' }
-			else { '%' + f.ascii_str() }
-		}
-
-		out << s.bytes()
-	}
-	return out.bytestr()
-}
-
-fn two(n int, pad bool) string {
-	return if pad { '${n:02}' } else { n.str() }
-}
-
-fn iso_year(d DateTime) string {
-	y, _, _ := d.isocalendar()
-	return y.str()
-}
-
-fn iso_week(d DateTime, pad bool) string {
-	_, w, _ := d.isocalendar()
-	return two(w, pad)
+	return 'datetime.datetime(' + parts.map(it.str()).join(', ') + ', tzinfo=${tz})'
 }
 
 pub fn (t TimeDelta) total_seconds() f64 {
 	return f64(t.micros) / 1_000_000
 }
 
-pub fn (t TimeDelta) str() string {
+// parts are the days, seconds and microseconds of Python's timedelta; only the days can be
+// negative.
+pub fn (t TimeDelta) parts() (i64, i64, i64) {
 	mut secs := t.micros / 1_000_000
 	mut us := t.micros % 1_000_000
 	if us < 0 {
@@ -382,6 +285,26 @@ pub fn (t TimeDelta) str() string {
 		rest += 86400
 		days--
 	}
+	return days, rest, us
+}
+
+pub fn (t TimeDelta) repr() string {
+	days, secs, us := t.parts()
+	mut args := []string{}
+	if days != 0 {
+		args << 'days=${days}'
+	}
+	if secs != 0 {
+		args << 'seconds=${secs}'
+	}
+	if us != 0 {
+		args << 'microseconds=${us}'
+	}
+	return 'datetime.timedelta(' + (if args.len == 0 { '0' } else { args.join(', ') }) + ')'
+}
+
+pub fn (t TimeDelta) str() string {
+	days, rest, us := t.parts()
 	mut s := '${rest / 3600}:${rest % 3600 / 60:02}:${rest % 60:02}'
 	if us != 0 {
 		s += '.${us:06}'

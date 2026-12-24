@@ -2,7 +2,9 @@
 module value
 
 import math
+import math.big
 import strings
+import gallery_dl.unicodedata
 
 pub enum Kind as u8 {
 	null
@@ -18,6 +20,12 @@ pub enum Kind as u8 {
 	timedelta
 	func
 	object
+	// what only expressions make
+	tuple
+	set
+	iterator // the result of iter(), map(), a generator expression, ...
+	native   // any other object of Python's library: a range, a module, a re.Match
+	custom_none
 }
 
 // Value is a Python object. Lists and dicts are references, as in Python: a copy of the Value
@@ -34,12 +42,19 @@ pub:
 pub struct List {
 pub mut:
 	a []Value
+pub:
+	name  string   // the class of a named tuple
+	names []string // and its fields
 }
 
 @[heap]
 pub struct Dict {
 pub mut:
-	m map[string]Value
+	m    map[string]Value // the values, by the hash_key() of their keys
+	keys map[string]Value // the keys that are not strings, by their hash_key()
+pub:
+	name    string // the class, when it is not dict: Counter, defaultdict, OrderedDict
+	factory Value  // what a defaultdict calls to make a missing value
 }
 
 // Func is a Python function stored in metadata, such as `_http_validate`.
@@ -48,6 +63,12 @@ pub struct Func {
 pub:
 	name string                   = '<lambda>'
 	call fn (args []Value) !Value = unsafe { nil }
+	// kwcall is there instead of call when the function has keyword arguments; kwargs is a dict
+	kwcall fn (args []Value, kwargs Value) !Value = unsafe { nil }
+	// builtin is whether it is one of Python's own
+	builtin bool
+	// owner is the class of the object that it is a method of
+	owner string
 }
 
 // Object is any other Python object stored in metadata: an extractor class, a path proxy.
@@ -118,7 +139,9 @@ pub fn v[T](x T) Value {
 	} $else $if T is []Value {
 		return Value{
 			kind: .list
-			ref:  &List{x}
+			ref:  &List{
+				a: x
+			}
 		}
 	} $else $if T is []string {
 		mut l := &List{
@@ -137,7 +160,9 @@ pub fn v[T](x T) Value {
 	} $else $if T is map[string]Value {
 		return Value{
 			kind: .dict
-			ref:  &Dict{x}
+			ref:  &Dict{
+				m: x
+			}
 		}
 	} $else $if T is map[string]string {
 		mut d := &Dict{}
@@ -161,7 +186,9 @@ pub fn v[T](x T) Value {
 pub fn dict(m map[string]Value) Value {
 	return Value{
 		kind: .dict
-		ref:  &Dict{m}
+		ref:  &Dict{
+			m: m
+		}
 	}
 }
 
@@ -169,7 +196,9 @@ pub fn dict(m map[string]Value) Value {
 pub fn list(a []Value) Value {
 	return Value{
 		kind: .list
-		ref:  &List{a}
+		ref:  &List{
+			a: a
+		}
 	}
 }
 
@@ -208,6 +237,42 @@ pub fn func(name string, call fn (args []Value) !Value) Value {
 	}
 }
 
+// func_kw makes a function that also takes keyword arguments: a dict, which is empty without them.
+pub fn func_kw(name string, call fn (args []Value, kwargs Value) !Value) Value {
+	return Value{
+		kind: .func
+		ref:  &Func{
+			name:   name
+			kwcall: call
+		}
+	}
+}
+
+// builtin makes a function of Python's own.
+pub fn builtin(name string, call fn (args []Value, kwargs Value) !Value) Value {
+	return Value{
+		kind: .func
+		ref:  &Func{
+			name:    name
+			kwcall:  call
+			builtin: true
+		}
+	}
+}
+
+// method makes a method of an object of one of Python's own classes.
+pub fn method(x Value, name string, call fn (args []Value, kwargs Value) !Value) Value {
+	return Value{
+		kind: .func
+		ref:  &Func{
+			name:    name
+			kwcall:  call
+			builtin: true
+			owner:   x.full_type_name()
+		}
+	}
+}
+
 // object makes a Value of any other object.
 pub fn object(o Object) Value {
 	return Value{
@@ -234,6 +299,9 @@ pub fn integer(digits string) Value {
 			n = n * 10 + i64(c - `0`)
 		}
 		return v(if neg { -n } else { n })
+	}
+	if neg && s == '9223372036854775808' {
+		return v(min_i64)
 	}
 	return Value{
 		kind: .bigint
@@ -277,6 +345,14 @@ pub fn (x Value) is_dict() bool {
 	return x.kind == .dict
 }
 
+pub fn (x Value) is_tuple() bool {
+	return x.kind == .tuple
+}
+
+pub fn (x Value) is_set() bool {
+	return x.kind == .set
+}
+
 pub fn (x Value) is_datetime() bool {
 	return x.kind == .datetime
 }
@@ -299,11 +375,43 @@ pub fn (x Value) type_name() string {
 		.text { 'str' }
 		.bytes { 'bytes' }
 		.list { 'list' }
-		.dict { 'dict' }
+		.dict {
+			if x.dict_ref().name != '' { x.dict_ref().name } else { 'dict' }
+		}
 		.datetime { 'datetime' }
 		.timedelta { 'timedelta' }
-		.func { 'function' }
+		.func {
+			if x.is_builtin() { 'builtin_function_or_method' } else { 'function' }
+		}
 		.object { 'object' }
+		.tuple {
+			if x.list_ref().name != '' { x.list_ref().name } else { 'tuple' }
+		}
+		.set {
+			if x.set_ref().frozen { 'frozenset' } else { 'set' }
+		}
+		.iterator { unsafe { &Iterator(x.ref) }.name }
+		.native { x.native_ref().class_name().all_after_last('.') }
+		.custom_none { 'CustomNone' }
+	}
+}
+
+// full_type_name is the name of the type as Python's error messages have it: with its module for
+// the types of some modules.
+pub fn (x Value) full_type_name() string {
+	return match x.kind {
+		.datetime { 'datetime.datetime' }
+		.timedelta { 'datetime.timedelta' }
+		.native { x.native_ref().class_name() }
+		.dict {
+			name := x.dict_ref().name
+			if name in ['defaultdict', 'OrderedDict'] {
+				'collections.' + name
+			} else {
+				x.type_name()
+			}
+		}
+		else { x.type_name() }
 	}
 }
 
@@ -314,10 +422,13 @@ pub fn (x Value) truthy() bool {
 		.boolean, .integer, .timedelta { x.num != 0 }
 		.float { x.f64() != 0.0 }
 		.text, .bytes { x.s.len > 0 }
-		.list { x.list_ref().a.len > 0 }
+		.list, .tuple { x.list_ref().a.len > 0 }
 		.dict { x.dict_ref().m.len > 0 }
+		.set { x.set_ref().m.len > 0 }
 		.datetime { !x.datetime().invalid }
-		.bigint, .func, .object { true }
+		.native { x.native_ref().truthy() }
+		.custom_none { false }
+		.bigint, .func, .object, .iterator { true }
 	}
 }
 
@@ -345,7 +456,9 @@ pub fn (x Value) same(y Value) bool {
 		return false
 	}
 	return match x.kind {
-		.list, .dict, .datetime, .func, .object { x.ref == y.ref }
+		.list, .dict, .datetime, .func, .object, .set, .iterator { x.ref == y.ref }
+		.tuple { x.ref == y.ref || (x.len() == 0 && y.len() == 0) }
+		.native { x.ref == y.ref || x.native_ref().same(y) }
 		else { x.num == y.num && x.s == y.s }
 	}
 }
@@ -390,7 +503,13 @@ pub fn (x Value) to_int() !Value {
 			if math.is_inf(f, 0) {
 				return new_error('OverflowError', 'cannot convert float infinity to integer')
 			}
+			if math.abs(f) >= 9.2e18 {
+				return integer(big_of_float(f).str())
+			}
 			return v(i64(f))
+		}
+		.custom_none {
+			return v(0)
 		}
 		.text, .bytes {
 			return parse_int(x.s, 10) or {
@@ -399,7 +518,7 @@ pub fn (x Value) to_int() !Value {
 		}
 		else {
 			return new_error('TypeError',
-				"int() argument must be a string, a bytes-like object or a real number, not '${x.type_name()}'")
+				"int() argument must be a string, a bytes-like object or a real number, not '${x.full_type_name()}'")
 		}
 	}
 }
@@ -407,8 +526,15 @@ pub fn (x Value) to_int() !Value {
 // to_f64 is Python's float(x).
 pub fn (x Value) to_f64() !f64 {
 	match x.kind {
-		.boolean, .integer, .bigint, .float {
+		.boolean, .integer, .float {
 			return x.f64()
+		}
+		.bigint {
+			f := x.f64()
+			if math.is_inf(f, 0) {
+				return new_error('OverflowError', 'int too large to convert to float')
+			}
+			return f
 		}
 		.text, .bytes {
 			return parse_float(x.s) or {
@@ -417,28 +543,80 @@ pub fn (x Value) to_f64() !f64 {
 		}
 		else {
 			return new_error('TypeError',
-				"float() argument must be a string or a real number, not '${x.type_name()}'")
+				"float() argument must be a string or a real number, not '${x.full_type_name()}'")
 		}
 	}
 }
 
+// trim_space is Python's s.strip(), which also knows the spaces that are not ASCII.
+fn trim_space(s string) string {
+	t := s.trim_space()
+	if unicodedata.is_ascii(t) {
+		return t.trim(' \t\n\r\v\f\x1c\x1d\x1e\x1f')
+	}
+	r := unicodedata.code_points(t)
+	mut from := 0
+	mut to := r.len
+	for from < to && unicodedata.is_space(r[from]) {
+		from++
+	}
+	for to > from && unicodedata.is_space(r[to - 1]) {
+		to--
+	}
+	return unicodedata.from_code_points(r[from..to])
+}
+
+// ascii_digits replaces the decimal digits of other scripts.
+fn ascii_digits(s string) string {
+	if unicodedata.is_ascii(s) {
+		return s
+	}
+	mut out := []rune{cap: s.len}
+	for r in s.runes() {
+		d := unicodedata.decimal_value(r)
+		out << if d >= 0 { rune(`0` + d) } else { r }
+	}
+	return out.string()
+}
+
 // parse_int parses an integer as int(s, base) does.
-pub fn parse_int(str string, base int) ?Value {
-	mut s := str.trim_space()
+pub fn parse_int(str string, base_ int) ?Value {
+	mut s := ascii_digits(trim_space(str))
+	mut base := base_
 	mut neg := false
 	if s.len > 0 && (s[0] == `-` || s[0] == `+`) {
 		neg = s[0] == `-`
 		s = s[1..]
 	}
-	if base == 16 && s.len > 2 && s[0] == `0` && (s[1] | 0x20) == `x` {
-		s = s[2..]
+	if s.len > 2 && s[0] == `0` && base in [0, 2, 8, 16] {
+		prefix := match s[1] | 0x20 {
+			`x` { 16 }
+			`o` { 8 }
+			`b` { 2 }
+			else { 0 }
+		}
+
+		if prefix != 0 && base in [0, prefix] {
+			base = prefix
+			s = s[2..]
+			if s[0] == `_` {
+				s = s[1..]
+			}
+		}
 	}
 	if s.len == 0 || s[0] == `_` || s[s.len - 1] == `_` || s.contains('__') {
 		return none
 	}
 	s = s.replace('_', '')
+	if base == 0 {
+		// only 0 itself can start with a 0
+		if s[0] == `0` && s.trim_left('0') != '' {
+			return none
+		}
+		base = 10
+	}
 	mut n := u64(0)
-	mut big := false
+	mut large := false
 	for c in s {
 		d := match c {
 			`0`...`9` { int(c - `0`) }
@@ -446,26 +624,30 @@ pub fn parse_int(str string, base int) ?Value {
 			`A`...`Z` { int(c - `A`) + 10 }
 			else { return none }
 		}
+
 		if d >= base {
 			return none
 		}
 		if n > (u64(max_i64) - u64(d)) / u64(base) {
-			big = true
+			large = true
 		}
 		n = n * u64(base) + u64(d)
 	}
-	if big {
-		if base != 10 {
-			return none
+	if large {
+		digits := if base == 10 {
+			s
+		} else {
+			i := big.integer_from_radix(s, u32(base)) or { return none }
+			i.str()
 		}
-		return integer(if neg { '-' + s } else { s })
+		return integer(if neg { '-' + digits } else { digits })
 	}
 	return v(if neg { -i64(n) } else { i64(n) })
 }
 
 // parse_float parses a number as float(s) does.
 pub fn parse_float(str string) ?f64 {
-	s := str.trim_space().to_lower()
+	s := ascii_digits(trim_space(str)).to_lower()
 	body := if s.len > 0 && (s[0] == `-` || s[0] == `+`) { s[1..] } else { s }
 	if body.len == 0 {
 		return none
@@ -523,6 +705,8 @@ pub fn (x Value) str() string {
 	return match x.kind {
 		.text { x.s }
 		.datetime { x.datetime().str() }
+		.timedelta { TimeDelta{x.num}.str() }
+		.native { x.native_ref().text() or { x.repr() } }
 		else { x.repr() }
 	}
 }
@@ -563,33 +747,44 @@ pub fn (x Value) repr() string {
 			sb.write_u8(`]`)
 			return sb.str()
 		}
+		.tuple {
+			return x.tuple_repr()
+		}
+		.set {
+			return x.set_repr()
+		}
 		.dict {
-			mut sb := strings.new_builder(64)
-			sb.write_u8(`{`)
-			mut first := true
-			for k, e in x.dict_ref().m {
-				if !first {
-					sb.write_string(', ')
-				}
-				first = false
-				sb.write_string(str_repr(k))
-				sb.write_string(': ')
-				sb.write_string(e.repr())
-			}
-			sb.write_u8(`}`)
-			return sb.str()
+			return x.dict_repr()
 		}
 		.datetime {
 			return x.datetime().repr()
 		}
 		.timedelta {
-			return TimeDelta{x.num}.str()
+			return TimeDelta{x.num}.repr()
 		}
 		.func {
-			return '<function ${unsafe { &Func(x.ref) }.name}>'
+			f := unsafe { &Func(x.ref) }
+			return if f.owner != '' {
+				'<built-in method ${f.name} of ${f.owner} object at 0x${u64(x.ref):x}>'
+			} else if f.builtin {
+				'<built-in function ${f.name}>'
+			} else {
+				'<function ${f.name}>'
+			}
 		}
 		.object {
 			return unsafe { &ObjectBox(x.ref) }.o.str()
+		}
+		.iterator {
+			name := unsafe { &Iterator(x.ref) }.name
+			what := if name == 'generator' { ' <genexpr>' } else { '' }
+			return '<${name} object${what} at 0x${u64(x.ref):012x}>'
+		}
+		.native {
+			return x.native_ref().repr()
+		}
+		.custom_none {
+			return 'None'
 		}
 	}
 }
@@ -599,7 +794,7 @@ pub fn str_repr(s string) string {
 	quote := if s.contains("'") && !s.contains('"') { `"` } else { `'` }
 	mut sb := strings.new_builder(s.len + 2)
 	sb.write_u8(quote)
-	for r in s.runes_iterator() {
+	for r in unicodedata.code_points(s) {
 		match r {
 			`\\` {
 				sb.write_string('\\\\')
@@ -617,16 +812,25 @@ pub fn str_repr(s string) string {
 				if r == rune(quote) {
 					sb.write_u8(`\\`)
 					sb.write_u8(quote)
-				} else if r < 0x20 || (r >= 0x7f && r < 0xa1) || r == 0xad {
-					sb.write_string('\\x${u32(r):02x}')
+				} else if unicodedata.is_printable(r) {
+					unicodedata.write_code_point(mut sb, u32(r))
 				} else {
-					sb.write_rune(r)
+					sb.write_string(escape_rune(r))
 				}
 			}
 		}
 	}
 	sb.write_u8(quote)
 	return sb.str()
+}
+
+// escape_rune is the escape sequence of a character in a repr().
+pub fn escape_rune(r rune) string {
+	c := u32(r)
+	if c < 0x100 {
+		return '\\x${c:02x}'
+	}
+	return if c < 0x10000 { '\\u${c:04x}' } else { '\\U${c:08x}' }
 }
 
 fn bytes_repr(s string) string {
@@ -729,11 +933,46 @@ pub fn (x Value) as_object() ?Object {
 
 // call calls a function value.
 pub fn (x Value) call(args ...Value) !Value {
-	if x.kind != .func {
-		return new_error('TypeError', "'${x.type_name()}' object is not callable")
+	return x.call_kw(args, none_)!
+}
+
+// call_kw calls a function with keyword arguments: a dict, or None without them.
+pub fn (x Value) call_kw(args []Value, kwargs Value) !Value {
+	match x.kind {
+		.func {
+			f := unsafe { &Func(x.ref) }
+			if f.kwcall != unsafe { nil } {
+				return f.kwcall(args, if kwargs.kind == .dict { kwargs } else { new_dict() })!
+			}
+			if kwargs.kind == .dict && kwargs.dict_ref().m.len > 0 {
+				return new_error('TypeError', '${f.name}() takes no keyword arguments')
+			}
+			return f.call(args)!
+		}
+		.native {
+			return x.native_ref().call(args, if kwargs.kind == .dict {
+				kwargs
+			} else {
+				new_dict()
+			})!
+		}
+		.custom_none {
+			return x
+		}
+		else {
+			return new_error('TypeError', "'${x.full_type_name()}' object is not callable")
+		}
 	}
-	f := unsafe { &Func(x.ref) }
-	return f.call(args)!
+}
+
+// is_builtin tells whether it is a function of Python's own.
+pub fn (x Value) is_builtin() bool {
+	return x.kind == .func && unsafe { &Func(x.ref) }.builtin
+}
+
+// func_name is the name of a function value.
+pub fn (x Value) func_name() string {
+	return if x.kind == .func { unsafe { &Func(x.ref) }.name } else { '' }
 }
 
 // --------------------------------------------------------------------
@@ -741,13 +980,21 @@ pub fn (x Value) call(args ...Value) !Value {
 
 pub fn (a Value) == (b Value) bool {
 	if a.is_number() && b.is_number() {
-		if a.kind == .bigint || b.kind == .bigint {
-			return a.kind == b.kind && a.s == b.s
-		}
 		if a.kind == .float || b.kind == .float {
-			return a.f64() == b.f64()
+			if math.is_nan(a.f64()) || math.is_nan(b.f64()) {
+				return false
+			}
 		}
-		return a.num == b.num
+		return compare_numbers(a, b) == 0
+	}
+	if a.kind == .native {
+		return a.ref == b.ref || a.native_ref().equals(b)
+	}
+	if b.kind == .native {
+		return b.native_ref().equals(a)
+	}
+	if a.kind == .custom_none || b.kind == .custom_none {
+		return a.kind in [.custom_none, .null] && b.kind in [.custom_none, .null]
 	}
 	if a.kind != b.kind {
 		return false
@@ -763,9 +1010,24 @@ pub fn (a Value) == (b Value) bool {
 			return a.num == b.num
 		}
 		.datetime {
-			return a.datetime().compare(b.datetime()) == 0
+			x := a.datetime()
+			y := b.datetime()
+			return (x.offset == none) == (y.offset == none) && x.compare(y) == 0
 		}
-		.list {
+		.set {
+			x := a.set_ref()
+			y := b.set_ref()
+			if x.m.len != y.m.len {
+				return false
+			}
+			for k, _ in x.m {
+				if k !in y.m {
+					return false
+				}
+			}
+			return true
+		}
+		.list, .tuple {
 			if a.ref == b.ref {
 				return true
 			}
@@ -808,10 +1070,18 @@ pub fn (a Value) == (b Value) bool {
 // does not order the two types.
 pub fn (a Value) compare(b Value) !int {
 	if a.is_number() && b.is_number() {
-		if a.kind != .float && b.kind != .float && a.kind != .bigint && b.kind != .bigint {
-			return cmp(a.num, b.num)
+		return compare_numbers(a, b)
+	}
+	if a.kind == .custom_none {
+		return -1
+	}
+	if b.kind == .custom_none {
+		return 1
+	}
+	if a.kind == .native {
+		if c := a.native_ref().compare(b) {
+			return c
 		}
-		return cmp(a.f64(), b.f64())
 	}
 	if a.kind == b.kind {
 		match a.kind {
@@ -822,9 +1092,14 @@ pub fn (a Value) compare(b Value) !int {
 				return cmp(a.num, b.num)
 			}
 			.datetime {
-				return a.datetime().compare(b.datetime())
+				x := a.datetime()
+				y := b.datetime()
+				if (x.offset == none) != (y.offset == none) {
+					return new_error('TypeError', "can't compare offset-naive and offset-aware datetimes")
+				}
+				return x.compare(y)
 			}
-			.list {
+			.list, .tuple {
 				x := a.list_ref().a
 				y := b.list_ref().a
 				for i in 0 .. x.len {
@@ -841,7 +1116,55 @@ pub fn (a Value) compare(b Value) !int {
 		}
 	}
 	return new_error('TypeError',
-		"'<' not supported between instances of '${a.type_name()}' and '${b.type_name()}'")
+		"'<' not supported between instances of '${a.full_type_name()}' and '${b.full_type_name()}'")
+}
+
+// compare_numbers compares two numbers exactly; those that are not a number are equal to any.
+fn compare_numbers(a Value, b Value) int {
+	if a.kind == .bigint || b.kind == .bigint {
+		x := a.f64()
+		y := b.f64()
+		if math.is_nan(x) || math.is_nan(y) {
+			return 0
+		}
+		if (a.kind == .float && math.is_inf(x, 0)) || (b.kind == .float && math.is_inf(y, 0)) {
+			return cmp(x, y)
+		}
+		m := a.big()
+		n := b.big()
+		if m != n {
+			return if m < n { -1 } else { 1 }
+		}
+		// the fraction of a float this large is 0
+		return 0
+	}
+	if a.kind == .float && b.kind == .float {
+		return cmp(a.f64(), b.f64())
+	}
+	if a.kind == .float {
+		return -compare_int_float(b.num, a.f64())
+	}
+	if b.kind == .float {
+		return compare_int_float(a.num, b.f64())
+	}
+	return cmp(a.num, b.num)
+}
+
+fn compare_int_float(i i64, f f64) int {
+	if f >= 9223372036854775808.0 {
+		return -1
+	}
+	if f < -9223372036854775808.0 {
+		return 1
+	}
+	if math.is_nan(f) {
+		return 0
+	}
+	t := i64(f)
+	if i != t {
+		return if i < t { -1 } else { 1 }
+	}
+	return cmp(f64(0), f - f64(t))
 }
 
 fn cmp[T](a T, b T) int {

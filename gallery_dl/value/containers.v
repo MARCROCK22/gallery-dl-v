@@ -1,5 +1,7 @@
 module value
 
+import gallery_dl.unicodedata
+
 // --------------------------------------------------------------------
 // dict
 
@@ -8,6 +10,15 @@ pub fn (x Value) at(keys ...string) !Value {
 	mut cur := x
 	for key in keys {
 		match cur.kind {
+			.custom_none {
+				return cur
+			}
+			.native {
+				cur = cur.native_ref().item(v(key))!
+			}
+			.tuple {
+				return new_error('TypeError', 'tuple indices must be integers or slices, not str')
+			}
 			.dict {
 				d := cur.dict_ref()
 				cur = d.m[key] or { return new_error('KeyError', str_repr(key)) }
@@ -23,7 +34,7 @@ pub fn (x Value) at(keys ...string) !Value {
 				return new_error('TypeError', 'list indices must be integers or slices, not str')
 			}
 			else {
-				return new_error('TypeError', "'${cur.type_name()}' object is not subscriptable")
+				return new_error('TypeError', "'${cur.full_type_name()}' object is not subscriptable")
 			}
 		}
 	}
@@ -37,6 +48,9 @@ pub fn (x Value) get(key string) Value {
 	}
 	if x.kind == .object {
 		return unsafe { &ObjectBox(x.ref) }.o.attr(key) or { none_ }
+	}
+	if x.kind == .custom_none {
+		return x
 	}
 	return none_
 }
@@ -84,6 +98,7 @@ pub fn (x Value) pop(key string) Value {
 	mut d := unsafe { &Dict(x.ref) }
 	e := d.m[key] or { return none_ }
 	d.m.delete(key)
+	d.keys.delete(key)
 	return e
 }
 
@@ -92,6 +107,7 @@ pub fn (x Value) delete(key string) {
 	if x.kind == .dict {
 		mut d := unsafe { &Dict(x.ref) }
 		d.m.delete(key)
+		d.keys.delete(key)
 	}
 }
 
@@ -104,9 +120,13 @@ pub fn (x Value) update(other Value) {
 	for k, e in other.dict_ref().m {
 		d.m[k] = e
 	}
+	for k, e in other.dict_ref().keys {
+		d.keys[k] = e
+	}
 }
 
-// keys are the keys of a dict, in order.
+// keys are the keys of a dict, in order. A key that is not a string, which only expressions make,
+// is its hash_key(); key_values() has the keys themselves.
 pub fn (x Value) keys() []string {
 	if x.kind != .dict {
 		return []
@@ -144,13 +164,28 @@ pub fn (x Value) copy() Value {
 		.dict {
 			return Value{
 				kind: .dict
-				ref:  &Dict{x.dict_ref().m.clone()}
+				ref:  &Dict{
+					...x.dict_ref()
+					m:    x.dict_ref().m.clone()
+					keys: x.dict_ref().keys.clone()
+				}
 			}
 		}
 		.list {
 			return Value{
 				kind: .list
-				ref:  &List{x.list_ref().a.clone()}
+				ref:  &List{
+					a: x.list_ref().a.clone()
+				}
+			}
+		}
+		.set {
+			return Value{
+				kind: .set
+				ref:  &Set{
+					m:      x.set_ref().m.clone()
+					frozen: x.set_ref().frozen
+				}
 			}
 		}
 		else {
@@ -163,7 +198,11 @@ pub fn (x Value) copy() Value {
 pub fn (x Value) deepcopy() Value {
 	match x.kind {
 		.dict {
-			mut d := &Dict{}
+			mut d := &Dict{
+				...x.dict_ref()
+				m:    map[string]Value{}
+				keys: x.dict_ref().keys.clone()
+			}
 			for k, e in x.dict_ref().m {
 				d.m[k] = e.deepcopy()
 			}
@@ -172,15 +211,16 @@ pub fn (x Value) deepcopy() Value {
 				ref:  d
 			}
 		}
-		.list {
+		.list, .tuple {
 			mut l := &List{
+				...x.list_ref()
 				a: []Value{cap: x.list_ref().a.len}
 			}
 			for e in x.list_ref().a {
 				l.a << e.deepcopy()
 			}
 			return Value{
-				kind: .list
+				kind: x.kind
 				ref:  l
 			}
 		}
@@ -200,9 +240,10 @@ pub fn (x Value) merge(y Value) Value {
 // --------------------------------------------------------------------
 // list
 
-// arr are the elements of a list, and nothing for any other value: `for post in posts.arr()`.
+// arr are the elements of a list or tuple, and nothing for any other value:
+// `for post in posts.arr()`.
 pub fn (x Value) arr() []Value {
-	if x.kind != .list {
+	if x.kind !in [.list, .tuple] {
 		return []
 	}
 	return x.list_ref().a
@@ -212,11 +253,15 @@ pub fn (x Value) arr() []Value {
 // a dict, the characters of a str; and a TypeError for what cannot be iterated.
 pub fn (x Value) iter() ![]Value {
 	match x.kind {
-		.list { return x.list_ref().a }
-		.dict { return x.keys().map(v(it)) }
-		.text { return x.s.runes().map(v(it.str())) }
+		.list, .tuple { return x.list_ref().a }
+		.dict { return x.key_values() }
+		.set { return x.set_ref().m.values() }
+		.text { return unicodedata.code_points(x.s).map(v(unicodedata.from_code_points([it]))) }
 		.bytes { return x.s.bytes().map(v(int(it))) }
-		else { return new_error('TypeError', "'${x.type_name()}' object is not iterable") }
+		.iterator { return x.drain()! }
+		.native { return x.native_ref().iter()!.drain()! }
+		.custom_none { return [] }
+		else { return new_error('TypeError', "'${x.full_type_name()}' object is not iterable") }
 	}
 }
 
@@ -228,8 +273,10 @@ pub fn (x Value) strings() []string {
 // len is Python's len(x); 0 for what has no length. That of a str is in characters.
 pub fn (x Value) len() int {
 	return match x.kind {
-		.list { x.list_ref().a.len }
+		.list, .tuple { x.list_ref().a.len }
 		.dict { x.dict_ref().m.len }
+		.set { x.set_ref().m.len }
+		.native { x.native_ref().len() or { 0 } }
 		.text { x.s.len_utf8() }
 		.bytes { x.s.len }
 		else { 0 }
@@ -240,27 +287,34 @@ pub fn (x Value) len() int {
 // no such element.
 pub fn (x Value) idx(i int) !Value {
 	match x.kind {
-		.list {
+		.list, .tuple {
 			a := x.list_ref().a
 			j := if i < 0 { a.len + i } else { i }
 			if j < 0 || j >= a.len {
-				return new_error('IndexError', 'list index out of range')
+				name := if x.kind == .list { 'list' } else { 'tuple' }
+				return new_error('IndexError', '${name} index out of range')
 			}
 			return a[j]
 		}
+		.native {
+			return x.native_ref().item(v(i))!
+		}
+		.custom_none {
+			return x
+		}
 		.text {
-			r := x.s.runes()
+			r := unicodedata.code_points(x.s)
 			j := if i < 0 { r.len + i } else { i }
 			if j < 0 || j >= r.len {
 				return new_error('IndexError', 'string index out of range')
 			}
-			return v(r[j].str())
+			return v(unicodedata.from_code_points([r[j]]))
 		}
 		.dict {
-			return new_error('KeyError', i.str())
+			return x.dict_ref().m[int_key(i)] or { return new_error('KeyError', i.str()) }
 		}
 		else {
-			return new_error('TypeError', "'${x.type_name()}' object is not subscriptable")
+			return new_error('TypeError', "'${x.full_type_name()}' object is not subscriptable")
 		}
 	}
 }
@@ -338,8 +392,10 @@ pub fn (x Value) join(sep string) string {
 pub fn (x Value) contains[T](e T) bool {
 	y := v(e)
 	return match x.kind {
-		.list { x.list_ref().a.any(it == y) }
-		.dict { y.kind == .text && y.s in x.dict_ref().m }
+		.list, .tuple { x.list_ref().a.any(it == y) }
+		.dict { (y.hash_key() or { return false }) in x.dict_ref().m }
+		.set { (y.hash_key() or { return false }) in x.set_ref().m }
+		.native { x.native_ref().contains(y) or { false } }
 		.text { y.kind == .text && x.s.contains(y.s) }
 		else { false }
 	}
@@ -347,13 +403,13 @@ pub fn (x Value) contains[T](e T) bool {
 
 // slice is Python's s[a:b] of a string, in characters. Leave out b for s[a:].
 pub fn slice(s string, a int, b ...int) string {
-	if s.is_ascii() {
+	if unicodedata.is_ascii(s) {
 		from, to := slice_bounds(s.len, a, if b.len > 0 { b[0] } else { s.len })
 		return s[from..to]
 	}
-	r := s.runes()
+	r := unicodedata.code_points(s)
 	from, to := slice_bounds(r.len, a, if b.len > 0 { b[0] } else { r.len })
-	return r[from..to].string()
+	return unicodedata.from_code_points(r[from..to])
 }
 
 fn slice_bounds(len int, a int, b int) (int, int) {

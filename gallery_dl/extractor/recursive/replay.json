@@ -1,0 +1,17 @@
+{
+ "cases": [
+  {"url": "recursive:https://example.org/list", "responses": [
+    {"url": "https://example.org/list", "text": "<a href=\"https://example.org/1\">1</a> 'http://example.org/2' https://example.org/3\nhttp://\nhttps://example.org/1"}
+  ]},
+  {"url": "r:example.org/list", "responses": [
+    {"url": "https://example.org/list", "text": "nothing"}
+  ]},
+  {"url": "r:https://example.org/missing", "responses": [
+    {"url": "https://example.org/missing", "status": 404, "reason": "Not Found", "text": ""}
+  ]},
+  {"url": "recursive:file://gallery_dl/extractor/recursive/testdata/urls.txt"},
+  {"url": "recursive:file://gallery_dl/extractor/recursive/testdata/invalid.txt"},
+  {"url": "recursive:file://gallery_dl/extractor/recursive/testdata/missing.txt"},
+  {"url": "recursive:file://gallery_dl/extractor/recursive/testdata"}
+ ]
+}

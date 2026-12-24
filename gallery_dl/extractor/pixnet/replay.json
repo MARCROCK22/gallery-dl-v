@@ -1,0 +1,54 @@
+{
+ "cases": [
+  {"url": "https://nick.pixnet.net/album/photo/123-title",
+   "responses": [
+    {"url": "https://api.pixnet.cc/oembed?url=https%3A%2F%2Fnick.pixnet.net%2Falbum%2Fphoto%2F123&format=json", "json": {"title": "a.photo.jpg", "author_name": "nick name", "url": "https://pic.example.net/nick/album/456-x_y.jpg", "width": 1}}
+   ]},
+  {"url": "nick.pixnet.net/album/photo/124",
+   "responses": [
+    {"url": "https://api.pixnet.cc/oembed?*", "json": {"title": "noext", "url": "https://pic.example.net/x"}}
+   ]},
+  {"url": "nick.pixnet.net/album/photo/125",
+   "responses": [
+    {"url": "https://api.pixnet.cc/oembed?*", "json": {"title": null, "url": "https://pic.example.net/x"}}
+   ]},
+  {"url": "https://nick.pixnet.net/album/set/88",
+   "responses": [
+    {"url": "https://nick.pixnet.net/album/set/88", "text": "<meta name=\"author\" content=\"nick (a) (nick)\";><div id=\"breadcrumb\"><a href=\"/album/folder/77\">Folder &amp; name </a> <a href=\"/album/set/88\">Set &lt;name&gt;</a></div><li id=\"x\"><a href=\"https://nick.pixnet.net/album/photo/1#x\"><img src=\"https://pic.example.net/nick/album/1_s.jpg\" alt=\"A &amp; B\"></a></li><li id=\"x\"><a href=\"https://nick.pixnet.net/album/photo/2\"><img src=\"https://pic.example.net/nick/album/1_s.png\"></a></li><a class=\"nextBtn\" href=\"/album/set/88?page=2\">"},
+    {"url": "https://nick.pixnet.net/album/set/88?page=2", "text": "<li id=\"x\"><a href=\"https://nick.pixnet.net/album/photo/3\"><img src=\"https://pic.example.net/nick/album/1_s.jpg\" alt=\"A &amp; B\"></a></li><a class=\"nextBtn\">"}
+   ]},
+  {"url": "https://nick.pixnet.net/album/set/89",
+   "responses": [
+    {"url": "https://nick.pixnet.net/album/set/89", "text": "<meta name=\"author\" content=\"nick (a) (nick)\";><div id=\"breadcrumb\"><a href=\"/folder/\">x</a><a href=\"/album/set/x\">y</a></div><li id=\"x\"><a href=\"https://nick.pixnet.net/album/photo/1\"><img alt=\"A &amp; B\"></a></li>"}
+   ]},
+  {"url": "https://nick.pixnet.net/album/set/90",
+   "responses": [
+    {"url": "https://nick.pixnet.net/album/set/90", "text": "<html></html>"}
+   ]},
+  {"url": "https://nick.pixnet.net/album/set/91",
+   "responses": [
+    {"url": "https://nick.pixnet.net/album/set/91", "text": "<meta name=\"author\" content=\"nick (a) (nick)\";>"}
+   ]},
+  {"url": "https://nick.pixnet.net/album/set/92",
+   "responses": [
+    {"url": "https://nick.pixnet.net/album/set/92", "text": "<meta name=\"author\" content=\"nick (a) (nick)\";><div id=\"breadcrumb\"><a href=\"/album/set/88\">Set</a>"}
+   ]},
+  {"url": "https://nick.pixnet.net/album/folder/77",
+   "responses": [
+    {"url": "https://nick.pixnet.net/album/folder/77", "text": "<meta name=\"author\" content=\"nick (a) (nick)\";><li id=\"x\"><a href=\"https://nick.pixnet.net/album/set/1\"><img alt=\"A &amp; B\"></a></li><li id=\"x\"><a href=\"https://nick.pixnet.net/album/folder/2\"><img alt=\"A &amp; B\"></a></li><a class=\"nextBtn\" href=\"/album/folder/77?page=2\">"},
+    {"url": "https://nick.pixnet.net/album/folder/77?page=2", "text": "<li id=\"x\"><a href=\"https://nick.pixnet.net/album/set/x\"><img alt=\"A &amp; B\"></a></li><input name=\"albumpass\">"}
+   ]},
+  {"url": "https://nick.pixnet.net/blog",
+   "responses": [
+    {"url": "https://nick.pixnet.net/album/list", "text": "<li id=\"y\">none</li>"}
+   ]},
+  {"url": "https://nick.pixnet.net/album/list?x=1",
+   "responses": [
+    {"url": "https://nick.pixnet.net/album/list", "text": "<meta name=\"author\" content=\"nick (a) (nick)\";><li id=\"x\"><a href=\"https://nick.pixnet.net/album/folder/6\"><img alt=\"A &amp; B\"></a></li><li id=\"x\"><a href=\"https://nick.pixnet.net/album/set/7\"><img alt=\"A &amp; B\"></a></li>"}
+   ]},
+  {"url": "nick.pixnet.net",
+   "responses": [
+    {"url": "https://nick.pixnet.net/album/list", "text": "名字<li id=\"x\"><a href=\"https://nick.pixnet.net/album/set/5\"><img></a></li>"}
+   ]}
+ ]
+}

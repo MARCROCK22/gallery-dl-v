@@ -1,0 +1,828 @@
+[{
+ "archive": "",
+ "basecategory": "",
+ "cache": [["gallery_dl.oauth._token_cache-('flickr', 'mykey')", ["acc-ess", "accsecret"]]],
+ "callback": "HTTP/1.1 200 OK\r\n\r\n\nYour 'access-token' and 'access-token-secret' are\n\nacc-ess\naccsecret\n\nThese values have been cached and will automatically be used.\n",
+ "category": "oauth",
+ "class": "OAuthFlickr",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using custom flickr API key (mykey)"],
+  ["info", "oauth", "Please open this URL in your browser:"],
+  ["info", "oauth", "Writing tokens to cache"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"mykey\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"7cJgEJ5YO9XEs23uZ9qJu52opks%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://www.flickr.com/services/oauth/request_token?oauth_callback=https%3A%2F%2Fmikf.github.io%2Fgallery-dl%2Foauth-redirect.html"},
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"mykey\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"RFm8Uz1t6t%2FtMo9bBYBe1yxepIE%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://www.flickr.com/services/oauth/access_token?oauth_token=req&oauth_verifier=ver+ifier"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.flickr.com/services/oauth/authorize?oauth_token=req&perms=read\n\nWaiting for response. (Cancel with Ctrl+c)\n\nYour 'access-token' and 'access-token-secret' are\n\nacc-ess\naccsecret\n\nThese values have been cached and will automatically be used.\n",
+ "subcategory": "flickr"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "callback": "HTTP/1.1 200 OK\r\n\r\n\nYour 'access-token' and 'access-token-secret' are\n\naccess\naccsecret\n\nPut these values into your configuration file as \n'extractor.flickr.access-token' and\n'extractor.flickr.access-token-secret'\nto use them.\n",
+ "category": "oauth",
+ "class": "OAuthFlickr",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default flickr API key ()"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"MlBr0vb5EeOjjpSnjxGll8mDnlY%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://www.flickr.com/services/oauth/request_token?oauth_callback=https%3A%2F%2Fmikf.github.io%2Fgallery-dl%2Foauth-redirect.html"},
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"faUj6qDin98eLzxRB%2F8YW7WIerQ%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://www.flickr.com/services/oauth/access_token?oauth_token=req&oauth_verifier=v"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.flickr.com/services/oauth/authorize?oauth_token=req&perms=read\n\nWaiting for response. (Cancel with Ctrl+c)\n\nYour 'access-token' and 'access-token-secret' are\n\naccess\naccsecret\n\nPut these values into your configuration file as \n'extractor.flickr.access-token' and\n'extractor.flickr.access-token-secret'\nto use them.\n",
+ "subcategory": "flickr"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "cache": [["gallery_dl.oauth._token_cache-('smugmug', 'RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2')", ["access", "accsecret"]]],
+ "callback": "HTTP/1.1 200 OK\r\n\r\n\nYour 'access-token' and 'access-token-secret' are\n\naccess\naccsecret\n\nPut these values into your configuration file as \n'extractor.smugmug.access-token' and\n'extractor.smugmug.access-token-secret'\nor set\n'extractor.smugmug.access-token' to \"cache\"\nto use them.\n",
+ "category": "oauth",
+ "class": "OAuthSmugmug",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default smugmug API key (RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2)"],
+  ["info", "oauth", "Please open this URL in your browser:"],
+  ["info", "oauth", "Writing tokens to cache"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"uRfjZeuPmzljFRd5tWgF17FHc9w%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://api.smugmug.com/services/oauth/1.0a/getRequestToken?oauth_callback=http%3A%2F%2Flocalhost%3A6414%2F"},
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"Um%2BdjdrotyrKryN0SYEdpzePPfM%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://api.smugmug.com/services/oauth/1.0a/getAccessToken?oauth_token=req&oauth_verifier=v"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://api.smugmug.com/services/oauth/1.0a/authorize?oauth_token=req&perms=read\n\nWaiting for response. (Cancel with Ctrl+c)\n\nYour 'access-token' and 'access-token-secret' are\n\naccess\naccsecret\n\nPut these values into your configuration file as \n'extractor.smugmug.access-token' and\n'extractor.smugmug.access-token-secret'\nor set\n'extractor.smugmug.access-token' to \"cache\"\nto use them.\n",
+ "subcategory": "smugmug"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "callback": "",
+ "category": "oauth",
+ "class": "OAuthSmugmug",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "Received empty OAuth response"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default smugmug API key (RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2)"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"uRfjZeuPmzljFRd5tWgF17FHc9w%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://api.smugmug.com/services/oauth/1.0a/getRequestToken?oauth_callback=http%3A%2F%2Flocalhost%3A6414%2F"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://api.smugmug.com/services/oauth/1.0a/authorize?oauth_token=req&perms=read\n\nWaiting for response. (Cancel with Ctrl+c)\n",
+ "subcategory": "smugmug"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "callback": "",
+ "category": "oauth",
+ "class": "OAuthSmugmug",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "Received invalid OAuth response (IndexError: list index out of range)"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default smugmug API key (RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2)"],
+  ["info", "oauth", "Please open this URL in your browser:"],
+  ["warning", "oauth", "Response: \"it's\\r\\n\""]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"uRfjZeuPmzljFRd5tWgF17FHc9w%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://api.smugmug.com/services/oauth/1.0a/getRequestToken?oauth_callback=http%3A%2F%2Flocalhost%3A6414%2F"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://api.smugmug.com/services/oauth/1.0a/authorize?oauth_token=req&perms=read\n\nWaiting for response. (Cancel with Ctrl+c)\n",
+ "subcategory": "smugmug"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "callback": "",
+ "category": "oauth",
+ "class": "OAuthSmugmug",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "Failed to receive OAuth response (UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 5: invalid start byte)"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default smugmug API key (RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2)"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"uRfjZeuPmzljFRd5tWgF17FHc9w%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://api.smugmug.com/services/oauth/1.0a/getRequestToken?oauth_callback=http%3A%2F%2Flocalhost%3A6414%2F"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://api.smugmug.com/services/oauth/1.0a/authorize?oauth_token=req&perms=read\n\nWaiting for response. (Cancel with Ctrl+c)\n",
+ "subcategory": "smugmug"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "callback": "",
+ "category": "oauth",
+ "class": "OAuthSmugmug",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'oauth_token'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default smugmug API key (RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2)"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"uRfjZeuPmzljFRd5tWgF17FHc9w%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://api.smugmug.com/services/oauth/1.0a/getRequestToken?oauth_callback=http%3A%2F%2Flocalhost%3A6414%2F"},
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"vVQTWB4J6ebdyo5KcM3ccsvVXT4%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://api.smugmug.com/services/oauth/1.0a/getAccessToken"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://api.smugmug.com/services/oauth/1.0a/authorize?oauth_token=req&perms=read\n\nWaiting for response. (Cancel with Ctrl+c)\n",
+ "subcategory": "smugmug"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "cache": [["gallery_dl.oauth._token_cache-('tumblr', 'O3hU2tMi5e4Qs5t3vezEi6L0qRORJ5y9oUpSGsrWu8iA3UCc3B')", ["access", "accsecret"]]],
+ "callback": "HTTP/1.1 200 OK\r\n\r\n\nYour 'access-token' and 'access-token-secret' are\n\naccess\naccsecret\n\nThese values have been cached and will automatically be used.\n",
+ "category": "oauth",
+ "class": "OAuthTumblr",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default tumblr API key (O3hU2tMi5e4Qs5t3vezEi6L0qRORJ5y9oUpSGsrWu8iA3UCc3B)"],
+  ["info", "oauth", "Please open this URL in your browser:"],
+  ["info", "oauth", "Writing tokens to cache"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"O3hU2tMi5e4Qs5t3vezEi6L0qRORJ5y9oUpSGsrWu8iA3UCc3B\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"1gRBVJUsghmZlGqdGX6LqWElpY4%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://www.tumblr.com/oauth/request_token?oauth_callback=http%3A%2F%2Flocalhost%3A6414%2F"},
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"O3hU2tMi5e4Qs5t3vezEi6L0qRORJ5y9oUpSGsrWu8iA3UCc3B\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"5kZKZlRguQNy%2BVLQeSKge%2FROKZY%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://www.tumblr.com/oauth/access_token?oauth_token=req&oauth_verifier=v"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.tumblr.com/oauth/authorize?oauth_token=req&perms=read\n\nWaiting for response. (Cancel with Ctrl+c)\n\nYour 'access-token' and 'access-token-secret' are\n\naccess\naccsecret\n\nThese values have been cached and will automatically be used.\n",
+ "subcategory": "tumblr"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "oauth",
+ "class": "OAuthTumblr",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'oauth_token_secret'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default tumblr API key (O3hU2tMi5e4Qs5t3vezEi6L0qRORJ5y9oUpSGsrWu8iA3UCc3B)"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"O3hU2tMi5e4Qs5t3vezEi6L0qRORJ5y9oUpSGsrWu8iA3UCc3B\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"1gRBVJUsghmZlGqdGX6LqWElpY4%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://www.tumblr.com/oauth/request_token?oauth_callback=http%3A%2F%2Flocalhost%3A6414%2F"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "tumblr"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "oauth",
+ "class": "OAuthTumblr",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'401 Unauthorized' for 'https://www.tumblr.com/oauth/request_token?oauth_callback=http%3A%2F%2Flocalhost%3A6414%2F'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default tumblr API key (O3hU2tMi5e4Qs5t3vezEi6L0qRORJ5y9oUpSGsrWu8iA3UCc3B)"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"O3hU2tMi5e4Qs5t3vezEi6L0qRORJ5y9oUpSGsrWu8iA3UCc3B\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_signature=\"1gRBVJUsghmZlGqdGX6LqWElpY4%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://www.tumblr.com/oauth/request_token?oauth_callback=http%3A%2F%2Flocalhost%3A6414%2F"}
+ ],
+ "root": "",
+ "status": 4,
+ "subcategory": "tumblr"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "cache": [["gallery_dl.extractor.deviantart._refresh_token_cache-#5388", "rt"]],
+ "callback": "HTTP/1.1 200 OK\r\n\r\n\nYour 'refresh-token' is\n\nrt\n\nThis value has been cached and will automatically be used.\n",
+ "category": "oauth",
+ "class": "OAuthDeviantart",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default deviantart client ID (5388)"],
+  ["info", "oauth", "Please open this URL in your browser:"],
+  ["info", "oauth", "Writing 'refresh-token' to cache"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "grant_type=authorization_code&code=abc&redirect_uri=https%3A%2F%2Fmikf.github.io%2Fgallery-dl%2Foauth-redirect.html", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic NTM4ODo3NmIwOGM2OWNmYjI3ZjI2ZDYxNjFmOWFiNmQwNjFhMQ==", "content-length": "115", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.deviantart.com/oauth2/token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.deviantart.com/oauth2/authorize?client_id=5388&response_type=code&state=gallery-dl_deviantart_aaaaaaaa&redirect_uri=https%3A//mikf.github.io/gallery-dl/oauth-redirect.html&duration=permanent&scope=browse%20user.manage\n\nWaiting for response. (Cancel with Ctrl+c)\n\nYour 'refresh-token' is\n\nrt\n\nThis value has been cached and will automatically be used.\n",
+ "subcategory": "deviantart"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "cache": [["gallery_dl.extractor.deviantart._refresh_token_cache-#12345", "rt"]],
+ "callback": "HTTP/1.1 200 OK\r\n\r\n\nYour 'refresh-token' is\n\nrt\n\nPut this value into your configuration file as \n'extractor.deviantart.refresh-token'\nor set\n'extractor.deviantart.refresh-token' to \"cache\"\nto use it.\n",
+ "category": "oauth",
+ "class": "OAuthDeviantart",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using custom deviantart client ID (12345)"],
+  ["info", "oauth", "Please open this URL in your browser:"],
+  ["info", "oauth", "Writing 'refresh-token' to cache"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "grant_type=authorization_code&code=abc&redirect_uri=https%3A%2F%2Fmikf.github.io%2Fgallery-dl%2Foauth-redirect.html", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic MTIzNDU6c+ljcmV0", "content-length": "115", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.deviantart.com/oauth2/token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.deviantart.com/oauth2/authorize?client_id=12345&response_type=code&state=gallery-dl_deviantart_aaaaaaaa&redirect_uri=https%3A//mikf.github.io/gallery-dl/oauth-redirect.html&duration=permanent&scope=browse%20user.manage\n\nWaiting for response. (Cancel with Ctrl+c)\n\nYour 'refresh-token' is\n\nrt\n\nPut this value into your configuration file as \n'extractor.deviantart.refresh-token'\nor set\n'extractor.deviantart.refresh-token' to \"cache\"\nto use it.\n",
+ "subcategory": "deviantart"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "callback": "HTTP/1.1 200 OK\r\n\r\n\nYour 'refresh-token' is\n\nrt\n\nPut this value into your configuration file as \n'extractor.deviantart.refresh-token'\nto use it.\n",
+ "category": "oauth",
+ "class": "OAuthDeviantart",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default deviantart client ID (5388)"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "grant_type=authorization_code&code=abc&redirect_uri=https%3A%2F%2Fmikf.github.io%2Fgallery-dl%2Foauth-redirect.html", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic NTM4ODo3NmIwOGM2OWNmYjI3ZjI2ZDYxNjFmOWFiNmQwNjFhMQ==", "content-length": "115", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.deviantart.com/oauth2/token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.deviantart.com/oauth2/authorize?client_id=5388&response_type=code&state=gallery-dl_deviantart_aaaaaaaa&redirect_uri=https%3A//mikf.github.io/gallery-dl/oauth-redirect.html&duration=permanent&scope=browse%20user.manage\n\nWaiting for response. (Cancel with Ctrl+c)\n\nYour 'refresh-token' is\n\nrt\n\nPut this value into your configuration file as \n'extractor.deviantart.refresh-token'\nto use it.\n",
+ "subcategory": "deviantart"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "callback": "HTTP/1.1 200 OK\r\n\r\n'state' mismatch: expected gallery-dl_deviantart_aaaaaaaa, got other.\n",
+ "category": "oauth",
+ "class": "OAuthDeviantart",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default deviantart client ID (5388)"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.deviantart.com/oauth2/authorize?client_id=5388&response_type=code&state=gallery-dl_deviantart_aaaaaaaa&redirect_uri=https%3A//mikf.github.io/gallery-dl/oauth-redirect.html&duration=permanent&scope=browse%20user.manage\n\nWaiting for response. (Cancel with Ctrl+c)\n'state' mismatch: expected gallery-dl_deviantart_aaaaaaaa, got other.\n",
+ "subcategory": "deviantart"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "callback": "HTTP/1.1 200 OK\r\n\r\n'state' mismatch: expected gallery-dl_deviantart_aaaaaaaa, got None.\n",
+ "category": "oauth",
+ "class": "OAuthDeviantart",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default deviantart client ID (5388)"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.deviantart.com/oauth2/authorize?client_id=5388&response_type=code&state=gallery-dl_deviantart_aaaaaaaa&redirect_uri=https%3A//mikf.github.io/gallery-dl/oauth-redirect.html&duration=permanent&scope=browse%20user.manage\n\nWaiting for response. (Cancel with Ctrl+c)\n'state' mismatch: expected gallery-dl_deviantart_aaaaaaaa, got None.\n",
+ "subcategory": "deviantart"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "callback": "HTTP/1.1 200 OK\r\n\r\nRemote server reported an error:\n\n{'error': 'access_denied', 'error_description': 'The user', 'state': 'gallery-dl_deviantart_aaaaaaaa'}\n",
+ "category": "oauth",
+ "class": "OAuthDeviantart",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default deviantart client ID (5388)"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.deviantart.com/oauth2/authorize?client_id=5388&response_type=code&state=gallery-dl_deviantart_aaaaaaaa&redirect_uri=https%3A//mikf.github.io/gallery-dl/oauth-redirect.html&duration=permanent&scope=browse%20user.manage\n\nWaiting for response. (Cancel with Ctrl+c)\nRemote server reported an error:\n\n{'error': 'access_denied', 'error_description': 'The user', 'state': 'gallery-dl_deviantart_aaaaaaaa'}\n",
+ "subcategory": "deviantart"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "callback": "",
+ "category": "oauth",
+ "class": "OAuthDeviantart",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'code'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default deviantart client ID (5388)"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.deviantart.com/oauth2/authorize?client_id=5388&response_type=code&state=gallery-dl_deviantart_aaaaaaaa&redirect_uri=https%3A//mikf.github.io/gallery-dl/oauth-redirect.html&duration=permanent&scope=browse%20user.manage\n\nWaiting for response. (Cancel with Ctrl+c)\n",
+ "subcategory": "deviantart"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "callback": "HTTP/1.1 200 OK\r\n\r\nRemote server reported an error:\n\n{'error': 'invalid_request', 'error_code': None, 'ok': False}\n",
+ "category": "oauth",
+ "class": "OAuthDeviantart",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default deviantart client ID (5388)"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "grant_type=authorization_code&code=abc&redirect_uri=https%3A%2F%2Fmikf.github.io%2Fgallery-dl%2Foauth-redirect.html", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic NTM4ODo3NmIwOGM2OWNmYjI3ZjI2ZDYxNjFmOWFiNmQwNjFhMQ==", "content-length": "115", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.deviantart.com/oauth2/token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.deviantart.com/oauth2/authorize?client_id=5388&response_type=code&state=gallery-dl_deviantart_aaaaaaaa&redirect_uri=https%3A//mikf.github.io/gallery-dl/oauth-redirect.html&duration=permanent&scope=browse%20user.manage\n\nWaiting for response. (Cancel with Ctrl+c)\nRemote server reported an error:\n\n{'error': 'invalid_request', 'error_code': None, 'ok': False}\n",
+ "subcategory": "deviantart"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "callback": "",
+ "category": "oauth",
+ "class": "OAuthDeviantart",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'refresh_token'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default deviantart client ID (5388)"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "grant_type=authorization_code&code=abc&redirect_uri=https%3A%2F%2Fmikf.github.io%2Fgallery-dl%2Foauth-redirect.html", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic NTM4ODo3NmIwOGM2OWNmYjI3ZjI2ZDYxNjFmOWFiNmQwNjFhMQ==", "content-length": "115", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.deviantart.com/oauth2/token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.deviantart.com/oauth2/authorize?client_id=5388&response_type=code&state=gallery-dl_deviantart_aaaaaaaa&redirect_uri=https%3A//mikf.github.io/gallery-dl/oauth-redirect.html&duration=permanent&scope=browse%20user.manage\n\nWaiting for response. (Cancel with Ctrl+c)\n",
+ "subcategory": "deviantart"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "callback": "",
+ "category": "oauth",
+ "class": "OAuthDeviantart",
+ "directory": ["{category}"],
+ "error": ["TypeError", "sequence item 0: expected str instance, int found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default deviantart client ID (5388)"],
+  ["info", "oauth", "Please open this URL in your browser:"],
+  ["info", "oauth", "Writing 'refresh-token' to cache"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "grant_type=authorization_code&code=abc&redirect_uri=https%3A%2F%2Fmikf.github.io%2Fgallery-dl%2Foauth-redirect.html", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic NTM4ODo3NmIwOGM2OWNmYjI3ZjI2ZDYxNjFmOWFiNmQwNjFhMQ==", "content-length": "115", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.deviantart.com/oauth2/token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.deviantart.com/oauth2/authorize?client_id=5388&response_type=code&state=gallery-dl_deviantart_aaaaaaaa&redirect_uri=https%3A//mikf.github.io/gallery-dl/oauth-redirect.html&duration=permanent&scope=browse%20user.manage\n\nWaiting for response. (Cancel with Ctrl+c)\n",
+ "subcategory": "deviantart"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "oauth",
+ "class": "OAuthDeviantart",
+ "directory": ["{category}"],
+ "error": ["TypeError", "'str' object cannot be interpreted as an integer"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default deviantart client ID (5388)"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.deviantart.com/oauth2/authorize?client_id=5388&response_type=code&state=gallery-dl_deviantart_aaaaaaaa&redirect_uri=https%3A//mikf.github.io/gallery-dl/oauth-redirect.html&duration=permanent&scope=browse%20user.manage\n\nWaiting for response. (Cancel with Ctrl+c)\n",
+ "subcategory": "deviantart"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "oauth",
+ "class": "OAuthDeviantart",
+ "directory": ["{category}"],
+ "error": ["OverflowError", "bind(): port must be 0-65535."],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default deviantart client ID (5388)"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.deviantart.com/oauth2/authorize?client_id=5388&response_type=code&state=gallery-dl_deviantart_aaaaaaaa&redirect_uri=https%3A//mikf.github.io/gallery-dl/oauth-redirect.html&duration=permanent&scope=browse%20user.manage\n\nWaiting for response. (Cancel with Ctrl+c)\n",
+ "subcategory": "deviantart"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "oauth",
+ "class": "OAuthDeviantart",
+ "directory": ["{category}"],
+ "error": ["OSError", "[Errno 99] Cannot assign requested address"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default deviantart client ID (5388)"],
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.deviantart.com/oauth2/authorize?client_id=5388&response_type=code&state=gallery-dl_deviantart_aaaaaaaa&redirect_uri=https%3A//mikf.github.io/gallery-dl/oauth-redirect.html&duration=permanent&scope=browse%20user.manage\n\nWaiting for response. (Cancel with Ctrl+c)\n",
+ "subcategory": "deviantart"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "cache": [["gallery_dl.extractor.reddit._refresh_token_cache-#6N9uN0krSDE-ig", "rt"]],
+ "callback": "HTTP/1.1 200 OK\r\n\r\n\nYour 'refresh-token' is\n\nrt\n\nThis value has been cached and will automatically be used.\n",
+ "category": "oauth",
+ "class": "OAuthReddit",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default reddit client ID (6N9uN0krSDE-ig)"],
+  ["info", "oauth", "Please open this URL in your browser:"],
+  ["info", "oauth", "Writing 'refresh-token' to cache"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "grant_type=authorization_code&code=abc&redirect_uri=http%3A%2F%2Flocalhost%3A6414%2F", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic Nk45dU4wa3JTREUtaWc6", "content-length": "84", "content-type": "application/x-www-form-urlencoded", "user-agent": "Python:gallery-dl:0.8.4 (by /u/mikf1)"}, "method": "POST", "url": "https://www.reddit.com/api/v1/access_token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.reddit.com/api/v1/authorize?client_id=6N9uN0krSDE-ig&response_type=code&state=gallery-dl_reddit_aaaaaaaa&redirect_uri=http%3A//localhost%3A6414/&duration=permanent&scope=read%20history\n\nWaiting for response. (Cancel with Ctrl+c)\n\nYour 'refresh-token' is\n\nrt\n\nThis value has been cached and will automatically be used.\n",
+ "subcategory": "reddit"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "cache": [["gallery_dl.extractor.reddit._refresh_token_cache-#own", "rt"]],
+ "callback": "HTTP/1.1 200 OK\r\n\r\n\nYour 'refresh-token' is\n\nrt\n\nThis value has been cached and will automatically be used.\n",
+ "category": "oauth",
+ "class": "OAuthReddit",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using custom reddit client ID (own)"],
+  ["info", "oauth", "Please open this URL in your browser:"],
+  ["info", "oauth", "Writing 'refresh-token' to cache"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "grant_type=authorization_code&code=abc&redirect_uri=http%3A%2F%2Flocalhost%3A6414%2F", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic b3duOg==", "content-length": "84", "content-type": "application/x-www-form-urlencoded", "user-agent": "Python:gallery-dl:0.8.4 (by /u/mikf1)"}, "method": "POST", "url": "https://www.reddit.com/api/v1/access_token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://www.reddit.com/api/v1/authorize?client_id=own&response_type=code&state=gallery-dl_reddit_aaaaaaaa&redirect_uri=http%3A//localhost%3A6414/&duration=permanent&scope=read%20history\n\nWaiting for response. (Cancel with Ctrl+c)\n\nYour 'refresh-token' is\n\nrt\n\nThis value has been cached and will automatically be used.\n",
+ "subcategory": "reddit"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "cache": [["gallery_dl.extractor.mastodon._access_token_cache-mastodon.social", "at"]],
+ "callback": "HTTP/1.1 200 OK\r\n\r\n\nYour 'access-token' is\n\nat\n\nThis value has been cached and will automatically be used.\n",
+ "category": "oauth",
+ "class": "OAuthMastodon",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Using default mastodon.social client ID (dBSHdpsnOUZgxOnjKSQrWEPakO3ctM7HmsyoOd4FcRo)"],
+  ["info", "oauth", "Please open this URL in your browser:"],
+  ["info", "oauth", "Writing 'access-token' to cache"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "grant_type=authorization_code&code=abc&redirect_uri=http%3A%2F%2Flocalhost%3A6414%2F", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic ZEJTSGRwc25PVVpneE9uaktTUXJXRVBha08zY3RNN0htc3lvT2Q0RmNSbzpEZHJPRFRIc19Yb2VPc05WWG5JTFRNYWJ0ZHBXcldPQXRybXc5MXdVMXpJ", "content-length": "84", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mastodon.social/oauth/token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://mastodon.social/oauth/authorize?client_id=dBSHdpsnOUZgxOnjKSQrWEPakO3ctM7HmsyoOd4FcRo&response_type=code&state=gallery-dl_mastodon_aaaaaaaa&redirect_uri=http%3A//localhost%3A6414/&duration=permanent&scope=read\n\nWaiting for response. (Cancel with Ctrl+c)\n\nYour 'access-token' is\n\nat\n\nThis value has been cached and will automatically be used.\n",
+ "subcategory": "mastodon"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "cache": [["gallery_dl.extractor.mastodon._access_token_cache-example.org", "at"], ["gallery_dl.extractor.oauth._register-example.org", {"client-id": "cid", "client-secret": "csecret", "id": "1"}]],
+ "callback": "HTTP/1.1 200 OK\r\n\r\n\nYour 'access-token' is\n\nat\n\nThis value has been cached and will automatically be used.\n",
+ "category": "oauth",
+ "class": "OAuthMastodon",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Registering application for 'example.org'"],
+  ["info", "oauth", "client-id:\ncid"],
+  ["info", "oauth", "client-secret:\ncsecret"],
+  ["info", "oauth", "Using default example.org client ID (cid)"],
+  ["info", "oauth", "Please open this URL in your browser:"],
+  ["info", "oauth", "Writing 'access-token' to cache"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "client_name=gdl%3Aaaaaaaaa&redirect_uris=http%3A%2F%2Flocalhost%3A6414%2F&scopes=read", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "85", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://example.org/api/v1/apps"},
+  {"body": "grant_type=authorization_code&code=abc&redirect_uri=http%3A%2F%2Flocalhost%3A6414%2F", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic Y2lkOmNzZWNyZXQ=", "content-length": "84", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://example.org/oauth/token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://example.org/oauth/authorize?client_id=cid&response_type=code&state=gallery-dl_mastodon_aaaaaaaa&redirect_uri=http%3A//localhost%3A6414/&duration=permanent&scope=read\n\nWaiting for response. (Cancel with Ctrl+c)\n\nYour 'access-token' is\n\nat\n\nThis value has been cached and will automatically be used.\n",
+ "subcategory": "mastodon"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "oauth",
+ "class": "OAuthMastodon",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "Failed to register new application: '{'client_id': 'cid', \"it's\": None}'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Registering application for 'example.org'"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "client_name=gdl%3Aaaaaaaaa&redirect_uris=http%3A%2F%2Flocalhost%3A6414%2F&scopes=read", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "85", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://example.org/api/v1/apps"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "mastodon"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "cache": [["gallery_dl.extractor.pixiv._refresh_token_cache-None", "rt"]],
+ "category": "oauth",
+ "class": "OAuthPixiv",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Please open this URL in your browser:"],
+  ["info", "oauth", "Writing 'refresh-token' to cache"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "client_id=MOBrBDS8blbauoSck0ZfDbtuzpyT&client_secret=lsACyCD94FhDUtGTXi3QzcFE2uU1hqtDaKeqrdwj&code=login&code_verifier=0000000000000000000000000000000000000000000000000000000000000000&grant_type=authorization_code&include_policy=true&redirect_uri=https%3A%2F%2Fapp-api.pixiv.net%2Fweb%2Fv1%2Fusers%2Fauth%2Fpixiv%2Fcallback", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "323", "content-type": "application/x-www-form-urlencoded", "user-agent": "PixivAndroidApp/5.0.234 (Android 11; Pixel 5)"}, "method": "POST", "url": "https://oauth.secure.pixiv.net/auth/token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://app-api.pixiv.net/web/v1/login?code_challenge=YOBb0bGVry-UES-nGXpciCiQWIQM58bflpN1a8YlD1U&code_challenge_method=S256&client=pixiv-android\n\n1) Open your browser's Developer Tools (F12) and switch to the Network tab\n2) Login\n3) Select the last network monitor entry ('callback?state=...')\n4) Copy its 'code' query parameter, paste it below, and press Enter\n\n- This 'code' will expire 30 seconds after logging in.\n- Copy-pasting more than just the 'code' value will work as well,\n  like the entire URL or several query parameters.\n\n\nYour 'refresh-token' is\n\nrt\n\nThis value has been cached and will automatically be used.\n",
+ "subcategory": "pixiv"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "cache": [["gallery_dl.extractor.pixiv._refresh_token_cache-me", "rt"]],
+ "category": "oauth",
+ "class": "OAuthPixiv",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Please open this URL in your browser:"],
+  ["info", "oauth", "Writing 'refresh-token' to cache"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "client_id=cid&client_secret=sec&code=the-code&code_verifier=0000000000000000000000000000000000000000000000000000000000000000&grant_type=authorization_code&include_policy=true&redirect_uri=https%3A%2F%2Fapp-api.pixiv.net%2Fweb%2Fv1%2Fusers%2Fauth%2Fpixiv%2Fcallback", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "264", "content-type": "application/x-www-form-urlencoded", "user-agent": "PixivAndroidApp/5.0.234 (Android 11; Pixel 5)"}, "method": "POST", "url": "https://oauth.secure.pixiv.net/auth/token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://app-api.pixiv.net/web/v1/login?code_challenge=YOBb0bGVry-UES-nGXpciCiQWIQM58bflpN1a8YlD1U&code_challenge_method=S256&client=pixiv-android\n\n1) Open your browser's Developer Tools (F12) and switch to the Network tab\n2) Login\n3) Select the last network monitor entry ('callback?state=...')\n4) Copy its 'code' query parameter, paste it below, and press Enter\n\n- This 'code' will expire 30 seconds after logging in.\n- Copy-pasting more than just the 'code' value will work as well,\n  like the entire URL or several query parameters.\n\n\nYour 'refresh-token' is\n\nrt\n\nThis value has been cached and will automatically be used.\n",
+ "subcategory": "pixiv"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "cache": [],
+ "category": "oauth",
+ "class": "OAuthPixiv",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [
+  ["noop", "", null]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "client_id=MOBrBDS8blbauoSck0ZfDbtuzpyT&client_secret=lsACyCD94FhDUtGTXi3QzcFE2uU1hqtDaKeqrdwj&code=code&code_verifier=0000000000000000000000000000000000000000000000000000000000000000&grant_type=authorization_code&include_policy=true&redirect_uri=https%3A%2F%2Fapp-api.pixiv.net%2Fweb%2Fv1%2Fusers%2Fauth%2Fpixiv%2Fcallback", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "322", "content-type": "application/x-www-form-urlencoded", "user-agent": "PixivAndroidApp/5.0.234 (Android 11; Pixel 5)"}, "method": "POST", "url": "https://oauth.secure.pixiv.net/auth/token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://app-api.pixiv.net/web/v1/login?code_challenge=YOBb0bGVry-UES-nGXpciCiQWIQM58bflpN1a8YlD1U&code_challenge_method=S256&client=pixiv-android\n\n1) Open your browser's Developer Tools (F12) and switch to the Network tab\n2) Login\n3) Select the last network monitor entry ('callback?state=...')\n4) Copy its 'code' query parameter, paste it below, and press Enter\n\n- This 'code' will expire 30 seconds after logging in.\n- Copy-pasting more than just the 'code' value will work as well,\n  like the entire URL or several query parameters.\n\n\nYour 'refresh-token' is\n\nrt\n\nPut this value into your configuration file as \n'extractor.pixiv.refresh-token'\nto use it.\n",
+ "subcategory": "pixiv"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "oauth",
+ "class": "OAuthPixiv",
+ "directory": ["{category}"],
+ "error": ["TypeError", "iter() returned non-iterator of type 'NoneType'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "client_id=MOBrBDS8blbauoSck0ZfDbtuzpyT&client_secret=lsACyCD94FhDUtGTXi3QzcFE2uU1hqtDaKeqrdwj&code=code&code_verifier=0000000000000000000000000000000000000000000000000000000000000000&grant_type=authorization_code&include_policy=true&redirect_uri=https%3A%2F%2Fapp-api.pixiv.net%2Fweb%2Fv1%2Fusers%2Fauth%2Fpixiv%2Fcallback", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "322", "content-type": "application/x-www-form-urlencoded", "user-agent": "PixivAndroidApp/5.0.234 (Android 11; Pixel 5)"}, "method": "POST", "url": "https://oauth.secure.pixiv.net/auth/token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://app-api.pixiv.net/web/v1/login?code_challenge=YOBb0bGVry-UES-nGXpciCiQWIQM58bflpN1a8YlD1U&code_challenge_method=S256&client=pixiv-android\n\n1) Open your browser's Developer Tools (F12) and switch to the Network tab\n2) Login\n3) Select the last network monitor entry ('callback?state=...')\n4) Copy its 'code' query parameter, paste it below, and press Enter\n\n- This 'code' will expire 30 seconds after logging in.\n- Copy-pasting more than just the 'code' value will work as well,\n  like the entire URL or several query parameters.\n\n\n{'error': 'invalid_grant', 'has_error': True}\n'code' expired, try again\n\n",
+ "subcategory": "pixiv"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "oauth",
+ "class": "OAuthPixiv",
+ "directory": ["{category}"],
+ "error": ["TypeError", "iter() returned non-iterator of type 'NoneType'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "client_id=MOBrBDS8blbauoSck0ZfDbtuzpyT&client_secret=lsACyCD94FhDUtGTXi3QzcFE2uU1hqtDaKeqrdwj&code=code&code_verifier=0000000000000000000000000000000000000000000000000000000000000000&grant_type=authorization_code&include_policy=true&redirect_uri=https%3A%2F%2Fapp-api.pixiv.net%2Fweb%2Fv1%2Fusers%2Fauth%2Fpixiv%2Fcallback", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "322", "content-type": "application/x-www-form-urlencoded", "user-agent": "PixivAndroidApp/5.0.234 (Android 11; Pixel 5)"}, "method": "POST", "url": "https://oauth.secure.pixiv.net/auth/token"}
+ ],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://app-api.pixiv.net/web/v1/login?code_challenge=YOBb0bGVry-UES-nGXpciCiQWIQM58bflpN1a8YlD1U&code_challenge_method=S256&client=pixiv-android\n\n1) Open your browser's Developer Tools (F12) and switch to the Network tab\n2) Login\n3) Select the last network monitor entry ('callback?state=...')\n4) Copy its 'code' query parameter, paste it below, and press Enter\n\n- This 'code' will expire 30 seconds after logging in.\n- Copy-pasting more than just the 'code' value will work as well,\n  like the entire URL or several query parameters.\n\n\n{'error': 'other'}\n",
+ "subcategory": "pixiv"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "oauth",
+ "class": "OAuthPixiv",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "User input required (code)"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "oauth", "Please open this URL in your browser:"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "stdout": "\nhttps://app-api.pixiv.net/web/v1/login?code_challenge=YOBb0bGVry-UES-nGXpciCiQWIQM58bflpN1a8YlD1U&code_challenge_method=S256&client=pixiv-android\n\n1) Open your browser's Developer Tools (F12) and switch to the Network tab\n2) Login\n3) Select the last network monitor entry ('callback?state=...')\n4) Copy its 'code' query parameter, paste it below, and press Enter\n\n- This 'code' will expire 30 seconds after logging in.\n- Copy-pasting more than just the 'code' value will work as well,\n  like the entire URL or several query parameters.\n\n",
+ "subcategory": "pixiv"
+}]

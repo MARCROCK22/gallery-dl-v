@@ -1,0 +1,28 @@
+{
+ "cases": [
+  {"url": "generic:https://example.org/dir/page.html?a=b#c", "responses": [
+    {"url": "https://example.org/dir/page.html?a=b#c", "text": "<html><head><title>A &amp; B</title><meta name=\"description\" content=\"Some &quot;text&quot;\"><meta name=\"keywords\" content=\"a, b\"><meta name=\"language\" content=\"en\"><meta itemprop=\"name\" content=\"Name\"><meta name=\"copyright\" content=\"(c)\"><meta property=\"og:site\" content=\"Site\"><meta property=\"og:site_name\" content=\"Site Name\"><meta property=\"og:title\" content=\"OG Title\"><meta property=\"og:description\" content=\"OG Text\"></head><body><img class=\"x\" src=\"https://cdn.example.org/1.jpg\"><IMG SRC='//cdn.example.org/2.png?x=y'><video src=/videos/3.mp4 ><source srcset=\"4.webp 1x, sub/5.webp 2x\"><img src=\"image\"><a href=\"../6.gif#frag\">6</a> url(7.opus) <a href='https://example.org/8.ogv'></a><img src=\"https://cdn.example.org/1.jpg\"></body></html>"}
+  ]},
+  {"url": "g:example.org/dir/", "responses": [
+    {"url": "https://example.org/dir/", "text": "<title></title><img src=\"a.jpg\">"}
+  ]},
+  {"url": "GENERIC:http://example.org/dir/sub/page", "responses": [
+    {"url": "http://example.org/dir/sub/page", "text": "<base target=\"_top\" href=\"https://base.example.org/x/\"><img src=\"a.jpg\"><img src=\"//example.org/b.jpg\"><img src=\"/c.jpg\">"}
+  ]},
+  {"url": "generic:https://example.org/", "responses": [
+    {"url": "https://example.org/", "text": "no images"}
+  ]},
+  {"url": "generic:https://example.org", "responses": [
+    {"url": "https://example.org/", "text": "no path"}
+  ]},
+  {"url": "generic:https://example.org/a b?c d", "responses": [
+    {"url": "https://example.org/a%20b?c%20d", "text": "<img src=1.jpg>"}
+  ]},
+  {"url": "generic:räksmörgås.example.org/dir/ö?", "responses": [
+    {"url": "*", "text": "<img src=\"ä.jpg\">"}
+  ]},
+  {"url": "generic:https://example.org/gone", "responses": [
+    {"url": "https://example.org/gone", "status": 410, "reason": "Gone", "text": ""}
+  ]}
+ ]
+}

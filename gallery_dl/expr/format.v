@@ -162,7 +162,12 @@ pub fn format_value(x Value, spec string) !string {
 			return if spec == '' { x.repr() } else { format_float(x.f64(), parse_spec(spec, 0)!)! }
 		}
 		.datetime {
-			return if spec == '' { x.str() } else { strftime(x.datetime(), spec)! }
+			// a NullDatetime has the same text for every format
+			return if spec == '' || x.datetime().invalid {
+				x.str()
+			} else {
+				strftime(x.datetime(), spec)!
+			}
 		}
 		.custom_none {
 			return 'None'

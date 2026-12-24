@@ -1,0 +1,42 @@
+{
+ "cases": [
+  {"url": "https://tumblrgallery.xyz/tumblrblog/gallery/00123.html",
+   "responses": [
+    {"url": "https://tumblrgallery.xyz/tumblrblog/gallery/00123.html", "text": "<title>no</title><h1>Some &amp; Blog</h1>"},
+    {"url": "https://tumblrgallery.xyz/tumblrblog/gallery/123/1.html", "text": "<div class=\"report\"> <a class=\"xx-co-me\" href=\"https://64.media.example.org/tumblr_abc_1280.jpg\">x</a></div><div class=\"report\"> <a class=\"xx-co-me\" href=\"https://64.media.example.org/tumblr_inline_def_500.png\">x</a></div><div class=\"report\"> <a class=\"xx-co-me\" href=\"https://64.media.example.org/single.gif\">x</a></div>"},
+    {"url": "https://tumblrgallery.xyz/tumblrblog/gallery/123/2.html", "text": "<div class=\"report\"> <a class=\"xx-co-me\" href=\"https://64.media.example.org/a_b.jpg\">x</a></div>"},
+    {"url": "https://tumblrgallery.xyz/tumblrblog/gallery/123/3.html", "text": "", "status": 302, "reason": "Found", "headers": {"Location": "/"}}
+   ]},
+  {"url": "https://tumblrgallery.xyz/tumblrblog/gallery/5.html",
+   "responses": [
+    {"url": "https://tumblrgallery.xyz/tumblrblog/gallery/5.html", "text": ""},
+    {"url": "https://tumblrgallery.xyz/tumblrblog/gallery/5/1.html", "text": "<div class=\"report\"> <a class=\"xx-co-me\" href=\"https://64.media.example.org/x_1.jpg\">x</a></div>", "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://tumblrgallery.xyz/tumblrblog/gallery/6.html", "limit": 2,
+   "responses": [
+    {"url": "https://tumblrgallery.xyz/tumblrblog/gallery/6.html", "text": "<h1>x</h1>"},
+    {"url": "https://tumblrgallery.xyz/tumblrblog/gallery/6/1.html", "text": "<div class=\"report\"> <a class=\"xx-co-me\" href=\"https://64.media.example.org/x_1.jpg\">x</a></div><div class=\"report\"> <a class=\"xx-co-me\" href=\"https://64.media.example.org/x_2.jpg\">x</a></div>"}
+   ]},
+  {"url": "https://tumblrgallery.xyz/post/678.html", "options": {"page-reverse": true},
+   "responses": [
+    {"url": "https://tumblrgallery.xyz/post/678.html", "text": "<title>Some_title &lt;b&gt;bold&lt;/b&gt; &amp;amp; more</title><div class=\"report\"> <a class=\"xx-co-me\" href=\"https://64.media.example.org/tumblr_one.jpg\">x</a></div><div class=\"report\"> <a class=\"xx-co-me\" href=\"https://64.media.example.org/tumblr_inline\">x</a></div><div class=\"report\"> <a class=\"xx-co-me\" href=\"https://64.media.example.org/inline\">x</a></div>"}
+   ]},
+  {"url": "https://tumblrgallery.xyz/post/9.html",
+   "responses": [
+    {"url": "https://tumblrgallery.xyz/post/9.html", "text": "", "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://tumblrgallery.xyz/s.php?q=some+words&x=1",
+   "responses": [
+    {"url": "https://tumblrgallery.xyz/s.php?q=some+words", "text": "<title>search</title>"},
+    {"url": "https://tumblrgallery.xyz/s.php?q=some+words", "text": "<div class=\"title\"><a href=\"post/11.html\">a</a></div><div class=\"title\"><a href=\"post/12.html\">b</a></div><span>1</span> <a class=\"btn btn-primary\" href=\"s.php?q=some+words&page=2\">next</a>"},
+    {"url": "https://tumblrgallery.xyz/post/11.html", "text": "<title>First_post</title><div class=\"report\"> <a class=\"xx-co-me\" href=\"https://64.media.example.org/tumblr_11a_1.jpg\">x</a></div><div class=\"report\"> <a class=\"xx-co-me\" href=\"https://64.media.example.org/tumblr_11b_1.jpg\">x</a></div>"},
+    {"url": "https://tumblrgallery.xyz/post/12.html", "text": ""},
+    {"url": "https://tumblrgallery.xyz/s.php?q=some+words&page=2", "text": "<div class=\"title\"><a href=\"post/13.html\">a</a></div><span>2</span> <a class=\"btn btn-primary\" href=\"s.php?q=some+words&page=2\">next</a>"},
+    {"url": "https://tumblrgallery.xyz/post/13.html", "text": "<title>Third</title><div class=\"report\"> <a class=\"xx-co-me\" href=\"https://64.media.example.org/tumblr_13_1.jpg\">x</a></div>"}
+   ]},
+  {"url": "https://tumblrgallery.xyz/s.php?q=nothing",
+   "responses": [
+    {"url": "https://tumblrgallery.xyz/s.php?q=nothing", "text": ""}
+   ]}
+ ]
+}

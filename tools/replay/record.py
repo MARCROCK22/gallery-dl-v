@@ -354,6 +354,29 @@ def run(case, shared):
     return expect
 
 
+def run_fresh(case, shared, seen):
+    """Run a case in a process of its own, where no other extractor has been before"""
+    read, write = os.pipe()
+    if pid := os.fork():
+        os.close(write)
+        with open(read, "rb") as fp:
+            result, lines = pickle.load(fp)
+        os.waitpid(pid, 0)
+        for path, numbers in lines.items():
+            seen[path] |= numbers
+        if isinstance(result, str):
+            raise NoResponse(result)
+        return result
+    try:
+        result = run(case, shared)
+    except NoResponse as exc:
+        result = str(exc)
+    with open(write, "wb") as fp:
+        pickle.dump((result, seen), fp)
+    sys.stderr.flush()
+    os._exit(0)
+
+
 def lines_of(code, lines):
     lines.update(n for _, _, n in code.co_lines() if n) if hasattr(code, "co_lines") \
         else None
@@ -364,7 +387,7 @@ def lines_of(code, lines):
 
 
 def coverage(files, func):
-    """Run func(), and return the lines of `files` that have been run"""
+    """Run func(seen), and return the lines of `files` that have been run: `seen`"""
     seen = {f: set() for f in files}
 
     def tracer(frame, event, arg):
@@ -379,7 +402,7 @@ def coverage(files, func):
         return local
     sys.settrace(tracer)
     try:
-        func()
+        func(seen)
     finally:
         sys.settrace(None)
     return seen
@@ -449,12 +472,15 @@ def record(site, args):
     files = [os.path.join(root, name + ".py")]
     files += [os.path.join(root, f) for f in replay.get("files", ())]
     list(extractor.extractors())
-    expects = []
+    expects = [None] * len(replay["cases"])
 
-    def cases():
-        for case in replay["cases"]:
+    def cases(seen):
+        # those with 'fresh' first: the others change what their processes begin with
+        for i, case in sorted(enumerate(replay["cases"]), key=lambda c: not c[1].get("fresh")):
+            shared = replay.get("responses", ())
             try:
-                expects.append(run(case, replay.get("responses", ())))
+                expects[i] = run_fresh(case, shared, seen) if case.get("fresh") \
+                    else run(case, shared)
             except NoResponse as exc:
                 raise SystemExit(f"{site}: {case['url']}: no response for {exc}")
 

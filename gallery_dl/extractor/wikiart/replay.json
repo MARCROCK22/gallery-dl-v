@@ -1,0 +1,56 @@
+{
+ "cases": [
+  {"url": "https://www.wikiart.org/en/some-artist",
+   "responses": [
+    {"url": "https://www.wikiart.org/en/some-artist?json=2", "json": {"artistName": "Some Artist", "url": "some-artist", "birthDay": "/Date(1)/"}},
+    {"url": "https://www.wikiart.org/en/some-artist/mode/all-paintings?json=2&layout=new&page=1&resultType=masonry", "json": {"Paintings": [{"id": "id1", "title": "Painting 1", "year": "1900", "width": 100, "height": 200, "artistName": "Some Artist", "image": "https://uploads.example.org/images/some-artist/painting-1.jpg!Large.jpg", "artist": "old"}, {"id": "id2", "title": "Painting 2", "year": "1900", "width": 100, "height": 200, "artistName": "Some Artist", "image": "https://uploads.example.org/images/some-artist/painting-2.jpg!Large.jpg", "artist": "old"}]}},
+    {"url": "https://www.wikiart.org/en/some-artist/mode/all-paintings?json=2&layout=new&page=2&resultType=masonry", "json": {"Paintings": [{"id": "id3", "title": "Painting 3", "year": "1900", "width": 100, "height": 200, "artistName": "Some Artist", "image": "https://uploads.example.org/images/some-artist/painting-3.jpg!Large.jpg", "artist": "old"}]}},
+    {"url": "https://www.wikiart.org/en/some-artist/mode/all-paintings?json=2&layout=new&page=3&resultType=masonry", "json": {"Paintings": null}}
+   ]},
+  {"url": "https://www.wikiart.org/en/some-artist/",
+   "responses": [
+    {"url": "https://www.wikiart.org/en/some-artist?json=2", "json": {"artistName": "Some Artist", "url": "some-artist", "birthDay": "/Date(1)/"}},
+    {"url": "https://www.wikiart.org/en/some-artist/mode/all-paintings?json=2&layout=new&page=1&resultType=masonry", "json": {"Paintings": [{"id": 1}]}}
+   ]},
+  {"url": "wikiart.org/de/some-artist/some-title-1901",
+   "responses": [
+    {"url": "https://www.wikiart.org/de/some-artist?json=2", "json": {"artistName": "Some Artist", "url": "some-artist", "birthDay": "/Date(1)/"}},
+    {"url": "https://www.wikiart.org/de/Search/Some%20Artist%20some-title?json=2&layout=new&page=1&resultType=masonry", "json": {"Paintings": [{"id": "id4", "title": "Painting 4", "year": "1900", "width": 100, "height": 200, "artistName": "Some Artist", "image": "https://uploads.example.org/images/some-artist/painting-4.jpg!Large.jpg", "artist": "old"}]}}
+   ]},
+  {"url": "https://www.wikiart.org/en/some-artist/some-title",
+   "responses": [
+    {"url": "https://www.wikiart.org/en/some-artist?json=2", "json": {"artistName": ""}},
+    {"url": "https://www.wikiart.org/en/Search/some-artist%20some-title?json=2&layout=new&page=1&resultType=masonry", "json": {"Paintings": []}}
+   ]},
+  {"url": "https://www.wikiart.org/en/some-artist/title",
+   "responses": [
+    {"url": "https://www.wikiart.org/en/some-artist?json=2", "json": {"artistName": "Some Artist", "url": "some-artist", "birthDay": "/Date(1)/"}},
+    {"url": "https://www.wikiart.org/en/Search/Some%20Artist%20title?json=2&layout=new&page=1&resultType=masonry", "json": {}}
+   ]},
+  {"url": "https://www.wikiart.org/en/some-artist/title-",
+   "responses": [
+    {"url": "https://www.wikiart.org/en/some-artist?json=2", "json": {"artistName": "Some Artist", "url": "some-artist", "birthDay": "/Date(1)/"}},
+    {"url": "https://www.wikiart.org/en/Search/Some%20Artist%20title-?json=2&layout=new&page=1&resultType=masonry", "json": {}}
+   ]},
+  {"url": "https://www.wikiart.org/en/some-artist/title-%D9%A1",
+   "responses": [
+    {"url": "https://www.wikiart.org/en/some-artist?json=2", "json": {"artistName": "Some Artist", "url": "some-artist", "birthDay": "/Date(1)/"}},
+    {"url": "https://www.wikiart.org/en/Search/Some%20Artist%20title-?json=2&layout=new&page=1&resultType=masonry", "json": {}}
+   ]},
+  {"url": "https://www.wikiart.org/en/some-artist/title-١٢",
+   "responses": [
+    {"url": "https://www.wikiart.org/en/some-artist?json=2", "json": {"artistName": "Some Artist", "url": "some-artist", "birthDay": "/Date(1)/"}},
+    {"url": "https://www.wikiart.org/en/Search/Some%20Artist%20title?json=2&layout=new&page=1&resultType=masonry", "json": {}}
+   ]},
+  {"url": "https://www.wikiart.org/en/paintings-by-genre/some-type?x",
+   "responses": [
+    {"url": "https://www.wikiart.org/en/paintings-by-genre/some-type?json=2&layout=new&page=1&resultType=masonry", "json": {"Paintings": [{"id": "id5", "title": "Painting 5", "year": "1900", "width": 100, "height": 200, "artistName": "Some Artist", "image": "https://uploads.example.org/images/some-artist/painting-5.jpg!Large.jpg", "artist": "old"}]}},
+    {"url": "https://www.wikiart.org/en/paintings-by-genre/some-type?json=2&layout=new&page=2&resultType=masonry", "json": {"Paintings": []}}
+   ]},
+  {"url": "https://www.wikiart.org/en/artists-by-century/12",
+   "responses": [
+    {"url": "https://www.wikiart.org/en/App/Search/Artists-by-century?json=3&layout=new&page=1&resultType=masonry&searchterm=12", "json": {"Artists": [{"title": "A", "artistUrl": "/en/artist-a"}, {"title": "B", "artistUrl": "/en/artist-b"}]}},
+    {"url": "https://www.wikiart.org/en/App/Search/Artists-by-century?json=3&layout=new&page=2&resultType=masonry&searchterm=12", "json": {"Artists": [{"title": "C", "artistUrl": null}]}}
+   ]}
+ ]
+}

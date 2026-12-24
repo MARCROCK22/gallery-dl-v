@@ -1,0 +1,29 @@
+{
+ "cases": [
+  {"url": "https://uploadir.com/u/abc",
+   "responses": [
+    {"url": "https://uploadir.com/u/abc", "text": "", "method": "HEAD", "headers": {"Content-Disposition": "attachment; filename=\"some name.png\"; filename*=UTF-8''s%C3%B6me%20name.PNG"}}
+   ]},
+  {"url": "https://uploadir.com/uploads/def",
+   "responses": [
+    {"url": "https://uploadir.com/u/def", "text": "", "method": "HEAD", "headers": {"Content-Disposition": "inline; filename=\"dir/some name?x.jpg\""}}
+   ]},
+  {"url": "https://uploadir.com/user/uploads/ghi",
+   "responses": [
+    {"url": "https://uploadir.com/u/ghi", "text": "", "method": "HEAD", "status": 302, "reason": "Found", "headers": {"Location": "https://uploadir.com/user/uploads/ghi/download"}},
+    {"url": "https://uploadir.com/user/uploads/ghi/download", "text": "<h2> Some &amp; File.ZIP </h2><form class=\"form\" action=\"/uploads/ghi/get\" method=\"post\"><input name=\"authenticity_token\" value=\"TOKEN+/=\">"}
+   ]},
+  {"url": "uploadir.com/u/none",
+   "responses": [
+    {"url": "https://uploadir.com/u/none", "text": "", "method": "HEAD"}
+   ]},
+  {"url": "https://uploadir.com/u/noloc",
+   "responses": [
+    {"url": "https://uploadir.com/u/noloc", "text": "", "method": "HEAD", "status": 304, "reason": "Not Modified"}
+   ]},
+  {"url": "https://uploadir.com/u/missing",
+   "responses": [
+    {"url": "https://uploadir.com/u/missing", "text": "", "method": "HEAD", "status": 404, "reason": "Not Found"}
+   ]}
+ ]
+}

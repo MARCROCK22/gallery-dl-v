@@ -1,8 +1,8 @@
 module expr
 
 import strings
-import gallery_dl.unicode
-import gallery_dl.value { Value, new_error, none_, v }
+import gallery_dl.unicodedata
+import gallery_dl.value { Value, new_error, v }
 
 // The methods of str and bytes.
 
@@ -109,7 +109,7 @@ fn (x Str) find(sub string, from int, to int, last bool) int {
 }
 
 fn is_blank(x Str, r rune) bool {
-	return if x.is_bytes { r < 0x80 && u8(r).is_space() } else { unicode.is_space(r) }
+	return if x.is_bytes { r < 0x80 && u8(r).is_space() } else { unicodedata.is_space(r) }
 }
 
 fn (x Str) runes() []rune {
@@ -338,10 +338,11 @@ fn (x Str) has_case(upper bool) bool {
 		if x.is_bytes && r >= 0x80 {
 			continue
 		}
-		if if upper { unicode.is_lower(r) } else { unicode.is_upper(r) } || unicode.is_title(r) {
+		other := if upper { unicodedata.is_lower(r) } else { unicodedata.is_upper(r) }
+		if other || unicodedata.is_title(r) {
 			return false
 		}
-		cased = cased || unicode.is_cased(r)
+		cased = cased || unicodedata.is_cased(r)
 	}
 	return cased
 }
@@ -350,13 +351,13 @@ fn (x Str) is_title() bool {
 	mut cased := false
 	mut previous := false
 	for r in x.runes() {
-		if unicode.is_upper(r) || unicode.is_title(r) {
+		if unicodedata.is_upper(r) || unicodedata.is_title(r) {
 			if previous {
 				return false
 			}
 			previous = true
 			cased = true
-		} else if unicode.is_lower(r) {
+		} else if unicodedata.is_lower(r) {
 			if !previous {
 				return false
 			}
@@ -370,7 +371,7 @@ fn (x Str) is_title() bool {
 
 fn is_identifier(s string) bool {
 	for i, r in s.runes() {
-		if (i == 0 && !unicode.is_identifier_start(r)) || !unicode.is_identifier_part(r) {
+		if (i == 0 && !unicodedata.is_identifier_start(r)) || !unicodedata.is_identifier_part(r) {
 			return false
 		}
 	}
@@ -382,12 +383,12 @@ fn (x Str) change_case(name string) string {
 	s := x.s
 	if !x.is_bytes {
 		return match name {
-			'upper' { unicode.to_upper(s) }
-			'lower' { unicode.to_lower(s) }
-			'title' { unicode.to_title(s) }
-			'swapcase' { unicode.swapcase(s) }
-			'casefold' { unicode.casefold(s) }
-			else { unicode.capitalize(s) }
+			'upper' { unicodedata.to_upper(s) }
+			'lower' { unicodedata.to_lower(s) }
+			'title' { unicodedata.to_title(s) }
+			'swapcase' { unicodedata.swapcase(s) }
+			'casefold' { unicodedata.casefold(s) }
+			else { unicodedata.capitalize(s) }
 		}
 	}
 	mut out := []u8{cap: s.len}
@@ -520,7 +521,11 @@ fn (x Str) call(name string, args []Value, kw Value) !Value {
 			from, to := x.span(a[1], a[2])!
 			i := x.find(sub, from, to, name[0] == `r`)
 			if i < 0 && name.ends_with('index') {
-				return value_error(if x.is_bytes { 'subsection not found' } else { 'substring not found' })
+				return value_error(if x.is_bytes {
+					'subsection not found'
+				} else {
+					'substring not found'
+				})
 			}
 			return v(i)
 		}
@@ -605,16 +610,18 @@ fn (x Str) call(name string, args []Value, kw Value) !Value {
 		'isnumeric', 'isprintable', 'isspace', 'istitle', 'isupper' {
 			bind(full, [], args, kw)!
 			return v(match name {
-				'isalnum' { x.all_runes(unicode.is_alnum) }
-				'isalpha' { x.all_runes(unicode.is_alpha) }
+				'isalnum' { x.all_runes(unicodedata.is_alnum) }
+				'isalpha' { x.all_runes(unicodedata.is_alpha) }
 				'isascii' { x.s.is_ascii() }
-				'isdecimal' { x.all_runes(unicode.is_decimal) }
-				'isdigit' { x.all_runes(unicode.is_digit) }
+				'isdecimal' { x.all_runes(unicodedata.is_decimal) }
+				'isdigit' { x.all_runes(unicodedata.is_digit) }
 				'isidentifier' { is_identifier(x.s) }
 				'islower' { x.has_case(false) }
-				'isnumeric' { x.all_runes(unicode.is_numeric) }
-				'isprintable' { x.s == '' || x.all_runes(unicode.is_printable) }
-				'isspace' { x.all_runes(if x.is_bytes { is_byte_space } else { unicode.is_space }) }
+				'isnumeric' { x.all_runes(unicodedata.is_numeric) }
+				'isprintable' { x.s == '' || x.all_runes(unicodedata.is_printable) }
+				'isspace' {
+					x.all_runes(if x.is_bytes { is_byte_space } else { unicodedata.is_space })
+				}
 				'istitle' { x.is_title() }
 				else { x.has_case(true) }
 			})
@@ -745,7 +752,7 @@ fn make_translation(args []Value, kw Value) !Value {
 		return value_error('the first two maketrans arguments must have equal length')
 	}
 	for i, r in from {
-		d.set_key(v(int(r)), int(to[i]))!
+		d.set_key(v(int(r)), v(int(to[i])))!
 	}
 	if given(a[2]) {
 		for r in a[2].s.runes() {
@@ -1032,24 +1039,35 @@ fn utf8_error(s string, i int) (int, string) {
 	return 0, ''
 }
 
-fn decode_error(codec string, s string, at int, size int, why string) IError {
-	return new_error('UnicodeDecodeError', if size == 1 {
-		"'${codec}' codec can't decode byte 0x${s[at]:02x} in position ${at}: ${why}"
-	} else {
-		"'${codec}' codec can't decode bytes in position ${at}-${at + size - 1}: ${why}"
-	})
-}
-
-// replacement is what an error handler makes of bytes that cannot be decoded.
-fn replacement(errors string, bad string) !?string {
+// undecodable is what an error handler makes of the bytes of s[at..at + size].
+fn undecodable(errors string, codec string, s string, at int, size int, why string) !string {
+	bad := s[at..at + size]
 	return match errors {
-		'strict' { none }
-		'ignore' { '' }
-		'replace' { '\ufffd' }
-		'backslashreplace' { bad.bytes().map('\\x${it:02x}').join('') }
-		'surrogateescape' { bad.bytes().map(code_point(u32(it) + 0xdc00)).join('') }
-		'surrogatepass' { bad }
-		else { new_error('LookupError', "unknown error handler name '${errors}'") }
+		'strict' {
+			new_error('UnicodeDecodeError', if size == 1 {
+				"'${codec}' codec can't decode byte 0x${s[at]:02x} in position ${at}: ${why}"
+			} else {
+				"'${codec}' codec can't decode bytes in position ${at}-${at + size - 1}: ${why}"
+			})
+		}
+		'ignore' {
+			''
+		}
+		'replace' {
+			'\ufffd'
+		}
+		'backslashreplace' {
+			bad.bytes().map('\\x${it:02x}').join('')
+		}
+		'surrogateescape' {
+			bad.bytes().map(code_point(u32(it) + 0xdc00)).join('')
+		}
+		'surrogatepass' {
+			bad
+		}
+		else {
+			new_error('LookupError', "unknown error handler name '${errors}'")
+		}
 	}
 }
 
@@ -1084,9 +1102,7 @@ fn decode(s string, encoding string, errors string) !string {
 					i += n
 					continue
 				}
-				sb.write_string(replacement(errors, s[i..i + size])! or {
-					return decode_error('utf-8', s, i, size, why)
-				})
+				sb.write_string(undecodable(errors, 'utf-8', s, i, size, why)!)
 				i += size
 			}
 		}
@@ -1103,9 +1119,7 @@ fn decode(s string, encoding string, errors string) !string {
 						} else {
 							'character maps to <undefined>'
 						}
-						sb.write_string(replacement(errors, s[i..i + 1])! or {
-							return decode_error(codec, s, i, 1, why)
-						})
+						sb.write_string(undecodable(errors, codec, s, i, 1, why)!)
 						i++
 						continue
 					}
@@ -1163,9 +1177,7 @@ fn decode(s string, encoding string, errors string) !string {
 					}
 				}
 				if bad > 0 {
-					sb.write_string(replacement(errors, s[i..i + bad])! or {
-						return decode_error(codec, s, i, bad, why)
-					})
+					sb.write_string(undecodable(errors, codec, s, i, bad, why)!)
 					i += bad
 					continue
 				}

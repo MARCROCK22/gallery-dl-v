@@ -1,5 +1,5 @@
 // The parts of Python's str and unicodedata that depend on the Unicode character database.
-module unicode
+module unicodedata
 
 import strings
 

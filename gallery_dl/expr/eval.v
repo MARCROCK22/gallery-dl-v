@@ -1,7 +1,7 @@
 module expr
 
 import strings
-import gallery_dl.value { Value, new_error, none_, stop_iteration, v }
+import gallery_dl.value { Value, new_error, stop_iteration, v }
 
 fn (s &Scope) eval(n &Node) !Value {
 	if s.depth > 200 {

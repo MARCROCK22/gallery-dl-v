@@ -1,7 +1,7 @@
 module expr
 
 import math
-import gallery_dl.value { TimeDelta, Value, custom_none, new_error, none_, stop_iteration, v }
+import gallery_dl.value { TimeDelta, Value, new_error, stop_iteration, v }
 
 // binary is `a op b` for the operators + - * / // % @ ** << >> & | ^.
 pub fn binary(op string, a Value, b Value) !Value {
@@ -52,7 +52,8 @@ pub fn binary(op string, a Value, b Value) !Value {
 					}
 				}
 				else {
-					if x := date_op(op, a, b)! {
+					x, ok := date_op(op, a, b)!
+					if ok {
 						return x
 					}
 				}
@@ -65,7 +66,8 @@ pub fn binary(op string, a Value, b Value) !Value {
 			if a.type_name() == 'Counter' && b.type_name() == 'Counter' {
 				return counter_op(op, a, b)!
 			}
-			if x := date_op(op, a, b)! {
+			x, ok := date_op(op, a, b)!
+			if ok {
 				return x
 			}
 		}
@@ -76,12 +78,14 @@ pub fn binary(op string, a Value, b Value) !Value {
 			if b.kind in [.text, .bytes, .list, .tuple] {
 				return repeat(b, a)!
 			}
-			if x := date_op(op, a, b)! {
+			x, ok := date_op(op, a, b)!
+			if ok {
 				return x
 			}
 		}
 		'/', '//' {
-			if x := date_op(op, a, b)! {
+			x, ok := date_op(op, a, b)!
+			if ok {
 				return x
 			}
 		}
@@ -89,7 +93,8 @@ pub fn binary(op string, a Value, b Value) !Value {
 			if a.kind == .bytes {
 				return value.bytes(format_percent(a.s, b, true)!.bytes())
 			}
-			if x := date_op(op, a, b)! {
+			x, ok := date_op(op, a, b)!
+			if ok {
 				return x
 			}
 		}
@@ -361,7 +366,8 @@ pub fn compare(op string, a Value, b Value) !bool {
 			0
 		})
 	}
-	if c := date_compare(a, b)! {
+	c, ok := object_compare(a, b)!
+	if ok {
 		return compare_result(op, c)
 	}
 	comparable := (a.is_number() && b.is_number())

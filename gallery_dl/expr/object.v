@@ -1,8 +1,11 @@
 module expr
 
-import gallery_dl.value { Value, new_error, none_, stop_iteration, v }
+import gallery_dl.value { Value, new_error, stop_iteration, v }
 
 // Objects of Python's that `value` has no kind for.
+
+const none_ = value.none_
+const custom_none = value.custom_none
 
 fn type_error(msg string) IError {
 	return new_error('TypeError', msg)
@@ -37,11 +40,6 @@ const missing = Value{
 
 fn given(x Value) bool {
 	return x.kind != .null || x.s == ''
-}
-
-// or_default is the argument, or the default when the call does not have it.
-fn or_default[T](x Value, default T) Value {
-	return if given(x) { x } else { v(default) }
 }
 
 fn plural(n int) string {
@@ -94,8 +92,7 @@ fn bind(fname string, params []string, args []Value, kw Value) ![]Value {
 			for i, p in params {
 				if p[0] != `/` && p.trim('*?') == name {
 					if given(out[i]) {
-						return type_error('argument for ${short}() given by name (\'${name}\') and position (${
-							i + 1})')
+						return type_error("argument for ${short}() given by name ('${name}') and position (${i + 1})")
 					}
 					out[i] = a
 					found = true
@@ -184,7 +181,7 @@ fn (t Type) call(args []Value, kwargs Value) !Value {
 	return construct(t.name, args, kwargs)!
 }
 
-fn (t Type) item(key Value) !Value {
+fn (t Type) item(_ Value) !Value {
 	// list[int] and the like
 	if t.name in ['list', 'dict', 'tuple', 'set', 'frozenset', 'type'] {
 		return type_object(t.name)
@@ -207,62 +204,62 @@ fn type_of(x Value) Value {
 }
 
 const exception_bases = {
-	'Exception':              'BaseException'
-	'KeyboardInterrupt':      'BaseException'
-	'SystemExit':             'BaseException'
-	'GeneratorExit':          'BaseException'
-	'StopIteration':          'Exception'
-	'ArithmeticError':        'Exception'
-	'FloatingPointError':     'ArithmeticError'
-	'OverflowError':          'ArithmeticError'
-	'ZeroDivisionError':      'ArithmeticError'
-	'AssertionError':         'Exception'
-	'AttributeError':         'Exception'
-	'BufferError':            'Exception'
-	'EOFError':               'Exception'
-	'ImportError':            'Exception'
-	'ModuleNotFoundError':    'ImportError'
-	'LookupError':            'Exception'
-	'IndexError':             'LookupError'
-	'KeyError':               'LookupError'
-	'MemoryError':            'Exception'
-	'NameError':              'Exception'
-	'UnboundLocalError':      'NameError'
-	'OSError':                'Exception'
-	'BlockingIOError':        'OSError'
-	'ChildProcessError':      'OSError'
-	'ConnectionError':        'OSError'
-	'BrokenPipeError':        'ConnectionError'
-	'ConnectionAbortedError': 'ConnectionError'
-	'ConnectionRefusedError': 'ConnectionError'
-	'ConnectionResetError':   'ConnectionError'
-	'FileExistsError':        'OSError'
-	'FileNotFoundError':      'OSError'
-	'InterruptedError':       'OSError'
-	'IsADirectoryError':      'OSError'
-	'NotADirectoryError':     'OSError'
-	'PermissionError':        'OSError'
-	'ProcessLookupError':     'OSError'
-	'TimeoutError':           'OSError'
-	'ReferenceError':         'Exception'
-	'RuntimeError':           'Exception'
-	'NotImplementedError':    'RuntimeError'
-	'RecursionError':         'RuntimeError'
-	'SyntaxError':            'Exception'
-	'IndentationError':       'SyntaxError'
-	'SystemError':            'Exception'
-	'TypeError':              'Exception'
-	'ValueError':             'Exception'
-	'UnicodeError':           'ValueError'
-	'UnicodeDecodeError':     'UnicodeError'
-	'UnicodeEncodeError':     'UnicodeError'
+	'Exception':                    'BaseException'
+	'KeyboardInterrupt':            'BaseException'
+	'SystemExit':                   'BaseException'
+	'GeneratorExit':                'BaseException'
+	'StopIteration':                'Exception'
+	'ArithmeticError':              'Exception'
+	'FloatingPointError':           'ArithmeticError'
+	'OverflowError':                'ArithmeticError'
+	'ZeroDivisionError':            'ArithmeticError'
+	'AssertionError':               'Exception'
+	'AttributeError':               'Exception'
+	'BufferError':                  'Exception'
+	'EOFError':                     'Exception'
+	'ImportError':                  'Exception'
+	'ModuleNotFoundError':          'ImportError'
+	'LookupError':                  'Exception'
+	'IndexError':                   'LookupError'
+	'KeyError':                     'LookupError'
+	'MemoryError':                  'Exception'
+	'NameError':                    'Exception'
+	'UnboundLocalError':            'NameError'
+	'OSError':                      'Exception'
+	'BlockingIOError':              'OSError'
+	'ChildProcessError':            'OSError'
+	'ConnectionError':              'OSError'
+	'BrokenPipeError':              'ConnectionError'
+	'ConnectionAbortedError':       'ConnectionError'
+	'ConnectionRefusedError':       'ConnectionError'
+	'ConnectionResetError':         'ConnectionError'
+	'FileExistsError':              'OSError'
+	'FileNotFoundError':            'OSError'
+	'InterruptedError':             'OSError'
+	'IsADirectoryError':            'OSError'
+	'NotADirectoryError':           'OSError'
+	'PermissionError':              'OSError'
+	'ProcessLookupError':           'OSError'
+	'TimeoutError':                 'OSError'
+	'ReferenceError':               'Exception'
+	'RuntimeError':                 'Exception'
+	'NotImplementedError':          'RuntimeError'
+	'RecursionError':               'RuntimeError'
+	'SyntaxError':                  'Exception'
+	'IndentationError':             'SyntaxError'
+	'SystemError':                  'Exception'
+	'TypeError':                    'Exception'
+	'ValueError':                   'Exception'
+	'UnicodeError':                 'ValueError'
+	'UnicodeDecodeError':           'UnicodeError'
+	'UnicodeEncodeError':           'UnicodeError'
 	'json.decoder.JSONDecodeError': 'ValueError'
-	'binascii.Error':         'ValueError'
-	're.error':               'Exception'
-	'Warning':                'Exception'
-	'DeprecationWarning':     'Warning'
-	'UserWarning':            'Warning'
-	'RuntimeWarning':         'Warning'
+	'binascii.Error':               'ValueError'
+	're.error':                     'Exception'
+	'Warning':                      'Exception'
+	'DeprecationWarning':           'Warning'
+	'UserWarning':                  'Warning'
+	'RuntimeWarning':               'Warning'
 }
 
 const builtin_types = ['bool', 'bytes', 'dict', 'enumerate', 'filter', 'float', 'frozenset', 'int',
@@ -275,9 +272,14 @@ fn base_of(name string) string {
 		'object' { '' }
 		'bool' { 'int' }
 		'datetime.datetime' { 'datetime.date' }
-		'collections.OrderedDict', 'collections.defaultdict', 'collections.Counter', 'Counter' { 'dict' }
+		'collections.OrderedDict', 'collections.defaultdict', 'collections.Counter', 'Counter' {
+			'dict'
+		}
 		'BaseException' { 'object' }
-		'urllib.parse.SplitResult', 'urllib.parse.ParseResult', 'SplitResult', 'ParseResult', 'time.struct_time' { 'tuple' }
+		'urllib.parse.SplitResult', 'urllib.parse.ParseResult', 'SplitResult', 'ParseResult',
+		'time.struct_time' {
+			'tuple'
+		}
 		else { exception_bases[name] or { 'object' } }
 	}
 }

@@ -1,7 +1,7 @@
 // Python expressions: what `eval` is in upstream, for filters, `\fE` and `\fF` format strings.
 module expr
 
-import gallery_dl.value { Value, custom_none, new_error }
+import gallery_dl.value { Value, new_error }
 
 // Expression is a compiled expression.
 @[heap]

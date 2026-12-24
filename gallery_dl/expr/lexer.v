@@ -1,6 +1,6 @@
 module expr
 
-import gallery_dl.unicode
+import gallery_dl.unicodedata
 import gallery_dl.value { Value, new_error }
 
 enum TokenKind as u8 {
@@ -25,8 +25,8 @@ struct Token {
 
 const keywords = ['False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await', 'break', 'class',
 	'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'for', 'from', 'global', 'if',
-	'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try', 'while',
-	'with', 'yield']
+	'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try',
+	'while', 'with', 'yield']
 
 const operators3 = ['**=', '//=', '>>=', '<<=', '...']
 const operators2 = ['**', '//', '>>', '<<', '<=', '>=', '==', '!=', '<>', '->', '+=', '-=', '*=',
@@ -181,8 +181,8 @@ fn (mut l Lexer) word() {
 	mut name := s
 	if !s.is_ascii() {
 		for j, r in s.runes() {
-			if (j == 0 && !unicode.is_identifier_start(r)) || !unicode.is_identifier_part(r) {
-				l.fail(if unicode.is_printable(r) {
+			if (j == 0 && !unicodedata.is_identifier_start(r)) || !unicodedata.is_identifier_part(r) {
+				l.fail(if unicodedata.is_printable(r) {
 					"invalid character '${r}' (U+${u32(r):04X})"
 				} else {
 					'invalid non-printable character U+${u32(r):04X}'
@@ -190,7 +190,7 @@ fn (mut l Lexer) word() {
 				return
 			}
 		}
-		name = unicode.normalize('NFKC', s) or { s }
+		name = unicodedata.normalize('NFKC', s) or { s }
 	}
 	l.i = i
 	l.add(if name in keywords { TokenKind.keyword } else { TokenKind.name }, name, l.line)

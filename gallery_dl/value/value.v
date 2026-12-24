@@ -4,7 +4,7 @@ module value
 import math
 import math.big
 import strings
-import gallery_dl.unicode
+import gallery_dl.unicodedata
 
 pub enum Kind as u8 {
 	null
@@ -527,10 +527,10 @@ fn trim_space(s string) string {
 	r := t.runes()
 	mut from := 0
 	mut to := r.len
-	for from < to && unicode.is_space(r[from]) {
+	for from < to && unicodedata.is_space(r[from]) {
 		from++
 	}
-	for to > from && unicode.is_space(r[to - 1]) {
+	for to > from && unicodedata.is_space(r[to - 1]) {
 		to--
 	}
 	return r[from..to].string()
@@ -543,7 +543,7 @@ fn ascii_digits(s string) string {
 	}
 	mut out := []rune{cap: s.len}
 	for r in s.runes() {
-		d := unicode.decimal_value(r)
+		d := unicodedata.decimal_value(r)
 		out << if d >= 0 { rune(`0` + d) } else { r }
 	}
 	return out.string()
@@ -774,7 +774,7 @@ pub fn str_repr(s string) string {
 				if r == rune(quote) {
 					sb.write_u8(`\\`)
 					sb.write_u8(quote)
-				} else if unicode.is_printable(r) {
+				} else if unicodedata.is_printable(r) {
 					sb.write_rune(r)
 				} else {
 					sb.write_string(escape_rune(r))

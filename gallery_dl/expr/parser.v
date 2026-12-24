@@ -1,7 +1,7 @@
 module expr
 
 import strings
-import gallery_dl.value { Value, none_, v }
+import gallery_dl.value { Value, v }
 
 enum NodeKind as u8 {
 	constant
@@ -43,7 +43,7 @@ mut:
 	a       &Node = unsafe { nil }
 	b       &Node = unsafe { nil }
 	c       &Node = unsafe { nil }
-	list    []&Node // operands, elements; the keys of a dict; the positional arguments of a call
+	list    []&Node  // operands, elements; the keys of a dict; the positional arguments of a call
 	ops     []string // of a comparison
 	kws     []Keyword
 	params  []Param
@@ -95,7 +95,7 @@ struct Parser {
 	eof  bool
 mut:
 	i       int
-	last    int // the last token that was looked at
+	last    int  // the last token that was looked at
 	touched bool // whether the parser reached the error of the lexer
 	second  bool
 	memo    map[int]Memo
@@ -1218,8 +1218,7 @@ fn (mut p Parser) star_targets() !&Node {
 				break
 			}
 		}
-		bad := bad_target(n)
-		if bad != unsafe { nil } {
+		if bad := bad_target(n) {
 			if p.second {
 				return p.fail('cannot assign to ${expr_name(bad)}', t.line)
 			}
@@ -1235,9 +1234,10 @@ fn (mut p Parser) star_targets() !&Node {
 		// an operator after the target
 		p.i = start
 		if n := p.binary(0) {
-			bad := bad_target(n)
-			if bad != unsafe { nil } && p.at('in') {
-				return p.fail('cannot assign to ${expr_name(bad)}', line)
+			if bad := bad_target(n) {
+				if p.at('in') {
+					return p.fail('cannot assign to ${expr_name(bad)}', line)
+				}
 			}
 		} else {
 			soft(err)!
@@ -1254,23 +1254,22 @@ fn (mut p Parser) star_targets() !&Node {
 	return list[0]
 }
 
-// bad_target is what cannot be assigned to in a target, and nil when all of it can.
-fn bad_target(n &Node) &Node {
+// bad_target is what cannot be assigned to in a target, and none when all of it can.
+fn bad_target(n &Node) ?&Node {
 	match n.kind {
 		.name, .attribute, .subscript {
-			return unsafe { nil }
+			return none
 		}
 		.starred {
 			return bad_target(n.a)
 		}
 		.list, .tuple {
 			for e in n.list {
-				bad := bad_target(e)
-				if bad != unsafe { nil } {
+				if bad := bad_target(e) {
 					return bad
 				}
 			}
-			return unsafe { nil }
+			return none
 		}
 		else {
 			return unsafe { n }
@@ -1585,7 +1584,11 @@ fn (mut p Parser) strings() !&Node {
 			if !body.is_ascii() {
 				return p.fail('bytes can only contain ASCII literal characters', t.line)
 			}
-			text.write_string(if prefix.contains('r') { body } else { p.unescape_bytes(body, t.line)! })
+			text.write_string(if prefix.contains('r') {
+				body
+			} else {
+				p.unescape_bytes(body, t.line)!
+			})
 		} else {
 			text.write_string(if prefix.contains('r') { body } else { p.unescape(body, t.line)! })
 		}
@@ -1897,12 +1900,9 @@ fn (mut p Parser) unescape(s string, line int) !string {
 					return p.unicode_error(from, from + escaped_len(s[start..]) - 1,
 						'malformed \\N character escape', line)
 				}
-				name := s[i + 1..end]
-				sb.write_string(char_by_name(name) or {
-					return p.unicode_error(from, from + end - start, 'unknown Unicode character name',
-						line)
-				})
-				i = end + 1
+				// there is no table of the names
+				return p.unicode_error(from, from + end - start, 'unknown Unicode character name',
+					line)
 			}
 			else {
 				sb.write_u8(`\\`)

@@ -1,7 +1,7 @@
 module expr
 
 import strings
-import gallery_dl.value { Value, custom_none, new_error, none_, v }
+import gallery_dl.value { Value, new_error, v }
 
 // Python's three ways to format: format() with its mini-language, str.format(), and `%`.
 
@@ -14,7 +14,7 @@ mut:
 	alt       bool
 	zero      bool // a 0 before the width
 	width     int = -1
-	sep       u8  // 0, `,` or `_`
+	sep       u8 // 0, `,` or `_`
 	precision int = -1
 	kind      rune // 0 without one
 }
@@ -152,10 +152,14 @@ pub fn format_value(x Value, spec string) !string {
 					return if spec == '' { x.str() } else { n.d.strftime(spec) }
 				}
 				if n is Time {
-					return if spec == '' { x.str() } else { n.strftime(spec) }
+					return if spec == '' { x.str() } else { n.d.strftime(spec) }
 				}
 				if n is Complex {
-					return if spec == '' { x.repr() } else { format_complex(*n, parse_spec(spec, 0)!)! }
+					return if spec == '' {
+						x.repr()
+					} else {
+						format_complex(*n, parse_spec(spec, 0)!)!
+					}
 				}
 			}
 		}

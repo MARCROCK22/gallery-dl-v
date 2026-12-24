@@ -411,10 +411,6 @@ fn shortest_digits(f f64) Decimal {
 	return Decimal{trimmed.trim_right('0'), point}
 }
 
-fn strip_zeros(s string) string {
-	return if s.contains('.') { s.trim_right('0').trim_right('.') } else { s }
-}
-
 fn exponent(exp int, upper bool) string {
 	e := if upper { 'E' } else { 'e' }
 	n := if exp < 0 { -exp } else { exp }

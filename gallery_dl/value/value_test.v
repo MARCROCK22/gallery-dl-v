@@ -680,3 +680,12 @@ fn test_func_kw() {
 		assert err.msg() == 'one() takes no keyword arguments'
 	}
 }
+
+fn test_os_error() {
+	missing := os_error(2, "it's")
+	assert missing.msg() == '[Errno 2] No such file or directory: "it\'s"'
+	assert (missing as PyError).name == 'FileNotFoundError'
+	full := os_error(28)
+	assert full.msg() == '[Errno 28] No space left on device'
+	assert (full as PyError).name == 'OSError'
+}

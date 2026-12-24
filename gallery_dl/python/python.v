@@ -23,7 +23,7 @@ pub fn import_file(path string) !Module {
 }
 
 // load makes a module out of source code that is part of this program. It has the module
-// gallery_dl.exception under the name `exception`.
+// gallery_dl.exception under the name `exception`, and import_file().
 pub fn load(name string, source string) !Module {
 	return Module{ask('load', v(name), v(source))!}
 }

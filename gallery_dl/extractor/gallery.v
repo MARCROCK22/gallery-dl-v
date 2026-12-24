@@ -40,7 +40,8 @@ mut:
 	metadata(page string) !Value
 	// images emits image(url, metadata) for every file.
 	images(page string, emit Emit) !
-	// assets emits additional gallery assets: dicts with at least 'url' and 'type'.
+	// assets emits additional gallery assets: dicts with at least 'url' and 'type'. All of them are
+	// made before the first message, as upstream's assets() returns a list.
 	assets(page string, emit Emit) !
 }
 
@@ -89,6 +90,9 @@ pub fn gallery_items(mut s GallerySite) ! {
 			data.set('count', imgs.len)
 		}
 	}
+	assets := value.collect(fn [mut s, page] (emit Emit) ! {
+		s.assets(page, emit)!
+	})!
 	reverse := (has_count || !s.images_lazy) && x.config('page-reverse').truthy()
 	limit := if has_count { data.at('count')!.to_int()!.int() } else { i64(-1) }
 
@@ -107,7 +111,7 @@ pub fn gallery_items(mut s GallerySite) ! {
 	x.yield_directory(data)!
 
 	enum_key := x.enum_key
-	s.assets(page, fn [mut x, data, enum_key] (asset Value) ! {
+	for asset in assets {
 		url := asset.at('url')!.str()
 		asset.update(data)
 		asset.set(enum_key, 0)
@@ -115,7 +119,7 @@ pub fn gallery_items(mut s GallerySite) ! {
 			text.nameext_from_url(url, asset)
 		}
 		x.yield_url(url, asset)!
-	})!
+	}
 
 	send := fn [mut x, data, enum_key] (num i64, img Value) ! {
 		url := img.idx(0)!.str()

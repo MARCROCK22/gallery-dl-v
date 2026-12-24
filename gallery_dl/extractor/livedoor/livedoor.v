@@ -7,7 +7,10 @@
 // Extractors for http://blog.livedoor.jp/
 module livedoor
 
-import gallery_dl.extractor { Class }
+import gallery_dl.dt
+import gallery_dl.extractor { Class, Site }
+import gallery_dl.text
+import gallery_dl.value { Emit, Value, new_dict, v }
 
 // site is what the classes have in common.
 const site = Class{
@@ -25,7 +28,9 @@ pub const classes = [
 		subcategory: 'blog'
 		pattern:     r'(?:https?://)?blog\.livedoor\.jp/(\w+)/?(?:$|[?#])'
 		example:     'http://blog.livedoor.jp/USER/'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &LivedoorBlog{}
+		}
 	},
 	Class{
 		...site
@@ -33,6 +38,142 @@ pub const classes = [
 		subcategory: 'post'
 		pattern:     r'(?:https?://)?blog\.livedoor\.jp/(\w+)/archives/(\d+)'
 		example:     'http://blog.livedoor.jp/USER/archives/12345.html'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &LivedoorPost{}
+		}
 	},
 ]
+
+// Livedoor is the base of the livedoor extractors.
+struct Livedoor {
+	extractor.Extractor
+mut:
+	user string
+}
+
+fn (mut x Livedoor) setup() ! {
+	x.user = x.group(0)
+}
+
+// LivedoorSite is a site whose items() is post_items().
+interface LivedoorSite {
+	Site
+mut:
+	// posts emits the post objects.
+	posts(emit Emit) !
+}
+
+// post_items is upstream's LivedoorExtractor.items().
+fn post_items(mut s LivedoorSite) ! {
+	mut x := s.base()
+	s.posts(fn [mut x] (post Value) ! {
+		images := post_images(x.root, post)
+		if images.len > 0 {
+			x.yield_directory(value.dict({
+				'post': post
+			}))!
+			for image in images {
+				x.yield_url(image.at('url')!.str(), image)!
+			}
+		}
+	})!
+}
+
+fn (x &Livedoor) load(data string, body string) Value {
+	mut extr := text.extract_from(data)
+	tags := text.extr(body, 'class="article-tags">', '</dl>')
+	about := extr.get('rdf:about="', '"')
+
+	post := new_dict()
+	post.set('id', text.parse_int(about.all_after_last('/').all_before('.')))
+	post.set('title', text.unescape(extr.get('dc:title="', '"')))
+	category, _, subcategory := text.partition(extr.get('dc:subject="', '"'), ',')
+	// V bug: https://github.com/vlang/v/issues/35907
+	post.set('categories', [v(category), v(subcategory)])
+	post.set('description', extr.get('dc:description="', '"'))
+	post.set('date', dt.parse_iso(extr.get('dc:date="', '"')))
+	post.set('tags', text.split_html(tags)#[1..])
+	post.set('user', x.user)
+	post.set('body', body)
+	return post
+}
+
+fn post_images(root string, post Value) []Value {
+	mut imgs := []Value{}
+	body := post.pop('body').str()
+
+	for i, img in text.extract_iter(body, '<img ', '>') {
+		src := text.extr(img, 'src="', '"')
+		alt := text.extr(img, 'alt="', '"')
+
+		if src == '' {
+			continue
+		}
+		url := if src.contains('://livedoor.blogimg.jp/') {
+			src.replace_once('http:', 'https:').replace('-s.', '.')
+		} else {
+			text.urljoin(root, src)
+		}
+		name, _, ext := text.rpartition(url.all_after_last('/'), '.')
+
+		imgs << value.dict({
+			'url':       v(url)
+			'num':       v(i + 1)
+			'hash':      v(name)
+			'filename':  v(if alt != '' { alt } else { name })
+			'extension': v(ext)
+			'post':      post
+		})
+	}
+
+	return imgs
+}
+
+// LivedoorBlog is for a user's blog on blog.livedoor.jp
+struct LivedoorBlog {
+	Livedoor
+}
+
+fn (mut x LivedoorBlog) items() ! {
+	post_items(mut x)!
+}
+
+fn (mut x LivedoorBlog) posts(emit Emit) ! {
+	mut url := '${x.root}/${x.user}'
+	for url != '' {
+		mut extr := text.extract_from(x.request(url)!.text())
+		for {
+			data := extr.get('<rdf:RDF', '</rdf:RDF>')
+			if data == '' {
+				break
+			}
+			body := extr.get('class="article-body-inner">', 'class="article-footer">')
+			emit(x.load(data, body))!
+		}
+		url = extr.get('<a rel="next" href="', '"')
+	}
+}
+
+// LivedoorPost is for images from a blog post on blog.livedoor.jp
+struct LivedoorPost {
+	Livedoor
+mut:
+	post_id string
+}
+
+fn (mut x LivedoorPost) setup() ! {
+	x.Livedoor.setup()!
+	x.post_id = x.group(1)
+}
+
+fn (mut x LivedoorPost) items() ! {
+	post_items(mut x)!
+}
+
+fn (mut x LivedoorPost) posts(emit Emit) ! {
+	url := '${x.root}/${x.user}/archives/${x.post_id}.html'
+	mut extr := text.extract_from(x.request(url)!.text())
+	data := extr.get('<rdf:RDF', '</rdf:RDF>')
+	body := extr.get('class="article-body-inner">', 'class="article-footer">')
+	emit(x.load(data, body))!
+}

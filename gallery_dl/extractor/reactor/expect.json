@@ -1,0 +1,254 @@
+[{
+ "archive": "{search_tags}_{post_id}_{num}",
+ "basecategory": "reactor",
+ "category": "anime.reactor",
+ "class": "ReactorTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{post_id}_{num:>02}{title[:100]:?_//}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "reactor", "Unable to parse JSON data: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"],
+  ["warning", "reactor", "Unable to parse JSON data: Expecting value: line 1 column 1 (char 0)"]
+ ],
+ "messages": [
+  ["directory", {"search_tags": "Anime Art"}],
+  ["url", "http://img10.reactor.cc/pics/post/full/some-tags-501.jpeg", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "extension": "jpeg", "filename": "some-tags-501", "height": 600, "image_id": 501, "num": 1, "post_id": 11, "search_tags": "Anime Art", "tags": ["Tag c", "tag a", "tag b"], "title": "Some title", "url": "http://img10.reactor.cc/pics/post/full/some-tags-501.jpeg", "user": "Some One", "width": 800}],
+  ["url", "https://img10.reactor.cc/pics/post/full/tags-502.png?a=1", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "extension": "png", "filename": "tags-502", "height": 0, "image_id": 502, "num": 2, "post_id": 11, "search_tags": "Anime Art", "tags": ["Tag c", "tag a", "tag b"], "title": "Some title", "url": "https://img10.reactor.cc/pics/post/full/tags-502.png?a=1", "user": "Some One", "width": 0}],
+  ["url", "http://img1.reactor.cc/pics/post/webm/video-503.webm", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "extension": "webm", "filename": "video-503", "height": 360, "image_id": 503, "num": 3, "post_id": 11, "search_tags": "Anime Art", "tags": ["Tag c", "tag a", "tag b"], "title": "Some title", "url": "http://img1.reactor.cc/pics/post/webm/video-503.webm", "user": "Some One", "width": 640}],
+  ["url", "ytdl:http://www.example.org/embed/abc?a=1&b=2", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "extension": "", "filename": "abc", "height": 2, "image_id": 0, "num": 4, "post_id": 11, "search_tags": "Anime Art", "tags": ["Tag c", "tag a", "tag b"], "title": "Some title", "url": "ytdl:http://www.example.org/embed/abc?a=1&b=2", "user": "Some One", "width": 1}],
+  ["url", "http://img10.reactor.cc/pics/post/full/some-tags-501.jpeg", {"date": {"$date": null}, "description": "a\\/b\\c", "extension": "jpeg", "filename": "some-tags-501", "height": 600, "image_id": 501, "num": 1, "post_id": 12, "search_tags": "Anime Art", "tags": ["tag 1", "tag 2"], "title": "", "url": "http://img10.reactor.cc/pics/post/full/some-tags-501.jpeg", "user": null, "width": 800}],
+  ["url", "http://img1.reactor.cc/pics/post/mp4/video-504.mp4", {"date": {"$date": null}, "description": "a\\/b\\c", "extension": "mp4", "filename": "video-504", "height": 0, "image_id": 504, "num": 2, "post_id": 12, "search_tags": "Anime Art", "tags": ["tag 1", "tag 2"], "title": "", "url": "http://img1.reactor.cc/pics/post/mp4/video-504.mp4", "user": null, "width": 0}]
+ ],
+ "order": [0, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://anime.reactor.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://anime.reactor.cc/tag/Anime+Art"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://anime.reactor.cc/tag/Anime+Art/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://anime.reactor.cc/tag/Anime+Art"}
+ ],
+ "root": "http://anime.reactor.cc",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "s_{search_tags}_{post_id}_{num}",
+ "basecategory": "reactor",
+ "category": "reactor",
+ "class": "ReactorSearchExtractor",
+ "directory": ["{category}", "search", "{search_tags}"],
+ "filename": "{post_id}_{num:>02}{title[:100]:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"search_tags": "Art%20& x"}],
+  ["url", "http://img1.reactor.cc/pics/post/video-503.gif", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "extension": "gif", "filename": "video-503", "height": 360, "image_id": 503, "num": 1, "post_id": 21, "search_tags": "Art%20& x", "tags": ["\"A\""], "title": "", "url": "http://img1.reactor.cc/pics/post/video-503.gif", "user": "Some One", "width": 640}],
+  ["url", "http://img10.reactor.cc/pics/post/full/some-tags-501.jpeg", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "extension": "jpeg", "filename": "some-tags-501", "height": 600, "image_id": 501, "num": 3, "post_id": 21, "search_tags": "Art%20& x", "tags": ["\"A\""], "title": "", "url": "http://img10.reactor.cc/pics/post/full/some-tags-501.jpeg", "user": "Some One", "width": 800}],
+  ["url", "http://img0.reactor.cc/pics/post/full/77.jpg", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "extension": "jpg", "filename": "77", "height": 0, "image_id": 0, "num": 4, "post_id": 21, "search_tags": "Art%20& x", "tags": ["\"A\""], "title": "", "url": "http://img0.reactor.cc/pics/post/full/77.jpg", "user": "Some One", "width": 0}]
+ ],
+ "order": [0, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://reactor.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://reactor.cc/search?q=Art%20&amp;+x"}
+ ],
+ "root": "http://reactor.cc",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "reactor",
+ "category": "pornreactor",
+ "class": "ReactorUserExtractor",
+ "directory": ["{category}", "user", "{user}"],
+ "filename": "{post_id}_{num:>02}{title[:100]:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"user": "Some One&Two"}],
+  ["url", "http://img10.reactor.cc/pics/post/full/some-tags-501.jpeg", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "extension": "jpeg", "filename": "some-tags-501", "height": 600, "image_id": 501, "num": 1, "post_id": 31, "tags": ["Tag c", "tag a", "tag b"], "title": "Some title", "url": "http://img10.reactor.cc/pics/post/full/some-tags-501.jpeg", "user": "Some One&Two", "width": 800}],
+  ["url", "http://img1.reactor.cc/pics/post/mp4/video-504.mp4", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "extension": "mp4", "filename": "video-504", "height": 0, "image_id": 504, "num": 1, "post_id": 32, "tags": ["Tag c", "tag a", "tag b"], "title": "Some title", "url": "http://img1.reactor.cc/pics/post/mp4/video-504.mp4", "user": "Some One&Two", "width": 0}]
+ ],
+ "order": [0, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornreactor.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornreactor.cc/user/Some+One&amp;Two"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pornreactor.cc/user/Some+One/9"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pornreactor.cc/user/Some+One/8"}
+ ],
+ "root": "https://www.pornreactor.cc",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "s_{search_tags}_{post_id}_{num}",
+ "basecategory": "reactor",
+ "category": "pornreactor",
+ "class": "ReactorSearchExtractor",
+ "directory": ["{category}", "search", "{search_tags}"],
+ "filename": "{post_id}_{num:>02}{title[:100]:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"search_tags": "some thing"}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://fapreactor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://fapreactor.com/search/some+thing"}
+ ],
+ "root": "http://fapreactor.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "reactor",
+ "category": "thatpervert",
+ "class": "ReactorPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{post_id}_{num:>02}{title[:100]:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "height": 600, "image_id": 501, "num": 1, "post_id": 41, "tags": ["Tag c", "tag a", "tag b"], "title": "Some title", "url": "http://img10.reactor.cc/pics/post/full/some-tags-501.jpeg", "user": "Some One", "width": 800}],
+  ["url", "http://img10.reactor.cc/pics/post/full/some-tags-501.jpeg", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "extension": "jpeg", "filename": "some-tags-501", "height": 600, "image_id": 501, "num": 1, "post_id": 41, "tags": ["Tag c", "tag a", "tag b"], "title": "Some title", "url": "http://img10.reactor.cc/pics/post/full/some-tags-501.jpeg", "user": "Some One", "width": 800}],
+  ["url", "ytdl:http://www.example.org/embed/abc?a=1&b=2", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "extension": "", "filename": "abc", "height": 2, "image_id": 0, "num": 2, "post_id": 41, "tags": ["Tag c", "tag a", "tag b"], "title": "Some title", "url": "ytdl:http://www.example.org/embed/abc?a=1&b=2", "user": "Some One", "width": 1}],
+  ["url", "http://img1.reactor.cc/pics/post/webm/video-503.webm", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "extension": "webm", "filename": "video-503", "height": 360, "image_id": 503, "num": 3, "post_id": 41, "tags": ["Tag c", "tag a", "tag b"], "title": "Some title", "url": "http://img1.reactor.cc/pics/post/webm/video-503.webm", "user": "Some One", "width": 640}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://thatpervert.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://thatpervert.com/post/41"}
+ ],
+ "root": "http://thatpervert.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "reactor",
+ "category": "joy.reactor",
+ "class": "ReactorPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{post_id}_{num:>02}{title[:100]:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["url", "http://img10.reactor.cc/pics/post/full/some-tags-501.jpeg", {"date": {"$date": "2020-03-04T03:06:07"}, "description": "A & B", "extension": "jpeg", "filename": "some-tags-501", "height": 600, "image_id": 501, "num": 2, "post_id": 42, "tags": ["Tag c", "tag a", "tag b"], "title": "Some title", "url": "http://img10.reactor.cc/pics/post/full/some-tags-501.jpeg", "user": "Some One", "width": 800}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://joy.reactor.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://joy.reactor.cc/post/42"}
+ ],
+ "root": "http://joy.reactor.cc",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "reactor",
+ "category": "reactor",
+ "class": "ReactorPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{post_id}_{num:>02}{title[:100]:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://reactor.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://reactor.cc/post/43"}
+ ],
+ "root": "http://reactor.cc",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "reactor",
+ "category": "reactor",
+ "class": "ReactorPostExtractor",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'404 Not Found' for 'http://reactor.cc/post/44'"],
+ "filename": "{post_id}_{num:>02}{title[:100]:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://reactor.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://reactor.cc/post/44"}
+ ],
+ "root": "http://reactor.cc",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "reactor",
+ "category": "reactor",
+ "class": "ReactorPostExtractor",
+ "directory": ["{category}"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{post_id}_{num:>02}{title[:100]:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://reactor.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://reactor.cc/post/45"}
+ ],
+ "root": "http://reactor.cc",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "reactor",
+ "category": "reactor",
+ "class": "ReactorPostExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{post_id}_{num:>02}{title[:100]:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://reactor.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://reactor.cc/post/46"}
+ ],
+ "root": "http://reactor.cc",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "reactor",
+ "category": "reactor",
+ "class": "ReactorPostExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'datePublished'"],
+ "filename": "{post_id}_{num:>02}{title[:100]:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://reactor.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://reactor.cc/post/47"}
+ ],
+ "root": "http://reactor.cc",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{search_tags}_{post_id}_{num}",
+ "basecategory": "reactor",
+ "category": "some.example.org",
+ "class": "ReactorTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["HttpError", "InvalidURL: Failed to parse: http://reactor:https://some.example.org/tag/abc"],
+ "filename": "{post_id}_{num:>02}{title[:100]:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"search_tags": "abc"}]
+ ],
+ "order": [0],
+ "requests": [],
+ "root": "http://reactor:https:",
+ "status": 4,
+ "subcategory": "tag"
+}]

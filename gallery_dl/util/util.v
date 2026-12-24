@@ -49,12 +49,13 @@ pub fn b36encode(num u64) string {
 	return bencode(num, alphabet_36)
 }
 
+// b36decode is Python's int(data, 36), and 0 for an empty string.
 pub fn b36decode(data string) !Value {
 	if data == '' {
 		return v(0)
 	}
 	return value.parse_int(data, 36) or {
-		value.new_error('ValueError', 'invalid literal for int() with base 36: ${value.str_repr(data)}')
+		return value.new_error('ValueError', 'invalid literal for int() with base 36: ${value.str_repr(data)}')
 	}
 }
 

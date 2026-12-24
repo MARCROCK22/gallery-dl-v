@@ -66,11 +66,13 @@ fn test_b36() {
 	assert b36decode('11')! == v(37)
 	assert b36decode('3f')! == v(123)
 	assert b36decode('kf12oi')! == v(1234567890)
-	if n := b36decode('a-b') {
-		assert false, n.repr()
-	} else {
+	assert b36decode('KF12OI')! == v(1234567890)
+	b36decode('a-b') or {
+		assert value.error_name(err) == 'ValueError'
 		assert err.msg() == "invalid literal for int() with base 36: 'a-b'"
+		return
 	}
+	assert false
 }
 
 fn test_decrypt_xor() {

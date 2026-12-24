@@ -1,0 +1,302 @@
+[{
+ "archive": "{submitid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylSubmissionExtractor",
+ "directory": ["{category}", "{owner_login}"],
+ "filename": "{submitid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2025-01-15T10:20:30"}, "extension": "png", "filename": "some name-12", "folder_name": "Some Folder", "media": {"submission": [{"mediaid": 12, "url": "https://cdn.example.org/~someuser/12/some%20name-12.PNG"}]}, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "submitid": 12, "tags": ["a"], "title": "Title 12", "url": "https://cdn.example.org/~someuser/12/some%20name-12.PNG"}],
+  ["url", "https://cdn.example.org/~someuser/12/some%20name-12.PNG", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23", "x-weasyl-api-key": "KEY"}, "method": "GET", "url": "https://www.weasyl.com/api/submissions/12/view"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{submitid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylSubmissionExtractor",
+ "directory": ["{category}", "{owner_login}"],
+ "filename": "{submitid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.weasyl.com/api/submissions/13/view"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{submitid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylSubmissionExtractor",
+ "directory": ["{category}", "{owner_login}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{submitid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.weasyl.com/api/submissions/14/view"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{submitid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylSubmissionsExtractor",
+ "directory": ["{category}", "{owner_login}"],
+ "filename": "{submitid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"owner_login": "someuser"}],
+  ["url", "https://cdn.example.org/~someuser/1/some%20name-1.PNG", {"date": {"$date": "2025-01-15T10:20:30"}, "extension": "png", "filename": "some name-1", "folderid": null, "media": {"submission": [{"mediaid": 1, "url": "https://cdn.example.org/~someuser/1/some%20name-1.PNG"}]}, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "submitid": 1, "title": "Title 1", "url": "https://cdn.example.org/~someuser/1/some%20name-1.PNG"}],
+  ["url", "https://cdn.example.org/~someuser/3/some%20name-3.PNG", {"date": {"$date": null}, "extension": "png", "filename": "some name-3", "folderid": null, "media": {"submission": [{"mediaid": 3, "url": "https://cdn.example.org/~someuser/3/some%20name-3.PNG"}]}, "owner_login": "someuser", "posted_at": "unknown", "submitid": 3, "title": "Title 3", "url": "https://cdn.example.org/~someuser/3/some%20name-3.PNG"}],
+  ["url", "https://cdn.example.org/~someuser/4/some%20name-4.PNG", {"date": {"$date": "2025-01-15T10:20:30"}, "extension": "png", "filename": "some name-4", "folderid": null, "media": {"submission": [{"mediaid": 4, "url": "https://cdn.example.org/~someuser/4/some%20name-4.PNG"}]}, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "submitid": 4, "title": "Title 4", "url": "https://cdn.example.org/~someuser/4/some%20name-4.PNG"}]
+ ],
+ "order": [0, 1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.weasyl.com/api/users/someuser/gallery"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.weasyl.com/api/users/someuser/gallery?nextid=3"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "submissions"
+},
+{
+ "archive": "{submitid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylSubmissionsExtractor",
+ "directory": ["{category}", "{owner_login}"],
+ "filename": "{submitid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"owner_login": "someuser"}],
+  ["url", "https://cdn.example.org/~someuser/5/some%20name-5.PNG", {"date": {"$date": "2025-01-15T10:20:30"}, "extension": "png", "filename": "some name-5", "folder_name": "Some Folder", "folderid": null, "media": {"submission": [{"mediaid": 5, "url": "https://cdn.example.org/~someuser/5/some%20name-5.PNG"}]}, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "submitid": 5, "tags": ["a"], "title": "Title 5", "url": "https://cdn.example.org/~someuser/5/some%20name-5.PNG"}]
+ ],
+ "order": [0, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23", "x-weasyl-api-key": "KEY"}, "method": "GET", "url": "https://www.weasyl.com/api/users/someuser/gallery"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.weasyl.com/api/submissions/5/view"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.weasyl.com/api/submissions/6/view"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "submissions"
+},
+{
+ "archive": "{submitid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylSubmissionsExtractor",
+ "directory": ["{category}", "{owner_login}"],
+ "error": ["KeyError", "'submissions'"],
+ "filename": "{submitid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"owner_login": "someuser"}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.weasyl.com/api/users/someuser/gallery"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "submissions"
+},
+{
+ "archive": "{submitid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylFolderExtractor",
+ "directory": ["{category}", "{owner_login}", "{folder_name}"],
+ "filename": "{submitid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"folder_name": "Some Folder", "media": {"submission": [{"mediaid": 8, "url": "https://cdn.example.org/~someuser/8/some%20name-8.PNG"}]}, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "submitid": 8, "tags": ["a"], "title": "Title 8"}],
+  ["url", "https://cdn.example.org/~someuser/8/some%20name-8.PNG", {"date": {"$date": "2025-01-15T10:20:30"}, "extension": "png", "filename": "some name-8", "folderid": "678", "media": {"submission": [{"mediaid": 8, "url": "https://cdn.example.org/~someuser/8/some%20name-8.PNG"}]}, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "submitid": 8, "title": "Title 8", "url": "https://cdn.example.org/~someuser/8/some%20name-8.PNG"}],
+  ["url", "https://cdn.example.org/~someuser/9/some%20name-9.PNG", {"date": {"$date": "2025-01-15T10:20:30"}, "extension": "png", "filename": "some name-9", "folderid": "678", "media": {"submission": [{"mediaid": 9, "url": "https://cdn.example.org/~someuser/9/some%20name-9.PNG"}]}, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "submitid": 9, "title": "Title 9", "url": "https://cdn.example.org/~someuser/9/some%20name-9.PNG"}],
+  ["url", "https://cdn.example.org/~someuser/10/some%20name-10.PNG", {"date": {"$date": "2025-01-15T10:20:30"}, "extension": "png", "filename": "some name-10", "folderid": "678", "media": {"submission": [{"mediaid": 10, "url": "https://cdn.example.org/~someuser/10/some%20name-10.PNG"}]}, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "submitid": 10, "title": "Title 10", "url": "https://cdn.example.org/~someuser/10/some%20name-10.PNG"}]
+ ],
+ "order": [2, 2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.weasyl.com/api/users/someuser/gallery?folderid=678"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.weasyl.com/api/submissions/8/view"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.weasyl.com/api/users/someuser/gallery?nextid=9&folderid=678"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{submitid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylFolderExtractor",
+ "directory": ["{category}", "{owner_login}", "{folder_name}"],
+ "error": ["RuntimeError", "generator raised StopIteration"],
+ "filename": "{submitid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.weasyl.com/api/users/someuser/gallery?folderid=1"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{journalid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylJournalExtractor",
+ "directory": ["{category}", "{owner_login}"],
+ "filename": "{journalid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"content": "<p>text 21</p>", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "html", "html": "text:<p>text 21</p>", "journalid": 21, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30.123456", "title": "Journal 21"}],
+  ["url", "text:<p>text 21</p>", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.weasyl.com/api/journals/21/view"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "journal"
+},
+{
+ "archive": "{journalid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylJournalExtractor",
+ "directory": ["{category}", "{owner_login}"],
+ "error": ["TypeError", "can only concatenate str (not \"NoneType\") to str"],
+ "filename": "{journalid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.weasyl.com/api/journals/22/view"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "journal"
+},
+{
+ "archive": "{journalid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylJournalsExtractor",
+ "directory": ["{category}", "{owner_login}"],
+ "filename": "{journalid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"owner_login": "someuser"}],
+  ["url", "text:<p>text 23</p>", {"content": "<p>text 23</p>", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "html", "html": "text:<p>text 23</p>", "journalid": 23, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30.123456", "title": "Journal 23"}],
+  ["url", "text:<p>text 24</p>", {"content": "<p>text 24</p>", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "html", "html": "text:<p>text 24</p>", "journalid": 24, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30.123456", "title": "Journal 24"}]
+ ],
+ "order": [0, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.weasyl.com/journals/someuser"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.weasyl.com/api/journals/23/view"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.weasyl.com/api/journals/24/view"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "journals"
+},
+{
+ "archive": "{submitid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylFavoriteExtractor",
+ "directory": ["{category}", "{user}", "Favorites"],
+ "filename": "{submitid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2025-01-15T10:20:30"}, "extension": "png", "filename": "some name-31", "folder_name": "Some Folder", "media": {"submission": [{"mediaid": 31, "url": "https://cdn.example.org/~someuser/31/some%20name-31.PNG"}]}, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "submitid": 31, "tags": ["a"], "title": "Title 31", "url": "https://cdn.example.org/~someuser/31/some%20name-31.PNG", "user": "some_owner"}],
+  ["url", "https://cdn.example.org/~someuser/31/some%20name-31.PNG", "="],
+  ["directory", {"date": {"$date": "2025-01-15T10:20:30"}, "extension": "png", "filename": "some name-33", "folder_name": "Some Folder", "media": {"submission": [{"mediaid": 33, "url": "https://cdn.example.org/~someuser/33/some%20name-33.PNG"}]}, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "submitid": 33, "tags": ["a"], "title": "Title 33", "url": "https://cdn.example.org/~someuser/33/some%20name-33.PNG", "user": "some_owner"}],
+  ["url", "https://cdn.example.org/~someuser/33/some%20name-33.PNG", "="]
+ ],
+ "order": [2, 2, 5, 5],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.weasyl.com/favorites?userid=12345&feature=submit"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.weasyl.com/api/submissions/31/view"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.weasyl.com/api/submissions/32/view"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.weasyl.com/favorites?userid=12345&feature=submit&nextid=32"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.weasyl.com/api/submissions/33/view"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "{submitid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylFavoriteExtractor",
+ "directory": ["{category}", "{user}", "Favorites"],
+ "filename": "{submitid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2025-01-15T10:20:30"}, "extension": "png", "filename": "some name-34", "folder_name": "Some Folder", "media": {"submission": [{"mediaid": 34, "url": "https://cdn.example.org/~someuser/34/some%20name-34.PNG"}]}, "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "submitid": 34, "tags": ["a"], "title": "Title 34", "url": "https://cdn.example.org/~someuser/34/some%20name-34.PNG", "user": "some_user"}],
+  ["url", "https://cdn.example.org/~someuser/34/some%20name-34.PNG", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.weasyl.com/favorites/some_user?feature=submit"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.weasyl.com/api/submissions/34/view"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "{submitid}",
+ "basecategory": "",
+ "category": "weasyl",
+ "class": "WeasylFavoriteExtractor",
+ "directory": ["{category}", "{user}", "Favorites"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{submitid} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.weasyl.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.weasyl.com/favorites/none?feature=submit"}
+ ],
+ "root": "https://www.weasyl.com",
+ "status": 0,
+ "subcategory": "favorite"
+}]

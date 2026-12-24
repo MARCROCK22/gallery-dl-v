@@ -88,7 +88,7 @@ fn has_method(x Value, name string) bool {
 }
 
 // getattr is x.name.
-fn getattr(x Value, name string) !Value {
+pub fn getattr(x Value, name string) !Value {
 	if name == 'port' && x.type_name() in ['SplitResult', 'ParseResult'] {
 		return url_port(x)!
 	}

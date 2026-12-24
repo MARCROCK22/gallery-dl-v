@@ -20,7 +20,9 @@ pub:
 pub struct Globals {
 pub mut:
 	names map[string]Value
-	// default_none makes every other name util.NONE, instead of a NameError
+	// default_none makes this a collections.defaultdict() of util.NONE. CPython asks it for the names
+	// inside of a lambda or a generator expression, those of built-in functions included, and for
+	// all names when there are no locals; any other name that is missing is a NameError.
 	default_none bool
 }
 
@@ -52,7 +54,8 @@ pub fn compile(source string, name string) !&Expression {
 	}
 }
 
-// eval evaluates the expression with a dict of local variables.
+// eval evaluates the expression with a dict of local variables. With None, the globals are the
+// locals.
 pub fn (e &Expression) eval(locals Value, globals &Globals) !Value {
 	mut scope := &Scope{
 		top:              true
@@ -127,7 +130,8 @@ fn (s &Scope) lookup(name string) !Value {
 		}
 		cur = cur.parent
 	}
-	if s.sees_locals && name !in s.explicit_globals {
+	is_global := !s.sees_locals || name in s.explicit_globals
+	if !is_global {
 		if x := s.locals.items()[name] {
 			return x
 		}
@@ -135,8 +139,10 @@ fn (s &Scope) lookup(name string) !Value {
 	if x := s.globals.names[name] {
 		return x
 	}
-	if s.globals.default_none {
-		return builtin(name) or { return custom_none }
+	if s.globals.default_none && (is_global || s.locals.is_none()) {
+		mut g := unsafe { s.globals }
+		g.names[name] = custom_none
+		return custom_none
 	}
 	if x := builtin(name) {
 		return x
@@ -162,7 +168,10 @@ fn (s &Scope) lookup(name string) !Value {
 }
 
 fn (s &Scope) local_dict() Value {
-	return if s.top { s.locals } else { value.dict(s.vars.clone()) }
+	if s.top {
+		return if s.locals.is_none() { value.dict(s.globals.names.clone()) } else { s.locals }
+	}
+	return value.dict(s.vars.clone())
 }
 
 // assign is `name := x`.
@@ -173,7 +182,7 @@ fn (s &Scope) assign(name string, x Value) {
 	}
 	if !cur.top {
 		cur.vars[name] = x
-	} else if s.top && name !in s.explicit_globals {
+	} else if s.top && name !in s.explicit_globals && !s.locals.is_none() {
 		s.locals.set(name, x)
 	} else {
 		mut g := unsafe { s.globals }

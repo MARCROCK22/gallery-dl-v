@@ -172,13 +172,29 @@ fn test_default_none() {
 	mut g := new_globals()
 	g.default_none = true
 	g.names['b'] = v(5)
-	assert eval_with('a + b * c', {}, g)!.same(custom_none)
-	assert eval_with('a + b * c', {
-		'a': v(2)
-	}, g)!.same(custom_none)
 	assert eval_with('b', {}, g)!.int() == 5
-	assert eval_with('[a for x in "ab"]', {}, g)!.repr() == '[None, None]'
+	assert evaluate('c', g) == "NameError: name 'c' is not defined"
+	assert eval_with("len('abc')", {}, g)!.int() == 3
+	assert eval_with("(lambda: len('abc'))()", {}, g)!.same(custom_none)
+	assert eval_with('list(str(x) for x in (1, 2))', {}, g)!.repr() == '[None, None]'
+	assert eval_with('c', {}, g) or { v(err.msg()) } == v("name 'c' is not defined")
+	assert compile('a + b * c', '')!.eval(none_, g)!.same(custom_none)
+	assert eval_with('a + b * c', {}, g)!.same(custom_none)
 	assert evaluate('int.param', g) == "AttributeError: type object 'int' has no attribute 'param'"
+}
+
+fn test_define() {
+	mut g := new_globals()
+	g.names['f'] = define('f', 'a, b=2, *c', fn (a []Value) !Value {
+		return value.tuple(a)
+	})!
+	assert evaluate('f(1)', g) == '(1, 2, ())'
+	assert evaluate('f(1, 3, 4)', g) == '(1, 3, (4,))'
+	assert evaluate('f(b=1, a=2)', g) == '(2, 1, ())'
+	assert evaluate('f()', g) == "TypeError: f() missing 1 required positional argument: 'a'"
+	assert evaluate('f(1, a=2)', g) == "TypeError: f() got multiple values for argument 'a'"
+	assert evaluate('f(1, d=2)', g) == "TypeError: f() got an unexpected keyword argument 'd'"
+	assert evaluate("std.collections.namedtuple('N', 'x y')(1)", g) == "TypeError: N.__new__() missing 1 required positional argument: 'y'"
 }
 
 fn test_scopes() {

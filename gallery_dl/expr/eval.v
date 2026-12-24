@@ -432,16 +432,39 @@ fn (s &Scope) next_of(n &Node, walk &Walk) !Value {
 }
 
 fn (s &Scope) make_lambda(n &Node) !Value {
-	mut defaults := map[string]Value{}
-	for p in n.params {
-		if p.default != unsafe { nil } {
-			defaults[p.name] = s.eval(p.default)!
-		}
-	}
+	defaults := s.defaults(n.params)!
 	return value.func_kw('<lambda>', fn [s, n, defaults] (args []Value, kw Value) !Value {
 		mut scope := s.child(true, false)
-		bind_lambda(n.params, defaults, args, kw, mut scope.vars)!
+		bind_params('<lambda>', n.params, defaults, args, kw, mut scope.vars)!
 		return scope.eval(n.a)!
+	})
+}
+
+fn (s &Scope) defaults(params []Param) !map[string]Value {
+	mut res := map[string]Value{}
+	for p in params {
+		if p.default != unsafe { nil } {
+			res[p.name] = s.eval(p.default)!
+		}
+	}
+	return res
+}
+
+// define makes a function as Python's `def` does. `params` are its parameters, such as
+// "value, default=0"; `call` gets their values, in this order.
+pub fn define(name string, params string, call fn (a []Value) !Value) !Value {
+	node := parse('lambda ${params}: 0', name, '')!
+	scope := &Scope{
+		top:     true
+		locals:  value.new_dict()
+		globals: &Globals{}
+		stack:   stack_pointer()
+	}
+	defaults := scope.defaults(node.params)!
+	return value.func_kw(name, fn [name, node, defaults, call] (args []Value, kw Value) !Value {
+		mut vars := map[string]Value{}
+		bind_params(name, node.params, defaults, args, kw, mut vars)!
+		return call(node.params.map(vars[it.name] or { none_ }))!
 	})
 }
 
@@ -456,8 +479,8 @@ fn quoted_names(names []string) string {
 	return quoted[..quoted.len - 1].join(', ') + ', and ' + quoted.last()
 }
 
-// bind_lambda gives the parameters of a lambda their values.
-fn bind_lambda(params []Param, defaults map[string]Value, args []Value, kw Value, mut vars map[string]Value) ! {
+// bind_params gives the parameters of a function that is written in Python their values.
+fn bind_params(fname string, params []Param, defaults map[string]Value, args []Value, kw Value, mut vars map[string]Value) ! {
 	positional := params.filter(it.kind in [u8(0), `/`])
 	has_star := params.any(it.kind == `*`)
 	for i, p in positional {
@@ -487,12 +510,12 @@ fn bind_lambda(params []Param, defaults map[string]Value, args []Value, kw Value
 				continue
 			}
 			if params.any(it.name == name && it.kind == `/`) {
-				return type_error("<lambda>() got some positional-only arguments passed as keyword arguments: '${name}'")
+				return type_error("${fname}() got some positional-only arguments passed as keyword arguments: '${name}'")
 			}
-			return type_error("<lambda>() got an unexpected keyword argument '${name}'")
+			return type_error("${fname}() got an unexpected keyword argument '${name}'")
 		}
 		if name in vars {
-			return type_error("<lambda>() got multiple values for argument '${name}'")
+			return type_error("${fname}() got multiple values for argument '${name}'")
 		}
 		vars[name] = x
 	}
@@ -501,7 +524,7 @@ fn bind_lambda(params []Param, defaults map[string]Value, args []Value, kw Value
 		least := positional.filter(it.name !in defaults).len
 		takes := if least < n { 'from ${least} to ${n}' } else { n.str() }
 		were := if args.len == 1 { 'was' } else { 'were' }
-		return type_error('<lambda>() takes ${takes} positional argument${if n == 1 && least == n {
+		return type_error('${fname}() takes ${takes} positional argument${if n == 1 && least == n {
 			''
 		} else {
 			's'
@@ -522,9 +545,9 @@ fn bind_lambda(params []Param, defaults map[string]Value, args []Value, kw Value
 		}
 	}
 	if absent.len > 0 {
-		return type_error('<lambda>() missing ${absent.len} required positional argument${plural(absent.len)}: ${quoted_names(absent)}')
+		return type_error('${fname}() missing ${absent.len} required positional argument${plural(absent.len)}: ${quoted_names(absent)}')
 	}
 	if absent_kw.len > 0 {
-		return type_error('<lambda>() missing ${absent_kw.len} required keyword-only argument${plural(absent_kw.len)}: ${quoted_names(absent_kw)}')
+		return type_error('${fname}() missing ${absent_kw.len} required keyword-only argument${plural(absent_kw.len)}: ${quoted_names(absent_kw)}')
 	}
 }

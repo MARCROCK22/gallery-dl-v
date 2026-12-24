@@ -24,7 +24,8 @@ fn native(n value.Native) Value {
 	return value.native(n)
 }
 
-type Builtin = fn (args []Value, kw Value) !Value
+// V bug: https://github.com/vlang/v/issues/35888 (value.Value instead of Value)
+type Builtin = fn (args []value.Value, kw value.Value) !value.Value
 
 fn func(name string, call Builtin) Value {
 	return value.builtin(name, call)

@@ -1,0 +1,531 @@
+[{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenUserExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://cum.st/creators/onlyfans/1?tab=posts", {"_extractor": "OnlyhavenUserPostsExtractor"}]
+ ],
+ "order": [0],
+ "requests": [],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenUserExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://cum.st/creators/onlyfans/1?tab=posts&pppage=3", {"_extractor": "OnlyhavenUserPostsExtractor"}],
+  ["queue", "https://cum.st/creators/onlyfans/1?tab=dms", {"_extractor": "OnlyhavenUserDmsExtractor"}]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenUserExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "onlyhaven", "Invalid include 'x'"]
+ ],
+ "messages": [
+  ["queue", "https://cum.st/creators/onlyfans/1?tab=dms", {"_extractor": "OnlyhavenUserDmsExtractor"}],
+  ["queue", "https://cum.st/creators/onlyfans/1?tab=posts&x", {"_extractor": "OnlyhavenUserPostsExtractor"}]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenPostExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "filename": "some file 0", "id": "f0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}, {"extension": "png", "filename": "noext", "id": "f1", "kind": "image", "locked": false, "originalFilename": "noext", "position": 1, "storageKey": "k1", "url": "https://cdn.cum.st/media/k1/original.png", "variants": [{"bytes": 5, "name": "small.webp"}, {"bytes": 9, "name": "original.png"}, {"bytes": 9, "name": "other.gif"}]}, {"extension": "mp4", "filename": "original", "id": "f2", "kind": "image", "locked": false, "originalFilename": null, "position": 2, "storageKey": "k2", "url": "https://cdn.cum.st/media/k2/a/original.mp4", "variants": [{"name": "a/original.mp4"}]}, {"extension": "jpg", "filename": "some file 3", "id": null, "kind": "image", "locked": false, "originalFilename": "some file 3.JPG", "position": 3, "storageKey": "k3", "url": "https://cdn.cum.st/media/k3/y.jpg", "variants": [{"name": "x.jpg"}, {"bytes": 1, "name": "y.jpg"}]}], "caption": "caption 10", "count": 4, "date": {"$date": "2026-07-23T22:53:01"}, "id": "10", "published": 1784847181, "service": "onlyfans", "title": "caption 10", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": ["alt", "slim"]}, "username": "name1"}],
+  ["url", "https://cdn.cum.st/media/k0/original.jpg", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f0", "filename": "some file 0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}, {"extension": "png", "filename": "noext", "id": "f1", "kind": "image", "locked": false, "originalFilename": "noext", "position": 1, "storageKey": "k1", "url": "https://cdn.cum.st/media/k1/original.png", "variants": [{"bytes": 5, "name": "small.webp"}, {"bytes": 9, "name": "original.png"}, {"bytes": 9, "name": "other.gif"}]}, {"extension": "mp4", "filename": "original", "id": "f2", "kind": "image", "locked": false, "originalFilename": null, "position": 2, "storageKey": "k2", "url": "https://cdn.cum.st/media/k2/a/original.mp4", "variants": [{"name": "a/original.mp4"}]}, {"extension": "jpg", "filename": "some file 3", "id": null, "kind": "image", "locked": false, "originalFilename": "some file 3.JPG", "position": 3, "storageKey": "k3", "url": "https://cdn.cum.st/media/k3/y.jpg", "variants": [{"name": "x.jpg"}, {"bytes": 1, "name": "y.jpg"}]}], "caption": "caption 10", "count": 4, "date": {"$date": "2026-07-23T22:53:01"}, "extension": "jpg", "file_id": "f0", "filename": "some file 0", "id": "10", "kind": "image", "locked": false, "num": 1, "originalFilename": "some file 0.JPG", "position": 0, "published": 1784847181, "service": "onlyfans", "storageKey": "k0", "title": "caption 10", "url": "https://cdn.cum.st/media/k0/original.jpg", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": ["alt", "slim"]}, "username": "name1", "variants": [{"bytes": 100, "name": "original.jpg"}]}],
+  ["url", "https://cdn.cum.st/media/k1/original.png", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f0", "filename": "some file 0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}, {"extension": "png", "file_id": "f1", "filename": "noext", "kind": "image", "locked": false, "originalFilename": "noext", "position": 1, "storageKey": "k1", "url": "https://cdn.cum.st/media/k1/original.png", "variants": [{"bytes": 5, "name": "small.webp"}, {"bytes": 9, "name": "original.png"}, {"bytes": 9, "name": "other.gif"}]}, {"extension": "mp4", "filename": "original", "id": "f2", "kind": "image", "locked": false, "originalFilename": null, "position": 2, "storageKey": "k2", "url": "https://cdn.cum.st/media/k2/a/original.mp4", "variants": [{"name": "a/original.mp4"}]}, {"extension": "jpg", "filename": "some file 3", "id": null, "kind": "image", "locked": false, "originalFilename": "some file 3.JPG", "position": 3, "storageKey": "k3", "url": "https://cdn.cum.st/media/k3/y.jpg", "variants": [{"name": "x.jpg"}, {"bytes": 1, "name": "y.jpg"}]}], "caption": "caption 10", "count": 4, "date": {"$date": "2026-07-23T22:53:01"}, "extension": "png", "file_id": "f1", "filename": "noext", "id": "10", "kind": "image", "locked": false, "num": 2, "originalFilename": "noext", "position": 1, "published": 1784847181, "service": "onlyfans", "storageKey": "k1", "title": "caption 10", "url": "https://cdn.cum.st/media/k1/original.png", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": ["alt", "slim"]}, "username": "name1", "variants": [{"bytes": 5, "name": "small.webp"}, {"bytes": 9, "name": "original.png"}, {"bytes": 9, "name": "other.gif"}]}],
+  ["url", "https://cdn.cum.st/media/k2/a/original.mp4", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f0", "filename": "some file 0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}, {"extension": "png", "file_id": "f1", "filename": "noext", "kind": "image", "locked": false, "originalFilename": "noext", "position": 1, "storageKey": "k1", "url": "https://cdn.cum.st/media/k1/original.png", "variants": [{"bytes": 5, "name": "small.webp"}, {"bytes": 9, "name": "original.png"}, {"bytes": 9, "name": "other.gif"}]}, {"extension": "mp4", "file_id": "f2", "filename": "original", "kind": "image", "locked": false, "originalFilename": null, "position": 2, "storageKey": "k2", "url": "https://cdn.cum.st/media/k2/a/original.mp4", "variants": [{"name": "a/original.mp4"}]}, {"extension": "jpg", "filename": "some file 3", "id": null, "kind": "image", "locked": false, "originalFilename": "some file 3.JPG", "position": 3, "storageKey": "k3", "url": "https://cdn.cum.st/media/k3/y.jpg", "variants": [{"name": "x.jpg"}, {"bytes": 1, "name": "y.jpg"}]}], "caption": "caption 10", "count": 4, "date": {"$date": "2026-07-23T22:53:01"}, "extension": "mp4", "file_id": "f2", "filename": "original", "id": "10", "kind": "image", "locked": false, "num": 3, "originalFilename": null, "position": 2, "published": 1784847181, "service": "onlyfans", "storageKey": "k2", "title": "caption 10", "url": "https://cdn.cum.st/media/k2/a/original.mp4", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": ["alt", "slim"]}, "username": "name1", "variants": [{"name": "a/original.mp4"}]}],
+  ["url", "https://cdn.cum.st/media/k3/y.jpg", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f0", "filename": "some file 0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}, {"extension": "png", "file_id": "f1", "filename": "noext", "kind": "image", "locked": false, "originalFilename": "noext", "position": 1, "storageKey": "k1", "url": "https://cdn.cum.st/media/k1/original.png", "variants": [{"bytes": 5, "name": "small.webp"}, {"bytes": 9, "name": "original.png"}, {"bytes": 9, "name": "other.gif"}]}, {"extension": "mp4", "file_id": "f2", "filename": "original", "kind": "image", "locked": false, "originalFilename": null, "position": 2, "storageKey": "k2", "url": "https://cdn.cum.st/media/k2/a/original.mp4", "variants": [{"name": "a/original.mp4"}]}, {"extension": "jpg", "file_id": null, "filename": "some file 3", "kind": "image", "locked": false, "originalFilename": "some file 3.JPG", "position": 3, "storageKey": "k3", "url": "https://cdn.cum.st/media/k3/y.jpg", "variants": [{"name": "x.jpg"}, {"bytes": 1, "name": "y.jpg"}]}], "caption": "caption 10", "count": 4, "date": {"$date": "2026-07-23T22:53:01"}, "extension": "jpg", "file_id": null, "filename": "some file 3", "id": "10", "kind": "image", "locked": false, "num": 4, "originalFilename": "some file 3.JPG", "position": 3, "published": 1784847181, "service": "onlyfans", "storageKey": "k3", "title": "caption 10", "url": "https://cdn.cum.st/media/k3/y.jpg", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": ["alt", "slim"]}, "username": "name1", "variants": [{"name": "x.jpg"}, {"bytes": 1, "name": "y.jpg"}]}]
+ ],
+ "order": [2, 2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/post/10"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/profile"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenPostExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [
+  ["warning", "onlyhaven", "11/0: 'Locked' file"],
+  ["warning", "onlyhaven", "11/None: General error (KeyError: 'variants')"]
+ ],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"id": "l", "locked": true, "position": 0}, {"id": "m"}, {"extension": "jpg", "filename": "some file 2", "id": "f2", "kind": "image", "locked": false, "originalFilename": "some file 2.JPG", "position": 2, "storageKey": "k2", "url": "https://cdn.cum.st/media/k2/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": null, "captionText": "text &amp;", "count": 1, "date": {"$date": "2026-07-28T04:49:51"}, "id": "11", "published": null, "service": "onlyfans", "title": "text &amp;", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": []}, "username": "name1"}],
+  ["url", "https://cdn.cum.st/media/k2/original.jpg", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"id": "l", "locked": true, "position": 0}, {"id": "m"}, {"extension": "jpg", "file_id": "f2", "filename": "some file 2", "kind": "image", "locked": false, "originalFilename": "some file 2.JPG", "position": 2, "storageKey": "k2", "url": "https://cdn.cum.st/media/k2/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": null, "captionText": "text &amp;", "count": 1, "date": {"$date": "2026-07-28T04:49:51"}, "extension": "jpg", "file_id": "f2", "filename": "some file 2", "id": "11", "kind": "image", "locked": false, "num": 1, "originalFilename": "some file 2.JPG", "position": 2, "published": null, "service": "onlyfans", "storageKey": "k2", "title": "text &amp;", "url": "https://cdn.cum.st/media/k2/original.jpg", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": []}, "username": "name1", "variants": [{"bytes": 100, "name": "original.jpg"}]}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/post/11"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/profile"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenPostExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": null, "attachments": [], "caption": "x", "captionHtml": "<p>a &amp;<br>b</p> <b>c</b>", "count": 0, "creatorId": "77", "date": {"$date": null}, "id": "12", "published": 0, "service": "onlyfans", "title": "a & b c", "user": "77"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/post/12"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenPostExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [], "caption": "", "count": 0, "creatorId": "77", "date": {"$date": "2026-07-23T22:53:01"}, "id": "13", "published": 1784847181, "service": "onlyfans", "title": "", "user": "77", "user_profile": {"displayName": "Some Name", "id": "77", "name": "name77", "tags": []}, "username": "name77"}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/post/13"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/77/profile"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenPostExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "error": ["ValueError", "max() arg is an empty sequence"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/post/14"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/profile"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenPostExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://cum.st/api/v1/onlyfans/user/1/post/15'"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/post/15"}
+ ],
+ "root": "https://cum.st",
+ "status": 4,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenPostExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "error": ["KeyError", "'name'"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/post/16"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/profile"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenPostExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/post/17"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/profile"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenDmExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "dm"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "filename": "some file 0", "id": "f0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption d1", "count": 1, "date": {"$date": "2026-07-23T22:53:01"}, "id": "d1", "published": 1784847181, "service": "onlyfans", "title": "caption d1", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": ["alt", "slim"]}, "username": "name1"}],
+  ["url", "https://cdn.cum.st/media/k0/original.jpg", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f0", "filename": "some file 0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption d1", "count": 1, "date": {"$date": "2026-07-23T22:53:01"}, "extension": "jpg", "file_id": "f0", "filename": "some file 0", "id": "d1", "kind": "image", "locked": false, "num": 1, "originalFilename": "some file 0.JPG", "position": 0, "published": 1784847181, "service": "onlyfans", "storageKey": "k0", "title": "caption d1", "url": "https://cdn.cum.st/media/k0/original.jpg", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": ["alt", "slim"]}, "username": "name1", "variants": [{"bytes": 100, "name": "original.jpg"}]}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/dm/d1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/profile"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenUserPostsExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "filename": "some file 0", "id": "f0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 20", "count": 1, "date": {"$date": "2026-07-23T22:53:01"}, "id": "20", "published": 1784847181, "service": "onlyfans", "title": "caption 20", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": []}, "username": "name1"}],
+  ["url", "https://cdn.cum.st/media/k0/original.jpg", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f0", "filename": "some file 0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 20", "count": 1, "date": {"$date": "2026-07-23T22:53:01"}, "extension": "jpg", "file_id": "f0", "filename": "some file 0", "id": "20", "kind": "image", "locked": false, "num": 1, "originalFilename": "some file 0.JPG", "position": 0, "published": 1784847181, "service": "onlyfans", "storageKey": "k0", "title": "caption 20", "url": "https://cdn.cum.st/media/k0/original.jpg", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": []}, "username": "name1", "variants": [{"bytes": 100, "name": "original.jpg"}]}],
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [], "caption": "caption 21", "count": 0, "date": {"$date": "2026-07-23T22:53:01"}, "id": "21", "published": 1784847181, "service": "onlyfans", "title": "caption 21", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": []}, "username": "name1"}],
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [], "caption": "caption 22", "count": 0, "creatorId": "2", "date": {"$date": "2026-07-23T22:53:01"}, "id": "22", "published": 1784847181, "service": "onlyfans", "title": "caption 22", "user": "2", "user_profile": {"displayName": "Some Name", "id": "2", "name": "name2", "tags": []}, "username": "name2"}],
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [], "caption": "caption 23", "count": 0, "date": {"$date": "2026-07-23T22:53:01"}, "id": "23", "published": 1784847181, "service": "onlyfans", "title": "caption 23", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": []}, "username": "name1"}]
+ ],
+ "order": [2, 2, 2, 4, 5],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=0&n=50&compact=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/profile"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=50&n=50&compact=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/2/profile"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=100&n=50&compact=0"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenUserPostsExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=100&q=some+one&type=image&sort=new&n=50&compact=0"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenUserPostsExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [], "caption": "caption 24", "count": 0, "date": {"$date": "2026-07-23T22:53:01"}, "id": "24", "published": 1784847181, "service": "onlyfans", "title": "caption 24", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": []}, "username": "name1"}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=50&n=50&compact=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/profile"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=100&n=50&compact=0"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenUserPostsExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=-50&n=50&compact=0"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenUserPostsExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "filename": "some file 5", "id": "f5", "kind": "image", "locked": false, "originalFilename": "some file 5.JPG", "position": 5, "storageKey": "k5", "url": "https://cdn.cum.st/media/k5/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 25", "count": 1, "creatorId": "1", "date": {"$date": "2026-07-23T22:53:01"}, "id": "25", "published": 1784847181, "service": "onlyfans", "title": "caption 25", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": []}, "username": "name1"}],
+  ["url", "https://cdn.cum.st/media/k5/original.jpg", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f5", "filename": "some file 5", "kind": "image", "locked": false, "originalFilename": "some file 5.JPG", "position": 5, "storageKey": "k5", "url": "https://cdn.cum.st/media/k5/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 25", "count": 1, "creatorId": "1", "date": {"$date": "2026-07-23T22:53:01"}, "extension": "jpg", "file_id": "f5", "filename": "some file 5", "id": "25", "kind": "image", "locked": false, "num": 1, "originalFilename": "some file 5.JPG", "position": 5, "published": 1784847181, "service": "onlyfans", "storageKey": "k5", "title": "caption 25", "url": "https://cdn.cum.st/media/k5/original.jpg", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": []}, "username": "name1", "variants": [{"bytes": 100, "name": "original.jpg"}]}],
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "filename": "some file 6", "id": "f6", "kind": "image", "locked": false, "originalFilename": "some file 6.JPG", "position": 6, "storageKey": "k6", "url": "https://cdn.cum.st/media/k6/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 26", "count": 1, "creatorId": "2", "date": {"$date": "2026-07-23T22:53:01"}, "id": "26", "published": 1784847181, "service": "onlyfans", "title": "caption 26", "user": "2", "user_profile": {"displayName": "Some Name", "id": "2", "name": "name2", "tags": []}, "username": "name2"}],
+  ["url", "https://cdn.cum.st/media/k6/original.jpg", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f6", "filename": "some file 6", "kind": "image", "locked": false, "originalFilename": "some file 6.JPG", "position": 6, "storageKey": "k6", "url": "https://cdn.cum.st/media/k6/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 26", "count": 1, "creatorId": "2", "date": {"$date": "2026-07-23T22:53:01"}, "extension": "jpg", "file_id": "f6", "filename": "some file 6", "id": "26", "kind": "image", "locked": false, "num": 1, "originalFilename": "some file 6.JPG", "position": 6, "published": 1784847181, "service": "onlyfans", "storageKey": "k6", "title": "caption 26", "url": "https://cdn.cum.st/media/k6/original.jpg", "user": "2", "user_profile": {"displayName": "Some Name", "id": "2", "name": "name2", "tags": []}, "username": "name2", "variants": [{"bytes": 100, "name": "original.jpg"}]}]
+ ],
+ "order": [3, 3, 5, 5],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=0&n=50&compact=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/post/25"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/profile"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/2/post/26"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/2/profile"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenUserDmsExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "dm"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "filename": "some file 0", "id": "f0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption d2", "count": 1, "date": {"$date": "2026-07-23T22:53:01"}, "id": "d2", "published": 1784847181, "service": "onlyfans", "title": "caption d2", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": ["alt", "slim"]}, "username": "name1"}],
+  ["url", "https://cdn.cum.st/media/k0/original.jpg", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f0", "filename": "some file 0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption d2", "count": 1, "date": {"$date": "2026-07-23T22:53:01"}, "extension": "jpg", "file_id": "f0", "filename": "some file 0", "id": "d2", "kind": "image", "locked": false, "num": 1, "originalFilename": "some file 0.JPG", "position": 0, "published": 1784847181, "service": "onlyfans", "storageKey": "k0", "title": "caption d2", "url": "https://cdn.cum.st/media/k0/original.jpg", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": ["alt", "slim"]}, "username": "name1", "variants": [{"bytes": 100, "name": "original.jpg"}]}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/dms?o=0&n=50&compact=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/profile"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenUserDmsExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "dm"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "filename": "some file 1", "id": "f1", "kind": "image", "locked": false, "originalFilename": "some file 1.JPG", "position": 1, "storageKey": "k1", "url": "https://cdn.cum.st/media/k1/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption d3", "count": 1, "creatorId": "1", "date": {"$date": "2026-07-23T22:53:01"}, "id": "d3", "published": 1784847181, "service": "onlyfans", "title": "caption d3", "user": "1"}],
+  ["url", "https://cdn.cum.st/media/k1/original.jpg", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f1", "filename": "some file 1", "kind": "image", "locked": false, "originalFilename": "some file 1.JPG", "position": 1, "storageKey": "k1", "url": "https://cdn.cum.st/media/k1/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption d3", "count": 1, "creatorId": "1", "date": {"$date": "2026-07-23T22:53:01"}, "extension": "jpg", "file_id": "f1", "filename": "some file 1", "id": "d3", "kind": "image", "locked": false, "num": 1, "originalFilename": "some file 1.JPG", "position": 1, "published": 1784847181, "service": "onlyfans", "storageKey": "k1", "title": "caption d3", "url": "https://cdn.cum.st/media/k1/original.jpg", "user": "1", "variants": [{"bytes": 100, "name": "original.jpg"}]}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/dms?o=50&q=q&type=t&sort=s&n=50&compact=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/dm/d3"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenPostsExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "filename": "some file 0", "id": "f0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 30", "count": 1, "creatorId": "1", "date": {"$date": "2026-07-23T22:53:01"}, "id": "30", "published": 1784847181, "service": "onlyfans", "title": "caption 30", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": ["alt", "slim"]}, "username": "name1"}],
+  ["url", "https://cdn.cum.st/media/k0/original.jpg", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f0", "filename": "some file 0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 30", "count": 1, "creatorId": "1", "date": {"$date": "2026-07-23T22:53:01"}, "extension": "jpg", "file_id": "f0", "filename": "some file 0", "id": "30", "kind": "image", "locked": false, "num": 1, "originalFilename": "some file 0.JPG", "position": 0, "published": 1784847181, "service": "onlyfans", "storageKey": "k0", "title": "caption 30", "url": "https://cdn.cum.st/media/k0/original.jpg", "user": "1", "user_profile": {"displayName": "Some Name", "id": "1", "name": "name1", "tags": ["alt", "slim"]}, "username": "name1", "variants": [{"bytes": 100, "name": "original.jpg"}]}],
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [], "caption": "caption 31", "count": 0, "date": {"$date": "2026-07-23T22:53:01"}, "id": "31", "published": 1784847181, "service": "fansly", "title": "caption 31", "user": 0, "user_profile": {"displayName": "Some Name", "id": "0", "name": "name0", "tags": []}, "username": "name0"}]
+ ],
+ "order": [2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/posts?o=0&n=50&compact=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/profile"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/fansly/user/0/profile"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "posts"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenPostsExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/posts?o=50&q=x&service=fansly&type=audio&sort=popular&n=50&compact=0"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "posts"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenPostsExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "filename": "some file 0", "id": "f0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 32", "count": 1, "creatorId": "1", "date": {"$date": "2026-07-23T22:53:01"}, "id": "32", "published": 1784847181, "service": "onlyfans", "title": "caption 32", "user": "1"}],
+  ["url", "https://cdn.cum.st/media/k0/original.jpg", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f0", "filename": "some file 0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://cdn.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 32", "count": 1, "creatorId": "1", "date": {"$date": "2026-07-23T22:53:01"}, "extension": "jpg", "file_id": "f0", "filename": "some file 0", "id": "32", "kind": "image", "locked": false, "num": 1, "originalFilename": "some file 0.JPG", "position": 0, "published": 1784847181, "service": "onlyfans", "storageKey": "k0", "title": "caption 32", "url": "https://cdn.cum.st/media/k0/original.jpg", "user": "1", "variants": [{"bytes": 100, "name": "original.jpg"}]}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://cum.st", "referer": "https://cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cum.st/api/v1/posts?o=0&n=50&compact=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://cum.st/api/v1/onlyfans/user/1/post/32"}
+ ],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "posts"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenPostExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "filename": "some file 0", "id": "f0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://e1.other.example/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 40", "count": 1, "date": {"$date": "2026-07-23T22:53:01"}, "id": "40", "published": 1784847181, "service": "onlyfans", "title": "caption 40", "user": "1"}],
+  ["url", "https://e1.other.example/media/k0/original.jpg", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f0", "filename": "some file 0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "https://e1.other.example/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 40", "count": 1, "date": {"$date": "2026-07-23T22:53:01"}, "extension": "jpg", "file_id": "f0", "filename": "some file 0", "id": "40", "kind": "image", "locked": false, "num": 1, "originalFilename": "some file 0.JPG", "position": 0, "published": 1784847181, "service": "onlyfans", "storageKey": "k0", "title": "caption 40", "url": "https://e1.other.example/media/k0/original.jpg", "user": "1", "variants": [{"bytes": 100, "name": "original.jpg"}]}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://other.example", "referer": "https://other.example/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://other.example/api/v1/onlyfans/user/1/post/40"}
+ ],
+ "root": "https://other.example",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenPostExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {"source": "post"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "filename": "some file 0", "id": "f0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "http://e1.www.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 41", "count": 1, "date": {"$date": "2026-07-23T22:53:01"}, "id": "41", "published": 1784847181, "service": "onlyfans", "title": "caption 41", "user": "1"}],
+  ["url", "http://e1.www.cum.st/media/k0/original.jpg", {"_http_headers": {"Accept-Encoding": "identity"}, "added": 1785214191, "attachments": [{"extension": "jpg", "file_id": "f0", "filename": "some file 0", "kind": "image", "locked": false, "originalFilename": "some file 0.JPG", "position": 0, "storageKey": "k0", "url": "http://e1.www.cum.st/media/k0/original.jpg", "variants": [{"bytes": 100, "name": "original.jpg"}]}], "caption": "caption 41", "count": 1, "date": {"$date": "2026-07-23T22:53:01"}, "extension": "jpg", "file_id": "f0", "filename": "some file 0", "id": "41", "kind": "image", "locked": false, "num": 1, "originalFilename": "some file 0.JPG", "position": 0, "published": 1784847181, "service": "onlyfans", "storageKey": "k0", "title": "caption 41", "url": "http://e1.www.cum.st/media/k0/original.jpg", "user": "1", "variants": [{"bytes": 100, "name": "original.jpg"}]}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "http://www.cum.st", "referer": "http://www.cum.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://www.cum.st/api/v1/onlyfans/user/1/post/41"}
+ ],
+ "root": "http://www.cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+},
+{
+ "archive": "{service}_{user}_{id}_{num}",
+ "basecategory": "",
+ "category": "onlyhaven",
+ "class": "OnlyhavenUserExtractor",
+ "directory": ["{category}", "{service}", "{user}"],
+ "filename": "{id}_{title!W:X64/.../}_{num:>02}_{filename[:180]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://cum.st/creators/onlyfans/1?tab=posts", {"_extractor": "OnlyhavenUserPostsExtractor"}]
+ ],
+ "order": [0],
+ "requests": [],
+ "root": "https://cum.st",
+ "status": 0,
+ "subcategory": "onlyfans"
+}]

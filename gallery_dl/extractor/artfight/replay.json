@@ -1,0 +1,76 @@
+{
+ "cases": [
+  {"url": "https://artfight.net/~some%20%C3%B6ne"},
+  {"url": "https://artfight.net/~some",
+   "options": {"include": "attacks"}},
+  {"url": "https://artfight.net/~some%20%C3%B6ne/characters",
+   "responses": [
+    {"url": "https://artfight.net/~some%20%C3%B6ne/characters?page=1", "text": "<a href=\"https://artfight.net/no\"></a><div class=\"profile-characters-body row\"><a href=\"https://artfight.net/character/1.a\"><img></a><a href=\"https://artfight.net/character/2.b\"><img></a><div class=\"d-flex justify-content-center\"><a class=\"page-link\" href=\"https://artfight.net/~some?page=2&amp;x=1\" rel=\"next\">x</a>"},
+    {"url": "https://artfight.net/character/1.a", "text": "<h1 title=\"Enmity by Some One\"></h1><strong>Created: </strong>02 June 2025 12:45:02 AM</p><!-- Character main image --><a target=\"_blank\" href=\"https://images.artfight.net/character/1_0.png?t=2\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/character/1_0.png?t=2\">View full</a><!-- x --><!-- Character description --><div class=\"fr-view\">Ünï <i>x</i></div>\n               </div>\n<!-- x --><h4>Tags</h4><a>alien</a> <a>star &amp; sky</a></div>"},
+    {"url": "https://artfight.net/character/2.b", "text": "<h1 title=\"Enmity by Some One\"></h1><strong>Created: </strong>02 June 2025 12:45:02 AM</p><!-- Character main image --><a target=\"_blank\" href=\"https://images.artfight.net/character/2_0.png?t=2\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/character/2_0.png?t=2\">View full</a><a target=\"_blank\" href=\"https://images.artfight.net/character/2_1.png?t=2\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/character/2_1.png?t=2\">View full</a><a target=\"_blank\" href=\"https://images.artfight.net/character/2_2.png?t=2\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/character/2_2.png?t=2\">View full</a><!-- x --><!-- Character description --><div class=\"fr-view\">Ünï <i>x</i></div>\n               </div>\n<!-- x --><h4>Tags</h4><a>alien</a> <a>star &amp; sky</a></div>"},
+    {"url": "https://artfight.net/~some?page=2&x=1", "text": "<a href=\"https://artfight.net/no\"></a><div class=\"profile-characters-body row\"><a href=\"https://artfight.net/character/3.c\"><img></a><div class=\"d-flex justify-content-center\">"},
+    {"url": "https://artfight.net/character/3.c", "text": "<html>"}
+   ]},
+  {"url": "https://artfight.net/~some%20%C3%B6ne/attacks",
+   "responses": [
+    {"url": "https://artfight.net/~some%20%C3%B6ne/attacks?page=1", "text": "<a href=\"https://artfight.net/no\"></a><div class=\"profile-attacks-body row\"><a href=\"https://artfight.net/attack/11.a\"><img></a><a href=\"https://artfight.net/attack/12.b\"><img></a><a href=\"/attack/13.c\"><img></a><a href=\"https://artfight.net/attack/14.d\"><img></a><div class=\"d-flex justify-content-center\">"},
+    {"url": "https://artfight.net/attack/11.a", "text": "<img title=\"First &quot;attack&quot; by me by some &amp; one\"><strong>On: </strong>01 July 2022 08:04:02 PM</p><!-- Attack main image --><div><a target=\"_blank\" href=\"https://images.artfight.net/attack/11.jpeg?t=1\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/attack/11.jpeg?t=1\">View full</a></div><!-- end --><!-- Attack description --><div class=\"fr-view\"><p>Some <b>text</b></p></div>\n   </div>\n</div>\n<!-- x --><table><tr><td>From:</td><td><a> some  one </a></td></tr><tr><td>To:</td><td>Other</td></tr><tr><td>Team:</td><td><b>Wither</b></td></tr></table>"},
+    {"url": "https://artfight.net/attack/12.b", "status": 404, "reason": "Not Found", "text": ""},
+    {"url": "https://artfight.net/attack/14.d", "text": "<img title=\"First &quot;attack&quot; by me by some &amp; one\"><strong>On: </strong>01 July 2022 08:04:02 PM</p><!-- Attack main image --><div></div><!-- end --><!-- Attack description --><div class=\"fr-view\"><p>Some <b>text</b></p></div>\n   </div>\n</div>\n<!-- x --><table><tr><td>From:</td><td><a> some  one </a></td></tr><tr><td>To:</td><td>Other</td></tr><tr><td>Team:</td><td><b>Wither</b></td></tr></table>"}
+   ]},
+  {"url": "https://artfight.net/~some%20%C3%B6ne/defenses",
+   "responses": [
+    {"url": "https://artfight.net/~some%20%C3%B6ne/defenses?page=1", "text": "<a href=\"https://artfight.net/no\"></a><div class=\"profile-defenses-body row\"><a href=\"https://artfight.net/attack/15.a\"><img></a>"}
+   ]},
+  {"url": "https://artfight.net/~some%20%C3%B6ne/attacks",
+   "skip": {"posts": 62},
+   "responses": [
+    {"url": "https://artfight.net/~some%20%C3%B6ne/attacks?page=3", "text": "<a href=\"https://artfight.net/no\"></a><div class=\"profile-attacks-body row\"><a href=\"https://artfight.net/attack/21.x\"><img></a><a href=\"https://artfight.net/attack/22.x\"><img></a><a href=\"https://artfight.net/attack/23.x\"><img></a><a href=\"https://artfight.net/attack/24.x\"><img></a><div class=\"d-flex justify-content-center\">"},
+    {"url": "https://artfight.net/attack/23.x", "text": "<img title=\"First &quot;attack&quot; by me by some &amp; one\"><strong>On: </strong>01 July 2022 08:04:02 PM</p><!-- Attack main image --><div><a target=\"_blank\" href=\"https://images.artfight.net/attack/23.jpeg?t=1\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/attack/23.jpeg?t=1\">View full</a></div><!-- end --><!-- Attack description --><div class=\"fr-view\"><p>Some <b>text</b></p></div>\n   </div>\n</div>\n<!-- x --><table><tr><td>From:</td><td><a> some  one </a></td></tr><tr><td>To:</td><td>Other</td></tr><tr><td>Team:</td><td><b>Wither</b></td></tr></table>"},
+    {"url": "https://artfight.net/attack/24.x", "text": "<img title=\"First &quot;attack&quot; by me by some &amp; one\"><strong>On: </strong>01 July 2022 08:04:02 PM</p><!-- Attack main image --><div><a target=\"_blank\" href=\"https://images.artfight.net/attack/24.jpeg?t=1\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/attack/24.jpeg?t=1\">View full</a></div><!-- end --><!-- Attack description --><div class=\"fr-view\"><p>Some <b>text</b></p></div>\n   </div>\n</div>\n<!-- x --><table><tr><td>From:</td><td><a> some  one </a></td></tr><tr><td>To:</td><td>Other</td></tr><tr><td>Team:</td><td><b>Wither</b></td></tr></table>"}
+   ]},
+  {"url": "https://artfight.net/~some%20%C3%B6ne/characters",
+   "skip": {"posts": 3},
+   "responses": [
+    {"url": "https://artfight.net/~some%20%C3%B6ne/characters?page=1", "text": "<a href=\"https://artfight.net/no\"></a><div class=\"profile-characters-body row\"><a href=\"https://artfight.net/character/31.x\"><img></a><a href=\"https://artfight.net/character/32.x\"><img></a><div class=\"d-flex justify-content-center\"><a class=\"page-link\" href=\"https://artfight.net/2\" rel=\"next\">x</a>"},
+    {"url": "https://artfight.net/2", "text": "<a href=\"https://artfight.net/no\"></a><div class=\"profile-characters-body row\"><a href=\"https://artfight.net/character/33.x\"><img></a><a href=\"https://artfight.net/character/34.x\"><img></a><div class=\"d-flex justify-content-center\">"},
+    {"url": "https://artfight.net/character/34.x", "text": "<h1 title=\"Enmity by Some One\"></h1><strong>Created: </strong>02 June 2025 12:45:02 AM</p><!-- Character main image --><a target=\"_blank\" href=\"https://images.artfight.net/character/34_0.png?t=2\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/character/34_0.png?t=2\">View full</a><!-- x --><!-- Character description --><div class=\"fr-view\">Ünï <i>x</i></div>\n               </div>\n<!-- x --><h4>Tags</h4><a>alien</a> <a>star &amp; sky</a></div>"}
+   ]},
+  {"url": "https://artfight.net/~some%20%C3%B6ne/characters",
+   "responses": [
+    {"url": "https://artfight.net/~some%20%C3%B6ne/characters?page=1", "status": 403, "reason": "Forbidden", "text": ""}
+   ]},
+  {"url": "https://artfight.net/attack/12345.some-slug",
+   "responses": [
+    {"url": "https://artfight.net/attack/12345.some-slug", "text": "<img title=\"First &quot;attack&quot; by me by some &amp; one\"><strong>On: </strong>01 July 2022 08:04:02 PM</p><!-- Attack main image --><div><a target=\"_blank\" href=\"https://images.artfight.net/attack/1.jpeg?t=1\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/attack/1.jpeg?t=1\">View full</a></div><!-- end --><!-- Attack description --><div class=\"fr-view\"><p>Some <b>text</b></p></div>\n   </div>\n</div>\n<!-- x --><table><tr><td>From:</td><td><a> some  one </a></td></tr><tr><td>To:</td><td>Other</td></tr><tr><td>Team:</td><td><b>Wither</b></td></tr></table>"}
+   ]},
+  {"url": "www.artfight.net/attack/12345",
+   "responses": [
+    {"url": "https://artfight.net/attack/12345", "text": "<img title=\"First &quot;attack&quot; by me by some &amp; one\"><strong>On: </strong>01 July 2022 08:04:02 PM</p><!-- Attack main image --><div><a target=\"_blank\" href=\"https://images.artfight.net/attack/1.jpeg?t=1\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/attack/1.jpeg?t=1\">View full</a></div><!-- end --><!-- Attack description -->\n<p>none</p>\n<!-- x --><table><tr><td>From:</td><td><a> some  one </a></td></tr><tr><td>To:</td><td>Other</td></tr><tr><td>Team:</td><td><b>Wither</b></td></tr></table>"}
+   ]},
+  {"url": "https://artfight.net/attack/12346.a.b",
+   "responses": [
+    {"url": "https://artfight.net/attack/12346.a.b", "text": "<img title=\"First &quot;attack&quot; by me by some &amp; one\"><strong>On: </strong>01 July 2022 08:04:02 PM</p><!-- Attack main image --><div><a target=\"_blank\" href=\"https://images.artfight.net/attack/1.jpeg?t=1\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/attack/1.jpeg?t=1\">View full</a></div><!-- end --><!-- Attack description --><div class=\"fr-view\"></div>\n<!-- x --><table><tr><td>From:</td><td><a> some  one </a></td></tr><tr><td>To:</td><td>Other</td></tr><tr><td>Team:</td><td><b>Wither</b></td></tr></table>"}
+   ]},
+  {"url": "https://artfight.net/character/12347.x",
+   "responses": [
+    {"url": "https://artfight.net/character/12347.x", "text": "<h1 title=\"Enmity by Some One\"></h1><strong>Created: </strong>02 June 2025 12:45:02 AM</p><!-- Character main image --><a target=\"_blank\" href=\"https://images.artfight.net/character/1_0.png?t=2\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/character/1_0.png?t=2\">View full</a><a target=\"_blank\" href=\"https://images.artfight.net/character/1_1.png?t=2\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/character/1_1.png?t=2\">View full</a><!-- x --><!-- Character description --><p>äöü 0123456789 abc</p></div>\n 0123456789äöü<!-- x --><h4>Tags</h4><a>alien</a> <a>star &amp; sky</a></div>"}
+   ]},
+  {"url": "https://artfight.net/character/12348.x",
+   "responses": [
+    {"url": "https://artfight.net/character/12348.x", "text": "<h1 title=\"Enmity by Some One\"></h1><strong>Created: </strong>02 June 2025 12:45:02 AM</p><!-- Character main image --><a target=\"_blank\" href=\"https://images.artfight.net/character/1_0.png?t=2\"><img></a><a target=\"_blank\" href=\"https://images.artfight.net/character/1_0.png?t=2\">View full</a><!-- x --><!-- Character description --><p class=\"fr-view\">äöü 0123456789 abc<!-- x --><h4>Tags</h4><a>alien</a> <a>star &amp; sky</a></div>"}
+   ]},
+  {"url": "https://artfight.net/character/12349.x",
+   "responses": [
+    {"url": "https://artfight.net/character/12349.x", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://artfight.net/info/art-assets",
+   "responses": [
+    {"url": "https://artfight.net/info/art-assets", "text": "<img alt=\"\" src=\"https://images.artfight.net/a/logo.png\"><h1>Art &amp; Assets</h1><strong><a>x</a></strong>, 30 June 2025 07:00:00 AM<p><img src=\"https://images.artfight.net/a/2.svg?1\"><img src=\"https://images.artfight.net/a/logo.png\"><img>"}
+   ]},
+  {"url": "https://artfight.net/info/art-assets",
+   "responses": [
+    {"url": "https://artfight.net/info/art-assets", "text": ""}
+   ]}
+ ]
+}

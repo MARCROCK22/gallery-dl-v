@@ -1,0 +1,123 @@
+{
+ "cases": [
+  {"url": "https://cum.st/creators/onlyfans/1"},
+  {"url": "https://cum.st/creators/onlyfans/1/?pppage=3#x",
+   "options": {"include": "all"}},
+  {"url": "https://cum.st/creators/onlyfans/1?x",
+   "options": {"include": "dms,posts,x"}},
+  {"url": "https://cum.st/creators/onlyfans/1/post/10",
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/post/10", "json": {"id": "10", "service": "onlyfans", "caption": "caption 10", "published": 1784847181, "added": 1785214191, "attachments": [{"id": "f0", "kind": "image", "position": 0, "locked": false, "storageKey": "k0", "originalFilename": "some file 0.JPG", "variants": [{"name": "original.jpg", "bytes": 100}]}, {"id": "f1", "kind": "image", "position": 1, "locked": false, "storageKey": "k1", "originalFilename": "noext", "variants": [{"name": "small.webp", "bytes": 5}, {"name": "original.png", "bytes": 9}, {"name": "other.gif", "bytes": 9}]}, {"id": "f2", "kind": "image", "position": 2, "locked": false, "storageKey": "k2", "originalFilename": null, "variants": [{"name": "a/original.mp4"}]}, {"id": null, "kind": "image", "position": 3, "locked": false, "storageKey": "k3", "originalFilename": "some file 3.JPG", "variants": [{"name": "x.jpg"}, {"name": "y.jpg", "bytes": 1}]}]}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/profile", "json": {"id": "1", "name": "name1", "displayName": "Some Name", "communityTags": [{"id": 1, "label": "alt"}, {"id": 2, "label": "slim"}]}}
+   ]},
+  {"url": "www.cum.st/creators/onlyfans/1/post/11",
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/post/11", "json": {"id": "11", "service": "onlyfans", "caption": null, "published": null, "added": 1785214191, "attachments": [{"id": "l", "position": 0, "locked": true}, {"id": "m"}, {"id": "f2", "kind": "image", "position": 2, "locked": false, "storageKey": "k2", "originalFilename": "some file 2.JPG", "variants": [{"name": "original.jpg", "bytes": 100}]}], "captionText": "text &amp;"}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/profile", "json": {"id": "1", "name": "name1", "displayName": "Some Name"}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1/post/12",
+   "options": {"metadata": false},
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/post/12", "json": {"id": "12", "service": "onlyfans", "caption": "x", "published": 0, "added": null, "attachments": [], "captionHtml": "<p>a &amp;<br>b</p> <b>c</b>", "creatorId": "77"}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1/post/13",
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/post/13", "json": {"id": "13", "service": "onlyfans", "caption": "", "published": 1784847181, "added": 1785214191, "attachments": [], "creatorId": "77"}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/77/profile", "json": {"id": "77", "name": "name77", "displayName": "Some Name", "communityTags": []}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1/post/14",
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/post/14", "json": {"id": "14", "service": "onlyfans", "caption": "caption 14", "published": 1784847181, "added": 1785214191, "attachments": [{"id": "f0", "kind": "image", "position": 0, "locked": false, "storageKey": "k0", "originalFilename": "some file 0.JPG", "variants": []}]}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/profile", "json": {"id": "1", "name": "name1", "displayName": "Some Name"}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1/post/15",
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/post/15", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1/post/16",
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/post/16", "json": {"id": "16", "service": "onlyfans", "caption": "caption 16", "published": 1784847181, "added": 1785214191, "attachments": []}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/profile", "json": {"id": "1"}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1/post/17",
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/post/17", "json": {"id": "17", "service": "onlyfans", "caption": "caption 17", "published": 1784847181, "added": 1785214191, "attachments": []}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/profile", "text": "no JSON"}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1/dm/d1",
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/dm/d1", "json": {"id": "d1", "service": "onlyfans", "caption": "caption d1", "published": 1784847181, "added": 1785214191, "attachments": [{"id": "f0", "kind": "image", "position": 0, "locked": false, "storageKey": "k0", "originalFilename": "some file 0.JPG", "variants": [{"name": "original.jpg", "bytes": 100}]}]}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/profile", "json": {"id": "1", "name": "name1", "displayName": "Some Name", "communityTags": [{"id": 1, "label": "alt"}, {"id": 2, "label": "slim"}]}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1?tab=posts",
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=0&n=50&compact=0", "json": {"posts": [{"id": "20", "service": "onlyfans", "caption": "caption 20", "published": 1784847181, "added": 1785214191, "attachments": [{"id": "f0", "kind": "image", "position": 0, "locked": false, "storageKey": "k0", "originalFilename": "some file 0.JPG", "variants": [{"name": "original.jpg", "bytes": 100}]}]}, {"id": "21", "service": "onlyfans", "caption": "caption 21", "published": 1784847181, "added": 1785214191, "attachments": []}], "total": 101}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/profile", "json": {"id": "1", "name": "name1", "displayName": "Some Name"}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=50&n=50&compact=0", "json": {"posts": [{"id": "22", "service": "onlyfans", "caption": "caption 22", "published": 1784847181, "added": 1785214191, "attachments": [], "creatorId": "2"}], "total": 101}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/2/profile", "json": {"id": "2", "name": "name2", "displayName": "Some Name"}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=100&n=50&compact=0", "json": {"posts": [{"id": "23", "service": "onlyfans", "caption": "caption 23", "published": 1784847181, "added": 1785214191, "attachments": []}], "total": 101}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1/?tab=posts&pppage=3&ppq=some+one&pptype=image&ppsort=new&o=7",
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=100&q=some+one&type=image&sort=new&n=50&compact=0", "json": {"posts": [], "total": 100}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1?tab=posts&o=77",
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=50&n=50&compact=0", "json": {"posts": [{"id": "24", "service": "onlyfans", "caption": "caption 24", "published": 1784847181, "added": 1785214191, "attachments": []}]}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/profile", "json": {"id": "1", "name": "name1", "displayName": "Some Name"}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=100&n=50&compact=0", "json": {}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1?tab=posts&o=-7",
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=-50&n=50&compact=0", "json": {"posts": null}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1?tab=posts&pppage=x",
+   "options": {"expand": true},
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/posts?o=0&n=50&compact=1", "json": {"posts": [{"id": "25", "service": "onlyfans", "caption": "caption 25", "published": 1784847181, "added": 1785214191, "attachments": []}, {"id": "26", "service": "onlyfans", "caption": "caption 26", "published": 1784847181, "added": 1785214191, "attachments": [], "creatorId": "2"}], "total": 2}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/2/post/26", "json": {"id": "26", "service": "onlyfans", "caption": "caption 26", "published": 1784847181, "added": 1785214191, "attachments": [{"id": "f6", "kind": "image", "position": 6, "locked": false, "storageKey": "k6", "originalFilename": "some file 6.JPG", "variants": [{"name": "original.jpg", "bytes": 100}]}]}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/post/25", "json": {"id": "25", "service": "onlyfans", "caption": "caption 25", "published": 1784847181, "added": 1785214191, "attachments": [{"id": "f5", "kind": "image", "position": 5, "locked": false, "storageKey": "k5", "originalFilename": "some file 5.JPG", "variants": [{"name": "original.jpg", "bytes": 100}]}], "creatorId": "9"}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/profile", "json": {"id": "1", "name": "name1", "displayName": "Some Name"}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/2/profile", "json": {"id": "2", "name": "name2", "displayName": "Some Name"}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1?tab=dms",
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/dms?o=0&n=50&compact=0", "json": {"dms": [{"id": "d2", "service": "onlyfans", "caption": "caption d2", "published": 1784847181, "added": 1785214191, "attachments": [{"id": "f0", "kind": "image", "position": 0, "locked": false, "storageKey": "k0", "originalFilename": "some file 0.JPG", "variants": [{"name": "original.jpg", "bytes": 100}]}]}], "total": 1}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/profile", "json": {"id": "1", "name": "name1", "displayName": "Some Name", "communityTags": [{"id": 1, "label": "alt"}, {"id": 2, "label": "slim"}]}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1?tab=dms&mpage=2&mq=q&mtype=t&msort=s",
+   "options": {"expand": true, "metadata": false},
+   "responses": [
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/dms?o=50&q=q&type=t&sort=s&n=50&compact=1", "json": {"dms": [{"id": "d3", "service": "onlyfans", "caption": "caption d3", "published": 1784847181, "added": 1785214191, "attachments": []}], "total": 51}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/dm/d3", "json": {"id": "d3", "service": "onlyfans", "caption": "caption d3", "published": 1784847181, "added": 1785214191, "attachments": [{"id": "f1", "kind": "image", "position": 1, "locked": false, "storageKey": "k1", "originalFilename": "some file 1.JPG", "variants": [{"name": "original.jpg", "bytes": 100}]}]}}
+   ]},
+  {"url": "https://cum.st/posts",
+   "responses": [
+    {"url": "https://cum.st/api/v1/posts?o=0&n=50&compact=0", "json": {"posts": [{"id": "30", "service": "onlyfans", "caption": "caption 30", "published": 1784847181, "added": 1785214191, "attachments": [{"id": "f0", "kind": "image", "position": 0, "locked": false, "storageKey": "k0", "originalFilename": "some file 0.JPG", "variants": [{"name": "original.jpg", "bytes": 100}]}], "creatorId": "1"}, {"id": "31", "service": "fansly", "caption": "caption 31", "published": 1784847181, "added": 1785214191, "attachments": []}], "total": 2}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/profile", "json": {"id": "1", "name": "name1", "displayName": "Some Name", "communityTags": [{"id": 1, "label": "alt"}, {"id": 2, "label": "slim"}]}},
+    {"url": "https://cum.st/api/v1/fansly/user/0/profile", "json": {"id": "0", "name": "name0", "displayName": "Some Name"}}
+   ]},
+  {"url": "https://cum.st/posts/?ppage=2&pq=x&pservice=fansly&ptype=audio&psort=popular",
+   "responses": [
+    {"url": "https://cum.st/api/v1/posts?o=50&q=x&service=fansly&type=audio&sort=popular&n=50&compact=0", "json": {"posts": []}}
+   ]},
+  {"url": "https://cum.st/posts",
+   "options": {"expand": true, "metadata": false},
+   "responses": [
+    {"url": "https://cum.st/api/v1/posts?o=0&n=50&compact=1", "json": {"posts": [{"id": "32", "service": "onlyfans", "caption": "caption 32", "published": 1784847181, "added": 1785214191, "attachments": [], "creatorId": "1"}], "total": 1}},
+    {"url": "https://cum.st/api/v1/onlyfans/user/1/post/32", "json": {"id": "32", "service": "onlyfans", "caption": "caption 32", "published": 1784847181, "added": 1785214191, "attachments": [{"id": "f0", "kind": "image", "position": 0, "locked": false, "storageKey": "k0", "originalFilename": "some file 0.JPG", "variants": [{"name": "original.jpg", "bytes": 100}]}]}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1/post/40",
+   "options": {"domain": "other.example", "metadata": false},
+   "responses": [
+    {"url": "https://other.example/api/v1/onlyfans/user/1/post/40", "json": {"id": "40", "service": "onlyfans", "caption": "caption 40", "published": 1784847181, "added": 1785214191, "attachments": [{"id": "f0", "kind": "image", "position": 0, "locked": false, "storageKey": "k0", "originalFilename": "some file 0.JPG", "variants": [{"name": "original.jpg", "bytes": 100}]}]}}
+   ]},
+  {"url": "http://www.cum.st/creators/onlyfans/1/post/41",
+   "options": {"domain": "auto", "metadata": false},
+   "responses": [
+    {"url": "http://www.cum.st/api/v1/onlyfans/user/1/post/41", "json": {"id": "41", "service": "onlyfans", "caption": "caption 41", "published": 1784847181, "added": 1785214191, "attachments": [{"id": "f0", "kind": "image", "position": 0, "locked": false, "storageKey": "k0", "originalFilename": "some file 0.JPG", "variants": [{"name": "original.jpg", "bytes": 100}]}]}}
+   ]},
+  {"url": "https://cum.st/creators/onlyfans/1",
+   "options": {"domain": "http://other.example"}}
+ ]
+}

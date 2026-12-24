@@ -1,0 +1,766 @@
+[{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100"}],
+  ["url", "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "png", "filename": "File 1", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 1, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}],
+  ["url", "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "png", "filename": "File 2", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 2, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}],
+  ["url", "https://images.example/external/a.jpg", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "jpg", "filename": "a", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 3, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "embed", "url": "https://images.example/external/a.jpg"}],
+  ["url", "https://images.example/external/b", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "", "filename": "b", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 4, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "embed", "url": "https://images.example/external/b"}],
+  ["url", "https://images.example/external/c.mp4", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "mp4", "filename": "c", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 5, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "embed", "url": "https://images.example/external/c.mp4"}],
+  ["directory", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100"}],
+  ["url", "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "png", "filename": "File 1", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 1, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}],
+  ["url", "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "png", "filename": "File 2", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 2, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}],
+  ["url", "https://images.example/external/a.jpg", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "jpg", "filename": "a", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 3, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "embed", "url": "https://images.example/external/a.jpg"}],
+  ["url", "https://images.example/external/b", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "", "filename": "b", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 4, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "embed", "url": "https://images.example/external/b"}],
+  ["url", "https://images.example/external/c.mp4", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "mp4", "filename": "c", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 5, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "embed", "url": "https://images.example/external/c.mp4"}],
+  ["url", "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "png", "filename": "File 3", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 6, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}],
+  ["directory", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100"}],
+  ["url", "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "png", "filename": "File 1", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 1, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}],
+  ["url", "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "png", "filename": "File 2", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 2, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}],
+  ["url", "https://images.example/external/a.jpg", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "jpg", "filename": "a", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 3, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "embed", "url": "https://images.example/external/a.jpg"}],
+  ["url", "https://images.example/external/b", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "", "filename": "b", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 4, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "embed", "url": "https://images.example/external/b"}],
+  ["url", "https://images.example/external/c.mp4", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "mp4", "filename": "c", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 5, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "embed", "url": "https://images.example/external/c.mp4"}],
+  ["url", "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2", {"author": "with icons", "author_files": [{"extension": "png", "filename": "avatar", "url": "https://cdn.discordapp.com/avatars/78/aabb.png?size=4096"}, {"extension": "png", "filename": "banner", "url": "https://cdn.discordapp.com/banners/78/ccdd.png?size=4096"}], "author_id": "78", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "png", "filename": "File 3", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}, {"extension": "png", "filename": "File 2", "num": 2, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/2/File%202.PNG?ex=1&is=2"}, {"extension": "jpg", "filename": "a", "num": 3, "type": "embed", "url": "https://images.example/external/a.jpg"}, {"extension": "", "filename": "b", "num": 4, "type": "embed", "url": "https://images.example/external/b"}, {"extension": "mp4", "filename": "c", "num": 5, "type": "embed", "url": "https://images.example/external/c.mp4"}, {"extension": "png", "filename": "File 3", "num": 6, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1001\nAuthor\nTitle\nDescription\nn1\nv1\nFooter\nQuestion?\nYes\nNo", "message_id": "1001", "num": 6, "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/3/File%203.PNG?ex=1&is=2"}],
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 111", "channel_id": "111", "channel_topic": "a topic", "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "files": [], "is_thread": false, "message": "", "message_id": "1003", "owner_id": "9", "parent": "channel 110", "parent_id": "110", "parent_type": 4, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100"}],
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 121", "channel_id": "121", "channel_topic": null, "channel_type": 11, "date": {"$date": "2024-11-14T15:16:17"}, "files": [{"extension": "png", "filename": "File 4", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/4/File%204.PNG?ex=1&is=2"}], "is_thread": true, "message": "message 1101", "message_id": "1101", "owner_id": "9", "parent": "channel 111", "parent_id": "111", "parent_type": 0, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100"}],
+  ["url", "https://cdn.discordapp.com/attachments/1/4/File%204.PNG?ex=1&is=2", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 121", "channel_id": "121", "channel_topic": null, "channel_type": 11, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "png", "filename": "File 4", "files": [{"extension": "png", "filename": "File 4", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/4/File%204.PNG?ex=1&is=2"}], "is_thread": true, "message": "message 1101", "message_id": "1101", "num": 1, "owner_id": "9", "parent": "channel 111", "parent_id": "111", "parent_type": 0, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100", "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/4/File%204.PNG?ex=1&is=2"}],
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 122", "channel_id": "122", "channel_topic": null, "channel_type": 11, "date": {"$date": "2024-11-14T15:16:17"}, "files": [], "is_thread": true, "message": "message 1102", "message_id": "1102", "owner_id": "9", "parent": "channel 114", "parent_id": "114", "parent_type": 15, "server": "Server 100", "server_files": [{"extension": "png", "filename": "icon", "id": "100/ic", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/100/ic.png?size=4096"}, {"extension": "png", "filename": "banner", "id": "100/ba", "label": "", "name": "banner", "url": "https://cdn.discordapp.com/banners/100/ba.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "100/sp", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/100/sp.png?size=4096"}, {"extension": "png", "filename": "discovery_splash", "id": "100/ds", "label": "", "name": "discovery_splash", "url": "https://cdn.discordapp.com/discovery-splashes/100/ds.png?size=4096"}], "server_id": "100"}]
+ ],
+ "order": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 5, 9],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/100/channels"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/111/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/111/threads/search?sort_by=last_message_time&sort_order=desc&limit=25&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/121/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/113/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/113/threads/search?sort_by=last_message_time&sort_order=desc&limit=25&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/114/threads/search?sort_by=last_message_time&sort_order=desc&limit=25&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/122/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/115/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/116/threads/search?sort_by=last_message_time&sort_order=desc&limit=25&offset=0"}
+ ],
+ "root": "https://discord.com",
+ "status": 4,
+ "subcategory": "server"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 117", "channel_id": "117", "channel_topic": null, "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "files": [], "is_thread": false, "message": "message 1", "message_id": "1", "owner_id": "9", "parent_id": null, "server": "Server 100", "server_files": [], "server_id": "100"}]
+ ],
+ "order": [8],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/100/channels"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/111/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/113/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/114/threads/search?sort_by=last_message_time&sort_order=desc&limit=25&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/115/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/116/threads/search?sort_by=last_message_time&sort_order=desc&limit=25&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/117/messages?limit=100"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "server"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://discord.com/api/v10/channels/111/messages?limit=100'"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/100/channels"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/111/messages?limit=100"}
+ ],
+ "root": "https://discord.com",
+ "status": 4,
+ "subcategory": "server"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordChannelExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 211", "channel_id": "211", "channel_topic": null, "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "files": [], "is_thread": false, "message": "message 201", "message_id": "201", "owner_id": "9", "parent_id": null, "server": "Server 200", "server_files": [], "server_id": "200"}],
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 211", "channel_id": "211", "channel_topic": null, "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "files": [{"extension": "jpg", "filename": "2", "num": 1, "type": "embed", "url": "https://images.example/2.jpg"}], "is_thread": false, "message": "message 200", "message_id": "200", "owner_id": "9", "parent_id": null, "server": "Server 200", "server_files": [], "server_id": "200"}],
+  ["url", "https://images.example/2.jpg", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 211", "channel_id": "211", "channel_topic": null, "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "jpg", "filename": "2", "files": [{"extension": "jpg", "filename": "2", "num": 1, "type": "embed", "url": "https://images.example/2.jpg"}], "is_thread": false, "message": "message 200", "message_id": "200", "num": 1, "owner_id": "9", "parent_id": null, "server": "Server 200", "server_files": [], "server_id": "200", "type": "embed", "url": "https://images.example/2.jpg"}]
+ ],
+ "order": [3, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/200/channels"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/211/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/211/messages?limit=100&before=201"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "channel"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordChannelExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 213", "channel_id": "213", "channel_topic": null, "channel_type": 11, "date": {"$date": "2024-11-14T15:16:17"}, "files": [], "is_thread": true, "message": "message 5", "message_id": "5", "owner_id": "9", "parent": "channel 212", "parent_id": "212", "parent_type": 15, "server": "Server 200", "server_files": [], "server_id": "200"}]
+ ],
+ "order": [4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/200/channels"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/213"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/213/messages?limit=100"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "channel"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordChannelExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 221", "channel_id": "221", "channel_topic": null, "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "files": [], "is_thread": false, "message": "message 6", "message_id": "6", "owner_id": "9", "parent": "channel 220", "parent_id": "220", "parent_type": 4, "server": "Server 200", "server_files": [], "server_id": "200"}]
+ ],
+ "order": [3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/200/channels"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/221/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/221/threads/search?sort_by=last_message_time&sort_order=desc&limit=25&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/223/messages?limit=100"}
+ ],
+ "root": "https://discord.com",
+ "status": 4,
+ "subcategory": "channel"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordChannelExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "error": ["AbortExtraction", "This channel type is not supported."],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/200/channels"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "channel"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordChannelExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "error": ["HttpError", "'403 Forbidden' for 'https://discord.com/api/v10/channels/225'"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/200/channels"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/225"}
+ ],
+ "root": "https://discord.com",
+ "status": 4,
+ "subcategory": "channel"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordChannelExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 2000", "channel_id": "2000", "channel_topic": null, "channel_type": 11, "date": {"$date": "2024-11-14T15:16:17"}, "files": [], "is_thread": true, "message": "message 7", "message_id": "7", "owner_id": "9", "parent": "channel 226", "parent_id": "226", "parent_type": 15, "server": "Server 200", "server_files": [], "server_id": "200"}],
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 2100", "channel_id": "2100", "channel_topic": null, "channel_type": 12, "date": {"$date": "2024-11-14T15:16:17"}, "files": [], "is_thread": true, "message": "message 8", "message_id": "8", "owner_id": "9", "parent": "channel 226", "parent_id": "226", "parent_type": 15, "server": "Server 200", "server_files": [], "server_id": "200"}]
+ ],
+ "order": [4, 30],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/200/channels"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/226/threads/search?sort_by=last_message_time&sort_order=desc&limit=25&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2000/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2001/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2002/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2003/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2004/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2005/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2006/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2007/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2008/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2009/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2010/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2011/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2012/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2013/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2014/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2015/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2016/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2017/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2018/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2019/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2020/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2021/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2022/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2023/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2024/messages?limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/226/threads/search?sort_by=last_message_time&sort_order=desc&limit=25&offset=25"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/2100/messages?limit=100"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "channel"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordChannelExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/200/channels"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/227/threads/search?sort_by=last_message_time&sort_order=desc&limit=25&offset=0"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "channel"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordChannelExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "error": ["KeyError", "'type'"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/200/channels"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "channel"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordChannelExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "error": ["KeyError", "'username'"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/200/channels"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/229/messages?limit=100"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "channel"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordMessageExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 311", "channel_id": "311", "channel_topic": null, "channel_type": 0, "date": {"$date": null}, "files": [{"extension": "png", "filename": "File 9", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/9/File%209.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 9001", "message_id": "9001", "owner_id": "9", "parent_id": null, "server": "Server 300", "server_files": [], "server_id": "300"}],
+  ["url", "https://cdn.discordapp.com/attachments/1/9/File%209.PNG?ex=1&is=2", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 311", "channel_id": "311", "channel_topic": null, "channel_type": 0, "date": {"$date": null}, "extension": "png", "filename": "File 9", "files": [{"extension": "png", "filename": "File 9", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/9/File%209.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 9001", "message_id": "9001", "num": 1, "owner_id": "9", "parent_id": null, "server": "Server 300", "server_files": [], "server_id": "300", "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/9/File%209.PNG?ex=1&is=2"}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/300"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/300/channels"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/311/messages?limit=1&around=9001"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "message"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordMessageExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/300"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/300/channels"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/312"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/312/messages?limit=1&around=9002"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "message"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordMessageExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/300"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/300/channels"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/312/messages?limit=1&around=9002"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "message"
+},
+{
+ "archive": "asset_{server_id}_{id}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerAssetsExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "Assets", "{label}"],
+ "filename": "{name} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "label": "", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400"}],
+  ["url", "https://cdn.discordapp.com/icons/400/i1.png?size=4096", {"count": 2, "extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}],
+  ["url", "https://cdn.discordapp.com/splashes/400/s1.png?size=4096", {"count": 2, "extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}],
+  ["directory", {"count": 2, "label": "emojis", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400"}],
+  ["url", "https://cdn.discordapp.com/emojis/41.png?size=4096", {"animated": true, "count": 2, "extension": "png", "filename": "smile (41)", "id": "41", "label": "emojis", "name": "smile", "owner_id": "9", "roles": [], "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400", "url": "https://cdn.discordapp.com/emojis/41.png?size=4096"}],
+  ["url", "https://cdn.discordapp.com/emojis/42.png?size=4096", {"count": 2, "extension": "png", "filename": "sad (42)", "id": "42", "label": "emojis", "name": "sad", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400", "url": "https://cdn.discordapp.com/emojis/42.png?size=4096"}],
+  ["directory", {"count": 0, "label": "stickers", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/400"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "server-assets"
+},
+{
+ "archive": "asset_{server_id}_{id}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerAssetsExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "Assets", "{label}"],
+ "filename": "{name} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "label": "general", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400"}],
+  ["url", "https://cdn.discordapp.com/icons/400/i1.png?size=4096", {"count": 2, "extension": "png", "filename": "icon", "id": "400/i1", "label": "general", "name": "icon", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}],
+  ["url", "https://cdn.discordapp.com/splashes/400/s1.png?size=4096", {"count": 2, "extension": "png", "filename": "splash", "id": "400/s1", "label": "general", "name": "splash", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/400"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "server-assets"
+},
+{
+ "archive": "asset_{server_id}_{id}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerAssetsExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "Assets", "{label}"],
+ "filename": "{name} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "label": "emojis", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400"}],
+  ["url", "https://cdn.discordapp.com/emojis/41.png?size=4096", {"animated": true, "count": 2, "extension": "png", "filename": "smile (41)", "id": "41", "label": "emojis", "name": "smile", "owner_id": "9", "roles": [], "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400", "url": "https://cdn.discordapp.com/emojis/41.png?size=4096"}],
+  ["url", "https://cdn.discordapp.com/emojis/42.png?size=4096", {"count": 2, "extension": "png", "filename": "sad (42)", "id": "42", "label": "emojis", "name": "sad", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400", "url": "https://cdn.discordapp.com/emojis/42.png?size=4096"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/400"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "server-assets"
+},
+{
+ "archive": "asset_{server_id}_{id}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerAssetsExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "Assets", "{label}"],
+ "filename": "{name} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "label": "roles", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400"}],
+  ["url", "https://cdn.discordapp.com/roles/5.png?size=4096", {"color": 0, "count": 1, "extension": "png", "filename": "admin (5)", "id": "5", "label": "roles", "name": "admin", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400", "url": "https://cdn.discordapp.com/roles/5.png?size=4096"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/400"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "server-assets"
+},
+{
+ "archive": "asset_{server_id}_{id}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerAssetsExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "Assets", "{label}"],
+ "filename": "{name} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "label": "unknown", "owner_id": "9", "server": "Server 400", "server_files": [{"extension": "png", "filename": "icon", "id": "400/i1", "label": "", "name": "icon", "url": "https://cdn.discordapp.com/icons/400/i1.png?size=4096"}, {"extension": "png", "filename": "splash", "id": "400/s1", "label": "", "name": "splash", "url": "https://cdn.discordapp.com/splashes/400/s1.png?size=4096"}], "server_id": "400"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/400"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "server-assets"
+},
+{
+ "archive": "asset_{server_id}_{id}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerAssetsExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "Assets", "{label}"],
+ "error": ["TypeError", "'str' object is not a mapping"],
+ "filename": "{name} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/400"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "server-assets"
+},
+{
+ "archive": "asset_{server_id}_{id}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerAssetsExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "Assets", "{label}"],
+ "error": ["TypeError", "'int' object is not iterable"],
+ "filename": "{name} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/400"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "server-assets"
+},
+{
+ "archive": "asset_{server_id}_{id}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerAssetsExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "Assets", "{label}"],
+ "error": ["KeyError", "'id'"],
+ "filename": "{name} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/400"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "server-assets"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerSearchExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {"owner_id": "9", "server": "Server 500", "server_files": [], "server_id": "500"},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 511", "channel_id": "511", "channel_topic": null, "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "files": [{"extension": "png", "filename": "File 0", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/0/File%200.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 5100", "message_id": "5100", "owner_id": "9", "parent_id": null, "server": "Server 500", "server_files": [], "server_id": "500"}],
+  ["url", "https://cdn.discordapp.com/attachments/1/0/File%200.PNG?ex=1&is=2", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 511", "channel_id": "511", "channel_topic": null, "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "png", "filename": "File 0", "files": [{"extension": "png", "filename": "File 0", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/0/File%200.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 5100", "message_id": "5100", "num": 1, "owner_id": "9", "parent_id": null, "server": "Server 500", "server_files": [], "server_id": "500", "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/0/File%200.PNG?ex=1&is=2"}],
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 511", "channel_id": "511", "channel_topic": null, "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 5099", "message_id": "5099", "owner_id": "9", "parent_id": null, "server": "Server 500", "server_files": [], "server_id": "500"}],
+  ["url", "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 511", "channel_id": "511", "channel_topic": null, "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "png", "filename": "File 1", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 5099", "message_id": "5099", "num": 1, "owner_id": "9", "parent_id": null, "server": "Server 500", "server_files": [], "server_id": "500", "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}],
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 512", "channel_id": "512", "channel_topic": null, "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "files": [], "is_thread": false, "message": "message 5000", "message_id": "5000", "owner_id": "9", "parent_id": null, "server": "Server 500", "server_files": [], "server_id": "500"}]
+ ],
+ "order": [3, 3, 3, 3, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/500"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/500/messages/search?has=file&has=link&mentions=1&content=two+words&sort_by=timestamp&sort_order=desc&author_id=429&channel_id=511"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/511"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/512"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/500/messages/search?has=file&has=link&mentions=1&content=two+words&sort_by=timestamp&sort_order=desc&author_id=429&channel_id=511&max_id=4999"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "server-search"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerSearchExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {"owner_id": "9", "server": "Server 500", "server_files": [], "server_id": "500"},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "channel 511", "channel_id": "511", "channel_topic": null, "channel_type": 0, "date": {"$date": "2024-11-14T15:16:17"}, "files": [], "is_thread": false, "message": "message 6000", "message_id": "6000", "owner_id": "9", "parent_id": null, "server": "Server 500", "server_files": [], "server_id": "500"}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/500"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/500/messages/search?author_id=2&sort_by=timestamp&max_id=1025557659648000000&sort_order=desc"}
+ ],
+ "root": "https://discord.com",
+ "skipped": {"date": false},
+ "status": 0,
+ "subcategory": "server-search"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerSearchExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "error": ["KeyError", "'messages'"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {"owner_id": "9", "server": "Server 500", "server_files": [], "server_id": "500"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/500"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/guilds/500/messages/search?content=x&sort_by=timestamp&sort_order=desc"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "server-search"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordDirectMessagesExtractor",
+ "directory": ["{category}", "Direct Messages", "{channel_id}_{recipients:J,}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "DMs", "channel_id": "611", "channel_topic": "", "channel_type": 1, "date": {"$date": "2024-11-14T15:16:17"}, "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1", "message_id": "1", "parent_id": null, "recipients": ["one", "two"], "recipients_id": ["1", "2"]}],
+  ["url", "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2", {"author": "someone", "author_files": [], "author_id": "77", "channel": "DMs", "channel_id": "611", "channel_topic": "", "channel_type": 1, "date": {"$date": "2024-11-14T15:16:17"}, "extension": "png", "filename": "File 1", "files": [{"extension": "png", "filename": "File 1", "num": 1, "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}], "is_thread": false, "message": "message 1", "message_id": "1", "num": 1, "parent_id": null, "recipients": ["one", "two"], "recipients_id": ["1", "2"], "type": "attachment", "url": "https://cdn.discordapp.com/attachments/1/1/File%201.PNG?ex=1&is=2"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/channels/611"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/611/messages?limit=100"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "direct-messages"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordDirectMessagesExtractor",
+ "directory": ["{category}", "Direct Messages", "{channel_id}_{recipients:J,}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/channels/612"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/612/messages?limit=100"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "direct-messages"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordDirectMessageExtractor",
+ "directory": ["{category}", "Direct Messages", "{channel_id}_{recipients:J,}"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "someone", "author_files": [], "author_id": "77", "channel": "DMs", "channel_id": "613", "channel_topic": "", "channel_type": 1, "date": {"$date": "2024-11-14T15:16:17"}, "files": [], "is_thread": false, "message": "message 9003", "message_id": "9003", "parent_id": null, "recipients": ["one", "two"], "recipients_id": ["1", "2"]}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/channels/613"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://discord.com/api/v10/channels/613/messages?limit=1&around=9003"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "direct-message"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordDirectMessagesExtractor",
+ "directory": ["{category}", "Direct Messages", "{channel_id}_{recipients:J,}"],
+ "error": ["KeyError", "'recipients'"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/channels/614"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "direct-messages"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordDirectMessagesExtractor",
+ "directory": ["{category}", "Direct Messages", "{channel_id}_{recipients:J,}"],
+ "error": ["AuthenticationError", "Invalid or missing token.\nPlease provide a valid token following these instructions:\n\n1) Open Discord in your browser (https://discord.com/app);\n2) Open your browser's Developer Tools (F12) and switch to the Network panel;\n3) Reload the page and select any request going to https://discord.com/api/...;\n4) In the \"Headers\" tab, look for an entry beginning with \"Authorization: \";\n5) Right-click the entry and click \"Copy Value\";\n6) Paste the token in your configuration file under \"extractor.discord.token\",\nor run this command with the -o \"token=[your token]\" argument."],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/channels/615"}
+ ],
+ "root": "https://discord.com",
+ "status": 4,
+ "subcategory": "direct-messages"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordDirectMessagesExtractor",
+ "directory": ["{category}", "Direct Messages", "{channel_id}_{recipients:J,}"],
+ "error": ["AuthenticationError", "Invalid or missing token.\nPlease provide a valid token following these instructions:\n\n1) Open Discord in your browser (https://discord.com/app);\n2) Open your browser's Developer Tools (F12) and switch to the Network panel;\n3) Reload the page and select any request going to https://discord.com/api/...;\n4) In the \"Headers\" tab, look for an entry beginning with \"Authorization: \";\n5) Right-click the entry and click \"Copy Value\";\n6) Paste the token in your configuration file under \"extractor.discord.token\",\nor run this command with the -o \"token=[your token]\" argument."],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/channels/615"}
+ ],
+ "root": "https://discord.com",
+ "status": 4,
+ "subcategory": "direct-messages"
+},
+{
+ "archive": "{message_id}_{num}",
+ "basecategory": "",
+ "category": "discord",
+ "class": "DiscordServerExtractor",
+ "directory": ["{category}", "{server_id}_{server}", "{channel_id}_{channel}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{message_id}_{num:>02}_{filename[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "to.ken", "referer": "https://discord.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://discord.com/api/v10/guilds/700"}
+ ],
+ "root": "https://discord.com",
+ "status": 0,
+ "subcategory": "server"
+}]

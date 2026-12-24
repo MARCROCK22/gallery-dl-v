@@ -166,7 +166,7 @@ def plain(x, lazy=False):
     """Make something of JSON out of anything"""
     import datetime
     import types
-    from gallery_dl import dt
+    from gallery_dl import dt, util
     if isinstance(x, dt.NullDatetime):
         return {"$date": None}
     if x is None or isinstance(x, (str, int, float)):
@@ -174,9 +174,10 @@ def plain(x, lazy=False):
             return {"$float": str(x)}
         return x if type(x) in (str, int, float, bool, type(None)) else str(x)
     if isinstance(x, dict):
-        if hasattr(x.get("_fallback"), "__next__"):
-            # the next message can have the same dict, and must not find an empty generator
-            x["_fallback"] = list(x["_fallback"])
+        for key, val in x.items():
+            if hasattr(val, "__next__") and val is not util.NONE:
+                # the next message can have the same dict, or the extractor itself needs the values
+                x[key] = list(val)
         # youtube-dl's dicts are in themselves
         return {str(k): plain(v, k == "_fallback") if v is not x else {"$object": "dict"}
                 for k, v in x.items()}
@@ -306,7 +307,10 @@ def run(case, shared):
             if what == "date":
                 from gallery_dl import dt
                 num = dt.convert(num)
-            expect.setdefault("skipped", {})[what] = plain(func(num))
+            skipped = func(num)
+            if what == "date":
+                skipped = bool(skipped)  # can be None
+            expect.setdefault("skipped", {})[what] = plain(skipped)
         if case.get("import_blacklist"):
             expect["blacklist"] = plain(extr.import_blacklist())
         for msg, url, data in extr:

@@ -536,7 +536,7 @@ fn test_response() ! {
 	assert r.json()!.repr() == "{'a': ['ü', 1]}"
 	r = get(mut s, server.url('/404'))!
 	r.json() or {
-		assert (err as value.PyError).name == 'JSONDecodeError'
+		assert (err as HttpError).name == 'JSONDecodeError'
 		assert get(mut s, server.url('/100'))!.text() == 'after'
 		return
 	}

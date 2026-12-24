@@ -11,6 +11,7 @@ import os
 import term
 import gallery_dl.config
 import gallery_dl.expr
+import gallery_dl.interrupt
 import gallery_dl.unicodedata
 import gallery_dl.util
 import gallery_dl.value { Value, new_dict, v }
@@ -25,7 +26,6 @@ pub const tty_stdin = os.is_atty(0) > 0
 pub const colors = os.getenv('NO_COLOR') == ''
 pub const colors_default = default_colors()
 
-pub const ansi = if util.windows { colors && os.getenv('TERM') == 'ANSI' } else { colors }
 pub const offset = if util.windows { 1 } else { 0 }
 pub const char_skip = '# '
 pub const char_success = if util.windows { '* ' } else { '✔ ' }
@@ -57,6 +57,8 @@ pub struct Streams {
 pub mut:
 	stdout fn (s string) ! = write_stdout
 	stderr fn (s string) ! = write_stderr
+	// ansi tells whether the terminal knows escape sequences.
+	ansi bool = if util.windows { colors && os.getenv('TERM') == 'ANSI' } else { colors }
 	// the options for the standard input
 	stdin_encoding string = 'utf-8'
 	stdin_errors   string = 'replace'
@@ -69,15 +71,31 @@ pub fn streams() &Streams {
 }
 
 fn write_stdout(s string) ! {
-	mut fp := os.stdout()
-	fp.write_string(s)!
 	flush_stdout()
+	write_all(1, s)!
 }
 
 fn write_stderr(s string) ! {
-	mut fp := os.stderr()
-	fp.write_string(s)!
 	flush_stderr()
+	write_all(2, s)!
+}
+
+// write_all writes to a file descriptor. It does without the buffers of C, whose functions do not
+// tell that nobody reads the output any more.
+fn write_all(fd int, s string) ! {
+	mut done := 0
+	for done < s.len {
+		n := unsafe { C.write(fd, s.str + done, s.len - done) }
+		if n < 0 {
+			errno := C.errno
+			if errno == C.EINTR {
+				interrupt.check()!
+				continue
+			}
+			return value.errno_error(errno)
+		}
+		done += int(n)
+	}
 }
 
 pub fn stdout_write(s string) ! {
@@ -154,7 +172,7 @@ pub fn select_() !&Output {
 
 	mut out := if mode.is_none() || mode == v('auto') {
 		if tty_stdout {
-			(if ansi { color_output() } else { terminal_output() }) or { pipe_output() }
+			(if the_streams.ansi { color_output() } else { terminal_output() }) or { pipe_output() }
 		} else {
 			pipe_output()
 		}

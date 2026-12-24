@@ -42,9 +42,9 @@ pub mut:
 	session &http.Session   = unsafe { nil }
 	cookies &http.CookieJar = unsafe { nil }
 	// status has the exit codes of the errors.
-	status        int
-	cookies_file  string
-	cfgpath       []string
+	status       int
+	cookies_file string
+	cfgpath      []string
 	// cfgpaths are several paths instead of cfgpath, those of a child of other categories first.
 	cfgpaths      [][]string
 	parentdir     string
@@ -121,10 +121,12 @@ pub fn (mut x Extractor) set_category(category string, subcategory string) {
 	x.category, x.subcategory = category, subcategory
 
 	category_map := shared_state().category_map
-	if new := category_map['${category}:${subcategory}'] {
-		x.category, x.subcategory = new[0], new[1]
-	} else if new := category_map[category] {
-		x.category = new[0]
+	if new := category_map[category] {
+		if pair := category_map['${category}:${subcategory}'] {
+			x.category, x.subcategory = pair[0], pair[1]
+		} else {
+			x.category = new[0]
+		}
 	}
 
 	x.cfgpath = ['extractor', x.category, x.subcategory]

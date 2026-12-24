@@ -132,6 +132,7 @@ pub fn (mut x GelbooruV02) init() ! {
 }
 
 pub fn (mut x GelbooruV02) import_blacklist() !Value {
+	x.log.info('Importing account blacklist')
 	url := x.root + '/index.php?page=account&s=options'
 	page := x.request(url)!.text()
 	tags := text.unescape(text.extr(page, '<textarea', '</textarea>'))

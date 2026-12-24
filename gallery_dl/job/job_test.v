@@ -337,7 +337,7 @@ fn test_interrupt() {
 
 fn test_config_path() {
 	before_each()
-	set('option', v('global'))
+	config.set(['extractor'], 'option', v('global'))
 	config.set(['extractor', test_category], 'option', v('category'))
 
 	mut parent := new_url_job('test:noop')!

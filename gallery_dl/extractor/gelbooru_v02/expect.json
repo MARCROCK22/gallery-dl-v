@@ -68,7 +68,9 @@
  "directory": ["{category}", "{search_tags}"],
  "filename": "{category}_{id}_{md5}.{extension}",
  "kwdict": {"search_tags": ""},
- "log": [],
+ "log": [
+  ["info", "safebooru", "Importing account blacklist"]
+ ],
  "messages": [
   ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "file_url": "https://img.example.org//images/4615/1ab.jpeg", "filename": "1ab", "height": "600", "id": "1", "md5": "1ab", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_1ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
   ["url", "https://img.example.org//images/4615/1ab.jpeg", "="]
@@ -93,7 +95,9 @@
  "error": ["ParseError", "no element found: line 1, column 31"],
  "filename": "{category}_{id}_{md5}.{extension}",
  "kwdict": {},
- "log": [],
+ "log": [
+  ["info", "safebooru", "Importing account blacklist"]
+ ],
  "messages": [],
  "order": [],
  "requests": [

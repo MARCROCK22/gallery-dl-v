@@ -27,6 +27,7 @@ fn on_signal(signum os.Signal) {
 // install makes Ctrl+C an error.
 pub fn install() {
 	os.signal_opt(.int, on_signal) or {}
+	end_calls()
 }
 
 // set is what the signal does.

@@ -48,6 +48,17 @@ pub fn read_file(path string) !string {
 	return os.read_file(path) or { return file_error(err, path) }
 }
 
+// write_file is `with open(path, "w", encoding="utf-8") as fp: fp.write(data)`.
+pub fn write_file(path string, data string) ! {
+	mut fp := open_file(path, 'wb')!
+	defer {
+		fp.close()
+	}
+	if data != '' {
+		fp.write_string(data) or { return file_error(err, path) }
+	}
+}
+
 // lexists tells whether there is something at a path: os.lstat() does not fail.
 pub fn lexists(path string) bool {
 	os.lstat(path) or { return false }

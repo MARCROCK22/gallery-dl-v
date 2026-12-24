@@ -15,7 +15,7 @@ import gallery_dl.logging
 import gallery_dl.util
 import gallery_dl.value { Value, new_dict }
 
-const log = logging.get_logger('config')
+pub const log = logging.get_logger('config')
 
 // root are the options of all configuration files and of the command line.
 pub const root = new_dict()

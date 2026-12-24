@@ -263,7 +263,7 @@ pub:
 @[heap]
 pub struct DataJob {
 	Job
-	file          ?fn (s string) ! = none
+	file          ?fn (s string) !
 	ascii         bool
 	jsonl         bool
 	private       bool

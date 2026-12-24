@@ -179,7 +179,7 @@ mut:
 	// skip_date makes the extractor start with what is older than a date, if it can.
 	skip_date(date DateTime) !bool
 	// import_blacklist are the tags that the user of the site does not want to see; none where that
-	// is not possible.
+	// is not possible. A site that can do it logs 'Importing account blacklist' first.
 	import_blacklist() !Value
 }
 
@@ -191,6 +191,13 @@ struct Registry {
 mut:
 	classes []&Class
 	by_name map[string]&Class
+	modules []Module
+}
+
+// Module are the classes of a site.
+struct Module {
+	name    string
+	classes []&Class
 }
 
 const registry = &Registry{}
@@ -208,6 +215,44 @@ pub fn add(classes []Class) {
 		}
 		r.classes << cls
 		r.by_name[c.name] = cls
+	}
+}
+
+// add_module adds the classes of a site.
+pub fn add_module(name string, classes []Class) {
+	mut r := classes_()
+	start := r.classes.len
+	add(classes)
+	r.modules << Module{
+		name:    name
+		classes: r.classes[start..].clone()
+	}
+}
+
+// modules are the names of the sites, in the order in which their extractors are tried.
+pub fn modules() []string {
+	return classes_().modules.map(it.name)
+}
+
+// set_modules leaves only the extractors of some sites, in this order ("modules").
+pub fn set_modules(names []string) ! {
+	mut r := classes_()
+	mut modules := []Module{}
+	for name in names {
+		found := r.modules.filter(it.name == name)
+		if found.len == 0 {
+			return value.new_error('ModuleNotFoundError', "No module named 'gallery_dl.extractor.${name}'")
+		}
+		modules << found[0]
+	}
+	r.modules = modules
+	r.classes = []
+	r.by_name = map[string]&Class{}
+	for m in modules {
+		for cls in m.classes {
+			r.classes << cls
+			r.by_name[cls.name] = cls
+		}
 	}
 }
 

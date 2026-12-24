@@ -423,7 +423,11 @@ fn test_manifests() ! {
 
 		// without the header and the cookie
 		mut f := new_fixture(name, {
-			'retries': v(0)
+			'retries':     v(0)
+			'raw-options': dict({
+				'fixup':                      v('never')
+				'skip_unavailable_fragments': v(false)
+			})
 		}, none)!
 		assert !f.download('/media.m3u8', {
 			'_ytdl_manifest': v('hls')

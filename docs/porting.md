@@ -37,7 +37,7 @@ Python module becomes a V module, and its functions keep their names, so `text.e
 | `xml` | `xml.etree.ElementTree` | the XML parser and its elements |
 | `expr` | `eval` | Python expressions, for filters and `\fE` |
 | `util` | `util.py` | everything else that is shared |
-| `python` | - | the user's own Python modules and Jinja templates, which run in a `python3` process |
+| `python` | - | the user's own Python modules, Jinja templates and yt-dlp, which run in a `python3` process |
 | `netrc` | `netrc` | the names and passwords of `~/.netrc` |
 | `config`, `cache`, `cookies`, `ytdl` | the same | the same |
 | `formatter` | `formatter.py` | format strings; their tests are made by tools/gen-formatter-tests.py |

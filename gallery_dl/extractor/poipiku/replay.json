@@ -1,120 +1,81 @@
 {
  "cases": [
-  {
-   "url": "https://poipiku.com/1/2.html",
+  {"url": "https://poipiku.com/1/2.html",
    "responses": [
     {"url": "https://poipiku.com/1/2.html", "text": "<title>[DOODLE] title (1 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/000000001/2_abc.png_640.jpg\" />\n"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/3.html",
+   ]},
+  {"url": "https://poipiku.com/1/3.html",
    "responses": [
     {"url": "https://poipiku.com/1/3.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/000000001/3_abc.png_640.jpg\" />\n<a onclick=\"ShowAppendFile(1, 2)\">all</a>"},
     {"url": "https://poipiku.com/f/ShowAppendFileF.jsp", "json": {"result_num": 2, "html": "<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/000000001/3_1.jpg_640.jpg\" />\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/000000001/3_2.png\" />\n"}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/4.html",
-   "options": {"password": "se cret&ü"},
+   ]},
+  {"url": "https://poipiku.com/1/4.html", "options": {"passwords": "se cret&ü"},
    "responses": [
     {"url": "https://poipiku.com/1/4.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/img/publish_pass.png_640.jpg\" />\n<img class=\"IllustItemThumbImg\" src=\"/img/warning.png\" />\n"},
     {"url": "https://poipiku.com/f/ShowAppendFileF.jsp", "json": {"result_num": -1, "html": "Wrong<br/>password"}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/4.html",
+   ]},
+  {"url": "https://poipiku.com/1/4.html",
    "responses": [
     {"url": "https://poipiku.com/1/4.html", "text": "<title>[DOODLE] title (x images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/img/warning.png_640.jpg\" />\n"},
     {"url": "https://poipiku.com/f/ShowAppendFileF.jsp", "json": {"html": "<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/000000001/4.jpg\" />\n"}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/4.html",
+   ]},
+  {"url": "https://poipiku.com/1/4.html",
    "responses": [
     {"url": "https://poipiku.com/1/4.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/img/publish_login.png\" />\n"},
     {"url": "https://poipiku.com/f/ShowAppendFileF.jsp", "json": {"result_num": null, "html": null}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/4.html",
+   ]},
+  {"url": "https://poipiku.com/1/4.html",
    "responses": [
     {"url": "https://poipiku.com/1/4.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/img/publish_follower.png\" />\n<i class=\"PasswordIcon\"></i>"},
     {"url": "https://poipiku.com/f/ShowAppendFileF.jsp", "json": {"result_num": -5}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/4.html",
+   ]},
+  {"url": "https://poipiku.com/1/4.html",
    "responses": [
     {"url": "https://poipiku.com/1/4.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/img/publish_t_rt.png\" />\n<img class=\"IllustItemThumbImg\" src=\"https://img.poipiku.com/img/other.png\" />\n"},
     {"url": "https://poipiku.com/f/ShowAppendFileF.jsp", "json": {"result_num": -2, "html": null}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/4.html",
+   ]},
+  {"url": "https://poipiku.com/1/4.html",
    "responses": [
     {"url": "https://poipiku.com/1/4.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/img/publish_pass.png\" />\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/img/publish_login.png\" />\n<img class=\"IllustItemThumbImg\" src=\"//img.poipiku.com/img/warning.png\" />\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/img/something.png\" />\n<i class=\"PasswordIcon\"></i>"},
     {"url": "https://poipiku.com/f/ShowAppendFileF.jsp", "json": {"result_num": 0, "html": ""}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/5.html",
-   "options": {"cookies": {"POIPIKU_LK": "key"}, "password": "yes"},
+   ]},
+  {"url": "https://poipiku.com/1/5.html", "options": {"cookies": {"POIPIKU_LK": "key"}, "passwords": "yes"},
    "responses": [
     {"url": "https://poipiku.com/1/5.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/000000001/5.png_640.jpg\" />\n"},
     {"url": "https://poipiku.com/f/ShowIllustDetailF.jsp", "json": {"html": "<img src=\"https://cdn.poipiku.com/000000001/5_abc.png?Expires=1&Signature=a\"><img src=\"https://cdn.poipiku.com/000000001/5_def.jpeg?Expires=1\">"}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/6.html",
-   "options": {"cookies": {"POIPIKU_LK": "key"}, "password": null},
+   ]},
+  {"url": "https://poipiku.com/1/6.html", "options": {"cookies": {"POIPIKU_LK": "key"}, "passwords": null},
    "responses": [
     {"url": "https://poipiku.com/1/6.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n"},
     {"url": "https://poipiku.com/f/ShowIllustDetailF.jsp", "json": {"error_code": -1, "html": ""}, "method": "POST"},
     {"url": "https://poipiku.com/f/ShowAppendFileF.jsp", "json": {"result_num": -1, "html": "Not<br/>allowed"}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/6.html",
-   "options": {"cookies": {"POIPIKU_LK": "key"}},
+   ]},
+  {"url": "https://poipiku.com/1/6.html", "options": {"cookies": {"POIPIKU_LK": "key"}},
    "responses": [
     {"url": "https://poipiku.com/1/6.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n"},
     {"url": "https://poipiku.com/f/ShowIllustDetailF.jsp", "json": {"error_code": -1}, "method": "POST"},
     {"url": "https://poipiku.com/f/ShowAppendFileF.jsp", "json": {"html": null}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/6.html",
-   "options": {"cookies": {"POIPIKU_LK": "key"}},
+   ]},
+  {"url": "https://poipiku.com/1/6.html", "options": {"cookies": {"POIPIKU_LK": "key"}},
    "responses": [
     {"url": "https://poipiku.com/1/6.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n"},
     {"url": "https://poipiku.com/f/ShowIllustDetailF.jsp", "json": {"error_code": 0}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/6.html",
-   "options": {"cookies": {"POIPIKU_LK": "key"}},
+   ]},
+  {"url": "https://poipiku.com/1/6.html", "options": {"cookies": {"POIPIKU_LK": "key"}},
    "responses": [
     {"url": "https://poipiku.com/1/6.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n"},
     {"url": "https://poipiku.com/f/ShowIllustDetailF.jsp", "json": {"html": null}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/7.html",
+   ]},
+  {"url": "https://poipiku.com/1/7.html",
    "responses": [
     {"url": "https://poipiku.com/1/7.html", "text": "", "status": 404, "reason": "Not Found"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/8.html",
-   "options": {"cookies": {"POIPIKU_LK": "key"}},
+   ]},
+  {"url": "https://poipiku.com/1/8.html", "options": {"cookies": {"POIPIKU_LK": "key"}},
    "responses": [
     {"url": "https://poipiku.com/1/8.html", "text": ""},
     {"url": "https://poipiku.com/f/ShowIllustDetailF.jsp", "json": {"html": ""}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/1/",
-   "options": {"cookies": {"POIPIKU_LK": "key"}},
+   ]},
+  {"url": "https://poipiku.com/1/", "options": {"cookies": {"POIPIKU_LK": "key"}},
    "responses": [
     {"url": "https://poipiku.com/IllustListPcV.jsp?PG=0&ID=1&KWD=", "text": "<a class=\"IllustInfo\" href=\"/1/100.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/101.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/102.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/103.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/104.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/105.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/106.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/107.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/108.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/109.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/110.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/111.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/112.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/113.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/114.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/115.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/116.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/117.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/118.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/119.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/120.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/121.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/122.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/123.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/124.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/125.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/126.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/127.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/128.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/129.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/130.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/131.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/132.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/133.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/134.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/135.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/136.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/137.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/138.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/139.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/140.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/141.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/142.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/143.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/144.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/145.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/146.html\">x</a>\n<a class=\"IllustInfo\" href=\"/1/147.html\">x</a>\n"},
     {"url": "https://poipiku.com/IllustListPcV.jsp?PG=1&ID=1&KWD=", "text": "<a class=\"IllustInfo\" href=\"/1/9.html\">x</a>\n"},
@@ -168,20 +129,39 @@
     {"url": "https://poipiku.com/1/147.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n"},
     {"url": "https://poipiku.com/1/9.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n"},
     {"url": "https://poipiku.com/f/ShowIllustDetailF.jsp", "json": {"html": "src=\"https://cdn.poipiku.com/000000001/a.png\""}, "method": "POST"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/IllustListPcV.jsp?PG=3&ID=1&KWD=",
+   ]},
+  {"url": "https://poipiku.com/IllustListPcV.jsp?PG=3&ID=1&KWD=",
    "responses": [
     {"url": "https://poipiku.com/IllustListPcV.jsp?PG=3&ID=1&KWD=", "text": "<a class=\"IllustInfo\" href=\"https://poipiku.com/1/2.html\"><a class=\"IllustInfo\" href=\"\">"},
     {"url": "https://poipiku.com/1/2.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/000000001/2.png\" />\n"}
-   ]
-  },
-  {
-   "url": "https://poipiku.com/2",
+   ]},
+  {"url": "https://poipiku.com/2",
    "responses": [
     {"url": "https://poipiku.com/IllustListPcV.jsp?PG=0&ID=2&KWD=", "text": ""}
-   ]
-  }
+   ]},
+  {"url": "https://poipiku.com/1/5.html", "options": {"username": "some@example.org", "password": "se cret&ü"}, "show_cache": true,
+   "responses": [
+    {"url": "https://poipiku.com/f/LoginUserF.jsp", "method": "POST", "headers": {"Set-Cookie": ["POIPIKU_LK=key1; Path=/; HttpOnly", "other=x; Path=/"]}, "text": "ok"},
+    {"url": "https://poipiku.com/1/5.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/000000001/5.png_640.jpg\" />\n"},
+    {"url": "https://poipiku.com/f/ShowIllustDetailF.jsp", "json": {"html": "<img src=\"https://cdn.poipiku.com/000000001/5_abc.png?Expires=1&Signature=a\"><img src=\"https://cdn.poipiku.com/000000001/5_def.jpeg?Expires=1\">"}, "method": "POST"}
+   ]},
+  {"url": "https://poipiku.com/1/5.html", "options": {"username": "some@example.org", "password": "wrong"},
+   "responses": [
+    {"url": "https://poipiku.com/f/LoginUserF.jsp", "method": "POST", "text": "no"}
+   ]},
+  {"url": "https://poipiku.com/1/5.html", "options": {"username": "some@example.org", "password": "wrong"},
+   "responses": [
+    {"url": "https://poipiku.com/f/LoginUserF.jsp", "method": "POST", "status": 403, "reason": "Forbidden", "text": "no"}
+   ]},
+  {"url": "https://poipiku.com/1/5.html", "options": {"username": "u", "password": "p", "passwords": "x"}, "cache": {"poipiku._login_impl-u": {"POIPIKU_LK": "key2"}},
+   "responses": [
+    {"url": "https://poipiku.com/1/5.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/000000001/5.png_640.jpg\" />\n"},
+    {"url": "https://poipiku.com/f/ShowIllustDetailF.jsp", "json": {"html": "<img src=\"https://cdn.poipiku.com/000000001/5_abc.png?Expires=1&Signature=a\"><img src=\"https://cdn.poipiku.com/000000001/5_def.jpeg?Expires=1\">"}, "method": "POST"}
+   ]},
+  {"url": "https://poipiku.com/1/5.html", "options": {"username": "u", "password": "p", "cookies": {"POIPIKU_LK": "key3"}},
+   "responses": [
+    {"url": "https://poipiku.com/1/5.html", "text": "<title>[DOODLE] title (3 images)</title>\n<h2 class=\"UserInfoUserName\"><a href=\"/1/\"><i></i>Some &amp; One</h2>\n<h1 class=\"IllustItemDesc\" >Text &lt;3<br />more</h1>\n<img class=\"IllustItemThumbImg\" src=\"https://cdn.poipiku.com/000000001/5.png_640.jpg\" />\n"},
+    {"url": "https://poipiku.com/f/ShowIllustDetailF.jsp", "json": {"html": "<img src=\"https://cdn.poipiku.com/000000001/5_abc.png?Expires=1&Signature=a\"><img src=\"https://cdn.poipiku.com/000000001/5_def.jpeg?Expires=1\">"}, "method": "POST"}
+   ]}
  ]
 }

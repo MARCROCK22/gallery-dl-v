@@ -86,15 +86,8 @@ fn (mut x Tungsten) pagination(url string, params Value, emit Emit) ! {
 	params.set('page', pnum)
 	params.set('per_page', per_page)
 
-	headers := {
-		'Origin':         x.root
-		'Sec-Fetch-Dest': 'empty'
-		'Sec-Fetch-Mode': 'cors'
-		'Sec-Fetch-Site': 'same-site'
-	}
-
 	for {
-		data := x.request_json(url, params: params, headers: headers)!
+		data := x.request_json(url, params: params)!
 
 		for post in data.iter()! {
 			emit(post)!

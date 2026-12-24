@@ -7,6 +7,7 @@
 // Extractors for https://poipiku.com/
 module poipiku
 
+import gallery_dl.exception
 import gallery_dl.extractor { Class, Site }
 import gallery_dl.text
 import gallery_dl.value { Emit, Value, v }
@@ -93,20 +94,13 @@ fn (mut x Poipiku) init() ! {
 		'Sec-Fetch-Mode':   v('cors')
 		'Sec-Fetch-Site':   v('same-origin')
 	})
-	x.password = x.config('password', v(''))
+	x.password = x.config('passwords', v(''))
 }
 
 // post_items is PoipikuExtractor.items().
 fn post_items(mut s PostsSite) ! {
 	mut x := s.poipiku()
-	logged_in := x.cookies_check(['POIPIKU_LK'])
-	if !logged_in {
-		mut shared := state()
-		if shared.cookies_warning {
-			x.log.warning("no 'POIPIKU_LK' cookie set")
-			shared.cookies_warning = false
-		}
-	}
+	logged_in := x.log_in()!
 
 	s.posts(fn [mut x, logged_in] (path Value) ! {
 		mut post_url := path.str()
@@ -154,6 +148,52 @@ fn post_items(mut s PostsSite) ! {
 			x.yield_url(url, text.nameext_from_url(url, post))!
 		}
 	})!
+}
+
+// log_in is PoipikuExtractor.login(), which tells whether there is a user.
+fn (mut x Poipiku) log_in() !bool {
+	if x.cookies_check(['POIPIKU_LK']) {
+		return true
+	}
+
+	username, password := x.get_auth_info()!
+	if username != '' {
+		x.cookies_update(x.cache('poipiku._login_impl-${username}', fn [mut x, username, password] () !Value {
+			return x.login_impl(username, password.str())!
+		}, exp: 365 * 86400, mem: false)!)
+		return true
+	}
+
+	mut shared := state()
+	if shared.cookies_warning {
+		x.log.warning("no 'POIPIKU_LK' cookie set")
+		shared.cookies_warning = false
+	}
+	return false
+}
+
+fn (mut x Poipiku) login_impl(username string, password string) !Value {
+	x.log.info('Logging in as ${username}')
+
+	url := x.root + '/f/LoginUserF.jsp'
+	headers := {
+		'X-Requested-With': 'XMLHttpRequest'
+		'Origin':           x.root
+		'Referer':          url
+	}
+	data := v({
+		'EM': username
+		'PW': password
+	})
+	response := x.request(url, method: 'POST', headers: headers, data: data)!
+
+	key := response.cookies.get('POIPIKU_LK') or { '' }
+	if key == '' {
+		return exception.authentication()
+	}
+	return v({
+		'POIPIKU_LK': key
+	})
 }
 
 fn (mut x Poipiku) extract_thumb(post Value, mut extr text.ExtractFrom) string {

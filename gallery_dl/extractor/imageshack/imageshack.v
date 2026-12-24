@@ -102,9 +102,6 @@ fn (mut x Imageshack) request_api(endpoint string, params Value) !Value {
 		'Accept':           'application/json, text/javascript, */*; q=0.01'
 		'Content-Type':     'application/json'
 		'X-Requested-With': 'XMLHttpRequest'
-		'Sec-Fetch-Dest':   'empty'
-		'Sec-Fetch-Mode':   'cors'
-		'Sec-Fetch-Site':   'same-origin'
 		'Priority':         'u=0'
 	}
 	return x.request_json(url, params: params, headers: headers)!.at('result')!

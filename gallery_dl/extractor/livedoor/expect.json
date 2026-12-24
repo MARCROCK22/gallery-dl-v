@@ -1,0 +1,129 @@
+[{
+ "archive": "{post[id]}_{hash}",
+ "basecategory": "",
+ "category": "livedoor",
+ "class": "LivedoorBlogExtractor",
+ "directory": ["{category}", "{post[user]}"],
+ "filename": "{post[id]}_{post[title]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"post": {"categories": ["One", "Two,Three"], "date": {"$date": "2012-04-04T21:07:08"}, "description": "A description", "id": 102, "tags": ["one & 1", "二"], "title": "A \"title\"", "user": "some_one"}}],
+  ["url", "https://livedoor.blogimg.jp/some_one/imgs/a/b/ab12cd.jpg", {"extension": "jpg", "filename": "猫 1", "hash": "ab12cd", "num": 1, "post": {"categories": ["One", "Two,Three"], "date": {"$date": "2012-04-04T21:07:08"}, "description": "A description", "id": 102, "tags": ["one & 1", "二"], "title": "A \"title\"", "user": "some_one"}, "url": "https://livedoor.blogimg.jp/some_one/imgs/a/b/ab12cd.jpg"}],
+  ["url", "http://blog.livedoor.jp/img/icon.gif", {"extension": "gif", "filename": "icon", "hash": "icon", "num": 4, "post": {"categories": ["One", "Two,Three"], "date": {"$date": "2012-04-04T21:07:08"}, "description": "A description", "id": 102, "tags": ["one & 1", "二"], "title": "A \"title\"", "user": "some_one"}, "url": "http://blog.livedoor.jp/img/icon.gif"}],
+  ["url", "http://example.org/a/noext", {"extension": "noext", "filename": "", "hash": "", "num": 5, "post": {"categories": ["One", "Two,Three"], "date": {"$date": "2012-04-04T21:07:08"}, "description": "A description", "id": 102, "tags": ["one & 1", "二"], "title": "A \"title\"", "user": "some_one"}, "url": "http://example.org/a/noext"}],
+  ["url", "https://livedoor.blogimg.jp/some_one/imgs/c/d/https:.x.png", {"extension": "png", "filename": "https:.x", "hash": "https:.x", "num": 6, "post": {"categories": ["One", "Two,Three"], "date": {"$date": "2012-04-04T21:07:08"}, "description": "A description", "id": 102, "tags": ["one & 1", "二"], "title": "A \"title\"", "user": "some_one"}, "url": "https://livedoor.blogimg.jp/some_one/imgs/c/d/https:.x.png"}],
+  ["directory", {"post": {"categories": ["", ""], "date": {"$date": null}, "description": "A description", "id": 100, "tags": [], "title": "題", "user": "some_one"}}],
+  ["url", "http://blog.livedoor.jp/b.jpg", {"extension": "jpg", "filename": "b", "hash": "b", "num": 1, "post": {"categories": ["", ""], "date": {"$date": null}, "description": "A description", "id": 100, "tags": [], "title": "題", "user": "some_one"}, "url": "http://blog.livedoor.jp/b.jpg"}],
+  ["directory", {"post": {"categories": ["", "b"], "date": {"$date": "2012-04-04T21:07:08"}, "description": "A description", "id": 0, "tags": [], "title": "t", "user": "some_one"}}],
+  ["url", "http://blog.livedoor.jp/c.d/e", {"extension": "e", "filename": "", "hash": "", "num": 1, "post": {"categories": ["", "b"], "date": {"$date": "2012-04-04T21:07:08"}, "description": "A description", "id": 0, "tags": [], "title": "t", "user": "some_one"}, "url": "http://blog.livedoor.jp/c.d/e"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://blog.livedoor.jp/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://blog.livedoor.jp/some_one"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://blog.livedoor.jp/some_one/?p=2"}
+ ],
+ "root": "http://blog.livedoor.jp",
+ "status": 0,
+ "subcategory": "blog"
+},
+{
+ "archive": "{post[id]}_{hash}",
+ "basecategory": "",
+ "category": "livedoor",
+ "class": "LivedoorBlogExtractor",
+ "directory": ["{category}", "{post[user]}"],
+ "filename": "{post[id]}_{post[title]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://blog.livedoor.jp/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://blog.livedoor.jp/some_one"}
+ ],
+ "root": "http://blog.livedoor.jp",
+ "status": 0,
+ "subcategory": "blog"
+},
+{
+ "archive": "{post[id]}_{hash}",
+ "basecategory": "",
+ "category": "livedoor",
+ "class": "LivedoorPostExtractor",
+ "directory": ["{category}", "{post[user]}"],
+ "filename": "{post[id]}_{post[title]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"post": {"categories": ["One", "Two"], "date": {"$date": "2012-04-04T21:07:08"}, "description": "A description", "id": 102, "tags": ["one & 1", "二"], "title": "Post", "user": "some_one"}}],
+  ["url", "https://livedoor.blogimg.jp/some_one/imgs/a/b/ab12cd.jpg", {"extension": "jpg", "filename": "猫 1", "hash": "ab12cd", "num": 1, "post": {"categories": ["One", "Two"], "date": {"$date": "2012-04-04T21:07:08"}, "description": "A description", "id": 102, "tags": ["one & 1", "二"], "title": "Post", "user": "some_one"}, "url": "https://livedoor.blogimg.jp/some_one/imgs/a/b/ab12cd.jpg"}],
+  ["url", "http://blog.livedoor.jp/img/icon.gif", {"extension": "gif", "filename": "icon", "hash": "icon", "num": 4, "post": {"categories": ["One", "Two"], "date": {"$date": "2012-04-04T21:07:08"}, "description": "A description", "id": 102, "tags": ["one & 1", "二"], "title": "Post", "user": "some_one"}, "url": "http://blog.livedoor.jp/img/icon.gif"}],
+  ["url", "http://example.org/a/noext", {"extension": "noext", "filename": "", "hash": "", "num": 5, "post": {"categories": ["One", "Two"], "date": {"$date": "2012-04-04T21:07:08"}, "description": "A description", "id": 102, "tags": ["one & 1", "二"], "title": "Post", "user": "some_one"}, "url": "http://example.org/a/noext"}],
+  ["url", "https://livedoor.blogimg.jp/some_one/imgs/c/d/https:.x.png", {"extension": "png", "filename": "https:.x", "hash": "https:.x", "num": 6, "post": {"categories": ["One", "Two"], "date": {"$date": "2012-04-04T21:07:08"}, "description": "A description", "id": 102, "tags": ["one & 1", "二"], "title": "Post", "user": "some_one"}, "url": "https://livedoor.blogimg.jp/some_one/imgs/c/d/https:.x.png"}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://blog.livedoor.jp/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://blog.livedoor.jp/some_one/archives/102.html"}
+ ],
+ "root": "http://blog.livedoor.jp",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}_{hash}",
+ "basecategory": "",
+ "category": "livedoor",
+ "class": "LivedoorPostExtractor",
+ "directory": ["{category}", "{post[user]}"],
+ "filename": "{post[id]}_{post[title]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"post": {"categories": ["", ""], "date": {"$date": null}, "description": "", "id": 0, "tags": [], "title": "", "user": "some_one"}}],
+  ["url", "http://blog.livedoor.jp/a.jpg", {"extension": "jpg", "filename": "a", "hash": "a", "num": 1, "post": {"categories": ["", ""], "date": {"$date": null}, "description": "", "id": 0, "tags": [], "title": "", "user": "some_one"}, "url": "http://blog.livedoor.jp/a.jpg"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://blog.livedoor.jp/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://blog.livedoor.jp/some_one/archives/103.html"}
+ ],
+ "root": "http://blog.livedoor.jp",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}_{hash}",
+ "basecategory": "",
+ "category": "livedoor",
+ "class": "LivedoorPostExtractor",
+ "directory": ["{category}", "{post[user]}"],
+ "filename": "{post[id]}_{post[title]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://blog.livedoor.jp/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://blog.livedoor.jp/some_one/archives/104.html"}
+ ],
+ "root": "http://blog.livedoor.jp",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}_{hash}",
+ "basecategory": "",
+ "category": "livedoor",
+ "class": "LivedoorPostExtractor",
+ "directory": ["{category}", "{post[user]}"],
+ "error": ["HttpError", "'404 Not Found' for 'http://blog.livedoor.jp/some_one/archives/105.html'"],
+ "filename": "{post[id]}_{post[title]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://blog.livedoor.jp/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://blog.livedoor.jp/some_one/archives/105.html"}
+ ],
+ "root": "http://blog.livedoor.jp",
+ "status": 4,
+ "subcategory": "post"
+}]

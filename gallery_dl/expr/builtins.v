@@ -82,14 +82,11 @@ fn call_builtin(name string, args []Value, kw Value) !Value {
 			return v(x.kind in [.func, .custom_none])
 		}
 		'chr' {
-			n := index_of(bind(name, ['/i'], args, kw)![0])!
-			if n.kind == .bigint {
-				return overflow('Python int too large to convert to C long')
-			}
-			if n.num < 0 || n.num > 0x10ffff {
+			n := c_int_arg(bind(name, ['/i'], args, kw)![0])!
+			if n < 0 || n > 0x10ffff {
 				return value_error('chr() arg not in range(0x110000)')
 			}
-			return v(code_point(u32(n.num)))
+			return v(code_point(u32(n)))
 		}
 		'divmod' {
 			a := bind(name, ['/x', '/y'], args, kw)!
@@ -234,6 +231,7 @@ fn call_builtin(name string, args []Value, kw Value) !Value {
 		'sum' {
 			a := bind(name, ['/iterable', 'start?'], args, kw)!
 			start := if given(a[1]) { a[1] } else { v(0) }
+			iterate(a[0])!
 			match start.kind {
 				.text {
 					return type_error("sum() can't sum strings [use ''.join(seq) instead]")
@@ -309,8 +307,11 @@ fn sum_of(items []Value, start Value) !Value {
 
 // hash is Python's hash(). That of a str is another one in every process there.
 fn hash(x Value) !i64 {
+	if x.kind == .custom_none {
+		return 0
+	}
 	key := x.hash_key()!
-	if x.is_number() {
+	if x.is_number() && !math.is_nan(x.f64()) {
 		n := if x.is_float() {
 			f := x.f64()
 			if math.is_inf(f, 0) {
@@ -490,7 +491,7 @@ fn construct(name string, args []Value, kw Value) !Value {
 			if !given(a[1]) {
 				return a[0].to_int()!
 			}
-			base := int_arg(a[1])!
+			base := clamped(a[1])!
 			if base != 0 && (base < 2 || base > 36) {
 				return value_error('int() base must be >= 2 and <= 36, or 0')
 			}
@@ -507,6 +508,18 @@ fn construct(name string, args []Value, kw Value) !Value {
 		}
 		'complex' {
 			a := bind(name, ['real?', 'imag?'], args, kw)!
+			if a[0].is_str() {
+				if given(a[1]) {
+					return type_error("complex() can't take second arg if first is a string")
+				}
+				c := parse_complex(a[0].s) or {
+					return value_error('complex() arg is a malformed string')
+				}
+				return complex_value(c.re, c.im)
+			}
+			if a[1].is_str() {
+				return type_error("complex() second arg can't be a string")
+			}
 			mut re := Complex{}
 			mut im := Complex{}
 			if given(a[0]) {
@@ -519,7 +532,8 @@ fn construct(name string, args []Value, kw Value) !Value {
 					return type_error("complex() second argument must be a number, not '${a[1].full_type_name()}'")
 				}
 			}
-			return complex_value(re.re - im.im, re.im + im.re)
+			// the imaginary part keeps its -0.0 when there is nothing to add to it
+			return complex_value(re.re - im.im, if re.im == 0 { im.re } else { re.im + im.re })
 		}
 		'str' {
 			a := bind(name, ['object?', 'encoding?', 'errors?'], args, kw)!
@@ -536,6 +550,9 @@ fn construct(name string, args []Value, kw Value) !Value {
 			}
 			if a[0].kind != .bytes {
 				return type_error('decoding to str: need a bytes-like object, ${a[0].full_type_name()} found')
+			}
+			if a[0].s == '' {
+				return v('')
 			}
 			return v(decode(a[0].s, encoding, errors)!)
 		}
@@ -629,13 +646,14 @@ fn construct(name string, args []Value, kw Value) !Value {
 		'enumerate' {
 			a := bind(name, ['iterable', 'start?'], args, kw)!
 			it := iterate(a[0])!
-			mut count := &Counter{
-				n: if given(a[1]) { int_arg(a[1])! } else { 0 }
+			mut state := &Box{
+				x: if given(a[1]) { index_of(a[1])! } else { v(0) }
 			}
-			return value.iterator(name, fn [it, mut count] () !Value {
+			return value.iterator(name, fn [it, mut state] () !Value {
 				x := it.next()!
-				count.n++
-				return value.tuple([v(count.n - 1), x])
+				n := state.x
+				state.x = add_ints(n, v(1))
+				return value.tuple([n, x])
 			})
 		}
 		'map' {
@@ -761,15 +779,16 @@ fn zip_arguments(n int) string {
 fn make_bytes(args []Value, kw Value) !Value {
 	a := bind('bytes', ['source?', 'encoding?', 'errors?'], args, kw)!
 	x := a[0]
-	if !given(x) {
-		return value.bytes([])
-	}
 	if given(a[1]) || given(a[2]) {
+		encoding := codec_arg('bytes', [a[1], a[2]], 0, 'utf-8')!
+		errors := codec_arg('bytes', [a[1], a[2]], 1, 'strict')!
 		if x.kind != .text {
 			return type_error('encoding without a string argument')
 		}
-		encoding := codec_arg('bytes', [a[1], a[2]], 0, 'utf-8')!
-		return value.bytes(encode(x.s, encoding, codec_arg('bytes', [a[1], a[2]], 1, 'strict')!)!)
+		return value.bytes(encode(x.s, encoding, errors)!)
+	}
+	if !given(x) {
+		return value.bytes([])
 	}
 	match x.kind {
 		.text {
@@ -779,7 +798,10 @@ fn make_bytes(args []Value, kw Value) !Value {
 			return x
 		}
 		.boolean, .integer, .bigint {
-			n := int_arg(x)!
+			if x.kind == .bigint {
+				return overflow("cannot fit 'int' into an index-sized integer")
+			}
+			n := x.num
 			if n < 0 {
 				return value_error('negative count')
 			}
@@ -834,10 +856,10 @@ fn int_method(x Value, name string, args []Value, kw Value) !Value {
 		'to_bytes' {
 			a := bind(full, ['length', 'byteorder', '*signed?'], args, kw)!
 			length := int(int_arg(a[0])!)
+			is_big := is_big_endian('to_bytes', a[1])!
 			if length < 0 {
 				return value_error('length argument must be non-negative')
 			}
-			is_big := is_big_endian(a[1])!
 			is_signed := given(a[2]) && a[2].truthy()
 			mut n := x.big()
 			if n < big.zero_int {
@@ -866,8 +888,11 @@ fn int_method(x Value, name string, args []Value, kw Value) !Value {
 	}
 }
 
-fn is_big_endian(order Value) !bool {
-	return match order.str() {
+fn is_big_endian(fname string, order Value) !bool {
+	if !order.is_str() {
+		return type_error("${fname}() argument 'byteorder' must be str, not ${order.full_type_name()}")
+	}
+	return match order.s {
 		'big' { true }
 		'little' { false }
 		else { value_error("byteorder must be either 'little' or 'big'") }
@@ -877,7 +902,7 @@ fn is_big_endian(order Value) !bool {
 fn int_from_bytes(args []Value, kw Value) !Value {
 	a := bind('int.from_bytes', ['bytes', 'byteorder', '*signed?'], args, kw)!
 	mut b := make_bytes([a[0]], value.new_dict())!.s.bytes()
-	if !is_big_endian(a[1])! {
+	if !is_big_endian('from_bytes', a[1])! {
 		b = b.reverse()
 	}
 	mut n := big.integer_from_bytes(b)

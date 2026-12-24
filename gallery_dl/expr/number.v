@@ -95,7 +95,7 @@ fn div_ints(a Value, b Value) !f64 {
 	n := a.big().abs()
 	d := b.big().abs()
 	if n.signum == 0 {
-		return 0.0
+		return math.copysign(0.0, b.big().signum)
 	}
 	// scale the quotient to 66 bits, so that a sticky bit rounds it
 	shift := 66 - (n.bit_len() - d.bit_len())
@@ -221,14 +221,24 @@ fn pow_ints(a Value, b Value) !Value {
 }
 
 fn pow_floats(a f64, b f64) !Value {
+	if math.is_inf(b, 0) && !math.is_nan(a) {
+		size := math.abs(a)
+		return v(if size == 1 {
+			1.0
+		} else if (b > 0) == (size > 1) {
+			math.inf(1)
+		} else {
+			0.0
+		})
+	}
 	if a == 0 && b < 0 {
 		return zero_division('0.0 cannot be raised to a negative power')
 	}
-	if a < 0 && !math.is_inf(a, 0) && !math.is_inf(b, 0) && math.floor(b) != b {
+	if a < 0 && !math.is_inf(a, 0) && !math.is_nan(b) && math.floor(b) != b {
 		return complex_pow(Complex{ re: a }, Complex{ re: b })!
 	}
 	r := math.pow(a, b)
-	if math.is_inf(r, 0) && !math.is_inf(a, 0) && !math.is_inf(b, 0) {
+	if math.is_inf(r, 0) && !math.is_inf(a, 0) {
 		return overflow("(34, 'Numerical result out of range')")
 	}
 	return v(r)
@@ -581,6 +591,34 @@ fn as_complex(x Value) ?Complex {
 
 fn is_complex(x Value) bool {
 	return as_complex(x) != none
+}
+
+// parse_complex reads '1+2j', or one of its parts, in parentheses or not.
+fn parse_complex(text string) ?Complex {
+	mut s := Str{text, false}.strip(none_, true, true) or { return none }
+	if s.starts_with('(') && s.ends_with(')') {
+		s = Str{s[1..s.len - 1], false}.strip(none_, true, true) or { return none }
+	}
+	if s == '' || Str{s, false}.words(1, false).len > 1 {
+		return none
+	}
+	if s[s.len - 1] !in [`j`, `J`] {
+		return Complex{
+			re: value.parse_float(s)?
+		}
+	}
+	s = s[..s.len - 1]
+	// where the imaginary part begins: at the last sign that is not that of an exponent
+	mut i := s.len - 1
+	for i > 0 && (s[i] !in [`+`, `-`] || s[i - 1] in [`e`, `E`]) {
+		i--
+	}
+	i = if i < 0 { 0 } else { i }
+	im := s[i..]
+	return Complex{
+		re: if i > 0 { value.parse_float(s[..i])? } else { 0.0 }
+		im: if im in ['', '+', '-'] { (im + '1').f64() } else { value.parse_float(im)? }
+	}
 }
 
 fn to_complex(x Value) ?Complex {

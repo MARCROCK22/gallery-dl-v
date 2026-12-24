@@ -39,7 +39,13 @@ const modules = {
 
 fn python_module(name string) ?Value {
 	find := modules[name] or { return none }
-	return module_(name, find)
+	return module_(if name != 'os.path' {
+		name
+	} else if os.path_separator == '/' {
+		'posixpath'
+	} else {
+		'ntpath'
+	}, find)
 }
 
 // Std is upstream's util.ModuleProxy: every attribute and every item is a module, and util.NONE
@@ -113,7 +119,7 @@ const os_functions = ['fspath', 'getcwd', 'getenv', 'getlogin', 'getpid', 'listd
 fn os_attr(name string) ?Value {
 	match name {
 		'path' {
-			return module_(if os.path_separator == '/' { 'posixpath' } else { 'ntpath' }, path_attr)
+			return python_module('os.path')
 		}
 		'environ' {
 			d := value.new_dict()
@@ -648,7 +654,7 @@ fn json_attr(name string) ?Value {
 fn json_dumps(args []Value, kw Value) !Value {
 	a := bind('dumps', ['obj', '*skipkeys?', '*ensure_ascii?', '*check_circular?', '*allow_nan?',
 		'*cls?', '*indent?', '*separators?', '*default?', '*sort_keys?'], args, kw)!
-	x := jsonable(a[0], if given(a[8]) { a[8] } else { none_ })!
+	x := jsonable(a[0], if given(a[8]) { a[8] } else { none_ }, given(a[9]) && a[9].truthy())!
 	mut indent := -1
 	mut indent_with := ' '
 	if given(a[6]) && !a[6].is_none() {
@@ -671,14 +677,13 @@ fn json_dumps(args []Value, kw Value) !Value {
 		indent:       indent
 		indent_with:  indent_with
 		ensure_ascii: !given(a[2]) || a[2].truthy()
-		sort_keys:    given(a[9]) && a[9].truthy()
 		item_sep:     separators[0]
 		key_sep:      separators[1]
 	))
 }
 
-// jsonable replaces what JSON has no type for with the result of `default`.
-fn jsonable(x Value, default Value) !Value {
+// jsonable replaces what JSON has no type for with the result of `default`, and sorts the keys.
+fn jsonable(x Value, default Value, sorted bool) !Value {
 	match x.kind {
 		.null, .boolean, .integer, .bigint, .float, .text {
 			return x
@@ -686,18 +691,18 @@ fn jsonable(x Value, default Value) !Value {
 		.list, .tuple {
 			mut out := []Value{cap: x.len()}
 			for e in x.arr() {
-				out << jsonable(e, default)!
+				out << jsonable(e, default, sorted)!
 			}
 			return value.list(out)
 		}
 		.dict {
 			d := value.new_dict()
-			vals := x.values()
-			for i, key in x.key_values() {
+			keys := x.key_values()
+			for key in if sorted { sort_values(keys, none_, false)! } else { keys } {
 				if key.kind !in [.null, .boolean, .integer, .bigint, .float, .text] {
 					return type_error('keys must be str, int, float, bool or None, not ${key.full_type_name()}')
 				}
-				d.set_key(key, jsonable(vals[i], default)!)!
+				d.set_key(key, jsonable(getitem(x, key)!, default, sorted)!)!
 			}
 			return d
 		}
@@ -705,7 +710,7 @@ fn jsonable(x Value, default Value) !Value {
 			if default.is_none() {
 				return type_error('Object of type ${x.type_name()} is not JSON serializable')
 			}
-			return jsonable(call_function(default, [x], none_)!, default)!
+			return jsonable(call_function(default, [x], none_)!, default, sorted)!
 		}
 	}
 }

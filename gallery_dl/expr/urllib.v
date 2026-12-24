@@ -156,6 +156,9 @@ fn url_quote(x Value, safe Value, encoding []Value, plus bool) !string {
 }
 
 fn unquote(s string, encoding []Value) !string {
+	if !s.contains('%') {
+		return s
+	}
 	if !given(encoding[0]) && !given(encoding[1]) {
 		return text.unquote(s)
 	}

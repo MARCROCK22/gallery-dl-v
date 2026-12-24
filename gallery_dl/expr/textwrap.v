@@ -93,15 +93,14 @@ fn wrap(text_ string, o []Value) ![]string {
 	flag := fn [o] (i int, default bool) bool {
 		return if given(o[i]) { o[i].truthy() } else { default }
 	}
-	width := if given(o[0]) { int(int_arg(o[0])!) } else { 70 }
 	initial := if given(o[1]) { o[1].str() } else { '' }
 	subsequent := if given(o[2]) { o[2].str() } else { '' }
-	max_lines := if given(o[10]) && !o[10].is_none() { int(int_arg(o[10])!) } else { -1 }
+	has_limit := given(o[10]) && !o[10].is_none()
 	placeholder := if given(o[11]) { o[11].str() } else { ' [...]' }
 	drop := flag(7, true)
 	mut text := text_
 	if flag(3, true) {
-		text = Str{text, false}.expandtabs(if given(o[9]) { int_arg(o[9])! } else { i64(8) })
+		text = Str{text, false}.expandtabs(if given(o[9]) { c_int_arg(o[9])! } else { 8 })
 	}
 	if flag(4, true) {
 		text = text.replace_each(['\t', ' ', '\n', ' ', '\x0b', ' ', '\x0c', ' ', '\r', ' '])
@@ -119,10 +118,12 @@ fn wrap(text_ string, o []Value) ![]string {
 			}
 		}
 	}
-	if width <= 0 {
-		return value_error('invalid width ${width} (must be > 0)')
+	if given(o[0]) && compare('<=', o[0], v(0))! {
+		return value_error('invalid width ${o[0].str()} (must be > 0)')
 	}
-	if max_lines > 0 {
+	width := if given(o[0]) { clamped(o[0])! } else { i64(70) }
+	max_lines := if has_limit { clamped(o[10])! } else { i64(0) }
+	if has_limit {
 		indent := if max_lines > 1 { subsequent } else { initial }
 		if width_of(indent) + width_of(placeholder.trim_left(whitespace)) > width {
 			return value_error('placeholder too large for max width')
@@ -176,7 +177,7 @@ fn wrap(text_ string, o []Value) ![]string {
 		if line.len == 0 {
 			continue
 		}
-		if max_lines < 0 || lines.len + 1 < max_lines
+		if !has_limit || lines.len + 1 < max_lines
 			|| ((chunks.len == 0 || (drop && chunks.len == 1 && chunks[0].trim(whitespace) == ''))
 				&& len <= room) {
 			lines << indent + line.join('')

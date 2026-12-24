@@ -162,7 +162,7 @@ pub fn format_value(x Value, spec string) !string {
 			return if spec == '' { x.repr() } else { format_float(x.f64(), parse_spec(spec, 0)!)! }
 		}
 		.datetime {
-			return if spec == '' { x.str() } else { x.datetime().strftime(spec) }
+			return if spec == '' { x.str() } else { strftime(x.datetime(), spec)! }
 		}
 		.custom_none {
 			return 'None'
@@ -170,10 +170,10 @@ pub fn format_value(x Value, spec string) !string {
 		.native {
 			if n := x.as_native() {
 				if n is Date {
-					return if spec == '' { x.str() } else { n.d.strftime(spec) }
+					return if spec == '' { x.str() } else { strftime(n.d, spec)! }
 				}
 				if n is Time {
-					return if spec == '' { x.str() } else { n.d.strftime(spec) }
+					return if spec == '' { x.str() } else { strftime(n.d, spec)! }
 				}
 				if n is Complex {
 					return if spec == '' {
@@ -197,7 +197,11 @@ pub fn format_value(x Value, spec string) !string {
 }
 
 fn pad(s string, fill string, align u8, width int) string {
-	len := s.len_utf8()
+	return pad_length(s, s.len_utf8(), fill, align, width)
+}
+
+// pad_length pads a string whose length is known.
+fn pad_length(s string, len int, fill string, align u8, width int) string {
 	if len >= width {
 		return s
 	}
@@ -211,6 +215,9 @@ fn pad(s string, fill string, align u8, width int) string {
 }
 
 fn format_text(s string, f Spec) !string {
+	if f.kind !in [rune(0), `s`] {
+		return unknown_code(f.kind, 'str')
+	}
 	if f.sign != 0 {
 		if f.sign == ` ` {
 			return value_error('Space not allowed in string format specifier')
@@ -222,9 +229,6 @@ fn format_text(s string, f Spec) !string {
 	}
 	if f.align == `=` {
 		return value_error("'=' alignment not allowed in string format specifier")
-	}
-	if f.kind !in [rune(0), `s`] {
-		return unknown_code(f.kind, 'str')
 	}
 	t := if f.precision >= 0 { value.slice(s, 0, f.precision) } else { s }
 	return pad(t, f.fill, if f.align == 0 { u8(`<`) } else { f.align }, f.width)
@@ -310,8 +314,10 @@ fn format_int(x Value, spec string, name string) !string {
 		if f.alt {
 			return value_error("Alternate form (#) not allowed with integer format specifier 'c'")
 		}
-		n := int_arg(x)!
-		if n < 0 || n > 0x10ffff {
+		if x.kind == .bigint {
+			return overflow('Python int too large to convert to C long')
+		}
+		if x.num < 0 || x.num > 0x10ffff {
 			return overflow('%c arg not in range(0x110000)')
 		}
 		return pad(code_point(u32(x.num)), f.fill, if f.align == 0 {
@@ -665,7 +671,8 @@ fn str_format_map(s string, mapping Value) !string {
 fn format_percent(s string, args Value, is_bytes bool) !string {
 	mut sb := strings.new_builder(s.len * 2)
 	list := if args.is_tuple() { args.arr() } else { [args] }
-	is_mapping := args.is_dict() || args.kind in [.native, .list, .custom_none, .object]
+	is_mapping := args.kind in [.dict, .list, .custom_none, .object]
+		|| (args.kind == .bytes && !is_bytes) || args.full_type_name() in ['range', 're.Match']
 	mut used := 0
 	mut by_name := false
 	next := fn [list] (i int) !Value {
@@ -682,6 +689,11 @@ fn format_percent(s string, args Value, is_bytes bool) !string {
 			continue
 		}
 		i++
+		if i < s.len && s[i] == `%` {
+			sb.write_u8(`%`)
+			i++
+			continue
+		}
 		mut arg := none_
 		mut has_arg := false
 		if i < s.len && s[i] == `(` {
@@ -730,11 +742,11 @@ fn format_percent(s string, args Value, is_bytes bool) !string {
 			if !w.is_int() {
 				return type_error('* wants int')
 			}
-			f.width = int(int_arg(w)!)
-			if f.width < 0 {
+			width := int_arg(w)!
+			if width < 0 {
 				f.align = `<`
-				f.width = -f.width
 			}
+			f.width = if width == min_i64 { 0 } else { int(if width < 0 { -width } else { width }) }
 			i++
 		} else {
 			f.width, i = read_number(s, i, max_int) or { return value_error('width too big') }
@@ -749,7 +761,7 @@ fn format_percent(s string, args Value, is_bytes bool) !string {
 				if !p.is_int() {
 					return type_error('* wants int')
 				}
-				f.precision = int(int_arg(p)!)
+				f.precision = c_int_arg(p)!
 				if f.precision < 0 {
 					f.precision = 0
 				}
@@ -768,10 +780,6 @@ fn format_percent(s string, args Value, is_bytes bool) !string {
 		}
 		c := s[i]
 		i++
-		if c == `%` {
-			sb.write_u8(`%`)
-			continue
-		}
 		if plus {
 			f.sign = `+`
 		} else if space {
@@ -813,7 +821,9 @@ fn percent_field(c u8, arg Value, spec Spec, is_bytes bool) !string {
 	match c {
 		`s`, `r`, `a`, `b` {
 			mut s := match c {
-				`r` { arg.repr() }
+				`r` {
+					if is_bytes { ascii(arg) } else { arg.repr() }
+				}
 				`a` { ascii(arg) }
 				else { arg.str() }
 			}
@@ -826,23 +836,35 @@ fn percent_field(c u8, arg Value, spec Spec, is_bytes bool) !string {
 				return new_error('UnsupportedCode', '')
 			}
 			if f.precision >= 0 {
-				s = value.slice(s, 0, f.precision)
+				s = if !is_bytes {
+					value.slice(s, 0, f.precision)
+				} else if f.precision < s.len {
+					s[..f.precision]
+				} else {
+					s
+				}
 			}
-			return pad(s, ' ', f.align, f.width)
+			return pad_length(s, if is_bytes { s.len } else { s.len_utf8() }, ' ', f.align, f.width)
 		}
 		`c` {
 			mut s := ''
 			if arg.is_int() {
-				if arg.kind == .bigint || arg.num < 0 || arg.num > 0x10ffff {
-					return overflow('%c arg not in range(0x110000)')
+				limit := if is_bytes { 0xff } else { 0x10ffff }
+				if arg.kind == .bigint || arg.num < 0 || arg.num > limit {
+					return overflow('%c arg not in range(${if is_bytes { '256' } else { '0x110000' }})')
 				}
-				s = code_point(u32(arg.num))
-			} else if arg.is_str() && arg.len() == 1 {
+				s = if is_bytes { u8(arg.num).ascii_str() } else { code_point(u32(arg.num)) }
+			} else if arg.kind == (if is_bytes { value.Kind.bytes } else { value.Kind.text })
+				&& arg.len() == 1 {
 				s = arg.s
 			} else {
-				return type_error('%c requires int or char')
+				return type_error(if is_bytes {
+					'%c requires an integer in range(256) or a single byte'
+				} else {
+					'%c requires int or char'
+				})
 			}
-			return pad(s, ' ', f.align, f.width)
+			return pad_length(s, 1, ' ', f.align, f.width)
 		}
 		`d`, `i`, `u`, `o`, `x`, `X` {
 			mut n := arg

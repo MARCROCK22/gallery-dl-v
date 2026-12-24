@@ -67,6 +67,8 @@ pub:
 	kwcall fn (args []Value, kwargs Value) !Value = unsafe { nil }
 	// builtin is whether it is one of Python's own
 	builtin bool
+	// owner is the class of the object that it is a method of
+	owner string
 }
 
 // Object is any other Python object stored in metadata: an extractor class, a path proxy.
@@ -258,6 +260,19 @@ pub fn builtin(name string, call fn (args []Value, kwargs Value) !Value) Value {
 	}
 }
 
+// method makes a method of an object of one of Python's own classes.
+pub fn method(x Value, name string, call fn (args []Value, kwargs Value) !Value) Value {
+	return Value{
+		kind: .func
+		ref:  &Func{
+			name:    name
+			kwcall:  call
+			builtin: true
+			owner:   x.full_type_name()
+		}
+	}
+}
+
 // object makes a Value of any other object.
 pub fn object(o Object) Value {
 	return Value{
@@ -284,6 +299,9 @@ pub fn integer(digits string) Value {
 			n = n * 10 + i64(c - `0`)
 		}
 		return v(if neg { -n } else { n })
+	}
+	if neg && s == '9223372036854775808' {
+		return v(min_i64)
 	}
 	return Value{
 		kind: .bigint
@@ -495,7 +513,7 @@ pub fn (x Value) to_int() !Value {
 		}
 		else {
 			return new_error('TypeError',
-				"int() argument must be a string, a bytes-like object or a real number, not '${x.type_name()}'")
+				"int() argument must be a string, a bytes-like object or a real number, not '${x.full_type_name()}'")
 		}
 	}
 }
@@ -520,7 +538,7 @@ pub fn (x Value) to_f64() !f64 {
 		}
 		else {
 			return new_error('TypeError',
-				"float() argument must be a string or a real number, not '${x.type_name()}'")
+				"float() argument must be a string or a real number, not '${x.full_type_name()}'")
 		}
 	}
 }
@@ -741,7 +759,13 @@ pub fn (x Value) repr() string {
 		}
 		.func {
 			f := unsafe { &Func(x.ref) }
-			return if f.builtin { '<built-in function ${f.name}>' } else { '<function ${f.name}>' }
+			return if f.owner != '' {
+				'<built-in method ${f.name} of ${f.owner} object at 0x${u64(x.ref):x}>'
+			} else if f.builtin {
+				'<built-in function ${f.name}>'
+			} else {
+				'<function ${f.name}>'
+			}
 		}
 		.object {
 			return unsafe { &ObjectBox(x.ref) }.o.str()

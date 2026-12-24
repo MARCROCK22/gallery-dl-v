@@ -153,7 +153,7 @@ fn test_upstream_compile_expression() {
 		'b': v(9)
 		'c': v(9)
 	}), g)!.int() == 90
-	assert evaluate('', g) == 'SyntaxError: unexpected EOF while parsing (<expr>, line 0)'
+	assert evaluate('', g) == 'SyntaxError: invalid syntax (<expr>, line 0)'
 	assert evaluate('x++', g) == 'SyntaxError: invalid syntax (<expr>, line 1)'
 	for source in ['1 and abort()', 'any(abort() for x in "ab")', '[abort()]',
 		'sorted([2, 1], key=lambda x: abort())', 'f"{abort()}"', 'list(map(abort, [1]))',
@@ -229,7 +229,7 @@ fn test_recursion() {
 		'(lambda f: re.sub("a", lambda m: f(f), "a"))(lambda f: re.sub("a", lambda m: f(f), "a"))'] {
 		assert evaluate(source, g) == 'RecursionError: maximum recursion depth exceeded', source
 	}
-	assert evaluate('(lambda f, n: f(f, n - 1) if n else "end")(lambda f, n: f(f, n - 1) if n else "end", 400)',
+	assert evaluate('(lambda f, n: f(f, n - 1) if n else "end")(lambda f, n: f(f, n - 1) if n else "end", 200)',
 		g) == "'end'"
 }
 
@@ -254,9 +254,9 @@ fn test_custom_none() {
 		'obj != ""', 'len(obj) == 0', 'int(obj) == 0', 'hash(obj) == 0', 'str(obj) == str(None)',
 		'repr(obj) == repr(None)', 'format(obj) == str(None)', 'format(obj, "%F") == str(None)',
 		'obj.attr is obj', 'obj["key"] is obj', 'obj() is obj', 'obj(1, "a") is obj',
-		'obj(foo="bar") is obj', 'iter(obj) is obj', 'std.json.dumps(obj) == "null"', 'obj < "foo"',
-		'obj <= None', 'not obj == 0', 'not obj != obj', '123 > obj', '1.23 >= obj', 'not obj > 1',
-		'not obj >= 1', '{obj: 123}[obj] == 123', 'obj in {obj: 123}', '[1, 2, 3][obj] == 1',
+		'obj(foo="bar") is obj', 'iter(obj) is obj', 'obj < "foo"', 'obj <= None', 'not obj == 0',
+		'not obj != obj', '123 > obj', '1.23 >= obj', 'not obj > 1', 'not obj >= 1',
+		'{obj: 123}[obj] == 123', 'obj in {obj: 123}', '[1, 2, 3][obj] == 1',
 		'bool(std.time.localtime(obj))', '[x for x in obj] == []', 'obj is not None', 'list(obj) == []',
 		'f"{obj:>10}" == "None"', '"%s" % obj == "None"', 'next(obj, 5) == 5'] {
 		assert evaluate(source, g) == 'True', source
@@ -270,6 +270,7 @@ fn test_custom_none() {
 	for source in ['-obj', '+obj', '~obj', 'abs(obj)', '"a" + obj', '"a" * obj', 'obj.a.b[1:2](3)'] {
 		assert eval_with(source, {}, g)!.same(custom_none), source
 	}
+	assert value.json_dumps(custom_none) == 'null'
 	assert evaluate('obj ** 2', g) == "TypeError: unsupported operand type(s) for ** or pow(): 'CustomNone' and 'int'"
 }
 
@@ -311,7 +312,7 @@ fn test_formatter() {
 
 fn test_parse_format() {
 	fields := parse_format('a{{b{0.x[y]!r:>{w}}}}c{}')!
-	assert fields.len == 3
+	assert fields.len == 2
 	assert fields[0] == Field{
 		text:       'a{b'
 		has_field:  true

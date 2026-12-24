@@ -33,6 +33,66 @@ const math_functions = {
 	'tanh':    math.tanh
 }
 
+// vector_norm is the root of the sum of the squares, with the correction that CPython makes.
+fn vector_norm(list []f64) f64 {
+	mut largest := 0.0
+	mut has_nan := false
+	for x in list {
+		if math.is_inf(x, 0) {
+			return math.inf(1)
+		}
+		has_nan = has_nan || math.is_nan(x)
+		largest = math.max(largest, math.abs(x))
+	}
+	if has_nan {
+		return math.nan()
+	}
+	if largest == 0 || list.len <= 1 {
+		return largest
+	}
+	mut sum := Sum{}
+	_, exp := math.frexp(largest)
+	if exp < -1023 {
+		for x in list {
+			sum.add(0, (x / largest) * (x / largest))
+		}
+		return largest * math.sqrt(sum.total - 1.0 + sum.rest[0])
+	}
+	scale := math.ldexp(1.0, -exp)
+	for x in list {
+		sum.add_square(x * scale, 1.0)
+	}
+	h := math.sqrt(sum.result())
+	sum.add_square(h, -1.0)
+	return (h + sum.result() / (2.0 * h)) / scale
+}
+
+// Sum adds squares to 1.0, and keeps what the rounding of each addition loses.
+struct Sum {
+mut:
+	total f64 = 1.0
+	rest  [3]f64
+}
+
+fn (mut s Sum) add(i int, x f64) {
+	old := s.total
+	s.total += x
+	s.rest[i] += (old - s.total) + x
+}
+
+fn (mut s Sum) add_square(x f64, sign f64) {
+	t := x * 134217729.0 // 2**27 + 1, which splits the number into two halves
+	high := t - (t - x)
+	low := x - high
+	s.add(0, sign * high * high)
+	s.add(1, sign * 2.0 * high * low)
+	s.add(2, sign * low * low)
+}
+
+fn (s Sum) result() f64 {
+	return s.total - 1.0 + (s.rest[0] + s.rest[1] + s.rest[2])
+}
+
 const math_more = ['atan2', 'ceil', 'comb', 'copysign', 'dist', 'factorial', 'floor', 'fmod', 'frexp',
 	'fsum', 'gcd', 'hypot', 'isclose', 'isfinite', 'isinf', 'isnan', 'isqrt', 'lcm', 'ldexp', 'log',
 	'log10', 'log2', 'modf', 'nextafter', 'perm', 'pow', 'prod', 'remainder', 'trunc', 'ulp']
@@ -159,11 +219,7 @@ fn math_call(name string, args []Value, kw Value) !Value {
 					list << float_of(x)!
 				}
 			}
-			mut r := 0.0
-			for x in list {
-				r = math.hypot(r, x)
-			}
-			return v(r)
+			return v(vector_norm(list))
 		}
 		'frexp' {
 			f := float_of(bind(full, ['/x'], args, kw)![0])!
@@ -297,10 +353,13 @@ fn logarithm(name string, x Value) !f64 {
 	}
 	if x.kind == .bigint && x.s[0] != `-` {
 		// it can be larger than a float
+		f := x.f64()
+		if !math.is_inf(f, 0) {
+			return calc(f)
+		}
 		n := x.big()
-		shift := n.bit_len() - 64
-		m := n.right_shift(u32(if shift > 0 { shift } else { 0 }))
-		return calc(value.from_big(m).f64()) + f64(shift) * calc(2.0)
+		bits := n.bit_len()
+		return calc(scale(n, -bits)) + calc(2.0) * f64(bits)
 	}
 	f := float_of(x)!
 	if f <= 0 {
@@ -460,6 +519,22 @@ fn random_call(name string, args []Value, kw Value) !Value {
 				bind(full, ['x'], args, kw)!
 			}
 			mut items := a[0].iter()!.clone()
+			if name == 'sample' {
+				if a[0].is_dict() {
+					return type_error('Population must be a sequence.  For dicts or sets, use sorted(d).')
+				}
+				if given(a[2]) && !a[2].is_none() {
+					counts := a[2].iter()!
+					if counts.len != items.len {
+						return value_error('The number of counts does not match the population')
+					}
+					mut all := []Value{}
+					for i, e in items {
+						all << repeat(value.list([e]), counts[i])!.arr()
+					}
+					items = all.clone()
+				}
+			}
 			for i := items.len - 1; i > 0; i-- {
 				j := int(random_below(i + 1)!)
 				items[i], items[j] = items[j], items[i]
@@ -472,7 +547,7 @@ fn random_call(name string, args []Value, kw Value) !Value {
 				a[0].extend(value.list(items))
 				return none_
 			}
-			k := int_arg(a[1])!
+			k := clamped(a[1])!
 			if k < 0 || k > items.len {
 				return value_error('Sample larger than population or is negative')
 			}

@@ -327,3 +327,332 @@ fn test_func_and_object() {
 	assert o.at('x')!.int() == 1
 	assert o.get('y').is_none()
 }
+
+fn test_tuple() {
+	assert tuple([]Value{}).repr() == '()'
+	assert tuple([v(1)]).repr() == '(1,)'
+	t := tuple([v('a'), none_, tuple([v(1.5)])])
+	assert t.repr() == "('a', None, (1.5,))"
+	assert t.str() == t.repr()
+	assert t.len() == 3
+	assert t.idx(-3)!.str() == 'a'
+	assert t.contains('a')
+	assert !t.contains('b')
+	assert t.type_name() == 'tuple'
+	assert t.truthy()
+	assert !tuple([]Value{}).truthy()
+	assert tuple([v(1), v(2)]) == tuple([v(1.0), v(2)])
+	assert tuple([v(1)]) != v([v(1)])
+	assert tuple([v(1), v(2)]).compare(tuple([v(1), v(3)]))! == -1
+	assert json_dumps(t) == '["a",null,[1.5]]'
+	if _ := t.idx(3) {
+		assert false
+	} else {
+		assert err.msg() == 'tuple index out of range'
+	}
+	p := named_tuple('Point', ['x', 'y'], [v(1), v('b')])
+	assert p.repr() == "Point(x=1, y='b')"
+	assert p == tuple([v(1), v('b')])
+	assert p.field_names() == ['x', 'y']
+}
+
+fn test_set() {
+	s := new_set([v(1), v('a'), v(1.0), v(true)])!
+	assert s.repr() == "{1, 'a'}"
+	assert s.len() == 2
+	assert s.contains(1.0)
+	assert !s.contains('b')
+	s.add(v('b'))!
+	s.add(v('b'))!
+	assert s.len() == 3
+	assert s.discard(v('b'))!
+	assert !s.discard(v('b'))!
+	assert s == new_set([v('a'), v(1)])!
+	assert s == new_frozenset([v('a'), v(1)])!
+	assert new_set([])!.repr() == 'set()'
+	assert !new_set([])!.truthy()
+	f := new_frozenset([v(2)])!
+	assert f.repr() == 'frozenset({2})'
+	assert f.is_frozenset()
+	assert f.type_name() == 'frozenset'
+	assert new_frozenset([])!.repr() == 'frozenset()'
+	c := s.copy()
+	c.clear()
+	assert c.len() == 0
+	assert s.len() == 2
+	if _ := new_set([v([v(1)])]) {
+		assert false
+	} else {
+		assert err.msg() == "unhashable type: 'list'"
+	}
+}
+
+fn test_hash_key() {
+	same := [
+		[v(1), v(1.0), v(true)],
+		[v(0), v(-0.0), v(false)],
+		[v(1e22), integer('10000000000000000000000')],
+		[tuple([v(1), v('a')]), tuple([v(1.0), v('a')]), named_tuple('T', ['a', 'b'], [v(1), v('a')])],
+		[new_frozenset([v(1), v(2)])!, new_frozenset([v(2), v(1)])!],
+		[v('a')],
+		[bytes('a'.bytes())],
+		[none_],
+		[v('')],
+		[v('\0n')],
+		[v('\0i1')],
+		[tuple([v('a1'), v('b')])],
+		[tuple([v('a'), v('1b')])],
+		[v(0.5)],
+		[v(TimeDelta{5})],
+		[v(DateTime{})],
+	]
+	mut keys := map[string]bool{}
+	for group in same {
+		key := group[0].hash_key()!
+		assert key !in keys
+		keys[key] = true
+		for x in group {
+			assert x.hash_key()! == key, x.repr()
+			assert x == group[0]
+		}
+	}
+	for x in [new_list(), new_dict(), new_set([])!, tuple([new_list()])] {
+		if _ := x.hash_key() {
+			assert false
+		} else {
+			assert (err as PyError).name == 'TypeError'
+		}
+	}
+}
+
+fn test_dict_keys() {
+	d := new_dict()
+	d.set_key(v(1), v('int'))!
+	d.set_key(v('1'), v('str'))!
+	d.set_key(tuple([v(1), none_]), v('tuple'))!
+	d.set_key(v(1.0), v('float'))!
+	assert d.repr() == "{1: 'float', '1': 'str', (1, None): 'tuple'}"
+	assert d.idx(1)!.str() == 'float'
+	assert d.get('1').str() == 'str'
+	assert d.key_values().map(it.repr()) == ['1', "'1'", '(1, None)']
+	assert d.copy().repr() == d.repr()
+	d.delete('1')
+	assert d.repr() == "{1: 'float', (1, None): 'tuple'}"
+	n := new_dict()
+	n.set_key(none_, v(1))!
+	n.set_key(v(true), v(2))!
+	n.set_key(v(2.5), v(3))!
+	assert json_dumps(n) == '{"null":1,"true":2,"2.5":3}'
+}
+
+fn test_named_dict() {
+	assert named_dict('Counter', none_).repr() == 'Counter()'
+	c := named_dict('Counter', none_)
+	c.set('a', 1)
+	c.set('b', 3)
+	c.set('c', 1)
+	assert c.repr() == "Counter({'b': 3, 'a': 1, 'c': 1})"
+	o := named_dict('OrderedDict', none_)
+	assert o.repr() == 'OrderedDict()'
+	o.set('a', 1)
+	assert o.repr() == "OrderedDict([('a', 1)])"
+	assert o.type_name() == 'OrderedDict'
+	assert o == dict({
+		'a': v(1)
+	})
+	d := named_dict('defaultdict', builtin('len', fn (args []Value, kwargs Value) !Value {
+		return none_
+	}))
+	d.set('a', 1)
+	assert d.repr() == "defaultdict(<built-in function len>, {'a': 1})"
+}
+
+fn test_big_integers() {
+	assert integer('9223372036854775807').kind == .integer
+	assert integer('-9223372036854775808') == v(min_i64)
+	assert integer('-9223372036854775808').kind == .integer
+	assert integer('9223372036854775808').kind == .bigint
+	assert integer('-000').repr() == '0'
+	big := integer('123456789012345678901234567890')
+	assert big.str() == '123456789012345678901234567890'
+	assert from_big(big.big() * big.big()).str() == '15241578753238836750495351562536198787501905199875019052100'
+	assert big.compare(v(1.5))! == 1
+	assert big.compare(v(1e30))! == -1
+	assert v(9007199254740993).compare(v(9007199254740992.0))! == 1
+	assert v(9007199254740993) != v(9007199254740992.0)
+	assert v(1e30).to_int()!.str() == '1000000000000000019884624838656'
+	assert big.to_f64()! == 1.2345678901234568e+29
+	if _ := integer('1' + '0'.repeat(400)).to_f64() {
+		assert false
+	} else {
+		assert err.msg() == 'int too large to convert to float'
+	}
+	assert json_dumps(big) == '123456789012345678901234567890'
+}
+
+fn test_parse_int() {
+	cases := {
+		'0x1F':  31
+		'0b101': 5
+		'0o17':  15
+		'10':    10
+		'0':     0
+		'0_0':   0
+		'0x_f':  15
+	}
+	for s, want in cases {
+		assert parse_int(s, 0) or { none_ }.int() == want, s
+	}
+	assert parse_int('0x1f', 16) or { none_ }.int() == 31
+	assert parse_int('\u0663', 10) or { none_ }.int() == 3
+	for s in ['010', '1__0', '_1', '1_', '0x', '', '+', '1 2'] {
+		assert parse_int(s, 0) == none, s
+	}
+}
+
+fn test_surrogates() {
+	// "\ud800a", which only JSON and escapes can make
+	s := json_loads('"\\ud800a\\udc00"')!
+	assert s.repr() == "'\\ud800a\\udc00'"
+	assert s.len() == 3
+	assert s.idx(0)!.repr() == "'\\ud800'"
+	assert s.iter()!.map(it.repr()) == ["'\\ud800'", "'a'", "'\\udc00'"]
+	assert json_dumps(s) == '"\\ud800a\\udc00"'
+	assert slice(s.str(), 1) == s.idx(1)!.str() + s.idx(2)!.str()
+}
+
+fn test_iterator() {
+	mut left := &Box{3}
+	it := iterator('countdown', fn [mut left] () !Value {
+		if left.n == 0 {
+			return stop_iteration()
+		}
+		left.n--
+		return v(left.n)
+	})
+	assert it.type_name() == 'countdown'
+	assert it.truthy()
+	assert it.next()!.int() == 2
+	assert it.iter()!.map(it.int()) == [i64(1), 0]
+	assert it.iter()!.len == 0
+	if _ := v(1).iter() {
+		assert false
+	} else {
+		assert err.msg() == "'int' object is not iterable"
+	}
+}
+
+@[heap]
+struct Box {
+mut:
+	n int
+}
+
+struct Pair {
+	Plain
+	a int
+	b int
+}
+
+fn (p Pair) repr() string {
+	return '<${p.a}|${p.b}>'
+}
+
+fn (p Pair) equals(o Value) bool {
+	if n := o.as_native() {
+		if n is Pair {
+			return n.a == p.a && n.b == p.b
+		}
+	}
+	return false
+}
+
+fn (p Pair) len() !int {
+	return 2
+}
+
+fn (p Pair) item(key Value) !Value {
+	return v(if key.int() == 0 { p.a } else { p.b })
+}
+
+fn test_native() {
+	x := native(&Pair{
+		Plain: Plain{
+			type_: 'Pair'
+		}
+		a:     1
+		b:     2
+	})
+	assert x.repr() == '<1|2>'
+	assert x.str() == '<1|2>'
+	assert x.type_name() == 'Pair'
+	assert x.len() == 2
+	assert x.idx(1)!.int() == 2
+	assert x == native(&Pair{
+		a: 1
+		b: 2
+	})
+	assert x != native(&Pair{
+		a: 1
+		b: 3
+	})
+	assert !x.same(native(&Pair{
+		a: 1
+		b: 2
+	}))
+	if _ := x.iter() {
+		assert false
+	} else {
+		assert err.msg() == "'Pair' object is not iterable"
+	}
+	if _ := x.call() {
+		assert false
+	} else {
+		assert err.msg() == "'Pair' object is not callable"
+	}
+}
+
+fn test_custom_none() {
+	x := custom_none
+	assert x == none_
+	assert none_ == x
+	assert x != v(false)
+	assert x != v('')
+	assert !x.is_none()
+	assert !x.truthy()
+	assert x.len() == 0
+	assert x.iter()!.len == 0
+	assert x.str() == 'None'
+	assert x.repr() == 'None'
+	assert x.idx(5)!.same(x)
+	assert x.call(v(1))!.same(x)
+	assert !x.same(none_)
+	assert json_dumps(x) == 'null'
+}
+
+fn test_func_kw() {
+	f := func_kw('pair', fn (args []Value, kwargs Value) !Value {
+		return tuple([v(args.len), kwargs])
+	})
+	assert f.call(v(1), v(2))!.repr() == '(2, {})'
+	assert f.call_kw([v(1)], dict({
+		'a': v(5)
+	}))!.repr() == "(1, {'a': 5})"
+	assert f.repr() == '<function pair>'
+	assert !f.is_builtin()
+	m := method(v('a'), 'upper', fn (args []Value, kwargs Value) !Value {
+		return v('A')
+	})
+	assert m.repr().starts_with('<built-in method upper of str object at 0x')
+	plain := func('one', fn (args []Value) !Value {
+		return v(1)
+	})
+	if _ := plain.call_kw([], dict({
+		'a': v(5)
+	}))
+	{
+		assert false
+	} else {
+		assert err.msg() == 'one() takes no keyword arguments'
+	}
+}

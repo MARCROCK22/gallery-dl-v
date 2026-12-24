@@ -184,7 +184,7 @@ fn find_attr(x Value, name string) ?Value {
 	}
 
 	if has_method(x, name) {
-		return func(name, fn [x, name] (args []Value, kw Value) !Value {
+		return value.method(x, name, fn [x, name] (args []Value, kw Value) !Value {
 			return call_method(x, name, args, kw)!
 		})
 	}
@@ -230,17 +230,43 @@ fn dunder(x Value, name string) ?Value {
 	}
 	if op := operator_methods[key] {
 		binary(op, x, x) or {
-			if x.kind !in [.integer, .bigint, .text, .list, .tuple] {
+			if is_unsupported(err) && !(op == '+' && (x.kind == .datetime || as_date(x) != none))
+				&& !(op == '*' && x.kind == .timedelta) {
 				return none
 			}
 		}
 		return function(name, ['/value'], fn [x, op] (a []Value) !Value {
-			return binary(op, x, a[0])!
+			if op == '*' && x.kind in [.text, .bytes, .list, .tuple] {
+				return repeat(x, index_of(a[0])!)!
+			}
+			if (x.is_int() && !a[0].is_int()) || (x.kind == .timedelta && a[0].kind in [
+				.text,
+				.bytes,
+				.list,
+				.tuple,
+			]) {
+				return not_implemented
+			}
+			return binary(op, x, a[0]) or {
+				if is_unsupported(err) {
+					return not_implemented
+				}
+				return err
+			}
 		})
 	}
 	if op := comparison_methods[key] {
 		return function(name, ['/value'], fn [x, op] (a []Value) !Value {
-			return v(compare(op, x, a[0])!)
+			return if are_comparable(x, a[0], op) {
+				v(compare(op, x, a[0])!)
+			} else {
+				not_implemented
+			}
+		})
+	}
+	if key == 'divmod' && (x.is_number() || x.kind == .timedelta) {
+		return function(name, ['/value'], fn [x] (a []Value) !Value {
+			return if x.is_int() && !a[0].is_int() { not_implemented } else { divmod(x, a[0])! }
 		})
 	}
 	if key in ['contains', 'getitem', 'len', 'iter']
@@ -273,6 +299,32 @@ fn dunder(x Value, name string) ?Value {
 			none
 		}
 	}
+}
+
+// is_unsupported tells whether an operator failed because the types do not have it.
+fn is_unsupported(err IError) bool {
+	return err.msg().contains('unsupported operand type(s) for ')
+}
+
+// are_comparable tells whether the class of x knows how to compare it with y, by itself.
+fn are_comparable(x Value, y Value, op string) bool {
+	if x.is_int() {
+		return y.is_int()
+	}
+	if x.is_float() {
+		return y.is_number()
+	}
+	if set_like(x) != none {
+		return set_like(y) != none
+	}
+	if x.kind != .native {
+		return x.kind == y.kind && (op in ['==', '!='] || x.kind !in [.null, .dict, .func])
+	}
+	if op in ['==', '!='] {
+		return x.type_name() == y.type_name()
+	}
+	_, ok := object_compare(x, y) or { return true }
+	return ok
 }
 
 // function is a function whose arguments bind() puts in order.

@@ -308,7 +308,7 @@ pub fn (x Value) idx(i int) !Value {
 			if j < 0 || j >= r.len {
 				return new_error('IndexError', 'string index out of range')
 			}
-			return v(r[j].str())
+			return v(unicodedata.from_code_points([r[j]]))
 		}
 		.dict {
 			return x.dict_ref().m[int_key(i)] or { return new_error('KeyError', i.str()) }

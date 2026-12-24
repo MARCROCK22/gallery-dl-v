@@ -1,12 +1,15 @@
 module expr
 
-import gallery_dl.value { Value, stop_iteration, v }
+import gallery_dl.value { Value, new_error, stop_iteration, v }
 
 // Python's itertools, functools and operator modules.
 
 const itertools_functions = ['accumulate', 'combinations', 'combinations_with_replacement', 'compress',
 	'count', 'cycle', 'dropwhile', 'filterfalse', 'groupby', 'islice', 'pairwise', 'permutations',
 	'product', 'repeat', 'starmap', 'takewhile', 'tee', 'zip_longest']
+
+// max_repeat is the longest list that a number of repetitions makes.
+const max_repeat = 10_000_000
 
 fn itertools_attr(name string) ?Value {
 	if name == 'chain' {
@@ -56,7 +59,13 @@ fn itertools_call(name string, args []Value, kw Value) !Value {
 				['iterable', 'r']
 			}, args, kw)!
 			pool := a[0].iter()!
-			r := if given(a[1]) && !a[1].is_none() { int(int_arg(a[1])!) } else { pool.len }
+			mut r := pool.len
+			if given(a[1]) && !(a[1].is_none() && name == 'permutations') {
+				if name == 'permutations' && !a[1].is_int() {
+					return type_error('Expected int as r')
+				}
+				r = int(int_arg(a[1])!)
+			}
 			if r < 0 {
 				return value_error('r must be non-negative')
 			}
@@ -67,6 +76,9 @@ fn itertools_call(name string, args []Value, kw Value) !Value {
 			n := if given(repeats) { int(int_arg(repeats)!) } else { 1 }
 			if n < 0 {
 				return value_error('repeat argument cannot be negative')
+			}
+			if args.len > 0 && n > max_repeat / args.len {
+				return new_error('MemoryError', '')
 			}
 			mut pools := [][]Value{}
 			for x in args {
@@ -179,28 +191,28 @@ fn itertools_call(name string, args []Value, kw Value) !Value {
 			a := bind(name, ['/iterable', '/start', '/stop?', '/step?'], args, kw)!
 			it := iterate(a[0])!
 			mut limits := []i64{}
-			for i, x in [if given(a[2]) { a[1] } else { v(0) }, if given(a[2]) {
+			for i, x in [if given(a[2]) { a[1] } else { none_ }, if given(a[2]) {
 				a[2]
 			} else {
 				a[1]
-			}, if given(a[3]) { a[3] } else { v(1) }] {
-				if given(x) && !x.is_none() {
-					n := if x.is_int() { x.int() } else { i64(-1) }
-					if n < 0 || (i == 2 && n == 0) {
-						return value_error(match i {
-							0 {
-								'Indices for islice() must be None or an integer: 0 <= x <= sys.maxsize.'
-							}
-							1 {
-								'Stop argument for islice() must be None or an integer: 0 <= x <= sys.maxsize.'
-							}
-							else { 'Step for islice() must be a positive integer or None.' }
-						})
-					}
-					limits << n
+			}, a[3]] {
+				limits << if !given(x) || x.is_none() {
+					[i64(0), max_i64, 1][i]
+				} else if x.is_int() && x.kind != .bigint {
+					x.num
 				} else {
-					limits << if i == 1 { max_i64 } else { i64(i / 2) }
+					i64(-1)
 				}
+				// -1 is what is not a number
+				if i == 1 && limits[1] == -1 {
+					return value_error('Stop argument for islice() must be None or an integer: 0 <= x <= sys.maxsize.')
+				}
+			}
+			if limits[0] < 0 || limits[1] < 0 {
+				return value_error('Indices for islice() must be None or an integer: 0 <= x <= sys.maxsize.')
+			}
+			if limits[2] < 1 {
+				return value_error('Step for islice() must be a positive integer or None.')
 			}
 			mut at := &Counter{}
 			mut next := &Counter{
@@ -262,6 +274,12 @@ fn itertools_call(name string, args []Value, kw Value) !Value {
 			a := bind(name, ['/iterable', '/n?'], args, kw)!
 			items := a[0].iter()!
 			n := if given(a[1]) { int_arg(a[1])! } else { 2 }
+			if n < 0 {
+				return value_error('n must be >= 0')
+			}
+			if n > max_repeat {
+				return new_error('MemoryError', '')
+			}
 			return value.tuple([]Value{len: int(n), init: iter_list('itertools._tee', items)})
 		}
 		else {

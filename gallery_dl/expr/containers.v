@@ -174,9 +174,11 @@ fn dict_method(x Value, name string, args []Value, kw Value) !Value {
 		}
 		'pop' {
 			a := bind(full, ['/key', '/default?'], args, kw)!
-			key := a[0].hash_key()!
-			if key in x.items() {
-				return x.pop(key)
+			if x.len() > 0 {
+				key := a[0].hash_key()!
+				if key in x.items() {
+					return x.pop(key)
+				}
 			}
 			if given(a[1]) {
 				return a[1]
@@ -238,14 +240,23 @@ fn dict_method(x Value, name string, args []Value, kw Value) !Value {
 		}
 		'elements' {
 			bind('Counter.elements', [], args, kw)!
-			mut out := []Value{}
+			keys := x.key_values()
 			vals := x.values()
-			for i, key in x.key_values() {
-				for _ in 0 .. int_arg(vals[i])! {
-					out << key
-				}
+			mut left := &Counter{}
+			mut i := &Counter{
+				n: -1
 			}
-			return iter_list('itertools.chain', out)
+			return value.iterator('itertools.chain', fn [keys, vals, mut left, mut i] () !Value {
+				for left.n <= 0 {
+					i.n++
+					if i.n >= keys.len {
+						return stop_iteration()
+					}
+					left.n = int_arg(vals[int(i.n)])!
+				}
+				left.n--
+				return keys[int(i.n)]
+			})
 		}
 		'most_common' {
 			a := bind(full, ['n?'], args, kw)!
@@ -388,7 +399,22 @@ fn set_method(x Value, name string, args []Value, kw Value) !Value {
 			}
 			mut out := x
 			for other in args {
-				out = set_op(op, out, value.new_set(other.iter()!)!)!
+				out = if op == '&' && !other.is_set() {
+					mut common := []Value{}
+					for e in other.iter()! {
+						e.hash_key()!
+						if out.contains(e) {
+							common << e
+						}
+					}
+					if x.is_frozenset() {
+						value.new_frozenset(common)!
+					} else {
+						value.new_set(common)!
+					}
+				} else {
+					set_op(op, out, value.new_set(other.iter()!)!)!
+				}
 			}
 			if !name.ends_with('update') {
 				return if args.len == 0 { x.copy() } else { out }

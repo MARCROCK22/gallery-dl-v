@@ -140,12 +140,34 @@ fn index_of(x Value) !Value {
 	}
 }
 
+// int_arg is an argument that CPython reads as a Py_ssize_t.
 fn int_arg(x Value) !i64 {
 	i := index_of(x)!
 	if i.kind == .bigint {
-		return new_error('OverflowError', 'Python int too large to convert to C long')
+		return overflow('Python int too large to convert to C ssize_t')
 	}
 	return i.num
+}
+
+// clamped is an integer as an i64, the nearest one when it is not in its range.
+fn clamped(x Value) !i64 {
+	i := index_of(x)!
+	return if i.kind != .bigint {
+		i.num
+	} else if i.s[0] == `-` {
+		min_i64
+	} else {
+		max_i64
+	}
+}
+
+// c_int_arg is an argument that CPython reads as an int.
+fn c_int_arg(x Value) !int {
+	i := index_of(x)!
+	if i.kind == .bigint || i.num < min_i32 || i.num > max_i32 {
+		return overflow('Python int too large to convert to C int')
+	}
+	return int(i.num)
 }
 
 // --------------------------------------------------------------------
@@ -493,9 +515,9 @@ fn (r Range) position(n i64) i64 {
 fn (r Range) item(key Value) !Value {
 	size := r.size()
 	if s := as_slice(key) {
-		start, _, step, n := s.indices(int(size))!
-		first := r.start + i64(start) * r.step
-		return new_range(first, first + i64(n) * i64(step) * r.step, i64(step) * r.step)
+		start, stop, step, _ := s.indices(int(size))!
+		return new_range(r.start + i64(start) * r.step, r.start + i64(stop) * r.step,
+			i64(step) * r.step)
 	}
 	mut i := index_error(key, 'range')!
 	if i < 0 {
@@ -596,7 +618,11 @@ fn (s Slice) attr(name string) ?Value {
 		'indices' {
 			func('indices', fn [s] (args []Value, kw Value) !Value {
 				a := bind('slice.indices', ['/len'], args, kw)!
-				start, stop, step, _ := s.indices(int(int_arg(a[0])!))!
+				len := int(int_arg(a[0])!)
+				if len < 0 {
+					return value_error('length should not be negative')
+				}
+				start, stop, step, _ := s.indices(len)!
 				return value.tuple([v(start), v(stop), v(step)])
 			})
 		}
@@ -639,10 +665,9 @@ fn (s Slice) indices(len int) !(int, int, int, int) {
 	step := if s.step.is_none() {
 		i64(1)
 	} else {
-		if s.step.kind !in [.integer, .boolean, .custom_none] {
+		clamped(s.step) or {
 			return type_error('slice indices must be integers or None or have an __index__ method')
 		}
-		s.step.num
 	}
 	if step == 0 {
 		return value_error('slice step cannot be zero')
@@ -795,6 +820,14 @@ fn (w View) attr(name string) ?Value {
 		})
 	}
 	return none
+}
+
+// is_set_view tells whether x is the keys or the items of a dict.
+fn is_set_view(x Value) bool {
+	if n := x.as_native() {
+		return n is View && n.what != 'values'
+	}
+	return false
 }
 
 // set_like is the set that a set, or a view of the keys or items of a dict, is.

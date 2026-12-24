@@ -64,10 +64,8 @@ pub fn binary(op string, a Value, b Value) !Value {
 			if a.type_name() == 'Counter' && b.type_name() == 'Counter' {
 				return counter_op(op, a, b)!
 			}
-			if x := set_like(a) {
-				if y := set_like(b) {
-					return set_op(op, x, y)!
-				}
+			if is_set_operation(a, b) {
+				return set_operation(op, a, b)!
 			}
 			x, ok := date_op(op, a, b)!
 			if ok {
@@ -110,10 +108,8 @@ pub fn binary(op string, a Value, b Value) !Value {
 					return a.merge(b)
 				}
 			}
-			if x := set_like(a) {
-				if y := set_like(b) {
-					return set_op(op, x, y)!
-				}
+			if is_set_operation(a, b) {
+				return set_operation(op, a, b)!
 			}
 		}
 		else {}
@@ -234,13 +230,43 @@ fn repeat(x Value, times Value) !Value {
 	}
 }
 
+// is_set_operation tells whether the operands are sets, or one of them the keys or items of a dict:
+// the other one can be anything iterable then.
+fn is_set_operation(a Value, b Value) bool {
+	return (a.is_set() && b.is_set()) || is_set_view(a) || is_set_view(b)
+}
+
+fn set_operation(op string, a Value, b Value) !Value {
+	if a.is_set() && b.is_set() {
+		return set_op(op, a, b)!
+	}
+	x := value.new_set(a.iter()!)!
+	y := value.new_set(b.iter()!)!
+	if op != '&' {
+		return set_op(op, x, y)!
+	}
+	// the elements are those of the other operand, unless that is a larger set
+	view, other := if is_set_view(a) { x, y } else { y, x }
+	from_view := if is_set_view(a) && is_set_view(b) {
+		other.len() > view.len()
+	} else {
+		(a.is_set() || b.is_set()) && other.len() >= view.len()
+	}
+	return value.new_set(if from_view {
+		view.iter()!.filter(other.contains(it))
+	} else {
+		other.iter()!.filter(view.contains(it))
+	})!
+}
+
 fn set_op(op string, a Value, b Value) !Value {
 	x := a.iter()!
 	y := b.iter()!
 	mut out := []Value{}
 	match op {
 		'&' {
-			out = x.filter(b.contains(it))
+			// the elements are those of the smaller one
+			out = if y.len > x.len { x.filter(b.contains(it)) } else { y.filter(a.contains(it)) }
 		}
 		'|' {
 			out = x.clone()

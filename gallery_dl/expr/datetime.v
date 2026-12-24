@@ -337,12 +337,18 @@ fn floor_seconds(micros i64) i64 {
 
 // timestamp_micros are the microseconds of a timestamp argument.
 fn timestamp_micros(x Value) !i64 {
+	if x.kind == .custom_none {
+		return 0
+	}
 	if !x.is_number() {
 		return type_error("'${x.full_type_name()}' object cannot be interpreted as an integer")
 	}
 	f := x.f64()
 	if f != f {
-		return value_error('cannot convert float NaN to integer')
+		return value_error('Invalid value NaN (not a number)')
+	}
+	if math.abs(f) >= 9223372036854775807.0 {
+		return overflow('timestamp out of range for platform time_t')
 	}
 	if f > 253402300799 || f < -62135596800 {
 		year := if f > 0 { i64(f / 31556952) + 1970 } else { i64(0) }
@@ -373,8 +379,23 @@ fn isoformat(d DateTime, sep string, timespec Value) !string {
 	}
 }
 
+// field is a part of a date or time, that CPython reads as an int.
+fn field(x Value) !int {
+	n := index_of(x)!
+	if n.kind == .bigint {
+		return overflow('Python int too large to convert to C long')
+	}
+	if n.num > max_i32 {
+		return overflow('signed integer is greater than maximum')
+	}
+	if n.num < min_i32 {
+		return overflow('signed integer is less than minimum')
+	}
+	return int(n.num)
+}
+
 fn given_int(x Value, default int) !int {
-	return if given(x) { int(int_arg(x)!) } else { default }
+	return if given(x) { field(x)! } else { default }
 }
 
 // with_time makes a datetime of a date and [hour, minute, second, microsecond].
@@ -383,6 +404,13 @@ fn with_time(d DateTime, t []int, tz Value) !DateTime {
 		return value_error('microsecond must be in 0..999999')
 	}
 	return with_zone(value.new_datetime(d.year, d.month, d.day, t[0], t[1], t[2], t[3])!, tz)!
+}
+
+fn strftime(d DateTime, format string) !string {
+	if has_surrogates(format) {
+		encode(format, 'utf-8', 'strict')!
+	}
+	return d.strftime(format)
 }
 
 // date_method are the methods that date and datetime share.
@@ -394,7 +422,7 @@ fn date_method(class string, d DateTime, name string, args []Value, kw Value) !V
 			if !a[0].is_str() {
 				return type_error('strftime() argument 1 must be str, not ${a[0].full_type_name()}')
 			}
-			return v(d.strftime(a[0].s))
+			return v(strftime(d, a[0].s)!)
 		}
 		'replace' {
 			a := bind(name, ['year?', 'month?', 'day?'], args, kw)!
@@ -611,11 +639,11 @@ fn date_class_attr(class string, name string) ?Value {
 		}
 		'fromordinal' {
 			function('${class}.fromordinal', ['/ordinal'], fn [make] (a []Value) !Value {
-				n := int_arg(a[0])!
+				n := field(a[0])!
 				if n < 1 {
 					return value_error('ordinal must be >= 1')
 				}
-				return make(value.datetime_from_micros((n - 719163) * 86_400_000_000)!)
+				return make(value.datetime_from_micros(i64(n - 719163) * 86_400_000_000)!)
 			})
 		}
 		'fromisoformat' {
@@ -628,7 +656,7 @@ fn date_class_attr(class string, name string) ?Value {
 		}
 		'fromisocalendar' {
 			function(name, ['year', 'week', 'day'], fn [make] (a []Value) !Value {
-				return make(from_isocalendar(int_arg(a[0])!, int_arg(a[1])!, int_arg(a[2])!)!)
+				return make(from_isocalendar(field(a[0])!, field(a[1])!, field(a[2])!)!)
 			})
 		}
 		'now', 'utcnow', 'utcfromtimestamp', 'strptime', 'combine' {
@@ -646,17 +674,17 @@ fn date_class_attr(class string, name string) ?Value {
 	}
 }
 
-fn from_isocalendar(year i64, week i64, day i64) !DateTime {
+fn from_isocalendar(year int, week int, day int) !DateTime {
 	if year < 1 || year > 9999 {
 		return value_error('Year is out of range: ${year}')
 	}
 	fourth := DateTime{
-		year: int(year)
+		year: year
 		day:  4
 	}
 	first := fourth.ordinal() - fourth.weekday()
 	last := DateTime{
-		year:  int(year)
+		year:  year
 		month: 12
 		day:   28
 	}
@@ -667,7 +695,7 @@ fn from_isocalendar(year i64, week i64, day i64) !DateTime {
 	if day < 1 || day > 7 {
 		return value_error('Invalid weekday: ${day} (range is [1, 7])')
 	}
-	return value.datetime_from_micros((first + (week - 1) * 7 + day - 1 - 719163) * 86_400_000_000)!
+	return value.datetime_from_micros(i64(first + (week - 1) * 7 + day - 1 - 719163) * 86_400_000_000)!
 }
 
 fn datetime_class_method(name string, args []Value, kw Value) !Value {
@@ -720,16 +748,16 @@ fn construct_date(class string, args []Value, kw Value) !Value {
 			a := bind('function', ['year', 'month', 'day', 'hour?', 'minute?', 'second?', 'microsecond?',
 				'tzinfo?', '*fold?'], args, kw)!
 			date := DateTime{
-				year:  int(int_arg(a[0])!)
-				month: int(int_arg(a[1])!)
-				day:   int(int_arg(a[2])!)
+				year:  field(a[0])!
+				month: field(a[1])!
+				day:   field(a[2])!
 			}
 			return v(with_time(date, [given_int(a[3], 0)!, given_int(a[4], 0)!, given_int(a[5], 0)!,
 				given_int(a[6], 0)!], a[7])!)
 		}
 		'datetime.date' {
 			a := bind('function', ['year', 'month', 'day'], args, kw)!
-			return new_date(value.new_datetime(int(int_arg(a[0])!), int(int_arg(a[1])!), int(int_arg(a[2])!),
+			return new_date(value.new_datetime(field(a[0])!, field(a[1])!, field(a[2])!,
 				0, 0, 0, 0)!)
 		}
 		'datetime.time' {
@@ -799,6 +827,7 @@ fn timedelta_of(micros big.Integer) !Value {
 	x := value.from_big(micros)
 	if x.kind == .bigint {
 		days, _ := divmod_ints(x, v(i64(86_400_000_000)))!
+		c_int_arg(days)!
 		return overflow('days=${days.str()}; must have magnitude <= 999999999')
 	}
 	return v(TimeDelta{x.num})
@@ -908,7 +937,7 @@ fn date_op(op string, a Value, b Value) !(Value, bool) {
 		mut den := ratio.idx(1)!.big()
 		if op == '/' {
 			if num == big.zero_int {
-				return zero_division('division by zero')
+				return zero_division('integer division or modulo by zero')
 			}
 			num, den = den, num
 		}
@@ -1026,7 +1055,7 @@ fn time_attr(name string) ?Value {
 				} else {
 					at_time(micros_now(), none_)!
 				}
-				return v(d.strftime(a[0].s))
+				return v(strftime(d, a[0].s)!)
 			})
 		}
 		'strptime' {

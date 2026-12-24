@@ -104,7 +104,7 @@ fn made_of(s string, is_bytes bool) Value {
 }
 
 fn compile_pattern(x Value, flags_ Value) !&Pattern {
-	flags := if given(flags_) { int(int_arg(flags_)!) } else { 0 }
+	flags := if given(flags_) { c_int_arg(flags_)! } else { 0 }
 	if n := x.as_native() {
 		if n is Pattern {
 			if flags != 0 {
@@ -265,8 +265,8 @@ fn (p Pattern) run(name string, args []Value, kw Value) !Value {
 			if is_text {
 				template = text_of(a[0])!
 				p.regex.check_repl(template) or {
-					if err.msg().starts_with('IndexError: ') {
-						return new_error('IndexError', err.msg().all_after(': '))
+					if err.msg().starts_with('unknown group name ') {
+						return new_error('IndexError', err.msg())
 					}
 					return new_error('re.error', err.msg())
 				}
@@ -406,14 +406,14 @@ fn (f Found) span(i int) Value {
 // number is the number of a group that is given by its number or its name.
 fn (f Found) number(x Value) !int {
 	n := if x.is_str() {
-		f.p.regex.names[x.s] or { -1 }
+		i64(f.p.regex.names[x.s] or { -1 })
 	} else {
-		clip(int_arg(x) or { -1 }, f.p.regex.groups + 1)
+		clamped(x) or { -1 }
 	}
-	if n < 0 || n > f.p.regex.groups || (x.kind == .integer && x.num < 0) {
+	if n < 0 || n > f.p.regex.groups {
 		return new_error('IndexError', 'no such group')
 	}
-	return n
+	return int(n)
 }
 
 fn (f Found) item(key Value) !Value {

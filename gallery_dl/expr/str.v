@@ -423,22 +423,22 @@ fn (x Str) justify(name string, a []Value) !string {
 	width := int_arg(a[0])!
 	mut fill := ' '
 	if given(a[1]) {
-		if a[1].kind != (if x.is_bytes { value.Kind.bytes } else { value.Kind.text }) {
-			return type_error(if x.is_bytes {
-				'${name}() argument 2 must be a byte string of length 1, not ${a[1].full_type_name()}'
-			} else {
-				'The fill character must be a unicode character, not ${a[1].full_type_name()}'
-			})
+		if x.is_bytes && (a[1].kind != .bytes || a[1].len() != 1) {
+			return type_error('${name}() argument 2 must be a byte string of length 1, not ${a[1].full_type_name()}')
+		}
+		if !x.is_bytes && !a[1].is_str() {
+			return type_error('The fill character must be a unicode character, not ${a[1].full_type_name()}')
 		}
 		if a[1].len() != 1 {
 			return type_error('The fill character must be exactly one character long')
 		}
 		fill = a[1].s
 	}
-	n := int(width) - x.len()
-	if n <= 0 {
+	if width <= x.len() {
 		return x.s
 	}
+	check_width(int(width))!
+	n := int(width) - x.len()
 	left := match name {
 		'ljust' { 0 }
 		'rjust' { n }
@@ -447,15 +447,15 @@ fn (x Str) justify(name string, a []Value) !string {
 	return fill.repeat(left) + x.s + fill.repeat(n - left)
 }
 
-fn (x Str) expandtabs(size i64) string {
+fn (x Str) expandtabs(size int) string {
 	mut sb := strings.new_builder(x.s.len + 16)
-	mut column := i64(0)
+	mut column := 0
 	for r in x.runes() {
 		if r == `\t` {
 			if size > 0 {
 				n := size - column % size
 				column += n
-				sb.write_string(' '.repeat(int(n)))
+				sb.write_string(' '.repeat(n))
 			}
 			continue
 		}
@@ -492,7 +492,7 @@ fn (x Str) call(name string, args []Value, kw Value) !Value {
 		}
 		'splitlines' {
 			a := bind(name, ['keepends?'], args, kw)!
-			return x.make_list(x.splitlines(given(a[0]) && a[0].truthy()))
+			return x.make_list(x.splitlines(given(a[0]) && c_int_arg(a[0])! != 0))
 		}
 		'partition', 'rpartition' {
 			a := bind(full, ['/sep'], args, kw)!
@@ -518,7 +518,7 @@ fn (x Str) call(name string, args []Value, kw Value) !Value {
 			a := bind(name, ['/sub', '/start?', '/end?'], args, kw)!
 			mut sub := ''
 			if x.is_bytes && a[0].is_int() {
-				sub = u8(int_arg(a[0])!).ascii_str()
+				sub = byte_arg(a[0], 'byte')!
 			} else {
 				sub = x.arg(a[0], 'must be str')!
 			}
@@ -535,7 +535,11 @@ fn (x Str) call(name string, args []Value, kw Value) !Value {
 		}
 		'count' {
 			a := bind(name, ['/sub', '/start?', '/end?'], args, kw)!
-			sub := x.arg(a[0], 'must be str')!
+			sub := if x.is_bytes && a[0].is_int() {
+				byte_arg(a[0], 'byte')!
+			} else {
+				x.arg(a[0], 'must be str')!
+			}
 			from, to := x.span(a[1], a[2])!
 			if from > to {
 				return v(0)
@@ -595,10 +599,12 @@ fn (x Str) call(name string, args []Value, kw Value) !Value {
 		}
 		'zfill' {
 			a := bind(full, ['/width'], args, kw)!
-			n := int(int_arg(a[0])!) - x.len()
-			if n <= 0 {
+			width := int_arg(a[0])!
+			if width <= x.len() {
 				return x.make(x.s)
 			}
+			check_width(int(width))!
+			n := int(width) - x.len()
 			signed := x.s != '' && x.s[0] in [`+`, `-`]
 			return x.make(if signed {
 				x.s[..1] + '0'.repeat(n) + x.s[1..]
@@ -608,7 +614,7 @@ fn (x Str) call(name string, args []Value, kw Value) !Value {
 		}
 		'expandtabs' {
 			a := bind(name, ['tabsize?'], args, kw)!
-			return x.make(x.expandtabs(if given(a[0]) { int_arg(a[0])! } else { i64(8) }))
+			return x.make(x.expandtabs(if given(a[0]) { c_int_arg(a[0])! } else { 8 }))
 		}
 		'isalnum', 'isalpha', 'isascii', 'isdecimal', 'isdigit', 'isidentifier', 'islower',
 		'isnumeric', 'isprintable', 'isspace', 'istitle', 'isupper' {
@@ -637,6 +643,15 @@ fn (x Str) call(name string, args []Value, kw Value) !Value {
 	}
 
 	return if x.is_bytes { x.bytes_call(name, args, kw)! } else { x.str_call(name, args, kw)! }
+}
+
+// byte_arg is a byte that is given as a number.
+fn byte_arg(x Value, what string) !string {
+	n := index_of(x)!
+	if n.kind == .bigint || n.num < 0 || n.num > 255 {
+		return value_error('${what} must be in range(0, 256)')
+	}
+	return u8(n.num).ascii_str()
 }
 
 fn is_byte_space(r rune) bool {
@@ -671,7 +686,8 @@ fn (x Str) bytes_call(name string, args []Value, kw Value) !Value {
 		'decode' {
 			a := bind(name, ['encoding?', 'errors?'], args, kw)!
 			encoding := codec_arg(name, a, 0, 'utf-8')!
-			return v(decode(x.s, encoding, codec_arg(name, a, 1, 'strict')!)!)
+			errors := codec_arg(name, a, 1, 'strict')!
+			return v(if x.s == '' { '' } else { decode(x.s, encoding, errors)! })
 		}
 		'hex' {
 			a := bind(name, ['sep?', 'bytes_per_sep?'], args, kw)!
@@ -679,7 +695,16 @@ fn (x Str) bytes_call(name string, args []Value, kw Value) !Value {
 			if !given(a[0]) {
 				return v(h)
 			}
-			per := if given(a[1]) { int(int_arg(a[1])!) } else { 1 }
+			if a[0].kind !in [.text, .bytes] {
+				return type_error("object of type '${a[0].full_type_name()}' has no len()")
+			}
+			if a[0].len() != 1 {
+				return value_error('sep must be length 1.')
+			}
+			if !unicodedata.is_ascii(a[0].s) {
+				return value_error('sep must be ASCII.')
+			}
+			per := if given(a[1]) { c_int_arg(a[1])! } else { 1 }
 			mut parts := []string{}
 			for i in 0 .. x.s.len {
 				parts << h[2 * i..2 * i + 2]

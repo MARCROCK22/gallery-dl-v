@@ -224,7 +224,8 @@ pub mut:
 }
 
 pub fn (mut x SankakuTag) setup() ! {
-	x.tags_ = text.parse_query(x.group(0)).get_or('tags', '').str()
+	query := text.parse_query(x.group(0))
+	x.tags_ = query.get_or('tags', '').str()
 
 	if x.tags_.contains('date:') {
 		// rewrite 'date:' tags (#1790)

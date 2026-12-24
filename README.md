@@ -23,6 +23,31 @@ Optional programs and libraries are the same as for gallery-dl:
 - `python3`, for what is Python itself: yt-dlp, your own Python functions, and Jinja templates
 - libpq, for download archives in PostgreSQL
 
+### Nix
+
+`nix run github:MARCROCK22/gallery-dl-v -- URL` runs it, on Linux and on Macs with Apple silicon. The package comes
+with yt-dlp and Jinja.
+
+[Home Manager](https://github.com/nix-community/home-manager) installs it with a configuration in the Nix language.
+Add `gallery-dl-v.url = "github:MARCROCK22/gallery-dl-v"` to the inputs of your flake, and then:
+
+```nix
+programs.gallery-dl = {
+  enable = true;
+  package = inputs.gallery-dl-v.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  settings = {
+    extractor.base-directory = "~/Pictures/gallery-dl/";
+    extractor.danbooru.filename = "{id}_{md5}.{extension}";
+  };
+};
+```
+
+`settings` takes everything that a configuration file can have. The two in `docs/` exist in the Nix language as well:
+[the one with the defaults](docs/gallery-dl.nix), and [the one with more examples](docs/gallery-dl-example.nix).
+
+Nix sorts the names in a set. That makes a difference for a `filename` or `directory` with conditions, where the first
+one that is true counts: there, write conditions of which only one can be true.
+
 ### Build it
 
 The program needs a certain commit of V, which the first command builds. A C compiler, git and the header

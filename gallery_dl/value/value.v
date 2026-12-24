@@ -536,6 +536,9 @@ pub fn (x Value) to_f64() !f64 {
 			}
 			return f
 		}
+		.custom_none {
+			return 0.0
+		}
 		.text, .bytes {
 			return parse_float(x.s) or {
 				return new_error('ValueError', 'could not convert string to float: ${x.repr()}')

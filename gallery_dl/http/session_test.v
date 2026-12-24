@@ -1048,3 +1048,9 @@ fn test_internet() {
 		}
 	}
 }
+
+fn test_response_content_attr() {
+	r := new_response(&Prepared{}, 200, 'OK', [], 'not found'.bytes())
+	assert r.attr('content')? == value.bytes('not found'.bytes())
+	assert r.attr('something') == none
+}

@@ -146,10 +146,10 @@ fn testsuite_begin() {
 	mut root := logging.root()
 	root.level = logging.debug
 	root.add_handler(&logging.Handler{
-		format: fn (r &logging.Record) string {
+		format: fn (r &logging.Record) !string {
 			return '[${r.levelname}] ${r.message}'
 		}
-		write:  fn (line string) {
+		write:  fn (line string) ! {
 			log_lines.push(line)
 		}
 	})

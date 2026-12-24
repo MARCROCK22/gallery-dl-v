@@ -432,10 +432,10 @@ fn test_output_and_logging() {
 	root.level = logging.info
 	root.handlers = [
 		&logging.Handler{
-			format: fn (r &logging.Record) string {
+			format: fn (r &logging.Record) !string {
 				return '${r.name} ${r.levelname} ${r.message}'
 			}
-			write:  fn [mut lines] (s string) {
+			write:  fn [mut lines] (s string) ! {
 				lines.a << s
 			}
 		},

@@ -7,10 +7,10 @@ fn test_logging() {
 	mut r := root()
 	h := &Handler{
 		level:  info
-		format: fn (r &Record) string {
+		format: fn (r &Record) !string {
 			return '[${r.name}][${r.levelname}] ${r.message}'
 		}
-		write:  fn [lines] (line string) {
+		write:  fn [lines] (line string) ! {
 			lines.push(line)
 		}
 	}

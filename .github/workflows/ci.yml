@@ -25,6 +25,11 @@ jobs:
       - name: Build
         run: v -o gallery-dl . && ./gallery-dl --version
       - run: pip install -q jinja2==3.1.6
+      - name: PostgreSQL
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres psql -c "CREATE USER gdl PASSWORD 'gdl' SUPERUSER"
+          echo GDL_TEST_POSTGRESQL=postgresql://gdl:gdl@localhost/postgres >> "$GITHUB_ENV"
       - name: Tests
         run: tools/test.sh
       - name: Extractors
@@ -44,3 +49,4 @@ jobs:
       - run: pip install -q requests==2.32.5
       - run: python3 tools/replay/record.py --check build/upstream
       - run: python3 tools/replay/classes.py build/upstream && git diff --exit-code
+      - run: python3 tools/gen-formatter-tests.py build/upstream && git diff --exit-code

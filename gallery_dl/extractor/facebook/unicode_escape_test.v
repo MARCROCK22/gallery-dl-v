@@ -3,15 +3,15 @@ module facebook
 // What Python 3.10 makes of the same strings.
 fn test_decode_unicode_escape() {
 	for txt, expected in {
-		'':                          ''
-		'plain':                     'plain'
-		r'\ud83d\ude00!':            '😀!'
-		r'\U0001F600x':              '😀x'
-		r'é\u00e9':                  'Ã©é'
-		r'\/x\q\n\' + "\\'" + r'\"': '\\/x\\q\n\'"'.replace('\n\'"', '\n\\\'"')
-		r'\101\8\1010\777':          'A\\8A0ǿ'
-		'\\\nx':                     'x'
-		r'\x41\t\a\b\f\v\r':         'A\t\a\b\f\v\r'
+		'':                      ''
+		'plain':                 'plain'
+		r'\ud83d\ude00!':        '😀!'
+		r'\U0001F600x':          '😀x'
+		r'é\u00e9':              'Ã©é'
+		'\\/x\\q\\n\\\'\\"\\\\': '\\/x\\q\n\'"\\'
+		r'\101\8\1010\777':      'A\\8A0ǿ'
+		'\\\nx':                 'x'
+		r'\x41\t\a\b\f\v\r':     'A\t\a\b\f\v\r'
 	} {
 		assert decode_unicode_escape(txt)! == expected
 	}

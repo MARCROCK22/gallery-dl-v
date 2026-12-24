@@ -530,8 +530,8 @@
  "messages": [
   ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "dateupload": "1462097013", "description": "Text", "group": {"groupname": "Bird Photos", "nsid": "99@N20", "path_alias": "birds"}, "height": 1365, "id": 206, "label": "Large 2048", "media": "photo", "owner": {"nsid": "11@N01", "path_alias": "someone", "username": "Some One"}, "secret": "5ec", "tags": ["blue", "sky", "sea"], "title": "Photo 206", "url": "https://live.staticflickr.com/1/206_k.jpg", "views": 20, "width": 2048}],
   ["url", "https://live.staticflickr.com/1/206_k_d.jpg", {"date": {"$date": "2016-05-01T10:03:33"}, "dateupload": "1462097013", "description": "Text", "extension": "jpg", "filename": "206_k_d", "group": {"groupname": "Bird Photos", "nsid": "99@N20", "path_alias": "birds"}, "height": 1365, "id": 206, "label": "Large 2048", "media": "photo", "owner": {"nsid": "11@N01", "path_alias": "someone", "username": "Some One"}, "secret": "5ec", "tags": ["blue", "sky", "sea"], "title": "Photo 206", "url": "https://live.staticflickr.com/1/206_k.jpg", "views": 20, "width": 2048}],
-  ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "dateupload": "1462097013", "description": "Text", "group": {"groupname": "Bird Photos", "nsid": "99@N20", "path_alias": "birds"}, "height": 1365, "id": 207, "label": "Large 2048", "media": "photo", "owner": null, "secret": "5ec", "tags": ["blue", "sky", "sea"], "title": "Photo 207", "url": "https://live.staticflickr.com/1/207_k.jpg", "views": 20, "width": 2048}],
-  ["url", "https://live.staticflickr.com/1/207_k_d.jpg", {"date": {"$date": "2016-05-01T10:03:33"}, "dateupload": "1462097013", "description": "Text", "extension": "jpg", "filename": "207_k_d", "group": {"groupname": "Bird Photos", "nsid": "99@N20", "path_alias": "birds"}, "height": 1365, "id": 207, "label": "Large 2048", "media": "photo", "owner": null, "secret": "5ec", "tags": ["blue", "sky", "sea"], "title": "Photo 207", "url": "https://live.staticflickr.com/1/207_k.jpg", "views": 20, "width": 2048}]
+  ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "dateupload": "1462097013", "description": "Text", "group": {"groupname": "Bird Photos", "nsid": "99@N20", "path_alias": "birds"}, "height": 1365, "id": 207, "label": "Large 2048", "license": 0, "license_name": null, "media": "photo", "owner": null, "secret": "5ec", "tags": ["blue", "sky", "sea"], "title": "Photo 207", "url": "https://live.staticflickr.com/1/207_k.jpg", "views": 20, "width": 2048}],
+  ["url", "https://live.staticflickr.com/1/207_k_d.jpg", {"date": {"$date": "2016-05-01T10:03:33"}, "dateupload": "1462097013", "description": "Text", "extension": "jpg", "filename": "207_k_d", "group": {"groupname": "Bird Photos", "nsid": "99@N20", "path_alias": "birds"}, "height": 1365, "id": 207, "label": "Large 2048", "license": 0, "license_name": null, "media": "photo", "owner": null, "secret": "5ec", "tags": ["blue", "sky", "sea"], "title": "Photo 207", "url": "https://live.staticflickr.com/1/207_k.jpg", "views": 20, "width": 2048}]
  ],
  "order": [3, 3, 3, 3],
  "requests": [
@@ -585,19 +585,26 @@
  "category": "flickr",
  "class": "FlickrUserExtractor",
  "directory": ["{category}", "{user[username]}"],
- "error": ["AttributeError", "'Logger' object has no attribute 'traceback'"],
  "filename": "{category}_{id}.{extension}",
  "kwdict": {},
  "log": [
   ["info", "flickr", "Retrieving public API key"],
-  ["warning", "flickr", "Skipping photo 210 (KeyError: 'description')"]
+  ["warning", "flickr", "Skipping photo 210 (KeyError: 'description')"],
+  ["warning", "flickr", "Skipping photo 211 (KeyError: 'pathalias')"],
+  ["warning", "flickr", "Skipping photo 212 (KeyError: 'ownername')"],
+  ["warning", "flickr", "Skipping photo 213 (AttributeError: 'NoneType' object has no attribute 'split')"],
+  ["warning", "flickr", "Skipping photo 214 (NotFoundError: Requested user could not be found)"]
  ],
- "messages": [],
- "order": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2016-05-01T10:03:33"}, "dateupload": "1462097013", "description": "Text", "height": 683, "id": 215, "label": "Large", "media": "photo", "owner": {"nsid": "11@N01", "path_alias": "someone", "username": "Some One"}, "secret": "5ec", "tags": ["blue", "sky", "sea"], "title": "Photo 215", "url": "https://live.staticflickr.com/1/215_l.jpg", "user": {"nsid": "11@N01", "path_alias": "someone", "username": "Some One"}, "views": 20, "width": 1024}],
+  ["url", "https://live.staticflickr.com/1/215_l_d.jpg", {"date": {"$date": "2016-05-01T10:03:33"}, "dateupload": "1462097013", "description": "Text", "extension": "jpg", "filename": "215_l_d", "height": 683, "id": 215, "label": "Large", "media": "photo", "owner": {"nsid": "11@N01", "path_alias": "someone", "username": "Some One"}, "secret": "5ec", "tags": ["blue", "sky", "sea"], "title": "Photo 215", "url": "https://live.staticflickr.com/1/215_l.jpg", "user": {"nsid": "11@N01", "path_alias": "someone", "username": "Some One"}, "views": 20, "width": 1024}]
+ ],
+ "order": [4, 4],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.flickr.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.flickr.com/prints"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://api.flickr.com/services/rest/?url=https%3A%2F%2Fwww.flickr.com%2Fphotos%2Fsomeone&method=flickr.urls.lookupUser&format=json&nojsoncallback=1&api_key=0a1b2c"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://api.flickr.com/services/rest/?user_id=11%40N01&extras=description%2Cdate_upload%2Ctags%2Cviews%2Cmedia%2Cpath_alias%2Cowner_name%2Curl_o%2Curl_k%2Curl_h%2Curl_l%2Curl_c%2Curl_z%2Curl_m%2Curl_n&page=1&method=flickr.people.getPhotos&format=json&nojsoncallback=1&api_key=0a1b2c"}
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.flickr.com/services/rest/?user_id=11%40N01&extras=description%2Cdate_upload%2Ctags%2Cviews%2Cmedia%2Cpath_alias%2Cowner_name%2Curl_o%2Curl_k%2Curl_h%2Curl_l%2Curl_c%2Curl_z%2Curl_m%2Curl_n&page=1&method=flickr.people.getPhotos&format=json&nojsoncallback=1&api_key=0a1b2c"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.flickr.com/services/rest/?photo_id=214&method=flickr.photos.getSizes&format=json&nojsoncallback=1&api_key=0a1b2c"}
  ],
  "root": "https://www.flickr.com",
  "status": 0,
@@ -724,8 +731,8 @@
  "order": [3, 3],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.flickr.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.flickr.com/prints"},
-  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"mykey\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_token=\"tok\",oauth_signature=\"Y%2BTPkmSyhMLuQgoBvUi4cOXsPSc%3D\"", "connection": "keep-alive", "user-agent": "python-requests/2.25.1"}, "method": "GET", "url": "https://api.flickr.com/services/rest/?text=signed&tag=%C3%A4+b&extras=description%2Cdate_upload%2Ctags%2Cviews%2Cmedia%2Cpath_alias%2Cowner_name%2Curl_o%2Curl_6k%2Curl_5k%2Curl_4k%2Curl_3k%2Curl_k%2Curl_h%2Curl_l&page=1&method=flickr.photos.search&format=json&nojsoncallback=1"},
-  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"mykey\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_token=\"tok\",oauth_signature=\"CSE8oq%2FpirvDOzMHDWB3Zm9uNac%3D\"", "connection": "keep-alive", "user-agent": "python-requests/2.25.1"}, "method": "GET", "url": "https://api2.flickr.com/services/rest/?moved=1"}
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"mykey\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_token=\"tok\",oauth_signature=\"Y%2BTPkmSyhMLuQgoBvUi4cOXsPSc%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://api.flickr.com/services/rest/?text=signed&tag=%C3%A4+b&extras=description%2Cdate_upload%2Ctags%2Cviews%2Cmedia%2Cpath_alias%2Cowner_name%2Curl_o%2Curl_6k%2Curl_5k%2Curl_4k%2Curl_3k%2Curl_k%2Curl_h%2Curl_l&page=1&method=flickr.photos.search&format=json&nojsoncallback=1"},
+  {"body": "", "headers": {"accept": "*/*", "authorization": "OAuth oauth_consumer_key=\"mykey\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_token=\"tok\",oauth_signature=\"CSE8oq%2FpirvDOzMHDWB3Zm9uNac%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://api2.flickr.com/services/rest/?moved=1"}
  ],
  "root": "https://www.flickr.com",
  "status": 0,

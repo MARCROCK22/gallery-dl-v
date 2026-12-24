@@ -657,7 +657,8 @@ fn (mut a FlickrAPI) video_get_stream_info(video_id Value, secret Value) !Value 
 	}
 	mut best_format := -1
 	for stream in streams {
-		format := video_formats[stream.at('type')!.str()] or { 0 }
+		type_ := stream.at('type')!
+		format := if type_.is_str() { video_formats[type_.s] or { 0 } } else { 0 }
 		if format > best_format {
 			best, best_format = stream, format
 		}
@@ -824,8 +825,9 @@ fn (mut a FlickrAPI) extract_metadata(photo Value, info bool) ! {
 	}
 
 	if photo.has('license') {
-		license := licenses[photo.at('license')!.str()] or { '' }
-		photo.set('license_name', if license == '' { value.none_ } else { v(license) })
+		license := photo.at('license')!
+		name := if license.is_str() { licenses[license.s] or { '' } } else { '' }
+		photo.set('license_name', if name != '' { v(name) } else { value.none_ })
 	}
 }
 

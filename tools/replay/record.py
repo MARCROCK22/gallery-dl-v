@@ -46,8 +46,8 @@ def freeze():
 
 
 def versionless(useragent):
-    """Remove the versions of browsers: they depend on the date"""
-    return re.sub(r"(rv:|Firefox/|Chrome/)\d+", r"\1N", useragent)
+    """Remove the versions of browsers and requests: they depend on the date and on the machine"""
+    return re.sub(r"(rv:|Firefox/|Chrome/)\d+|(python-requests/)[\d.]+", r"\1\2N", useragent)
 
 
 class NoResponse(BaseException):

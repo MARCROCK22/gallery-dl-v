@@ -575,9 +575,7 @@ fn (c NamedTupleClass) call(args []Value, kwargs Value) !Value {
 		}
 	}
 	mut vars := map[string]Value{}
-	bind_lambda(params, defaults, args, kwargs, mut vars) or {
-		return type_error('${c.name}.__new__' + err.msg().trim_string_left('<lambda>'))
-	}
+	bind_params('${c.name}.__new__', params, defaults, args, kwargs, mut vars)!
 	return value.named_tuple(c.name, c.fields, c.fields.map(vars[it] or { none_ }))
 }
 

@@ -1,0 +1,67 @@
+[{
+ "archive": "{user}_{slug}",
+ "basecategory": "",
+ "category": "soundgasm",
+ "class": "SoundgasmAudioExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"description": "Some text &amp; here", "slug": "A-Title", "title": "Title 1 &lt; x", "url": "https://media.example.org/sounds/1.M4A", "user": "some%20one"}],
+  ["url", "https://media.example.org/sounds/1.M4A", {"description": "Some text &amp; here", "extension": "m4a", "filename": "1", "slug": "A-Title", "title": "Title 1 &lt; x", "url": "https://media.example.org/sounds/1.M4A", "user": "some%20one"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://soundgasm.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://soundgasm.net/u/some%20one/A-Title"}
+ ],
+ "root": "https://soundgasm.net",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{user}_{slug}",
+ "basecategory": "",
+ "category": "soundgasm",
+ "class": "SoundgasmAudioExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"description": "", "slug": "none", "title": "", "url": "", "user": "someone"}],
+  ["url", "", {"description": "", "extension": "", "filename": "", "slug": "none", "title": "", "url": "", "user": "someone"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://soundgasm.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://soundgasm.net/u/someone/none"}
+ ],
+ "root": "https://soundgasm.net",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{user}_{slug}",
+ "basecategory": "",
+ "category": "soundgasm",
+ "class": "SoundgasmUserExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"description": "Some text &amp; here", "slug": "One", "title": "Title 1 &lt; x", "url": "https://media.example.org/sounds/1.M4A", "user": "someone"}],
+  ["url", "https://media.example.org/sounds/1.M4A", {"description": "Some text &amp; here", "extension": "m4a", "filename": "1", "slug": "One", "title": "Title 1 &lt; x", "url": "https://media.example.org/sounds/1.M4A", "user": "someone"}],
+  ["directory", {"description": "Some text &amp; here", "slug": "Two", "title": "Title 2 &lt; x", "url": "https://media.example.org/sounds/2.M4A", "user": "other"}],
+  ["url", "https://media.example.org/sounds/2.M4A", {"description": "Some text &amp; here", "extension": "m4a", "filename": "2", "slug": "Two", "title": "Title 2 &lt; x", "url": "https://media.example.org/sounds/2.M4A", "user": "other"}]
+ ],
+ "order": [2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://soundgasm.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://soundgasm.net/user/someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://soundgasm.net/u/someone/One"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://soundgasm.net/u/other/Two/"}
+ ],
+ "root": "https://soundgasm.net",
+ "status": 0,
+ "subcategory": "user"
+}]

@@ -1,0 +1,23 @@
+{
+ "cases": [
+  {"url": "https://www.sxypix.com/w/0a1b2c",
+   "responses": [
+    {"url": "https://sxypix.com/w/0a1b2c", "text": "<meta name=\"keywords\" content=\"A &amp; title\"><div data-aid='12' data-ghash='0a1b'></div>"},
+    {"url": "https://sxypix.com/php/gall.php", "method": "POST", "json": {"r": ["<div data-src='//.example.org/one.webp'></div>", "<div data-src='//.example.org/two.JPG?x=1'></div>", "<div></div>"]}}
+   ]},
+  {"url": "https://sxypix.com/w/1",
+   "responses": [
+    {"url": "https://sxypix.com/w/1", "text": ""},
+    {"url": "https://sxypix.com/php/gall.php", "method": "POST", "json": {"r": []}}
+   ]},
+  {"url": "https://sxypix.com/w/2",
+   "responses": [
+    {"url": "https://sxypix.com/w/2", "text": "<meta name=\"keywords\" content=\"A &amp; title\"><div data-aid='12' data-ghash='0a1b'></div>"},
+    {"url": "https://sxypix.com/php/gall.php", "method": "POST", "json": {}}
+   ]},
+  {"url": "https://sxypix.com/w/3",
+   "responses": [
+    {"url": "https://sxypix.com/w/3", "status": 404, "reason": "Not Found", "text": ""}
+   ]}
+ ]
+}

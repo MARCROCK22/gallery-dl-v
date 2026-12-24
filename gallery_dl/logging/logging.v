@@ -228,7 +228,10 @@ pub fn (l &Logger) error(message string) {
 // V errors have none.
 pub fn (l &Logger) traceback(err IError) {
 	if l.enabled(debug) {
-		mut text := '${value.error_name(err)}: ${err.msg()}'
+		mut text := value.error_name(err)
+		if err.msg() != '' {
+			text += ': ' + err.msg()
+		}
 		if err is value.PyError {
 			if err.traceback != '' {
 				text = err.traceback

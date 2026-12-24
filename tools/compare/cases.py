@@ -1,6 +1,7 @@
 """The command lines that compare.py runs.
 
-    args       the arguments; $URL is the address of the web site, and $DIR the working directory
+    args       the arguments; $URL is the address of the web site, $HOST its host and port, and $DIR the
+               working directory
     runs       several lists of arguments, one after the other, instead of `args`
     files      files that are there before: text, bytes, or data for JSON
     env        environment variables
@@ -409,7 +410,7 @@ case("parent-metadata", "-o", "extractor.recursive.parent-metadata=_p", "--write
 case("metadata-options", "-o", "metadata-url=url_", "-o", "metadata-path=path_", "-o",
      "metadata-extractor=extr_", "-f", "{extr_.category}_{id}.{extension}", "-N",
      "after:{url_} {path_.path}", ALL)
-case("category-map", "-o", "category-map={\"test\": \"renamed\"}", ALL)
+case("category-map", "-o", "category-map={\"$HOST\": \"renamed\"}", ALL)
 case("modules", "-o", "extractor.modules=[\"recursive\", \"directlink\"]", ALL, IMAGE)
 case("list-modules-some", "-o", "extractor.modules=recursive,directlink", "--list-modules")
 case("follow", "-o", "follow={source}", "--write-unsupported", "unsupported.txt", SKY)
@@ -432,6 +433,64 @@ case("cache-status", "--cache-file", "$DIR/home/.cache/a.db", "--cache-status",
      normalize=[(r"Size:\n.*", "Size:")])
 case("cache-clear", "--cache-file", "$DIR/home/.cache/a.db", "--cache-clear", "ALL")
 case("cache-show", "--cache-file", "$DIR/home/.cache/a.db", "--cache-show", "ALL")
+
+# --------------------------------------------------------------------
+# animations. FFmpeg and mkvmerge do the work where they are installed. Without them, both programs have to
+# complain alike.
+
+UGOIRA = "moebooru:$URL/post?tags=ugoira"
+UNIFORM = "moebooru:$URL/post?tags=uniform"
+FRAMES = "moebooru:$URL/post?tags=frames"
+# the name of the temporary directory
+TEMPDIR = [(r"[^'\" ]*[/\\]tmp[a-z0-9_]{8}(?=[/\\])", "TEMPDIR")]
+# no random numbers in the files
+EXACT = ["-threads", "1", "-fflags", "+bitexact", "-flags:v", "+bitexact"]
+
+
+def preset(name, kind, url):
+    # by default, only for some sites
+    case("ugoira-" + name, "-v", "--ugoira", kind, "-O", "whitelist=", url, normalize=TEMPDIR)
+
+
+def animation(name, url, **options):
+    case("ugoira-" + name, files=config({"extractor": {"postprocessors": [
+        {"name": "ugoira", **options}]}}), args=CONF + ["-v", url], normalize=TEMPDIR)
+
+
+preset("gif", "gif", UGOIRA)
+preset("gif-uniform", "gif", UNIFORM)
+preset("gif-frames", "gif", FRAMES)
+preset("mp4", "mp4", UGOIRA)
+preset("zip", "zip", UGOIRA)
+preset("zip-frames", "zip", FRAMES)
+preset("zip-dated", "zip", "moebooru:$URL/post?tags=dated")
+preset("broken", "gif", "moebooru:$URL/post?tags=broken-ugoira")
+animation("concat", UGOIRA, mode="concat", **{"keep-files": True, "ffmpeg-args": [
+    "-c:v", "libvpx", "-b:v", "1M", *EXACT]})
+animation("twopass", UNIFORM, mode="concat", **{"ffmpeg-twopass": True, "ffmpeg-args": [
+    "-c:v", "libvpx", "-b:v", "1M", *EXACT]})
+animation("image2", UGOIRA, mode="image2", extension="mkv", **{"ffmpeg-args": EXACT})
+animation("mkvmerge", UGOIRA, mode="mkvmerge", **{
+    "ffmpeg-args": ["-c:v", "libvpx", "-b:v", "1M", *EXACT],
+    "mkvmerge-args": ["--deterministic", "1"]})
+# mkvmerge does not know this format of a date
+animation("mkvmerge-date", UGOIRA, mode="mkvmerge", **{
+    "ffmpeg-args": ["-c:v", "libvpx", "-b:v", "1M", *EXACT], "mkvmerge-mtime": True})
+animation("mkvmerge-frames", FRAMES, extension="mkv", mode="mkvmerge", **{
+    "keep-files": True, "ffmpeg-args": ["-c:v", "copy", *EXACT], "repeat-last-frame": False,
+    "mkvmerge-output": True, "mkvmerge-metadata": False,
+    "mkvmerge-args": ["--deterministic", "1"]})
+animation("framerate", UGOIRA, mode="concat", extension="gif", framerate="10")
+animation("framerate-uniform", UGOIRA, mode="concat", extension="gif", framerate="uniform",
+          mtime=False)
+animation("archive", UGOIRA, mode="archive", extension="cbz", metadata="delays.json",
+          **{"keep-files": True})
+animation("no-metadata", FRAMES, mode="archive", metadata=False, mtime=False)
+animation("location", UGOIRA, extension="gif", **{"ffmpeg-location": "$DIR/nothing/ffmpeg"})
+animation("fails", UGOIRA, mode="concat", extension="gif", **{"ffmpeg-args": ["-frobnicate", "1"]})
+animation("fails-quiet", UGOIRA, mode="concat", extension="gif", **{
+    "ffmpeg-args": ["-frobnicate", "1"], "ffmpeg-output": False})
+case("ugoira-unknown", "--ugoira", "avi", UGOIRA)
 
 for name, data in CASES.items():
     runs = data["runs"] if "runs" in data else [data["args"]]

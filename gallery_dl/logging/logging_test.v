@@ -65,7 +65,8 @@ fn test_traceback() {
 		return true
 	}
 	log.traceback(value.new_error('ValueError', 'x'))
-	assert lines.strings() == ['[debug]\nValueError: x']
+	log.traceback(value.new_error('ValueError', ''))
+	assert lines.strings() == ['[debug]\nValueError: x', '[debug]\nValueError']
 	assert seen.len() == 0
 	log.info('')
 	assert seen.repr() == '[20]'

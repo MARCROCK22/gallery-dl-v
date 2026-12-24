@@ -46,7 +46,9 @@ jobs:
           build/generate . options supportedsites && git diff --exit-code
           build/generate . && python3 tools/compare/scripts.py build/upstream .
       - name: Compare the programs
-        run: python3 tools/compare/compare.py build/upstream ./gallery-dl
+        run: |
+          sudo apt-get update -q && sudo apt-get install -qy --no-install-recommends ffmpeg mkvtoolnix
+          python3 tools/compare/compare.py build/upstream ./gallery-dl
 
   # The files that the extractors are compared with are what upstream does.
   upstream:

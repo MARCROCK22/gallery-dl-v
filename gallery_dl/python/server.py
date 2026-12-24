@@ -6,10 +6,14 @@
 #
 #   {"r": result, "c": changes}           or {"e": exception, "c": changes}
 #   {"log": [logger, level, message, traceback]}    at any time
+#   {"call": number, "a": [argument, ...]}          a call of a function of gallery-dl's
+#
+# To a call it answers {"r": result} or {"e": exception}. Until then it can send more requests.
 #
 # Values are what JSON has, or a list of a type and what is in it: see Codec.
 
 import binascii
+import builtins
 import collections
 import datetime
 import importlib.abc
@@ -22,6 +26,7 @@ import queue
 import signal
 import sys
 import threading
+import types
 
 
 # --------------------------------------------------------------------
@@ -134,8 +139,8 @@ class ExceptionFinder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
     """Has gallery_dl.exception for modules that raise its exceptions, when
     there is no gallery-dl among the packages of this Python"""
 
-    def __init__(self, source):
-        self.source = source
+    def __init__(self, module):
+        self.module = module
 
     def find_spec(self, name, path, target=None):
         if name == "gallery_dl":
@@ -144,18 +149,17 @@ class ExceptionFinder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
             return importlib.machinery.ModuleSpec(name, self)
 
     def create_module(self, spec):
-        return None
+        return self.module if spec.name == "gallery_dl.exception" else None
 
     def exec_module(self, module):
-        if module.__name__ == "gallery_dl.exception":
-            exec(self.source, module.__dict__)
+        pass
 
 
 # --------------------------------------------------------------------
 # values
 
 class GalleryDLObject():
-    """An object that only gallery-dl can do something with"""
+    """An object of gallery-dl, which is of use here when it is a function"""
 
     def __init__(self, number, text):
         self.number = number
@@ -163,6 +167,9 @@ class GalleryDLObject():
 
     def __repr__(self):
         return self.text
+
+    def __call__(self, *args):
+        return SERVER.call(self.number, args)
 
 
 # the objects that gallery-dl knows by their number
@@ -325,11 +332,21 @@ def items_of(obj):
 
 
 def encode_exception(exc):
+    number = getattr(exc, "gallery_dl_error", None)
+    if number is not None:
+        return {"number": number}
     try:
         message = str(exc)
     except Exception:
         message = ""
-    res = {"name": exc.__class__.__name__, "message": message}
+    res = {
+        "name"     : exc.__class__.__name__,
+        "message"  : message,
+        "module"   : exc.__class__.__module__,
+        # without answer(), which is the first one
+        "traceback": logging.Formatter().formatException((
+            exc.__class__, exc, exc.__traceback__.tb_next)),
+    }
 
     if isinstance(exc, SystemExit):
         code = exc.code
@@ -347,6 +364,19 @@ def encode_exception(exc):
             res["gallery_dl"] = True
             break
     return res
+
+
+def decode_exception(e):
+    """An error of gallery-dl's, as an exception of the class with its name"""
+    cls = getattr(builtins, e["name"], None) or \
+        getattr(SERVER.exception, e["name"], RuntimeError)
+    # without __init__(), whose arguments are different ones
+    exc = cls.__new__(cls)
+    exc.args = (e["message"],)
+    if cls.__module__ == "gallery_dl.exception":
+        exc.message = e["message"]
+    exc.gallery_dl_error = e["number"]
+    return exc
 
 
 # --------------------------------------------------------------------
@@ -369,6 +399,20 @@ def import_file(path):
             del sys.path[0]
     else:
         return __import__(name.replace("-", "_"))
+
+
+def load_source(name, source):
+    """Make a module out of source code of gallery-dl's own"""
+    module = types.ModuleType(name)
+    module.exception = SERVER.exception
+    sys.modules[name] = module
+    exec(compile(source, f"<{name}>", "exec"), module.__dict__)
+    return module
+
+
+def release(obj):
+    """Forget the number of an object, which gallery-dl does not need anymore"""
+    OBJECTS[NUMBERS.pop(id(obj))] = None
 
 
 def init_jinja(opts):
@@ -421,7 +465,9 @@ FUNCTIONS = {
     "iter"    : iter,
     "key"     : lambda obj: KEYS.setdefault(obj, len(KEYS)),
     "len"     : len,
+    "load"    : load_source,
     "next"    : next,
+    "release" : release,
     "repr"    : repr,
     "str"     : str,
     "vars"    : lambda obj: dict(vars(obj)),
@@ -432,12 +478,17 @@ FUNCTIONS = {
 
 class Server(logging.Handler):
 
-    def __init__(self, requests, output):
+    def __init__(self, requests, output, exception):
         logging.Handler.__init__(self)
         self.requests = requests
         self.output = output
         self.output_lock = threading.Lock()
+        self.exception = exception
         self.queue = queue.Queue()
+        # the queues of the calls that wait for their results, and the one of run()
+        self.queues = [self.queue]
+        self.queues_lock = threading.Lock()
+        self.call_lock = threading.RLock()
         self.busy = False
 
     def send(self, reply):
@@ -460,7 +511,8 @@ class Server(logging.Handler):
 
     def read(self):
         for line in self.requests:
-            self.queue.put(line)
+            with self.queues_lock:
+                self.queues[-1].put(line)
         # gallery-dl has ended, and nobody waits for what is still running
         if self.busy:
             os._exit(1)
@@ -472,6 +524,31 @@ class Server(logging.Handler):
             self.busy = True
             self.send(self.answer(json.loads(line)))
             self.busy = False
+
+    def call(self, number, args):
+        """Call a function of gallery-dl's, from any thread"""
+        with self.call_lock:
+            lines = queue.Queue()
+            with self.queues_lock:
+                self.queues.append(lines)
+            try:
+                codec = Codec()
+                self.send({"call": number,
+                           "a": [codec.encode(x) for x in args]})
+                while True:
+                    reply = json.loads(lines.get())
+                    if "f" not in reply:
+                        break
+                    self.send(self.answer(reply))
+            finally:
+                with self.queues_lock:
+                    self.queues.pop()
+                    while not lines.empty():
+                        self.queues[-1].put(lines.get())
+
+        if "e" in reply:
+            raise decode_exception(reply["e"])
+        return Codec().decode(reply["r"])
 
     def answer(self, request):
         codec = Codec()
@@ -495,12 +572,15 @@ class Server(logging.Handler):
 
 
 def main(requests, output, exception_source):
-    server = Server(requests, output)
-    sys.meta_path.append(ExceptionFinder(exception_source))
+    global SERVER
+    exception = types.ModuleType("gallery_dl.exception")
+    exec(exception_source, exception.__dict__)
+    SERVER = Server(requests, output, exception)
+    sys.meta_path.append(ExceptionFinder(exception))
 
     # gallery-dl decides which messages are shown, and what Ctrl+C does
-    logging.root.addHandler(server)
+    logging.root.addHandler(SERVER)
     logging.root.setLevel(1)
     signal.signal(signal.SIGINT, lambda signum, frame: None)
 
-    server.run()
+    SERVER.run()

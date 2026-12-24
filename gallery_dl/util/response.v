@@ -220,6 +220,11 @@ pub fn lazy_prompt() Secret {
 	}
 }
 
+// is_lazy tells whether the user has to be asked for it.
+pub fn (s Secret) is_lazy() bool {
+	return s.lazy
+}
+
 // is_set tells whether there is a password, or will be.
 pub fn (s Secret) is_set() bool {
 	return s.lazy || s.password != ''

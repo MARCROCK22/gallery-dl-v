@@ -7,9 +7,9 @@ import gallery_dl.value { Value, new_error, v }
 // name for its type; class Codec in server.py lists them.
 struct Codec {
 mut:
+	server     &Server = unsafe { nil } // nil for dump()
 	containers []Value // lists, dicts and sets, which both sides number in the same order
 	numbers    map[voidptr]int
-	objects    []Value // what only this side can do something with: functions, ...
 }
 
 fn tagged(tag string, items ...Value) Value {
@@ -82,8 +82,10 @@ fn (mut c Codec) encode(x Value) Value {
 		.func, .iterator, .object {}
 	}
 
-	c.objects << x
-	return tagged('v', v(c.objects.len - 1), v(x.repr()))
+	if isnil(c.server) {
+		return tagged('v', v(i64(x.ref)))
+	}
+	return tagged('v', v(c.server.number_of(x)), v(x.repr()))
 }
 
 fn (mut c Codec) encode_all(items []Value) []Value {
@@ -165,8 +167,7 @@ fn (mut c Codec) decode(x Value) !Value {
 			})
 		}
 		'v' {
-			// one that an earlier call has left behind is gone
-			return c.objects[int(a[1].int())] or { value.none_ }
+			return c.server.object(int(a[1].int()))
 		}
 		else {
 			return new_error('ValueError', "unknown type '${tag}'")

@@ -35,6 +35,28 @@
    "responses": [
     {"url": "https://api.whyp.it/api/collections/2?token=abc", "json": {"collection": {"id": 2, "token": null}}},
     {"url": "https://api.whyp.it/api/collections/2/tracks", "json": {"tracks": []}}
+   ]},
+  {"url": "https://whyp.it/tracks/some-track-aB3_d/?token=t",
+   "responses": [
+    {"url": "https://api.whyp.it/api/tracks/some-track-aB3_d?token=t", "json": {"track": {"id": 6, "title": "Track 6", "created_at": "2025-11-24T16:59:50+00:00", "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa6.MP3?token=x", "user": {"id": 1, "username": "brad"}}}}
+   ]},
+  {"url": "https://whyp.it/tracks/7/some-track-aB3",
+   "responses": [
+    {"url": "https://api.whyp.it/api/tracks/7", "json": {"track": {"id": 7, "title": "Track 7", "created_at": "2025-11-24T16:59:50+00:00", "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa7.MP3?token=x", "user": {"id": 1, "username": "brad"}}}}
+   ]},
+  {"url": "https://whyp.it/users/12-brad",
+   "responses": [
+    {"url": "https://api.whyp.it/api/users/12-brad/tracks", "json": {"tracks": [{"id": 8, "title": "Track 8", "created_at": "2025-11-24T16:59:50+00:00", "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa8.MP3?token=x", "user": {"id": 1, "username": "brad"}}], "next_cursor": "c"}},
+    {"url": "https://api.whyp.it/api/users/12-brad/tracks?cursor=c", "json": {"tracks": []}}
+   ]},
+  {"url": "https://whyp.it/collections/some-collection-x9?token=abc",
+   "responses": [
+    {"url": "https://api.whyp.it/api/collections/some-collection-x9?token=abc", "json": {"collection": {"id": 33, "token": "t"}}},
+    {"url": "https://api.whyp.it/api/collections/33/tracks?token=t", "json": {"tracks": [{"id": 9, "title": "Track 9", "created_at": "2025-11-24T16:59:50+00:00", "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa9.MP3?token=x", "user": {"id": 1, "username": "brad"}}]}}
+   ]},
+  {"url": "https://whyp.it/collections/3",
+   "responses": [
+    {"url": "https://api.whyp.it/api/collections/3", "json": {"collection": {"token": "t"}}}
    ]}
  ]
 }

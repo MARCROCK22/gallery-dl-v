@@ -166,4 +166,109 @@
  "root": "https://whyp.it",
  "status": 0,
  "subcategory": "collection"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "whyp",
+ "class": "WhypAudioExtractor",
+ "directory": ["{category}", "{user[username]} ({user[id]})"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2025-11-24T16:59:50+00:00", "date": {"$date": "2025-11-24T16:59:50"}, "id": 6, "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa6.MP3?token=x", "original": false, "title": "Track 6", "user": {"id": 1, "username": "brad"}}],
+  ["url", "https://cdn.whyp.it/aa6.MP3?token=x", {"created_at": "2025-11-24T16:59:50+00:00", "date": {"$date": "2025-11-24T16:59:50"}, "extension": "mp3", "filename": "aa6", "id": 6, "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa6.MP3?token=x", "original": false, "title": "Track 6", "user": {"id": 1, "username": "brad"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "origin": "https://whyp.it", "referer": "https://whyp.it/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.whyp.it/api/tracks/some-track-aB3_d?token=t"}
+ ],
+ "root": "https://whyp.it",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "whyp",
+ "class": "WhypAudioExtractor",
+ "directory": ["{category}", "{user[username]} ({user[id]})"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2025-11-24T16:59:50+00:00", "date": {"$date": "2025-11-24T16:59:50"}, "id": 7, "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa7.MP3?token=x", "original": false, "title": "Track 7", "user": {"id": 1, "username": "brad"}}],
+  ["url", "https://cdn.whyp.it/aa7.MP3?token=x", {"created_at": "2025-11-24T16:59:50+00:00", "date": {"$date": "2025-11-24T16:59:50"}, "extension": "mp3", "filename": "aa7", "id": 7, "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa7.MP3?token=x", "original": false, "title": "Track 7", "user": {"id": 1, "username": "brad"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "origin": "https://whyp.it", "referer": "https://whyp.it/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.whyp.it/api/tracks/7"}
+ ],
+ "root": "https://whyp.it",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "whyp",
+ "class": "WhypUserExtractor",
+ "directory": ["{category}", "{user[username]} ({user[id]})"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2025-11-24T16:59:50+00:00", "date": {"$date": "2025-11-24T16:59:50"}, "id": 8, "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa8.MP3?token=x", "original": false, "title": "Track 8", "user": {"id": 1, "username": "brad"}}],
+  ["url", "https://cdn.whyp.it/aa8.MP3?token=x", {"created_at": "2025-11-24T16:59:50+00:00", "date": {"$date": "2025-11-24T16:59:50"}, "extension": "mp3", "filename": "aa8", "id": 8, "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa8.MP3?token=x", "original": false, "title": "Track 8", "user": {"id": 1, "username": "brad"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "origin": "https://whyp.it", "referer": "https://whyp.it/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.whyp.it/api/users/12-brad/tracks"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.whyp.it/api/users/12-brad/tracks?cursor=c"}
+ ],
+ "root": "https://whyp.it",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "whyp",
+ "class": "WhypCollectionExtractor",
+ "directory": ["{category}", "{user[username]} ({user[id]})"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {"collection": {"id": 33, "token": "t"}},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2025-11-24T16:59:50+00:00", "date": {"$date": "2025-11-24T16:59:50"}, "id": 9, "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa9.MP3?token=x", "original": false, "title": "Track 9", "user": {"id": 1, "username": "brad"}}],
+  ["url", "https://cdn.whyp.it/aa9.MP3?token=x", {"created_at": "2025-11-24T16:59:50+00:00", "date": {"$date": "2025-11-24T16:59:50"}, "extension": "mp3", "filename": "aa9", "id": 9, "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa9.MP3?token=x", "original": false, "title": "Track 9", "user": {"id": 1, "username": "brad"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "origin": "https://whyp.it", "referer": "https://whyp.it/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.whyp.it/api/collections/some-collection-x9?token=abc"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.whyp.it/api/collections/33/tracks?token=t"}
+ ],
+ "root": "https://whyp.it",
+ "status": 0,
+ "subcategory": "collection"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "whyp",
+ "class": "WhypCollectionExtractor",
+ "directory": ["{category}", "{user[username]} ({user[id]})"],
+ "error": ["KeyError", "'id'"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {"collection": {"token": "t"}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "origin": "https://whyp.it", "referer": "https://whyp.it/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.whyp.it/api/collections/3"}
+ ],
+ "root": "https://whyp.it",
+ "status": 0,
+ "subcategory": "collection"
 }]

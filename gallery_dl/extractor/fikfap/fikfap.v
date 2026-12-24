@@ -118,14 +118,9 @@ fn (mut x Fikfap) request_api(url string, params Value) !Value {
 	return x.request_json(url,
 		params:  params
 		headers: {
-			'Referer':                 x.root + '/'
 			'Authorization-Anonymous': '2527cc30-c3c5-41be-b8bb-104b6ea7a206'
 			'IsLoggedIn':              'false'
 			'IsPWA':                   'false'
-			'Origin':                  x.root
-			'Sec-Fetch-Dest':          'empty'
-			'Sec-Fetch-Mode':          'cors'
-			'Sec-Fetch-Site':          'same-site'
 		}
 	)!
 }

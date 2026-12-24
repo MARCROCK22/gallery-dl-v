@@ -74,13 +74,13 @@ mut:
 
 fn (mut x Whyp) init() ! {
 	x.headers_api = {
-		'Accept':         'application/json'
-		'Origin':         x.root
-		'Referer':        x.root + '/'
-		'Sec-Fetch-Dest': 'empty'
-		'Sec-Fetch-Mode': 'cors'
-		'Sec-Fetch-Site': 'same-site'
+		'Accept': 'application/json'
 	}
+}
+
+// id is the 'NAME-ID' or the number in a URL.
+fn (x &Whyp) id() string {
+	return if x.has_group(0) { x.group(0) } else { x.group(1) }
 }
 
 // track_items is WhypExtractor.items().
@@ -113,9 +113,8 @@ fn (mut x WhypAudio) items() ! {
 }
 
 fn (mut x WhypAudio) tracks(emit Emit) ! {
-	tid, qs := x.group(0), x.group(1)
-	url := '${root_api}/api/tracks/${tid}'
-	params := text.parse_query(qs)
+	url := '${root_api}/api/tracks/${x.id()}'
+	params := text.parse_query(x.group(2))
 	data := x.request_json(url, params: params, headers: x.headers_api)!
 	emit(data.at('track')!)!
 }
@@ -129,10 +128,8 @@ fn (mut x WhypUser) items() ! {
 }
 
 fn (mut x WhypUser) tracks(emit Emit) ! {
-	uid, qs := x.group(0), x.group(1)
-
-	url := '${root_api}/api/users/${uid}/tracks'
-	params := text.parse_query(qs)
+	url := '${root_api}/api/users/${x.id()}/tracks'
+	params := text.parse_query(x.group(2))
 
 	for {
 		data := x.request_json(url, params: params, headers: x.headers_api)!
@@ -158,15 +155,13 @@ fn (mut x WhypCollection) items() ! {
 }
 
 fn (mut x WhypCollection) tracks(emit Emit) ! {
-	cid, qs := x.group(0), x.group(1)
-
-	mut url := '${root_api}/api/collections/${cid}'
-	mut params := text.parse_query(qs)
+	mut url := '${root_api}/api/collections/${x.id()}'
+	mut params := text.parse_query(x.group(2))
 	mut data := x.request_json(url, params: params, headers: x.headers_api)!
 	collection := data.at('collection')!
 	x.kwdict.set('collection', collection)
 
-	url = '${root_api}/api/collections/${cid}/tracks'
+	url = '${root_api}/api/collections/${collection.at('id')!}/tracks'
 	params = value.dict({
 		'token': collection.at('token')!
 	})

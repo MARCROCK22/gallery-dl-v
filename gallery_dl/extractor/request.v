@@ -8,6 +8,7 @@ import gallery_dl.http
 import gallery_dl.re
 import gallery_dl.util
 import gallery_dl.value { Value, new_dict, v }
+import gallery_dl.xml
 
 // Fatal tells which statuses are an error.
 pub enum Fatal {
@@ -258,6 +259,20 @@ pub fn (mut x Extractor) request_json(url string, a RequestArgs) !Value {
 	return util.json_loads(response.text()) or {
 		x.invalid_data(mut response, a, err)!
 		return new_dict()
+	}
+}
+
+// request_xml is the root element of the XML document of a response. With `fatal: .no`, it is an
+// element without anything in it after an error.
+pub fn (mut x Extractor) request_xml(url string, a RequestArgs) !&xml.Element {
+	mut response := x.request(url, a)!
+	mut document := response.text()
+	if !a.xmlns {
+		document = document.replace(' xmlns=', ' ns=')
+	}
+	return xml.fromstring(document) or {
+		x.invalid_data(mut response, a, err)!
+		return &xml.Element{}
 	}
 }
 

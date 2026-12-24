@@ -1,0 +1,104 @@
+[{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "desktopography",
+ "class": "DesktopographySiteExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://desktopography.net/exhibition-2020/", {"_extractor": "DesktopographyExhibitionExtractor"}],
+  ["queue", "https://desktopography.net/exhibition-2019/", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desktopography.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desktopography.net/"}
+ ],
+ "root": "https://desktopography.net",
+ "status": 0,
+ "subcategory": "site"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "desktopography",
+ "class": "DesktopographyExhibitionExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://desktopography.net/portfolios/one/", {"_extractor": "DesktopographyEntryExtractor", "year": "2020"}],
+  ["queue", "https://desktopography.net/portfolios/two-2/", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desktopography.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desktopography.net/exhibition-2020/"}
+ ],
+ "root": "https://desktopography.net",
+ "status": 0,
+ "subcategory": "exhibition"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "desktopography",
+ "class": "DesktopographyEntryExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"entry": "one-1"}],
+  ["url", "https://desktopography.net/wp-content/uploads/a_1920x1080.jpg", {"entry": "one-1", "extension": "jpg", "filename": "one_1920x1080"}],
+  ["url", "https://desktopography.net/wp-content/uploads/a_2560x1440.jpg", {"entry": "one-1", "extension": "", "filename": "one two"}],
+  ["url", "https://desktopography.net/share", {"entry": "one-1", "extension": "", "filename": ""}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desktopography.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desktopography.net/portfolios/one-1"}
+ ],
+ "root": "https://desktopography.net",
+ "status": 0,
+ "subcategory": "entry"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "desktopography",
+ "class": "DesktopographyEntryExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"entry": "none"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desktopography.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desktopography.net/portfolios/none"}
+ ],
+ "root": "https://desktopography.net",
+ "status": 0,
+ "subcategory": "entry"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "desktopography",
+ "class": "DesktopographyEntryExtractor",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://desktopography.net/portfolios/404'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desktopography.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desktopography.net/portfolios/404"}
+ ],
+ "root": "https://desktopography.net",
+ "status": 4,
+ "subcategory": "entry"
+}]

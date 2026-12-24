@@ -58,6 +58,9 @@ local that is always a string is a `string`, a list of URLs is a `[]string`.
 | `isinstance(x, str)` | `x.is_str()` |
 | `s[2:-1]` | `s[2..s.len - 1]` for ASCII, `value.slice(s, 2, -1)` in characters |
 | `s.partition(x)`, `s.rpartition(x)` | `text.partition(s, x)`, `text.rpartition(s, x)` |
+| `if m := text.re(r"...").search(s):` | `if m := text.re(r'...').search(s) {`; `match` is `match_` |
+| `m[0]`, `m[1]`, `m["id"]`, `m[1] is None` | `m.group(0)`, `m.group(1)`, `m.name('id')`, `!m.has(1)` |
+| `r.findall(s)`, `r.sub(repl, s)`, `r.sub(func, s)` | `r.findall(s)`, or `r.findall_groups(s)` for several groups, `r.sub(repl, s)`, `r.sub_fn(func, s)` |
 | `raise exception.NotFoundError("user")` | `return exception.not_found('user')` |
 | `try: ... except KeyError:` | `... or { }`, for the one call that can fail |
 | `yield x` | `emit(x)!` |

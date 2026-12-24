@@ -46,6 +46,7 @@ def freeze():
     random.randint = lambda a, b: a
     random.randrange = lambda a, b=None, step=1: 0 if b is None else a
     random.choice = lambda items: items[0]
+    random.choices = lambda items, weights=None, *, cum_weights=None, k=1: [items[0]] * k
     random.getrandbits = lambda n: 0
 
     # a job gives its extractors loggers with this method

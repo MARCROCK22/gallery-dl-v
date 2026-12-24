@@ -58,14 +58,15 @@ fn test_require_auth() ! {
 	}
 
 	x.cookies.set('__Secure-civitai-token', 'x')
-	x.cookies.set('other', 'x', '.civitai.com')
+	x.cookies.set('__Secure-civitai-token', 'x', '.civitai.com')
+	x.cookies.set('other', 'x', '.civitai.red')
 	if _ := auth_of(mut x) {
 		assert false
 	} else {
 		assert value.error_name(err) == 'AttributeError'
 	}
 
-	x.cookies.set('__Secure-civitai-token', 'x', '.civitai.com')
+	x.cookies.set('__Secure-civitai-token', 'x', '.civitai.red')
 	x.require_auth()!
 }
 

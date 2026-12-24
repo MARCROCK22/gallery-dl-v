@@ -72,8 +72,8 @@ All of these are about data that sites do not send, or options with a value of t
 
 - A file URL that is `None` in gallery-dl is an empty URL or the text `None` here. Neither can be downloaded.
 - An option with a value of another type than it can have, such as a list for a number, is sometimes ignored
-  where gallery-dl ends with a `TypeError`. An invalid `max-posts` of `pixiv` and `kemono` is reported before
-  the first request.
+  where gallery-dl ends with a `TypeError`. An invalid `max-posts` of `pixiv`, `kemono` and `pawchive` is
+  reported before the first request.
 - **cien:** articles with a gallery work with the default order of the files; gallery-dl fails with a `TypeError`
   there, and only downloads galleries with `"order-files": "article"`.
 - **deviantart:** the types of files are those that Python 3.10 knows. Replies to several comments are

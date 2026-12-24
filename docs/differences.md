@@ -47,6 +47,12 @@ has no equivalent. Everything else is meant to be the same; where it is not, tha
 - With `http-metadata`, an invalid `Last-Modified` header is ignored; gallery-dl ends with a `TypeError`.
 - The extensions for MIME types are those of Python 3.10.
 
+## Postprocessors and actions
+
+- `hash` knows the names of OpenSSL's algorithms, but not their numbers (OIDs).
+- The action `raise NAME` with something of Python that is no exception (`raise print`) is a `TypeError`.
+  gallery-dl calls it first.
+
 ## Extractors
 
 All of these are about data that sites do not send, or options with a value of the wrong type:

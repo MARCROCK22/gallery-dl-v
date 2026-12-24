@@ -116,7 +116,12 @@ pub fn (mut x Extractor) cookies_update(pairs Value, domain ...string) {
 
 fn (mut x Extractor) cookies_update_dict(pairs Value, domain string) {
 	for name, val in pairs.items() {
-		x.cookies.set(name, val.str(), domain)
+		if val.is_none() {
+			// as in requests
+			x.cookies.delete(name, domain)
+		} else {
+			x.cookies.set(name, val.str(), domain)
+		}
 	}
 }
 

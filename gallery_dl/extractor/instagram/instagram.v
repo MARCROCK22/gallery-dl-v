@@ -9,7 +9,6 @@
 module instagram
 
 import math.big
-import gallery_dl.aes
 import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor { Class, RequestArgs, Site }
@@ -41,7 +40,9 @@ pub const classes = [
 		subcategory: 'share'
 		pattern:     base_pattern + '/share/(?:(?:p|tv|reels?())/)?[^/?#]+'
 		example:     'https://www.instagram.com/share/abcdefg/'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &InstagramShare{}
+		}
 	},
 	Class{
 		...site
@@ -82,7 +83,9 @@ pub const classes = [
 		subcategory: 'photos'
 		pattern:     base_pattern + '/(?!(?:p|tv|reel|explore|stories)/)([^/?#]+)/photos'
 		example:     'https://www.instagram.com/USER/photos/'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &InstagramPhotos{}
+		}
 	},
 	Class{
 		...site
@@ -110,7 +113,9 @@ pub const classes = [
 		subcategory: 'reposts'
 		pattern:     base_pattern + '/(?!(?:p|tv|reel|explore|stories)/)([^/?#]+)/reposts'
 		example:     'https://www.instagram.com/USER/reposts/'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &InstagramReposts{}
+		}
 	},
 	Class{
 		...site
@@ -158,7 +163,9 @@ pub const classes = [
 		subcategory: 'highlights-covers'
 		pattern:     base_pattern + '/(?!(?:p|tv|reel|explore|stories)/)([^/?#]+)/(?:highlights/)?covers'
 		example:     'https://www.instagram.com/USER/highlights/covers/'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &InstagramHighlightsCovers{}
+		}
 	},
 	Class{
 		...site
@@ -223,7 +230,17 @@ pub const classes = [
 	},
 ]
 
-const api_root = 'https://www.instagram.com/api'
+const queries = {
+	'PolarisProfilePostsTabContentQuery_connection':  '28544666141895803'
+	'PolarisProfileReelsTabContentQuery_connection':  '29285972954340351'
+	'PolarisProfileTaggedTabContentQuery_connection': '28474042942277898'
+	'PolarisProfileRepostsTabContentRefetchQuery':    '39686700687609779'
+	'PolarisProfileStoryHighlightsTrayContentQuery':  '26970053832668570'
+	'PolarisPostActionLoadPostQueryShortcodeQuery':   '29484480264496033'
+	'PolarisStoriesV3ReelPageGalleryQuery':           '29306733562261201'
+	'PolarisStoriesV3TrayContainerQuery':             '38657722893875056'
+	'PolarisProfilePageContentQuery':                 '28717443601247930'
+}
 
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 
@@ -268,17 +285,20 @@ fn islice(posts Posts, stop Value) !Posts {
 struct Instagram {
 	extractor.Extractor
 mut:
-	api           Api    = &InstagramRestAPI{}
-	www_claim     string = '0'
-	csrf_token    string
-	logged_in     bool = true
-	cursor        Value
-	cursor_update bool = true // false when the option 'cursor' turns _update_cursor() off
-	user          Value
-	static_video  bool
-	warn_video    bool
-	warn_image    int
-	videos_dash   bool
+	api              &InstagramAPI = unsafe { nil }
+	www_claim        string        = '0'
+	csrf_token       string
+	logged_in        bool = true
+	cursor           Value
+	cursor_update    bool = true // false when the option 'cursor' turns _update_cursor() off
+	user             Value
+	highlight_covers bool
+	static_video     bool
+	warn_video       bool
+	warn_image       int
+	videos_dash      bool
+	audio            bool
+	previews_audio   bool
 }
 
 // InstagramSite is a site whose items() is items().
@@ -303,12 +323,16 @@ fn (mut x Instagram) init() ! {
 
 	x.cookies.set('csrftoken', x.csrf_token, x.cookies_domain)
 
-	if x.config('api') == v('graphql') {
-		x.api = new_graphql_api(mut x)
-	} else {
-		x.api = new_rest_api(mut x)
+	wd := x.config('wd', v(false))
+	if !wd.truthy() {
+		x.cookies.delete('wd', x.cookies_domain)
+	} else if wd.is_str() {
+		x.cookies.set('wd', wd.s, x.cookies_domain)
 	}
 
+	x.api = new_api(mut x)
+
+	x.highlight_covers = x.config('covers').truthy()
 	x.static_video = x.config('static-videos', v(true)).truthy()
 	x.warn_video = x.config('warn-videos', v(true)).truthy()
 	warn_image := x.config('warn-images', v(true))
@@ -331,16 +355,22 @@ fn items(mut s InstagramSite) ! {
 	videos := x.config('videos', v(true))
 	x.videos_dash = videos.truthy() && videos != v('merged')
 
+	audio := x.config('audio', v(false))
+	x.audio = audio.truthy()
+	audio_dash := x.audio && audio != v('merged')
+
 	mut previews := x.config('previews', v(false))
-	if previews.is_str() {
+	if !previews.truthy() {
+		previews = new_list()
+	} else if previews.is_str() {
 		previews = v(previews.s.split(','))
-	} else if previews.truthy() && !previews.is_list() {
+	} else if !previews.is_list() {
 		previews = v(['video', 'audio'])
 	}
 	previews_video := previews.contains('video')
-	previews_audio := previews.contains('audio')
+	x.previews_audio = previews.contains('audio')
 
-	audio := x.config('audio', v(false)).truthy()
+	pinned := x.config('pinned', v(true)).truthy()
 	max_posts := x.config('max-posts')
 	order := x.config('order-files')
 	reverse := order.truthy() && order.idx(0)! in [v('r'), v('d')]
@@ -353,11 +383,12 @@ fn items(mut s InstagramSite) ! {
 		posts = islice(posts, max_posts)!
 	}
 
-	posts(fn [mut s, mut x, data, videos, previews_video, previews_audio, audio, reverse, videos_headers] (item Value) ! {
-		post := if item.has('__typename') {
-			x.parse_post_graphql(item)!
-		} else {
-			x.parse_post_rest(item, s.extract_pinned(item))!
+	posts(fn [mut s, mut x, data, videos, previews_video, audio_dash, pinned, reverse, videos_headers] (item Value) ! {
+		post := x.parse_post(item, s.extract_pinned(item))!
+
+		if !pinned && post.get('pinned').truthy() {
+			x.log.debug('${post.get('post_id')}: Skipping pinned post')
+			return
 		}
 
 		if x.user.truthy() {
@@ -378,15 +409,20 @@ fn items(mut s InstagramSite) ! {
 
 			mut url := file.get('audio_url')
 			if url.truthy() {
-				if audio {
+				if x.audio {
 					file.set('_http_headers', videos_headers)
 					text.nameext_from_url(url.str(), file)
+					if audio_dash && file.has('_ytdl_manifest_data') {
+						file.set('_fallback', v([url]))
+						file.set('_ytdl_manifest', 'dash')
+						url = v('ytdl:${post.at('post_url')!}${file.at('num')!}.m4a')
+					}
 					x.yield_url(url.str(), file)!
 				}
-				if !previews_audio {
+				if !x.previews_audio || !file.get('display_url').truthy() {
 					continue
 				}
-				file.set('media_id', file.at('media_id')!.to_str()! + 'p')
+				file.set('media_id', '${file.at('media_id')!}p')
 			} else {
 				url = file.get('video_url')
 				if url.truthy() {
@@ -403,7 +439,7 @@ fn items(mut s InstagramSite) ! {
 					if !previews_video {
 						continue
 					}
-					file.set('media_id', file.at('media_id')!.to_str()! + 'p')
+					file.set('media_id', '${file.at('media_id')!}p')
 				}
 			}
 
@@ -423,6 +459,22 @@ fn (mut x Instagram) metadata() !Value {
 
 fn (mut x Instagram) posts() !Posts {
 	return list_posts(new_list())
+}
+
+// posts_expand gets the posts that have not all of their data in a list.
+fn (mut x Instagram) posts_expand(posts Posts) Posts {
+	return fn [mut x, posts] (emit Emit) ! {
+		all := x.config('metadata').truthy()
+		posts(fn [mut x, emit, all] (post Value) ! {
+			if !all && post.get('product_type') == v('feed') {
+				emit(post)!
+				return
+			}
+			for media in x.api.media(post.at('code')!.str())!.iter()! {
+				emit(media)!
+			}
+		})!
+	}
 }
 
 fn (mut x Instagram) finalize(status int) ! {
@@ -455,7 +507,8 @@ fn (mut x Instagram) checked_request(url string, a RequestArgs) !&http.Response 
 		x.www_claim = www_claim
 	}
 
-	if csrf_token := response.cookies.get('csrftoken') {
+	csrf_token := response.cookies.get_or('csrftoken', '')
+	if csrf_token != '' {
 		x.csrf_token = csrf_token
 	}
 
@@ -486,39 +539,68 @@ fn (mut x Instagram) login_impl() Value {
 	return new_dict()
 }
 
-// parse_post_rest makes the metadata of a post. `pinned` is what extract_pinned() finds in it.
-fn (mut x Instagram) parse_post_rest(post Value, pinned Value) !Value {
+// expires_after is `timestamp + 86400`.
+fn expires_after(timestamp Value) !Value {
+	if timestamp.is_int() {
+		return v(timestamp.int() + 86400)
+	} else if timestamp.is_float() {
+		return v(timestamp.f64() + 86400)
+	} else if timestamp.is_str() {
+		return value.new_error('TypeError', 'can only concatenate str (not "int") to str')
+	}
+	return value.new_error('TypeError', "unsupported operand type(s) for +: '${timestamp.type_name()}' and 'int'")
+}
+
+// parse_post makes the metadata of a post. `pinned` is what extract_pinned() finds in it.
+fn (mut x Instagram) parse_post(post Value, pinned Value) !Value {
 	mut data := new_dict()
 	mut items := new_list()
+	mut owner := post.get('user').or_(new_dict())
 	if post.has('items') { // story or highlight
 		items = post.at('items')!
-		reel_id := post.at('id')!.str().all_after_last(':')
-		expires := post.get('expiring_at')
-		post_url := if expires.truthy() {
-			'${x.root}/stories/${post.at('user', 'username')!}/'
-		} else {
-			'${x.root}/stories/highlights/${reel_id}/'
+		owner = owner.or_(x.user).or_(new_dict())
+		prefix, _, reel_id := text.rpartition(post.at('id')!.str(), ':')
+		mut post_url := '${x.root}/stories/highlights/${reel_id}/'
+		mut expires := value.none_
+		mut reel_type := 'highlight'
+		if prefix == '' && post.get('reel_type') != v('highlight_reel') {
+			post_url = '${x.root}/stories/${owner.get('username')}/'
+			expires = expires_after(post.at('seen')!)!
+			reel_type = 'story'
 		}
 		data = dict({
-			'user':           post.get('user')
+			'user':           owner
 			'expires':        v(dt.parse_ts(expires))
 			'post_id':        v(reel_id)
 			'post_shortcode': v(shortcode_from_id(v(reel_id))!)
 			'post_url':       v(post_url)
-			'type':           v(if expires.truthy() { 'story' } else { 'highlight' })
+			'type':           v(reel_type)
 		})
-		if post.has('title') {
-			data.set('highlight_title', post.at('title')!)
+		title := post.get('title')
+		if title.truthy() {
+			data.set('highlight_title', title)
 		}
-		if expires.truthy() && !post.get('seen').truthy() {
-			if !expires.is_number() {
-				return value.new_error('TypeError', "unsupported operand type(s) for -: '${expires.type_name()}' and 'int'")
+		if !post.get('seen').truthy() {
+			post.set('seen', post.get('latest_reel_media'))
+		}
+		cover := post.get('cover_media')
+		if x.highlight_covers && cover.truthy() {
+			mut img := cover.get('full_image_version').or_(cover.get('cropped_image_version'))
+			if img.truthy() {
+				img = img.copy()
+				img.setdefault('width', 0)
+				img.setdefault('height', 0)
+				// With 'split', or the URL of a single story, gallery-dl has a tuple here and fails.
+				items.insert(0, dict({
+					'pk':              v(reel_id + '_cover')
+					'code':            v(shortcode_from_id(v(reel_id))!)
+					'type':            v('cover')
+					'taken_at':        post.at('seen')!
+					'image_versions2': dict({
+						'candidates': v([img])
+					})
+				}))
 			}
-			post.set('seen', if expires.is_float() {
-				v(expires.f64() - 86400)
-			} else {
-				v(expires.int() - 86400)
-			})
 		}
 	} else { // regular image/video post
 		data = dict({
@@ -536,17 +618,25 @@ fn (mut x Instagram) parse_post_rest(post Value, pinned Value) !Value {
 
 		location := post.get('location')
 		if location.truthy() {
-			slug := text.lower(location.at('short_name')!.as_str('replace')!.replace(' ', '-'))
-			data.set('location_id', location.at('pk')!)
+			location_id := location.get('pk').or_(location.get('id'))
+			name := location.get('name').or_(v(''))
+			short_name := location.get('short_name').or_(name).as_str('replace')!
+			slug := text.lower(short_name.replace(' ', '-'))
+			data.set('location_id', location_id)
+			data.set('location_name', name)
 			data.set('location_slug', slug)
-			data.set('location_url', '${x.root}/explore/locations/${location.at('pk')!}/${slug}/')
+			data.set('location_url', '${x.root}/explore/locations/${location_id}/${slug}/')
 		}
 
 		coauthors := post.get('coauthor_producers')
 		if coauthors.truthy() {
 			mut users := []Value{}
 			for user in coauthors.iter()! {
-				users << tagged_user(user.at('pk')!, user)!
+				users << dict({
+					'id':        user.get('pk').or_(user.get('id'))
+					'username':  user.get('username')
+					'full_name': user.get('full_name')
+				})
 			}
 			data.set('coauthors', users)
 		}
@@ -560,8 +650,7 @@ fn (mut x Instagram) parse_post_rest(post Value, pinned Value) !Value {
 		}
 	}
 
-	owner := post.at('user')!
-	data.set('owner_id', owner.at('pk')!)
+	data.set('owner_id', owner.get('id').or_(owner.get('pk')))
 	data.set('username', owner.get('username'))
 	data.set('fullname', owner.get('full_name'))
 	date := v(dt.parse_ts(post.get('taken_at').or_(post.get('created_at')).or_(post.get('seen'))))
@@ -578,10 +667,12 @@ fn (mut x Instagram) parse_post_rest(post Value, pinned Value) !Value {
 			continue
 		}
 
-		if !x.static_video {
-			type_orig := item.get('original_media_type')
-			if type_orig == v(1) && type_orig != item.get('media_type')
-				&& item.pop('video_versions').truthy() {
+		mut manifest := item.get('video_dash_manifest')
+		if !x.static_video && manifest.truthy() {
+			framerate := text.extr(manifest.str(), 'frameRate="', '"')
+			numerator, _, denominator := text.partition(framerate, '/')
+			if framerate != '' && numerator == denominator {
+				item.delete('video_versions')
 				item.set('original_width', image.at('width')!)
 				item.set('original_height', image.at('height')!)
 			}
@@ -591,20 +682,17 @@ fn (mut x Instagram) parse_post_rest(post Value, pinned Value) !Value {
 		height_orig := item.get_or('original_height', 0)
 
 		mut video := value.none_
-		mut manifest := value.none_
 		mut width := value.none_
 		mut height := value.none_
 		video_versions := item.get('video_versions')
 		if video_versions.truthy() {
-			video = best_version(video_versions)!
-
-			manifest = item.get('video_dash_manifest')
+			video = video_versions.idx(-1)!
 			if manifest.truthy() && x.videos_dash {
 				width = width_orig
 				height = height_orig
 			} else {
-				width = video.at('width')!
-				height = video.at('height')!
+				width = video.get('width').or_(width_orig)
+				height = video.get('height').or_(height_orig)
 			}
 
 			if x.warn_video {
@@ -617,6 +705,7 @@ fn (mut x Instagram) parse_post_rest(post Value, pinned Value) !Value {
 				}
 			}
 		} else {
+			manifest = value.none_
 			width = image.at('width')!
 			height = image.at('height')!
 
@@ -643,6 +732,9 @@ fn (mut x Instagram) parse_post_rest(post Value, pinned Value) !Value {
 			'width_original':  width_orig
 			'height':          height
 			'height_original': height_orig
+			'likes':           item.get('like_count')
+			'comments':        item.get('comment_count')
+			'shares':          item.get('reshare_count').or_(item.get('media_repost_count'))
 		})
 
 		if !manifest.is_none() {
@@ -654,11 +746,19 @@ fn (mut x Instagram) parse_post_rest(post Value, pinned Value) !Value {
 		if item.has('reshared_story_media_author') {
 			media.set('author', item.at('reshared_story_media_author')!)
 		}
+		if item.has('play_count') {
+			media.set('views', item.at('play_count')!)
+		}
+		if item.has('video_duration') {
+			media.set('duration', item.at('video_duration')!)
+		}
 		if item.has('expiring_at') {
 			media.set('expires', dt.parse_ts(item.at('expiring_at')!))
 		}
 		if item.has('subscription_media_visibility') {
 			media.set('subscription', item.at('subscription_media_visibility')!)
+		} else if item.get('audience') == v('fan_club') {
+			media.set('subscription', true)
 		}
 		if item.has('audience') {
 			media.set('audience', item.at('audience')!)
@@ -670,7 +770,14 @@ fn (mut x Instagram) parse_post_rest(post Value, pinned Value) !Value {
 		stickers := item.get('story_music_stickers')
 		if stickers.truthy() {
 			if info := stickers.idx(0) {
-				add_audio(files, num, item, media, info) or { x.log.traceback(err) }
+				audio := x.extract_audio(item, media, info) or {
+					x.log.traceback(err)
+					value.none_
+				}
+				if audio.truthy() {
+					audio.set('num', num)
+					files.push(audio)
+				}
 			} else {
 				x.log.traceback(err)
 			}
@@ -679,126 +786,31 @@ fn (mut x Instagram) parse_post_rest(post Value, pinned Value) !Value {
 
 	metadata := post.get('music_metadata')
 	if metadata.truthy() {
-		add_audio(files, num, post, data, metadata.get('music_info')) or { x.log.traceback(err) }
+		num = x.add_audio(files, num, post, data, metadata.get('music_info')) or {
+			x.log.traceback(err)
+			num
+		}
+	}
+
+	clips := post.get('clips_metadata')
+	if clips.truthy() {
+		num = x.add_audio(files, num, post, data, clips) or {
+			x.log.traceback(err)
+			num
+		}
 	}
 
 	if post.has('subscription_media_visibility') {
 		data.set('subscription', post.at('subscription_media_visibility')!)
 	}
 	if !data.has('type') {
-		if files.len() == 1 && files.idx(0)!.at('video_url')!.truthy() {
+		if items.len() == 1 && files.len() > 0 && files.idx(0)!.get('video_url').truthy() {
 			data.set('type', 'reel')
 			data.set('post_url', '${x.root}/reel/${post.at('code')!}/')
 		} else {
 			data.set('type', 'post')
 			data.set('post_url', '${x.root}/p/${post.at('code')!}/')
 		}
-	}
-
-	return data
-}
-
-fn (mut x Instagram) parse_post_graphql(item Value) !Value {
-	typename := item.at('__typename')!
-
-	mut post := item
-	if x.logged_in {
-		if post.get('is_video').truthy() && !post.has('video_url') {
-			post = x.api.media_item(post.at('id')!)!
-		} else if typename == v('GraphSidecar') && !post.has('edge_sidecar_to_children') {
-			post = x.api.media_item(post.at('id')!)!
-		}
-	}
-
-	pinned := post.get_or('pinned_for_users', value.tuple([]))
-	if pinned.truthy() {
-		for index, user in pinned.iter()! {
-			pinned.set_idx(index, user.at('id')!.to_int()!)!
-		}
-	}
-
-	owner := post.at('owner')!
-	mut captions := []string{}
-	for edge in post.at('edge_media_to_caption', 'edges')!.iter()! {
-		captions << edge.at('node', 'text')!.to_str()!
-	}
-	date := v(dt.parse_ts(post.at('taken_at_timestamp')!))
-	data := dict({
-		'typename':       typename
-		'likes':          post.at('edge_media_preview_like', 'count')!
-		'liked':          post.get_or('viewer_has_liked', false)
-		'pinned':         pinned
-		'owner_id':       owner.at('id')!
-		'username':       owner.get('username')
-		'fullname':       owner.get('full_name')
-		'post_id':        post.at('id')!
-		'post_shortcode': post.at('shortcode')!
-		'post_url':       v('${x.root}/p/${post.at('shortcode')!}/')
-		'post_date':      date
-		'description':    v(text.parse_unicode_escapes(captions.join('\n')))
-		'date':           date
-	})
-
-	set_tags(data)!
-
-	location := post.get('location')
-	if location.truthy() {
-		data.set('location_id', location.at('id')!)
-		data.set('location_slug', location.at('slug')!)
-		data.set('location_url', '${x.root}/explore/locations/${location.at('id')!}/${location.at('slug')!}/')
-	}
-
-	coauthors := post.get('coauthor_producers')
-	if coauthors.truthy() {
-		mut users := []Value{}
-		for user in coauthors.iter()! {
-			users << dict({
-				'id':       user.at('id')!
-				'username': user.at('username')!
-			})
-		}
-		data.set('coauthors', users)
-	}
-
-	files := new_list()
-	data.set('_files', files)
-	if post.has('edge_sidecar_to_children') {
-		for num, edge in post.at('edge_sidecar_to_children', 'edges')!.iter()! {
-			node := edge.at('node')!
-			dimensions := node.at('dimensions')!
-			shortcode := node.get('shortcode')
-			media := dict({
-				'num':               v(num + 1)
-				'media_id':          node.at('id')!
-				'date':              date
-				'shortcode':         if shortcode.truthy() {
-					shortcode
-				} else {
-					v(shortcode_from_id(node.at('id')!)!)
-				}
-				'display_url':       node.at('display_url')!
-				'video_url':         node.get('video_url')
-				'width':             dimensions.at('width')!
-				'height':            dimensions.at('height')!
-				'sidecar_media_id':  post.at('id')!
-				'sidecar_shortcode': post.at('shortcode')!
-			})
-			extract_tagged_users(node, media)!
-			files.push(media)
-		}
-	} else {
-		dimensions := post.at('dimensions')!
-		media := dict({
-			'media_id':    post.at('id')!
-			'date':        date
-			'shortcode':   post.at('shortcode')!
-			'display_url': post.at('display_url')!
-			'video_url':   post.get('video_url')
-			'width':       dimensions.at('width')!
-			'height':      dimensions.at('height')!
-		})
-		extract_tagged_users(post, media)!
-		files.push(media)
 	}
 
 	return data
@@ -819,20 +831,6 @@ fn set_tags(data Value) ! {
 
 fn first_candidate(item Value) !Value {
 	return item.at('image_versions2', 'candidates')!.idx(0)!
-}
-
-// best_version is the version of a video with the largest size and type.
-fn best_version(versions Value) !Value {
-	mut best := value.none_
-	mut best_key := value.none_
-	for i, version in versions.iter()! {
-		key := v([version.at('width')!, version.at('height')!, version.at('type')!])
-		if i == 0 || key.compare(best_key)! > 0 {
-			best = version
-			best_key = key
-		}
-	}
-	return best
 }
 
 // is_smaller tells whether a size is more than 10% below the original one.
@@ -873,12 +871,16 @@ fn extract_tagged_users(src Value, dest Value) ! {
 
 	stickers := src.get('story_bloks_stickers')
 	if stickers.truthy() {
-		for entry in stickers.iter()! {
-			sticker := entry.at('bloks_sticker')!
-			if sticker.at('bloks_sticker_type')! == v('mention') {
-				user := sticker.at('sticker_data', 'ig_mention')!
-				tagged_users.push(tagged_user(user.at('account_id')!, user)!)
+		for sticker in stickers.iter()! {
+			user := sticker.at('bloks_sticker', 'sticker_data', 'ig_mention') or { continue }
+			if !user.is_dict() {
+				continue
 			}
+			tagged_users.push(dict({
+				'id':        user.get('account_id')
+				'username':  user.get('username')
+				'full_name': user.get('full_name')
+			}))
 		}
 	}
 }
@@ -891,6 +893,12 @@ fn tagged_user(id Value, user Value) !Value {
 	})
 }
 
+fn is_reel(post Value) bool {
+	product_type := post.get('product_type').or_(post.get('media_product_type'))
+	return product_type == v('clips') || post.get('subtype_name_for_REST__') == v('XDTClipsMedia')
+		|| post.has('clips_metadata')
+}
+
 fn (mut x Instagram) extract_pinned(post Value) Value {
 	return post.get('timeline_pinned_user_ids').or_(post.get('clips_tab_pinned_user_ids')).or_(value.tuple([]))
 }
@@ -900,27 +908,32 @@ fn pinned_of(post Value, key string) Value {
 	return post.get_or(key, value.tuple([]))
 }
 
-// add_audio adds the music of a post to its files, if there is any. `num` is 0 without any item.
-fn add_audio(files Value, num int, src Value, dest Value, info Value) ! {
-	audio := extract_audio(src, dest, info)!
-	if audio.is_none() {
-		return
+// add_audio adds the music of a post to its files, if there is any, and returns the number of the last
+// file. `num` is 0 without any item.
+fn (mut x Instagram) add_audio(files Value, num int, src Value, dest Value, info Value) !int {
+	audio := x.extract_audio(src, dest, info)!
+	if !audio.truthy() {
+		return num
 	}
 	if num == 0 {
 		return value.new_error('UnboundLocalError', "local variable 'num' referenced before assignment")
 	}
-	audio.set('num', num)
+	audio.set('num', num + 1)
 	files.push(audio)
+	return num + 1
 }
 
-fn extract_audio(src Value, dest Value, info Value) !Value {
-	audio := info.get('music_asset_info')
+fn (mut x Instagram) extract_audio(src Value, dest Value, info Value) !Value {
+	if !info.truthy() {
+		return value.none_
+	}
+	audio := info.get('music_asset_info').or_(info.get('original_sound_info'))
 	if !audio.truthy() {
 		return value.none_
 	}
 	cinfo := info.get('music_consumption_info').or_(audio)
 
-	title := audio.get('title')
+	title := audio.get('title').or_(audio.get('original_audio_title'))
 	dest.set('audio_title', title)
 	milliseconds := audio.get_or('duration_in_ms', 0)
 	if !milliseconds.is_number() {
@@ -928,22 +941,43 @@ fn extract_audio(src Value, dest Value, info Value) !Value {
 	}
 	duration := milliseconds.f64() / 1000
 	dest.set('audio_duration', duration)
-	timestamps := audio.get('highlight_start_times_in_ms')
-	dest.set('audio_timestamps', timestamps)
-	artist := audio.get('display_artist').or_(cinfo.get('display_artist'))
-	dest.set('audio_artist', artist)
 	user := audio.get('ig_artist').or_(cinfo.get('ig_artist'))
 	dest.set('audio_user', user)
 
-	url := audio.at('progressive_download_url')!
+	mut artist := value.none_
+	mut timestamps := value.none_
+	parts := audio.get('audio_parts')
+	if parts.truthy() {
+		artist = new_list()
+		timestamps = new_list()
+		for part in parts.iter()! {
+			name := part.get('display_artist')
+			if name.truthy() {
+				artist.push(name)
+			}
+			timestamps.push(part.get('parent_start_time_in_ms'))
+		}
+	} else {
+		artist = audio.get('display_artist').or_(cinfo.get('display_artist'))
+		timestamps = audio.get('highlight_start_times_in_ms')
+	}
+	dest.set('audio_artist', artist)
+	dest.set('audio_timestamps', timestamps)
+
+	url := audio.get('progressive_download_url')
 	if !url.truthy() {
 		return value.none_
 	}
-	return dict({
+	if !x.audio && !(x.previews_audio && audio.get('cover_artwork_uri').truthy()) {
+		return value.none_
+	}
+
+	audio_id := audio.get('id').or_(audio.get('audio_asset_id')).or_(v(0))
+	file := dict({
 		'date':             v(dt.parse_ts(src.get('taken_at')))
-		'media_id':         audio.at('id')!
-		'shortcode':        v(shortcode_from_id(audio.at('id')!)!)
-		'display_url':      audio.at('cover_artwork_uri')!
+		'media_id':         audio_id
+		'shortcode':        v(shortcode_from_id(audio_id)!)
+		'display_url':      audio.get('cover_artwork_uri')
 		'audio_url':        url
 		'width':            v(0)
 		'width_original':   v(0)
@@ -955,6 +989,12 @@ fn extract_audio(src Value, dest Value, info Value) !Value {
 		'audio_duration':   v(duration)
 		'audio_timestamps': timestamps
 	})
+
+	manifest := audio.get('dash_manifest')
+	if manifest.truthy() {
+		file.set('_ytdl_manifest_data', manifest)
+	}
+	return file
 }
 
 fn (mut x Instagram) init_cursor() Value {
@@ -963,6 +1003,7 @@ fn (mut x Instagram) init_cursor() Value {
 		return value.none_
 	} else if !cursor.truthy() {
 		x.cursor_update = false
+		return value.none_
 	}
 	return cursor
 }
@@ -988,12 +1029,37 @@ const counts = [
 	['count_collection', 'edge_media_collections'],
 ]
 
-fn (mut x Instagram) assign_user(user Value) {
+fn (mut x Instagram) assign_user(user Value) ! {
 	x.user = user
 
+	if !user.is_dict() {
+		return value.new_error('TypeError', "'${user.type_name()}' object does not support item assignment")
+	}
 	for count in counts {
 		user.set(count[0], user.pop(count[1]).at('count') or { v(0) })
 	}
+}
+
+struct InstagramShare {
+	Instagram
+}
+
+fn (mut x InstagramShare) items() ! {
+	url := text.ensure_http_scheme(x.url)
+	headers := {
+		'Sec-Fetch-Dest': 'empty'
+		'Sec-Fetch-Mode': 'navigate'
+		'Sec-Fetch-Site': 'same-origin'
+	}
+	location := x.request_location(url, headers: headers)!
+	name := if location.contains('/stories/') {
+		'InstagramStoriesExtractor'
+	} else {
+		'InstagramPostExtractor'
+	}
+	x.yield_queue(location, v({
+		'_extractor': name
+	}))!
 }
 
 struct InstagramPost {
@@ -1011,18 +1077,10 @@ fn (mut x InstagramPost) items() ! {
 }
 
 fn (mut x InstagramPost) posts() !Posts {
-	mut shortcode := x.group(3)
-	if x.has_group(0) {
-		url := text.ensure_http_scheme(x.url)
-		headers := {
-			'Sec-Fetch-Dest': 'empty'
-			'Sec-Fetch-Mode': 'navigate'
-			'Sec-Fetch-Site': 'same-origin'
-		}
-		location := x.request_location(url, headers: headers)!
-		shortcode = v(location.split('/')).idx(-2)!.str()
+	if x.logged_in {
+		return list_posts(x.api.media(x.group(1))!)
 	}
-	return x.api.media(shortcode)!
+	return x.api.media_legacy(x.group(1))
 }
 
 struct InstagramUser {
@@ -1037,9 +1095,12 @@ fn (mut x InstagramUser) items() ! {
 		['InstagramAvatarExtractor', base + 'avatar/'],
 		['InstagramStoriesExtractor', stories],
 		['InstagramHighlightsExtractor', base + 'highlights/'],
+		['InstagramHighlightsCoversExtractor', base + 'highlights/covers/'],
 		['InstagramPostsExtractor', base + 'posts/'],
+		['InstagramPhotosExtractor', base + 'photos/'],
 		['InstagramReelsExtractor', base + 'reels/'],
 		['InstagramTaggedExtractor', base + 'tagged/'],
+		['InstagramRepostsExtractor', base + 'reposts/'],
 	], default: ['posts'])!
 }
 
@@ -1052,12 +1113,30 @@ fn (mut x InstagramPosts) items() ! {
 }
 
 fn (mut x InstagramPosts) posts() !Posts {
-	uid := x.api.user_id(x.group(0), true)!
-	return x.api.user_feed(uid)!
+	return x.api.user_feed(x.group(0))!
 }
 
 fn (mut x InstagramPosts) extract_pinned(post Value) Value {
 	return pinned_of(post, 'timeline_pinned_user_ids')
+}
+
+struct InstagramPhotos {
+	Instagram
+}
+
+fn (mut x InstagramPhotos) items() ! {
+	items(mut x)!
+}
+
+fn (mut x InstagramPhotos) posts() !Posts {
+	return fn [mut x] (emit Emit) ! {
+		posts := x.api.user_feed(x.group(0))!
+		posts(fn [emit] (post Value) ! {
+			if !is_reel(post) {
+				emit(post)!
+			}
+		})!
+	}
 }
 
 struct InstagramReels {
@@ -1069,8 +1148,14 @@ fn (mut x InstagramReels) items() ! {
 }
 
 fn (mut x InstagramReels) posts() !Posts {
-	uid := x.api.user_id(x.group(0), true)!
-	return x.api.user_clips(uid)!
+	return fn [mut x] (emit Emit) ! {
+		reels := x.api.user_reels(x.group(0))!
+		reels(fn [mut x, emit] (reel Value) ! {
+			for media in x.api.media(reel.at('media', 'code')!.str())!.iter()! {
+				emit(media)!
+			}
+		})!
+	}
 }
 
 fn (mut x InstagramReels) extract_pinned(post Value) Value {
@@ -1079,8 +1164,6 @@ fn (mut x InstagramReels) extract_pinned(post Value) Value {
 
 struct InstagramTagged {
 	Instagram
-mut:
-	user_id Value
 }
 
 fn (mut x InstagramTagged) items() ! {
@@ -1088,47 +1171,28 @@ fn (mut x InstagramTagged) items() ! {
 }
 
 fn (mut x InstagramTagged) metadata() !Value {
-	mut user := value.none_
-	if x.group(0).starts_with('id:') {
-		x.user_id = v(x.group(0)[3..])
-		if !x.config('metadata').truthy() {
-			return dict({
-				'tagged_owner_id': x.user_id
-			})
-		}
-		user = x.api.user_by_id(x.user_id.str())!
-	} else {
-		x.user_id = x.api.user_id(x.group(0), true)!
-		user = x.api.user_by_screen_name(x.group(0))!
-	}
-
+	user := x.api.user(x.group(0), true)!
 	return dict({
 		'tagged_owner_id':  user.at('id')!
 		'tagged_username':  user.at('username')!
-		'tagged_full_name': user.at('full_name')!
+		'tagged_full_name': user.get('full_name')
 	})
 }
 
 fn (mut x InstagramTagged) posts() !Posts {
-	return x.api.user_tagged(x.user_id)!
+	return x.posts_expand(x.api.user_tagged(x.group(0))!)
 }
 
-struct InstagramGuide {
+struct InstagramReposts {
 	Instagram
 }
 
-fn (mut x InstagramGuide) items() ! {
+fn (mut x InstagramReposts) items() ! {
 	items(mut x)!
 }
 
-fn (mut x InstagramGuide) metadata() !Value {
-	return dict({
-		'guide': x.api.guide(x.group(1))!
-	})
-}
-
-fn (mut x InstagramGuide) posts() !Posts {
-	return x.api.guide_media(x.group(1))!
+fn (mut x InstagramReposts) posts() !Posts {
+	return x.posts_expand(x.api.user_reposts(x.group(0))!)
 }
 
 struct InstagramSaved {
@@ -1140,7 +1204,7 @@ fn (mut x InstagramSaved) items() ! {
 }
 
 fn (mut x InstagramSaved) posts() !Posts {
-	return x.api.user_saved()!
+	return x.api.user_saved()
 }
 
 struct InstagramCollection {
@@ -1159,7 +1223,7 @@ fn (mut x InstagramCollection) metadata() !Value {
 }
 
 fn (mut x InstagramCollection) posts() !Posts {
-	return x.api.user_collection(x.group(2))!
+	return x.api.user_collection(x.group(2))
 }
 
 struct InstagramStoriesTray {
@@ -1188,8 +1252,7 @@ fn (mut x InstagramStories) setup() ! {
 		x.highlight_id = if x.has_group(0) {
 			'highlight:' + x.group(0)
 		} else {
-			data := aes.a2b_base64(x.group(3)) or { return value.new_error('Error', err.msg()) }
-			text.decode_utf8(data)!
+			util.b64decode(x.group(3))!
 		}
 	}
 
@@ -1204,12 +1267,16 @@ fn (mut x InstagramStories) posts() !Posts {
 	reel_id := if x.highlight_id != '' {
 		v(x.highlight_id)
 	} else {
-		x.api.user_id(x.group(1), true)!
+		x.api.user(x.group(1), true)!.at('id')!
 	}
-	reels := x.api.reels_media(reel_id)!
+	reels := new_list()
+	media := x.api.reels_media([reel_id])
+	media(fn [reels] (reel Value) ! {
+		reels.push(reel)
+	})!
 
 	if !reels.truthy() {
-		return list_posts(new_list())
+		return list_posts(reels)
 	}
 
 	if x.media_id != '' {
@@ -1241,6 +1308,23 @@ fn (mut x InstagramStories) posts() !Posts {
 	return list_posts(reels)
 }
 
+struct InstagramHighlightsCovers {
+	Instagram
+}
+
+fn (mut x InstagramHighlightsCovers) items() ! {
+	items(mut x)!
+}
+
+fn (mut x InstagramHighlightsCovers) posts() !Posts {
+	x.highlight_covers = true
+	tray := x.api.highlights_tray(x.group(0))!
+	for highlight in tray {
+		highlight.set('items', new_list())
+	}
+	return list_posts(v(tray))
+}
+
 struct InstagramHighlights {
 	Instagram
 }
@@ -1250,198 +1334,14 @@ fn (mut x InstagramHighlights) items() ! {
 }
 
 fn (mut x InstagramHighlights) posts() !Posts {
-	uid := x.api.user_id(x.group(0), true)!
-	return x.api.highlights_media(uid)!
-}
-
-struct InstagramFollowers {
-	Instagram
-}
-
-fn (mut x InstagramFollowers) items() ! {
-	uid := x.api.user_id(x.group(0), true)!
-	x.queue_users(x.api.user_followers(uid)!)!
-}
-
-struct InstagramFollowing {
-	Instagram
-}
-
-fn (mut x InstagramFollowing) items() ! {
-	uid := x.api.user_id(x.group(0), true)!
-	x.queue_users(x.api.user_following(uid)!)!
-}
-
-fn (mut x Instagram) queue_users(users Posts) ! {
-	users(fn [mut x] (user Value) ! {
-		user.set('_extractor', 'InstagramUserExtractor')
-		x.yield_queue('${x.root}/${user.at('username')!}', user)!
-	})!
-}
-
-struct InstagramTag {
-	Instagram
-}
-
-fn (mut x InstagramTag) items() ! {
-	items(mut x)!
-}
-
-fn (mut x InstagramTag) metadata() !Value {
-	return dict({
-		'tag': v(text.unquote(x.group(0)))
-	})
-}
-
-fn (mut x InstagramTag) posts() !Posts {
-	return x.api.tags_media(x.group(0))!
-}
-
-struct InstagramInfo {
-	Instagram
-}
-
-fn (mut x InstagramInfo) items() ! {
-	screen_name := x.group(0)
-	user := if screen_name.starts_with('id:') {
-		x.api.user_by_id(screen_name[3..])!
-	} else {
-		x.api.user_by_screen_name(screen_name)!
-	}
-
-	x.yield_directory(user)!
-}
-
-struct InstagramAvatar {
-	Instagram
-}
-
-fn (mut x InstagramAvatar) items() ! {
-	items(mut x)!
-}
-
-fn (mut x InstagramAvatar) posts() !Posts {
-	mut user := value.none_
-	mut avatar := value.none_
-	if x.logged_in {
-		user_id := x.api.user_id(x.group(0), false)!
-		user = x.api.user_by_id(user_id.str())!
-		avatar = user.get('hd_profile_pic_url_info')
-		if !avatar.truthy() {
-			avatar = user.at('hd_profile_pic_versions')!.idx(-1)!
-		}
-	} else {
-		if x.group(0).starts_with('id:') {
-			user = x.api.user_by_id(x.group(0)[3..])!
-		} else {
-			user = x.api.user_by_screen_name(x.group(0))!
-			user.set('pk', user.at('id')!)
-		}
-		mut url := user.get('profile_pic_url_hd')
-		if !url.truthy() {
-			url = user.at('profile_pic_url')!
-		}
-		avatar = dict({
-			'url':    url
-			'width':  v(0)
-			'height': v(0)
-		})
-	}
-
-	mut pk := ''
-	mut code := ''
-	pic_id := user.get('profile_pic_id')
-	if pic_id.truthy() {
-		pk = pic_id.as_str('partition')!.all_before('_')
-		code = shortcode_from_id(v(pk))!
-	} else {
-		pk = 'avatar:${user.at('pk')!}'
-		code = pk
-	}
-
-	return list_posts(v([
-		dict({
-			'pk':              v(pk)
-			'code':            v(code)
-			'user':            user
-			'caption':         value.none_
-			'like_count':      v(0)
-			'image_versions2': dict({
-				'candidates': v([avatar])
-			})
-		}),
-	]))
-}
-
-// Api has the methods of the two APIs that the extractors call.
-interface Api {
-mut:
-	guide(guide_id string) !Value
-	guide_media(guide_id string) !Posts
-	highlights_media(user_id Value) !Posts
-	media(shortcode string) !Posts
-	// media_item is `api.media(id)[0]`.
-	media_item(id Value) !Value
-	reels_media(reel_ids Value) !Value
-	reels_tray() !Value
-	tags_media(tag string) !Posts
-	user_by_id(user_id string) !Value
-	user_by_screen_name(screen_name string) !Value
-	user_id(screen_name string, check_private bool) !Value
-	user_clips(user_id Value) !Posts
-	user_collection(collection_id string) !Posts
-	user_feed(user_id Value) !Posts
-	user_followers(user_id Value) !Posts
-	user_following(user_id Value) !Posts
-	user_saved() !Posts
-	user_tagged(user_id Value) !Posts
-}
-
-@[heap]
-struct InstagramRestAPI {
-	user_cache   bool // whether the users are cached in memory only
-	strategy_uid Value
-mut:
-	extractor &Instagram = unsafe { nil }
-}
-
-fn new_rest_api(mut x Instagram) &InstagramRestAPI {
-	cache := x.config('user-cache', v(true))
-	strategy := x.config('user-strategy')
-	return &InstagramRestAPI{
-		extractor:    x.instagram()
-		user_cache:   !cache.truthy() || cache == v('memory')
-		strategy_uid: if !strategy.truthy() {
-			v(['search', 'web'])
-		} else if strategy.is_str() {
-			v(strategy.s.split(','))
-		} else {
-			strategy
-		}
-	}
-}
-
-fn (mut a InstagramRestAPI) guide(guide_id string) !Value {
-	return a.call('/v1/guides/web_info/',
-		params: v({
-			'guide_id': guide_id
-		})
-	)!
-}
-
-fn (mut a InstagramRestAPI) guide_media(guide_id string) !Posts {
-	return a.pagination_guides('/v1/guides/guide/${guide_id}/')
-}
-
-fn (mut a InstagramRestAPI) highlights_media(user_id Value) !Posts {
 	chunk_size := 5
-	return fn [mut a, user_id, chunk_size] (emit Emit) ! {
+	return fn [mut x, chunk_size] (emit Emit) ! {
 		mut reel_ids := []Value{}
-		for hl in a.highlights_tray(user_id)!.iter()! {
-			reel_ids << hl.at('id')!
+		for highlight in x.api.highlights_tray(x.group(0))! {
+			reel_ids << highlight.at('id')!
 		}
 
-		order := a.extractor.config('order-posts')
+		order := x.config('order-posts')
 		if order.truthy() {
 			if order in [v('desc'), v('reverse')] {
 				reel_ids.reverse_in_place()
@@ -1450,15 +1350,13 @@ fn (mut a InstagramRestAPI) highlights_media(user_id Value) !Posts {
 			} else if order == v('id_desc') {
 				reel_ids = sorted_by_id(reel_ids)!.reverse()
 			} else if order != v('asc') {
-				a.extractor.log.warning("Unknown posts order '${order}'")
+				x.log.warning("Unknown posts order '${order}'")
 			}
 		}
 
 		for offset := 0; offset < reel_ids.len; offset += chunk_size {
-			reels := a.reels_media(v(reel_ids#[offset..offset + chunk_size].clone()))!
-			for reel in reels.iter()! {
-				emit(reel)!
-			}
+			reels := x.api.reels_media(reel_ids#[offset..offset + chunk_size].clone())
+			reels(emit)!
 		}
 	}
 }
@@ -1483,38 +1381,195 @@ fn sorted_by_id(reel_ids []Value) ![]Value {
 	return ids.map(it.id)
 }
 
-fn (mut a InstagramRestAPI) highlights_tray(user_id Value) !Value {
-	return a.call('/v1/highlights/${user_id}/highlights_tray/')!.at('tray')!
+struct InstagramFollowers {
+	Instagram
 }
 
-fn (mut a InstagramRestAPI) media(shortcode string) !Posts {
-	code := if shortcode.len_utf8() > 28 { value.slice(shortcode, 0, -28) } else { shortcode }
-	return a.pagination('/v1/media/${id_from_shortcode(code)}/info/', new_dict(), false)
+fn (mut x InstagramFollowers) items() ! {
+	uid := x.api.user(x.group(0), true)!.at('id')!
+	x.queue_users(x.api.user_followers(uid))!
 }
 
-fn (mut a InstagramRestAPI) media_item(id Value) !Value {
-	return value.new_error('TypeError', "'generator' object is not subscriptable")
+struct InstagramFollowing {
+	Instagram
 }
 
-fn (mut a InstagramRestAPI) reels_media(reel_ids Value) !Value {
-	data := a.call('/v1/feed/reels_media/',
-		params: dict({
-			'reel_ids': reel_ids
-		})
-	)!
-	return data.at('reels_media') or {
-		if value.error_name(err) == 'KeyError' {
-			return exception.auth_required(['authenticated cookies'])
+fn (mut x InstagramFollowing) items() ! {
+	uid := x.api.user(x.group(0), true)!.at('id')!
+	x.queue_users(x.api.user_following(uid))!
+}
+
+fn (mut x Instagram) queue_users(users Posts) ! {
+	users(fn [mut x] (user Value) ! {
+		user.set('_extractor', 'InstagramUserExtractor')
+		x.yield_queue('${x.root}/${user.at('username')!}', user)!
+	})!
+}
+
+struct InstagramTag {
+	Instagram
+}
+
+fn (mut x InstagramTag) items() ! {
+	items(mut x)!
+}
+
+fn (mut x InstagramTag) metadata() !Value {
+	return dict({
+		'tag': v(text.unquote(x.group(0)))
+	})
+}
+
+fn (mut x InstagramTag) posts() !Posts {
+	return x.api.tags_media(x.group(0))
+}
+
+struct InstagramInfo {
+	Instagram
+}
+
+fn (mut x InstagramInfo) items() ! {
+	user := x.api.user(x.group(0), false)!
+	x.yield_directory(user.copy())!
+}
+
+struct InstagramAvatar {
+	Instagram
+}
+
+fn (mut x InstagramAvatar) items() ! {
+	items(mut x)!
+}
+
+fn (mut x InstagramAvatar) posts() !Posts {
+	user := x.api.user(x.group(0), false)!
+	mut avatar := user.get('hd_profile_pic_url_info')
+	if !avatar.truthy() {
+		avatar = user.at('hd_profile_pic_versions')!.idx(-1)!
+	}
+	avatar.setdefault('width', 0)
+	avatar.setdefault('height', 0)
+
+	mut pk := ''
+	mut code := ''
+	pic_id := user.get('profile_pic_id')
+	if pic_id.truthy() {
+		pk = pic_id.as_str('partition')!.all_before('_')
+		code = shortcode_from_id(v(pk))!
+	} else {
+		pk = text.rextr(avatar.at('url')!.as_str('rindex')!, '/', '_n.')
+		if pk == '' {
+			pk = 'avatar:${user.at('pk')!}'
 		}
-		return err
+		code = pk
+	}
+
+	return list_posts(v([
+		dict({
+			'pk':              v(pk)
+			'code':            v(code)
+			'user':            user
+			'caption':         value.none_
+			'like_count':      v(0)
+			'image_versions2': dict({
+				'candidates': v([avatar])
+			})
+		}),
+	]))
+}
+
+@[heap]
+struct InstagramAPI {
+	user_cache_mem bool // whether the users are cached in memory only
+	user_cache_exp int
+mut:
+	extractor &Instagram
+}
+
+fn new_api(mut x Instagram) &InstagramAPI {
+	cache := x.config('user-cache', v(true))
+	mem := !cache.truthy() || cache == v('memory')
+	mut exp := 0
+	if !mem && cache.is_str() {
+		_, _, seconds := text.partition(cache.s, ':')
+		exp = int(text.parse_int(seconds))
+	}
+	return &InstagramAPI{
+		extractor:      x.instagram()
+		user_cache_mem: mem
+		user_cache_exp: exp
 	}
 }
 
-fn (mut a InstagramRestAPI) reels_tray() !Value {
-	return a.call('/v1/feed/reels_tray/')!.at('tray')!
+// get is Python's data.get(key) for a value of a response: an AttributeError when it is not a dict.
+fn get(data Value, key string) !Value {
+	if !data.is_dict() {
+		return value.new_error('AttributeError', "'${data.type_name()}' object has no attribute 'get'")
+	}
+	return data.get(key)
 }
 
-fn (mut a InstagramRestAPI) tags_media(tag string) !Posts {
+fn (mut a InstagramAPI) highlights_tray(handle string) ![]Value {
+	variables := dict({
+		'user_id': v(a.user(handle, true)!.at('id')!.str())
+	})
+
+	result := a.call_graphql('PolarisProfileStoryHighlightsTrayContentQuery', variables)!
+	mut nodes := []Value{}
+	for edge in result.at('highlights', 'edges')!.iter()! {
+		nodes << edge.at('node')!
+	}
+	return nodes
+}
+
+fn (mut a InstagramAPI) reels_media(reel_ids []Value) Posts {
+	variables := dict({
+		'initial_reel_id': reel_ids[0]
+		'reel_ids':        v(reel_ids)
+		'first':           v(3)
+		'last':            v(2)
+	})
+
+	return a.pagination_graphql('PolarisStoriesV3ReelPageGalleryQuery', variables, 'xdt_api__v1__feed__reels_media__connection',
+		'')
+}
+
+fn (mut a InstagramAPI) reels_tray() !Value {
+	variables := dict({
+		'data':               dict({
+			'is_following_feed': v(false)
+			'reason':            v('web_home')
+		})
+		'suggestedUsersData': dict({
+			'max_id':                v('')
+			'max_number_to_display': v(0)
+			'module':                v('stories_tray')
+			'paginate':              v(false)
+		})
+	})
+	return a.call_graphql('PolarisStoriesV3TrayContainerQuery', variables)!.at('xdt_api__v1__feed__reels_tray',
+		'tray')!
+}
+
+// public_shortcode is the shortcode of a private post without the key that follows it.
+fn public_shortcode(shortcode string) string {
+	return if shortcode.len_utf8() > 28 { value.slice(shortcode, 0, -28) } else { shortcode }
+}
+
+fn (mut a InstagramAPI) media(shortcode string) !Value {
+	variables := dict({
+		'shortcode': v(public_shortcode(shortcode))
+	})
+	return a.call_graphql('PolarisPostActionLoadPostQueryShortcodeQuery', variables)!.at('xdt_api__v1__media__shortcode__web_info',
+		'items')!
+}
+
+fn (mut a InstagramAPI) media_legacy(shortcode string) Posts {
+	endpoint := '/v1/media/${id_from_shortcode(public_shortcode(shortcode))}/info/'
+	return a.pagination(endpoint, new_dict(), cursor: false)
+}
+
+fn (mut a InstagramAPI) tags_media(tag string) Posts {
 	return fn [mut a, tag] (emit Emit) ! {
 		sections := a.tags_sections(tag)
 		sections(fn [emit] (section Value) ! {
@@ -1525,7 +1580,7 @@ fn (mut a InstagramRestAPI) tags_media(tag string) !Posts {
 	}
 }
 
-fn (mut a InstagramRestAPI) tags_sections(tag string) Posts {
+fn (mut a InstagramAPI) tags_sections(tag string) Posts {
 	return a.pagination_sections('/v1/tags/${tag}/sections/', dict({
 		'include_persistent': v('0')
 		'max_id':             value.none_
@@ -1535,219 +1590,444 @@ fn (mut a InstagramRestAPI) tags_sections(tag string) Posts {
 	}))
 }
 
-fn (mut a InstagramRestAPI) user_by_id(user_id string) !Value {
+fn (mut a InstagramAPI) user_by_id(user_id string) !Value {
 	return a.extractor.cache('instagram._user_by_id_impl-${user_id}', fn [mut a, user_id] () !Value {
 		return a.user_by_id_impl(user_id)!
 	},
-		mem: a.user_cache
+		exp: a.user_cache_exp
+		mem: a.user_cache_mem
 	)!
 }
 
-fn (mut a InstagramRestAPI) user_by_id_impl(user_id string) !Value {
-	data := a.call('/v1/users/${user_id}/info/', notfound: 'user') or {
+fn (mut a InstagramAPI) user_by_id_impl(user_id string) !Value {
+	return a.profile_page(user_id) or {
+		if exception.is_a(err, .control) {
+			return err
+		}
+		a.extractor.log.traceback(err)
 		return exception.not_found('user')
 	}
-	return data.at('user') or { return exception.not_found('user') }
 }
 
-fn (mut a InstagramRestAPI) user_by_name(username string) !Value {
-	return a.extractor.cache('instagram._user_by_name_impl-${username}', fn [mut a, username] () !Value {
-		return a.user_by_name_impl(username)!
-	},
-		mem: a.user_cache
-	)!
+fn (mut a InstagramAPI) profile_page(user_id string) !Value {
+	variables := dict({
+		'enable_integrity_filters': v(true)
+		'id':                       v(user_id)
+	})
+	return a.call_graphql('PolarisProfilePageContentQuery', variables, notfound: 'user')!.at('user')!
 }
 
-fn (mut a InstagramRestAPI) user_by_name_impl(username string) !Value {
-	data := a.call('/v1/users/web_profile_info/',
-		params:   v({
-			'username': username
-		})
-		notfound: 'user'
-	) or { return exception.not_found('user') }
-	return data.at('data', 'user') or { return exception.not_found('user') }
-}
-
-fn (mut a InstagramRestAPI) user_by_search(username string) !Value {
-	return a.extractor.cache('instagram._user_by_search_impl-${username}', fn [mut a, username] () !Value {
-		return a.user_by_search_impl(username) or { return exception.not_found('user') }
-	},
-		mem: a.user_cache
-	)!
-}
-
-fn (mut a InstagramRestAPI) user_by_search_impl(username string) !Value {
-	name := text.lower(username)
-	data := a.call('https://www.instagram.com/web/search/topsearch/',
-		params: v({
-			'query': username
-		})
-	)!
-	for result in data.at('users')!.iter()! {
-		user := result.at('user')!
-		if text.lower(user.at('username')!.as_str('lower')!) == name {
-			return user
-		}
-	}
-	return exception.not_found('user')
-}
-
-fn (mut a InstagramRestAPI) user_by_web(username string) !Value {
+fn (mut a InstagramAPI) user_by_web(username string) !Value {
 	return a.extractor.cache('instagram._user_by_web_impl-${username}', fn [mut a, username] () !Value {
 		return a.user_by_web_impl(username)!
 	},
-		mem: a.user_cache
+		exp: a.user_cache_exp
+		mem: a.user_cache_mem
 	)!
 }
 
-fn (mut a InstagramRestAPI) user_by_web_impl(username string) !Value {
-	url := 'https://www.instagram.com/' + username
-
-	headers := {
-		'Accept':          'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
-		'Accept-Language': 'en-US,en;q=0.5'
-		'Accept-Encoding': 'gzip, deflate, br, zstd'
-		'Alt-Used':        'www.instagram.com'
-		'Connection':      'keep-alive'
-		'Sec-Fetch-Dest':  'document'
-		'Sec-Fetch-Mode':  'navigate'
-		'Sec-Fetch-Site':  'none'
-		'Priority':        'u=0, i'
-	}
-	if response := a.extractor.request(url, headers: headers) {
-		uid := text.extr(response.text(), '"profile_id":"', '"')
-		if uid != '' {
-			return v({
-				'id': uid
-			})
+fn (mut a InstagramAPI) user_by_web_impl(username string) !Value {
+	page := a.webpage('/' + username) or {
+		if exception.is_a(err, .control) {
+			return err
 		}
+		a.extractor.log.traceback(err)
+		// Upstream means to raise a NotFoundError here, but logs the page first.
+		return value.new_error('UnboundLocalError', "local variable 'page' referenced before assignment")
 	}
+	user_id := text.extr(page, '"profile_id":"', '"')
+	if user_id != '' {
+		return v({
+			'id':       user_id
+			'username': text.extr(page, '"params":{"username":"', '"')
+		})
+	}
+	a.extractor.log.debug('Server response:\n${page}')
 	return exception.not_found('user')
 }
 
-fn (mut a InstagramRestAPI) user_by_screen_name(screen_name string) !Value {
-	for strategy in a.strategy_uid.iter()! {
-		name := if strategy.is_str() { strategy.s } else { '' }
-		if name !in strategies {
-			a.extractor.log.warning('Invalid strategy ${strategy.repr()}')
-			continue
-		}
-		return a.user_by_strategy(name, screen_name) or {
-			a.extractor.log.debug('Failed to get user via ${strategy.repr()}')
-			continue
-		}
-	}
-	return exception.not_found('user')
-}
-
-const strategies = ['search', 'topsearch', 'info', 'web_profile_info', 'api', 'web', 'webpage']
-
-fn (mut a InstagramRestAPI) user_by_strategy(strategy string, screen_name string) !Value {
-	return match strategy {
-		'search', 'topsearch' { a.user_by_search(screen_name)! }
-		'info', 'web_profile_info', 'api' { a.user_by_name(screen_name)! }
-		else { a.user_by_web(screen_name)! }
-	}
-}
-
-fn (mut a InstagramRestAPI) user_id(screen_name string, check_private bool) !Value {
+fn (mut a InstagramAPI) user(handle string, check_private bool) !Value {
 	mut extr := a.extractor
-	if screen_name.starts_with('id:') {
-		if extr.config('metadata').truthy() {
-			extr.user = a.user_by_id(screen_name[3..])!
+	user_id := if handle.starts_with('id:') {
+		handle[3..]
+	} else {
+		user := a.user_by_web(handle)!
+		extr.assign_user(user)!
+		user.at('id')!.str()
+	}
+	user := a.user_by_id(user_id)!
+
+	if check_private && get(user, 'is_private')!.truthy() {
+		status := user.get('friendship_status')
+		if (status.truthy() && !status.get_or('following', true).truthy())
+			|| !user.get_or('followed_by_viewer', true).truthy() {
+			name := user.at('username')!.as_str('endswith')!
+			s := if name.ends_with('s') { '' } else { 's' }
+			extr.log.warning("${name}'${s} posts are private")
 		}
-		return v(screen_name[3..])
 	}
 
-	user := a.user_by_screen_name(screen_name)!
-	if check_private && user.get('is_private').truthy()
-		&& !user.get_or('followed_by_viewer', true).truthy() {
-		name := user.at('username')!.as_str('endswith')!
-		s := if name.ends_with('s') { '' } else { 's' }
-		extr.log.warning("${name}'${s} posts are private")
-	}
-
-	extr.assign_user(user)
-	return user.at('id')!
+	extr.assign_user(user)!
+	return user
 }
 
-fn (mut a InstagramRestAPI) user_clips(user_id Value) !Posts {
-	return a.pagination_post('/v1/clips/user/', dict({
-		'target_user_id':     user_id
-		'page_size':          v('50')
-		'max_id':             value.none_
-		'include_feed_video': v('true')
-	}))
-}
-
-fn (mut a InstagramRestAPI) user_collection(collection_id string) !Posts {
+fn (mut a InstagramAPI) user_collection(collection_id string) Posts {
 	return a.pagination('/v1/feed/collection/${collection_id}/posts/', dict({
 		'count': v(50)
-	}), true)
+	}),
+		media: true
+	)
 }
 
-fn (mut a InstagramRestAPI) user_feed(user_id Value) !Posts {
-	return a.pagination('/v1/feed/user/${user_id}/', dict({
-		'count': v(30)
-	}), false)
+fn (mut a InstagramAPI) user_feed(handle string) !Posts {
+	variables := dict({
+		'after':                  value.none_
+		'before':                 value.none_
+		'data':                   dict({
+			'count':                             v(12)
+			'include_reel_media_seen_timestamp': v(true)
+			'include_relationship_info':         v(true)
+			'latest_besties_reel_media':         v(true)
+			'latest_reel_media':                 v(true)
+		})
+		'first':                  v(12)
+		'include_multi_captions': v(true)
+		'last':                   value.none_
+		'username':               a.user(handle, true)!.at('username')!
+	})
+	variables.set('__relay_internal__pv__PolarisSEOIsCrawlerrelayprovider', false)
+
+	return a.pagination_graphql('PolarisProfilePostsTabContentQuery_connection', variables,
+		'xdt_api__v1__feed__user_timeline_graphql_connection', '')
 }
 
-fn (mut a InstagramRestAPI) user_followers(user_id Value) !Posts {
+fn (mut a InstagramAPI) user_reels(handle string) !Posts {
+	user_id := v(a.user(handle, true)!.at('id')!.str())
+
+	variables := dict({
+		'after': value.none_
+		'data':  dict({
+			'include_feed_video': v(true)
+			'page_size':          v(12)
+			'target_user_id':     user_id
+		})
+		'first': v(12)
+		'id':    user_id
+	})
+
+	return a.pagination_graphql('PolarisProfileReelsTabContentQuery_connection', variables,
+		'fetch__XDTUserDict', '/reels')
+}
+
+fn (mut a InstagramAPI) user_reposts(handle string) !Posts {
+	variables := dict({
+		'max_id': value.none_
+		'id':     v(a.user(handle, true)!.at('id')!.str())
+	})
+
+	return a.pagination_graphql('PolarisProfileRepostsTabContentRefetchQuery', variables,
+		'fetch__XDTUserDict', '/reposts')
+}
+
+fn (mut a InstagramAPI) user_tagged(handle string) !Posts {
+	variables := dict({
+		'after':   value.none_
+		'before':  value.none_
+		'count':   v(12)
+		'first':   v(12)
+		'last':    value.none_
+		'user_id': v(a.user(handle, true)!.at('id')!.str())
+	})
+
+	return a.pagination_graphql('PolarisProfileTaggedTabContentQuery_connection', variables,
+		'xdt_api__v1__usertags__user_id__feed_connection', '/tagged')
+}
+
+fn (mut a InstagramAPI) user_followers(user_id Value) Posts {
 	return a.pagination_following('/v1/friendships/${user_id}/followers/', dict({
 		'count': v(12)
 	}))
 }
 
-fn (mut a InstagramRestAPI) user_following(user_id Value) !Posts {
+fn (mut a InstagramAPI) user_following(user_id Value) Posts {
 	return a.pagination_following('/v1/friendships/${user_id}/following/', dict({
 		'count': v(12)
 	}))
 }
 
-fn (mut a InstagramRestAPI) user_saved() !Posts {
+fn (mut a InstagramAPI) user_saved() Posts {
 	return a.pagination('/v1/feed/saved/posts/', dict({
 		'count': v(50)
-	}), true)
+	}),
+		media: true
+	)
 }
 
-fn (mut a InstagramRestAPI) user_tagged(user_id Value) !Posts {
-	return a.pagination('/v1/usertags/${user_id}/feed/', dict({
-		'count': v(20)
-	}), false)
+// page_data is the text of a page's element with the ID '__eqmc'. Without one, it is what the same
+// calls of str.find() leave of the page, which is no JSON either.
+fn page_data(page string) string {
+	pos := page.index(' id="__eqmc"') or {
+		return if page.ends_with('>') { '' } else { value.slice(page, 0, -1) }
+	}
+	start := page.index_after('>', pos) or { -1 }
+	end := page.index_after('</script>', pos) or { return value.slice(page[start + 1..], 0, -1) }
+	return if end > start { page[start + 1..end] } else { '' }
 }
 
-fn (mut a InstagramRestAPI) call(endpoint string, args RequestArgs) !Value {
+fn (mut a InstagramAPI) extract_fb_tokens(path string) !(string, string) {
+	mut extr := a.extractor
+	mut lsd := extr.config('lsd')
+	mut dtsg := extr.config('fb-dtsg')
+	if lsd.truthy() && dtsg.truthy() {
+		extr.log.debug("Using 'config' GraphQL tokens")
+		return lsd.str(), dtsg.str()
+	}
+
+	extr.log.debug('Extracting GraphQL tokens')
+	page := a.webpage(path)!
+	eqmc := util.json_loads(page_data(page))!
+	if !lsd.truthy() {
+		lsd = get(eqmc, 'l')!
+		if !lsd.truthy() {
+			lsd = v(text.extr(page, '"lsd":"', '"')).or_(v(text.extr(page, '"LSD",[],{"token":"',
+				'"')))
+		}
+	}
+	if !dtsg.truthy() {
+		dtsg = get(eqmc, 'f')!.or_(v(text.extr(page, '"dtsg":{"token":"', '"')))
+	}
+	extr.log.debug("Found 'lsd=${lsd}' & 'fb_dtsg=${dtsg}'")
+	return lsd.str(), dtsg.str()
+}
+
+// opname_info is the cached extract_opname_info().
+fn (mut a InstagramAPI) opname_info(opname string, path string) !Value {
+	return a.extractor.cache('instagram._extract_opname_info-${opname}', fn [mut a, opname, path] () !Value {
+		return a.extract_opname_info(opname, path)!
+	},
+		exp: 86400
+		mem: false
+	)!
+}
+
+const opnames = queries.keys().join('|')
+
+const docids_pattern = re.re(r'__d\("(' + opnames +
+	r')_instagramRelayOperation",\[\],\(function\([^)]+\).+?\bexports="([^"]+)')
+
+const params_pattern = re.re(r'__d\("(' + opnames + r')(?:\.graphql|\$Parameters)",\[([^\]]+)\]')
+
+const scripts_root = 'https://static.cdninstagram.com/rsrc.php/'
+
+// extract_opname_info finds the ID of a query and the names of its parameters in the scripts of a page.
+fn (mut a InstagramAPI) extract_opname_info(opname string, path string) !Value {
+	mut extr := a.extractor
+	extr.log.debug('Collecting GraphQL parameters')
+
+	mut docids := map[string]string{}
+	mut params := map[string][]string{}
+
+	page := a.webpage(path)!
+	for href in util.unique(text.extract_iter(page, 'href="' + scripts_root, '"')) {
+		if !href.ends_with('.js') {
+			continue
+		}
+		url := scripts_root + text.unescape(href)
+		script := extr.request(url, interval: false)!.text()
+		for m in docids_pattern.finditer(script) {
+			docids[m.group(1)] = m.group(2)
+		}
+		for m in params_pattern.finditer(script) {
+			if params[m.group(1)].len == 0 {
+				mut names := []string{}
+				for param in m.group(2).split(',') {
+					if param.ends_with('.relayprovider"') {
+						names << value.slice(param, 1, -15)
+					}
+				}
+				params[m.group(1)] = names
+			}
+		}
+	}
+
+	mut infos := map[string]Value{}
+	for name, docid in docids {
+		info := value.tuple([v(docid), if names := params[name] { v(names) } else { value.none_ }])
+		infos[name] = info
+		extr.cache_update('instagram._extract_opname_info-${name}', info, exp: 86400)
+	}
+
+	// Upstream has IDs of its own, but does not get to use them.
+	return infos[opname] or { return value.new_error('KeyError', "'${opname}'") }
+}
+
+// webpage is the cached _webpage().
+fn (mut a InstagramAPI) webpage(path string) !string {
+	return a.extractor.cache('instagram._webpage-${path}', fn [mut a, path] () !Value {
+		headers := {
+			'Accept':         'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'
+			'Sec-Fetch-Site': 'none'
+			'Sec-Fetch-Mode': 'navigate'
+			'Sec-Fetch-User': '?1'
+			'Sec-Fetch-Dest': 'document'
+		}
+		mut extr := a.extractor
+		response := extr.request('${extr.root}${path}/', headers: headers, interval: false)!
+		return v(response.text())
+	})!.str()
+}
+
+// prepare_graphql makes the headers and the form of a query. `fieldname` can be ''.
+fn (mut a InstagramAPI) prepare_graphql(opname string, variables Value, fieldname string, subpath string) !(map[string]string, Value) {
+	mut extr := a.extractor
+	root := extr.root
+
+	mut path := subpath
+	if extr.user.truthy() {
+		path = '/${extr.user.at('username')!}${path}'
+	} else if path != '' {
+		path = '/instagram' + path
+	}
+
+	fb_lsd, fb_dtsg := a.extract_fb_tokens(path)!
+	info := a.opname_info(opname, path)!
+	docid := info.idx(0)!
+	params := info.idx(1)!
+	if params.truthy() {
+		for param in params.iter()! {
+			variables.setdefault('__relay_internal__pv__${param}relayprovider',
+				param != v('PolarisSEOIsCrawler'))
+		}
+	}
+
+	mut headers := {
+		'Accept':                '*/*'
+		'Content-Type':          'application/x-www-form-urlencoded'
+		'X-FB-Friendly-Name':    opname
+		'X-CSRFToken':           extr.csrf_token
+		'X-IG-App-ID':           '936619743392459'
+		'X-IG-Max-Touch-Points': '0'
+		'X-FB-LSD':              fb_lsd
+		'X-ASBD-ID':             '359341'
+		'Origin':                root
+		'Alt-Used':              value.slice(root, 8)
+		'Connection':            'keep-alive'
+		'Referer':               '${root}${path}/'
+		'Sec-Fetch-Dest':        'empty'
+		'Sec-Fetch-Mode':        'cors'
+		'Sec-Fetch-Site':        'same-site'
+	}
+	if fieldname != '' {
+		headers['X-Root-Field-Name'] = fieldname
+	}
+	body := dict({
+		'av':                       v('17841415137994167')
+		'__d':                      v('www')
+		'__user':                   v('0')
+		'__a':                      v('1')
+		'__req':                    v('0')
+		'__hs':                     v('20731.HYP%3Ainstagram_web_pkg.2.1...0')
+		'dpr':                      v('1')
+		'__ccg':                    v('EXCELLENT')
+		'__rev':                    v('1049285836')
+		'__hsi':                    v('7693193318680449885')
+		'__comet_req':              v('7')
+		'fb_dtsg':                  v(fb_dtsg)
+		'jazoest':                  v('26461')
+		'lsd':                      v(fb_lsd)
+		'fb_api_caller_class':      v('RelayModern')
+		'fb_api_req_friendly_name': v(opname)
+		'server_timestamps':        v('true')
+		'variables':                v(util.json_dumps(variables))
+		'doc_id':                   docid.or_(v(queries[opname]))
+	})
+
+	return headers, body
+}
+
+// load_graphql is the 'data' of a response, or the field of it that is called `fieldname`.
+fn (mut a InstagramAPI) load_graphql(response string, fieldname string) !Value {
+	// remove 'for (;;);' guard
+	result := response[response.index('{') or { 0 }..]
+
+	mut msg := ''
+	if data := util.json_loads(result) {
+		if res := graphql_data(data, fieldname) {
+			return res
+		}
+		errors := get(data, 'errors')!
+		description := data.get('errorDescription')
+		msg = if errors.truthy() {
+			'"${errors.idx(0)!.at('message')!}"'
+		} else if description.truthy() {
+			'"${data.get('errorSummary')} - ${description}"'
+		} else {
+			'Failed to load API data'
+		}
+	} else {
+		msg = 'Failed to load API data (${exception.name(err)}: ${err.msg()})'
+	}
+
+	a.extractor.log.debug('Server response:\n${result}')
+	return exception.abort(msg)
+}
+
+fn graphql_data(data Value, fieldname string) !Value {
+	res := data.at('data')!
+	return if fieldname == '' { res } else { res.at(fieldname)! }
+}
+
+fn (mut a InstagramAPI) call(endpoint string, args RequestArgs) !Value {
 	mut extr := a.extractor
 
-	url := if endpoint[0] == `/` { api_root + endpoint } else { endpoint }
-	return extr.request_json(url, RequestArgs{
+	return extr.request_json('https://www.instagram.com/api' + endpoint, RequestArgs{
 		...args
 		headers: {
-			'Accept':           '*/*'
-			'X-CSRFToken':      extr.csrf_token
-			'X-IG-App-ID':      '936619743392459'
-			'X-ASBD-ID':        '129477'
-			'X-IG-WWW-Claim':   extr.www_claim
-			'X-Requested-With': 'XMLHttpRequest'
-			'Connection':       'keep-alive'
-			'Referer':          extr.root + '/'
-			'Sec-Fetch-Dest':   'empty'
-			'Sec-Fetch-Mode':   'cors'
-			'Sec-Fetch-Site':   'same-origin'
+			'Accept':                '*/*'
+			'X-CSRFToken':           extr.csrf_token
+			'X-IG-App-ID':           '936619743392459'
+			'X-ASBD-ID':             '359341'
+			'X-IG-WWW-Claim':        extr.www_claim
+			'X-IG-Max-Touch-Points': '0'
+			'X-Requested-With':      'XMLHttpRequest'
 		}
 	})!
 }
 
-fn (mut a InstagramRestAPI) pagination(endpoint string, params Value, media bool) Posts {
-	return fn [mut a, endpoint, params, media] (emit Emit) ! {
+fn (mut a InstagramAPI) call_graphql(opname string, variables Value, args RequestArgs) !Value {
+	mut extr := a.extractor
+
+	headers, body := a.prepare_graphql(opname, variables, '', '')!
+
+	extr.log.debug('${opname} (${body.at('doc_id')!})')
+	extr.log.debug(body.at('variables')!.str())
+	response := extr.request(extr.root + '/api/graphql', RequestArgs{
+		...args
+		method:  'POST'
+		headers: headers
+		data:    body
+	})!
+	return a.load_graphql(response.text(), '')!
+}
+
+@[params]
+struct PaginationArgs {
+	media  bool // whether the posts are in the 'media' of the items
+	cursor bool = true
+}
+
+fn (mut a InstagramAPI) pagination(endpoint string, params Value, o PaginationArgs) Posts {
+	return fn [mut a, endpoint, params, o] (emit Emit) ! {
 		mut extr := a.extractor
-		params.set('max_id', extr.init_cursor())
+		if o.cursor {
+			params.set('max_id', extr.init_cursor())
+		}
 
 		for {
 			data := a.call(endpoint, params: params)!
 
 			for item in data.at('items')!.iter()! {
-				if media {
+				if o.media {
 					emit(item.at('media')!)!
 				} else {
 					emit(item)!
@@ -1755,37 +2035,22 @@ fn (mut a InstagramRestAPI) pagination(endpoint string, params Value, media bool
 			}
 
 			if !data.get('more_available').truthy() {
-				extr.update_cursor(value.none_)
+				if o.cursor {
+					extr.update_cursor(value.none_)
+				}
 				return
 			}
-			params.set('max_id', extr.update_cursor(data.at('next_max_id')!))
+			next_max_id := data.at('next_max_id')!
+			params.set('max_id', if o.cursor {
+				extr.update_cursor(next_max_id)
+			} else {
+				next_max_id
+			})
 		}
 	}
 }
 
-fn (mut a InstagramRestAPI) pagination_post(endpoint string, params Value) Posts {
-	return fn [mut a, endpoint, params] (emit Emit) ! {
-		mut extr := a.extractor
-		params.set('max_id', extr.init_cursor())
-
-		for {
-			data := a.call(endpoint, method: 'POST', data: params)!
-
-			for item in data.at('items')!.iter()! {
-				emit(item.at('media')!)!
-			}
-
-			info := data.at('paging_info')!
-			if !info.get('more_available').truthy() {
-				extr.update_cursor(value.none_)
-				return
-			}
-			params.set('max_id', extr.update_cursor(info.at('max_id')!))
-		}
-	}
-}
-
-fn (mut a InstagramRestAPI) pagination_sections(endpoint string, params Value) Posts {
+fn (mut a InstagramAPI) pagination_sections(endpoint string, params Value) Posts {
 	return fn [mut a, endpoint, params] (emit Emit) ! {
 		mut extr := a.extractor
 		params.set('max_id', extr.init_cursor())
@@ -1807,33 +2072,7 @@ fn (mut a InstagramRestAPI) pagination_sections(endpoint string, params Value) P
 	}
 }
 
-fn (mut a InstagramRestAPI) pagination_guides(endpoint string) Posts {
-	return fn [mut a, endpoint] (emit Emit) ! {
-		mut extr := a.extractor
-		params := dict({
-			'max_id': extr.init_cursor()
-		})
-
-		for {
-			data := a.call(endpoint, params: params)!
-
-			for item in data.at('items')!.iter()! {
-				for media in item.at('media_items')!.iter()! {
-					emit(media)!
-				}
-			}
-
-			next_max_id := data.get('next_max_id')
-			if !next_max_id.truthy() {
-				extr.update_cursor(value.none_)
-				return
-			}
-			params.set('max_id', extr.update_cursor(next_max_id))
-		}
-	}
-}
-
-fn (mut a InstagramRestAPI) pagination_following(endpoint string, params Value) Posts {
+fn (mut a InstagramAPI) pagination_following(endpoint string, params Value) Posts {
 	return fn [mut a, endpoint, params] (emit Emit) ! {
 		mut extr := a.extractor
 		// text.parse_int() is too small for cursors like '3414259811154179155_25025320'
@@ -1857,202 +2096,64 @@ fn (mut a InstagramRestAPI) pagination_following(endpoint string, params Value) 
 	}
 }
 
-@[heap]
-struct InstagramGraphqlAPI {
-mut:
-	extractor &Instagram
-	rest      &InstagramRestAPI
-}
-
-fn new_graphql_api(mut x Instagram) &InstagramGraphqlAPI {
-	return &InstagramGraphqlAPI{
-		extractor: x.instagram()
-		rest:      new_rest_api(mut x)
-	}
-}
-
-fn unsupported() IError {
-	return exception.abort('Unsupported with GraphQL API')
-}
-
-// no_attribute is the error for what upstream's class does not have.
-fn no_attribute(name string) IError {
-	return value.new_error('AttributeError', "'InstagramGraphqlAPI' object has no attribute '${name}'")
-}
-
-fn (mut a InstagramGraphqlAPI) guide(guide_id string) !Value {
-	return unsupported()
-}
-
-fn (mut a InstagramGraphqlAPI) guide_media(guide_id string) !Posts {
-	return unsupported()
-}
-
-fn (mut a InstagramGraphqlAPI) highlights_media(user_id Value) !Posts {
-	return unsupported()
-}
-
-fn (mut a InstagramGraphqlAPI) reels_media(reel_ids Value) !Value {
-	return unsupported()
-}
-
-fn (mut a InstagramGraphqlAPI) user_collection(collection_id string) !Posts {
-	return unsupported()
-}
-
-fn (mut a InstagramGraphqlAPI) user_saved() !Posts {
-	return unsupported()
-}
-
-fn (mut a InstagramGraphqlAPI) reels_tray() !Value {
-	return no_attribute('reels_tray')
-}
-
-fn (mut a InstagramGraphqlAPI) user_followers(user_id Value) !Posts {
-	return no_attribute('user_followers')
-}
-
-fn (mut a InstagramGraphqlAPI) user_following(user_id Value) !Posts {
-	return no_attribute('user_following')
-}
-
-fn (mut a InstagramGraphqlAPI) user_by_screen_name(screen_name string) !Value {
-	return a.rest.user_by_screen_name(screen_name)!
-}
-
-fn (mut a InstagramGraphqlAPI) user_by_id(user_id string) !Value {
-	return a.rest.user_by_id(user_id)!
-}
-
-fn (mut a InstagramGraphqlAPI) user_id(screen_name string, check_private bool) !Value {
-	return a.rest.user_id(screen_name, check_private)!
-}
-
-fn (mut a InstagramGraphqlAPI) highlights_tray(user_id Value) ![]Value {
-	query_hash := 'd4d88dc1500312af6f937f7b804c68c3'
-	variables := dict({
-		'user_id':                   user_id
-		'include_chaining':          v(false)
-		'include_reel':              v(false)
-		'include_suggested_users':   v(false)
-		'include_logged_out_extras': v(true)
-		'include_highlight_reels':   v(true)
-		'include_live_status':       v(false)
-	})
-	edges := a.call(query_hash, variables)!.at('user', 'edge_highlight_reels', 'edges')!
-	mut nodes := []Value{}
-	for edge in edges.iter()! {
-		nodes << edge.at('node')!
-	}
-	return nodes
-}
-
-fn (mut a InstagramGraphqlAPI) media(shortcode string) !Posts {
-	return list_posts(a.media_list(v(shortcode))!)
-}
-
-fn (mut a InstagramGraphqlAPI) media_item(id Value) !Value {
-	return a.media_list(id)!.idx(0)!
-}
-
-fn (mut a InstagramGraphqlAPI) media_list(shortcode Value) !Value {
-	query_hash := '9f8827793ef34641b2fb195d4d41151c'
-	variables := dict({
-		'shortcode':             shortcode
-		'child_comment_count':   v(3)
-		'fetch_comment_count':   v(40)
-		'parent_comment_count':  v(24)
-		'has_threaded_comments': v(true)
-	})
-	data := a.call(query_hash, variables)!
-	if !data.is_dict() {
-		return value.new_error('AttributeError', "'${data.type_name()}' object has no attribute 'get'")
-	}
-	media := data.get('shortcode_media')
-	return if media.truthy() { v([media]) } else { new_list() }
-}
-
-fn (mut a InstagramGraphqlAPI) tags_media(tag string) !Posts {
-	query_hash := '9b498c08113f1e09617a1703c22b2f32'
-	variables := dict({
-		'tag_name': v(text.unescape(tag))
-		'first':    v(24)
-	})
-	return a.pagination(query_hash, variables, 'hashtag', 'edge_hashtag_to_media')
-}
-
-fn (mut a InstagramGraphqlAPI) user_clips(user_id Value) !Posts {
-	return a.user_pagination('bc78b344a68ed16dd5d7f264681c4c76', user_id)
-}
-
-fn (mut a InstagramGraphqlAPI) user_feed(user_id Value) !Posts {
-	return a.user_pagination('69cba40317214236af40e7efa697781d', user_id)
-}
-
-fn (mut a InstagramGraphqlAPI) user_tagged(user_id Value) !Posts {
-	return a.user_pagination('be13233562af2d229b008d2976b998b5', user_id)
-}
-
-fn (mut a InstagramGraphqlAPI) user_pagination(query_hash string, user_id Value) Posts {
-	return a.pagination(query_hash, dict({
-		'id':    user_id
-		'first': v(24)
-	}), 'user', '')
-}
-
-fn (mut a InstagramGraphqlAPI) call(query_hash string, variables Value) !Value {
-	mut extr := a.extractor
-
-	url := 'https://www.instagram.com/graphql/query/'
-	params := v({
-		'query_hash': query_hash
-		'variables':  util.json_dumps(variables)
-	})
-	headers := {
-		'Accept':           '*/*'
-		'X-CSRFToken':      extr.csrf_token
-		'X-Instagram-AJAX': '1006267176'
-		'X-IG-App-ID':      '936619743392459'
-		'X-ASBD-ID':        '198387'
-		'X-IG-WWW-Claim':   extr.www_claim
-		'X-Requested-With': 'XMLHttpRequest'
-		'Referer':          extr.root + '/'
-	}
-	return extr.request_json(url, params: params, headers: headers)!.at('data')!
-}
-
-// pagination goes through the pages of `key_data`. Its posts are in `key_edge`, or in its first value.
-fn (mut a InstagramGraphqlAPI) pagination(query_hash string, variables Value, key_data string, key_edge string) Posts {
-	return fn [mut a, query_hash, variables, key_data, key_edge] (emit Emit) ! {
+fn (mut a InstagramAPI) pagination_graphql(opname string, variables Value, fieldname string, path string) Posts {
+	return fn [mut a, opname, variables, fieldname, path] (emit Emit) ! {
 		mut extr := a.extractor
-		variables.set('after', extr.init_cursor())
+		url := extr.root + '/graphql/query'
+
+		reposts := variables.has('max_id')
+		cursor := if reposts { 'max_id' } else { 'after' }
+		variables.set(cursor, extr.init_cursor())
+		mut headers, body := a.prepare_graphql(opname, variables, fieldname, path)!
 
 		for {
-			mut data := a.call(query_hash, variables)!.at(key_data)!
-			if key_edge != '' {
-				data = data.at(key_edge)!
-			} else if data.is_dict() {
-				data = data.values()[0] or {
-					return value.new_error('RuntimeError', 'generator raised StopIteration')
+			extr.log.debug('${opname} (${body.at('doc_id')!})')
+			extr.log.debug(body.at('variables')!.str())
+			headers['X-CSRFToken'] = extr.csrf_token
+			response := extr.request(url, method: 'POST', headers: headers.clone(), data: body)!
+			mut data := a.load_graphql(response.text(), fieldname)!
+
+			if reposts {
+				data = data.at('user_reposts_timeline')!
+
+				for item in data.at('repost_grid_items')!.iter()! {
+					emit(item.at('media')!)!
 				}
+
+				if !data.get('repost_more_available').truthy() {
+					break
+				}
+				variables.set(cursor, extr.update_cursor(data.at('repost_next_max_id')!))
 			} else {
-				return value.new_error('AttributeError', "'${data.type_name()}' object has no attribute 'values'")
+				if data.is_none() {
+					return value.new_error('TypeError', "argument of type 'NoneType' is not iterable")
+				}
+				if !data.has('edges') {
+					mut found := false
+					for val in data.values() {
+						if val.is_dict() && val.has('edges') {
+							data = val
+							found = true
+							break
+						}
+					}
+					if !found {
+						break
+					}
+				}
+
+				for edge in data.at('edges')!.iter()! {
+					emit(edge.at('node')!)!
+				}
+
+				info := data.get('page_info')
+				if !info.truthy() || !info.get('has_next_page').truthy() {
+					break
+				}
+				variables.set(cursor, extr.update_cursor(info.at('end_cursor')!))
 			}
 
-			for edge in data.at('edges')!.iter()! {
-				emit(edge.at('node')!)!
-			}
-
-			info := data.at('page_info')!
-			if !info.at('has_next_page')!.truthy() {
-				extr.update_cursor(value.none_)
-				return
-			} else if !data.at('edges')!.truthy() {
-				// upstream means to raise "USER's posts are private" here, but its class has no `exc`
-				return no_attribute('exc')
-			}
-
-			variables.set('after', extr.update_cursor(info.at('end_cursor')!))
+			body.set('variables', util.json_dumps(variables))
 		}
 	}
 }

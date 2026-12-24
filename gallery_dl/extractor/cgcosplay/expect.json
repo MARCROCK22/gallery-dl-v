@@ -1,0 +1,126 @@
+[{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cgcosplay",
+ "class": "CgcosplayPostExtractor",
+ "directory": ["{category}", "{post_id} {title}"],
+ "filename": "{num:>03} {filename[:180]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"categories": ["some cat", "two"], "count": 4, "date": {"$date": "2025-01-02T15:04:00"}, "description": "Some \"text\"", "post_id": 12345, "tags": ["a&b", "c"], "title": "Some & Title"}],
+  ["url", "https://cgcosplay.org/wp-content/uploads/2025/01/name-1.jpg", {"categories": ["some cat", "two"], "count": 4, "date": {"$date": "2025-01-02T15:04:00"}, "description": "Some \"text\"", "extension": "jpg", "filename": "name-1", "height": 1200, "num": 1, "post_id": 12345, "tags": ["a&b", "c"], "title": "Some & Title", "url": "https://cgcosplay.org/wp-content/uploads/2025/01/name-1.jpg", "width": 800}],
+  ["url", "https://cgcosplay.org/wp-content/uploads/2025/01/name-2.png", {"categories": ["some cat", "two"], "count": 4, "date": {"$date": "2025-01-02T15:04:00"}, "description": "Some \"text\"", "extension": "png", "filename": "name-2", "height": 0, "num": 2, "post_id": 12345, "tags": ["a&b", "c"], "title": "Some & Title", "url": "https://cgcosplay.org/wp-content/uploads/2025/01/name-2.png", "width": 0}],
+  ["url", "ytdl:https://cdn.example.org/v/master.m3u8?t=1", {"_ytdl_extra": {"http_headers": {"Referer": "https://cgcosplay.org/"}}, "_ytdl_manifest": "hls", "_ytdl_manifest_headers": {"Referer": "https://cgcosplay.org/"}, "categories": ["some cat", "two"], "count": 4, "date": {"$date": "2025-01-02T15:04:00"}, "description": "Some \"text\"", "extension": "m3u8", "filename": "master", "num": 3, "post_id": 12345, "tags": ["a&b", "c"], "title": "Some & Title", "url": "ytdl:https://cdn.example.org/v/master.m3u8?t=1"}],
+  ["url", "https://cgcosplay.org/wp-content/uploads/2025/01/name-3.jpg", {"categories": ["some cat", "two"], "count": 4, "date": {"$date": "2025-01-02T15:04:00"}, "description": "Some \"text\"", "extension": "jpg", "filename": "name-3", "height": 1200, "num": 4, "post_id": 12345, "tags": ["a&b", "c"], "title": "Some & Title", "url": "https://cgcosplay.org/wp-content/uploads/2025/01/name-3.jpg", "width": 800}]
+ ],
+ "order": [3, 3, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cgcosplay.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cgcosplay.org/12345/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://player.example.org/embed?id=1&t=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://player.example.org/embed/2"}
+ ],
+ "root": "https://cgcosplay.org",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cgcosplay",
+ "class": "CgcosplayPostExtractor",
+ "directory": ["{category}", "{post_id} {title}"],
+ "filename": "{num:>03} {filename[:180]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"categories": ["some cat", "two"], "count": 1, "date": {"$date": "2025-01-02T15:04:00"}, "description": "Some \"text\"", "post_id": 12345, "tags": ["a&b", "c"], "title": "Some & Title"}],
+  ["url", "https://cgcosplay.org/wp-content/uploads/2025/01/name-1.jpg", {"categories": ["some cat", "two"], "count": 1, "date": {"$date": "2025-01-02T15:04:00"}, "description": "Some \"text\"", "extension": "jpg", "filename": "name-1", "height": 1200, "num": 1, "post_id": 12345, "tags": ["a&b", "c"], "title": "Some & Title", "url": "https://cgcosplay.org/wp-content/uploads/2025/01/name-1.jpg", "width": 800}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cgcosplay.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cgcosplay.org/12345/"}
+ ],
+ "root": "https://cgcosplay.org",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cgcosplay",
+ "class": "CgcosplayPostExtractor",
+ "directory": ["{category}", "{post_id} {title}"],
+ "filename": "{num:>03} {filename[:180]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"categories": [], "count": 0, "date": {"$date": null}, "description": "Some \"text\"", "post_id": 12345, "tags": [], "title": "Page"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cgcosplay.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cgcosplay.org/12345/"}
+ ],
+ "root": "https://cgcosplay.org",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cgcosplay",
+ "class": "CgcosplayPostExtractor",
+ "directory": ["{category}", "{post_id} {title}"],
+ "filename": "{num:>03} {filename[:180]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"categories": [], "count": 0, "date": {"$date": null}, "description": "", "post_id": 12345, "tags": [], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cgcosplay.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cgcosplay.org/12345/"}
+ ],
+ "root": "https://cgcosplay.org",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cgcosplay",
+ "class": "CgcosplayPostExtractor",
+ "directory": ["{category}", "{post_id} {title}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://player.example.org/embed?id=1&t=2'"],
+ "filename": "{num:>03} {filename[:180]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cgcosplay.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cgcosplay.org/12345/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://player.example.org/embed?id=1&t=2"}
+ ],
+ "root": "https://cgcosplay.org",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cgcosplay",
+ "class": "CgcosplayPostExtractor",
+ "directory": ["{category}", "{post_id} {title}"],
+ "error": ["NotFoundError", "Requested post could not be found"],
+ "filename": "{num:>03} {filename[:180]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cgcosplay.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cgcosplay.org/12345/"}
+ ],
+ "root": "https://cgcosplay.org",
+ "status": 4,
+ "subcategory": "post"
+}]

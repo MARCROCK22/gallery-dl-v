@@ -1,0 +1,168 @@
+{
+ "responses": [],
+ "cases": [
+  {"url": "https://www.artstation.com/Some_User/",
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}},
+    {"url": "https://www.artstation.com/projects/AAA.json", "json": {"id": 101, "hash_id": "AAA", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 21, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}]}},
+    {"url": "https://www.artstation.com/projects/BBB.json", "json": {"id": 102, "hash_id": "BBB", "title": "One &amp; <b>Two</b>", "description": null, "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 22, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}, {"id": 23, "has_image": false, "has_embedded_player": false, "player_embedded": null}]}},
+    {"url": "https://www.artstation.com/projects/CCC.json", "status": 404, "reason": "Not Found", "text": ""},
+    {"url": "https://www.artstation.com/projects/DDD.json", "json": {"id": 100, "hash_id": "DDD", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": []}},
+    {"url": "https://www.artstation.com/users/Some_User/projects.json?album_id=all&page=1", "json": {"data": [{"hash_id": "AAA"}, {"hash_id": "BBB"}], "total_count": 4}},
+    {"url": "https://www.artstation.com/users/Some_User/projects.json?album_id=all&page=2", "json": {"data": [{"hash_id": "CCC"}, {"hash_id": "DDD"}], "total_count": 4}}
+   ]},
+  {"url": "https://some-user.artstation.com/projects", "options": {"max-posts": 1},
+   "responses": [
+    {"url": "https://www.artstation.com/users/some-user/quick.json", "json": {"id": 8, "username": "some-user"}},
+    {"url": "https://www.artstation.com/projects/AAA.json", "json": {"id": 101, "hash_id": "AAA", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 21, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}]}},
+    {"url": "https://www.artstation.com/users/some-user/projects.json?album_id=all&page=1", "json": {"data": [{"hash_id": "AAA"}, {"hash_id": "BBB"}], "total_count": 3}}
+   ]},
+  {"url": "https://some_user.artstation.com", "options": {"artstation": {"max-posts": 2}},
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}},
+    {"url": "https://www.artstation.com/projects/AAA.json", "json": {"id": 101, "hash_id": "AAA", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 21, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}]}},
+    {"url": "https://www.artstation.com/projects/BBB.json", "json": {"id": 101, "hash_id": "BBB", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 22, "has_image": false, "has_embedded_player": false, "player_embedded": null}]}},
+    {"url": "https://www.artstation.com/users/some_user/projects.json?album_id=all&page=1", "json": {"data": [{"hash_id": "AAA"}], "total_count": 3}},
+    {"url": "https://www.artstation.com/users/some_user/projects.json?album_id=all&page=2", "json": {"data": [{"hash_id": "BBB"}], "total_count": 3}}
+   ]},
+  {"url": "https://www.artstation.com/some_user/albums/all", "options": {"max-posts": "3"},
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}}
+   ]},
+  {"url": "https://www.artstation.com/some_user", "options": {"max-posts": -1},
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}}
+   ]},
+  {"url": "https://www.artstation.com/nobody",
+   "responses": [
+    {"url": "https://www.artstation.com/users/nobody/quick.json", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://www.artstation.com/some_user",
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}},
+    {"url": "https://www.artstation.com/users/some_user/projects.json?album_id=all&page=1", "json": {"data": [{"id": 1}], "total_count": 1}}
+   ]},
+  {"url": "https://www.artstation.com/some_user",
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}},
+    {"url": "https://www.artstation.com/projects/AAA.json", "json": {"id": 101, "hash_id": "AAA", "title": null, "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 21, "has_image": false, "has_embedded_player": false, "player_embedded": null}]}},
+    {"url": "https://www.artstation.com/users/some_user/projects.json?album_id=all&page=1", "json": {"data": [{"hash_id": "AAA"}], "total_count": 1}}
+   ]},
+  {"url": "https://www.artstation.com/some_user",
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}},
+    {"url": "https://www.artstation.com/users/some_user/projects.json?album_id=all&page=1", "json": {"data": [], "total_count": null}}
+   ]},
+  {"url": "https://www.artstation.com/some_user/albums/12",
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}},
+    {"url": "https://www.artstation.com/projects/AAA.json", "json": {"id": 101, "hash_id": "AAA", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 21, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}]}},
+    {"url": "https://www.artstation.com/users/some_user/projects.json?album_id=12&page=1", "json": {"data": [{"hash_id": "AAA"}], "total_count": 1}}
+   ]},
+  {"url": "https://some_user.artstation.com/albums/13",
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}}
+   ]},
+  {"url": "https://www.artstation.com/some_user/likes",
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}},
+    {"url": "https://www.artstation.com/users/some_user/likes.json?page=1", "json": {"data": [], "total_count": 0}}
+   ]},
+  {"url": "https://www.artstation.com/some_user/collections/77",
+   "responses": [
+    {"url": "https://www.artstation.com/collections/77.json?username=some_user", "json": {"id": 77, "name": "テスト", "user_id": 7}},
+    {"url": "https://www.artstation.com/projects/AAA.json", "json": {"id": 101, "hash_id": "AAA", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 21, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}]}},
+    {"url": "https://www.artstation.com/collections/77/projects.json?collection_id=77&page=1", "json": {"data": [{"hash_id": "AAA"}], "total_count": 1}}
+   ]},
+  {"url": "https://www.artstation.com/some_user/collections/78",
+   "responses": [
+    {"url": "https://www.artstation.com/collections/78.json?username=some_user", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://www.artstation.com/some_user/collections/",
+   "responses": [
+    {"url": "https://www.artstation.com/collections.json?username=some_user", "json": [{"id": 77, "name": "one"}, {"id": 78, "name": "two"}]}
+   ]},
+  {"url": "https://www.artstation.com/challenges/some-name/categories/23/submissions",
+   "responses": [
+    {"url": "https://www.artstation.com/api/v2/competition/challenges/23.json", "json": {"id": 23, "title": "Some"}},
+    {"url": "https://www.artstation.com/api/v2/competition/submissions.json?page=1&per_page=50&challenge_id=23&sort_by=popular", "json": {"data": [{"id": 5}, {"id": 6}], "total_count": 3}},
+    {"url": "https://www.artstation.com/api/v2/competition/submissions.json?page=2&per_page=50&challenge_id=23&sort_by=popular", "json": {"data": [{"id": 7}], "total_count": 3}},
+    {"url": "https://www.artstation.com/api/v2/competition/submissions/5/submission_updates.json?page=1&per_page=50", "json": {"data": [{"id": 1, "submission_id": 5, "body": "<a href=\"https://cdna.artstation.com/p/assets/submissions/x/001/002/003/large/a.jpg?1\"></a><a href=\"https://cdna.artstation.com/p/assets/submissions/x/001/002/003/large/a.jpg?1\"></a><a href=\"https://cdna.artstation.com/p/assets/submissions/001/002/004/large/b.png\"></a><a href=\"/short\"></a>"}], "total_count": 2}},
+    {"url": "https://www.artstation.com/api/v2/competition/submissions/5/submission_updates.json?page=2&per_page=50", "json": {"data": [{"id": 2, "submission_id": 5, "body": "<p>none</p>"}], "total_count": 2}},
+    {"url": "https://www.artstation.com/api/v2/competition/submissions/6/submission_updates.json?page=1&per_page=50", "json": {"data": [], "total_count": 0}},
+    {"url": "https://www.artstation.com/api/v2/competition/submissions/7/submission_updates.json?page=1&per_page=50", "json": {"data": [{"id": 3, "submission_id": 7, "body": null}], "total_count": 1}}
+   ]},
+  {"url": "https://www.artstation.com/contests/some-name/challenges/23?sorting=latest",
+   "responses": [
+    {"url": "https://www.artstation.com/api/v2/competition/challenges/23.json", "json": {"id": 23, "title": "Some"}},
+    {"url": "https://www.artstation.com/api/v2/competition/submissions.json?page=1&per_page=50&challenge_id=23&sort_by=latest", "json": {"data": [], "total_count": 0}}
+   ]},
+  {"url": "https://www.artstation.com/search?query=some%2520thing&sort_by=Rank&tags=a,b&medium_ids=1,2&page=9",
+   "responses": [
+    {"url": "https://www.artstation.com/api/v2/csrf_protection/token.json", "json": {"public_csrf_token": "tok/en=="}, "method": "POST"},
+    {"url": "https://www.artstation.com/projects/AAA.json", "json": {"id": 101, "hash_id": "AAA", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 21, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}]}},
+    {"url": "https://www.artstation.com/projects/BBB.json", "json": {"id": 101, "hash_id": "BBB", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 22, "has_image": false, "has_embedded_player": false, "player_embedded": null}]}},
+    {"url": "https://www.artstation.com/api/v2/search/projects.json", "json": {"data": [{"hash_id": "AAA"}], "total_count": 2}, "method": "POST"},
+    {"url": "https://www.artstation.com/api/v2/search/projects.json", "json": {"data": [{"hash_id": "BBB"}], "total_count": 2}, "method": "POST"}
+   ]},
+  {"url": "https://www.artstation.com/search/?q=other", "options": {"artstation": {"search": {"pro-first": false}}},
+   "responses": [
+    {"url": "https://www.artstation.com/api/v2/csrf_protection/token.json", "json": {"public_csrf_token": "tok/en=="}, "method": "POST"},
+    {"url": "https://www.artstation.com/api/v2/search/projects.json", "json": {"data": [], "total_count": 0}, "method": "POST"}
+   ]},
+  {"url": "https://www.artstation.com/search?sort_by=rank",
+   "responses": [
+    {"url": "https://www.artstation.com/api/v2/csrf_protection/token.json", "json": {"public_csrf_token": "tok/en=="}, "method": "POST"},
+    {"url": "https://www.artstation.com/api/v2/search/projects.json", "json": {"data": [], "total_count": 0}, "method": "POST"}
+   ]},
+  {"url": "https://www.artstation.com/artwork?sorting=latest&page=4",
+   "responses": [
+    {"url": "https://www.artstation.com/projects/AAA.json", "json": {"id": 101, "hash_id": "AAA", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 21, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}]}},
+    {"url": "https://www.artstation.com/projects.json?sorting=latest&page=1", "json": {"data": [{"hash_id": "AAA"}], "total_count": 1}}
+   ]},
+  {"url": "https://www.artstation.com/artwork?sorting",
+   "responses": [
+    {"url": "https://www.artstation.com/projects.json?page=1", "json": {"data": [], "total_count": 0}}
+   ]},
+  {"url": "https://www.artstation.com/artwork/EEE",
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}},
+    {"url": "https://www.artstation.com/projects/EEE.json", "json": {"id": 111, "hash_id": "EEE", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 21, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}, {"id": 22, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/004/original/noquery.png"}, {"id": 23, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/covers/images/001/large/cover.jpg?15"}, {"id": 24, "has_image": true, "has_embedded_player": true, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/1\"></iframe>", "image_url": "https://cdna.artstation.com/p/assets/marmosets/attachments/010/large/t.jpg?1"}, {"id": 25, "has_image": true, "has_embedded_player": true, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/2\"></iframe>", "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/011/large/t.jpg?1"}, {"id": 26, "has_image": true, "has_embedded_player": true, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/3\"></iframe>", "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/012/large/t.jpg?1"}, {"id": 27, "has_image": true, "has_embedded_player": true, "player_embedded": "<iframe src='https://player.example.org/embed/abc.x?rel=0'></iframe>", "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}, {"id": 28, "has_image": false, "has_embedded_player": true, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/4\"></iframe>"}, {"id": 29, "has_image": false, "has_embedded_player": true, "player_embedded": "<iframe></iframe>"}, {"has_image": false, "has_embedded_player": true, "player_embedded": null}, {"id": 31, "has_image": false, "has_embedded_player": false, "player_embedded": null}]}},
+    {"url": "https://www.artstation.com/embed/1", "text": "<script>marmoset.embed(\"https://cdna.artstation.com/p/assets/marmosets/attachments/010/original/Some-Viewer.mview?1500\", {width: 1});</script>"},
+    {"url": "https://www.artstation.com/embed/2", "text": "<script src=\"x.js\"></script><video id=\"video\"><source src=\"https://cdn.artstation.com/p/video_sources/000/clip-1.mp4\"></video>"},
+    {"url": "https://www.artstation.com/embed/3", "text": "<div>nothing here</div>"}
+   ]},
+  {"url": "https://www.artstation.com/projects/EEE", "options": {"previews": true, "external": true},
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}},
+    {"url": "https://www.artstation.com/projects/EEE.json", "json": {"id": 111, "hash_id": "EEE", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 21, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}, {"id": 22, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/004/original/noquery.png"}, {"id": 23, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/covers/images/001/large/cover.jpg?15"}, {"id": 24, "has_image": true, "has_embedded_player": true, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/1\"></iframe>", "image_url": "https://cdna.artstation.com/p/assets/marmosets/attachments/010/large/t.jpg?1"}, {"id": 25, "has_image": true, "has_embedded_player": true, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/2\"></iframe>", "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/011/large/t.jpg?1"}, {"id": 26, "has_image": true, "has_embedded_player": true, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/3\"></iframe>", "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/012/large/t.jpg?1"}, {"id": 27, "has_image": true, "has_embedded_player": true, "player_embedded": "<iframe src='https://player.example.org/embed/abc.x?rel=0'></iframe>", "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}, {"id": 28, "has_image": false, "has_embedded_player": true, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/4\"></iframe>"}, {"id": 29, "has_image": false, "has_embedded_player": true, "player_embedded": "<iframe></iframe>"}, {"has_image": false, "has_embedded_player": true, "player_embedded": null}, {"id": 31, "has_image": false, "has_embedded_player": false, "player_embedded": null}]}},
+    {"url": "https://www.artstation.com/embed/1", "text": "<script>marmoset.embed(\"https://cdna.artstation.com/p/assets/marmosets/attachments/010/original/Some-Viewer.mview?1500\", {width: 1});</script>"},
+    {"url": "https://www.artstation.com/embed/2", "text": "<script src=\"x.js\"></script><video id=\"video\"><source src=\"https://cdn.artstation.com/p/video_sources/000/clip-1.mp4\"></video>"},
+    {"url": "https://www.artstation.com/embed/3", "text": "<div>nothing here</div>"}
+   ]},
+  {"url": "https://artstn.co/p/EEE", "options": {"previews": true, "videos": false, "mviews": false},
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}},
+    {"url": "https://www.artstation.com/projects/EEE.json", "json": {"id": 111, "hash_id": "EEE", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 21, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}, {"id": 22, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/004/original/noquery.png"}, {"id": 23, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/covers/images/001/large/cover.jpg?15"}, {"id": 24, "has_image": true, "has_embedded_player": true, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/1\"></iframe>", "image_url": "https://cdna.artstation.com/p/assets/marmosets/attachments/010/large/t.jpg?1"}, {"id": 25, "has_image": true, "has_embedded_player": true, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/2\"></iframe>", "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/011/large/t.jpg?1"}, {"id": 26, "has_image": true, "has_embedded_player": true, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/3\"></iframe>", "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/012/large/t.jpg?1"}, {"id": 27, "has_image": true, "has_embedded_player": true, "player_embedded": "<iframe src='https://player.example.org/embed/abc.x?rel=0'></iframe>", "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}, {"id": 28, "has_image": false, "has_embedded_player": true, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/4\"></iframe>"}, {"id": 29, "has_image": false, "has_embedded_player": true, "player_embedded": "<iframe></iframe>"}, {"has_image": false, "has_embedded_player": true, "player_embedded": null}, {"id": 31, "has_image": false, "has_embedded_player": false, "player_embedded": null}]}}
+   ]},
+  {"url": "https://www.artstation.com/artwork/FFF",
+   "responses": [
+    {"url": "https://www.artstation.com/projects/FFF.json", "status": 404, "reason": "Not Found", "text": ""},
+    {"url": "https://www.artstation.com/users//quick.json", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://www.artstation.com/artwork/GGG",
+   "responses": [
+    {"url": "https://www.artstation.com/projects/GGG.json", "json": {"id": 101, "hash_id": "GGG", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"username": null}, "assets": [{"id": 21, "has_image": false, "has_embedded_player": false, "player_embedded": null}]}}
+   ]},
+  {"url": "https://www.artstation.com/artwork/HHH",
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/quick.json", "json": {"id": 7, "username": "Some_User", "full_name": "Some User", "albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}]}},
+    {"url": "https://www.artstation.com/projects/HHH.json", "json": {"id": 102, "hash_id": "HHH", "title": "One &amp; <b>Two</b>", "description": "<p>First &amp; line</p>\n<p>second</p>", "created_at": "2024-02-03T04:05:06.000+01:00", "user": {"id": 7, "username": "Some_User"}, "assets": [{"id": 21, "has_image": true, "has_embedded_player": false, "player_embedded": null, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000"}, {"has_image": true, "has_embedded_player": false, "image_url": null}]}}
+   ]},
+  {"url": "https://www.artstation.com/some_user/following",
+   "responses": [
+    {"url": "https://www.artstation.com/users/some_user/following.json?page=1", "json": {"data": [{"id": 1, "username": "one"}], "total_count": 2}},
+    {"url": "https://www.artstation.com/users/some_user/following.json?page=2", "json": {"data": [{"id": 2, "username": "two-b"}], "total_count": 2}}
+   ]}
+ ]
+}

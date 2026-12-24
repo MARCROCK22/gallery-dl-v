@@ -10,7 +10,7 @@
   v-src,
   vc-src,
   # What runs the user's own Python functions, Jinja templates, and yt-dlp.
-  python ? python3.withPackages (ps: [
+  pythonEnv ? python3.withPackages (ps: [
     ps.jinja2
     ps.yt-dlp
   ]),
@@ -51,7 +51,7 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
     install -Dt $out/bin gallery-dl
-    wrapProgram $out/bin/gallery-dl --prefix PATH : ${lib.makeBinPath [ python ]}
+    wrapProgram $out/bin/gallery-dl --prefix PATH : ${lib.makeBinPath [ pythonEnv ]}
     installManPage data/man/*
     installShellCompletion --bash data/completion/gallery-dl
     installShellCompletion --fish data/completion/gallery-dl.fish

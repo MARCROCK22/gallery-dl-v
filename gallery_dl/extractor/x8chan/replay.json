@@ -1,8 +1,35 @@
 {
  "cases": [
-  {"url": "https://8chan.moe/vhs/res/4.html"},
-  {"url": "https://8chan.se/vhs/last/4.html", "options": {"cookies": {"TOS20250418": "1"}}},
-  {"url": "https://8chan.cc/vhs/"},
-  {"url": "8chan.moe/vhs/2.html"}
+  {"url": "https://8chan.moe/vhs/res/4.html",
+   "responses": [
+    {"url": "https://8chan.moe/.static/pages/confirmed.html", "status": 302, "reason": "Found", "headers": {"Location": "/", "Set-Cookie": ["a=b; Path=/", "TOS20260101=1; Path=/"]}, "text": ""},
+    {"url": "https://8chan.moe/vhs/res/4.json", "json": {"threadId": 4, "boardUri": "vhs", "subject": "s", "files": [{"path": "/.media/a.png", "originalName": "one.PNG"}, {"path": "/.media/b", "originalName": "b"}], "posts": [{"postId": 5, "files": []}, {"postId": 6, "message": "m", "files": [{"path": "/.media/c.webm", "originalName": "c d.webm"}]}, {"postId": 7}]}},
+    {"url": "https://8chan.moe/captcha.js?d=Thu+Jan+15+2026+12%3A00%3A00+GMT%2B0000+%28UTC%29", "headers": {"Set-Cookie": ["captchaid=abc; Path=/; Expires=Thu, 15 Jan 2026 13:00:00 GMT", "captchaexpiration=Thu, 15 Jan 2026 13:00:00 GMT; Path=/; Expires=Thu, 15 Jan 2026 13:00:00 GMT"]}, "text": "x"}
+   ]},
+  {"url": "https://8chan.se/vhs/last/4.html", "options": {"cookies": {"TOS20250418": "1", "else": "2"}},
+   "responses": [
+    {"url": "https://8chan.se/.static/pages/confirmed.html", "text": "<html>"},
+    {"url": "https://8chan.se/vhs/res/4.json", "json": {"threadId": 4, "boardUri": "vhs"}},
+    {"url": "https://8chan.se/captcha.js*", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://8chan.st/vhs/res/8.html", "cache": {"8chan.cookies_tos_name": "TOS20260202", "8chan.cookies_prepare": {"$cookies": "8chan.st\tFALSE\t/\tFALSE\t0\tcaptchaid\tabc"}},
+   "responses": [
+    {"url": "https://8chan.st/vhs/res/8.json", "json": {"threadId": 8, "files": [{"path": "/.media/a.png", "originalName": "a.png"}]}}
+   ]},
+  {"url": "https://8chan.cc/vhs/res/404.html", "cache": {"8chan.cookies_tos_name": "TOS20260202"},
+   "responses": [
+    {"url": "https://8chan.cc/vhs/res/404.json", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://8chan.cc/vhs/",
+   "responses": [
+    {"url": "https://8chan.cc/.static/pages/confirmed.html", "headers": {"Set-Cookie": "tos=1; Path=/"}, "text": ""},
+    {"url": "https://8chan.cc/vhs/1.json", "json": {"pageCount": 1, "threads": [{"threadId": 1, "x": 1}]}}
+   ]},
+  {"url": "8chan.moe/vhs/2.html", "cache": {"8chan.cookies_tos_name": "TOS20260202"},
+   "responses": [
+    {"url": "https://8chan.moe/vhs/2.json", "json": {"pageCount": 4, "threads": [{"threadId": 1}, {"threadId": 2, "x": 1}]}},
+    {"url": "https://8chan.moe/vhs/3.json", "json": {"threads": [{"threadId": 3}]}},
+    {"url": "https://8chan.moe/vhs/4.json", "json": {"threads": []}}
+   ]}
  ]
 }

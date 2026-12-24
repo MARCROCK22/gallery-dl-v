@@ -1,4 +1,4 @@
-// Copyright 2017-2023 Mike Fährmann
+// Copyright 2017-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -43,7 +43,7 @@ fn (mut x WarosuThread) setup() ! {
 fn (mut x WarosuThread) items() ! {
 	page := x.request('${x.root}/${x.board}/thread/${x.thread_id}')!.text()
 	data := x.metadata(page)!
-	posts := x.posts(page)
+	posts := x.posts(page)!
 
 	if !data.get('title').truthy() {
 		title := text.unescape(text.remove_html(posts[0].get('com').str()))
@@ -69,29 +69,31 @@ fn (mut x WarosuThread) items() ! {
 }
 
 fn (x &WarosuThread) metadata(page string) !Value {
-	boardname := text.extr(page, '<title>', '</title>')
-	title := text.unescape(text.extr(page, 'class=filetitle>', '<'))
 	return value.dict({
 		'board':      v(x.board)
-		'board_name': v(boardname.split(' - ')[1] or {
-			return value.new_error('IndexError', 'list index out of range')
-		})
 		'thread':     v(x.thread_id)
-		'title':      v(title)
+		'board_name': v(text.strip(text.extr(page, '<title>', '</title>').split(' - ')[1] or {
+			return value.new_error('IndexError', 'list index out of range')
+		}))
+		'title':      v(text.unescape(text.extr(page, 'property="og:title" content="', '"')))
 	})
 }
 
 // posts builds a list of all post objects.
-fn (x &WarosuThread) posts(page string) []Value {
-	content := text.extr(page, '<div class=content', '</form>')
+fn (x &WarosuThread) posts(page string) ![]Value {
+	content := text.extr(page, '<div class="content"', '</form>')
 	needle := '<table>'
-	return content.split(needle).map(x.parse(it))
+	mut posts := []Value{}
+	for post in content.split(needle) {
+		posts << x.parse(post)!
+	}
+	return posts
 }
 
 // parse builds a post object by extracting data from an HTML post.
-fn (x &WarosuThread) parse(post string) Value {
+fn (x &WarosuThread) parse(post string) !Value {
 	data := extract_post(post)
-	if post.contains('<span class="fileinfo') && x.extract_image(post, data) {
+	if post.contains('<span class="fileinfo') && x.extract_image(post, data)! {
 		_, _, part := text.rpartition(data.get('image').str(), '/')
 		tim, _, extension := text.partition(part, '.')
 		data.set('tim', tim)
@@ -103,9 +105,9 @@ fn (x &WarosuThread) parse(post string) Value {
 
 fn extract_post(post string) Value {
 	mut extr := text.extract_from(post)
-	no := extr.get('id=p', '>')
-	name := text.strip(extr.get('class=postername>', '<'))
-	time := extr.get('class=posttime title=', '000>')
+	no := extr.get('id="p', '"')
+	name := text.strip(extr.get('class="postername ">', '<'))
+	time := extr.get('class="posttime" title="', '000"')
 	com := text.strip(extr.get('<blockquote>', '</blockquote>'))
 	return value.dict({
 		'no':   v(no)
@@ -115,18 +117,22 @@ fn extract_post(post string) Value {
 	})
 }
 
-fn (x &WarosuThread) extract_image(post string, data Value) bool {
+fn (x &WarosuThread) extract_image(post string, data Value) !bool {
 	mut extr := text.extract_from(post)
-	extr.get('<span class="fileinfo">', '')
+	extr.get('<span class="fileinfo', '')
 	data.set('fsize', extr.get('File: ', ', '))
 	data.set('w', extr.get('', 'x'))
 	data.set('h', extr.get('', ', '))
 	filename, _, _ := text.rpartition(text.rstrip(extr.get('', '<')), '.')
 	data.set('filename', text.unquote(filename))
-	extr.get('<br>', '')
+	extr.get('<br', '')
 
-	url := extr.get('<a href=', '>')
+	mut url := extr.get('<a href=', '>')
 	if url != '' {
+		url = url.trim('"\'')
+		if url == '' {
+			return value.new_error('IndexError', 'string index out of range')
+		}
 		if url[0] == `/` {
 			data.set('image', x.root + url)
 		} else if !url.contains('warosu.') {

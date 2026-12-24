@@ -546,10 +546,11 @@ fn (mut a InkbunnyAPI) authenticate(invalidate bool) ! {
 }
 
 fn (mut a InkbunnyAPI) authenticate_impl(username string, password string) !Value {
-	a.extractor.log.info('Logging in as ${username}')
+	mut extr := a.extractor
+	extr.log.info('Logging in as ${username}')
 
-	url := 'https://inkbunny.net/api_login.php'
-	data := a.extractor.request_json(url,
+	url := extr.root + '/api_login.php'
+	data := extr.request_json(url,
 		method: 'POST'
 		data:   value.dict({
 			'username': v(username)
@@ -565,22 +566,33 @@ fn (mut a InkbunnyAPI) authenticate_impl(username string, password string) !Valu
 }
 
 fn (mut a InkbunnyAPI) call(endpoint string, params Value) !Value {
-	url := 'https://inkbunny.net/api_${endpoint}.php'
+	mut extr := a.extractor
+	url := '${extr.root}/api_${endpoint}.php'
 
 	for {
 		params.set('sid', a.session_id)
-		data := a.extractor.request_json(url, params: params)!
+		data := extr.request_json(url, params: params)!
 
 		if !data.has('error_code') {
 			return data
 		}
 
-		if data.at('error_code')!.str() == '2' {
-			a.authenticate(true)!
-			continue
+		match data.at('error_code')!.str() {
+			'2' {
+				// "Invalid Session ID sent as variable 'sid'"
+				a.authenticate(true)!
+			}
+			'4' {
+				// "No results found for Results ID sent as variable 'rid'"
+				// -> continue without 'rid'
+				extr.log.debug("'rid' expired")
+				params.at('rid')! // a KeyError without it
+				params.delete('rid')
+			}
+			else {
+				return exception.abort(data.get('error_message').or_(value.none_).str())
+			}
 		}
-
-		return exception.abort(data.get('error_message').or_(value.none_).str())
 	}
 	return value.none_
 }

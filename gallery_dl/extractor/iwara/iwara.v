@@ -154,6 +154,7 @@ struct Iwara {
 	extractor.Extractor
 mut:
 	api     &IwaraAPI = unsafe { nil }
+	embeds  bool
 	formats []Value // of the 'format' option
 }
 
@@ -161,6 +162,7 @@ fn (mut x Iwara) init() ! {
 	x.root = 'https://www.iwara.' + x.group(0)
 	x.api = new_api(mut x)!
 
+	x.embeds = x.config('embeds', v(false)).truthy()
 	fmts := x.config('format')
 	if fmts.truthy() {
 		x.formats = if fmts.is_str() {
@@ -183,6 +185,9 @@ fn (mut x Iwara) items_image(images fn (Emit) !, user Value) ! {
 		current := v([image])
 		group_info := x.image_info(current, user) or {
 			failure := err
+			if exception.is_a(failure, .control) {
+				return failure
+			}
 			image = current.idx(0)!
 			x.status |= 1
 			x.log.error('Failed to process image ${image.at('id')!} (${exception.name(failure)}: ${failure.msg()})')
@@ -194,7 +199,7 @@ fn (mut x Iwara) items_image(images fn (Emit) !, user Value) ! {
 		group_info.set('count', files.len())
 		x.yield_directory(group_info)!
 		for num, file in files.iter()! {
-			file_info := x.extract_media_info(file, file, true)!
+			file_info := x.extract_media_info(file, file)!
 			file_id := file_info.at('file_id')!
 			url := 'https://i.iwara.tv/image/original/${file_id}/${file_id}.${file_info.at('extension')!}'
 			data := file_info.merge(group_info)
@@ -217,7 +222,7 @@ fn (mut x Iwara) image_info(current Value, user Value) !Value {
 		image.at('files')!
 	}
 
-	group_info := x.extract_media_info(image, value.none_, false)!
+	group_info := x.extract_media_info(image, value.none_)!
 	group_info.set('user', if user.is_none() { x.extract_user_info(image)! } else { user })
 	return group_info
 }
@@ -229,45 +234,74 @@ fn (mut x Iwara) items_video(videos fn (Emit) !, user Value) ! {
 		current := v([video])
 		info := x.video_info(current, user) or {
 			failure := err
+			if exception.is_a(failure, .control) {
+				return failure
+			}
 			video = current.idx(0)!
 			x.status |= 1
 			x.log.traceback(failure)
 			x.log.error('Failed to process video ${video.at('id')!} (${exception.name(failure)}: ${failure.msg()})')
 			return
 		}
-		download_url := current.idx(1)!
+		if info.is_none() {
+			return
+		}
+		download_url := current.idx(1)!.str()
 
 		x.yield_directory(info)!
-		x.yield_url('https:' + download_url.to_str()!, info)!
+		x.yield_url(download_url, info)!
 	})!
 }
 
-// video_info is the metadata of the video in the list `current`, as in image_info(). It adds the URL
-// of the download to the list.
+// video_info is the metadata of the video in the list `current`, as in image_info(), or None if it is
+// an embed that is not wanted. It adds the URL of the download to the list.
 fn (mut x Iwara) video_info(current Value, user Value) !Value {
 	mut video := current.idx(0)!
-	if video.is_none() {
-		return value.new_error('TypeError', "argument of type 'NoneType' is not iterable")
+	if !video.is_dict() {
+		return value.new_error('AttributeError', "'${video.type_name()}' object has no attribute 'get'")
 	}
-	if !video.has('fileUrl') {
-		video = x.api.video(video.at('id')!.to_str()!)!
-		current.set_idx(0, video)!
-	}
-	file_url := video.at('fileUrl')!
 
-	source := x.extract_video_source(x.api.source(file_url)!)!
-	src := source.at('src')!
-	if !src.is_dict() {
-		return value.new_error('AttributeError', "'${src.type_name()}' object has no attribute 'get'")
-	}
-	current.push(src.get('download'))
+	mut info := value.none_
+	embed := video.get('embedUrl')
+	if embed.truthy() {
+		if !x.embeds {
+			x.log.warning('${video.at('id')!}: Skipping embed')
+			return value.none_
+		}
+		current.push('ytdl:' + embed.to_str()!)
+		info = x.extract_media_info(video, video)!
+		info.set('format', 'embed')
+	} else {
+		if !video.has('fileUrl') {
+			video = x.api.video(video.at('id')!.to_str()!)!
+			current.set_idx(0, video)!
+		}
 
-	info := x.extract_media_info(video, video.get('file').or_(new_dict()), true)!
-	info.set('format', source.get('name'))
+		source := x.extract_video_source(x.api.source(video.at('fileUrl')!)!)!
+		src := source.at('src')!
+		if !src.is_dict() {
+			return value.new_error('AttributeError', "'${src.type_name()}' object has no attribute 'get'")
+		}
+		download_url := 'https:' + src.get('download').to_str()!
+		current.push(download_url)
+
+		info = x.extract_media_info(video, video.get('file').or_(new_dict()))!
+		info.set('format', source.get('name'))
+		info.set('_fallback', fallback_video(download_url))
+	}
 	info.set('num', 1)
 	info.set('count', 1)
 	info.set('user', if user.is_none() { x.extract_user_info(video)! } else { user })
 	return info
+}
+
+// fallback_video is the URLs of a video on the other servers.
+fn fallback_video(url string) []string {
+	mut sub, _, path := text.partition(url[5..], '.')
+	// upstream does not remove the colon in front of the slashes, so that this is never one of the
+	// servers, and the URL itself is tried again
+	sub = sub.trim_left('/')
+	return ['mikoto', 'hime', 'himeko', 'yuko'].filter(it != sub).map('https://${it}.${path}')
 }
 
 // items_user sends the profiles of the users that `users` emits, or that they have at `key`.
@@ -294,33 +328,36 @@ fn (mut x Iwara) items_by_type(type_ string, results fn (Emit) !) ! {
 	}
 }
 
-// extract_media_info is the metadata of an image or video, and that of its file.
-fn (mut x Iwara) extract_media_info(item Value, file_info Value, include_file_info bool) !Value {
+// extract_media_info is the metadata of an image or video, and that of its file, unless `file_info` is
+// None.
+fn (mut x Iwara) extract_media_info(item Value, file_info Value) !Value {
 	tags := new_list()
 	for tag in item.get('tags').or_(new_list()).iter()! {
 		tags.push(tag.at('id')!)
 	}
 	info := dict({
-		'id':          item.at('id')!
-		'slug':        item.get('slug')
-		'rating':      item.get('rating')
-		'likes':       item.get('numLikes')
-		'views':       item.get('numViews')
-		'comments':    item.get('numComments')
-		'tags':        tags
-		'title':       v(stripped(item.get('title'))!)
-		'description': v(stripped(item.get('body'))!)
+		'id':           item.at('id')!
+		'slug':         item.get('slug')
+		'rating':       item.get('rating')
+		'likes':        item.get('numLikes')
+		'views':        item.get('numViews')
+		'comments':     item.get('numComments')
+		'tags':         tags
+		'title':        v(stripped(item.get('title'))!)
+		'description':  v(stripped(item.get('body'))!)
+		'date':         v(dt.parse_iso(item.get('createdAt')))
+		'date_updated': v(dt.parse_iso(item.get('updatedAt')))
 	})
 
-	if include_file_info {
+	if !file_info.is_none() {
 		filename, _, extension := text.rpartition(file_info.get_or('name', '').as_str('rpartition')!,
 			'.')
 
 		info.set('file_id', file_info.get('id'))
 		info.set('filename', filename)
 		info.set('extension', extension)
-		info.set('date', dt.parse_iso(file_info.get('createdAt')))
-		info.set('date_updated', dt.parse_iso(file_info.get('updatedAt')))
+		info.set('file_date', dt.parse_iso(file_info.get('createdAt')))
+		info.set('file_date_updated', dt.parse_iso(file_info.get('updatedAt')))
 		info.set('mime', file_info.get('mime'))
 		info.set('size', file_info.get('size'))
 		info.set('width', file_info.get('width'))
@@ -584,9 +621,7 @@ fn new_api(mut x Iwara) !&IwaraAPI {
 	return &IwaraAPI{
 		extractor: x.base()
 		headers:   dict({
-			'Referer':      v(x.root + '/')
 			'Content-Type': v('application/json')
-			'Origin':       v(x.root)
 			'X-Site':       v(x.root[8..])
 		})
 		username:  username
@@ -684,9 +719,9 @@ fn (mut a IwaraAPI) source(file_url_ Value) !Value {
 	sha_postfix := 'mSvL05GfEmeEmsEYfGCnVpEjYgTJraJN'
 	sha_key := '${file_id}_${expires}_${sha_postfix}'
 	hash := sha1.hexhash(sha_key)
-	headers := dict({
+	headers := a.headers.merge(dict({
 		'X-Version': v(hash)
-	}).merge(a.headers)
+	}))
 	return a.extractor.request_json(file_url, headers: headers)!
 }
 
@@ -718,10 +753,10 @@ fn (mut a IwaraAPI) authenticate_impl(username string) !Value {
 			'password': v(a.password.str())
 		})
 		data := a.extractor.request_json(url,
-			method:  'POST'
-			headers: a.headers
-			json:    json
-			fatal:   .no
+			method:   'POST'
+			headers:  a.headers
+			json:     json
+			expected: [400]
 		)!
 
 		refresh_token = data.get('token')
@@ -737,9 +772,9 @@ fn (mut a IwaraAPI) authenticate_impl(username string) !Value {
 	a.extractor.log.info('Refreshing access token for ${username}')
 
 	url := api_root + '/user/token'
-	headers := dict({
+	headers := a.headers.merge(dict({
 		'Authorization': v('Bearer ' + refresh_token.to_str()!)
-	}).merge(a.headers)
+	}))
 	data := a.extractor.request_json(url, method: 'POST', headers: headers, fatal: .no)!
 
 	access_token := data.get('accessToken')
@@ -759,7 +794,21 @@ fn message(data Value) string {
 fn (mut a IwaraAPI) call(endpoint string, params Value) !Value {
 	url := api_root + endpoint
 	a.authenticate()!
-	return a.extractor.request_json(url, params: params, headers: a.headers)!
+	data := a.extractor.request_json(url, params: params, headers: a.headers)!
+
+	if data.is_none() {
+		return value.new_error('TypeError', "argument of type 'NoneType' is not iterable")
+	}
+	if data.has('message') && data.at('message')! == v('errors.differentSite') {
+		a.extractor.log.debug(data.str())
+		root := a.extractor.root
+		a.headers.set('X-Site', root[8..root.len - 2] +
+			value.slice(data.at('siteId')!.to_str()!, -2))
+		a.authenticate()!
+		return a.extractor.request_json(url, params: params, headers: a.headers)!
+	}
+
+	return data
 }
 
 fn (mut a IwaraAPI) pagination(endpoint string, params Value, emit Emit) ! {

@@ -86,8 +86,8 @@
    ]},
   {"url": "https://archived.moe/_/search/text/some%20text%20&amp;/",
    "responses": [
-    {"url": "https://archived.moe/_/api/chan/search/?text=some%2520text%2520%26&page=1&filter=text", "json": {"0": {"posts": [{"num": "1", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "board": {"shortname": "a", "name": "Board"}, "title": null, "comment": "c", "media": {"media_orig": "1.jpg", "media": "1.jpg", "media_filename": "pic.final.jpg", "media_link": "https://x.example.org/1.jpg"}}, {"num": "2", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "board": {"shortname": "a", "name": "Board"}, "title": null, "comment": "c", "media": {"media_orig": "2.jpg", "media": "2.jpg", "media_filename": "pic.final.jpg", "media_link": "https://x.example.org/2.jpg"}}, {"num": "3", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "board": {"shortname": "a", "name": "Board"}, "title": null, "comment": "c", "media": null}, {"num": "4", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "board": {"shortname": "a", "name": "Board"}, "title": null, "comment": "c", "media": null}]}, "meta": {}}},
-    {"url": "https://archived.moe/_/api/chan/search/?text=some%2520text%2520%26&page=2&filter=text", "json": [{"posts": [{"num": "5", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "board": {"shortname": "a", "name": "Board"}, "title": null, "comment": "c", "media": {"media_orig": "5.jpg", "media": "5.jpg", "media_filename": "pic.final.jpg", "media_link": "/a/5.jpg"}}]}]}
+    {"url": "https://archived.moe/_/api/chan/search/?text=some+text+%26amp%3B&page=1&filter=text", "json": {"0": {"posts": [{"num": "1", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "board": {"shortname": "a", "name": "Board"}, "title": null, "comment": "c", "media": {"media_orig": "1.jpg", "media": "1.jpg", "media_filename": "pic.final.jpg", "media_link": "https://x.example.org/1.jpg"}}, {"num": "2", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "board": {"shortname": "a", "name": "Board"}, "title": null, "comment": "c", "media": {"media_orig": "2.jpg", "media": "2.jpg", "media_filename": "pic.final.jpg", "media_link": "https://x.example.org/2.jpg"}}, {"num": "3", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "board": {"shortname": "a", "name": "Board"}, "title": null, "comment": "c", "media": null}, {"num": "4", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "board": {"shortname": "a", "name": "Board"}, "title": null, "comment": "c", "media": null}]}, "meta": {}}},
+    {"url": "https://archived.moe/_/api/chan/search/?text=some+text+%26amp%3B&page=2&filter=text", "json": [{"posts": [{"num": "5", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "board": {"shortname": "a", "name": "Board"}, "title": null, "comment": "c", "media": {"media_orig": "5.jpg", "media": "5.jpg", "media_filename": "pic.final.jpg", "media_link": "/a/5.jpg"}}]}]}
    ]},
   {"url": "https://desuarchive.org/a/search/subject/tom/filter/image/page/3/",
    "responses": [
@@ -95,7 +95,7 @@
    ]},
   {"url": "https://desuarchive.org/a/search/image/x%2Fy/",
    "responses": [
-    {"url": "https://desuarchive.org/_/api/chan/search/?image=x%252Fy&boards=a&page=1&filter=text", "text": "not JSON"}
+    {"url": "https://desuarchive.org/_/api/chan/search/?image=x%2Fy&boards=a&page=1&filter=text", "text": "not JSON"}
    ]},
   {"url": "https://desuarchive.org/a/search/text/null",
    "responses": [

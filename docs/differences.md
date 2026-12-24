@@ -85,6 +85,8 @@ All of these are about data that sites do not send, or options with a value of t
   its warning about it.
 - **reddit:** `pinned` can be `false` for users whose comments are listed without the submission; gallery-dl ends
   with an `AttributeError`.
+- **weibo:** the metadata of the pictures in the text of a retweet can be written as JSON; gallery-dl ends with a
+  `RecursionError`, because it contains itself.
 
 Where gallery-dl has a bug, the port has it too, with a comment in the code: `chapter-reverse` has no effect on
 `manganelo`, and so on.

@@ -58,6 +58,12 @@
   {"url": "https://www.pinterest.com/pin/500/", "options": {"retries": 1}, "responses": [
     {"url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%22500%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url=", "status": 500, "reason": "Internal Server Error", "text": "oops"}
   ]},
+  {"url": "https://www.pinterest.com/pin/4031/", "responses": [
+    {"url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%224031%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url=", "status": 403, "reason": "Forbidden", "json": {"resource_response": {"status": "failure", "error": {"message": "Your account has been \"suspended\"", "code": 29}}}}
+  ]},
+  {"url": "https://www.pinterest.com/pin/4032/", "responses": [
+    {"url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%224032%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url=", "status": 403, "reason": "Forbidden", "json": {"resource_response": {"status": "failure", "error": null}}}
+  ]},
   {"url": "https://www.pinterest.com/pin/401/", "responses": [
     {"url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%22401%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url=", "status": 401, "reason": "Unauthorized", "text": "no"}
   ]},

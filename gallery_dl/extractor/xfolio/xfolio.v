@@ -63,14 +63,14 @@ pub const classes = [
 struct Xfolio {
 	extractor.Extractor
 mut:
-	logged_in ?bool // none when upstream has no attribute of this name
+	logged_in bool
 }
 
 // Shared is what upstream keeps in the class XfolioExtractor itself.
 @[heap]
 struct Shared {
 mut:
-	initialized bool // whether _init() has replaced itself
+	warned bool // the opposite of `_warning`
 }
 
 const shared_state = &Shared{}
@@ -87,16 +87,15 @@ fn (mut x Xfolio) init() ! {
 		return x.checked_request(url, a)!
 	}
 
-	mut shared_ := unsafe { shared_state }
-	if shared_.initialized {
-		return
-	}
-	shared_.initialized = true
 	if x.cookies_check(['xfolio_session']) {
 		x.logged_in = true
 	} else {
-		x.log.error("'xfolio_session' cookie required")
 		x.logged_in = false
+		mut shared_ := unsafe { shared_state }
+		if !shared_.warned {
+			shared_.warned = true
+			x.log.error("'xfolio_session' cookie required")
+		}
 	}
 }
 
@@ -162,10 +161,7 @@ fn (mut x XfolioWork) extract_data(html string) Value {
 fn (mut x XfolioWork) extract_files(html string, work Value) ![]Value {
 	work_id := work.at('work_id')!.str()
 
-	logged_in := x.logged_in or {
-		return value.new_error('AttributeError', "'${x.name}' object has no attribute '_logged_in'")
-	}
-	if logged_in && x.config('fullsize', v(true)).truthy() {
+	if x.logged_in && x.config('fullsize', v(true)).truthy() {
 		if pos := html.index('-fullscale_download_') {
 			purchased, _ := text.extract(html, 'data-is-purchased="', '"', pos)
 			if purchased == '1' {
@@ -183,18 +179,16 @@ fn (mut x XfolioWork) extract_files(html string, work Value) ![]Value {
 	mut files := []Value{}
 	for img in text.extract_iter(html, 'class="article__wrap_img', '</div>') {
 		mut image_id := text.extr(img, '/fullscale_image?image_id=', '&')
+		mut image_hash := ''
 		mut url := ''
 		mut ext := ''
 		mut headers := value.none_
 		if image_id != '' {
 			ext = 'jpg'
 			url = '${x.root}/user_asset.php?id=${image_id}&work_id=${work_id}&work_image_id=${image_id}&type=work_image'
-			// upstream has a comma behind the dict, which makes a tuple of it
-			headers = value.tuple([
-				v({
-					'Referer': '${x.root}/fullscale_image?image_id=${image_id}&work_id=${work_id}'
-				}),
-			])
+			headers = v({
+				'Referer': '${x.root}/fullscale_image?image_id=${image_id}&work_id=${work_id}'
+			})
 		} else {
 			url = text.extr(img, ' src="', '"')
 			if url == '' {
@@ -202,12 +196,10 @@ fn (mut x XfolioWork) extract_files(html string, work Value) ![]Value {
 				x.log.warning('${work_id}: Failed to find image')
 				continue
 			}
-			parts := url.split_nth('/', 6)
-			image_id = parts#[-2..-1][0] or {
-				return value.new_error('IndexError', 'list index out of range')
-			}
 			url = text.unescape(url)
-			ext = text.ext_from_url(url)
+			mut name := ''
+			name, _, ext = text.rpartition(text.filename_from_url(url), '.')
+			image_id, _, image_hash = text.partition(name, '_')
 			headers = v({
 				'Referer':        x.root + '/'
 				'Sec-Fetch-Dest': 'image'
@@ -218,6 +210,7 @@ fn (mut x XfolioWork) extract_files(html string, work Value) ![]Value {
 
 		files << value.dict({
 			'image_id':      v(image_id)
+			'image_hash':    v(image_hash)
 			'url':           v(url)
 			'extension':     v(ext)
 			'_http_headers': headers

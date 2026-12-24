@@ -119,16 +119,18 @@ const cookies_names = ['SUB', 'SUBP']
 struct Weibo {
 	extractor.Extractor
 mut:
-	prefix     string
-	user       string
-	livephoto  bool
-	retweets   Value
-	longtext   bool
-	videos     bool
-	movies     bool
-	gifs       bool
-	gifs_video bool
-	logged_in  bool
+	prefix          string
+	user            string
+	livephoto       bool
+	livephoto_video bool
+	retweets        Value
+	longtext        bool
+	videos          bool
+	movies          bool
+	likes           bool
+	gifs            bool
+	gifs_video      bool
+	logged_in       bool
 }
 
 fn (mut x Weibo) setup() ! {
@@ -141,11 +143,14 @@ fn (mut x Weibo) init() ! {
 		return x.request_(url, a)!
 	}
 
-	x.livephoto = x.config('livephoto', v(true)).truthy()
+	livephoto := x.config('livephoto', v(true))
+	x.livephoto = livephoto.truthy()
+	x.livephoto_video = livephoto == v('video')
 	x.retweets = x.config('retweets', v(false))
 	x.longtext = x.config('text', v(false)).truthy()
 	x.videos = x.config('videos', v(true)).truthy()
 	x.movies = x.config('movies', v(false)).truthy()
+	x.likes = x.config('likes', v(false)).truthy()
 	gifs := x.config('gifs', v(true))
 	x.gifs = gifs.truthy()
 	x.gifs_video = gifs == v('video')
@@ -200,8 +205,9 @@ fn (mut x Weibo) request_(url string, a RequestArgs) !&http.Response {
 // status_items is WeiboExtractor.items(), with the statuses() of a subclass.
 fn (mut x Weibo) status_items(statuses fn (Emit) !) ! {
 	original_retweets := x.retweets == v('original')
+	is_like := re.re(r'\d-\d\d?赞过')
 
-	statuses(fn [mut x, original_retweets] (status_ Value) ! {
+	statuses(fn [mut x, original_retweets, is_like] (status_ Value) ! {
 		mut status := status_
 		if in_(status, 'ori_mid')! && !x.retweets.truthy() {
 			x.log.debug('Skipping ${status.at('id')!} (快转 retweet)')
@@ -217,7 +223,7 @@ fn (mut x Weibo) status_items(statuses fn (Emit) !) ! {
 
 			// videos of the original post are in status
 			// images of the original post are in status["retweeted_status"]
-			x.extract_status(status, files)!
+			x.extract_retweet(status, files)!
 			x.extract_status(status.at('retweeted_status')!, files)!
 
 			if original_retweets {
@@ -225,6 +231,21 @@ fn (mut x Weibo) status_items(statuses fn (Emit) !) ! {
 			}
 		} else {
 			x.extract_status(status, files)!
+		}
+
+		title := status.get('title')
+		if title.truthy() {
+			if is_like.search(title.get('text').or_(v('')).str()) != none {
+				if !x.likes {
+					x.log.debug('Skipping ${status.at('id')!} (赞过 like)')
+					return
+				}
+				status.set('like', true)
+			} else {
+				status.set('like', false)
+			}
+		} else {
+			status.set('like', value.none_)
 		}
 
 		if x.longtext && status.get('isLongText').truthy()
@@ -248,8 +269,17 @@ fn (mut x Weibo) status_items(statuses fn (Emit) !) ! {
 			}
 			if !file.has('filename') {
 				text.nameext_from_url(url, file)
-				if file.at('extension')! == v('json') {
+				extension := file.at('extension')!
+				if extension == v('json') {
 					file.set('extension', 'mp4')
+				} else if !extension.truthy() {
+					query := if i := url.index('?') { url[i + 1..] } else { url }
+					params := text.parse_query(query)
+					if params.has('livephoto') {
+						text.nameext_from_url(params.get('livephoto').str(), file)
+					} else {
+						file.set('extension', 'mp4')
+					}
 				}
 			}
 			if file.at('extension')! == v('m3u8') {
@@ -282,7 +312,9 @@ fn (mut x Weibo) extract_status(status Value, files Value) ! {
 					files.push(x.extract_video(item.at('data', 'media_info')!)!)
 				}
 			} else if type_ == v('pic') {
-				files.push(item.at('data', 'largest')!.copy())
+				file := item.at('data', 'largest')!.copy()
+				file.set('type', 'pic')
+				files.push(file)
 			} else {
 				x.log.warning("Unknown media type '${type_}'")
 			}
@@ -297,22 +329,29 @@ fn (mut x Weibo) extract_status(status Value, files Value) ! {
 			pic := pics.at(pic_id.str())!
 			pic_type := pic.get('type')
 
+			mut file := value.none_
 			if pic_type == v('gif') && x.gifs {
 				if x.gifs_video {
-					files.push(dict({
+					file = dict({
 						'url': pic.at('video')!
-					}))
+					})
 				} else {
-					files.push(pic.at('largest')!.copy())
+					file = pic.at('largest')!.copy()
 				}
 			} else if pic_type == v('livephoto') && x.livephoto {
-				files.push(pic.at('largest')!.copy())
-				files.push(dict({
+				if !x.livephoto_video {
+					file = pic.at('largest')!.copy()
+					file.set('type', 'livephoto')
+					files.push(file)
+				}
+				file = dict({
 					'url': pic.at('video')!
-				}))
+				})
 			} else {
-				files.push(pic.at('largest')!.copy())
+				file = pic.at('largest')!.copy()
 			}
+			file.set('type', pic_type)
+			files.push(file)
 		}
 	}
 
@@ -323,6 +362,25 @@ fn (mut x Weibo) extract_status(status Value, files Value) ! {
 				files.push(x.extract_video(info.at('media_info')!)!)
 			} else {
 				x.log.debug("${status.at('id')!}: Ignoring 'movie' video")
+			}
+		}
+	}
+}
+
+fn (mut x Weibo) extract_retweet(status Value, files Value) ! {
+	x.extract_status(status, files)!
+	if status.has('url_struct') {
+		for item in status.at('url_struct')!.iter()! {
+			pics := item.get('pic_infos')
+			if pics.truthy() {
+				for pic in pics.values() {
+					largest := pic.get('largest')
+					// Upstream has no copy here: with its 'status', the file is a dict that contains
+					// itself, which no JSON encoder can write.
+					file := (if largest.truthy() { largest } else { pic.at('large')! }).copy()
+					file.set('type', 'pic')
+					files.push(file)
+				}
 			}
 		}
 	}
@@ -358,6 +416,7 @@ fn (mut x Weibo) extract_video(info Value) !Value {
 		})
 	}
 
+	video.set('type', 'video')
 	return video
 }
 
@@ -366,7 +425,11 @@ fn best_playback(info Value) !Value {
 	mut media := value.none_
 	mut quality := value.none_
 	for i, m in info.at('playback_list')!.iter()! {
-		index := m.at('meta', 'quality_index')!
+		meta := m.at('meta')!
+		if !meta.is_dict() {
+			return value.new_error('AttributeError', "'${meta.type_name()}' object has no attribute 'get'")
+		}
+		index := meta.get_or('quality_index', 0)
 		if i == 0 || index.compare(quality)! > 0 {
 			media, quality = m, index
 		}

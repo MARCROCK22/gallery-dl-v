@@ -7,7 +7,11 @@
 // Recursive extractor
 module recursive
 
-import gallery_dl.extractor { Class }
+import os
+import gallery_dl.extractor { Class, Site }
+import gallery_dl.re
+import gallery_dl.text
+import gallery_dl.value { new_dict }
 
 pub const classes = [
 	Class{
@@ -15,6 +19,29 @@ pub const classes = [
 		category: 'recursive'
 		pattern:  'r(?:ecursive)?:'
 		example:  'recursive:https://pastebin.com/raw/FLwrCYsT'
-		new:      extractor.unported
+		new:      fn () Site {
+			return &Recursive{}
+		}
 	},
 ]
+
+// Recursive is the extractor that fetches URLs from a remote or local source.
+struct Recursive {
+	extractor.Extractor
+}
+
+fn (mut x Recursive) items() ! {
+	_, _, url := text.partition(x.url, ':')
+
+	page := if url.starts_with('file://') {
+		path := url[7..]
+		data := os.read_bytes(path) or { return value.os_error(err.code(), path) }
+		text.decode_utf8(data)!
+	} else {
+		x.request(text.ensure_http_scheme(url))!.text()
+	}
+
+	for match_ in re.re(r'https?://[^\s"\x27]+').finditer(page) {
+		x.yield_queue(match_.group(0), new_dict())!
+	}
+}

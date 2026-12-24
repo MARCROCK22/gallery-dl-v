@@ -7,7 +7,7 @@
 // noop extractor
 module noop
 
-import gallery_dl.extractor { Class }
+import gallery_dl.extractor { Class, Site }
 
 pub const classes = [
 	Class{
@@ -15,6 +15,22 @@ pub const classes = [
 		category: 'noop'
 		pattern:  '(?i)noo?p\$'
 		example:  'noop'
-		new:      extractor.unported
+		new:      fn () Site {
+			return &Noop{}
+		}
 	},
 ]
+
+struct Noop {
+	extractor.Extractor
+}
+
+fn (mut x Noop) items() ! {
+	// Save cookies manually, since it happens automatically only after
+	// extended extractor initialization, i.e. Message.Directory, which
+	// itself might cause some unintended effects.
+	if x.cookies.len() > 0 {
+		x.cookies_store()
+	}
+	x.yield_noop()!
+}

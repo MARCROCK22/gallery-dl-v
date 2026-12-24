@@ -92,7 +92,7 @@ fn write_all(fd int, s string) ! {
 				interrupt.check()!
 				continue
 			}
-			return value.errno_error(errno)
+			return value.os_error(errno)
 		}
 		done += int(n)
 	}

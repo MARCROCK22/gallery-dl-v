@@ -33,7 +33,8 @@ mut:
 	buffer           []u8 // the content, when `loaded`
 	loaded           bool
 	consumed         bool
-	null             bool // made by null_response()
+	null             bool    // made by null_response()
+	failure          ?IError // of the body, after the bytes that came before it
 }
 
 // MemoryReader is a body that did not come from a connection.
@@ -208,7 +209,7 @@ fn (mut r Response) finish() ! {
 pub fn (r &Response) iter_content(chunk_size int, f fn (chunk []u8) !) ! {
 	if r.consumed {
 		if !r.loaded {
-			return new_error(.stream_consumed, 'The content for this response was already consumed')
+			return new_error(.stream_consumed, '')
 		}
 		for i := 0; i < r.buffer.len; i += chunk_size {
 			end := if r.buffer.len - i > chunk_size { i + chunk_size } else { r.buffer.len }
@@ -216,29 +217,53 @@ pub fn (r &Response) iter_content(chunk_size int, f fn (chunk []u8) !) ! {
 		}
 		return
 	}
+	mut self := unsafe { r }
 	for {
-		mut chunk := []u8{len: chunk_size}
-		mut size := 0
-		for size < chunk_size {
-			mut rest := unsafe { chunk[size..] }
-			n := r.read(mut rest) or {
-				if size > 0 {
-					f(chunk[..size])!
-				}
-				return err
-			}
-			size += n
-			if n == 0 || r.chunked {
-				break
-			}
-		}
-		if size == 0 {
+		chunk := self.next_chunk(chunk_size)!
+		if chunk.len == 0 {
 			break
 		}
-		f(chunk[..size])!
+		f(chunk)!
+	}
+	self.consumed = true
+}
+
+// first_content is next(r.iter_content(chunk_size), b''): the first bytes of the body. If it was not
+// read yet, iter_content() goes on after them.
+pub fn (r &Response) first_content(chunk_size int) ![]u8 {
+	if r.consumed {
+		if !r.loaded {
+			return new_error(.stream_consumed, '')
+		}
+		return if r.buffer.len > chunk_size { r.buffer[..chunk_size] } else { r.buffer }
 	}
 	mut self := unsafe { r }
-	self.consumed = true
+	return self.next_chunk(chunk_size)!
+}
+
+// next_chunk reads the next piece of the body, which is empty at its end. An error after some bytes
+// is for the next call.
+fn (mut r Response) next_chunk(chunk_size int) ![]u8 {
+	if err := r.failure {
+		return err
+	}
+	mut chunk := []u8{len: chunk_size}
+	mut size := 0
+	for size < chunk_size {
+		mut rest := unsafe { chunk[size..] }
+		n := r.read(mut rest) or {
+			if size == 0 {
+				return err
+			}
+			r.failure = err
+			break
+		}
+		size += n
+		if n == 0 || r.chunked {
+			break
+		}
+	}
+	return chunk[..size]
 }
 
 // content returns the complete body.
@@ -350,6 +375,7 @@ pub fn (r &Response) attr(name string) ?value.Value {
 		'headers' { value.object(r.headers) }
 		'content' { value.bytes(r.content() or { return none }) }
 		'history' { value.list(r.history.map(value.object(it))) }
+		'text' { value.v(r.text()) }
 		else { none }
 	}
 }

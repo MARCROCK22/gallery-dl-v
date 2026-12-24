@@ -1056,5 +1056,44 @@ fn test_internet() {
 fn test_response_content_attr() {
 	r := new_response(&Prepared{}, 200, 'OK', [], 'not found'.bytes())
 	assert r.attr('content')? == value.bytes('not found'.bytes())
+	assert r.attr('text')? == value.v('not found')
 	assert r.attr('something') == none
+}
+
+fn test_first_content() ! {
+	mut server := start_server()!
+	mut s := new_session()
+	mut pieces := []string{}
+	mut pieces_ref := &pieces
+	collect := fn [mut pieces_ref] (chunk []u8) ! {
+		pieces_ref << chunk.bytestr()
+	}
+
+	mut r := s.request('GET', server.url('/chunked'), stream: true)!
+	assert r.first_content(3)!.bytestr() == 'hel'
+	r.iter_content(100, collect)!
+	assert pieces.join('') == 'lo 0123456789'
+	if _ := r.first_content(3) {
+		assert false
+	} else {
+		assert (err as HttpError).kind == .stream_consumed
+		assert err.msg() == ''
+	}
+
+	// an error comes after the bytes that were before it
+	r = s.request('GET', server.url('/short'), stream: true)!
+	assert r.first_content(100)!.bytestr() == '0123456789'
+	for _ in 0 .. 2 {
+		if _ := r.first_content(100) {
+			assert false
+		} else {
+			assert (err as HttpError).kind == .chunked_encoding
+		}
+	}
+
+	// from memory
+	r = get(mut s, server.url('/chunked'))!
+	assert r.first_content(3)!.bytestr() == 'hel'
+	assert r.first_content(100)!.bytestr() == 'hello 0123456789'
+	assert new_response(&Prepared{}, 200, 'OK', [], []).first_content(3)!.len == 0
 }

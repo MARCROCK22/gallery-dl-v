@@ -1,0 +1,24 @@
+{
+ "cases": [
+  {"url": "https://bit.ly/abcde",
+   "responses": [
+    {"url": "https://bit.ly/abcde", "text": "", "method": "HEAD", "status": 301, "reason": "Moved", "headers": {"Location": "https://example.org/page?x=1"}}
+   ]},
+  {"url": "t.co/AbCdE?x",
+   "responses": [
+    {"url": "https://t.co/AbCdE", "text": "", "method": "HEAD", "status": 301, "reason": "Moved", "headers": {"Location": "https://example.org/other"}}
+   ]},
+  {"url": "https://t.co/none",
+   "responses": [
+    {"url": "https://t.co/none", "text": "", "method": "HEAD"}
+   ]},
+  {"url": "https://bit.ly/missing",
+   "responses": [
+    {"url": "https://bit.ly/missing", "text": "", "method": "HEAD", "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "urlshortener:https://short.example.org/abc",
+   "responses": [
+    {"url": "https://short.example.org/abc", "text": "", "method": "HEAD", "status": 302, "reason": "Found", "headers": {"Location": "/relative"}}
+   ]}
+ ]
+}

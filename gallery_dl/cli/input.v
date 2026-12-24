@@ -254,7 +254,7 @@ fn read_stdin() !string {
 	for {
 		n := C.read(0, buf.data, buf.len)
 		if n < 0 {
-			return value.errno_error(C.errno)
+			return value.os_error(C.errno)
 		}
 		if n == 0 {
 			break

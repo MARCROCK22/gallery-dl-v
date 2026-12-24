@@ -269,7 +269,6 @@ pub fn (mut f Flags) process(name string) !string {
 	val := f.get(name)!
 	if val.is_bool() {
 		if name == 'download' {
-			// not Value{}. V bug: https://github.com/vlang/v/issues/35898
 			f.download = value.none_
 			return exception.stop_download()
 		}

@@ -83,7 +83,7 @@ pub fn build_proxy_map(proxies Value, log ...&logging.Logger) Value {
 	}
 	if log.len > 0 {
 		if res.is_none() {
-			log[0].warning('Invalid proxy specifier: ${proxies.repr()}')
+			log[0].warning('Invalid proxy specifier: None')
 		} else {
 			log[0].debug('Proxy Map: ${res.repr()}')
 		}

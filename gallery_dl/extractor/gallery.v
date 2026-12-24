@@ -92,6 +92,18 @@ pub fn gallery_items(mut s GallerySite) ! {
 	reverse := (has_count || !s.images_lazy) && x.config('page-reverse').truthy()
 	limit := if has_count { data.at('count')!.to_int()!.int() } else { i64(-1) }
 
+	if s.images_lazy && reverse && limit > 0 {
+		// upstream has to make a list of the generator to reverse it, before it yields anything
+		seen := value.new_list()
+		s.images(page, fn [seen, limit] (img Value) ! {
+			seen.push(img)
+			if i64(seen.len()) == limit {
+				return value.stop_iteration()
+			}
+		}) or { value.stopped(err)! }
+		imgs = seen.arr()
+	}
+
 	x.yield_directory(data)!
 
 	enum_key := x.enum_key
@@ -121,25 +133,24 @@ pub fn gallery_items(mut s GallerySite) ! {
 	}
 
 	if s.images_lazy {
+		if reverse {
+			for i := imgs.len - 1; i >= 0; i-- {
+				send(i + 1, imgs[i])!
+			}
+			return
+		}
 		if limit == 0 {
 			return
 		}
 		seen := value.new_list()
-		s.images(page, fn [seen, limit, reverse, send] (img Value) ! {
-			seen.push(if reverse { img } else { value.none_ })
+		s.images(page, fn [seen, limit, send] (img Value) ! {
+			seen.push(value.none_)
 			num := i64(seen.len())
-			if !reverse {
-				send(num, img)!
-			}
+			send(num, img)!
 			if num == limit {
 				return value.stop_iteration()
 			}
 		}) or { value.stopped(err)! }
-		if reverse {
-			for i := seen.len() - 1; i >= 0; i-- {
-				send(i + 1, seen.idx(i)!)!
-			}
-		}
 		return
 	}
 

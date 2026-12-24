@@ -1,0 +1,53 @@
+{
+ "responses": [],
+ "cases": [
+  {"url": "https://www.mangahere.cc/manga/some_title/v01/c001.5/1.html", "responses": [
+    {"url": "https://m.mangahere.cc/manga/some_title/v01/c001.5/1.html", "text": "<html><body><select><option value=\"https://m.mangahere.cc/manga/x/c001/1.html\">1</option><option value=\"https://m.mangahere.cc/manga/x/c001/2.html\">2</option><option value=\"https://m.mangahere.cc/manga/x/c001/3.html\">3</option></select><img src=\"//img.example.org/a/001.jpg?token=1&amp;ttl=2\" alt=\"\"><img alt=\"\" src=\"http://img.example.org/a/002.png\"><script>var series_id = 123; var chapter_id = 45678; x = {\"name\":\"Some &amp; Title\"}</script></body></html>"},
+    {"url": "https://www.mangahere.cc/manga/some_title/v01/c001.5/", "text": "<html>ééé <a href=\"/manga/some_title/v01/c001.5/1.html\">x</a><a href=\"/manga/some_title/v01/c001.5/1.html\" title=\"Some_title Ch 1: Title\">x</a></html>"},
+    {"url": "https://m.mangahere.cc/manga/some_title/v01/c001.5/3.html", "text": "<html><body><select><option value=\"https://m.mangahere.cc/manga/x/c001/1.html\">1</option><option value=\"https://m.mangahere.cc/manga/x/c001/2.html\">2</option><option value=\"https://m.mangahere.cc/manga/x/c001/3.html\">3</option></select><img src=\"https://img.example.org/a/003.jpg\" alt=\"\"><img alt=\"\" src=\"//img.example.org/a/004.jpg\"><script>var series_id = 123; var chapter_id = 45678; x = {\"name\":\"Some &amp; Title\"}</script></body></html>"}
+  ]},
+  {"url": "mangahere.co/manga/some_title/c012", "options": {"page-reverse": true}, "responses": [
+    {"url": "https://m.mangahere.cc/manga/some_title/c012/1.html", "text": "<html><body><select><option value=\"https://m.mangahere.cc/manga/x/c001/1.html\">1</option><option value=\"https://m.mangahere.cc/manga/x/c001/2.html\">2</option></select><img src=\"//img.example.org/1.jpg\" alt=\"\"><img alt=\"\" src=\"//img.example.org/2.jpg\"><script>var series_id = 123; var chapter_id = 45678; x = {\"name\":\"\"}</script></body></html>"},
+    {"url": "https://www.mangahere.cc/manga/some_title/c012/", "text": "<html>ééé <a href=\"/manga/some_title/c012/1.html\">x</a><a href=\"/manga/some_title/c012/1.html\">x</a></html>"}
+  ]},
+  {"url": "https://m.mangahere.cc/manga/some_title/c013#x", "responses": [
+    {"url": "https://m.mangahere.cc/manga/some_title/c013/1.html", "text": "<html><title>é</title><select><option value=\"1\">1</option><option title=\"éééééééééé\">1</option></select>{\"name\":\"Some Title\"}"},
+    {"url": "https://www.mangahere.cc/manga/some_title/c013/", "text": "<html>some_title/c013</html>"}
+  ]},
+  {"url": "https://www.mangahere.cc/manga/some_title/c014", "responses": [
+    {"url": "https://m.mangahere.cc/manga/some_title/c014/1.html", "text": "<title>x</title><p>some text</p><html><body><select></select><script>var series_id = 123; var chapter_id = 45678; x = {\"name\":\"Some &amp; Title\"}</script></body></html>"},
+    {"url": "https://www.mangahere.cc/manga/some_title/c014/", "text": "<html></html>"}
+  ]},
+  {"url": "https://www.mangahere.cc/manga/some_title/c017", "responses": [
+    {"url": "https://m.mangahere.cc/manga/some_title/c017/1.html", "text": "<html><body><select></select><script>var series_id = 123; var chapter_id = 45678; x = {\"name\":\"Some &amp; Title\"}</script></body></html>"}
+  ]},
+  {"url": "https://www.mangahere.cc/manga/some_title/c018", "responses": [
+    {"url": "https://m.mangahere.cc/manga/some_title/c018/1.html", "text": "<html><body><select><option value=\"https://m.mangahere.cc/manga/x/c001/1.html\">1</option><option value=\"https://m.mangahere.cc/manga/x/c001/2.html\">2</option></select><script>var series_id = 123; var chapter_id = 45678; x = {\"name\":\"Some &amp; Title\"}</script></body></html>"},
+    {"url": "https://www.mangahere.cc/manga/some_title/c018/", "text": "<html></html>"}
+  ]},
+  {"url": "https://www.mangahere.cc/manga/some_title/c015", "responses": [
+    {"url": "https://m.mangahere.cc/manga/some_title/c015/1.html", "text": "<html><body><script>var series_id = 123; var chapter_id = 45678; x = {\"name\":\"Some &amp; Title\"}</script></body></html>"}
+  ]},
+  {"url": "https://www.mangahere.cc/manga/some_title/c016", "responses": [
+    {"url": "https://m.mangahere.cc/manga/some_title/c016/1.html", "status": 404, "reason": "Not Found", "text": ""}
+  ]},
+  {"url": "https://www.mangahere.cc/manga/some_title", "responses": [
+    {"url": "https://www.mangahere.cc/manga/some_title", "text": "<meta name=\"og:title\" content=\"Some &amp; Title\"><ul id=\"chapterlist\"><li><a href=\"/manga/some_title/v02/c010.5/1.html\"><p class=\"title3\">Vol.02 Ch.010.5 - A &amp; B - C</p><p class=\"title2\">Jan 02,2020</p></a></li><li><a href=\"//www.mangahere.cc/manga/some_title/c009/1.html\"><p class=\"title3\">Ch.009</p><p class=\"title2\">Yesterday</p></a></li><li><a href=\"https://www.mangahere.cc/manga/some_title/c008.7/\"><p class=\"title3\">Something</p><p class=\"title2\">Jan 01,2020</p></a></li><li><a href=\"/manga/some_title/c007/\"><p class=\"title3\">Vol.TBD Ch.007</p><p class=\"title2\"></p></a></li></ul><div class=\"detail-main-list-more\"><a href=\"/other\">x</a>"}
+  ]},
+  {"url": "m.mangahere.cc/manga/some_title/#x", "options": {"chapter-reverse": true}, "responses": [
+    {"url": "https://www.mangahere.cc/manga/some_title/", "text": "<meta name=\"og:title\" content=\"Some &amp; Title\"><ul id=\"chapterlist\"><li><a href=\"/manga/some_title/v02/c010.5/1.html\"><p class=\"title3\">Vol.02 Ch.010.5 - A &amp; B - C</p><p class=\"title2\">Jan 02,2020</p></a></li><li><a href=\"//www.mangahere.cc/manga/some_title/c009/1.html\"><p class=\"title3\">Ch.009</p><p class=\"title2\">Yesterday</p></a></li><li><a href=\"https://www.mangahere.cc/manga/some_title/c008.7/\"><p class=\"title3\">Something</p><p class=\"title2\">Jan 01,2020</p></a></li><li><a href=\"/manga/some_title/c007/\"><p class=\"title3\">Vol.TBD Ch.007</p><p class=\"title2\"></p></a></li></ul><div class=\"detail-main-list-more\"><a href=\"/other\">x</a>"}
+  ]},
+  {"url": "https://www.mangahere.cc/manga/no_date/", "responses": [
+    {"url": "https://www.mangahere.cc/manga/no_date/", "text": "<meta name=\"og:title\" content=\"Some &amp; Title\"><ul id=\"chapterlist\"><li><a href=\"/manga/no_date/c001/\"><p class=\"title3\">Ch.001</p></a></li></ul><div class=\"detail-main-list-more\"><a href=\"/other\">x</a>"}
+  ]},
+  {"url": "https://www.mangahere.cc/manga/no_info/", "responses": [
+    {"url": "https://www.mangahere.cc/manga/no_info/", "text": "<meta name=\"og:title\" content=\"Some &amp; Title\"><ul id=\"chapterlist\"><li><a href=\"/manga/no_info/c001/\"></a></li></ul><div class=\"detail-main-list-more\"><a href=\"/other\">x</a>"}
+  ]},
+  {"url": "https://www.mangahere.cc/manga/none/", "responses": [
+    {"url": "https://www.mangahere.cc/manga/none/", "text": "<html></html>"}
+  ]},
+  {"url": "https://www.mangahere.cc/manga/none/", "responses": [
+    {"url": "https://www.mangahere.cc/manga/none/", "text": "<meta name=\"og:title\" content=\"None\">"}
+  ]}
+ ]
+}

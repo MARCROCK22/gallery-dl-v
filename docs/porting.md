@@ -110,6 +110,7 @@ defines the methods that its upstream class overrides, and no others:
 | Upstream | Here |
 |---|---|
 | `__init__(self, match)` | `setup() !`; `match[1]` is `x.group(0)`, as in `self.groups[0]` |
+| `self.subcategory = "x"` before `Extractor.__init__()` | `x.set_category(x.cls.category, 'x')` in `setup` |
 | `_init(self)` | `init() !` |
 | `initialize(self)` | `initialize() !`, only what the override adds before `Extractor.initialize(self)` |
 | `items`, `login`, `finalize(status)` | the same |

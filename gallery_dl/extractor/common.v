@@ -104,16 +104,23 @@ fn (mut x Extractor) bind(cls &Class, m re.Match) {
 	if !isnil(cls.family) {
 		x.init_category(m)
 	}
-	x.log = logging.get_logger(x.category)
 	x.url = m.s
 	x.groups = m.groups()
 	x.matched = []bool{len: x.groups.len, init: m.has(index + 1)}
 	x.kwdict = new_dict()
+	x.set_category(x.category, x.subcategory)
+}
+
+// set_category is for the setup() of a site that sets its category or subcategory before it calls
+// upstream's Extractor.__init__().
+pub fn (mut x Extractor) set_category(category string, subcategory string) {
+	x.log = logging.get_logger(category)
+	x.category, x.subcategory = category, subcategory
 
 	category_map := shared_state().category_map
-	if new := category_map['${x.category}:${x.subcategory}'] {
+	if new := category_map['${category}:${subcategory}'] {
 		x.category, x.subcategory = new[0], new[1]
-	} else if new := category_map[x.category] {
+	} else if new := category_map[category] {
 		x.category = new[0]
 	}
 

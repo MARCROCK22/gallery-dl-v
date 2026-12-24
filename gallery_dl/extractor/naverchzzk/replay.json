@@ -1,0 +1,31 @@
+{
+ "cases": [
+  {"url": "https://chzzk.naver.com/abc123/community/detail/77",
+   "responses": [
+    {"url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/77", "json": {"code": 200, "content": {"comment": {"commentId": 77, "objectId": "abc123", "content": "text", "createdDate": "20240102030405", "attaches": [{"attachType": "PHOTO", "attachValue": "https://nng-phinf.example.net/a/one.PNG?type=x", "extraJson": "{\"width\": 10, \"height\": 20}", "createdDate": "2024-01-02T03:04:05.123+09:00", "updatedDate": "2024-01-03T05:06:07"}, {"attachType": "PHOTO", "attachValue": "https://nng-phinf.example.net/a/two.PNG?type=x", "extraJson": "", "createdDate": "2024-01-02T03:04:05.123+09:00", "updatedDate": "2024-01-03T05:06:07"}, {"attachType": "PHOTO", "attachValue": "https://nng-phinf.example.net/a/three.PNG?type=x", "extraJson": null, "createdDate": "2024-01-02T03:04:05.123+09:00", "updatedDate": null}]}, "user": {"userNickname": "nick", "userIdHash": "abc123"}, "other": 1}}}
+   ]},
+  {"url": "chzzk.naver.com/abc123/community/detail/78",
+   "responses": [
+    {"url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/78", "json": {"content": {"comment": {"commentId": 78, "objectId": "abc123", "content": "text", "createdDate": "20240102030405", "attaches": null}, "user": {"userNickname": "nick", "userIdHash": "abc123"}}}}
+   ]},
+  {"url": "https://chzzk.naver.com/abc123/community/detail/79",
+   "responses": [
+    {"url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/79", "json": {"code": 404, "message": "gone"}}
+   ]},
+  {"url": "https://chzzk.naver.com/abc123/community/detail/80",
+   "responses": [
+    {"url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/80", "json": {"content": {"comment": {"commentId": 1, "objectId": "abc123", "createdDate": "x"}, "user": null}}}
+   ]},
+  {"url": "https://chzzk.naver.com/abc123/community",
+   "responses": [
+    {"url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/?limit=10&offset=0&pagingType=PAGE", "json": {"code": 200, "content": {"comments": {"data": [{"comment": {"commentId": 1, "objectId": "abc123", "content": "text", "createdDate": "20240102030405", "attaches": []}, "user": {"userNickname": "nick", "userIdHash": "abc123"}}, {"comment": {"commentId": 2, "objectId": "abc123", "content": "text", "createdDate": "20240102030405", "attaches": [{"attachType": "PHOTO", "attachValue": "https://nng-phinf.example.net/a/a.PNG?type=x", "extraJson": null, "createdDate": "2024-01-02T03:04:05.123+09:00", "updatedDate": "2024-01-03T05:06:07"}]}, "user": {"userNickname": "nick", "userIdHash": "abc123"}}], "page": {"next": {"offset": 10}}}}}},
+    {"url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/?limit=10&offset=10&pagingType=PAGE", "json": {"code": 200, "content": {"comments": {"data": [{"comment": {"commentId": 3, "objectId": "abc123", "content": "text", "createdDate": "20240102030405", "attaches": [{"attachType": "PHOTO", "attachValue": "https://nng-phinf.example.net/a/b.PNG?type=x", "extraJson": null, "createdDate": "2024-01-02T03:04:05.123+09:00", "updatedDate": "2024-01-03T05:06:07"}]}, "user": {"userNickname": "nick", "userIdHash": "abc123"}}], "page": {"next": {"offset": 20}}}}}},
+    {"url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/?limit=10&offset=20&pagingType=PAGE", "json": {"code": 200, "content": {"comments": {"data": [], "page": {"next": null}}}}}
+   ]},
+  {"url": "https://chzzk.naver.com/abc123/community",
+   "options": {"offset": "30"},
+   "responses": [
+    {"url": "https://apis.naver.com/nng_main/nng_comment_api/v1/type/CHANNEL_POST/id/abc123/comments/?limit=10&offset=30&pagingType=PAGE", "json": {"code": 200, "content": {"comments": {"data": [{"comment": {"commentId": 4, "objectId": "abc123", "content": "text", "createdDate": "20240102030405", "attaches": []}, "user": {"userNickname": "nick", "userIdHash": "abc123"}}], "page": {"next": null}}}}}
+   ]}
+ ]
+}

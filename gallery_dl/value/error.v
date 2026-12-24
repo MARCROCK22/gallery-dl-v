@@ -19,3 +19,12 @@ pub fn new_error(name string, message string) IError {
 		message: message
 	}
 }
+
+// error_name is the class name of an error, as Python's exc.__class__.__name__.
+pub fn error_name(err IError) string {
+	if err is PyError {
+		return err.name
+	}
+	name := err.type_name().all_after_last('.').trim_left('&')
+	return if name in ['MessageError', 'Error', 'None__'] { 'OSError' } else { name }
+}

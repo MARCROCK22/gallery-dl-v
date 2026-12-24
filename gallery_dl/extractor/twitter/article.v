@@ -23,8 +23,9 @@ fn article_to_document(article Value, content string) !string {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>${article_stylesheet}    </style>
     <title>${title}</title>
+    <style>${article_stylesheet}    </style>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
   <img src="${src}" class="cover" alt="${title}">

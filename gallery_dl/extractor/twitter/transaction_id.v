@@ -21,6 +21,7 @@ import gallery_dl.expr
 import gallery_dl.random
 import gallery_dl.re
 import gallery_dl.text
+import gallery_dl.util
 import gallery_dl.value { Value, v }
 
 // ClientTransaction makes the 'x-client-transaction-id' headers.
@@ -43,7 +44,14 @@ fn (c ClientTransaction) value() Value {
 }
 
 fn new_client_transaction(mut x Twitter) !ClientTransaction {
-	homepage := x.request('https://x.com/')!.text()
+	path := x.config('ondemand').or_(v('/i/jf/')).str()
+	response := x.request(x.root + path, allow_redirects: false)!
+	if response.status >= 300 && response.status < 400 {
+		location := if url := response.headers.get('Location') { v(url) } else { value.none_ }
+		x.log.warning('HTTP redirect to login page (${location})')
+		x.log.warning('Update your login session cookies!')
+	}
+	homepage := response.text()
 
 	key := extract_verification_key(homepage)
 	if key == '' {
@@ -55,6 +63,9 @@ fn new_client_transaction(mut x Twitter) !ClientTransaction {
 	mut ondemand_s, end := text.extract(homepage, ondemand_key + ':"', '"', ondemand_pos)
 	if end == ondemand_pos {
 		ondemand_s = 'None'
+	}
+	if ondemand_s == '' || end == ondemand_pos {
+		x.log.error("Failed to extract 'ondemand.s.…a.js' key")
 	}
 
 	indices := x.cache('utils.twitter_transaction_id._extract_indices-${ondemand_s}', fn [mut x, ondemand_s] () !Value {
@@ -71,7 +82,7 @@ fn new_client_transaction(mut x Twitter) !ClientTransaction {
 		x.log.error('Failed to extract animation frame data')
 	}
 
-	key_bytes := a2b_base64(key)!
+	key_bytes := util.b64rdecode(key)!
 	return ClientTransaction{
 		key_bytes:     key_bytes
 		animation_key: calculate_animation_key(frames, indices, key_bytes)!
@@ -166,7 +177,7 @@ fn (c ClientTransaction) generate_transaction_id(method string, path string) str
 	result << bytes_time
 	result << bytes_hash
 	result << transaction_rndnum
-	return base64.encode(result.map(it ^ num)).trim_right('=')
+	return util.b64rencode(result.map(it ^ num))
 }
 
 // Cubic Curve
@@ -277,44 +288,4 @@ fn at[T](a []T, i int) !T {
 		return value.new_error('IndexError', 'list index out of range')
 	}
 	return a[i]
-}
-
-const base64_digits = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
-
-// a2b_base64 is binascii.a2b_base64(s): it skips everything that is not a digit, also a '=' that
-// ends nothing.
-fn a2b_base64(s string) ![]u8 {
-	mut out := []u8{}
-	mut digits := 0
-	mut pads := 0
-	mut left := u32(0)
-	for ch in s {
-		quad := digits % 4
-		if ch == `=` {
-			if quad >= 2 {
-				pads++
-				if quad + pads >= 4 {
-					return out
-				}
-			}
-			continue
-		}
-		digit := base64_digits.index_u8(ch)
-		if digit < 0 {
-			continue
-		}
-		pads = 0
-		digits++
-		left = (left << 6) | u32(digit)
-		if quad > 0 {
-			out << u8(left >> (6 - 2 * quad))
-		}
-	}
-	if digits % 4 == 1 {
-		return value.new_error('Error', 'Invalid base64-encoded string: number of data characters (${digits}) cannot be 1 more than a multiple of 4')
-	}
-	if digits % 4 != 0 {
-		return value.new_error('Error', 'Incorrect padding')
-	}
-	return out
 }

@@ -22,6 +22,7 @@ Optional programs and libraries are the same as for gallery-dl:
 - [FFmpeg](https://ffmpeg.org/) or mkvmerge, for the postprocessor `ugoira`
 - `python3`, for what is Python itself: yt-dlp, your own Python functions, and Jinja templates
 - libpq, for download archives in PostgreSQL
+- [V](https://vlang.io), for [your own scripts in V](docs/v-scripts.md)
 
 ### Build it
 
@@ -61,6 +62,7 @@ If a site's address is nonstandard for its extractor, prefix the URL with the ex
 - [Configuration](docs/configuration.rst), a [configuration file with the defaults](docs/gallery-dl.conf), and
   [one with more examples](docs/gallery-dl-example.conf)
 - [Format strings](docs/formatting.md)
+- [Scripts in V](docs/v-scripts.md) that process the files: only this program has them
 
 gallery-dl looks for its configuration in `/etc/gallery-dl.conf`, `~/.config/gallery-dl/config.json` and
 `~/.gallery-dl.conf`, and on Windows in `%APPDATA%\gallery-dl\config.json`,

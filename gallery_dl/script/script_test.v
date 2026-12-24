@@ -147,6 +147,19 @@ fn process(mut meta map[string]json2.Any) ! {
 	assert programs().len == before + 1
 }
 
+// test_docs compiles the script of docs/v-scripts.md.
+fn test_docs() {
+	docs := os.read_file(os.join_path(@VMODROOT, 'docs', 'v-scripts.md'))!
+	mut s := compiled(write('docs.v', docs.find_between('```v\n', '```')))!
+	file := os.join_path(base, 'docs.v')
+	changed, _ := s.call(value.dict({
+		'_path': v(file)
+	}))!
+	assert changed == value.dict({
+		'size': v(int(os.file_size(file)))
+	})
+}
+
 fn test_spec() {
 	for spec, expected in {
 		'':                     "ValueError: '' is not '<file>:<function>'"

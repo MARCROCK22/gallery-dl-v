@@ -63,7 +63,7 @@ fn compile(path string, function string, log &logging.Logger) !string {
 	copy := os.join_path(build, 'script' + extension)
 	os.write_file(copy, source)!
 	output := os.join_path(build, os.file_name(program))
-	result := os.exec([compiler, '-o', output, copy])
+	result := os.exec([compiler, '-skip-running', '-o', output, copy])
 	if result.exit_code != 0 {
 		return new_error('RuntimeError', "V cannot compile '${path}':\n" +
 			result.output.replace(copy, path).trim_space())

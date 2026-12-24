@@ -9,6 +9,7 @@ it is not, that is a bug.
 - **`python3` is only needed for what is Python itself:** the postprocessor `python`, functions from the
   user's own modules (`\fM`, `globals`), Jinja templates (`\fJ`), and yt-dlp. They run in a `python3`
   process, which is started when the first of them is used.
+- **The postprocessor `v`** runs [scripts in V](v-scripts.md). It exists in this program only.
 - **Expressions** (`--filter`, `\fE`, `\fF`, conditional file names, ...) are evaluated by the port. It
   knows the operators, literals, comprehensions, methods and builtins of Python, and the modules `datetime`,
   `re`, `os.path`, `urllib.parse` and others that gallery-dl gives to expressions. Statements and

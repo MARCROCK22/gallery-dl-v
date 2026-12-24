@@ -2582,6 +2582,10 @@ datetime.strptime("2020", "%é")
 datetime.strptime("2020", "%Y%")
 datetime.strptime("0000", "%Y")
 datetime.strptime("", "")
+-std.collections.Counter("aab")
++std.collections.Counter(a=1, b=-2, c=0)
+-std.collections.Counter(a=1, b=-2)
+~std.collections.Counter("aab")
 # typical filters
 width >= 1000 and height >= 1000
 width / height > 1.5

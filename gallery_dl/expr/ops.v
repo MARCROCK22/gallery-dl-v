@@ -307,6 +307,16 @@ fn unary(op string, x Value) !Value {
 				return v(TimeDelta{if op == '-' { -x.num } else { x.num }})
 			}
 		}
+		.dict {
+			if op != '~' && x.type_name() == 'Counter' {
+				nothing := value.named_dict('Counter', none_)
+				return if op == '-' {
+					counter_op(op, nothing, x)!
+				} else {
+					counter_op(op, x, nothing)!
+				}
+			}
+		}
 		.native {
 			if c := as_complex(x) {
 				if op != '~' {

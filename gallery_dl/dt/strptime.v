@@ -1,7 +1,7 @@
 module dt
 
 import gallery_dl.re
-import gallery_dl.value { new_error }
+import gallery_dl.value { DateTime, new_error, v }
 
 // A port of CPython's _strptime.py, for the C locale.
 
@@ -60,7 +60,8 @@ fn format_pattern(format string) !(string, bool) {
 		if c in [`c`, `x`, `X`] {
 			inner, _ := format_pattern(expr.replace(r'\s+', ' '))!
 			pattern += rest[..i] + inner
-			for d in expr.runes().filter(it.is_letter() && it != `s`) {
+			for part in expr.split('%')[1..] {
+				d := rune(part[0])
 				is_twice = is_twice || d in seen
 				seen << d
 			}

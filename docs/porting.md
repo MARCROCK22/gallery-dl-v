@@ -25,6 +25,7 @@ Python module becomes a V module, and its functions keep their names, so `text.e
 
 | Module | Upstream | What it has |
 |---|---|---|
+| `unicodedata` | `unicodedata` | the properties of characters, normalization; made by tools/gen-unicodedata.py |
 | `value` | - | Python's dynamic values, JSON, datetime, generators |
 | `re` | `re` | Python's regular expressions |
 | `exception` | `exception.py` | the errors |

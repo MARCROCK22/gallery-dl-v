@@ -3,6 +3,7 @@
 module aes
 
 import encoding.binary
+import gallery_dl.value
 
 // Upstream uses Cryptodome for the next two functions when it is installed, and its own
 // implementation, which is this one, when it is not.
@@ -594,7 +595,7 @@ pub fn a2b_base64(data string) ![]u8 {
 	mut pads := 0
 	for c in data {
 		if c >= 0x80 {
-			return error('string argument should contain only ASCII characters')
+			return value.new_error('ValueError', 'string argument should contain only ASCII characters')
 		}
 	}
 	for c in data {
@@ -650,10 +651,10 @@ pub fn a2b_base64(data string) ![]u8 {
 	}
 
 	if quad_pos == 1 {
-		return error('Invalid base64-encoded string: number of data characters (${bin_data.len / 3 * 4 +
+		return value.new_error('Error', 'Invalid base64-encoded string: number of data characters (${bin_data.len / 3 * 4 +
 			1}) cannot be 1 more than a multiple of 4')
 	} else if quad_pos != 0 {
-		return error('Incorrect padding')
+		return value.new_error('Error', 'Incorrect padding')
 	}
 	return bin_data
 }

@@ -1,0 +1,188 @@
+[{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "agnph",
+ "class": "AgnphTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "agnph", "Unable to fetch download URL for post 7 (md5: 7ab)"]
+ ],
+ "messages": [
+  ["directory", {"created_at": "1722041591", "date": {"$date": "2024-07-27T00:53:11"}, "description": null, "extension": "png", "file_url": "http://agn.ph/gallery/data/7d/a5/9ab.png", "filename": "9ab", "has_children": false, "id": "9", "md5": "9ab", "parent_id": null, "search_tags": "some tag", "status": "approved", "tags": "one two"}],
+  ["url", "http://agn.ph/gallery/data/7d/a5/9ab.png", "="],
+  ["directory", {"created_at": null, "date": {"$date": null}, "description": null, "extension": "png", "file_url": "http://agn.ph/gallery/data/7d/a5/8ab.png", "filename": "8ab", "has_children": true, "id": "8", "md5": "8ab", "parent_id": null, "search_tags": "some tag", "status": "approved", "tags": "one two"}],
+  ["url", "http://agn.ph/gallery/data/7d/a5/8ab.png", "="]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "confirmed_age=true", "referer": "https://agn.ph/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://agn.ph/gallery/post/?search=some+tag&page=2&api=xml"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://agn.ph/gallery/post/?search=some+tag&page=3&api=xml"}
+ ],
+ "root": "https://agn.ph",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "agnph",
+ "class": "AgnphTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "confirmed_age=true", "referer": "https://agn.ph/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://agn.ph/gallery/post/?api=xml&page=3"}
+ ],
+ "root": "https://agn.ph",
+ "skipped": {"files": 90},
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "agnph",
+ "class": "AgnphTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["KeyError", "'offset'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "1722041591", "date": {"$date": "2024-07-27T00:53:11"}, "description": null, "extension": "png", "file_url": "http://agn.ph/gallery/data/7d/a5/1ab.png", "filename": "1ab", "has_children": false, "id": "1", "md5": "1ab", "parent_id": null, "search_tags": "", "status": "approved", "tags": "one two"}],
+  ["url", "http://agn.ph/gallery/data/7d/a5/1ab.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "confirmed_age=true", "referer": "https://agn.ph/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://agn.ph/gallery/post/?page=0&order=id&search=&api=xml"}
+ ],
+ "root": "https://agn.ph",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "agnph",
+ "class": "AgnphPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "1722041591", "date": {"$date": "2024-07-27T00:53:11"}, "description": null, "extension": "png", "file_url": "http://agn.ph/gallery/data/7d/a5/501604ab.png", "filename": "501604ab", "has_children": false, "id": "501604", "md5": "501604ab", "parent_id": null, "status": "approved", "tags": "one two", "tags_artist": "some_one", "tags_general": "two_&amp;_two three"}],
+  ["url", "http://agn.ph/gallery/data/7d/a5/501604ab.png", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "confirmed_age=true", "referer": "https://agn.ph/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://agn.ph/gallery/post/show/501604/?api=xml"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://agn.ph/gallery/post/show/501604/"}
+ ],
+ "root": "https://agn.ph",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "agnph",
+ "class": "AgnphPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "1722041591", "date": {"$date": "2024-07-27T00:53:11"}, "description": null, "extension": "png", "file_url": "http://agn.ph/gallery/data/7d/a5/5ab.png", "filename": "5ab", "has_children": false, "id": "5", "md5": "5ab", "parent_id": null, "status": "approved", "tags": "one two"}],
+  ["url", "http://agn.ph/gallery/data/7d/a5/5ab.png", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "confirmed_age=true", "referer": "https://agn.ph/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://agn.ph/gallery/post/show/5/?api=xml"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://agn.ph/gallery/post/show/5/"}
+ ],
+ "root": "https://agn.ph",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "agnph",
+ "class": "AgnphPostExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'x'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "confirmed_age=true", "referer": "https://agn.ph/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://agn.ph/gallery/post/show/6/?api=xml"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://agn.ph/gallery/post/show/6/"}
+ ],
+ "root": "https://agn.ph",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "agnph",
+ "class": "AgnphPostExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'strip'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "confirmed_age=true", "referer": "https://agn.ph/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://agn.ph/gallery/post/show/7/?api=xml"}
+ ],
+ "root": "https://agn.ph",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "agnph",
+ "class": "AgnphPostExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "confirmed_age=true", "referer": "https://agn.ph/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://agn.ph/gallery/post/show/8/?api=xml"}
+ ],
+ "root": "https://agn.ph",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "agnph",
+ "class": "AgnphPostExtractor",
+ "directory": ["{category}"],
+ "error": ["ParseError", "no element found: line 1, column 16"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "confirmed_age=true", "referer": "https://agn.ph/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://agn.ph/gallery/post/show/9/?api=xml"}
+ ],
+ "root": "https://agn.ph",
+ "status": 0,
+ "subcategory": "post"
+}]

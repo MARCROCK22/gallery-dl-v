@@ -306,6 +306,9 @@ fn extract(case Value, got Value, messages Value, order Value, server &Server, l
 		}
 		got.get('skipped').set(what, res)
 	}
+	if case.get('import_blacklist').truthy() {
+		got.set('blacklist', plain(site.import_blacklist()!, false))
+	}
 	extractor.run(mut site, fn [messages, order, server, limit] (msg extractor.Message, url string, data Value) ! {
 		order.push(server.requests.len())
 		messages.push(match msg {

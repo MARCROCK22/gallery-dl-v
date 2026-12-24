@@ -1,0 +1,1523 @@
+{
+"download": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": "Thu, 24 Dec 2026 05:30:37 GMT"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"https and http are the same": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg?x=1", ["Accept: */*"], ""]]]
+],
+"without part files": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"part-directory": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/parts/new/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"parts/new/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"part-directory with conditions": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/y/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"y/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test.", "y/old": ""}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"part-directory for all others": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/z/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"z/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test.", "z/old": ""}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"part-directory for no file": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"part-directory that is no path": [
+ ["init", "TypeError: expected str, bytes or os.PathLike object, not int"]
+],
+"part-directory with an invalid filter": [
+ ["init", "SyntaxError: invalid syntax (<filter>, line 1)"]
+],
+"resume": [
+ ["log", "downloader.http", "debug", "Resuming download at byte 20"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
+],
+"resume with another extension": [
+ ["log", "downloader.http", "debug", "Resuming download at byte 20"],
+ ["log", "downloader.http", "debug", "Adjusting filename extension of 'file.png' to 'jpg'"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.png.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.png.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
+],
+"resume without a check of the extension": [
+ ["log", "downloader.http", "debug", "Resuming download at byte 20"],
+ ["start", "DIR/test/file.png"],
+ ["result", true, false],
+ ["path", "DIR/test/file.png", "DIR/test/file.png.part", "png"],
+ ["kwdict", {"filename": "file", "extension": "png", "_mtime_http": null}],
+ ["files", {"test/file.png.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
+],
+"resume a file without a signature": [
+ ["log", "downloader.http", "debug", "Resuming download at byte 4"],
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "some text"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Range: bytes=4-"], ""]]]
+],
+"resume without part files": [
+ ["log", "downloader.http", "debug", "Resuming download at byte 20"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
+],
+"resume with an unknown size": [
+ ["log", "downloader.http", "debug", "Resuming download at byte 20"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
+],
+"resume without Content-Range": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "KeyError: 'content-range'", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a f"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
+],
+"resume is not possible": [
+ ["log", "downloader.http", "debug", "Unable to resume partial download"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
+],
+"resume of a complete file": [
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": "Thu, 24 Dec 2026 05:30:37 GMT"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Range: bytes=50-"], ""]]]
+],
+"416 without a part file": [
+ ["log", "downloader.http", "warning", "'416 Range Not Satisfiable' for 'http://SERVER/a.jpg'"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"the part file disappears": [
+ ["call", "_http_validate", 206, "http://SERVER/a.jpg", 0, "", ""],
+ ["log", "downloader.http", "debug", "Resuming download at byte 20"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
+],
+"the disk is full": [
+ ["start", "DIR/test/file.jpg"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "OSError: [Errno 28] No space left on device", true],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"the disk is full for a large file": [
+ ["start", "DIR/test/file.txt"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "OSError: [Errno 28] No space left on device", true],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"large file": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": [250000, "f88340052fb1d2783b30273de1b84c57"]}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"chunked": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": [15008, "de1eb66229cdb3cf687784ddfeb1376a"]}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"chunked with an empty body": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": ""}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"until the connection is closed": [
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "text"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"chunk-size": [
+ ["start", "DIR/test/file.jpg"],
+ ["progress", 50, 23],
+ ["progress", 50, 30],
+ ["progress", 50, 37],
+ ["progress", 50, 44],
+ ["progress", 50, 50],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"chunk-size as text": [
+ ["start", "DIR/test/file.jpg"],
+ ["progress", 50, 26],
+ ["progress", 50, 36],
+ ["progress", 50, 46],
+ ["progress", 50, 50],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"chunk-size that is invalid": [
+ ["log", "downloader.http", "warning", "Invalid chunk size ('abc')"],
+ ["start", "DIR/test/file.jpg"],
+ ["progress", 50, 50],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"chunk-size that is no integer": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "TypeError: chunk_size must be an int, it is instead a <class 'float'>.", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"chunk-size that is null": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"chunk-size that is null, with a rate": [
+ ["init", "TypeError: '<' not supported between instances of 'int' and 'NoneType'"]
+],
+"progress": [
+ ["start", "DIR/test/file.txt"],
+ ["progress", 50, 20],
+ ["progress", 50, 40],
+ ["progress", 50, 50],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"progress of a resumed file": [
+ ["log", "downloader.http", "debug", "Resuming download at byte 4"],
+ ["start", "DIR/test/file.txt"],
+ ["progress", 9, 9],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "some text"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Range: bytes=4-"], ""]]]
+],
+"progress without a size": [
+ ["start", "DIR/test/file.txt"],
+ ["progress", null, 1],
+ ["progress", null, 3],
+ ["progress", null, 6],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "abcdef"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"progress that is null": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"progress that is no number": [
+ ["init", "TypeError: '<' not supported between instances of 'str' and 'float'"]
+],
+"extension of the MIME type": [
+ ["start", "DIR/test/0.png"],
+ ["result", true, false],
+ ["path", "DIR/test/0.png", "DIR/test/0.part", "png"],
+ ["kwdict", {"filename": "0", "extension": "png", "_mtime_http": null}],
+ ["files", {"test/0.part": "x"}],
+ ["start", "DIR/test/1.webp"],
+ ["result", true, false],
+ ["path", "DIR/test/1.webp", "DIR/test/1.part", "webp"],
+ ["kwdict", {"filename": "1", "extension": "webp", "_mtime_http": null}],
+ ["files", {"test/0.part": "x", "test/1.part": "x"}],
+ ["start", "DIR/test/2.tar"],
+ ["result", true, false],
+ ["path", "DIR/test/2.tar", "DIR/test/2.part", "tar"],
+ ["kwdict", {"filename": "2", "extension": "tar", "_mtime_http": null}],
+ ["files", {"test/0.part": "x", "test/1.part": "x", "test/2.part": "x"}],
+ ["start", "DIR/test/3.webp"],
+ ["result", true, false],
+ ["path", "DIR/test/3.webp", "DIR/test/3.part", "webp"],
+ ["kwdict", {"filename": "3", "extension": "webp", "_mtime_http": null}],
+ ["files", {"test/0.part": "x", "test/1.part": "x", "test/2.part": "x", "test/3.part": "x"}],
+ ["start", "DIR/test/4.csv"],
+ ["result", true, false],
+ ["path", "DIR/test/4.csv", "DIR/test/4.part", "csv"],
+ ["kwdict", {"filename": "4", "extension": "csv", "_mtime_http": null}],
+ ["files", {"test/0.part": "x", "test/1.part": "x", "test/2.part": "x", "test/3.part": "x", "test/4.part": "x"}],
+ ["start", "DIR/test/5.rtf"],
+ ["result", true, false],
+ ["path", "DIR/test/5.rtf", "DIR/test/5.part", "rtf"],
+ ["kwdict", {"filename": "5", "extension": "rtf", "_mtime_http": null}],
+ ["files", {"test/0.part": "x", "test/1.part": "x", "test/2.part": "x", "test/3.part": "x", "test/4.part": "x", "test/5.part": "x"}],
+ ["start", "DIR/test/6.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/6.jpg", "DIR/test/6.part", "jpg"],
+ ["kwdict", {"filename": "6", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/0.part": "x", "test/1.part": "x", "test/2.part": "x", "test/3.part": "x", "test/4.part": "x", "test/5.part": "x", "test/6.part": "x"}],
+ ["log", "downloader.http", "warning", "Unknown MIME type 'image/'"],
+ ["start", "DIR/test/7.bin"],
+ ["result", true, false],
+ ["path", "DIR/test/7.bin", "DIR/test/7.part", "bin"],
+ ["kwdict", {"filename": "7", "extension": "bin", "_mtime_http": null}],
+ ["files", {"test/0.part": "x", "test/1.part": "x", "test/2.part": "x", "test/3.part": "x", "test/4.part": "x", "test/5.part": "x", "test/6.part": "x", "test/7.part": "x"}],
+ ["start", "DIR/test/8.m4v"],
+ ["result", true, false],
+ ["path", "DIR/test/8.m4v", "DIR/test/8.part", "m4v"],
+ ["kwdict", {"filename": "8", "extension": "m4v", "_mtime_http": null}],
+ ["files", {"test/0.part": "x", "test/1.part": "x", "test/2.part": "x", "test/3.part": "x", "test/4.part": "x", "test/5.part": "x", "test/6.part": "x", "test/7.part": "x", "test/8.part": "x"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"extension of an unknown MIME type": [
+ ["log", "downloader.http", "warning", "Unknown MIME type 'foo/x-unknown-type'"],
+ ["start", "DIR/test/file.bin"],
+ ["result", true, false],
+ ["path", "DIR/test/file.bin", "DIR/test/file.part", "bin"],
+ ["kwdict", {"filename": "file", "extension": "bin", "_mtime_http": null}],
+ ["files", {"test/file.part": "x"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"extension of the MIME type, and the file exists": [
+ ["result", true, false],
+ ["path", "DIR/test/file.png", "", "png"],
+ ["kwdict", {"filename": "file", "extension": "png"}],
+ ["files", {"test/file.png": "old"}],
+ ["start", "DIR/test/2.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/2.jpg", "DIR/test/2.jpg.part", "jpg"],
+ ["kwdict", {"filename": "2", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/2.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test.", "test/file.png": "old"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"extension of the signature": [
+ ["log", "downloader.http", "debug", "Adjusting filename extension of 'file.png' to 'jpg'"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.png.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.png.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"extension of the signature, from the MIME type": [
+ ["log", "downloader.http", "debug", "Adjusting filename extension of 'file.png' to 'jpg'"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"extension of the signature, and the file exists": [
+ ["log", "downloader.http", "debug", "Adjusting filename extension of 'file.png' to 'jpg'"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {"test/file.jpg": "old"}],
+ ["start", "DIR/test/2.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/2.jpg", "DIR/test/2.jpg.part", "jpg"],
+ ["kwdict", {"filename": "2", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/2.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test.", "test/file.jpg": "old"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"extension of no signature": [
+ ["start", "DIR/test/file.png"],
+ ["result", true, false],
+ ["path", "DIR/test/file.png", "DIR/test/file.png.part", "png"],
+ ["kwdict", {"filename": "file", "extension": "png", "_mtime_http": null}],
+ ["files", {"test/file.png.part": "some unknown data, which has more than 16 bytes"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"extension that has no signature": [
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"extension of 11 bytes of an avif": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "IndexError: index out of range", false],
+ ["path", "DIR/test/file.bin", "DIR/test/file.bin.part", "bin"],
+ ["kwdict", {"filename": "file", "extension": "bin"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"adjust-extensions": [
+ ["start", "DIR/test/file.png"],
+ ["result", true, false],
+ ["path", "DIR/test/file.png", "DIR/test/file.png.part", "png"],
+ ["kwdict", {"filename": "file", "extension": "png", "_mtime_http": null}],
+ ["files", {"test/file.png.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"_http_adjust_extension": [
+ ["start", "DIR/test/file.png"],
+ ["result", true, false],
+ ["path", "DIR/test/file.png", "DIR/test/file.png.part", "png"],
+ ["kwdict", {"filename": "file", "extension": "png", "_mtime_http": null}],
+ ["files", {"test/file.png.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"Last-Modified of the metadata": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": "some date"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["log", "downloader.http", "debug", "Unable to resume partial download"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*", "Range: bytes=50-"], ""]]]
+],
+"mtime": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"http-metadata": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "http": {"Last-Modified": "Thu, 24 Dec 2026 05:30:37 GMT", "Content-Disposition": "attachment; filename=\"name.png\"", "Content-Length": "50", "filename": "name", "extension": "png", "date": "2026-12-24 05:30:37"}, "_mtime_http": "Thu, 24 Dec 2026 05:30:37 GMT"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"http-metadata after an error": [
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (1/5)"],
+ ["sleep", 1.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "http": {"X-One": "1", "Content-Length": "50"}, "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"http-metadata, and the file exists": [
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "http": {"X-One": "1", "Content-Length": "50"}}],
+ ["files", {"test/file.jpg": "old"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Range: bytes=3-"], ""]]]
+],
+"http-metadata without part files": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "http": {"Content-Length": "50"}, "_mtime_http": null}],
+ ["files", {"test/file.jpg": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"http-metadata after a broken download": [
+ ["start", "DIR/test/file.txt"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "warning", "file size mismatch (20 < 30) (1/5)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "debug", "Resuming download at byte 20"],
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "http": {"Content-Length": "30"}, "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "aaaaaaaaaaaaaaaaaaaabbbbbbbbbb"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
+],
+"headers": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["accept: image/webp", "Referer: https://example.org/", "X-A: 2", "X-B: 3"], ""]]]
+],
+"headers that are null": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", [], ""]]]
+],
+"headers that are no object": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "ValueError: dictionary update sequence element #0 has length 1; 2 is required", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", []]
+],
+"headers that are a number": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "TypeError: 'int' object is not iterable", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", []]
+],
+"method and data": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["log", "downloader.http", "debug", "Unable to resume partial download"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "POST /a.jpg", ["Accept: */*", "Content-Length: 12", "Content-Type: application/x-www-form-urlencoded"], "op=get&x=a+b"], [1, "PUT /a.jpg", ["Accept: */*", "Range: bytes=50-", "Content-Length: 4"], "text"]]]
+],
+"proxy": [
+ ["log", "downloader.http", "debug", "Proxy Map: {'http': 'http://SERVER', 'https': 'http://SERVER'}"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET http://example.org/a.jpg", ["Accept: */*"], ""]]]
+],
+"proxy of the extractor": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET http://example.org/a.jpg", ["Accept: */*"], ""]]]
+],
+"proxy that is null": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"proxy that is invalid": [
+ ["log", "downloader.http", "warning", "Invalid proxy specifier: None"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"redirect": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /b.jpg", ["Accept: */*"], ""]]]
+],
+"invalid URL": [
+ ["log", "downloader.http", "warning", "Invalid URL 'http:///': No host supplied"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", []]
+],
+"connection refused": [
+ ["log", "downloader.http", "warning", "NewConnectionError: Failed to establish a new connection: [Errno 111] Connection refused (1/3)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "warning", "NewConnectionError: Failed to establish a new connection: [Errno 111] Connection refused (2/3)"],
+ ["sleep", 2.0],
+ ["log", "downloader.http", "warning", "NewConnectionError: Failed to establish a new connection: [Errno 111] Connection refused (3/3)"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", []]
+],
+"no response": [
+ ["log", "downloader.http", "warning", "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')) (1/5)"],
+ ["sleep", 1.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"invalid response": [
+ ["log", "downloader.http", "warning", "('Connection aborted.', BadStatusLine('garbage\\r\\n')) (1/1)"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"timeout": [
+ ["log", "downloader.http", "warning", "HTTPConnectionPool(host='127.0.0.1', port=PORT): Read timed out. (read timeout=0.3) (1/5)"],
+ ["sleep", 1.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"timeout of the extractor": [
+ ["log", "downloader.http", "warning", "HTTPConnectionPool(host='127.0.0.1', port=PORT): Read timed out. (read timeout=0.3) (1/1)"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"timeout during a download": [
+ ["start", "DIR/test/file.txt"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "warning", "HTTPConnectionPool(host='127.0.0.1', port=PORT): Read timed out. (1/5)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "debug", "Resuming download at byte 5"],
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "0123456789"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*", "Range: bytes=5-"], ""]]]
+],
+"timeout before the signature": [
+ ["log", "downloader.http", "warning", "HTTPConnectionPool(host='127.0.0.1', port=PORT): Read timed out. (1/5)"],
+ ["sleep", 1.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"404": [
+ ["log", "downloader.http", "warning", "'404 Not Found' for 'http://SERVER/a.jpg'"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"500": [
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (1/3)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "warning", "'502 Bad Gateway' for 'http://SERVER/a.jpg' (2/3)"],
+ ["sleep", 2.0],
+ ["log", "downloader.http", "warning", "'599 X' for 'http://SERVER/a.jpg' (3/3)"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""], [3, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"retries": [
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (1/2)"],
+ ["sleep", 1.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"retries of the extractor": [
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (1/2)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "warning", "'501 Error' for 'http://SERVER/a.jpg' (2/2)"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"retries without end": [
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (1/inf)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (2/inf)"],
+ ["sleep", 2.0],
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (3/inf)"],
+ ["sleep", 3.0],
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (4/inf)"],
+ ["sleep", 4.0],
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (5/inf)"],
+ ["sleep", 5.0],
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (6/inf)"],
+ ["sleep", 6.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""], [3, "GET /a.jpg", ["Accept: */*"], ""], [4, "GET /a.jpg", ["Accept: */*"], ""], [5, "GET /a.jpg", ["Accept: */*"], ""], [6, "GET /a.jpg", ["Accept: */*"], ""], [7, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"retries of the extractor without end": [
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (1/inf)"],
+ ["sleep", 1.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"retries that are no number": [
+ ["init", "TypeError: '<' not supported between instances of 'str' and 'int'"]
+],
+"retry-codes": [
+ ["log", "downloader.http", "warning", "'404 Not Found' for 'http://SERVER/a.jpg' (1/2)"],
+ ["sleep", 1.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"retry-codes of the extractor": [
+ ["log", "downloader.http", "warning", "'404 Not Found' for 'http://SERVER/a.jpg' (1/3)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "warning", "'405 X' for 'http://SERVER/a.jpg' (2/3)"],
+ ["sleep", 2.0],
+ ["log", "downloader.http", "warning", "'406 X' for 'http://SERVER/a.jpg'"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""], [3, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"retry-codes that are null": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "TypeError: argument of type 'NoneType' is not iterable", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"retry-codes that are text": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "TypeError: 'in <string>' requires string as left operand, not int", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"429": [
+ ["log", "downloader.http", "warning", "'429 Too Many Requests' for 'http://SERVER/a.jpg'"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"sleep-429": [
+ ["log", "downloader.http", "warning", "'429 Too Many Requests' for 'http://SERVER/a.jpg' (1/5)"],
+ ["sleep", 1.5],
+ ["log", "downloader.http", "warning", "'429 Too Many Requests' for 'http://SERVER/a.jpg' (2/5)"],
+ ["sleep", 2.0],
+ ["log", "downloader.http", "warning", "'429 Too Many Requests' for 'http://SERVER/a.jpg' (3/5)"],
+ ["sleep", 3.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""], [3, "GET /a.jpg", ["Accept: */*"], ""], [4, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"sleep-429 of the extractor": [
+ ["log", "downloader.http", "warning", "'429 Too Many Requests' for 'http://SERVER/a.jpg' (1/5)"],
+ ["sleep", 7.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"sleep-429 without an option": [
+ ["log", "downloader.http", "warning", "'429 Too Many Requests' for 'http://SERVER/a.jpg' (1/5)"],
+ ["sleep", 60.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"sleep-429 of 0": [
+ ["log", "downloader.http", "warning", "'429 Too Many Requests' for 'http://SERVER/a.jpg' (1/5)"],
+ ["sleep", 1.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"sleep-429 that is invalid": [
+ ["log", "downloader.http", "error", "Invalid 'sleep-429' value 'foo=1' (ValueError: Invalid duration type 'foo')"],
+ ["log", "downloader.http", "warning", "'429 Too Many Requests' for 'http://SERVER/a.jpg' (1/5)"],
+ ["sleep", 60.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"challenge": [
+ ["log", "downloader.http", "warning", "Cloudflare challenge"],
+ ["log", "downloader.http", "warning", "'403 Forbidden' for 'http://SERVER/a.jpg'"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"challenge in the content": [
+ ["log", "downloader.http", "warning", "Cloudflare challenge"],
+ ["log", "downloader.http", "warning", "'503 Unavailable' for 'http://SERVER/a.jpg' (1/2)"],
+ ["sleep", 1.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"_http_expected_status": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"_http_retry": [
+ ["call", "_http_retry", 404, "http://SERVER/a.jpg", 0, "", ""],
+ ["log", "downloader.http", "warning", "'404 Not Found' for 'http://SERVER/a.jpg' (1/5)"],
+ ["sleep", 1.0],
+ ["call", "_http_retry", 403, "http://SERVER/a.jpg", 0, "", ""],
+ ["log", "downloader.http", "warning", "'403 Forbidden' for 'http://SERVER/a.jpg'"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"_http_validate": [
+ ["call", "_http_validate", 200, "http://SERVER/a.jpg", 0, "", ""],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["call", "_http_validate", 200, "http://SERVER/a.jpg", 0, "", ""],
+ ["log", "downloader.http", "warning", "Invalid response"],
+ ["result", false, false],
+ ["path", "DIR/test/2.jpg", "DIR/test/2.jpg.part", "jpg"],
+ ["kwdict", {"filename": "2", "extension": "jpg"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["call", "_http_validate", 200, "http://SERVER/a.jpg", 0, "", ""],
+ ["log", "downloader.http", "warning", "Invalid response"],
+ ["result", false, false],
+ ["path", "DIR/test/3.jpg", "DIR/test/3.jpg.part", "jpg"],
+ ["kwdict", {"filename": "3", "extension": "jpg"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"_http_validate with another URL": [
+ ["call", "_http_validate", 200, "http://SERVER/a.jpg", 0, "", ""],
+ ["call", "_http_validate", 200, "http://SERVER/b.jpg", 0, "", ""],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /b.jpg", ["Accept: */*"], ""]]]
+],
+"_http_validate with another URL after an error": [
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (1/5)"],
+ ["sleep", 1.0],
+ ["call", "_http_validate", 200, "http://SERVER/a.jpg", 0, "", ""],
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (1/5)"],
+ ["sleep", 1.0],
+ ["call", "_http_validate", 200, "http://SERVER/b.jpg", 0, "", ""],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""], [3, "GET /b.jpg", ["Accept: */*"], ""]]]
+],
+"_http_validate with an error": [
+ ["call", "_http_validate", 200, "http://SERVER/a.jpg", 0, "", ""],
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "ValueError: not valid", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["start", "DIR/test/2.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/2.jpg", "DIR/test/2.jpg.part", "jpg"],
+ ["kwdict", {"filename": "2", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/2.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"_http_validate with an AuthRequired": [
+ ["call", "_http_validate", 200, "http://SERVER/a.jpg", 0, "", ""],
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "AbortExtraction: log in", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"_http_validate that reads the content": [
+ ["call", "_http_validate+content", 200, "http://SERVER/a.jpg", 0, "", "not found"],
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "not found"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"validate": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"_http_signature": [
+ ["call", "_http_signature", "\u00ff\u00d8\u00ff\u00e0JPEG data of"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["call", "_http_signature", "\u00ff\u00d8\u00ff\u00e0JPEG data of"],
+ ["log", "downloader.http", "warning", "null bytes"],
+ ["result", false, false],
+ ["path", "DIR/test/2.jpg", "DIR/test/2.jpg.part", "jpg"],
+ ["kwdict", {"filename": "2", "extension": "jpg"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["call", "_http_signature", "\u00ff\u00d8\u00ff\u00e0JPEG data of"],
+ ["log", "downloader.http", "warning", "Invalid file signature bytes"],
+ ["result", false, false],
+ ["path", "DIR/test/3.txt", "DIR/test/3.txt.part", "txt"],
+ ["kwdict", {"filename": "3", "extension": "txt"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"html": [
+ ["log", "downloader.http", "warning", "HTML response"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"html after a redirect": [
+ ["log", "downloader.http", "warning", "HTTP redirect to 'http://SERVER/login'"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /login", ["Accept: */*"], ""]]]
+],
+"html for a html file": [
+ ["start", "DIR/test/file.html"],
+ ["result", true, false],
+ ["path", "DIR/test/file.html", "DIR/test/file.html.part", "html"],
+ ["kwdict", {"filename": "file", "extension": "html", "_mtime_http": null}],
+ ["files", {"test/file.html.part": "<html>"}],
+ ["start", "DIR/test/file.htm"],
+ ["result", true, false],
+ ["path", "DIR/test/file.htm", "DIR/test/file.htm.part", "htm"],
+ ["kwdict", {"filename": "file", "extension": "htm", "_mtime_http": null}],
+ ["files", {"test/file.htm.part": "<html>", "test/file.html.part": "<html>"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"validate-html": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "<html>"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"empty file": [
+ ["log", "downloader.http", "warning", "Empty file"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"filesize-min": [
+ ["log", "downloader.http", "warning", "File size smaller than allowed minimum (50 < 51)"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"filesize-max": [
+ ["log", "downloader.http", "warning", "File size larger than allowed maximum (50 > 49)"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["log", "downloader.http", "debug", "Adjusting filename extension of '2.jpg' to 'gif'"],
+ ["start", "DIR/test/2.gif"],
+ ["result", true, false],
+ ["path", "DIR/test/2.gif", "DIR/test/2.jpg.part", "gif"],
+ ["kwdict", {"filename": "2", "extension": "gif", "_mtime_http": null}],
+ ["files", {"test/2.jpg.part": "GIF89a data of a file"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"filesize that is right": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"filesize without a size": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"filesize that is invalid": [
+ ["log", "downloader.http", "warning", "Invalid minimum file size ('abc')"],
+ ["log", "downloader.http", "warning", "Invalid maximum file size ([1])"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"broken download": [
+ ["start", "DIR/test/file.txt"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "warning", "file size mismatch (20 < 30) (1/5)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "debug", "Resuming download at byte 20"],
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "aaaaaaaaaaaaaaaaaaaabbbbbbbbbb"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
+],
+"broken download in the middle of a chunk": [
+ ["start", "DIR/test/file.txt"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "warning", "file size mismatch (20 < 30) (1/5)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "debug", "Unable to resume partial download"],
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
+],
+"broken download in the signature": [
+ ["start", "DIR/test/file.jpg"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "warning", "file size mismatch (10 < 50) (1/5)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "debug", "Unable to resume partial download"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*", "Range: bytes=10-"], ""]]]
+],
+"broken download without part files": [
+ ["start", "DIR/test/file.txt"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "warning", "file size mismatch (20 < 30) (1/1)"],
+ ["result", false, true],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt"}],
+ ["files", {}],
+ ["log", "downloader.http", "warning", "'404 Not Found' for 'http://SERVER/a.jpg'"],
+ ["result", false, true],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*", "Range: bytes=3-"], ""]]]
+],
+"broken chunks": [
+ ["start", "DIR/test/file.txt"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "warning", "(\"Connection broken: InvalidChunkLength(got length b'zz\\\\r\\\\n', 0 bytes read)\", InvalidChunkLength(got length b'zz\\r\\n', 0 bytes read)) (1/1)"],
+ ["result", false, true],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt"}],
+ ["files", {"test/file.txt.part": "abc"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"size mismatch": [
+ ["start", "DIR/test/file.txt"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "warning", "file size mismatch (10 < 30) (1/2)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "debug", "Resuming download at byte 10"],
+ ["start", "DIR/test/file.txt"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "warning", "file size mismatch (20 < 30) (2/2)"],
+ ["result", false, true],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt"}],
+ ["files", {"test/file.txt.part": "xxxxxxxxxxxxxxxxxxxx"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*", "Range: bytes=10-"], ""]]]
+],
+"_http_segmented": [
+ ["start", "DIR/test/file.txt"],
+ ["stdout", "\r"],
+ ["log", "downloader.http", "debug", "Resuming download at byte 10"],
+ ["start", "DIR/test/file.txt"],
+ ["stdout", "\r"],
+ ["log", "downloader.http", "debug", "Resuming download at byte 20"],
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*", "Range: bytes=10-"], ""], [1, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
+],
+"_http_segmented with a size": [
+ ["start", "DIR/test/file.txt"],
+ ["stdout", "\r"],
+ ["log", "downloader.http", "debug", "Resuming download at byte 10"],
+ ["start", "DIR/test/file.txt"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "warning", "file size mismatch (20 < 30) (1/2)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "debug", "Resuming download at byte 20"],
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*", "Range: bytes=10-"], ""], [1, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
+],
+"consume-content": [
+ ["log", "downloader.http", "warning", "'404 Not Found' for 'http://SERVER/a.jpg'"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["start", "DIR/test/2.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/2.jpg", "DIR/test/2.jpg.part", "jpg"],
+ ["kwdict", {"filename": "2", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/2.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"without consume-content": [
+ ["log", "downloader.http", "warning", "'404 Not Found' for 'http://SERVER/a.jpg'"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["start", "DIR/test/2.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/2.jpg", "DIR/test/2.jpg.part", "jpg"],
+ ["kwdict", {"filename": "2", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/2.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"consume-content of an error that is tried again": [
+ ["log", "downloader.http", "warning", "'500 Error' for 'http://SERVER/a.jpg' (1/5)"],
+ ["sleep", 1.0],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"consume-content that is consumed": [
+ ["start", "DIR/test/file.txt"],
+ ["stderr", "\n"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "debug", "Unable to consume response body (StreamConsumedError: ); closing the connection anyway"],
+ ["log", "downloader.http", "warning", "file size mismatch (10 < 20) (1/5)"],
+ ["sleep", 1.0],
+ ["log", "downloader.http", "debug", "Resuming download at byte 10"],
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
+ ["files", {"test/file.txt.part": "xxxxxxxxxxxxxxxxxxxx"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*", "Range: bytes=10-"], ""]]]
+],
+"consume-content that is broken": [
+ ["log", "downloader.http", "warning", "'404 Not Found' for 'http://SERVER/a.jpg'"],
+ ["result", false, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["start", "DIR/test/2.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/2.jpg", "DIR/test/2.jpg.part", "jpg"],
+ ["kwdict", {"filename": "2", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/2.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"flag stop": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "StopExtraction: None", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", []]
+],
+"flag stop during a download": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", false, true],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"flag abort": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "AbortExtraction: None", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", []]
+],
+"flag abort during a download": [
+ ["start", "DIR/test/file.jpg"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "AbortExtraction: None", true],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"flag terminate": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "TerminateExtraction: None", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", []]
+],
+"flag terminate during a download": [
+ ["start", "DIR/test/file.jpg"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "TerminateExtraction: None", true],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"flag restart": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "RestartExtraction: None", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", []]
+],
+"flag restart during a download": [
+ ["start", "DIR/test/file.jpg"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "RestartExtraction: None", true],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"flag False": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "StopDownload: None", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", []]
+],
+"flag False during a download": [
+ ["start", "DIR/test/file.jpg"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "StopDownload: None", true],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"flag during a download, without progress": [
+ ["start", "DIR/test/file.jpg"],
+ ["stderr", "\n"],
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "AbortExtraction: None", true],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"rate that is invalid": [
+ ["log", "downloader.http", "warning", "Invalid rate limit ('abc')"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"rate that is a wrong list": [
+ ["init", "ValueError: not enough values to unpack (expected 2, got 1)"]
+],
+"rate without a limit in practice": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"options of the category": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "X-A: 2"], ""]]]
+],
+"options of the subcategory": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "X-A: 2"], ""]]]
+],
+"options of both": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "<html>"}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "X-A: 2"], ""]]]
+],
+"options of the category, and none of the subcategory": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "X-A: 1"], ""]]]
+],
+"options of the root win": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "X-A: 0"], ""]]]
+],
+"options of the subcategory that are no object": [
+ ["log", "config", "warning", "Subcategory 'sub' set to 'text' instead of object"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""]]]
+],
+"options of both that are no object": [
+ ["log", "config", "warning", "Subcategory 'sub' set to '[1]' instead of object"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "X-A: 1"], ""]]]
+],
+"options of the subcategory for http that are no object": [
+ ["log", "config", "warning", "Subcategory 'sub' set to '{\"http\":\"text\"}' instead of object"],
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "X-A: 1"], ""]]]
+],
+"options of the category that are true": [
+ ["init", "AttributeError: 'bool' object has no attribute 'get'"]
+],
+"options of several categories": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "X-A: 2"], ""]]]
+],
+"text": [
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt"}],
+ ["files", {"test/file.txt.part": "foobar \u00c3\u00bc"}],
+ ["requests", []]
+],
+"text over another one": [
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt"}],
+ ["files", {"test/file.txt.part": "foobar"}],
+ ["requests", []]
+],
+"text that is empty": [
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt"}],
+ ["files", {"test/file.txt.part": ""}],
+ ["requests", []]
+],
+"text without part files": [
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt"}],
+ ["files", {"test/file.txt": "foobar"}],
+ ["requests", []]
+],
+"text with a part-directory": [
+ ["start", "DIR/test/file.txt"],
+ ["result", true, false],
+ ["path", "DIR/test/file.txt", "DIR/parts/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt"}],
+ ["files", {"parts/file.txt.part": "foobar"}],
+ ["requests", []]
+],
+"text without an extension": [
+ ["start", "DIR/test/file.part"],
+ ["result", true, false],
+ ["path", "DIR/test/file.part", "DIR/test/file.part", null],
+ ["kwdict", {"filename": "file", "extension": "part"}],
+ ["files", {"test/file.part": "foobar"}],
+ ["requests", []]
+],
+"text on a full disk": [
+ ["start", "DIR/test/file.txt"],
+ ["result", "OSError: [Errno 28] No space left on device", false],
+ ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
+ ["kwdict", {"filename": "file", "extension": "txt"}],
+ ["files", {}],
+ ["requests", []]
+]
+}

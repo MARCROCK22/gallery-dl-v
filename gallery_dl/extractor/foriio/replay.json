@@ -1,0 +1,86 @@
+{
+ "responses": [],
+ "cases": [
+  {"url": "https://www.foriio.com/works/1",
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/1", "json": {"work": {"id": 1, "title": "Some Work", "type": "image", "published_at": "2025-12-14T05:13:15.506Z", "author": {"id": 9, "screen_name": "someone"}, "related_works": [1], "single_work_og": "x", "og_image_url_for_instagram": "y", "images": [{"id": 3, "width": 30, "height": 20, "urls": {"list": "https://foriio.example.net/store/a b.jpg?w=1&h=2", "other": "x"}}, {"id": 4, "width": 40, "height": 20, "urls": {"list": "https://foriio.example.net/store/cd.psd?w=1&h=2", "other": "x"}}]}}}
+   ]},
+  {"url": "https://fori.io/works/1",
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/1", "json": {"work": {"id": 1, "title": "Some Work", "type": "image", "published_at": "2025-12-14T05:13:15.506Z", "author": {"id": 9, "screen_name": "someone"}, "related_works": [1], "single_work_og": "x", "og_image_url_for_instagram": "y", "images": []}}}
+   ]},
+  {"url": "https://foriio.com/works/2",
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/2", "json": {"work": {"id": 2, "title": "Some Work", "type": "video", "published_at": "2025-12-14T05:13:15.506Z", "author": {"id": 9, "screen_name": "someone"}, "related_works": [1], "single_work_og": "x", "og_image_url_for_instagram": "y", "videos": [{"video_id": "abc", "title": "First", "url": "https://video.example.org/watch?v=abc", "picture_url": "https://foriio.example.net/store/p1.jpg", "platform": "x"}, {"video_id": null, "title": "Second", "url": "https://video.example.org/2", "picture_url": "https://foriio.example.net/store/p2.png?x=1"}]}}}
+   ]},
+  {"url": "https://foriio.com/works/2", "options": {"previews": true},
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/2", "json": {"work": {"id": 2, "title": "Some Work", "type": "video", "published_at": "2025-12-14T05:13:15.506Z", "author": {"id": 9, "screen_name": "someone"}, "related_works": [1], "single_work_og": "x", "og_image_url_for_instagram": "y", "videos": [{"video_id": "abc", "title": "First", "url": "https://video.example.org/watch?v=abc", "picture_url": "https://foriio.example.net/store/p1.jpg", "platform": "x"}, {"video_id": null, "title": "Second", "url": "https://video.example.org/2", "picture_url": "https://foriio.example.net/store/p2.png?x=1"}]}}}
+   ]},
+  {"url": "https://foriio.com/works/2", "options": {"foriio": {"previews": true, "videos": false}},
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/2", "json": {"work": {"id": 2, "title": "Some Work", "type": "video", "published_at": "2025-12-14T05:13:15.506Z", "author": {"id": 9, "screen_name": "someone"}, "related_works": [1], "single_work_og": "x", "og_image_url_for_instagram": "y", "videos": [{"video_id": "abc", "title": "First", "url": "https://video.example.org/watch?v=abc", "picture_url": "https://foriio.example.net/store/p1.jpg", "platform": "x"}, {"video_id": null, "title": "Second", "url": "https://video.example.org/2", "picture_url": "https://foriio.example.net/store/p2.png?x=1"}]}}}
+   ]},
+  {"url": "https://foriio.com/works/2", "options": {"videos": false},
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/2", "json": {"work": {"id": 2, "title": "Some Work", "type": "video", "published_at": "2025-12-14T05:13:15.506Z", "author": {"id": 9, "screen_name": "someone"}, "related_works": [1], "single_work_og": "x", "og_image_url_for_instagram": "y", "videos": [{"video_id": "abc", "title": "First", "url": "https://video.example.org/watch?v=abc", "picture_url": "https://foriio.example.net/store/p1.jpg", "platform": "x"}]}}}
+   ]},
+  {"url": "https://foriio.com/works/2",
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/2", "json": {"work": {"id": 2, "title": "Some Work", "type": "video", "published_at": "2025-12-14T05:13:15.506Z", "author": {"id": 9, "screen_name": "someone"}, "related_works": [1], "single_work_og": "x", "og_image_url_for_instagram": "y", "videos": [{"url": "x"}]}}}
+   ]},
+  {"url": "https://foriio.com/works/3",
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/3", "json": {"work": {"id": 3, "title": "Some Work", "type": "sound", "published_at": "2025-12-14T05:13:15.506Z", "author": {"id": 9, "screen_name": "someone"}, "related_works": [1], "single_work_og": "x", "og_image_url_for_instagram": "y", "sounds": [{"title": "One", "url": "http://sound.example.org/one", "picture_url": "https://foriio.example.net/store/s1.jpg"}, {"title": "Two", "url": "http://sound.example.org/two", "picture_url": "https://foriio.example.net/store/s2.jpg"}]}}}
+   ]},
+  {"url": "https://foriio.com/works/3", "options": {"previews": true, "audio": false},
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/3", "json": {"work": {"id": 3, "title": "Some Work", "type": "sound", "published_at": "2025-12-14T05:13:15.506Z", "author": {"id": 9, "screen_name": "someone"}, "related_works": [1], "single_work_og": "x", "og_image_url_for_instagram": "y", "sounds": [{"title": "One", "url": "http://sound.example.org/one", "picture_url": "https://foriio.example.net/store/s1.jpg"}, {"title": "Two", "url": "http://sound.example.org/two", "picture_url": "https://foriio.example.net/store/s2.jpg"}]}}}
+   ]},
+  {"url": "https://foriio.com/works/4",
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/4", "json": {"work": {"id": 4, "title": "Some Work", "type": "web_article", "published_at": "2025-12-14T05:13:15.506Z", "author": {"id": 9, "screen_name": "someone"}, "related_works": [1], "single_work_og": "x", "og_image_url_for_instagram": "y", "web_articles": [{"title": "Page", "url": "https://www.example.org/", "image": "https://foriio.example.net/store/w1.webp", "domain": "www.example.org"}, {"title": "Other", "url": "https://www.example.org/2", "image": "w2.webp"}]}}}
+   ]},
+  {"url": "https://foriio.com/works/4", "options": {"previews": true, "external": false},
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/4", "json": {"work": {"id": 4, "title": "Some Work", "type": "web_article", "published_at": "2025-12-14T05:13:15.506Z", "author": {"id": 9, "screen_name": "someone"}, "related_works": [1], "single_work_og": "x", "og_image_url_for_instagram": "y", "web_articles": [{"title": "Page", "url": "https://www.example.org/", "image": "https://foriio.example.net/store/w1.webp", "domain": "www.example.org"}, {"title": "Other", "url": "https://www.example.org/2", "image": "w2.webp"}]}}}
+   ]},
+  {"url": "https://foriio.com/works/5",
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/5", "json": {"work": {"id": 5, "title": "Some Work", "type": "copy_writing", "published_at": "2025-12-14T05:13:15.506Z", "author": {"id": 9, "screen_name": "someone"}, "related_works": [1], "single_work_og": "x", "og_image_url_for_instagram": "y", "copy_writing": {"id": 55, "image": "https://foriio.example.net/store/cw_image_x.png", "title": "Some"}}}}
+   ]},
+  {"url": "https://foriio.com/works/6",
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/6", "json": {"work": {"id": 6, "title": "Some Work", "type": "other", "published_at": "2025-12-14T05:13:15.506Z", "author": {"id": 9, "screen_name": "someone"}, "related_works": [1], "single_work_og": "x", "og_image_url_for_instagram": "y"}}}
+   ]},
+  {"url": "https://foriio.com/works/7",
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/7", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://foriio.com/works/8",
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/works/8", "json": {"work": {"id": 8, "published_at": null, "images": [{"urls": {"list": null}}]}}}
+   ]},
+  {"url": "https://foriio.com/some-one",
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/users/some-one/works?page=1&per_page=20", "json": {"works": [{"id": 1, "title": "Work 1", "type": "image"}, {"id": 2, "title": "Work 2", "type": "video"}], "meta": {"current_page": 1, "total_pages": 2}}},
+    {"url": "https://api.foriio.com/api/v1/users/some-one/works?page=2&per_page=20", "json": {"works": [{"id": 3, "title": "Work 3", "type": "image"}], "meta": {"current_page": 2, "total_pages": 2}}}
+   ]},
+  {"url": "https://foriio.com/some-one", "options": {"posts": "video,sound"},
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/users/some-one/works?page=1&per_page=20", "json": {"works": [{"id": 1, "title": "Work 1", "type": "image"}, {"id": 2, "title": "Work 2", "type": "video"}, {"id": 3, "title": "Work 3", "type": "sound"}]}}
+   ]},
+  {"url": "https://foriio.com/some-one", "options": {"foriio": {"user": {"posts": ["image"]}}},
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/users/some-one/works?page=1&per_page=20", "json": {"works": [{"id": 1, "title": "Work 1", "type": "image"}, {"id": 2, "title": "Work 2", "type": "video"}], "meta": {"current_page": 1, "total_pages": null}}}
+   ]},
+  {"url": "https://foriio.com/some-one", "options": {"posts": "image"},
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/users/some-one/works?page=1&per_page=20", "json": {"works": [{"id": 1}], "meta": null}}
+   ]},
+  {"url": "https://foriio.com/some-one", "options": {"posts": []},
+   "responses": [
+    {"url": "https://api.foriio.com/api/v1/users/some-one/works?page=1&per_page=20", "json": {"works": [], "meta": {}}}
+   ]}
+ ]
+}

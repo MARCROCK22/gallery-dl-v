@@ -1,0 +1,695 @@
+[{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationUserExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "artstation", "'404 Not Found' for 'https://www.artstation.com/projects/CCC.json'"]
+ ],
+ "messages": [
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "AAA", "id": 101, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "a-file name", "hash_id": "AAA", "id": 101, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 22, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 2, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "", "hash_id": "BBB", "id": 102, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "asset": {"has_embedded_player": false, "has_image": true, "id": 22, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 2, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "", "extension": "jpg", "filename": "a-file name", "hash_id": "BBB", "id": 102, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": false, "id": 23, "player_embedded": null}, "count": 2, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "", "hash_id": "BBB", "id": 102, "num": 2, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}]
+ ],
+ "order": [3, 3, 4, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/Some_User/projects.json?album_id=all&page=1"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/AAA.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/projects/BBB.json"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/Some_User/projects.json?album_id=all&page=2"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/CCC.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/projects/DDD.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 4,
+ "subcategory": "user"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationUserExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "AAA", "id": 101, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"id": 8, "username": "some-user"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "a-file name", "hash_id": "AAA", "id": 101, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"id": 8, "username": "some-user"}}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some-user/quick.json"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some-user/projects.json?album_id=all&page=1"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/AAA.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationUserExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "AAA", "id": 101, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "a-file name", "hash_id": "AAA", "id": 101, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": false, "id": 22, "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "BBB", "id": 101, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}]
+ ],
+ "order": [3, 3, 5],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/projects.json?album_id=all&page=1"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/AAA.json"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/projects.json?album_id=all&page=2"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/BBB.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationUserExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "error": ["ValueError", "Stop argument for islice() must be None or an integer: 0 <= x <= sys.maxsize."],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationUserExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "error": ["ValueError", "Stop argument for islice() must be None or an integer: 0 <= x <= sys.maxsize."],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationUserExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "error": ["NotFoundError", "Requested user could not be found"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/nobody/quick.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 4,
+ "subcategory": "user"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationUserExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "error": ["KeyError", "'hash_id'"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/projects.json?album_id=all&page=1"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationUserExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/projects.json?album_id=all&page=1"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/AAA.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationUserExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "error": ["TypeError", "'>=' not supported between instances of 'int' and 'NoneType'"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/projects.json?album_id=all&page=1"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "a_{album[id]}_{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationAlbumExtractor",
+ "directory": ["{category}", "{userinfo[username]}", "Albums", "{album[id]} - {album[title]}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album": {"id": 12, "title": "Second"}, "asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "AAA", "id": 101, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "album": {"id": 12, "title": "Second"}, "asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "a-file name", "hash_id": "AAA", "id": 101, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/projects.json?album_id=12&page=1"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/AAA.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "a_{album[id]}_{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationAlbumExtractor",
+ "directory": ["{category}", "{userinfo[username]}", "Albums", "{album[id]} - {album[title]}"],
+ "error": ["NotFoundError", "Requested album could not be found"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "f_{userinfo[id]}_{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationLikesExtractor",
+ "directory": ["{category}", "{userinfo[username]}", "Likes"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/likes.json?page=1"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "likes"
+},
+{
+ "archive": "c_{collection[id]}_{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationCollectionExtractor",
+ "directory": ["{category}", "{user}", "{collection[id]} {collection[name]}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "collection": {"id": 77, "name": "テスト", "user_id": 7}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "AAA", "id": 101, "num": 1, "title": "One & <b>Two</b>", "user": "some_user"}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "collection": {"id": 77, "name": "テスト", "user_id": 7}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "a-file name", "hash_id": "AAA", "id": 101, "num": 1, "title": "One & <b>Two</b>", "user": "some_user"}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/collections/77.json?username=some_user"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/collections/77/projects.json?collection_id=77&page=1"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/AAA.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "collection"
+},
+{
+ "archive": "c_{collection[id]}_{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationCollectionExtractor",
+ "directory": ["{category}", "{user}", "{collection[id]} {collection[name]}"],
+ "error": ["NotFoundError", "Requested collection could not be found"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/collections/78.json?username=some_user"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 4,
+ "subcategory": "collection"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationCollectionsExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.artstation.com/some_user/collections/77", {"_extractor": "ArtstationCollectionExtractor", "id": 77, "name": "one"}],
+  ["queue", "https://www.artstation.com/some_user/collections/78", {"_extractor": "ArtstationCollectionExtractor", "id": 78, "name": "two"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/collections.json?username=some_user"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "collections"
+},
+{
+ "archive": "c_{challenge[id]}_{asset_id}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationChallengeExtractor",
+ "directory": ["{category}", "Challenges", "{challenge[id]} - {challenge[title]}"],
+ "filename": "{submission_id}_{asset_id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"challenge": {"id": 23, "title": "Some"}}],
+  ["url", "https://cdna.artstation.com/p/assets/submissions/x/001/002/003/large/a.jpg?1&0000=000000000000", {"asset_id": 1002003, "body": "<a href=\"https://cdna.artstation.com/p/assets/submissions/x/001/002/003/large/a.jpg?1\"></a><a href=\"https://cdna.artstation.com/p/assets/submissions/x/001/002/003/large/a.jpg?1\"></a><a href=\"https://cdna.artstation.com/p/assets/submissions/001/002/004/large/b.png\"></a><a href=\"/short\"></a>", "challenge": {"id": 23, "title": "Some"}, "extension": "jpg", "filename": "a", "id": 1, "submission_id": 5}],
+  ["url", "https://cdna.artstation.com/p/assets/submissions/001/002/004/large/b.png?0000=000000000000", {"asset_id": 0, "body": "<a href=\"https://cdna.artstation.com/p/assets/submissions/x/001/002/003/large/a.jpg?1\"></a><a href=\"https://cdna.artstation.com/p/assets/submissions/x/001/002/003/large/a.jpg?1\"></a><a href=\"https://cdna.artstation.com/p/assets/submissions/001/002/004/large/b.png\"></a><a href=\"/short\"></a>", "challenge": {"id": 23, "title": "Some"}, "extension": "png", "filename": "b", "id": 1, "submission_id": 5}],
+  ["url", "/short?0000=000000000000", {"asset_id": 0, "body": "<a href=\"https://cdna.artstation.com/p/assets/submissions/x/001/002/003/large/a.jpg?1\"></a><a href=\"https://cdna.artstation.com/p/assets/submissions/x/001/002/003/large/a.jpg?1\"></a><a href=\"https://cdna.artstation.com/p/assets/submissions/001/002/004/large/b.png\"></a><a href=\"/short\"></a>", "challenge": {"id": 23, "title": "Some"}, "extension": "", "filename": "short", "id": 1, "submission_id": 5}]
+ ],
+ "order": [1, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/api/v2/competition/challenges/23.json"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/api/v2/competition/submissions.json?page=1&per_page=50&challenge_id=23&sort_by=popular"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/api/v2/competition/submissions/5/submission_updates.json?page=1&per_page=50"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/api/v2/competition/submissions/5/submission_updates.json?page=2&per_page=50"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/api/v2/competition/submissions/6/submission_updates.json?page=1&per_page=50"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/api/v2/competition/submissions.json?page=2&per_page=50&challenge_id=23&sort_by=popular"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/api/v2/competition/submissions/7/submission_updates.json?page=1&per_page=50"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "challenge"
+},
+{
+ "archive": "c_{challenge[id]}_{asset_id}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationChallengeExtractor",
+ "directory": ["{category}", "Challenges", "{challenge[id]} - {challenge[title]}"],
+ "filename": "{submission_id}_{asset_id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"challenge": {"id": 23, "title": "Some"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/api/v2/competition/challenges/23.json"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/api/v2/competition/submissions.json?page=1&per_page=50&challenge_id=23&sort_by=latest"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "challenge"
+},
+{
+ "archive": "s_{search[query]}_{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationSearchExtractor",
+ "directory": ["{category}", "Searches", "{search[query]}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "AAA", "id": 101, "num": 1, "search": {"query": "some thing", "sorting": "rank", "tags": ["a", "b"]}, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "a-file name", "hash_id": "AAA", "id": 101, "num": 1, "search": {"query": "some thing", "sorting": "rank", "tags": ["a", "b"]}, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": false, "id": 22, "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "BBB", "id": 101, "num": 1, "search": {"query": "some thing", "sorting": "rank", "tags": ["a", "b"]}, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}}]
+ ],
+ "order": [3, 3, 5],
+ "requests": [
+  {"body": "{}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "content-length": "2", "content-type": "application/json", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.artstation.com/api/v2/csrf_protection/token.json"},
+  {"body": "{\"query\":\"some thing\",\"page\":1,\"per_page\":50,\"sorting\":\"rank\",\"pro_first\":\"1\",\"filters\":[{\"field\":\"tags\",\"method\":\"include\",\"value\":[\"a\",\"b\"]},{\"field\":\"medium_ids\",\"method\":\"include\",\"value\":[\"1\",\"2\"]}],\"additional_fields\":[]}", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "content-length": "227", "content-type": "application/json", "origin": "https://www.artstation.com", "public-csrf-token": "tok/en==", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.artstation.com/api/v2/search/projects.json"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/AAA.json"},
+  {"body": "{\"query\":\"some thing\",\"page\":2,\"per_page\":50,\"sorting\":\"rank\",\"pro_first\":\"1\",\"filters\":[{\"field\":\"tags\",\"method\":\"include\",\"value\":[\"a\",\"b\"]},{\"field\":\"medium_ids\",\"method\":\"include\",\"value\":[\"1\",\"2\"]}],\"additional_fields\":[]}", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "content-length": "227", "content-type": "application/json", "origin": "https://www.artstation.com", "public-csrf-token": "tok/en==", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.artstation.com/api/v2/search/projects.json"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/BBB.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "s_{search[query]}_{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationSearchExtractor",
+ "directory": ["{category}", "Searches", "{search[query]}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "content-length": "2", "content-type": "application/json", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.artstation.com/api/v2/csrf_protection/token.json"},
+  {"body": "{\"query\":\"other\",\"page\":1,\"per_page\":50,\"sorting\":\"relevance\",\"pro_first\":\"0\",\"filters\":[],\"additional_fields\":[]}", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "content-length": "114", "content-type": "application/json", "origin": "https://www.artstation.com", "public-csrf-token": "tok/en==", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.artstation.com/api/v2/search/projects.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "s_{search[query]}_{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationSearchExtractor",
+ "directory": ["{category}", "Searches", "{search[query]}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "content-length": "2", "content-type": "application/json", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.artstation.com/api/v2/csrf_protection/token.json"},
+  {"body": "{\"query\":\"\",\"page\":1,\"per_page\":50,\"sorting\":\"rank\",\"pro_first\":\"1\",\"filters\":[],\"additional_fields\":[]}", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "content-length": "104", "content-type": "application/json", "origin": "https://www.artstation.com", "public-csrf-token": "tok/en==", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.artstation.com/api/v2/search/projects.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "A_{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationArtworkExtractor",
+ "directory": ["{category}", "Artworks", "{artwork[sorting]!c}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artwork": {"page": "4", "sorting": "latest"}, "asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "AAA", "id": 101, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "artwork": {"page": "4", "sorting": "latest"}, "asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 1, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "a-file name", "hash_id": "AAA", "id": 101, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects.json?sorting=latest&page=1"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/AAA.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "artwork"
+},
+{
+ "archive": "A_{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationArtworkExtractor",
+ "directory": ["{category}", "Artworks", "{artwork[sorting]!c}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects.json?page=1"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "artwork"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationImageExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "artstation", "Failed to extract embedded player URL (29)"],
+  ["warning", "artstation", "Failed to extract embedded player URL (None)"]
+ ],
+ "messages": [
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "a-file name", "hash_id": "EEE", "id": 111, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 22, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/004/original/noquery.png", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 2, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/004/original/noquery.png?0000=000000000000", {"asset": {"has_embedded_player": false, "has_image": true, "id": 22, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/004/original/noquery.png", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "png", "filename": "noquery", "hash_id": "EEE", "id": 111, "num": 2, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 23, "image_url": "https://cdna.artstation.com/p/assets/covers/images/001/large/cover.jpg?15", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 3, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/covers/images/001/large/cover.jpg?15&0000=000000000000", {"asset": {"has_embedded_player": false, "has_image": true, "id": 23, "image_url": "https://cdna.artstation.com/p/assets/covers/images/001/large/cover.jpg?15", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "cover", "hash_id": "EEE", "id": 111, "num": 3, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": true, "id": 24, "image_url": "https://cdna.artstation.com/p/assets/marmosets/attachments/010/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/1\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 4, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/marmosets/attachments/010/original/Some-Viewer.mview?1500", {"asset": {"has_embedded_player": true, "has_image": true, "id": 24, "image_url": "https://cdna.artstation.com/p/assets/marmosets/attachments/010/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/1\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "mview", "filename": "Some-Viewer", "hash_id": "EEE", "id": 111, "num": 4, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": true, "id": 25, "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/011/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/2\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 5, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdn.artstation.com/p/video_sources/000/clip-1.mp4", {"asset": {"has_embedded_player": true, "has_image": true, "id": 25, "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/011/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/2\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "mp4", "filename": "clip-1", "hash_id": "EEE", "id": 111, "num": 5, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": true, "id": 26, "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/012/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/3\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 6, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": true, "id": 27, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": "<iframe src='https://player.example.org/embed/abc.x?rel=0'></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 7, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": false, "id": 28, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/4\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 8, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": false, "id": 29, "player_embedded": "<iframe></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 9, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": false, "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 10, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": false, "id": 31, "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 11, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}]
+ ],
+ "order": [2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/EEE.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/embed/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/embed/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/embed/3"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationImageExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "artstation", "Failed to extract embedded player URL (29)"],
+  ["warning", "artstation", "Failed to extract embedded player URL (None)"]
+ ],
+ "messages": [
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "a-file name", "hash_id": "EEE", "id": 111, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 22, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/004/original/noquery.png", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 2, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/004/original/noquery.png?0000=000000000000", {"asset": {"has_embedded_player": false, "has_image": true, "id": 22, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/004/original/noquery.png", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "png", "filename": "noquery", "hash_id": "EEE", "id": 111, "num": 2, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 23, "image_url": "https://cdna.artstation.com/p/assets/covers/images/001/large/cover.jpg?15", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 3, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/covers/images/001/large/cover.jpg?15&0000=000000000000", {"asset": {"has_embedded_player": false, "has_image": true, "id": 23, "image_url": "https://cdna.artstation.com/p/assets/covers/images/001/large/cover.jpg?15", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "cover", "hash_id": "EEE", "id": 111, "num": 3, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": true, "id": 24, "image_url": "https://cdna.artstation.com/p/assets/marmosets/attachments/010/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/1\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 4, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/marmosets/attachments/010/original/Some-Viewer.mview?1500", {"asset": {"has_embedded_player": true, "has_image": true, "id": 24, "image_url": "https://cdna.artstation.com/p/assets/marmosets/attachments/010/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/1\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "mview", "filename": "Some-Viewer", "hash_id": "EEE", "id": 111, "num": 4, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/marmosets/attachments/010/large/t.jpg?1&0000=000000000000", {"asset": {"has_embedded_player": true, "has_image": true, "id": 24, "image_url": "https://cdna.artstation.com/p/assets/marmosets/attachments/010/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/1\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "t", "hash_id": "EEE", "id": 111, "num": 4, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": true, "id": 25, "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/011/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/2\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 5, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdn.artstation.com/p/video_sources/000/clip-1.mp4", {"asset": {"has_embedded_player": true, "has_image": true, "id": 25, "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/011/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/2\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "mp4", "filename": "clip-1", "hash_id": "EEE", "id": 111, "num": 5, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/video_clips/attachments/011/large/t.jpg?1&0000=000000000000", {"asset": {"has_embedded_player": true, "has_image": true, "id": 25, "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/011/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/2\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "t", "hash_id": "EEE", "id": 111, "num": 5, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": true, "id": 26, "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/012/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/3\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 6, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/video_clips/attachments/012/large/t.jpg?1&0000=000000000000", {"asset": {"has_embedded_player": true, "has_image": true, "id": 26, "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/012/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/3\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "t", "hash_id": "EEE", "id": 111, "num": 6, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": true, "id": 27, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": "<iframe src='https://player.example.org/embed/abc.x?rel=0'></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 7, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "ytdl:https://player.example.org/embed/abc.x?rel=0", {"asset": {"has_embedded_player": true, "has_image": true, "id": 27, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": "<iframe src='https://player.example.org/embed/abc.x?rel=0'></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "x", "filename": "abc", "hash_id": "EEE", "id": 111, "num": 7, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "asset": {"has_embedded_player": true, "has_image": true, "id": 27, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": "<iframe src='https://player.example.org/embed/abc.x?rel=0'></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "a-file name", "hash_id": "EEE", "id": 111, "num": 7, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": false, "id": 28, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/4\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 8, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "ytdl:https://www.artstation.com/embed/4", {"asset": {"has_embedded_player": true, "has_image": false, "id": 28, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/4\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "", "filename": "4", "hash_id": "EEE", "id": 111, "num": 8, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": false, "id": 29, "player_embedded": "<iframe></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 9, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": false, "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 10, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": false, "id": 31, "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 11, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}]
+ ],
+ "order": [2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/EEE.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/embed/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/embed/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/embed/3"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationImageExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "artstation", "Failed to extract embedded player URL (29)"],
+  ["warning", "artstation", "Failed to extract embedded player URL (None)"]
+ ],
+ "messages": [
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "a-file name", "hash_id": "EEE", "id": 111, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 22, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/004/original/noquery.png", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 2, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/004/original/noquery.png?0000=000000000000", {"asset": {"has_embedded_player": false, "has_image": true, "id": 22, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/004/original/noquery.png", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "png", "filename": "noquery", "hash_id": "EEE", "id": 111, "num": 2, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 23, "image_url": "https://cdna.artstation.com/p/assets/covers/images/001/large/cover.jpg?15", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 3, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/covers/images/001/large/cover.jpg?15&0000=000000000000", {"asset": {"has_embedded_player": false, "has_image": true, "id": 23, "image_url": "https://cdna.artstation.com/p/assets/covers/images/001/large/cover.jpg?15", "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "cover", "hash_id": "EEE", "id": 111, "num": 3, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": true, "id": 24, "image_url": "https://cdna.artstation.com/p/assets/marmosets/attachments/010/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/1\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 4, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/marmosets/attachments/010/large/t.jpg?1&0000=000000000000", {"asset": {"has_embedded_player": true, "has_image": true, "id": 24, "image_url": "https://cdna.artstation.com/p/assets/marmosets/attachments/010/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/1\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "t", "hash_id": "EEE", "id": 111, "num": 4, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": true, "id": 25, "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/011/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/2\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 5, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/video_clips/attachments/011/large/t.jpg?1&0000=000000000000", {"asset": {"has_embedded_player": true, "has_image": true, "id": 25, "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/011/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/2\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "t", "hash_id": "EEE", "id": 111, "num": 5, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": true, "id": 26, "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/012/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/3\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 6, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/video_clips/attachments/012/large/t.jpg?1&0000=000000000000", {"asset": {"has_embedded_player": true, "has_image": true, "id": 26, "image_url": "https://cdna.artstation.com/p/assets/video_clips/attachments/012/large/t.jpg?1", "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/3\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "t", "hash_id": "EEE", "id": 111, "num": 6, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": true, "id": 27, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": "<iframe src='https://player.example.org/embed/abc.x?rel=0'></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 7, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "asset": {"has_embedded_player": true, "has_image": true, "id": 27, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": "<iframe src='https://player.example.org/embed/abc.x?rel=0'></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "a-file name", "hash_id": "EEE", "id": 111, "num": 7, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": false, "id": 28, "player_embedded": "<iframe width=\"1\" src=\"https://www.artstation.com/embed/4\"></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 8, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": false, "id": 29, "player_embedded": "<iframe></iframe>"}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 9, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": true, "has_image": false, "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 10, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": false, "id": 31, "player_embedded": null}, "count": 11, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "EEE", "id": 111, "num": 11, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}]
+ ],
+ "order": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/EEE.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationImageExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "error": ["NotFoundError", "Requested user could not be found"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "artstation", "'404 Not Found' for 'https://www.artstation.com/projects/FFF.json'"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/FFF.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/users//quick.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 4,
+ "subcategory": "image"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationImageExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'lower'"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/GGG.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationImageExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 2, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "HHH", "id": 102, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["url", "https://cdna.artstation.com/p/assets/images/images/001/002/003/8k/a-file%20name.jpg?1500000000&0000=000000000000", {"_fallback": ["https://cdna.artstation.com/p/assets/images/images/001/002/003/4k/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/medium/a-file%20name.jpg?1500000000&0000=000000000000", "https://cdna.artstation.com/p/assets/images/images/001/002/003/small/a-file%20name.jpg?1500000000&0000=000000000000"], "asset": {"has_embedded_player": false, "has_image": true, "id": 21, "image_url": "https://cdna.artstation.com/p/assets/images/images/001/002/003/large/a-file%20name.jpg?1500000000", "player_embedded": null}, "count": 2, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "extension": "jpg", "filename": "a-file name", "hash_id": "HHH", "id": 102, "num": 1, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}],
+  ["directory", {"asset": {"has_embedded_player": false, "has_image": true, "image_url": null}, "count": 2, "created_at": "2024-02-03T04:05:06.000+01:00", "date": {"$date": "2024-02-03T03:05:06"}, "description": "First & line second", "hash_id": "HHH", "id": 102, "num": 2, "title": "One & <b>Two</b>", "user": {"id": 7, "username": "Some_User"}, "userinfo": {"albums_with_community_projects": [{"id": 11, "title": "First"}, {"id": 12, "title": "Second"}], "full_name": "Some User", "id": 7, "username": "Some_User"}}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/projects/HHH.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/users/some_user/quick.json"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{asset[id]}",
+ "basecategory": "",
+ "category": "artstation",
+ "class": "ArtstationFollowingExtractor",
+ "directory": ["{category}", "{userinfo[username]}"],
+ "filename": "{category}_{id}_{asset[id]}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.artstation.com/one", {"_extractor": "ArtstationUserExtractor", "id": 1, "username": "one"}],
+  ["queue", "https://www.artstation.com/two-b", {"_extractor": "ArtstationUserExtractor", "id": 2, "username": "two-b"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cache-control": "max-age=0", "connection": "keep-alive", "origin": "https://www.artstation.com", "referer": "https://www.artstation.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.artstation.com/users/some_user/following.json?page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.artstation.com/users/some_user/following.json?page=2"}
+ ],
+ "root": "https://www.artstation.com",
+ "status": 0,
+ "subcategory": "following"
+}]

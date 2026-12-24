@@ -1,0 +1,249 @@
+[{
+ "archive": "{id}_{filename}",
+ "basecategory": "",
+ "category": "booth",
+ "class": "BoothItemExtractor",
+ "directory": ["{category}", "{shop[name]}", "{id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"booth_category": {"id": 1, "name": "Comics"}, "count": 2, "date": {"$date": "2023-04-16T14:25:29"}, "id": 1, "name": "Some Item", "published_at": "2023-04-16T23:25:29.000+09:00", "shop": {"id": 55, "name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg", "uuid": "792d497b-0000"}, "tags": ["one", "two"]}],
+  ["url", "https://booth.example.net/792d497b-0000/i/1/aa-bb.jpg", {"booth_category": {"id": 1, "name": "Comics"}, "count": 2, "date": {"$date": "2023-04-16T14:25:29"}, "extension": "jpg", "filename": "aa-bb", "id": 1, "name": "Some Item", "num": 1, "published_at": "2023-04-16T23:25:29.000+09:00", "shop": {"id": 55, "name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg", "uuid": "792d497b-0000"}, "tags": ["one", "two"], "url": "https://booth.example.net/792d497b-0000/i/1/aa-bb.jpg"}],
+  ["url", "https://booth.example.net/792d497b-0000/i/1/c%20c.PNG?x=1", {"booth_category": {"id": 1, "name": "Comics"}, "count": 2, "date": {"$date": "2023-04-16T14:25:29"}, "extension": "png", "filename": "c c", "id": 1, "name": "Some Item", "num": 2, "published_at": "2023-04-16T23:25:29.000+09:00", "shop": {"id": 55, "name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg", "uuid": "792d497b-0000"}, "tags": ["one", "two"], "url": "https://booth.example.net/792d497b-0000/i/1/c%20c.PNG?x=1"}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "adult=t", "referer": "https://booth.pm/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booth.pm/ja/items/1"},
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "cookie": "adult=t", "priority": "u=4", "referer": "https://booth.pm/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "tok+en=="}, "method": "GET", "url": "https://booth.pm/ja/items/1.json"}
+ ],
+ "root": "https://booth.pm",
+ "status": 0,
+ "subcategory": "item"
+},
+{
+ "archive": "{id}_{filename}",
+ "basecategory": "",
+ "category": "booth",
+ "class": "BoothItemExtractor",
+ "directory": ["{category}", "{shop[name]}", "{id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"booth_category": {"id": 1, "name": "Comics"}, "count": 2, "date": {"$date": "2023-04-16T14:25:29"}, "id": 1, "name": "Some Item", "published_at": "2023-04-16T23:25:29.000+09:00", "shop": {"id": 55, "name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg", "uuid": "792d497b-0000"}, "tags": ["one", "two"]}],
+  ["url", "https://booth.example.net/792d497b-0000/i/1/aa-bb.jpg", {"_fallback": ["https://booth.example.net/792d497b-0000/i/1/aa-bb.jpeg", "https://booth.example.net/792d497b-0000/i/1/aa-bb.png", "https://booth.example.net/792d497b-0000/i/1/aa-bb.webp"], "booth_category": {"id": 1, "name": "Comics"}, "count": 2, "date": {"$date": "2023-04-16T14:25:29"}, "extension": "jpg", "filename": "aa-bb", "id": 1, "name": "Some Item", "num": 1, "published_at": "2023-04-16T23:25:29.000+09:00", "shop": {"id": 55, "name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg", "uuid": "792d497b-0000"}, "tags": ["one", "two"], "url": "https://booth.example.net/792d497b-0000/i/1/aa-bb.jpg"}],
+  ["url", "https://booth.example.net/792d497b-0000/i/1/cc.jpg", {"_fallback": ["https://booth.example.net/792d497b-0000/i/1/cc.jpeg", "https://booth.example.net/792d497b-0000/i/1/cc.png", "https://booth.example.net/792d497b-0000/i/1/cc.webp"], "booth_category": {"id": 1, "name": "Comics"}, "count": 2, "date": {"$date": "2023-04-16T14:25:29"}, "extension": "jpg", "filename": "cc", "id": 1, "name": "Some Item", "num": 2, "published_at": "2023-04-16T23:25:29.000+09:00", "shop": {"id": 55, "name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg", "uuid": "792d497b-0000"}, "tags": ["one", "two"], "url": "https://booth.example.net/792d497b-0000/i/1/cc.jpg"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "cookie": "adult=t", "priority": "u=4", "referer": "https://booth.pm/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booth.pm/ja/items/1.json"}
+ ],
+ "root": "https://booth.pm",
+ "status": 0,
+ "subcategory": "item"
+},
+{
+ "archive": "{id}_{filename}",
+ "basecategory": "",
+ "category": "booth",
+ "class": "BoothItemExtractor",
+ "directory": ["{category}", "{shop[name]}", "{id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"booth_category": null, "count": 0, "date": {"$date": null}, "id": 1, "name": "Some Item", "published_at": null, "shop": {"id": 55, "name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg", "uuid": []}, "tags": []}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "adult=t", "referer": "https://booth.pm/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booth.pm/ja/items/1"},
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "cookie": "adult=t", "priority": "u=4", "referer": "https://booth.pm/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": ""}, "method": "GET", "url": "https://booth.pm/ja/items/1.json"}
+ ],
+ "root": "https://booth.pm",
+ "status": 0,
+ "subcategory": "item"
+},
+{
+ "archive": "{id}_{filename}",
+ "basecategory": "",
+ "category": "booth",
+ "class": "BoothItemExtractor",
+ "directory": ["{category}", "{shop[name]}", "{id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"booth_category": {"id": 1, "name": "Comics"}, "count": 0, "date": {"$date": "2023-04-16T14:25:29"}, "id": 1, "name": "Some Item", "published_at": "2023-04-16T23:25:29.000+09:00", "shop": {"id": 55, "name": "Some Shop", "thumbnail_url": "https://booth.example.net/users/55/icon_image/abc_base_resized.jpg", "uuid": []}, "tags": ["one", "two"]}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "cookie": "adult=t", "priority": "u=4", "referer": "https://booth.pm/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booth.pm/ja/items/1.json"}
+ ],
+ "root": "https://booth.pm",
+ "status": 0,
+ "subcategory": "item"
+},
+{
+ "archive": "{id}_{filename}",
+ "basecategory": "",
+ "category": "booth",
+ "class": "BoothItemExtractor",
+ "directory": ["{category}", "{shop[name]}", "{id} {name}"],
+ "error": ["KeyError", "'images'"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "adult=t", "referer": "https://booth.pm/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booth.pm/ja/items/1"},
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "cookie": "adult=t", "priority": "u=4", "referer": "https://booth.pm/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "tok+en=="}, "method": "GET", "url": "https://booth.pm/ja/items/1.json"}
+ ],
+ "root": "https://booth.pm",
+ "status": 0,
+ "subcategory": "item"
+},
+{
+ "archive": "{id}_{filename}",
+ "basecategory": "",
+ "category": "booth",
+ "class": "BoothItemExtractor",
+ "directory": ["{category}", "{shop[name]}", "{id} {name}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "adult=t", "referer": "https://booth.pm/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booth.pm/ja/items/1"},
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "cookie": "adult=t", "priority": "u=4", "referer": "https://booth.pm/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "tok+en=="}, "method": "GET", "url": "https://booth.pm/ja/items/1.json"}
+ ],
+ "root": "https://booth.pm",
+ "status": 0,
+ "subcategory": "item"
+},
+{
+ "archive": "{id}_{filename}",
+ "basecategory": "",
+ "category": "booth",
+ "class": "BoothItemExtractor",
+ "directory": ["{category}", "{shop[name]}", "{id} {name}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'rsplit'"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "adult=t", "referer": "https://booth.pm/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booth.pm/ja/items/1"},
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "cookie": "adult=t", "priority": "u=4", "referer": "https://booth.pm/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "tok+en=="}, "method": "GET", "url": "https://booth.pm/ja/items/1.json"}
+ ],
+ "root": "https://booth.pm",
+ "status": 0,
+ "subcategory": "item"
+},
+{
+ "archive": "{id}_{filename}",
+ "basecategory": "",
+ "category": "booth",
+ "class": "BoothItemExtractor",
+ "directory": ["{category}", "{shop[name]}", "{id} {name}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "adult=t", "referer": "https://booth.pm/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booth.pm/ja/items/1"},
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "cookie": "adult=t", "priority": "u=4", "referer": "https://booth.pm/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": ""}, "method": "GET", "url": "https://booth.pm/ja/items/1.json"}
+ ],
+ "root": "https://booth.pm",
+ "status": 0,
+ "subcategory": "item"
+},
+{
+ "archive": "{id}_{filename}",
+ "basecategory": "",
+ "category": "booth",
+ "class": "BoothItemExtractor",
+ "directory": ["{category}", "{shop[name]}", "{id} {name}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'replace'"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "cookie": "adult=t", "priority": "u=4", "referer": "https://booth.pm/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booth.pm/ja/items/1.json"}
+ ],
+ "root": "https://booth.pm",
+ "status": 0,
+ "subcategory": "item"
+},
+{
+ "archive": "{id}_{filename}",
+ "basecategory": "",
+ "category": "booth",
+ "class": "BoothShopExtractor",
+ "directory": ["{category}", "{shop[name]}", "{id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://some-shop.booth.pm/items/1", {"_extractor": "BoothItemExtractor", "id": 1, "name": "a \"b\" & c", "shop_item_url": "https://some-shop.booth.pm/items/1"}],
+  ["queue", "https://some-shop.booth.pm/items/2", {"_extractor": "BoothItemExtractor", "id": 2, "shop_item_url": "https://some-shop.booth.pm/items/2"}],
+  ["queue", "https://some-shop.booth.pm/items/3", {"_extractor": "BoothItemExtractor", "id": 3, "shop_item_url": "https://some-shop.booth.pm/items/3"}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "adult=t", "referer": "https://some-shop.booth.pm/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://some-shop.booth.pm/items"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://some-shop.booth.pm/items?page=2&sort=new"}
+ ],
+ "root": "https://some-shop.booth.pm",
+ "status": 0,
+ "subcategory": "shop"
+},
+{
+ "archive": "{id}_{filename}",
+ "basecategory": "",
+ "category": "booth",
+ "class": "BoothShopExtractor",
+ "directory": ["{category}", "{shop[name]}", "{id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "adult=t", "referer": "https://some-shop.booth.pm/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://some-shop.booth.pm/items"}
+ ],
+ "root": "https://some-shop.booth.pm",
+ "status": 0,
+ "subcategory": "shop"
+},
+{
+ "archive": "{id}_{filename}",
+ "basecategory": "",
+ "category": "booth",
+ "class": "BoothCategoryExtractor",
+ "directory": ["{category}", "{shop[name]}", "{id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://booth.pm/ja/items/1", {"_extractor": "BoothItemExtractor"}],
+  ["queue", "https://booth.pm/ja/items/2?a=1&b=2", "="],
+  ["queue", "https://booth.pm/ja/items/3", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "adult=t", "referer": "https://booth.pm/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booth.pm/ja/browse/Some%20Name?sort=new"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://booth.pm/ja/browse/Some%20Name?page=2"}
+ ],
+ "root": "https://booth.pm",
+ "status": 0,
+ "subcategory": "category"
+}]

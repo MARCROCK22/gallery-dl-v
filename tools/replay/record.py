@@ -216,6 +216,8 @@ def run(case, shared):
     root.handlers[:] = [handler]
     root.setLevel(logging.DEBUG)
     logging.getLogger("urllib3").setLevel(logging.ERROR)
+    # a job gives its extractor a LoggerAdapter, which has this method
+    logging.Logger.traceback = lambda self, exc: self.debug("", exc_info=exc)
 
     expect = {}
     messages = []

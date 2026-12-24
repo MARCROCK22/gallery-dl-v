@@ -125,9 +125,11 @@ fn (mut j UpdateJob) replace_program(executable string, url string) ! {
 
 	$if windows {
 		// a program that runs cannot be deleted
-		mut p := os.new_process(os.getenv_opt('COMSPEC') or { 'cmd.exe' })
-		p.set_args(['/c', 'ping 127.0.0.1 -n 5 -w 1000 >nul & del /F "${path_old}"'])
-		p.run()
+		util.popen(
+			args:    ['ping 127.0.0.1 -n 5 -w 1000 & del /F "${path_old}"']
+			shell:   true
+			devnull: true
+		) or {}
 	} $else {
 		fs.unlink(path_old) or { j.warning('Unable to delete old executable') }
 		os.chmod(executable, mask) or { j.warning('Unable to restore file permission bits') }

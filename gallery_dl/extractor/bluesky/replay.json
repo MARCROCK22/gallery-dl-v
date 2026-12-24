@@ -4,69 +4,41 @@
   {"url": "https://plc.directory/did:plc:bbb", "status": 404, "reason": "Not Found", "json": {"message": "not registered"}}
  ],
  "cases": [
-  {
-   "url": "https://bsky.app/profile/someone.bsky.social"
-  },
-  {
-   "url": "https://main.bsky.dev/profile/someone.bsky.social",
-   "options": {"quoted": true}
-  },
-  {
-   "url": "https://www.fxbsky.app/profile/someone.bsky.social",
-   "options": {"reposts": true}
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa",
-   "options": {"include": "all"}
-  },
-  {
-   "url": "https://bsky.app/profile/someone.bsky.social/posts",
+  {"url": "https://bsky.app/profile/someone.bsky.social"},
+  {"url": "https://main.bsky.dev/profile/someone.bsky.social", "options": {"quoted": true}},
+  {"url": "https://www.fxbsky.app/profile/someone.bsky.social", "options": {"reposts": true}},
+  {"url": "https://bsky.app/profile/did:plc:aaa", "options": {"include": "all"}},
+  {"url": "https://bsky.app/profile/someone.bsky.social/posts",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=someone.bsky.social", "json": {"did": "did:plc:aaa"}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did%3Aplc%3Aaaa&filter=posts_and_author_threads&limit=100", "json": {"feed": [{"post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "alt é", "image": {"$type": "blob", "ref": {"$link": "cid1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}, {"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid2"}, "mimeType": "image/jpeg", "size": 1}}]}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}, {"post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/8", "cid": "c8", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é"}, "likeCount": 3, "labels": []}}, {"post": {"uri": "at://did:plc:bbb/app.bsky.feed.post/7", "cid": "c7", "author": {"did": "did:plc:bbb", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid3"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}, {"post": {"uri": "at://x/y/6", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}}}, {"post": {"uri": "at://x/y/5", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": null}}], "cursor": "2025-01-01T00:00:00Z"}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did%3Aplc%3Aaaa&filter=posts_and_author_threads&limit=100&cursor=2025-01-01T00%3A00%3A00Z", "json": {"feed": [{"post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/4", "cid": "c4", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.video", "video": {"$type": "blob", "ref": {"$link": "vid1"}, "mimeType": "video/mp4", "size": 5}, "aspectRatio": {"width": 1920, "height": 1080}}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}]}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/someone.bsky.social/posts",
-   "options": {"reposts": true, "metadata": "user, facets"},
+   ]},
+  {"url": "https://bsky.app/profile/someone.bsky.social/posts", "options": {"reposts": true, "metadata": "user, facets"},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=someone.bsky.social", "json": {"did": "did:plc:aaa"}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa", "json": {"did": "did:plc:aaa", "handle": "someone.bsky.social", "displayName": "Some One", "followersCount": 5}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did%3Aplc%3Aaaa&filter=posts_and_author_threads&limit=100", "json": {"feed": [{"post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "facets": [{"index": {"byteStart": 0, "byteEnd": 1}, "features": [{"tag": "one"}]}, {"index": {"byteStart": 0, "byteEnd": 1}, "features": [{"did": "did:plc:bbb"}]}, {"index": {"byteStart": 0, "byteEnd": 1}, "features": [{"uri": "https://example.org/"}]}, {"index": {"byteStart": 0, "byteEnd": 1}, "features": [{"other": 1}]}, {"index": {"byteStart": 0, "byteEnd": 1}, "features": [{"tag": "two"}]}], "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}, {"post": {"uri": "at://did:plc:bbb/app.bsky.feed.post/7", "cid": "c7", "author": {"did": "did:plc:bbb", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid3"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}]}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/replies",
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/replies",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did%3Aplc%3Aaaa&filter=posts_with_replies&limit=100", "json": {"feed": []}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/media",
-   "options": {"videos": false},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/media", "options": {"videos": false},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did%3Aplc%3Aaaa&filter=posts_with_media&limit=100", "json": {"feed": [{"post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.video", "video": {"$type": "blob", "ref": {"$link": "vid1"}, "mimeType": "video/mp4", "size": 5}, "aspectRatio": {"width": 1920, "height": 1080}}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}, {"post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/8", "cid": "c8", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "x", "media": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}, "record": {}}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}]}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/video",
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/video",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did%3Aplc%3Aaaa&filter=posts_with_video&limit=100", "json": {"feed": [{"post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"media": {"$type": "app.bsky.embed.video", "video": {"$type": "blob", "ref": {"$link": "vid1"}, "mimeType": "video/mp4", "size": 5}, "aspectRatio": {"width": 1920, "height": 1080}, "alt": "a video"}}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}]}},
     {"url": "https://plc.directory/did:plc:aaa", "json": {"service": []}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/likes",
-   "options": {"endpoint": "getActorLikes"},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/likes", "options": {"endpoint": "getActorLikes"},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getActorLikes?actor=did%3Aplc%3Aaaa&limit=100", "json": {"feed": [{"post": {"uri": "at://did:plc:bbb/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:bbb", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}], "cursor": "c1"}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getActorLikes?actor=did%3Aplc%3Aaaa&limit=100&cursor=c1", "json": {"feed": [], "cursor": "c2"}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/someone.bsky.social/likes",
-   "options": {"depth": 2},
+   ]},
+  {"url": "https://bsky.app/profile/someone.bsky.social/likes", "options": {"depth": 2},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=someone.bsky.social", "json": {"did": "did:plc:aaa"}},
     {"url": "https://pds.example.org/xrpc/com.atproto.repo.listRecords?repo=did%3Aplc%3Aaaa&collection=app.bsky.feed.like&limit=100", "json": {"records": [{"uri": "at://x", "cid": "c", "value": {"$type": "app.bsky.feed.like", "subject": {"cid": "c", "uri": "at://did:plc:aaa/app.bsky.feed.post/9"}, "createdAt": "x"}}, {"uri": "at://x", "cid": "c", "value": {"$type": "app.bsky.feed.like", "subject": {"cid": "c", "uri": "at://did:plc:aaa/app.bsky.feed.generator/x"}, "createdAt": "x"}}, {"uri": "at://x", "cid": "c", "value": {"$type": "app.bsky.feed.like", "subject": {"cid": "c", "uri": "at://did:plc:aaa/app.bsky.feed.post/deleted"}, "createdAt": "x"}}, {"uri": "at://x", "cid": "c", "value": {"$type": "app.bsky.feed.like", "subject": {"cid": "c", "uri": null}, "createdAt": "x"}}, {"uri": "at://x", "cid": "c", "value": {"$type": "app.bsky.feed.like", "subject": {"cid": "c", "uri": 5}, "createdAt": "x"}}, {"value": {}}, {"uri": "at://x", "cid": "c", "value": {"$type": "app.bsky.feed.like", "subject": {"cid": "c", "uri": "at://did:plc:aaa/app.bsky.feed.post/broken"}, "createdAt": "x"}}], "cursor": "c1"}},
@@ -74,295 +46,207 @@
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=2&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}, "replies": [{"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/10", "cid": "c10", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é"}, "likeCount": 3, "labels": []}}]}}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2Fdeleted&depth=2&parentHeight=0", "json": {"error": "NotFound", "message": "Post not found"}, "status": 400, "reason": "Bad Request"},
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2Fbroken&depth=2&parentHeight=0", "json": {}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/someone.bsky.social/feed/for-science",
+   ]},
+  {"url": "https://bsky.app/profile/someone.bsky.social/feed/for-science",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=someone.bsky.social", "json": {"did": "did:plc:aaa"}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.generator%2Ffor-science&limit=100", "json": {"feed": [{"post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é"}, "likeCount": 3, "labels": []}}]}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/someone.bsky.social/lists/abc",
+   ]},
+  {"url": "https://bsky.app/profile/someone.bsky.social/lists/abc",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=someone.bsky.social", "json": {"did": "did:plc:aaa"}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getListFeed?list=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.graph.list%2Fabc&limit=100", "json": {"feed": [{"post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é"}, "likeCount": 3, "labels": []}}]}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/follows",
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/follows",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=did%3Aplc%3Aaaa&limit=100", "json": {"follows": [{"did": "did:plc:bbb", "handle": "some.one.example.org", "displayName": "Some One"}, {"did": "did:plc:ccc", "handle": "some.one.example.org", "displayName": "Some One"}], "cursor": "c1"}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=did%3Aplc%3Aaaa&limit=100&cursor=c1", "json": {"follows": [{"did": "did:plc:ddd", "handle": "some.one.example.org", "displayName": "Some One"}]}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/search?q=some+w%C3%B6rds%20x",
+   ]},
+  {"url": "https://bsky.app/search?q=some+w%C3%B6rds%20x",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=some+w%C3%B6rds+x&limit=100", "json": {"posts": [{"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é"}, "likeCount": 3, "labels": []}], "cursor": "100"}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=some+w%C3%B6rds+x&limit=100&cursor=100", "json": {"posts": [{"uri": "at://did:plc:aaa/app.bsky.feed.post/8", "cid": "c8", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é"}, "likeCount": 3, "labels": []}]}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/hashtag/nature",
+   ]},
+  {"url": "https://bsky.app/hashtag/nature",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=%23nature&limit=100", "json": {"posts": []}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/hashtag/nature/latest",
+   ]},
+  {"url": "https://bsky.app/hashtag/nature/latest",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=%23nature&limit=100&sort=latest", "json": {"posts": [{"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é"}, "likeCount": 3, "labels": []}]}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
-   "options": {"username": "someone.bsky.social", "password": "secret"},
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"username": "someone.bsky.social", "password": "secret"},
    "responses": [
     {"url": "https://bsky.social/xrpc/com.atproto.server.createSession", "method": "POST", "json": {"accessJwt": "access1", "refreshJwt": "refresh1", "did": "did:plc:aaa"}},
     {"url": "https://bsky.social/xrpc/app.bsky.bookmark.getBookmarks", "json": {"bookmarks": [{"subject": {}, "item": {"$type": "app.bsky.feed.defs#postView", "uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}, {"item": {"$type": "app.bsky.feed.defs#blockedPost", "uri": "at://x/y/z"}}], "cursor": "c1"}},
     {"url": "https://bsky.social/xrpc/app.bsky.bookmark.getBookmarks?cursor=c1", "json": {"bookmarks": []}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/someone.bsky.social/post/9",
-   "options": {"metadata": true},
+   ]},
+  {"url": "https://bsky.app/profile/someone.bsky.social/post/9", "options": {"metadata": true},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=someone.bsky.social", "json": {"did": "did:plc:aaa"}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa", "json": {"did": "did:plc:aaa", "handle": "someone.bsky.social", "displayName": "Some One", "followersCount": 5}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "facets": [], "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/post/9",
-   "options": {"metadata": "facets"},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {"metadata": "facets"},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/post/9",
-   "options": {"metadata": ["user"]},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {"metadata": ["user"]},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa", "json": {"did": "did:plc:aaa", "handle": "someone.bsky.social", "displayName": "Some One", "followersCount": 5}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}, {"alt": "no image"}, {"alt": null, "image": {"$type": "blob", "ref": {"$link": "cid2"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": null}, {"alt": null, "image": {"$type": "blob", "ref": {"$link": "cid3"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 1}}, {"image": {"cid": "cid4", "mimeType": "image/png"}}, {"image": {"ref": null}}, {"image": {"cid": "cid5", "mimeType": null}}, {"image": {}}]}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/post/9",
-   "options": {"metadata": 5},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {"metadata": 5},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa", "json": {"did": "did:plc:aaa", "handle": "someone.bsky.social", "displayName": "Some One", "followersCount": 5}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "x", "video": null}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/post/9",
-   "options": {},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.external", "external": {}}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/post/9",
-   "options": {},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "", "langs": ["en"], "text": "a é"}, "likeCount": 3, "labels": []}, "replies": [{"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/10", "cid": "c10", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}, "replies": [{"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/12", "cid": "c12", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é"}, "likeCount": 3, "labels": []}}]}, {"$type": "blocked", "uri": "at://x/y/z", "blocked": true}, {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/11", "cid": "c11", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é"}, "likeCount": 3, "labels": []}, "replies": []}]}}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/post/9",
-   "options": {"depth": "5"},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {"depth": "5"},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=5&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#notFoundPost", "uri": "at://x/y/9", "notFound": true}}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:web:example.org/post/9",
+   ]},
+  {"url": "https://bsky.app/profile/did:web:example.org/post/9",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aweb%3Aexample.org%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:web:example.org/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:web:example.org", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}}},
     {"url": "https://example.org/.well-known/did.json", "json": {"service": [{"type": "AtprotoPersonalDataServer", "serviceEndpoint": "https://web.example.org"}]}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/post/9",
-   "options": {"quoted": true, "metadata": true},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {"quoted": true, "metadata": true},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa", "json": {"did": "did:plc:aaa", "handle": "someone.bsky.social", "displayName": "Some One", "followersCount": 5}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.record", "record": {"uri": "x"}}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.record#view", "record": {"$type": "app.bsky.embed.record#viewRecord", "uri": "at://did:plc:bbb/app.bsky.feed.post/5", "cid": "c5", "author": {"did": "did:plc:bbb", "handle": "other.bsky.social", "displayName": "Some One"}, "embed": {"record": {"$type": "app.bsky.embed.record#viewRecord", "uri": "at://did:plc:bbb/app.bsky.feed.post/4", "cid": "c4", "author": {"did": "did:plc:bbb", "handle": "other.bsky.social", "displayName": "Some One"}, "value": {"$type": "app.bsky.feed.post", "createdAt": "2024-12-31T00:00:00Z", "text": "quoted", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "q4"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}}}, "value": {"$type": "app.bsky.feed.post", "createdAt": "2024-12-31T00:00:00Z", "text": "quoted", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "q5"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}}}}}}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/post/9",
-   "options": {"quoted": true},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {"quoted": true},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "x", "media": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.recordWithMedia#view", "record": {"record": {"$type": "app.bsky.embed.record#viewRecord", "uri": "at://did:plc:bbb/app.bsky.feed.post/5", "cid": "c5", "author": {"did": "did:plc:bbb", "handle": "other.bsky.social", "displayName": "Some One"}, "value": {"$type": "app.bsky.feed.post", "createdAt": "2024-12-31T00:00:00Z", "text": "quoted", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "q5"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}}}, "media": {}}}}}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/post/9",
-   "options": {"quoted": true},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {"quoted": true},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.record", "record": {}}}, "likeCount": 3, "labels": [], "embed": {"record": {"$type": "app.bsky.embed.record#viewNotFound", "uri": "at://x/y/z"}}}}}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/post/9",
-   "options": {"quoted": true},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {"quoted": true},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "cid1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}, "likeCount": 3, "labels": [], "embed": {"$type": "app.bsky.embed.images#view", "images": [{"thumb": "x", "fullsize": "y", "alt": ""}]}}}}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/post/9",
-   "options": {"quoted": true},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {"quoted": true},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é"}, "likeCount": 3, "labels": []}}}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/post/9",
-   "options": {},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"record": {}}}, "likeCount": 3, "labels": [], "embed": {"record": {"$type": "app.bsky.embed.record#viewRecord", "uri": "at://did:plc:bbb/app.bsky.feed.post/5", "cid": "c5", "author": {"did": "did:plc:bbb", "handle": "other.bsky.social", "displayName": "Some One"}, "value": {"$type": "app.bsky.feed.post", "createdAt": "2024-12-31T00:00:00Z", "text": "quoted", "embed": {"$type": "app.bsky.embed.images", "images": [{"alt": "", "image": {"$type": "blob", "ref": {"$link": "q5"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}]}}}}}}}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/someone.bsky.social/info",
+   ]},
+  {"url": "https://bsky.app/profile/someone.bsky.social/info",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=someone.bsky.social", "json": {"did": "did:plc:aaa"}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa", "json": {"did": "did:plc:aaa", "handle": "someone.bsky.social", "displayName": "Some One", "followersCount": 5, "description": "x"}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/someone.bsky.social/avatar",
+   ]},
+  {"url": "https://bsky.app/profile/someone.bsky.social/avatar",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=someone.bsky.social", "json": {"did": "did:plc:aaa"}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa", "json": {"did": "did:plc:aaa", "handle": "someone.bsky.social", "displayName": "Some One", "followersCount": 5, "avatar": "https://cdn.example.org/img/avatar/plain/did:plc:aaa/bafkA@jpeg"}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/banner",
-   "options": {"metadata": "user"},
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/banner", "options": {"metadata": "user"},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa", "json": {"did": "did:plc:aaa", "handle": "someone.bsky.social", "displayName": "Some One", "followersCount": 5, "banner": "https://cdn.example.org/img/banner/plain/did:plc:aaa/bafkB@jpeg"}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/profile/did:plc:aaa/background",
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/background",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa", "json": {"did": "did:plc:aaa", "handle": "someone.bsky.social", "displayName": "Some One", "followersCount": 5}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
-   "options": {"username": "someone.bsky.social", "password": "secret"},
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"username": "someone.bsky.social", "password": "secret"},
    "responses": [
     {"url": "https://bsky.social/xrpc/com.atproto.server.createSession", "method": "POST", "json": {"error": "AuthenticationRequired", "message": "Invalid identifier or password"}, "status": 401, "reason": "Unauthorized"}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
-   "options": {"username": "someone.bsky.social", "password": "secret"},
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"username": "someone.bsky.social", "password": "secret"},
    "responses": [
     {"url": "https://bsky.social/xrpc/com.atproto.server.createSession", "method": "POST", "json": {}, "status": 401, "reason": "Unauthorized"}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
-   "options": {"username": "someone.bsky.social", "password": "secret"},
-   "cache": {"bluesky._refresh_token_cache-someone.bsky.social": "refresh0"},
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"username": "someone.bsky.social", "password": "secret"}, "cache": {"bluesky._refresh_token_cache-someone.bsky.social": "refresh0"},
    "responses": [
     {"url": "https://bsky.social/xrpc/com.atproto.server.refreshSession", "method": "POST", "json": {"accessJwt": "access2", "refreshJwt": "refresh2"}},
     {"url": "https://bsky.social/xrpc/app.bsky.bookmark.getBookmarks", "json": {"bookmarks": []}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
-   "options": {"username": "someone.bsky.social", "password": "secret"},
-   "cache": {"bluesky._refresh_token_cache-someone.bsky.social": "refresh0"},
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"username": "someone.bsky.social", "password": "secret"}, "cache": {"bluesky._refresh_token_cache-someone.bsky.social": "refresh0"},
    "responses": [
     {"url": "https://bsky.social/xrpc/com.atproto.server.refreshSession", "method": "POST", "json": {"error": "ExpiredToken", "message": "Token has expired"}, "status": 400, "reason": "Bad Request"}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
-   "options": {"username": "someone.bsky.social", "password": "secret"},
-   "cache": {"bluesky._authenticate_impl-someone.bsky.social": "Bearer cached"},
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"username": "someone.bsky.social", "password": "secret"}, "cache": {"bluesky._authenticate_impl-someone.bsky.social": "Bearer cached"},
    "responses": [
     {"url": "https://bsky.social/xrpc/app.bsky.bookmark.getBookmarks", "json": {"bookmarks": []}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
-   "options": {"username": "someone.bsky.social", "password": "secret", "api-server": "https://pds.example.org//"},
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"username": "someone.bsky.social", "password": "secret", "api-server": "https://pds.example.org//"},
    "responses": [
     {"url": "https://pds.example.org/xrpc/com.atproto.server.createSession", "method": "POST", "json": {"accessJwt": "a", "refreshJwt": "r"}},
     {"url": "https://pds.example.org/xrpc/app.bsky.bookmark.getBookmarks", "json": {"bookmarks": []}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
-   "options": {"api-server": "https://pds.example.org"},
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"api-server": "https://pds.example.org"},
    "responses": [
     {"url": "https://pds.example.org/xrpc/com.atproto.server.createSession", "method": "POST", "status": 400, "reason": "Bad Request", "json": {"error": "InvalidRequest", "message": null}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
-   "options": {"username": "", "api-server": "https://pds.example.org"},
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"username": "", "api-server": "https://pds.example.org"},
    "responses": [
     {"url": "https://pds.example.org/xrpc/com.atproto.server.createSession", "method": "POST", "status": 400, "reason": "Bad Request", "json": {}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
-   "options": {"username": "someone", "input": false}
-  },
-  {
-   "url": "https://bsky.app/saved",
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"username": "someone", "input": false}},
+  {"url": "https://bsky.app/saved",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.bookmark.getBookmarks", "json": {"error": "AuthMissing", "message": "Authentication Required"}, "status": 401, "reason": "Unauthorized"}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
+   ]},
+  {"url": "https://bsky.app/saved",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.bookmark.getBookmarks", "status": 403, "reason": "Forbidden", "text": "<html>"}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
-   "options": {"retries": 0},
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"retries": 0},
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.bookmark.getBookmarks", "status": 502, "reason": "Bad Gateway", "text": "<html>"}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
+   ]},
+  {"url": "https://bsky.app/saved",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.bookmark.getBookmarks", "text": "<html>"}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
+   ]},
+  {"url": "https://bsky.app/saved",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.bookmark.getBookmarks", "json": {}, "status": 429, "reason": "Too Many Requests", "headers": {"RateLimit-Reset": "1768478460"}},
     {"url": "https://api.bsky.app/xrpc/app.bsky.bookmark.getBookmarks", "json": {"bookmarks": []}}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
+   ]},
+  {"url": "https://bsky.app/saved",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.bookmark.getBookmarks", "json": {}, "status": 429, "reason": "Too Many Requests"}
-   ]
-  },
-  {
-   "url": "https://bsky.app/saved",
+   ]},
+  {"url": "https://bsky.app/saved",
    "responses": [
     {"url": "https://api.bsky.app/xrpc/app.bsky.bookmark.getBookmarks", "json": {"posts": []}}
-   ]
-  }
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {},
+   "responses": [
+    {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.gallery", "items": [{"alt": "one", "image": {"$type": "blob", "ref": {"$link": "i1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}, {"video": {"$type": "blob", "ref": {"$link": "v1"}, "mimeType": "video/mp4", "size": 1}}, {"alt": "neither"}, null, {"alt": "old", "image": {"cid": "i2", "mimeType": "image/png"}}]}}, "likeCount": 3, "labels": []}}}}
+   ]},
+  {"url": "https://bsky.app/profile/did:plc:aaa/post/9", "options": {"videos": false},
+   "responses": [
+    {"url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0", "json": {"thread": {"$type": "app.bsky.feed.defs#threadViewPost", "post": {"uri": "at://did:plc:aaa/app.bsky.feed.post/9", "cid": "c9", "author": {"did": "did:plc:aaa", "handle": "some.one.example.org", "displayName": "Some One"}, "record": {"$type": "app.bsky.feed.post", "createdAt": "2025-01-02T03:04:05.678Z", "langs": ["en"], "text": "a é", "embed": {"$type": "app.bsky.embed.recordWithMedia", "media": {"$type": "app.bsky.embed.gallery", "items": [{"alt": "one", "image": {"$type": "blob", "ref": {"$link": "i1"}, "mimeType": "image/jpeg", "size": 1}, "aspectRatio": {"width": 640, "height": 480}}, {"video": {"$type": "blob", "ref": {"$link": "v1"}, "mimeType": "video/mp4", "size": 1}}, {"alt": "neither"}, null, {"alt": "old", "image": {"cid": "i2", "mimeType": "image/png"}}], "images": [{"image": {"$type": "blob", "ref": {"$link": "i0"}, "mimeType": "image/webp", "size": 1}}], "video": {"$type": "blob", "ref": {"$link": "v2"}, "mimeType": "video/mp4", "size": 1}}, "record": {}}}, "likeCount": 3, "labels": []}}}}
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"username": "someone.bsky.social", "password": "secret", "input": true}, "input": "AAAAA-BBBBB", "show_cache": true,
+   "responses": [
+    {"url": "https://bsky.social/xrpc/com.atproto.server.createSession", "method": "POST", "json": {"error": "AuthFactorTokenRequired", "message": "A sign in code has been sent to your email address"}, "status": 401, "reason": "Unauthorized"},
+    {"url": "https://bsky.social/xrpc/com.atproto.server.createSession", "method": "POST", "json": {"accessJwt": "a", "refreshJwt": "r"}},
+    {"url": "https://bsky.social/xrpc/app.bsky.bookmark.getBookmarks", "json": {"bookmarks": []}}
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"username": "someone.bsky.social", "password": "secret", "input": true}, "input": "wrong",
+   "responses": [
+    {"url": "https://bsky.social/xrpc/com.atproto.server.createSession", "method": "POST", "json": {"error": "AuthFactorTokenRequired"}, "status": 401, "reason": "Unauthorized"},
+    {"url": "https://bsky.social/xrpc/com.atproto.server.createSession", "method": "POST", "json": {"error": "AuthenticationRequired", "message": "Token is invalid"}, "status": 401, "reason": "Unauthorized"}
+   ]},
+  {"url": "https://bsky.app/saved", "options": {"username": "someone.bsky.social", "password": "secret", "input": true}, "input": "code", "cache": {"bluesky._refresh_token_cache-someone.bsky.social": "refresh0"},
+   "responses": [
+    {"url": "https://bsky.social/xrpc/com.atproto.server.refreshSession", "method": "POST", "json": {"error": "AuthFactorTokenRequired", "message": "A sign in code has been sent to your email address"}, "status": 401, "reason": "Unauthorized"}
+   ]}
  ]
 }

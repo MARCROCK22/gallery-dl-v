@@ -118,14 +118,20 @@
  "category": "nitter.net",
  "class": "NitterRepliesExtractor",
  "directory": ["nitter", "{user[name]}"],
- "error": ["KeyError", "'location'"],
  "filename": "{tweet_id}_{num}.{extension}",
  "kwdict": {},
- "log": [],
+ "log": [
+  ["warning", "nitter.net", "Empty Tweet results (1/3)"],
+  ["warning", "nitter.net", "Empty Tweet results (2/3)"],
+  ["warning", "nitter.net", "Empty Tweet results (3/3)"]
+ ],
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://nitter.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://nitter.net/i/user/12345"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://nitter.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://nitter.net/i/user/12345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nitter.net//with_replies"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nitter.net//with_replies"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nitter.net//with_replies"}
  ],
  "root": "https://nitter.net",
  "status": 0,
@@ -137,6 +143,7 @@
  "category": "nitter.net",
  "class": "NitterMediaExtractor",
  "directory": ["nitter", "{user[name]}"],
+ "error": ["IndexError", "list index out of range"],
  "filename": "{tweet_id}_{num}.{extension}",
  "kwdict": {},
  "log": [],
@@ -161,11 +168,17 @@
  "directory": ["nitter", "{user[name]}"],
  "filename": "{tweet_id}_{num}.{extension}",
  "kwdict": {},
- "log": [],
+ "log": [
+  ["warning", "xcancel", "Empty Tweet results (1/3)"],
+  ["warning", "xcancel", "Empty Tweet results (2/3)"],
+  ["warning", "xcancel", "Empty Tweet results (3/3)"]
+ ],
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://xcancel.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://xcancel.com/someone/search"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://xcancel.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://xcancel.com/someone/search"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://xcancel.com/someone/search"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://xcancel.com/someone/search"}
  ],
  "root": "https://xcancel.com",
  "status": 0,
@@ -177,14 +190,19 @@
  "category": "nitter.example.org",
  "class": "NitterTweetsExtractor",
  "directory": ["nitter", "{user[name]}"],
- "error": ["ValueError", "substring not found"],
  "filename": "{tweet_id}_{num}.{extension}",
  "kwdict": {},
- "log": [],
+ "log": [
+  ["warning", "nitter.example.org", "Empty Tweet results (1/3)"],
+  ["warning", "nitter.example.org", "Empty Tweet results (2/3)"],
+  ["warning", "nitter.example.org", "Empty Tweet results (3/3)"]
+ ],
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://nitter.example.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://nitter.example.org/someone"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://nitter.example.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://nitter.example.org/someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nitter.example.org/someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nitter.example.org/someone"}
  ],
  "root": "https://nitter.example.org",
  "status": 0,
@@ -202,7 +220,7 @@
  "messages": [
   ["directory", {"author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "likes": 6, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "user": {"name": "someone", "nick": "Some &amp; One"}}],
   ["url", "https://nitter.net/pic/orig/media%2FAbC-1.jpg", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "jpg", "filename": "AbC-1", "likes": 6, "num": 1, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/media%2FAbC-1.jpg", "user": {"name": "someone", "nick": "Some &amp; One"}}],
-  ["url", "https://nitter.net/pic/orig/media%2Fnoext", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "noext", "filename": "", "likes": 6, "num": 2, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/media%2Fnoext", "user": {"name": "someone", "nick": "Some &amp; One"}}]
+  ["url", "https://nitter.net/pic/orig/media%2Fnoext", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "", "filename": "noext", "likes": 6, "num": 2, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/media%2Fnoext", "user": {"name": "someone", "nick": "Some &amp; One"}}]
  ],
  "order": [1, 1, 1],
  "requests": [
@@ -549,7 +567,7 @@
  "category": "nitter.net",
  "class": "NitterTweetExtractor",
  "directory": ["nitter", "{user[name]}"],
- "error": ["Error", "Incorrect padding"],
+ "error": ["UnicodeDecodeError", "'utf-8' codec can't decode byte 0xb7 in position 1: invalid start byte"],
  "filename": "{tweet_id}_{num}.{extension}",
  "kwdict": {},
  "log": [],
@@ -658,4 +676,196 @@
  "root": "https://nitter.net",
  "status": 0,
  "subcategory": "tweet"
+},
+{
+ "archive": "{tweet_id}_{num}",
+ "basecategory": "nitter",
+ "category": "nitter.net",
+ "class": "NitterTweetsExtractor",
+ "directory": ["nitter", "{user[name]}"],
+ "filename": "{tweet_id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "nitter.net", "Empty Tweet results (1/2)"],
+  ["warning", "nitter.net", "Empty Tweet results (1/2)"],
+  ["warning", "nitter.net", "Empty Tweet results (2/2)"]
+ ],
+ "messages": [
+  ["directory", {"author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "likes": 6, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "12345", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/https%3A%2F%2Fpbs.twimg.com%2Fprofile_banners%2F12345%2F1500000000%2F1500x500", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}],
+  ["url", "https://nitter.net/pic/orig/media%2FAbC-1.jpg", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "jpg", "filename": "AbC-1", "likes": 6, "num": 1, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/media%2FAbC-1.jpg", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "12345", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/https%3A%2F%2Fpbs.twimg.com%2Fprofile_banners%2F12345%2F1500000000%2F1500x500", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}],
+  ["url", "https://nitter.net/pic/enc/bWVkaWEvRGVGXzIucG5n", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "png", "filename": "DeF_2", "likes": 6, "num": 2, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/enc/bWVkaWEvRGVGXzIucG5n", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "12345", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/https%3A%2F%2Fpbs.twimg.com%2Fprofile_banners%2F12345%2F1500000000%2F1500x500", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}],
+  ["directory", {"author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 0, "date": {"$date": "2025-01-02T03:04:00"}, "likes": 6, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "7", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "12345", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/https%3A%2F%2Fpbs.twimg.com%2Fprofile_banners%2F12345%2F1500000000%2F1500x500", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://nitter.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://nitter.net/someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nitter.net/someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nitter.net/someone?cursor=a%2Fb&x=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nitter.net/someone?cursor=a%2Fb&x=1"}
+ ],
+ "root": "https://nitter.net",
+ "status": 0,
+ "subcategory": "tweets"
+},
+{
+ "archive": "{tweet_id}_{num}",
+ "basecategory": "nitter",
+ "category": "nitter.net",
+ "class": "NitterTweetsExtractor",
+ "directory": ["nitter", "{user[name]}"],
+ "filename": "{tweet_id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "nitter.net", "Empty Tweet results (1/2)"]
+ ],
+ "messages": [
+  ["directory", {"author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "likes": 6, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "12345", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/https%3A%2F%2Fpbs.twimg.com%2Fprofile_banners%2F12345%2F1500000000%2F1500x500", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}],
+  ["url", "https://nitter.net/pic/orig/media%2FAbC-1.jpg", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "jpg", "filename": "AbC-1", "likes": 6, "num": 1, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/media%2FAbC-1.jpg", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "12345", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/https%3A%2F%2Fpbs.twimg.com%2Fprofile_banners%2F12345%2F1500000000%2F1500x500", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}],
+  ["url", "https://nitter.net/pic/enc/bWVkaWEvRGVGXzIucG5n", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "png", "filename": "DeF_2", "likes": 6, "num": 2, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/enc/bWVkaWEvRGVGXzIucG5n", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "12345", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/https%3A%2F%2Fpbs.twimg.com%2Fprofile_banners%2F12345%2F1500000000%2F1500x500", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}],
+  ["directory", {"author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 0, "date": {"$date": "2025-01-02T03:04:00"}, "likes": 6, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "7", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "12345", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/https%3A%2F%2Fpbs.twimg.com%2Fprofile_banners%2F12345%2F1500000000%2F1500x500", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}],
+  ["directory", {"author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 0, "date": {"$date": "2025-01-02T03:04:00"}, "likes": 0, "quoted": false, "quotes": 0, "retweet": false, "retweets": 0, "tweet_id": "6", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "12345", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/https%3A%2F%2Fpbs.twimg.com%2Fprofile_banners%2F12345%2F1500000000%2F1500x500", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}]
+ ],
+ "order": [1, 1, 1, 1, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://nitter.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://nitter.net/someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nitter.net/someone?cursor=a%2Fb&x=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nitter.net/someone?cursor=a%2Fb&x=1"}
+ ],
+ "root": "https://nitter.net",
+ "status": 0,
+ "subcategory": "tweets"
+},
+{
+ "archive": "{tweet_id}_{num}",
+ "basecategory": "nitter",
+ "category": "nitter.net",
+ "class": "NitterTweetsExtractor",
+ "directory": ["nitter", "{user[name]}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{tweet_id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "likes": 6, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "12345", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/https%3A%2F%2Fpbs.twimg.com%2Fprofile_banners%2F12345%2F1500000000%2F1500x500", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}],
+  ["url", "https://nitter.net/pic/orig/media%2FAbC-1.jpg", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "jpg", "filename": "AbC-1", "likes": 6, "num": 1, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/media%2FAbC-1.jpg", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "12345", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/https%3A%2F%2Fpbs.twimg.com%2Fprofile_banners%2F12345%2F1500000000%2F1500x500", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}],
+  ["url", "https://nitter.net/pic/enc/bWVkaWEvRGVGXzIucG5n", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "png", "filename": "DeF_2", "likes": 6, "num": 2, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/enc/bWVkaWEvRGVGXzIucG5n", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "12345", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/https%3A%2F%2Fpbs.twimg.com%2Fprofile_banners%2F12345%2F1500000000%2F1500x500", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}],
+  ["directory", {"author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 0, "date": {"$date": "2025-01-02T03:04:00"}, "likes": 6, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "7", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "12345", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/https%3A%2F%2Fpbs.twimg.com%2Fprofile_banners%2F12345%2F1500000000%2F1500x500", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://nitter.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://nitter.net/someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nitter.net/someone?cursor=a%2Fb&x=1"}
+ ],
+ "root": "https://nitter.net",
+ "status": 0,
+ "subcategory": "tweets"
+},
+{
+ "archive": "{tweet_id}_{num}",
+ "basecategory": "nitter",
+ "category": "nitter.net",
+ "class": "NitterTweetExtractor",
+ "directory": ["nitter", "{user[name]}"],
+ "filename": "{tweet_id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "likes": 6, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "user": {"name": "someone", "nick": "Some &amp; One"}}],
+  ["url", "https://nitter.net/pic/orig/media%2FAb%20C%C3%A9.jpg%3Fx", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "jpg", "filename": "Ab Cé", "likes": 6, "num": 1, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/media%2FAb%20C%C3%A9.jpg%3Fx", "user": {"name": "someone", "nick": "Some &amp; One"}}],
+  ["url", "https://nitter.net/pic/orig/media%2Fnoext", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "", "filename": "noext", "likes": 6, "num": 2, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/media%2Fnoext", "user": {"name": "someone", "nick": "Some &amp; One"}}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://nitter.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://nitter.net/i/status/9"}
+ ],
+ "root": "https://nitter.net",
+ "status": 0,
+ "subcategory": "tweet"
+},
+{
+ "archive": "{tweet_id}_{num}",
+ "basecategory": "nitter",
+ "category": "nitter.net",
+ "class": "NitterTweetExtractor",
+ "directory": ["nitter", "{user[name]}"],
+ "filename": "{tweet_id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "likes": 6, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "user": {"name": "someone", "nick": "Some &amp; One"}}],
+  ["url", "https://nitter.net/pic/orig/enc/bWVkaWEvQWJDZC0xMi5qcGc", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "jpg", "filename": "AbCd-12", "likes": 6, "num": 1, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/enc/bWVkaWEvQWJDZC0xMi5qcGc", "user": {"name": "someone", "nick": "Some &amp; One"}}],
+  ["url", "https://nitter.net/pic/orig/media%2Fnoext", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "", "filename": "noext", "likes": 6, "num": 2, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/media%2Fnoext", "user": {"name": "someone", "nick": "Some &amp; One"}}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://nitter.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://nitter.net/i/status/9"}
+ ],
+ "root": "https://nitter.net",
+ "status": 0,
+ "subcategory": "tweet"
+},
+{
+ "archive": "{tweet_id}_{num}",
+ "basecategory": "nitter",
+ "category": "nitter.net",
+ "class": "NitterTweetExtractor",
+ "directory": ["nitter", "{user[name]}"],
+ "filename": "{tweet_id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "likes": 6, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "user": {"name": "someone", "nick": "Some &amp; One"}}],
+  ["url", "https://nitter.net/pic/orig/enc/bWVkaWEvQWJDLmQtMTIzLnBuZw", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "png", "filename": "AbC.d-123", "likes": 6, "num": 1, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/enc/bWVkaWEvQWJDLmQtMTIzLnBuZw", "user": {"name": "someone", "nick": "Some &amp; One"}}],
+  ["url", "https://nitter.net/pic/orig/media%2Fnoext", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "", "filename": "noext", "likes": 6, "num": 2, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/media%2Fnoext", "user": {"name": "someone", "nick": "Some &amp; One"}}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://nitter.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://nitter.net/i/status/9"}
+ ],
+ "root": "https://nitter.net",
+ "status": 0,
+ "subcategory": "tweet"
+},
+{
+ "archive": "{tweet_id}_{num}",
+ "basecategory": "nitter",
+ "category": "nitter.net",
+ "class": "NitterTweetExtractor",
+ "directory": ["nitter", "{user[name]}"],
+ "filename": "{tweet_id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "likes": 6, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "user": {"name": "someone", "nick": "Some &amp; One"}}],
+  ["url", "https://nitter.net/pic/orig/enc/bWVkaWEvbm9uZQ", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "", "filename": "none", "likes": 6, "num": 1, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/enc/bWVkaWEvbm9uZQ", "user": {"name": "someone", "nick": "Some &amp; One"}}],
+  ["url", "https://nitter.net/pic/orig/media%2Fnoext", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "", "filename": "noext", "likes": 6, "num": 2, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/media%2Fnoext", "user": {"name": "someone", "nick": "Some &amp; One"}}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://nitter.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://nitter.net/i/status/9"}
+ ],
+ "root": "https://nitter.net",
+ "status": 0,
+ "subcategory": "tweet"
+},
+{
+ "archive": "{tweet_id}_{num}",
+ "basecategory": "nitter",
+ "category": "nitter.net",
+ "class": "NitterTweetsExtractor",
+ "directory": ["nitter", "{user[name]}"],
+ "filename": "{tweet_id}_{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "likes": 6, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "123456", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/enc/aHR0cHM6Ly9wYnMudHdpbWcuY29tL3Byb2ZpbGVfYmFubmVycy8xMjM0NTYvMTUwMDAwMDAwMC8xNTAweDUwMA", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}],
+  ["url", "https://nitter.net/pic/orig/media%2FAbC-1.jpg", {"_http_retry": {"$func": true}, "author": {"name": "someone", "nick": "Some &amp; One"}, "comments": 0, "content": "a é", "count": 2, "date": {"$date": "2025-01-02T03:04:00"}, "extension": "jpg", "filename": "AbC-1", "likes": 6, "num": 1, "quoted": false, "quotes": 0, "retweet": false, "retweets": 5, "tweet_id": "9", "url": "https://nitter.net/pic/orig/media%2FAbC-1.jpg", "user": {"date": {"$date": "2010-11-05T03:04:00"}, "description": "A bio", "favourites_count": 0, "followers_count": 3456, "friends_count": 12, "id": "123456", "name": "someone", "nick": "Some One", "profile_banner": "https://nitter.net/pic/enc/aHR0cHM6Ly9wYnMudHdpbWcuY29tL3Byb2ZpbGVfYmFubmVycy8xMjM0NTYvMTUwMDAwMDAwMC8xNTAweDUwMA", "profile_image": "https://nitter.net/pic/profile_images%2F1%2Fme.jpg", "statuses_count": 1234567, "verified": true}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "hlsPlayback=on", "referer": "https://nitter.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://nitter.net/someone"}
+ ],
+ "root": "https://nitter.net",
+ "status": 0,
+ "subcategory": "tweets"
 }]

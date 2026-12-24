@@ -1,0 +1,45 @@
+{
+ "responses": [
+  {"url": "https://raw.githubusercontent.com/originalnicodrgitbot/hall-of-framed-db/main/shotsdb.json", "json": {"_default": {"1": {"author": "111", "colorName": "red", "date": "2021-03-05T12:34:56.000Z", "epochTime": 1614947696, "gameName": "Some Game", "width": 1920, "height": 1080, "score": 50, "shotUrl": "https://cdn.framedsc.com/images/1614947696_Some_Game.png"}, "2": {"author": "222", "colorName": "blue", "date": "2021-03-06T00:00:00", "epochTime": 1614947700, "gameName": "Some Game 2", "width": 3840, "height": 2160, "score": 40, "shotUrl": "https://cdn.framedsc.com/images/1614947700_Some_Game_2.png", "spoiler": false}, "3": {"author": "111", "colorName": "red", "date": "2022-01-01", "epochTime": 1614947800, "gameName": "Other", "width": 920, "height": 1600, "score": 60, "shotUrl": "https://cdn.framedsc.com/images/1614947800_Other.png"}}}},
+  {"url": "https://raw.githubusercontent.com/originalnicodrgitbot/hall-of-framed-db/main/authorsdb.json", "json": {"_default": {"1": {"authorNick": "Some One", "authorid": "111"}, "2": {"authorNick": "two", "authorid": "222"}}}}
+ ],
+ "cases": [
+  {"url": "https://framedsc.com/HallOfFramed/?imageId=1614947700", "responses": []},
+  {"url": "www.framedsc.com/HallOfFramed?a=b&imageId=1#x", "responses": []},
+  {"url": "https://cdn.framedsc.com/images/1614947800_Other.png", "responses": []},
+  {"url": "https://framedsc.com/images/none.png", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?author=Some%20One", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?author=none", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?title=Some+Game", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?title=Some%2BGame%202", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?title=x", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?on=2021-03-06", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?on=never", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?before=2021-03-06", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?after=2021-03-06", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?after=x&color=red", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?color=red&author=two", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?color=blue&other=1", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?width=%3E1920", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?width=%3C1920", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?width=%3D1920", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?width=1920", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?width=x", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?width=%3Ex", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?width=%3Cx", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?height=%3E%201_600%20&score=%3C55", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?score=%3D50&title=Some", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?height=%3C", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?score=%253E50", "responses": []},
+  {"url": "https://framedsc.com/HallOfFramed/?color=blue",
+   "responses": [
+    {"url": "https://raw.githubusercontent.com/originalnicodrgitbot/hall-of-framed-db/main/shotsdb.json", "json": {"_default": {"1": {"author": "111", "colorName": "red", "date": "2021-03-05T12:34:56.000Z", "epochTime": 1614947696, "gameName": "Some Game", "width": 1920, "height": 1080, "score": 50, "shotUrl": "https://cdn.framedsc.com/images/1614947696_Some_Game.png"}, "2": {"author": "222", "colorName": "blue", "date": "2021-03-06T00:00:00", "epochTime": 1614947700, "gameName": "Some Game 2", "width": 3840, "height": 2160, "shotUrl": "https://cdn.framedsc.com/images/1614947700_Some_Game_2.png", "spoiler": false}, "3": {"author": "111", "colorName": "red", "date": "2022-01-01", "epochTime": 1614947800, "gameName": "Other", "width": 920, "height": 1600, "score": 60, "shotUrl": "https://cdn.framedsc.com/images/1614947800_Other.png"}}}},
+    {"url": "https://raw.githubusercontent.com/originalnicodrgitbot/hall-of-framed-db/main/authorsdb.json", "json": {"_default": {"1": {"authorNick": "Some One", "authorid": "111"}, "2": {"authorNick": "two", "authorid": "222"}}}}
+   ]},
+  {"url": "https://framedsc.com/HallOfFramed/?imageId=1",
+   "responses": [
+    {"url": "https://raw.githubusercontent.com/originalnicodrgitbot/hall-of-framed-db/main/shotsdb.json", "json": {}}
+   ]}
+ ]
+}

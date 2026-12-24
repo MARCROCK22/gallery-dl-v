@@ -1,0 +1,406 @@
+[{
+ "archive": "a_{Album[AlbumKey]}_{Image[ImageKey]}",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugAlbumExtractor",
+ "directory": ["{category}", "{User[NickName]}", "{Album[Name]}"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"Album": {"AlbumKey": "abc", "Name": "alb"}, "User": {"Name": "N", "NickName": "nick"}}],
+  ["url", "https://photos.example.org/orig/file.jpg", {"Album": {"AlbumKey": "abc", "Name": "alb"}, "Image": {"FileName": "one.jpg", "Height": 2000, "ImageKey": "one", "IsVideo": false, "MD5": "abc", "Size": 5, "Title": "", "UploadKey": "9", "Url": "https://photos.example.org/orig/file.jpg", "Watermarked": false, "Width": 4000}, "User": {"Name": "N", "NickName": "nick"}, "extension": "jpg", "filename": "file"}],
+  ["url", "https://photos.example.org/1920/file.mp4", {"Album": {"AlbumKey": "abc", "Name": "alb"}, "Image": {"Bitrate": 7, "Duration": 6, "FileName": "two.jpg", "Height": 960, "ImageKey": "two", "IsVideo": true, "Title": "", "UploadKey": "9", "Url": "https://photos.example.org/1920/file.mp4", "Width": 1920}, "User": {"Name": "N", "NickName": "nick"}, "extension": "mp4", "filename": "file"}],
+  ["url", "https://photos.example.org/large/file.jpg", {"Album": {"AlbumKey": "abc", "Name": "alb"}, "Image": {"FileName": "three.jpg", "Height": 400, "ImageKey": "three", "IsVideo": false, "Title": "", "UploadKey": "9", "Url": "https://photos.example.org/large/file.jpg", "Width": 800}, "User": {"Name": "N", "NickName": "nick"}, "extension": "jpg", "filename": "file"}]
+ ],
+ "order": [1, 2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/album/abc?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.smugmug.com/api/v2/album/abc!images?_expand=ImageSizeDetails&start=1&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.smugmug.com/api/v2/album/abc!images?_expand=ImageSizeDetails&start=101&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "a_{Album[AlbumKey]}_{Image[ImageKey]}",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugAlbumExtractor",
+ "directory": ["{category}", "{User[NickName]}", "{Album[Name]}"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"Album": {"AlbumKey": "nouser", "Name": "alb"}, "User": {"Name": "", "NickName": "", "QuickShare": false, "RefTag": "", "ResponseLevel": "Public", "Uri": "", "ViewPassHint": "", "WebUri": ""}}],
+  ["url", "https://photos.example.org/large/file.jpg", {"Album": {"AlbumKey": "nouser", "Name": "alb"}, "Image": {"FileName": "two.jpg", "Height": 400, "ImageKey": "two", "IsVideo": true, "Title": "", "UploadKey": "9", "Url": "https://photos.example.org/large/file.jpg", "Width": 800}, "User": {"Name": "", "NickName": "", "QuickShare": false, "RefTag": "", "ResponseLevel": "Public", "Uri": "", "ViewPassHint": "", "WebUri": ""}, "extension": "jpg", "filename": "file"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/album/nouser?_expand=User&APIKey=custom&_verbosity=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.smugmug.com/api/v2/album/nouser!images?_expand=ImageSizeDetails&start=1&count=100&APIKey=custom&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "a_{Album[AlbumKey]}_{Image[ImageKey]}",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugAlbumExtractor",
+ "directory": ["{category}", "{User[NickName]}", "{Album[Name]}"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"Album": {"AlbumKey": "empty"}, "User": {"Name": "N", "NickName": "nick"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "authorization": "OAuth oauth_consumer_key=\"RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_token=\"at\",oauth_signature=\"HNvRQRPYxqZKRfK6yXUEkUCpYvw%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/album/empty?_expand=User&_verbosity=1"},
+  {"body": "", "headers": {"accept": "application/json", "authorization": "OAuth oauth_consumer_key=\"RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2\",oauth_nonce=\"aaaaaaaaaaaaaaaa\",oauth_signature_method=\"HMAC-SHA1\",oauth_timestamp=\"1768478400\",oauth_version=\"1.0\",oauth_token=\"at\",oauth_signature=\"dAokCt8yzZomfGWDYsJ2bwFGSKA%3D\"", "connection": "keep-alive", "user-agent": "python-requests/N"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/album/empty!images?_expand=ImageSizeDetails&start=1&count=100&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "a_{Album[AlbumKey]}_{Image[ImageKey]}",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugAlbumExtractor",
+ "directory": ["{category}", "{User[NickName]}", "{Album[Name]}"],
+ "error": ["TypeError", "'str' object does not support item deletion"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/album/str?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "a_{Album[AlbumKey]}_{Image[ImageKey]}",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugAlbumExtractor",
+ "directory": ["{category}", "{User[NickName]}", "{Album[Name]}"],
+ "error": ["NotFoundError", "Requested resource (gallery/image) could not be found"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/album/none?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "a_{Album[AlbumKey]}_{Image[ImageKey]}",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugAlbumExtractor",
+ "directory": ["{category}", "{User[NickName]}", "{Album[Name]}"],
+ "error": ["NotFoundError", "Requested album could not be found"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/album/e404?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "a_{Album[AlbumKey]}_{Image[ImageKey]}",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugAlbumExtractor",
+ "directory": ["{category}", "{User[NickName]}", "{Album[Name]}"],
+ "error": ["AbortExtraction", "Rate limit reached"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/album/e429?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "a_{Album[AlbumKey]}_{Image[ImageKey]}",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugAlbumExtractor",
+ "directory": ["{category}", "{User[NickName]}", "{Album[Name]}"],
+ "error": ["AbortExtraction", "API request failed"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/album/e500?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "a_{Album[AlbumKey]}_{Image[ImageKey]}",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugAlbumExtractor",
+ "directory": ["{category}", "{User[NickName]}", "{Album[Name]}"],
+ "error": ["NotFoundError", "Requested album could not be found"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/album/text?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "a_{Album[AlbumKey]}_{Image[ImageKey]}",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugAlbumExtractor",
+ "directory": ["{category}", "{User[NickName]}", "{Album[Name]}"],
+ "error": ["KeyError", "'Code'"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "smugmug", "'500 Error' for 'https://api.smugmug.com/api/v2/album/null?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1'"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/album/null?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{Image[ImageKey]}",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"Image": {"FileName": "one.jpg", "Height": 2000, "ImageKey": "one", "IsVideo": false, "MD5": "abc", "Size": 5, "Title": "", "UploadKey": "9", "Url": "https://photos.example.org/orig/file.jpg", "Watermarked": false, "Width": 4000}, "extension": "jpg", "filename": "file"}],
+  ["url", "https://photos.example.org/orig/file.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/image/one?_expand=ImageSizeDetails&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{Image[ImageKey]}",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugImageExtractor",
+ "directory": ["{category}"],
+ "error": ["NameError", "free variable 'fltr' referenced before assignment in enclosing scope"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/image/two?_expand=ImageSizeDetails&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{Image[ImageKey]}",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugImageExtractor",
+ "directory": ["{category}"],
+ "error": ["ValueError", "max() arg is an empty sequence"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/image/three?_expand=ImageSizeDetails&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugPathExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "smugmug:album:k1", {"AlbumKey": "k1", "Uris": {}, "_extractor": "SmugmugAlbumExtractor"}],
+  ["queue", "smugmug:album:k2", {"AlbumKey": "k2", "_extractor": "SmugmugAlbumExtractor"}],
+  ["queue", "smugmug:album:k3", {"AlbumKey": "k3", "_extractor": "SmugmugAlbumExtractor"}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/user/nick!albums?start=1&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.smugmug.com/api/v2/user/nick!albums?start=101&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "path"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugPathExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.example.org/api/v2/!siteuser?APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.smugmug.com/api/v2/user/nick!albums?start=1&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "path"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugPathExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "smugmug:album:kd", {"Name": "d", "NodeID": "d", "Type": "Album", "Uris": {"Album": "/api/v2/album/kd"}, "_extractor": "SmugmugAlbumExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/user/nick!urlpathlookup?_expand=Node&urlpath=%2FNature%2FDove&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "path"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugPathExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "smugmug:album:ka", {"Name": "a", "NodeID": "a", "Type": "Album", "Uris": {"Album": "/api/v2/album/ka"}, "_extractor": "SmugmugAlbumExtractor"}],
+  ["queue", "smugmug:album:kb", {"Name": "b", "NodeID": "b", "Type": "Album", "Uris": {"Album": "/api/v2/album/kb"}, "_extractor": "SmugmugAlbumExtractor"}],
+  ["queue", "smugmug:album:kc", {"Name": "c", "NodeID": "c", "Type": "Album", "Uris": {"Album": "/api/v2/album/kc"}, "_extractor": "SmugmugAlbumExtractor"}]
+ ],
+ "order": [2, 3, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/user/nick!urlpathlookup?_expand=Node&urlpath=%2FNature&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.smugmug.com/api/v2/node/f!children?start=1&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.smugmug.com/api/v2/node/sub!children?start=1&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.smugmug.com/api/v2/node/f!children?start=101&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "path"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugPathExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/user/nick!urlpathlookup?_expand=Node&urlpath=%2FPage&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "path"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugPathExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "smugmug:album:kXyZ", {"Name": "XyZ", "NodeID": "XyZ", "Type": "Album", "Uris": {"Album": "/api/v2/album/kXyZ"}, "_extractor": "SmugmugAlbumExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/node/XyZ?APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "path"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "smugmug",
+ "class": "SmugmugPathExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'split'"],
+ "filename": "{category}_{User[NickName]:?/_/}{Image[UploadKey]}_{Image[ImageKey]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.smugmug.com/api/v2/node/exp?APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "path"
+}]

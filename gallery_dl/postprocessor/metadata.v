@@ -7,6 +7,7 @@
 module postprocessor
 
 import gallery_dl.expr
+import gallery_dl.fs
 import gallery_dl.formatter
 import gallery_dl.hooks
 import gallery_dl.output
@@ -238,7 +239,7 @@ fn (mut p MetadataPP) run_file(mut pathfmt path.PathFormat) ! {
 		if !util.is_file_not_found(err) {
 			return err
 		}
-		util.makedirs_exist_ok(directory)!
+		fs.makedirs_exist_ok(directory)!
 		p.write_file(filename, pathfmt.kwdict)!
 	}
 

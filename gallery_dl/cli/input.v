@@ -3,6 +3,7 @@ module cli
 import gallery_dl.config
 import gallery_dl.exception
 import gallery_dl.expr
+import gallery_dl.fs
 import gallery_dl.interrupt
 import gallery_dl.logging
 import gallery_dl.output
@@ -220,7 +221,7 @@ fn (mut m InputManager) rewrite() {
 		m.warn(url.path, err)
 		return
 	}
-	util.replace(path_tmp, url.path) or { m.warn(url.path, err) }
+	fs.replace(path_tmp, url.path) or { m.warn(url.path, err) }
 }
 
 fn (m &InputManager) warn(path string, err IError) {

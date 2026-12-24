@@ -13,6 +13,7 @@ import gallery_dl.cache
 import gallery_dl.config
 import gallery_dl.exception
 import gallery_dl.extractor
+import gallery_dl.fs
 import gallery_dl.formatter
 import gallery_dl.http
 import gallery_dl.interrupt
@@ -334,12 +335,11 @@ fn load_sources(paths []string, log &logging.Logger) ! {
 			continue
 		}
 		path := util.expand_path(source.str())
-		files := os.ls(path) or {
-			failure := value.os_error(err.code(), path)
-			log.warning('Unable to load modules from ${path} (${exception.name(failure)}: ${failure.msg()})')
+		names := fs.listdir(path) or {
+			log.warning('Unable to load modules from ${path} (${exception.name(err)}: ${err.msg()})')
 			continue
 		}
-		if files.any(it.ends_with('.py')) {
+		if names.any(it.ends_with('.py')) {
 			log.warning('Unable to load modules from ${path} (ImportError: extractors in Python are not supported)')
 		}
 	}

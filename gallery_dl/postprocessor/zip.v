@@ -6,6 +6,7 @@
 
 module postprocessor
 
+import gallery_dl.fs
 import gallery_dl.hooks
 import gallery_dl.interrupt
 import gallery_dl.path
@@ -73,7 +74,7 @@ fn (p &ZipPP) open() !&zipfile.ZipFile {
 		if !util.is_file_not_found(err) {
 			return err
 		}
-		util.makedirs(util.dirname(p.path))!
+		fs.makedirs(util.dirname(p.path))!
 		return zipfile.open(p.filename, mode: 'a', compression: p.compression)!
 	}
 }

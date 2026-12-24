@@ -8,6 +8,7 @@ module cookies
 import db.sqlite as _
 import os
 import rand
+import gallery_dl.fs
 import gallery_dl.value { Value }
 
 // What db.sqlite does not declare. The rows of its own functions are strings, where a NULL is an empty
@@ -161,7 +162,7 @@ fn (db &DatabaseConnection) error() IError {
 fn temporary_directory() !string {
 	path := join(os.temp_dir(), 'gallery-dl-' +
 		rand.string_from_set('abcdefghijklmnopqrstuvwxyz0123456789_', 8))
-	os.mkdir(path, mode: 0o700) or { return os_error(err, path) }
+	fs.mkdir(path, 0o700)!
 	return path
 }
 

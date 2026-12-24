@@ -9,6 +9,7 @@ module downloader
 
 import gallery_dl.config
 import gallery_dl.extractor
+import gallery_dl.fs
 import gallery_dl.hooks
 import gallery_dl.http
 import gallery_dl.logging
@@ -63,7 +64,7 @@ pub fn new_base(scheme string, mut job hooks.Job) !DownloaderBase {
 			}
 		} else {
 			directory := expand_path(partdir)!
-			util.makedirs_exist_ok(directory)!
+			fs.makedirs_exist_ok(directory)!
 			d.partdir = path.PartDirectory{
 				directory: directory
 			}

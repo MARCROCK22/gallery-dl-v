@@ -8,6 +8,7 @@ module postprocessor
 
 import gallery_dl.exception
 import gallery_dl.expr
+import gallery_dl.fs
 import gallery_dl.hooks
 import gallery_dl.interrupt
 import gallery_dl.output
@@ -325,7 +326,7 @@ fn (mut p UgoiraPP) convert_to_animation(mut pathfmt path.PathFormat, tempdir st
 	args << p.args.iter()!
 
 	// ensure target directory exists
-	util.makedirs_exist_ok(pathfmt.realdirectory)!
+	fs.makedirs_exist_ok(pathfmt.realdirectory)!
 
 	// invoke ffmpeg
 	p.run_programs(mut pathfmt, mut args, tempdir) or {
@@ -353,7 +354,7 @@ fn (mut p UgoiraPP) run_programs(mut pathfmt path.PathFormat, mut args []Value, 
 		}
 		args << [v('-passlogfile'), v(tempdir + '/ffmpeg2pass'), v('-pass')]
 		mut first := args.clone()
-		first << [v('1'), v('-y'), v(os.path_devnull)]
+		first << [v('1'), v('-y'), v(fs.devnull)]
 		p.exec(first)!
 		args << [v('2'), v(pathfmt.realpath)]
 		p.exec(args)!
@@ -683,11 +684,11 @@ fn utime_error(errno int) IError {
 fn temporary_directory() !string {
 	for {
 		directory := util.join_path(os.temp_dir(), 'tmp' + rand.string_from_set('abcdefghijklmnopqrstuvwxyz0123456789_', 8))
-		os.mkdir(directory, mode: 0o700) or {
-			if os.exists(directory) {
+		fs.mkdir(directory, 0o700) or {
+			if value.error_name(err) == 'FileExistsError' {
 				continue
 			}
-			return value.os_error(err.code(), directory)
+			return err
 		}
 		return directory
 	}

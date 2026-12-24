@@ -10,6 +10,7 @@ module update
 import os
 import gallery_dl.exception
 import gallery_dl.extractor
+import gallery_dl.fs
 import gallery_dl.job
 import gallery_dl.output
 import gallery_dl.re
@@ -111,14 +112,14 @@ fn (mut j UpdateJob) replace_program(executable string, url string) ! {
 		}
 	}
 
-	util.replace(executable, path_old) or {
+	fs.replace(executable, path_old) or {
 		j.error('Unable to move current executable')
 		return
 	}
 
 	pathfmt.finalize() or {
 		j.error('Unable to overwrite current executable')
-		util.replace(path_old, executable)!
+		fs.replace(path_old, executable)!
 		return
 	}
 
@@ -128,7 +129,7 @@ fn (mut j UpdateJob) replace_program(executable string, url string) ! {
 		p.set_args(['/c', 'ping 127.0.0.1 -n 5 -w 1000 >nul & del /F "${path_old}"'])
 		p.run()
 	} $else {
-		util.unlink(path_old) or { j.warning('Unable to delete old executable') }
+		fs.unlink(path_old) or { j.warning('Unable to delete old executable') }
 		os.chmod(executable, mask) or { j.warning('Unable to restore file permission bits') }
 	}
 

@@ -7,6 +7,7 @@ import crypto.sha256
 import crypto.sha3
 import crypto.sha512
 import os
+import gallery_dl.fs
 import gallery_dl.text
 import gallery_dl.unicodedata
 import gallery_dl.value { Value, new_error, v }
@@ -97,14 +98,6 @@ fn construct_std(name string, args []Value, kw Value) !Value {
 // --------------------------------------------------------------------
 // os
 
-fn os_error(path string) IError {
-	return if os.exists(path) {
-		new_error('PermissionError', '[Errno 13] Permission denied: ${value.str_repr(path)}')
-	} else {
-		new_error('FileNotFoundError', '[Errno 2] No such file or directory: ${value.str_repr(path)}')
-	}
-}
-
 fn path_arg(x Value) !string {
 	return match x.kind {
 		.text, .bytes { x.s }
@@ -150,7 +143,7 @@ fn os_attr(name string) ?Value {
 			return v(if os.path_separator == '/' { '\n' } else { '\r\n' })
 		}
 		'devnull' {
-			return v(os.path_devnull)
+			return v(fs.devnull)
 		}
 		else {}
 	}
@@ -191,33 +184,35 @@ fn os_call(name string, args []Value, kw Value) !Value {
 		'listdir' {
 			a := bind(name, ['path?'], args, kw)!
 			path := if given(a[0]) && !a[0].is_none() { path_arg(a[0])! } else { '.' }
-			return v(os.ls(path) or { return os_error(path) })
+			return v(fs.listdir(path)!)
 		}
 		'fspath' {
 			return v(path_arg(bind(name, ['path'], args, kw)![0])!)
 		}
 		'rename', 'replace' {
 			a := bind(name, ['src', 'dst'], args, kw)!
-			src := path_arg(a[0])!
-			os.rename(src, path_arg(a[1])!) or { return os_error(src) }
+			src, dst := path_arg(a[0])!, path_arg(a[1])!
+			if name == 'rename' {
+				fs.rename(src, dst)!
+			} else {
+				fs.replace(src, dst)!
+			}
 			return none_
 		}
 		'makedirs' {
 			a := bind(name, ['name', 'mode?', 'exist_ok?'], args, kw)!
 			path := path_arg(a[0])!
-			if os.exists(path) {
-				if os.is_dir(path) && given(a[2]) && a[2].truthy() {
-					return none_
-				}
-				return new_error('FileExistsError', '[Errno 17] File exists: ${value.str_repr(path)}')
+			if given(a[2]) && a[2].truthy() {
+				fs.makedirs_exist_ok(path)!
+			} else {
+				fs.makedirs(path)!
 			}
-			os.mkdir_all(path) or { return os_error(path) }
 			return none_
 		}
 		'stat' {
 			a := bind(name, ['path', '*dir_fd?', '*follow_symlinks?'], args, kw)!
 			path := path_arg(a[0])!
-			s := os.stat(path) or { return os_error(path) }
+			s := fs.stat(path)!
 			return value.named_tuple('os.stat_result', ['st_mode', 'st_ino', 'st_dev', 'st_nlink',
 				'st_uid', 'st_gid', 'st_size', 'st_atime', 'st_mtime', 'st_ctime'], [
 				v(i64(s.mode)),
@@ -237,16 +232,13 @@ fn os_call(name string, args []Value, kw Value) !Value {
 			path := path_arg(a[0])!
 			match name {
 				'mkdir' {
-					if os.exists(path) {
-						return new_error('FileExistsError', '[Errno 17] File exists: ${value.str_repr(path)}')
-					}
-					os.mkdir(path) or { return os_error(path) }
+					fs.mkdir(path, 0o777)!
 				}
 				'rmdir' {
-					os.rmdir(path) or { return os_error(path) }
+					fs.rmdir(path)!
 				}
 				else {
-					os.rm(path) or { return os_error(path) }
+					fs.unlink(path)!
 				}
 			}
 
@@ -525,7 +517,7 @@ fn path_call(name string, args []Value, kw Value) !Value {
 			v(expand_vars(path))
 		}
 		else {
-			s := os.stat(path) or { return os_error(path) }
+			s := fs.stat(path)!
 			match name {
 				'getsize' { v(i64(s.size)) }
 				'getatime' { v(f64(s.atime)) }

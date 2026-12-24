@@ -3,6 +3,7 @@ module output
 import os
 import gallery_dl.config
 import gallery_dl.expr
+import gallery_dl.fs
 import gallery_dl.formatter
 import gallery_dl.logging
 import gallery_dl.util
@@ -97,7 +98,7 @@ fn (mut h FileHandler) open() ! {
 		if !util.is_file_not_found(err) {
 			return err
 		}
-		util.makedirs(util.dirname(h.path))!
+		fs.makedirs(util.dirname(h.path))!
 		util.open_file(h.path, h.mode)!
 	}
 	h.opened = true

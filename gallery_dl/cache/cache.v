@@ -14,6 +14,7 @@ import db.sqlite
 import os
 import time
 import gallery_dl.config
+import gallery_dl.fs
 import gallery_dl.logging
 import gallery_dl.util
 import gallery_dl.value { Value }
@@ -134,10 +135,7 @@ fn (mut s State) file() !string {
 		os.getenv_opt('XDG_CACHE_HOME') or { '~/.cache' }
 	}
 	cachedir := util.expand_path(os.join_path(parent, 'gallery-dl'))
-	os.mkdir_all(cachedir) or {
-		// without a code, it is a file
-		return value.os_error(if err.code() == 0 { 17 } else { err.code() }, cachedir)
-	}
+	fs.makedirs_exist_ok(cachedir)!
 	s.path = os.join_path(cachedir, 'cache.sqlite3')
 	return s.path
 }

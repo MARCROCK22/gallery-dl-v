@@ -6,6 +6,7 @@ import gallery_dl.dt
 import time
 import gallery_dl.cookies
 import gallery_dl.exception
+import gallery_dl.fs
 import gallery_dl.http
 import gallery_dl.util
 import gallery_dl.value { Value, v }
@@ -102,7 +103,7 @@ fn replace_file(path_tmp string, path string, content string) ! {
 		return err
 	}
 	fp.close()
-	util.replace(path_tmp, path)!
+	fs.replace(path_tmp, path)!
 }
 
 // cookies_update updates the session's cookiejar with name-value pairs from a dict, or with the cookies

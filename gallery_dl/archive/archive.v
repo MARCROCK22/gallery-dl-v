@@ -8,6 +8,7 @@
 module archive
 
 import db.sqlite
+import gallery_dl.fs
 import gallery_dl.formatter
 import gallery_dl.logging
 import gallery_dl.path
@@ -149,7 +150,7 @@ mut:
 
 fn connect_sqlite(file string, table string, pragma Value) !&SqliteStore {
 	db := sqlite.connect(file) or {
-		util.makedirs(util.dirname(file))!
+		fs.makedirs(util.dirname(file))!
 		sqlite.connect(file) or { return sqlite_error(err) }
 	}
 	db.busy_timeout(60_000)

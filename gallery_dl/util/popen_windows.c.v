@@ -1,6 +1,7 @@
 module util
 
 import os
+import gallery_dl.fs
 import gallery_dl.value
 
 struct ProcessInformation {
@@ -86,13 +87,7 @@ fn start_program(a PopenArgs) !&Popen {
 		C.CloseHandle(null_handle)
 	}
 	if !ok {
-		// Python gives the errno that belongs to the code its class
-		name := match code {
-			2, 3 { 'FileNotFoundError' }
-			5 { 'PermissionError' }
-			else { 'OSError' }
-		}
-		return value.new_error(name, '[WinError ${code}] ${os.get_error_msg(int(code)).trim_space()}')
+		return fs.system_error(int(code))
 	}
 	C.CloseHandle(process.h_thread)
 	return &Popen{

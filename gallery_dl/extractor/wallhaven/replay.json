@@ -1,0 +1,93 @@
+{
+ "files": [],
+ "responses": [
+  {"url": "https://wallhaven.cc/api/v1/w/01w334", "json": {"data": {"id": "01w334", "url": "https://wallhaven.cc/w/01w334", "short_url": "https://whvn.cc/01w334", "category": "anime", "purity": "sfw", "dimension_x": 1920, "dimension_y": 1200, "resolution": "1920x1200", "ratio": "1.6", "file_size": 278799, "file_type": "image/jpeg", "created_at": "2014-08-31 06:17:19", "colors": ["#000000"], "path": "https://w.wallhaven.cc/full/01/wallhaven-01w334.jpg", "tags": [{"id": 1, "name": "some tag", "alias": ""}, {"id": 2, "name": "other"}], "uploader": {"username": "user", "group": "User"}}}}
+ ],
+ "cases": [
+  {"url": "https://wallhaven.cc/search?q=some+tag&page=2",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/search?q=some+tag&page=2", "json": {"data": [{"id": "aa1111", "url": "https://wallhaven.cc/w/aa1111", "short_url": "https://whvn.cc/aa1111", "category": "anime", "purity": "sfw", "dimension_x": 1920, "dimension_y": 1200, "resolution": "1920x1200", "ratio": "1.6", "file_size": 278799, "file_type": "image/jpeg", "created_at": "2014-08-31 06:17:19", "colors": ["#000000"], "path": "https://w.wallhaven.cc/full/aa/wallhaven-aa1111.jpg"}, {"id": "aa2222", "url": "https://wallhaven.cc/w/aa2222", "short_url": "https://whvn.cc/aa2222", "category": "anime", "purity": "sfw", "dimension_x": 1920, "dimension_y": 1200, "resolution": "1920x1200", "ratio": "1.6", "file_size": 278799, "file_type": "image/jpeg", "created_at": "2014-08-31 06:17:19", "colors": ["#000000"], "path": "https://w.wallhaven.cc/full/aa/wallhaven-aa2222.jpg"}], "meta": {"current_page": 2, "last_page": 3, "per_page": "24", "total": 30, "query": "some tag", "seed": null}}},
+    {"url": "https://wallhaven.cc/api/v1/search?q=some+tag&page=3", "json": {"data": [{"id": "aa3333", "url": "https://wallhaven.cc/w/aa3333", "short_url": "https://whvn.cc/aa3333", "category": "anime", "purity": "sfw", "dimension_x": 1920, "dimension_y": 1200, "resolution": "1920x1200", "ratio": "1.6", "file_size": 278799, "file_type": "image/jpeg", "created_at": "2014-08-31 06:17:19", "colors": ["#000000"], "path": "https://w.wallhaven.cc/full/aa/wallhaven-aa3333.jpg"}], "meta": {"current_page": 3, "last_page": 3, "per_page": "24", "total": 30, "query": "other"}}}
+   ]},
+  {"url": "https://wallhaven.cc/search?q=id%3A87", "options": {"api-key": "KEY", "metadata": true},
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/search?q=id%3A87", "json": {"data": [{"id": "01w334"}], "meta": {"current_page": 1, "last_page": 1, "per_page": "24", "total": 30, "query": {"id": 87, "tag": "Some One"}}}}
+   ]},
+  {"url": "https://wallhaven.cc/search", "options": {"api-key": ""},
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/search", "json": {"data": [{"id": "aa1111", "url": "https://wallhaven.cc/w/aa1111", "short_url": "https://whvn.cc/aa1111", "category": "anime", "purity": "sfw", "dimension_x": 1920, "dimension_y": 1200, "resolution": "1920x1200", "ratio": "1.6", "file_size": 278799, "file_type": "image/jpeg", "created_at": "2014-08-31 06:17:19", "colors": ["#000000"], "path": "https://w.wallhaven.cc/full/aa/wallhaven-aa1111.jpg"}], "meta": {"current_page": 1, "last_page": 1, "per_page": "24", "total": 30}}}
+   ]},
+  {"url": "https://wallhaven.cc/search/?q=x",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/search?q=x", "json": {"data": [{"id": "aa1111", "url": "https://wallhaven.cc/w/aa1111", "short_url": "https://whvn.cc/aa1111", "category": "anime", "purity": "sfw", "dimension_x": 1920, "dimension_y": 1200, "resolution": "1920x1200", "ratio": "1.6", "file_size": 278799, "file_type": "image/jpeg", "created_at": "2014-08-31 06:17:19", "colors": ["#000000"], "path": "https://w.wallhaven.cc/full/aa/wallhaven-aa1111.jpg", "tags": []}]}}
+   ]},
+  {"url": "https://wallhaven.cc/search?q=x",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/search?q=x", "json": {"meta": {"current_page": 1, "last_page": 1, "per_page": "24", "total": 30, "query": {}}}}
+   ]},
+  {"url": "https://wallhaven.cc/search?q=x",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/search?q=x", "json": {"data": [], "meta": {"query": null}}}
+   ]},
+  {"url": "https://wallhaven.cc/search?q=x",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/search?q=x", "status": 429, "reason": "Too Many Requests", "text": ""},
+    {"url": "https://wallhaven.cc/api/v1/search?q=x", "json": {"data": [{"id": "aa1111", "url": "https://wallhaven.cc/w/aa1111", "short_url": "https://whvn.cc/aa1111", "category": "anime", "purity": "sfw", "dimension_x": 1920, "dimension_y": 1200, "resolution": "1920x1200", "ratio": "1.6", "file_size": 278799, "file_type": "image/jpeg", "created_at": "2014-08-31 06:17:19", "colors": ["#000000"], "path": "https://w.wallhaven.cc/full/aa/wallhaven-aa1111.jpg"}], "meta": []}}
+   ]},
+  {"url": "https://wallhaven.cc/search?q=x",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/search?q=x", "status": 401, "reason": "Unauthorized", "json": {"error": "Unauthorized"}}
+   ]},
+  {"url": "https://wallhaven.cc/search?q=x", "options": {"retries": 0},
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/search?q=x", "status": 500, "reason": "Internal Server Error", "text": ""}
+   ]},
+  {"url": "https://wallhaven.cc/search?q=x",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/search?q=x", "text": "<html>"}
+   ]},
+  {"url": "https://wallhaven.cc/user/Some_One/favorites/74",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/collections/Some_One/74", "json": {"data": [{"id": "aa1111", "url": "https://wallhaven.cc/w/aa1111", "short_url": "https://whvn.cc/aa1111", "category": "anime", "purity": "sfw", "dimension_x": 1920, "dimension_y": 1200, "resolution": "1920x1200", "ratio": "1.6", "file_size": 278799, "file_type": "image/jpeg", "created_at": "2014-08-31 06:17:19", "colors": ["#000000"], "path": "https://w.wallhaven.cc/full/aa/wallhaven-aa1111.jpg"}], "meta": {"current_page": 1, "last_page": 2, "per_page": "24", "total": 30}}},
+    {"url": "https://wallhaven.cc/api/v1/collections/Some_One/74?page=2", "json": {"data": [{"id": "aa2222", "url": "https://wallhaven.cc/w/aa2222", "short_url": "https://whvn.cc/aa2222", "category": "anime", "purity": "sfw", "dimension_x": 1920, "dimension_y": 1200, "resolution": "1920x1200", "ratio": "1.6", "file_size": 278799, "file_type": "image/jpeg", "created_at": "2014-08-31 06:17:19", "colors": ["#000000"], "path": "https://w.wallhaven.cc/full/aa/wallhaven-aa2222.jpg"}], "meta": {"current_page": 2, "last_page": 2, "per_page": "24", "total": 30}}}
+   ]},
+  {"url": "https://wallhaven.cc/user/Some_One/"},
+  {"url": "https://wallhaven.cc/user/Some_One", "options": {"include": "all"}},
+  {"url": "https://wallhaven.cc/user/Some_One", "options": {"include": ["collections", "x"]}},
+  {"url": "https://wallhaven.cc/user/Some_One/favorites", "options": {"metadata": true},
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/collections/Some_One", "json": {"data": [{"id": 74, "label": "Default", "views": 5, "public": 1, "count": 3}, {"id": 75, "label": "x"}]}}
+   ]},
+  {"url": "https://wallhaven.cc/user/Some_One/favorites/",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/collections/Some_One", "json": {"data": [{"label": "x"}]}}
+   ]},
+  {"url": "https://wallhaven.cc/user/Some_One/uploads",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/search?q=%40Some_One", "json": {"data": [{"id": "aa1111", "url": "https://wallhaven.cc/w/aa1111", "short_url": "https://whvn.cc/aa1111", "category": "anime", "purity": "sfw", "dimension_x": 1920, "dimension_y": 1200, "resolution": "1920x1200", "ratio": "1.6", "file_size": 278799, "file_type": "image/jpeg", "created_at": "2014-08-31 06:17:19", "colors": ["#000000"], "path": "https://w.wallhaven.cc/full/aa/wallhaven-aa1111.jpg"}], "meta": {"current_page": 1, "last_page": 1, "per_page": "24", "total": 30, "query": "@Some_One"}}}
+   ]},
+  {"url": "https://wallhaven.cc/w/01w334"},
+  {"url": "https://whvn.cc/01w334"},
+  {"url": "https://w.wallhaven.cc/full/01/wallhaven-01w334.jpg"},
+  {"url": "https://wallhaven.cc/w/bb1111",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/w/bb1111", "status": 404, "reason": "Not Found", "json": {"error": "Nothing here"}}
+   ]},
+  {"url": "https://wallhaven.cc/w/bb1111",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/w/bb1111", "json": {"error": "x"}}
+   ]},
+  {"url": "https://wallhaven.cc/w/bb1111",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/w/bb1111", "json": {"data": {"id": "bb1111", "url": "https://wallhaven.cc/w/bb1111", "short_url": "https://whvn.cc/bb1111", "category": "anime", "purity": "sfw", "dimension_x": 1920, "dimension_y": 1200, "resolution": "1920x1200", "ratio": "1.6", "file_size": 278799, "file_type": "image/jpeg", "created_at": "2014-08-31 06:17:19", "colors": ["#000000"]}}}
+   ]},
+  {"url": "https://wallhaven.cc/w/bb1111",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/w/bb1111", "json": {"data": {"id": "bb1111", "url": "https://wallhaven.cc/w/bb1111", "short_url": "https://whvn.cc/bb1111", "purity": "sfw", "dimension_x": 1920, "dimension_y": 1200, "resolution": "1920x1200", "ratio": "1.6", "file_size": 278799, "file_type": "image/jpeg", "created_at": "2014-08-31 06:17:19", "colors": ["#000000"], "path": "https://w.wallhaven.cc/full/bb/wallhaven-bb1111.jpg"}}}
+   ]},
+  {"url": "https://wallhaven.cc/w/bb1111",
+   "responses": [
+    {"url": "https://wallhaven.cc/api/v1/w/bb1111", "json": {"data": {"id": "bb1111", "url": "https://wallhaven.cc/w/bb1111", "short_url": "https://whvn.cc/bb1111", "category": "anime", "purity": "sfw", "dimension_x": 1920, "dimension_y": 1200, "resolution": "1920x1200", "ratio": "1.6", "file_size": 278799, "file_type": "image/jpeg", "created_at": null, "colors": ["#000000"], "path": "https://w.wallhaven.cc/full/bb/wallhaven-bb1111.jpg", "tags": [{"id": 1}]}}}
+   ]}
+ ]
+}

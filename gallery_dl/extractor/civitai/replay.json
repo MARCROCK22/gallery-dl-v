@@ -1,0 +1,245 @@
+{
+ "cases": [
+  {"url": "https://civitai.com/models/10/some-model",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/model.getById?input=%7B%22json%22%3A%7B%22id%22%3A10%7D%7D", "json": {"result": {"data": {"json": {"id": 10, "name": "Some model", "user": {"id": 1, "username": "some"}, "modelVersions": [{"id": 100, "name": "v100", "createdAt": "2024-08-30T15:28:47.661Z", "files": [{"id": 1, "name": "some.model.safetensors", "downloadUrl": "https://civitai.com/api/download/models/100?type=Model"}, {"id": 2, "name": "noext", "downloadUrl": null}], "images": [{"url": "https://image.civitai.com/xG1/uuid-1/width=450/111.jpeg", "type": "image", "createdAt": "2024-08-31T01:11:47.021Z"}, {"url": "https://image.civitai.com/xG1/uuid-2/width=450/clip", "type": "video", "createdAt": "2024-08-31T01:11:47.021Z", "id": 222}, {"url": "https://image.civitai.com/xG1/uuid-3/width=450/a%20b", "date": "some date"}]}, {"id": 101, "name": "v101", "createdAt": "2024-08-30T15:28:47.661Z", "files": []}]}}}}},
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22modelVersionId%22%3A101%2C%22prioritizedUserIds%22%3A%5B1%5D%2C%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Newest%22%2C%22limit%22%3A20%2C%22pending%22%3Atrue%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 5, "url": "0a1b", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}, "name": "some.jpeg"}], "nextCursor": "x|1"}}}}},
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22modelVersionId%22%3A101%2C%22prioritizedUserIds%22%3A%5B1%5D%2C%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Newest%22%2C%22limit%22%3A20%2C%22pending%22%3Atrue%2C%22cursor%22%3A%22x%7C1%22%7D%7D", "json": {"result": {"data": {"json": {"items": [{"url": "2c3d", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}, "name": "1234.jpeg"}], "nextCursor": null}}}}}
+   ]},
+  {"url": "https://civitai.com/models/10?modelVersionId=100", "options": {"files": "models,image,gallery", "api-key": "secret"},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/model.getById?input=%7B%22json%22%3A%7B%22id%22%3A10%7D%7D", "json": {"result": {"data": {"json": {"id": 10, "name": "Some model", "modelVersions": [{"id": 100, "name": "v100", "createdAt": "2024-08-30T15:28:47.661Z", "files": [{"id": 1, "name": "some.model.safetensors", "downloadUrl": "https://civitai.com/api/download/models/100?type=Model"}, {"id": 2, "name": "noext", "downloadUrl": null}], "images": [{"url": "https://image.civitai.com/xG1/uuid-1/width=450/111.jpeg", "type": "image", "createdAt": "2024-08-31T01:11:47.021Z"}, {"url": "https://image.civitai.com/xG1/uuid-2/width=450/clip", "type": "video", "createdAt": "2024-08-31T01:11:47.021Z", "id": 222}, {"url": "https://image.civitai.com/xG1/uuid-3/width=450/a%20b", "date": "some date"}]}, {"id": 101, "name": "v101", "createdAt": "2024-08-30T15:28:47.661Z", "files": []}], "creator": {"username": "creator"}}}}}},
+    {"url": "https://civitai.com/api/trpc/image.getImagesAsPostsInfinite?input=%7B%22json%22%3A%7B%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Newest%22%2C%22modelVersionId%22%3A100%2C%22modelId%22%3A10%2C%22hidden%22%3Afalse%2C%22limit%22%3A50%2C%22browsingLevel%22%3A31%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 1, "images": [{"id": 7, "url": "0a1b-7", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}}]}, {"id": 2, "images": []}], "nextCursor": 5}}}}},
+    {"url": "https://civitai.com/api/trpc/image.getImagesAsPostsInfinite?input=%7B%22json%22%3A%7B%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Newest%22%2C%22modelVersionId%22%3A100%2C%22modelId%22%3A10%2C%22hidden%22%3Afalse%2C%22limit%22%3A50%2C%22browsingLevel%22%3A31%2C%22cursor%22%3A5%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 3, "images": [{"id": 8, "url": "0a1b-8", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "video", "user": {"id": 1, "username": "some"}}]}]}}}}}
+   ]},
+  {"url": "https://civitai.com/models/10/?modelVersionId=102", "options": {"files": ["images", "other"]},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/model.getById?input=%7B%22json%22%3A%7B%22id%22%3A10%7D%7D", "json": {"result": {"data": {"json": {"id": 10, "name": "Some model", "user": {"id": 1, "username": "some"}, "modelVersions": [{"id": 100, "name": "v100", "createdAt": "2024-08-30T15:28:47.661Z", "files": [{"id": 1, "name": "some.model.safetensors", "downloadUrl": "https://civitai.com/api/download/models/100?type=Model"}, {"id": 2, "name": "noext", "downloadUrl": null}], "images": [{"url": "https://image.civitai.com/xG1/uuid-1/width=450/111.jpeg", "type": "image", "createdAt": "2024-08-31T01:11:47.021Z"}, {"url": "https://image.civitai.com/xG1/uuid-2/width=450/clip", "type": "video", "createdAt": "2024-08-31T01:11:47.021Z", "id": 222}, {"url": "https://image.civitai.com/xG1/uuid-3/width=450/a%20b", "date": "some date"}]}, {"id": 101, "name": "v101", "createdAt": "2024-08-30T15:28:47.661Z", "files": []}]}}}}},
+    {"url": "https://civitai.com/api/trpc/modelVersion.getById?input=%7B%22json%22%3A%7B%22id%22%3A102%7D%7D", "json": {"result": {"data": {"json": {"id": 102, "name": "v102", "createdAt": "2024-08-30T15:28:47.661Z", "images": [{"url": "https://image.civitai.com/xG1/uuid-1/width=450/111.jpeg", "type": "image", "createdAt": "2024-08-31T01:11:47.021Z"}], "model": {"id": 10}}}}}}
+   ]},
+  {"url": "https://civitai.com/models/10?modelVersionId=101", "options": {"files": ["galleries", "model"], "sort": "asc", "period": "Week"}, "limit": 1,
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/model.getById?input=%7B%22json%22%3A%7B%22id%22%3A10%7D%7D", "json": {"result": {"data": {"json": {"id": 10, "name": "Some model", "user": {"id": 1, "username": "some"}, "modelVersions": [{"id": 100, "name": "v100", "createdAt": "2024-08-30T15:28:47.661Z", "files": [{"id": 1, "name": "some.model.safetensors", "downloadUrl": "https://civitai.com/api/download/models/100?type=Model"}, {"id": 2, "name": "noext", "downloadUrl": null}], "images": [{"url": "https://image.civitai.com/xG1/uuid-1/width=450/111.jpeg", "type": "image", "createdAt": "2024-08-31T01:11:47.021Z"}, {"url": "https://image.civitai.com/xG1/uuid-2/width=450/clip", "type": "video", "createdAt": "2024-08-31T01:11:47.021Z", "id": 222}, {"url": "https://image.civitai.com/xG1/uuid-3/width=450/a%20b", "date": "some date"}]}, {"id": 101, "name": "v101", "createdAt": "2024-08-30T15:28:47.661Z", "files": []}]}}}}}
+   ]},
+  {"url": "https://civitai.com/models/10",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/model.getById?input=%7B%22json%22%3A%7B%22id%22%3A10%7D%7D", "json": {"result": {"data": {"json": {"id": 10, "name": "Some model", "user": {"id": 1, "username": "some"}, "modelVersions": [{"id": 100, "name": "v100", "createdAt": "2024-08-30T15:28:47.661Z", "images": [{"url": "a/b"}]}]}}}}}
+   ]},
+  {"url": "https://civitai.com/models/10", "options": {"api": "rest", "files": "model,gallery,image", "api-key": "secret"},
+   "responses": [
+    {"url": "https://civitai.com/api/v1/models/10", "json": {"id": 10, "name": "Some model", "modelVersions": [{"id": 100, "name": "v100", "createdAt": "2024-08-30T15:28:47.661Z", "files": [{"id": 1, "name": "some.model.safetensors", "downloadUrl": "https://civitai.com/api/download/models/100?type=Model"}, {"id": 2, "name": "noext", "downloadUrl": null}], "images": [{"url": "https://image.civitai.com/xG1/uuid-1/width=450/111.jpeg", "type": "image", "createdAt": "2024-08-31T01:11:47.021Z"}, {"url": "https://image.civitai.com/xG1/uuid-2/width=450/clip", "type": "video", "createdAt": "2024-08-31T01:11:47.021Z", "id": 222}, {"url": "https://image.civitai.com/xG1/uuid-3/width=450/a%20b", "date": "some date"}]}, {"id": 101, "name": "v101", "createdAt": "2024-08-30T15:28:47.661Z", "files": []}], "creator": {"id": 2, "username": "creator", "image": null}}},
+    {"url": "https://civitai.com/api/v1/images?modelId=10&modelVersionId=100&nsfw=X", "json": {"items": [{"id": 7, "url": "0a1b-7", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "username": "other"}], "metadata": {"nextPage": "https://civitai.com/api/v1/images?cursor=2"}}},
+    {"url": "https://civitai.com/api/v1/images?cursor=2", "json": {"items": [{"id": 8, "url": "0a1b-8", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}}], "metadata": {}}},
+    {"url": "https://civitai.com/api/v1/images?modelId=10&modelVersionId=101&nsfw=X", "json": {"items": []}}
+   ]},
+  {"url": "https://civitai.com/models/10?modelVersionId=100", "options": {"api": "rest", "metadata": "generation,tags"},
+   "responses": [
+    {"url": "https://civitai.com/api/v1/models/10", "json": {"id": 10, "name": "Some model", "user": {"id": 1, "username": "some"}, "modelVersions": []}},
+    {"url": "https://civitai.com/api/v1/model-versions/100", "json": {"id": 100, "name": "v100", "createdAt": "2024-08-30T15:28:47.661Z", "images": [{"url": "https://image.civitai.com/xG1/uuid-1/width=450/111.jpeg", "type": "image", "createdAt": "2024-08-31T01:11:47.021Z"}]}}
+   ]},
+  {"url": "https://civitai.com/images/26",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.get?input=%7B%22json%22%3A%7B%22id%22%3A26%7D%7D", "json": {"result": {"data": {"json": {"id": 26, "url": "69bf3279", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}, "name": "some 0-1.png"}}}}}
+   ]},
+  {"url": "https://civitai.com/images/26", "options": {"quality": "w", "metadata": true},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.get?input=%7B%22json%22%3A%7B%22id%22%3A26%7D%7D", "json": {"result": {"data": {"json": {"id": 26, "url": "0a1b-26", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}, "modelVersionId": 100, "mimeType": "image/jpeg"}}}}},
+    {"url": "https://civitai.com/api/trpc/image.getGenerationData?input=%7B%22json%22%3A%7B%22id%22%3A26%7D%7D", "json": {"result": {"data": {"json": {"meta": {"prompt": "some words", "steps": 20}}}}}},
+    {"url": "https://civitai.com/api/trpc/tag.getVotableTags?input=%7B%22json%22%3A%7B%22id%22%3A26%2C%22type%22%3A%22image%22%7D%7D", "json": {"result": {"data": {"json": [{"id": 1, "name": "one"}]}}}},
+    {"url": "https://civitai.com/api/trpc/modelVersion.getById?input=%7B%22json%22%3A%7B%22id%22%3A100%7D%7D", "json": {"result": {"data": {"json": {"id": 100, "name": "v100", "createdAt": "2024-08-30T15:28:47.661Z", "model": {"id": 10, "name": "Some model"}}}}}},
+    {"url": "https://civitai.com/api/trpc/post.get?input=%7B%22json%22%3A%7B%22id%22%3A60%7D%7D", "json": {"result": {"data": {"json": {"id": 60, "title": "Some title", "publishedAt": "2024-09-22T12:54:15.000Z", "user": {"id": 1, "username": "some"}}}}}}
+   ]},
+  {"url": "https://civitai.com/images/27", "options": {"quality": ["width=1280", "quality=90"], "quality-videos": ["+", "transcode=true"], "metadata": "version,post"},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.get?input=%7B%22json%22%3A%7B%22id%22%3A27%7D%7D", "json": {"result": {"data": {"json": {"id": 27, "url": "0a1b-27", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "video", "user": {"id": 1, "username": "some"}, "mimeType": "video/mp4"}}}}},
+    {"url": "https://civitai.com/api/trpc/post.get?input=%7B%22json%22%3A%7B%22id%22%3A60%7D%7D", "json": {"result": {"data": {"json": {"id": 60, "title": "Some title", "publishedAt": "2024-09-22T12:54:15.000Z", "modelVersionId": null}}}}}
+   ]},
+  {"url": "https://civitai.com/images/27", "options": {"quality": "original=true", "quality-videos": "", "metadata": ["version"]},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.get?input=%7B%22json%22%3A%7B%22id%22%3A27%7D%7D", "json": {"result": {"data": {"json": {"id": 27, "url": "0a1b-27", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "video", "user": {"id": 1, "username": "some"}, "modelVersionIds": [], "modelVersionIdsManual": [103, 104]}}}}},
+    {"url": "https://civitai.com/api/trpc/modelVersion.getById?input=%7B%22json%22%3A%7B%22id%22%3A103%7D%7D", "json": {"result": {"data": {"json": {"id": 103, "name": "v103", "createdAt": "2024-08-30T15:28:47.661Z"}}}}}
+   ]},
+  {"url": "https://civitai.com/images/27", "options": {"quality-videos": "+transcode=true,quality=100", "metadata": "version,post,tags"},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.get?input=%7B%22json%22%3A%7B%22id%22%3A27%7D%7D", "json": {"result": {"data": {"json": {"id": 27, "url": "0a1b-27", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "video", "user": {"id": 1, "username": "some"}, "modelVersionIds": [105]}}}}},
+    {"url": "https://civitai.com/api/trpc/modelVersion.getById?input=%7B%22json%22%3A%7B%22id%22%3A105%7D%7D", "json": {"result": {"data": {"json": null}}}, "status": 404, "reason": "Not Found"},
+    {"url": "https://civitai.com/api/trpc/post.get?input=%7B%22json%22%3A%7B%22id%22%3A60%7D%7D", "json": {"result": {"data": {"json": null}}}, "status": 404, "reason": "Not Found"},
+    {"url": "https://civitai.com/api/trpc/tag.getVotableTags?input=%7B%22json%22%3A%7B%22id%22%3A27%2C%22type%22%3A%22image%22%7D%7D", "json": {"result": {"data": {"json": null}}}, "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://civitai.com/images/27", "options": {"quality-videos": "width=450", "metadata": "generation"},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.get?input=%7B%22json%22%3A%7B%22id%22%3A27%7D%7D", "json": {"result": {"data": {"json": {"url": "0a1b-27", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "video", "user": {"id": 1, "username": "some"}}}}}}
+   ]},
+  {"url": "https://civitai.com/images/27", "options": {"quality-videos": false},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.get?input=%7B%22json%22%3A%7B%22id%22%3A27%7D%7D", "json": {"result": {"data": {"json": {"id": 27, "url": "0a1b-27", "createdAt": "x", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}, "name": "noext"}}}}}
+   ]},
+  {"url": "https://civitai.com/images/27", "options": {"quality-videos": false},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.get?input=%7B%22json%22%3A%7B%22id%22%3A27%7D%7D", "json": {"result": {"data": {"json": {"id": 27, "url": "0a1b-27", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "video", "user": {"id": 1, "username": "some"}, "name": "noext"}}}}}
+   ]},
+  {"url": "https://civitai.com/images/28", "options": {"api": "rest", "nsfw": false, "metadata": true},
+   "responses": [
+    {"url": "https://civitai.com/api/v1/images?imageId=28&nsfw=Safe", "json": {"items": [{"id": 28, "url": "https://image.civitai.com/xG1/uuid/original=true/28.jpeg", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}}]}}
+   ]},
+  {"url": "https://civitai.com/images/28", "options": {"api": "rest", "nsfw": "Mature"},
+   "responses": [
+    {"url": "https://civitai.com/api/v1/images?imageId=28&nsfw=Mature", "json": {"items": [{"id": 28, "url": "0a1b-28", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "username": "some"}]}}
+   ]},
+  {"url": "https://civitai.com/collections/110", "options": {"nsfw": 3, "period": "Month", "sort": "Most Reactions"},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/collection.getById?input=%7B%22json%22%3A%7B%22id%22%3A110%7D%7D", "json": {"result": {"data": {"json": {"collection": {"id": 110, "name": "Trees", "user": {"id": 3, "username": "collector"}}}}}}},
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22collectionId%22%3A110%2C%22period%22%3A%22Month%22%2C%22sort%22%3A%22Most+Reactions%22%2C%22browsingLevel%22%3A3%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 1, "url": "0a1b-1", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}, "name": "one.png"}], "nextCursor": "2"}}}}},
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22collectionId%22%3A110%2C%22period%22%3A%22Month%22%2C%22sort%22%3A%22Most+Reactions%22%2C%22browsingLevel%22%3A3%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22cursor%22%3A%222%22%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 2, "url": "0a1b-2", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}}]}}}}}
+   ]},
+  {"url": "https://civitai.com/collections/111", "options": {"nsfw": false, "sort": "reverse"},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/collection.getById?input=%7B%22json%22%3A%7B%22id%22%3A111%7D%7D", "json": {"result": {"data": {"json": {"collection": {"id": 111, "name": "Empty"}}}}}},
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22collectionId%22%3A111%2C%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Newest%22%2C%22browsingLevel%22%3A1%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": []}}}}}
+   ]},
+  {"url": "https://civitai.com/collections/110", "options": {"api": "rest"}},
+  {"url": "https://civitai.com/posts/60", "options": {"metadata": true},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/post.get?input=%7B%22json%22%3A%7B%22id%22%3A60%7D%7D", "json": {"result": {"data": {"json": {"id": 60, "title": "Some title", "publishedAt": "2024-09-22T12:54:15.000Z", "user": {"id": 1, "username": "some"}, "modelVersionId": 100}}}}},
+    {"url": "https://civitai.com/api/trpc/modelVersion.getById?input=%7B%22json%22%3A%7B%22id%22%3A100%7D%7D", "json": {"result": {"data": {"json": {"id": 100, "name": "v100", "createdAt": "2024-08-30T15:28:47.661Z", "model": {"id": 10}}}}}},
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22useIndex%22%3Atrue%2C%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Newest%22%2C%22withMeta%22%3Afalse%2C%22fromPlatform%22%3Afalse%2C%22browsingLevel%22%3A31%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22postId%22%3A60%2C%22pending%22%3Atrue%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 1, "url": "0a1b-1", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}, "name": "one.png"}, {"id": 2, "url": "0a1b-2", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "video", "user": {"id": 1, "username": "some"}}], "nextCursor": 0}}}}},
+    {"url": "https://civitai.com/api/trpc/image.getGenerationData?input=%7B%22json%22%3A%7B%22id%22%3A1%7D%7D", "json": {"result": {"data": {"json": {"meta": null}}}}},
+    {"url": "https://civitai.com/api/trpc/image.getGenerationData?input=%7B%22json%22%3A%7B%22id%22%3A2%7D%7D", "json": {"result": {"data": {"json": null}}}},
+    {"url": "https://civitai.com/api/trpc/tag.getVotableTags?input=%7B%22json%22%3A%7B%22id%22%3A1%2C%22type%22%3A%22image%22%7D%7D", "json": {"result": {"data": {"json": []}}}},
+    {"url": "https://civitai.com/api/trpc/tag.getVotableTags?input=%7B%22json%22%3A%7B%22id%22%3A2%2C%22type%22%3A%22image%22%7D%7D", "json": {"result": {"data": {"json": [{"id": 2}]}}}}
+   ]},
+  {"url": "https://civitai.com/posts/60", "options": {"metadata": "version"},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/post.get?input=%7B%22json%22%3A%7B%22id%22%3A60%7D%7D", "json": {"result": {"data": {"json": {"id": 60, "title": "Some title", "publishedAt": "2024-09-22T12:54:15.000Z", "user": {"id": 1, "username": "some"}}}}}},
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22useIndex%22%3Atrue%2C%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Newest%22%2C%22withMeta%22%3Afalse%2C%22fromPlatform%22%3Afalse%2C%22browsingLevel%22%3A31%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22postId%22%3A60%2C%22pending%22%3Atrue%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": []}}}}}
+   ]},
+  {"url": "https://civitai.com/posts/60",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/post.get?input=%7B%22json%22%3A%7B%22id%22%3A60%7D%7D", "json": {"result": {"data": {"json": {"id": 60, "title": "Some title", "publishedAt": "2024-09-22T12:54:15.000Z"}}}}}
+   ]},
+  {"url": "https://civitai.com/posts/60", "options": {"api": "rest"}},
+  {"url": "https://civitai.com/posts?tags=5&view=feed",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/post.getInfinite?input=%7B%22json%22%3A%7B%22browsingLevel%22%3A31%2C%22period%22%3A%22AllTime%22%2C%22periodMode%22%3A%22published%22%2C%22sort%22%3A%22Newest%22%2C%22followed%22%3Afalse%2C%22draftOnly%22%3Afalse%2C%22pending%22%3Atrue%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22tags%22%3A%5B5%5D%2C%22view%22%3A%22feed%22%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 61, "images": [{"id": 1, "url": "0a1b-1", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}}]}, {"id": 62, "images": []}], "nextCursor": "2024"}}}}},
+    {"url": "https://civitai.com/api/trpc/post.getInfinite?input=%7B%22json%22%3A%7B%22browsingLevel%22%3A31%2C%22period%22%3A%22AllTime%22%2C%22periodMode%22%3A%22published%22%2C%22sort%22%3A%22Newest%22%2C%22followed%22%3Afalse%2C%22draftOnly%22%3Afalse%2C%22pending%22%3Atrue%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22tags%22%3A%5B5%5D%2C%22view%22%3A%22feed%22%2C%22cursor%22%3A%222024%22%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 63}]}}}}},
+    {"url": "https://civitai.com/api/trpc/post.get?input=%7B%22json%22%3A%7B%22id%22%3A61%7D%7D", "json": {"result": {"data": {"json": {"id": 61, "title": "Some title", "publishedAt": "2024-09-22T12:54:15.000Z", "user": {"id": 1, "username": "some"}}}}}},
+    {"url": "https://civitai.com/api/trpc/post.get?input=%7B%22json%22%3A%7B%22id%22%3A62%7D%7D", "json": {"result": {"data": {"json": {"id": 62, "title": "Some title", "publishedAt": "2024-09-22T12:54:15.000Z", "user": {"id": 1, "username": "some"}}}}}},
+    {"url": "https://civitai.com/api/trpc/post.get?input=%7B%22json%22%3A%7B%22id%22%3A63%7D%7D", "json": {"result": {"data": {"json": {"id": 63, "title": "Some title", "publishedAt": "2024-09-22T12:54:15.000Z", "user": {"id": 1, "username": "some"}}}}}},
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22useIndex%22%3Atrue%2C%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Newest%22%2C%22withMeta%22%3Afalse%2C%22fromPlatform%22%3Afalse%2C%22browsingLevel%22%3A31%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22postId%22%3A63%2C%22pending%22%3Atrue%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 3, "url": "0a1b-3", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}}]}}}}}
+   ]},
+  {"url": "https://civitai.com/posts", "options": {"api": "rest"}},
+  {"url": "https://civitai.com/user/some%20user/posts?sort=Most+Comments",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/post.getInfinite?input=%7B%22json%22%3A%7B%22browsingLevel%22%3A31%2C%22period%22%3A%22AllTime%22%2C%22periodMode%22%3A%22published%22%2C%22sort%22%3A%22Most+Comments%22%2C%22followed%22%3Afalse%2C%22draftOnly%22%3Afalse%2C%22pending%22%3Atrue%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22username%22%3A%22some+user%22%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 61, "images": [{"id": 1, "url": "0a1b-1", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}}], "user": {"username": "some user"}}]}}}}},
+    {"url": "https://civitai.com/api/trpc/post.get?input=%7B%22json%22%3A%7B%22id%22%3A61%7D%7D", "json": {"result": {"data": {"json": {"id": 61, "title": "Some title", "publishedAt": "2024-09-22T12:54:15.000Z", "user": {"id": 1, "username": "some"}}}}}}
+   ]},
+  {"url": "https://civitai.com/user/deleted/posts/",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/post.getInfinite?input=%7B%22json%22%3A%7B%22browsingLevel%22%3A31%2C%22period%22%3A%22AllTime%22%2C%22periodMode%22%3A%22published%22%2C%22sort%22%3A%22Newest%22%2C%22followed%22%3Afalse%2C%22draftOnly%22%3Afalse%2C%22pending%22%3Atrue%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22username%22%3A%22deleted%22%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 61, "images": [{"id": 1, "url": "0a1b-1", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}}], "user": {"username": "other"}}], "nextCursor": 1}}}}}
+   ]},
+  {"url": "https://civitai.com/user/empty/posts",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/post.getInfinite?input=%7B%22json%22%3A%7B%22browsingLevel%22%3A31%2C%22period%22%3A%22AllTime%22%2C%22periodMode%22%3A%22published%22%2C%22sort%22%3A%22Newest%22%2C%22followed%22%3Afalse%2C%22draftOnly%22%3Afalse%2C%22pending%22%3Atrue%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22username%22%3A%22empty%22%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": []}}}}}
+   ]},
+  {"url": "https://civitai.com/user/some/posts?cursor=5"},
+  {"url": "https://civitai.com/tag/some%20tag",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/model.getAll?input=%7B%22json%22%3A%7B%22period%22%3A%22AllTime%22%2C%22periodMode%22%3A%22published%22%2C%22sort%22%3A%22Newest%22%2C%22pending%22%3Afalse%2C%22hidden%22%3Afalse%2C%22followed%22%3Afalse%2C%22earlyAccess%22%3Afalse%2C%22fromPlatform%22%3Afalse%2C%22supportsGeneration%22%3Afalse%2C%22browsingLevel%22%3A31%2C%22tagname%22%3A%22some+tag%22%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 10}, {"id": 11}], "nextCursor": "1|2"}}}}},
+    {"url": "https://civitai.com/api/trpc/model.getAll?input=%7B%22json%22%3A%7B%22period%22%3A%22AllTime%22%2C%22periodMode%22%3A%22published%22%2C%22sort%22%3A%22Newest%22%2C%22pending%22%3Afalse%2C%22hidden%22%3Afalse%2C%22followed%22%3Afalse%2C%22earlyAccess%22%3Afalse%2C%22fromPlatform%22%3Afalse%2C%22supportsGeneration%22%3Afalse%2C%22browsingLevel%22%3A31%2C%22tagname%22%3A%22some+tag%22%2C%22cursor%22%3A%221%7C2%22%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 12}]}}}}}
+   ]},
+  {"url": "https://civitai.com/tag/x", "options": {"api": "rest"},
+   "responses": [
+    {"url": "https://civitai.com/api/v1/models?tag=x", "json": {"items": [{"id": 10}], "metadata": {"nextPage": "https://civitai.com/api/v1/models?tag=x&page=2"}}},
+    {"url": "https://civitai.com/api/v1/models?tag=x&page=2", "json": {"items": [{"id": 11}]}}
+   ]},
+  {"url": "https://civitai.com/models", "options": {"sort": "old", "period": "Day"},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/model.getAll?input=%7B%22json%22%3A%7B%22period%22%3A%22Day%22%2C%22periodMode%22%3A%22published%22%2C%22sort%22%3A%22Oldest%22%2C%22pending%22%3Afalse%2C%22hidden%22%3Afalse%2C%22followed%22%3Afalse%2C%22earlyAccess%22%3Afalse%2C%22fromPlatform%22%3Afalse%2C%22supportsGeneration%22%3Afalse%2C%22browsingLevel%22%3A31%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 10}]}}}}}
+   ]},
+  {"url": "https://civitai.com/models?query=a%2Bb+c&types=LORA&types=Checkpoint&fileFormats=X&baseModels=Pony&query=d&x#y", "options": {"api": "rest"},
+   "responses": [
+    {"url": "https://civitai.com/api/v1/models?query=a%2Bb+c&types=LORA&types=Checkpoint&fileFormats=X&baseModels=Pony", "json": {"items": [{"id": 10}], "metadata": {}}}
+   ]},
+  {"url": "https://civitai.com/user/some%20user/models?types=LORA&types=Checkpoint&period=Year",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/model.getAll?input=%7B%22json%22%3A%7B%22period%22%3A%22Year%22%2C%22periodMode%22%3A%22published%22%2C%22sort%22%3A%22Newest%22%2C%22pending%22%3Afalse%2C%22hidden%22%3Afalse%2C%22followed%22%3Afalse%2C%22earlyAccess%22%3Afalse%2C%22fromPlatform%22%3Afalse%2C%22supportsGeneration%22%3Afalse%2C%22browsingLevel%22%3A31%2C%22types%22%3A%5B%22LORA%22%2C%22Checkpoint%22%5D%2C%22username%22%3A%22some+user%22%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 10}]}}}}}
+   ]},
+  {"url": "https://civitai.com/models", "options": {"retries": 1},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/model.getAll*", "status": 503, "reason": "Unavailable", "text": ""}
+   ]},
+  {"url": "https://civitai.com/images?tags=482&tags=5&tools=1&techniques=2&modelVersionId=786&modelId=7&remixesOnly=true&nonRemixesOnly=false&withMeta=true&fromPlatform=false&baseModels=Pony&reactions=Like",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22useIndex%22%3Atrue%2C%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Newest%22%2C%22withMeta%22%3Atrue%2C%22fromPlatform%22%3Afalse%2C%22browsingLevel%22%3A31%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22tags%22%3A%5B482%2C5%5D%2C%22tools%22%3A%5B1%5D%2C%22techniques%22%3A%5B2%5D%2C%22modelVersionId%22%3A786%2C%22modelId%22%3A7%2C%22remixesOnly%22%3Atrue%2C%22nonRemixesOnly%22%3Afalse%2C%22baseModels%22%3A%5B%22Pony%22%5D%2C%22reactions%22%3A%5B%22Like%22%5D%2C%22types%22%3A%5B%22image%22%5D%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 1, "url": "0a1b-1", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}, "name": "one.png"}]}}}}}
+   ]},
+  {"url": "https://civitai.com/images?tags=x"},
+  {"url": "https://civitai.com/images?modelId=x"},
+  {"url": "https://civitai.com/images", "options": {"api": "rest", "nsfw": true},
+   "responses": [
+    {"url": "https://civitai.com/api/v1/images?types=image&nsfw=X", "json": {"items": [], "metadata": null}}
+   ]},
+  {"url": "https://civitai.com/images?nsfw=None", "options": {"api": "rest"},
+   "responses": [
+    {"url": "https://civitai.com/api/v1/images?nsfw=None&types=image", "json": {"items": []}}
+   ]},
+  {"url": "https://civitai.com/videos?tags=5169",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22useIndex%22%3Atrue%2C%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Newest%22%2C%22withMeta%22%3Afalse%2C%22fromPlatform%22%3Afalse%2C%22browsingLevel%22%3A31%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22tags%22%3A%5B5169%5D%2C%22types%22%3A%5B%22video%22%5D%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 1, "url": "0a1b-1", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "video", "user": {"id": 1, "username": "some"}, "name": "one.MP4"}]}}}}}
+   ]},
+  {"url": "https://civitai.com/user/some%20user/images?sort=Most+Collected&tags=1",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22useIndex%22%3Atrue%2C%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Most+Collected%22%2C%22withMeta%22%3Afalse%2C%22fromPlatform%22%3Afalse%2C%22browsingLevel%22%3A31%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22tags%22%3A%5B1%5D%2C%22types%22%3A%5B%22image%22%5D%2C%22username%22%3A%22some+user%22%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 1, "url": "0a1b-1", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}}]}}}}}
+   ]},
+  {"url": "https://civitai.com/user/some%20user/videos/",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22useIndex%22%3Atrue%2C%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Newest%22%2C%22withMeta%22%3Afalse%2C%22fromPlatform%22%3Afalse%2C%22browsingLevel%22%3A31%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22types%22%3A%5B%22video%22%5D%2C%22username%22%3A%22some+user%22%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 1, "url": "0a1b-1", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "video", "user": {"id": 1, "username": "some"}}]}}}}}
+   ]},
+  {"url": "https://civitai.com/user/USER/images?section=reactions", "options": {"api-key": "secret"},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22useIndex%22%3Afalse%2C%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Newest%22%2C%22withMeta%22%3Afalse%2C%22fromPlatform%22%3Afalse%2C%22browsingLevel%22%3A31%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22section%22%3A%22reactions%22%2C%22types%22%3A%5B%22image%22%5D%2C%22authed%22%3Atrue%2C%22reactions%22%3A%5B%22Like%22%2C%22Dislike%22%2C%22Heart%22%2C%22Laugh%22%2C%22Cry%22%5D%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 1, "url": "0a1b-1", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}}]}}}}}
+   ]},
+  {"url": "https://civitai.com/user/USER/videos?section=reactions&reactions=Heart", "options": {"api-key": "secret"},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/image.getInfinite?input=%7B%22json%22%3A%7B%22useIndex%22%3Afalse%2C%22period%22%3A%22AllTime%22%2C%22sort%22%3A%22Newest%22%2C%22withMeta%22%3Afalse%2C%22fromPlatform%22%3Afalse%2C%22browsingLevel%22%3A31%2C%22include%22%3A%5B%22cosmetics%22%5D%2C%22section%22%3A%22reactions%22%2C%22reactions%22%3A%5B%22Heart%22%5D%2C%22types%22%3A%5B%22video%22%5D%2C%22authed%22%3Atrue%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 1, "url": "0a1b-1", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "video", "user": {"id": 1, "username": "some"}}]}}}}}
+   ]},
+  {"url": "https://civitai.com/user/USER/images?section=reactions", "options": {"cookies": {"__Secure-civitai-token": "x"}}},
+  {"url": "https://civitai.com/search/models?query=some+words&sortBy=models_v9%3Adate", "options": {"token": "abc"},
+   "responses": [
+    {"url": "https://search-new.civitai.com/multi-search", "method": "POST", "json": {"results": [{"hits": [{"id": 100}, {"id": 101}, {"id": 102}, {"id": 103}, {"id": 104}, {"id": 105}, {"id": 106}, {"id": 107}, {"id": 108}, {"id": 109}, {"id": 110}, {"id": 111}, {"id": 112}, {"id": 113}, {"id": 114}, {"id": 115}, {"id": 116}, {"id": 117}, {"id": 118}, {"id": 119}, {"id": 120}, {"id": 121}, {"id": 122}, {"id": 123}, {"id": 124}]}]}},
+    {"url": "https://search-new.civitai.com/multi-search", "method": "POST", "json": {"results": [{"hits": [{"id": 1}]}]}}
+   ]},
+  {"url": "https://civitai.com/search/models?x=y", "options": {"token": "Token abc", "nsfw": 32},
+   "responses": [
+    {"url": "https://search-new.civitai.com/multi-search", "method": "POST", "json": {"results": [{"hits": []}]}}
+   ]},
+  {"url": "https://civitai.com/search/images?query=%C3%A9", "options": {"nsfw": 28},
+   "responses": [
+    {"url": "https://search-new.civitai.com/multi-search", "method": "POST", "json": {"results": [{"hits": [{"id": 1, "url": "0a1b-1", "createdAt": "2024-08-31T01:11:47.021Z", "postId": 60, "type": "image", "user": {"id": 1, "username": "some"}, "name": "one.png"}]}]}}
+   ]},
+  {"url": "https://civitai.com/search/images?query=a&sortBy=images_v6",
+   "responses": [
+    {"url": "https://search-new.civitai.com/multi-search", "method": "POST", "json": {"results": [{"hits": []}]}}
+   ]},
+  {"url": "https://civitai.com/search/images?query=a", "options": {"api": "rest"}},
+  {"url": "https://civitai.com/user/some%20user"},
+  {"url": "https://civitai.com/user/some/?x#y", "options": {"include": "all"}},
+  {"url": "https://civitai.com/user/some%20user/collections?sort=Most+Followers",
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/user.getCreator?input=%7B%22json%22%3A%7B%22username%22%3A%22some+user%22%7D%7D", "json": {"result": {"data": {"json": {"id": 3, "username": "some user"}}}}},
+    {"url": "https://civitai.com/api/trpc/collection.getInfinite?input=%7B%22json%22%3A%7B%22browsingLevel%22%3A31%2C%22sort%22%3A%22Most+Followers%22%2C%22userId%22%3A3%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 110, "name": "Trees"}], "nextCursor": 109}}}}},
+    {"url": "https://civitai.com/api/trpc/collection.getInfinite?input=%7B%22json%22%3A%7B%22browsingLevel%22%3A31%2C%22sort%22%3A%22Most+Followers%22%2C%22userId%22%3A3%2C%22cursor%22%3A109%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": 109}], "nextCursor": null}}}}}
+   ]},
+  {"url": "https://civitai.com/user/some/collections", "options": {"api": "rest"}},
+  {"url": "https://civitai.com/generate", "options": {"api-key": "secret"},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/orchestrator.queryGeneratedImages?input=%7B%22json%22%3A%7B%22ascending%22%3Afalse%2C%22tags%22%3A%5B%22gen%22%5D%2C%22authed%22%3Atrue%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": [{"id": "g1", "createdAt": "2024-12-10T19:20:51.579Z", "status": "ok", "steps": [{"name": "s1", "id": "s1", "images": [{"id": "i1", "url": "https://orchestration.civitai.com/v2/i1.jpeg?sig=x"}, {"id": "i2", "url": "https://orchestration.civitai.com/v2/i2"}]}, {"name": "s2"}]}, {"id": "g2", "createdAt": null}], "nextCursor": "n"}}}}},
+    {"url": "https://civitai.com/api/trpc/orchestrator.queryGeneratedImages?input=%7B%22json%22%3A%7B%22ascending%22%3Afalse%2C%22tags%22%3A%5B%22gen%22%5D%2C%22authed%22%3Atrue%2C%22cursor%22%3A%22n%22%7D%7D", "json": {"result": {"data": {"json": {"items": []}}}}}
+   ]},
+  {"url": "https://civitai.com/generate", "options": {"api-key": "secret", "sort": "asc"},
+   "responses": [
+    {"url": "https://civitai.com/api/trpc/orchestrator.queryGeneratedImages?input=%7B%22json%22%3A%7B%22ascending%22%3Atrue%2C%22tags%22%3A%5B%22gen%22%5D%2C%22authed%22%3Atrue%2C%22cursor%22%3Anull%7D%2C%22meta%22%3A%7B%22values%22%3A%7B%22cursor%22%3A%5B%22undefined%22%5D%7D%7D%7D", "json": {"result": {"data": {"json": {"items": []}}}}}
+   ]},
+  {"url": "https://civitai.com/generate"},
+  {"url": "https://civitai.com/generate", "options": {"api": "rest", "api-key": "secret"}}
+ ]
+}

@@ -1,0 +1,401 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsUserExtractor",
+ "directory": ["{category}", "{userName}"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "redgifs", "Skipping 'three' (format not available)"],
+  ["warning", "redgifs", "Skipping 'g2' (format not available)"]
+ ],
+ "messages": [
+  ["directory", {"count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "id": "one", "urls": {"gif": "https://thumbs3.redgifs.com/One.GIF", "hd": "https://thumbs2.redgifs.com/One.mp4?a=//thumbs2.", "sd": "https://thumbs2.redgifs.com/One-mobile.mp4"}, "userName": "Some_User"}],
+  ["url", "https://thumbs3.redgifs.com/One.mp4?a=//thumbs2.", {"_fallback": ["https://thumbs3.redgifs.com/One-mobile.mp4", "https://thumbs3.redgifs.com/One.GIF"], "count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "extension": "gif", "filename": "One", "id": "one", "num": 0, "urls": {"gif": "https://thumbs3.redgifs.com/One.GIF", "hd": "https://thumbs2.redgifs.com/One.mp4?a=//thumbs2.", "sd": "https://thumbs2.redgifs.com/One-mobile.mp4"}, "userName": "Some_User"}],
+  ["directory", {"count": 1, "date": {"$date": null}, "gallery": null, "id": "two", "urls": {"hd": null, "sd": "https://thumbs4.redgifs.com/Two-mobile.mp4"}, "userName": "Some_User"}],
+  ["url", "https://thumbs4.redgifs.com/Two-mobile.mp4", {"_fallback": [], "count": 1, "date": {"$date": null}, "extension": "mp4", "filename": "Two-mobile", "gallery": null, "id": "two", "num": 0, "urls": {"hd": null, "sd": "https://thumbs4.redgifs.com/Two-mobile.mp4"}, "userName": "Some_User"}],
+  ["directory", {"count": 1, "createDate": 1600000001, "date": {"$date": "2020-09-13T12:26:41"}, "id": "three", "urls": {"poster": "https://thumbs4.redgifs.com/Three.jpg"}, "userName": "Some_User"}],
+  ["directory", {"count": 3, "createDate": 1600000002, "date": {"$date": "2020-09-13T12:26:42"}, "gallery": "0123456789ab-cdef", "id": "four", "tags": ["a", "é"], "urls": {"hd": "https://x"}, "userName": "Some_User"}],
+  ["url", "https://media.redgifs.com/G1-large.jpg", {"_fallback": ["https://media.redgifs.com/G1-small.jpg"], "count": 3, "extension": "jpg", "filename": "G1-small", "gallery": "0123456789ab-cdef", "id": "g1", "num": 1, "urls": {"hd": "https://media.redgifs.com/G1-large.jpg", "sd": "https://media.redgifs.com/G1-small.jpg"}}],
+  ["url", "https://media.redgifs.com/G3-large.jpg", {"_fallback": [], "count": 3, "extension": "jpg", "filename": "G3-large", "gallery": "0123456789ab-cdef", "id": "g3", "num": 3, "urls": {"hd": "https://media.redgifs.com/G3-large.jpg"}}]
+ ],
+ "order": [2, 2, 2, 2, 2, 4, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/users/some_user/search?order=old&page=2&type=i&count=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.redgifs.com/v2/users/some_user/search?order=old&page=3&type=i&count=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.redgifs.com/v2/gallery/0123456789ab-cdef"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsUserExtractor",
+ "directory": ["{category}", "{userName}"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createDate": "x", "date": {"$date": null}, "id": "one", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4", "poster": "https://thumbs2.redgifs.com/One-poster.jpg"}, "userName": "user"}],
+  ["url", "https://thumbs3.redgifs.com/One-poster.jpg", {"_fallback": ["https://thumbs3.redgifs.com/One.mp4"], "count": 1, "createDate": "x", "date": {"$date": null}, "extension": "mp4", "filename": "One", "id": "one", "num": 0, "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4", "poster": "https://thumbs2.redgifs.com/One-poster.jpg"}, "userName": "user"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/users/user/search?order=new&page=3&count=100"}
+ ],
+ "root": "https://www.redgifs.com",
+ "skipped": {"posts": 200},
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsUserExtractor",
+ "directory": ["{category}", "{userName}"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "redgifs", "Skipping 'one' (format not available)"]
+ ],
+ "messages": [
+  ["directory", {"count": 1, "date": {"$date": null}, "id": "one", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}, "userName": "user"}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/users/user/search?page=0&type=&order=new&count=100"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{collection[folderId]}_{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsCollectionExtractor",
+ "directory": ["{category}", "{collection[userName]}", "{collection[folderName]}"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"collection": {"folderId": "0a1b2c", "folderName": "Some folder", "userName": "User"}, "count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "id": "one", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}],
+  ["url", "https://thumbs3.redgifs.com/One.mp4", {"_fallback": [], "collection": {"folderId": "0a1b2c", "folderName": "Some folder", "userName": "User"}, "count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "extension": "mp4", "filename": "One", "id": "one", "num": 0, "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/users/User/collections/0a1b2c"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.redgifs.com/v2/users/User/collections/0a1b2c/gifs?page=1&count=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.redgifs.com/v2/users/User/collections/0a1b2c/gifs?page=2&count=100"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "collection"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsCollectionsExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.redgifs.com/users/User/collections/0a1b2c", {"_extractor": "RedgifsCollectionExtractor", "folderId": "0a1b2c", "folderName": "Some folder"}],
+  ["queue", "https://www.redgifs.com/users/User/collections/3d4e5f", {"_extractor": "RedgifsCollectionExtractor", "folderId": "3d4e5f", "folderName": "Other"}]
+ ],
+ "order": [2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/users/User/collections?page=1&count=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.redgifs.com/v2/users/User/collections?page=2&count=100"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "collections"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsNichesExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "id": "one", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}],
+  ["url", "https://thumbs3.redgifs.com/One.mp4", {"_fallback": [], "count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "extension": "mp4", "filename": "One", "id": "one", "num": 0, "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/niches/some-niche/gifs?count=100&order=new&page=1"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "niches"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsNichesExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/niches/some-niche/gifs?count=100&order=top&page=1"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "niches"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsSearchExtractor",
+ "directory": ["{category}", "Search", "{search}"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "id": "one", "search": "some tag", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}],
+  ["url", "https://thumbs3.redgifs.com/One.mp4", {"_fallback": [], "count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "extension": "mp4", "filename": "One", "id": "one", "num": 0, "search": "some tag", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/gifs/search?order=best&verified=1&search_text=some+tag&page=1&count=100"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsSearchExtractor",
+ "directory": ["{category}", "Search", "{search}"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "id": "one", "search": "top7", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}],
+  ["url", "https://thumbs3.redgifs.com/One.mp4", {"_fallback": [], "count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "extension": "mp4", "filename": "One", "id": "one", "num": 0, "search": "top7", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/gifs/search?type=i&order=top7&page=1&count=100"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsSearchExtractor",
+ "directory": ["{category}", "Search", "{search}"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "id": "one", "search": "trending", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}],
+  ["url", "https://thumbs3.redgifs.com/One.mp4", {"_fallback": [], "count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "extension": "mp4", "filename": "One", "id": "one", "num": 0, "search": "trending", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/gifs/search?page=1&count=100"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsSearchExtractor",
+ "directory": ["{category}", "Search", "{search}"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "id": "one", "search": "some words", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}],
+  ["url", "https://thumbs3.redgifs.com/One.mp4", {"_fallback": [], "count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "extension": "mp4", "filename": "One", "id": "one", "num": 0, "search": "some words", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/search/gifs?query=some+words&order=top&page=1&count=100"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsSearchExtractor",
+ "directory": ["{category}", "Search", "{search}"],
+ "error": ["TypeError", "'>=' not supported between instances of 'str' and 'int'"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "id": "one", "search": "trending", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}],
+  ["url", "https://thumbs3.redgifs.com/One.mp4", {"_fallback": [], "count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "extension": "mp4", "filename": "One", "id": "one", "num": 0, "search": "trending", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/search/gifs?page=2&count=100"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "id": "foolishcat", "urls": {"hd": "https://thumbs2.redgifs.com/FoolishCat.mp4"}}],
+  ["url", "https://thumbs3.redgifs.com/FoolishCat.mp4", {"_fallback": [], "count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "extension": "mp4", "filename": "FoolishCat", "id": "foolishcat", "num": 0, "urls": {"hd": "https://thumbs2.redgifs.com/FoolishCat.mp4"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/gifs/foolishcat"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsImageExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'urls'"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createDate": 1600000000, "date": {"$date": "2020-09-13T12:26:40"}, "id": "foolishcat"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer cached", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/gifs/foolishcat"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsImageExtractor",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "API request failed (\"Gif not found\")"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/gifs/missingcat"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 4,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsImageExtractor",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "API request failed (\"This has been deleted\")"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/gifs/missingcat"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 4,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsImageExtractor",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "API request failed"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/gifs/missingcat"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 4,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "redgifs",
+ "class": "RedgifsImageExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'gif'"],
+ "filename": "{category}_{gallery:?//[:11]}{num:?_/_/>02}{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/auth/temporary"},
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "origin": "https://www.redgifs.com", "referer": "https://www.redgifs.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.redgifs.com/v2/gifs/emptycat"}
+ ],
+ "root": "https://www.redgifs.com",
+ "status": 0,
+ "subcategory": "image"
+}]

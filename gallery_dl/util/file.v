@@ -87,19 +87,22 @@ pub fn follow(path string) string {
 
 // target is Python's os.path.realpath(path) of a link. os.real_path() needs a file that exists.
 fn target(path string, depth int) string {
-	$if !windows {
-		if !os.exists(path) && depth < 40 {
-			directory := os.real_path(os.dir(path))
-			if os.is_link(path) {
-				link := os.readlink(path) or { return path }
-				return target(if os.is_abs_path(link) {
-					link
-				} else {
-					os.join_path(directory, link)
-				}, depth + 1)
-			}
-			return os.join_path(directory, os.file_name(path))
+	mut found := os.exists(path)
+	$if windows {
+		// there it is about the link and not about its file
+		found = found && !os.is_link(path)
+	}
+	if !found && depth < 40 {
+		directory := os.real_path(os.dir(path))
+		if os.is_link(path) {
+			link := readlink(path) or { return os.real_path(path) }
+			return target(if os.is_abs_path(link) {
+				link
+			} else {
+				os.join_path(directory, link)
+			}, depth + 1)
 		}
+		return os.join_path(directory, os.file_name(path))
 	}
 	return os.real_path(path)
 }

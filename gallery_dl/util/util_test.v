@@ -615,3 +615,34 @@ fn test_open_file_exclusive() {
 	assert res == "FileExistsError: [Errno 17] File exists: '${path}'"
 	assert os.read_file(path)! == 'x'
 }
+
+fn test_target() {
+	base := os.join_path(os.vtmp_dir(), 'util_test_l_${os.getpid()}')
+	os.mkdir_all(os.join_path(base, 'dir'))!
+	defer {
+		os.rmdir_all(base) or {}
+	}
+	real := os.real_path(base)
+	new := os.join_path(base, 'new.txt')
+	links := {
+		'relative': 'new.txt'
+		'absolute': new
+		'chain':    'relative'
+		'in-dir':   os.join_path('dir', 'up')
+	}
+	for name, link in links {
+		os.symlink(link, os.join_path(base, name))!
+	}
+	os.symlink(os.join_path('..', 'new.txt'), os.join_path(base, 'dir', 'up'))!
+	os.symlink('loop', os.join_path(base, 'loop'))!
+
+	for _ in 0 .. 2 {
+		for name, _ in links {
+			assert target(os.join_path(base, name), 0) == os.join_path(real, 'new.txt'), name
+		}
+		assert target(os.join_path(base, 'none'), 0) == os.join_path(real, 'none')
+		// now with a file
+		os.write_file(new, 'x')!
+	}
+	assert os.file_name(target(os.join_path(base, 'loop'), 0)) == 'loop'
+}

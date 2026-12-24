@@ -1,4 +1,4 @@
-// Copyright 2019-2025 Mike Fährmann
+// Copyright 2019-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -121,6 +121,7 @@ struct Vsco {
 	extractor.Extractor
 mut:
 	user string
+	tkn  Value
 }
 
 // ImageSite is a site whose items() is image_items().
@@ -209,15 +210,24 @@ fn is_decimal(s string) bool {
 
 fn (mut x Vsco) extract_preload_state(url string) !Value {
 	page := x.request(url, notfound: x.subcategory)!.text()
-	return util.json_loads(text.extr(page, '__PRELOADED_STATE__ = ', '<').replace('":undefined',
+	data := util.json_loads(text.extr(page, '__PRELOADED_STATE__ = ', '<').replace('":undefined',
 		'":null'))!
+	x.tkn = data.at('users', 'currentUser', 'tkn')!
+	return data
+}
+
+fn (mut x Vsco) extract_site(data Value) !Value {
+	info := data.at('sites', 'siteByUsername', x.user, 'site')!
+	x.kwdict.set('site_id', info.at('id')!)
+	x.kwdict.set('user_id', info.at('userId')!)
+	return info
 }
 
 // pagination emits the images of `extra`, a generator, before those of the API.
-fn (mut x Vsco) pagination(url string, params Value, token Value, key string, extra ?fn (Emit) !, emit Emit) ! {
+fn (mut x Vsco) pagination(url string, params Value, key string, extra ?fn (Emit) !, emit Emit) ! {
 	headers := {
 		'Referer':           '${x.root}/${x.user}'
-		'Authorization':     'Bearer ' + token.to_str()!
+		'Authorization':     'Bearer ' + x.tkn.to_str()!
 		'X-Client-Platform': 'web'
 		'X-Client-Build':    '1'
 	}
@@ -309,18 +319,24 @@ fn (mut x VscoGallery) items() ! {
 }
 
 fn (mut x VscoGallery) images(emit Emit) ! {
-	data := x.extract_preload_state('${x.root}/${x.user}/gallery')!
-	tkn := data.at('users', 'currentUser', 'tkn')!
-	sid := data.at('sites', 'siteByUsername', x.user, 'site', 'id')!.str()
+	mut sid := value.none_
+	if x.user.starts_with('id:') {
+		x.extract_preload_state(x.root + '/vsco/gallery')!
+		sid = v(x.user[3..])
+		x.kwdict.set('site_id', sid)
+	} else {
+		data := x.extract_preload_state('${x.root}/${x.user}/gallery')!
+		sid = x.extract_site(data)!.at('id')!
+	}
 
 	url := x.root + '/api/3.0/medias/profile'
 	params := value.dict({
-		'site_id': v(sid)
+		'site_id': sid
 		'limit':   v('14')
 		'cursor':  value.none_
 	})
 
-	x.pagination(url, params, tkn, 'media', none, emit)!
+	x.pagination(url, params, 'media', none, emit)!
 }
 
 // VscoCollection is for images from a collection on vsco.co.
@@ -334,17 +350,15 @@ fn (mut x VscoCollection) items() ! {
 
 fn (mut x VscoCollection) images(emit Emit) ! {
 	data := x.extract_preload_state('${x.root}/${x.user}/collection/1')!
-
-	tkn := data.at('users', 'currentUser', 'tkn')!
-	cid := data.at('sites', 'siteByUsername', x.user, 'site', 'siteCollectionId')!.str()
+	cid := x.extract_site(data)!.at('siteCollectionId')!.str()
+	mids := data.at('collections', 'byId', cid, '1', 'collection')!.iter()!
 
 	url := '${x.root}/api/2.0/collections/${cid}/medias'
 	params := value.dict({
 		'page': v(2)
 		'size': v('20')
 	})
-	mids := data.at('collections', 'byId', cid, '1', 'collection')!.iter()!
-	x.pagination(url, params, tkn, 'medias', fn [data, mids] (emit Emit) ! {
+	x.pagination(url, params, 'medias', fn [data, mids] (emit Emit) ! {
 		for mid in mids {
 			emit(data.at('medias', 'byId', mid.at('id')!.str(), 'media')!)!
 		}
@@ -363,32 +377,29 @@ fn (mut x VscoSpace) items() ! {
 fn (mut x VscoSpace) images(emit Emit) ! {
 	data := x.extract_preload_state('${x.root}/spaces/${x.user}')!
 
-	tkn := data.at('users', 'currentUser', 'tkn')!
-	sid := x.user
-
 	posts := data.at('entities', 'posts')!
 	images := data.at('entities', 'postImages')!
 	for post in posts.values() {
 		post.set('image', images.at(post.at('image')!.str())!)
 	}
 
-	space := data.at('spaces', 'byId', sid)!
+	space := data.at('spaces', 'byId', x.user)!
 	mut list := []Value{}
 	for pid in space.at('postsList')!.iter()! {
 		list << posts.at(pid.str())!
 	}
 	space.set('postsList', list)
 
-	x.space_pagination('${x.root}/grpc/spaces/${sid}/posts', new_dict(), tkn, space, emit)!
+	x.space_pagination('${x.root}/grpc/spaces/${x.user}/posts', new_dict(), space, emit)!
 }
 
 // space_pagination is upstream's _pagination() of this class. `space` is the first page.
-fn (mut x VscoSpace) space_pagination(url string, params Value, token Value, space Value, emit Emit) ! {
+fn (mut x VscoSpace) space_pagination(url string, params Value, space Value, emit Emit) ! {
 	headers := {
 		'Accept':        'application/json'
 		'Referer':       '${x.root}/spaces/${x.user}'
 		'Content-Type':  'application/json'
-		'Authorization': 'Bearer ' + token.to_str()!
+		'Authorization': 'Bearer ' + x.tkn.to_str()!
 	}
 
 	mut data := space
@@ -422,15 +433,13 @@ struct VscoSpaces {
 fn (mut x VscoSpaces) items() ! {
 	referer := '${x.root}/${x.user}/spaces'
 	state := x.extract_preload_state(referer)!
-
-	tkn := state.at('users', 'currentUser', 'tkn')!
-	uid := state.at('sites', 'siteByUsername', x.user, 'site', 'userId')!
+	uid := x.extract_site(state)!.at('userId')!
 
 	headers := {
 		'Accept':        'application/json'
 		'Referer':       referer
 		'Content-Type':  'application/json'
-		'Authorization': 'Bearer ' + tkn.to_str()!
+		'Authorization': 'Bearer ' + x.tkn.to_str()!
 	}
 	// this would theoretically need to be paginated
 	data := x.request_json('${x.root}/grpc/spaces/user/${uid}', headers: headers)!
@@ -453,14 +462,14 @@ fn (mut x VscoAvatar) items() ! {
 }
 
 fn (mut x VscoAvatar) images(emit Emit) ! {
-	page := x.request('${x.root}/${x.user}/gallery')!.text()
-	piid := text.extr(page, '"profileImageId":"', '"')
+	data := x.extract_preload_state('${x.root}/${x.user}/gallery')!
+	piid := x.extract_site(data)!.at('profileImageId')!
 
 	// needs GET request, since HEAD does not redirect to full URL
-	response := x.request('https://im.vsco.co/' + piid, allow_redirects: false)!
+	response := x.request('https://im.vsco.co/' + piid.to_str()!, allow_redirects: false)!
 
 	emit(value.dict({
-		'_id':            v(piid)
+		'_id':            piid
 		'is_video':       v(false)
 		'grid_name':      v('')
 		'upload_date':    v(0)

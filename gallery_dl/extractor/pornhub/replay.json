@@ -43,6 +43,40 @@
    "options": {"include": "all"}},
   {"url": "https://www.pornhub.com/pornstar/some-one",
    "options": {"include": ["gifs", "x"]}},
+  {"url": "https://www.pornhub.com/channels/some-one",
+   "options": {"include": ["avatar", "background", "photos", "gifs"]}},
+  {"url": "https://www.pornhub.com/model/some-one/avatar",
+   "responses": [
+    {"url": "https://www.pornhub.com/model/some-one", "text": "<div id=\"coverPictureDefault\" src=\"https://ei.example.net/default\"><img id=\"getAvatar\" src=\"https://ei.example.net/users/a/b/c/avatar123/(m=x)(mh=y)1.jpg?a=1&amp;b=2\"><h1 class=\"x\">\n  Some One </h1>"}
+   ]},
+  {"url": "https://www.pornhub.com/model/some-one/avatar",
+   "responses": [
+    {"url": "https://www.pornhub.com/model/some-one", "text": "<div id=\"coverPictureDefault\" src=\"https://ei.example.net/default\"><img id=\"getAvatar\" src=\"https://ei.example.net/a/(m=x)(mh=y)Ab-12_3.png\">"}
+   ]},
+  {"url": "https://www.pornhub.com/channels/some-one/background",
+   "responses": [
+    {"url": "https://www.pornhub.com/channels/some-one", "text": "<img id=\"coverPictureDefault\" src=\"https://ei.example.net/users/a/b/c/cover456/7.jpg\" alt=\"\"><img id=\"getAvatar\" src=\"x\"><h1><a>Some One</a></h1>"}
+   ]},
+  {"url": "https://www.pornhub.com/pornstar/some-one/banner?x",
+   "responses": [
+    {"url": "https://www.pornhub.com/pornstar/some-one", "text": "<img id=\"coverPictureDefault\" src=\"/banner.webp\" alt=\"\"><img id=\"getAvatar\" src=\"x\"><h1><a>Some One</a></h1>"}
+   ]},
+  {"url": "https://www.pornhub.com/users/some-one/background",
+   "responses": [
+    {"url": "https://www.pornhub.com/users/some-one", "text": ""}
+   ]},
+  {"url": "https://www.pornhub.com/users/some-one/background",
+   "responses": [
+    {"url": "https://www.pornhub.com/users/some-one", "text": "<h1>x</h1>"}
+   ]},
+  {"url": "https://www.pornhub.com/users/some-one/avatar",
+   "responses": [
+    {"url": "https://www.pornhub.com/users/some-one", "text": "<div id=\"coverPictureDefault\" src=\"https://ei.example.net/default\"><img id=\"getAvatar\" src=\"none\"><h1 class=\"x\">\n  Some One </h1>"}
+   ]},
+  {"url": "https://www.pornhub.com/users/gone/avatar",
+   "responses": [
+    {"url": "https://www.pornhub.com/users/gone", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
   {"url": "https://www.pornhub.com/model/some-one/photos",
    "responses": [
     {"url": "https://www.pornhub.com/model/some-one/photos/public/ajax?page=1", "method": "POST", "text": "<li id=\"albumphoto1\"></li><li id=\"albumphoto2\"></li>"},

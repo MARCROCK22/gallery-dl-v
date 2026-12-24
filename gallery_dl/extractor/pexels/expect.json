@@ -1,0 +1,199 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pexels",
+ "class": "PexelsCollectionExtractor",
+ "directory": ["{category}", "Collections", "{collection}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "pexels", "3: Unsupported post type"],
+  ["warning", "pexels", "None: Unsupported post type"]
+ ],
+ "messages": [
+  ["directory", {"collection": "some-slug-a1b2c3", "collection_id": "a1b2c3", "created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "id": 1, "image": {"download_link": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg?cs=srgb&dl=pexels-some%20one-1.jpg&fm=jpg"}, "type": "photo", "user": {"id": 7, "slug": "some-one-7"}}],
+  ["url", "https://images.pexels.com/photos/1/pexels-photo-1.jpeg", {"collection": "some-slug-a1b2c3", "collection_id": "a1b2c3", "created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "extension": "jpg", "filename": "pexels-some one-1", "id": 1, "image": {"download_link": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg?cs=srgb&dl=pexels-some%20one-1.jpg&fm=jpg"}, "type": "photo", "user": {"id": 7, "slug": "some-one-7"}}],
+  ["directory", {"collection": "some-slug-a1b2c3", "collection_id": "a1b2c3", "created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "id": 2, "type": "video", "video": {"download_link": "https://www.pexels.com/download/video/2/", "src": "https://videos.pexels.com/video-files/2/2-hd.MP4?x=1"}}],
+  ["url", "https://www.pexels.com/download/video/2/", {"collection": "some-slug-a1b2c3", "collection_id": "a1b2c3", "created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "extension": "mp4", "filename": "2-hd", "id": 2, "type": "video", "video": {"download_link": "https://www.pexels.com/download/video/2/", "src": "https://videos.pexels.com/video-files/2/2-hd.MP4?x=1"}}],
+  ["directory", {"collection": "some-slug-a1b2c3", "collection_id": "a1b2c3", "created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "id": 4, "image": {"download_link": "https://images.pexels.com/photos/4/pexels-photo-4.jpeg?cs=srgb&dl=pexels-some%20one-4.jpg&fm=jpg"}, "type": "photo", "user": {"id": 7, "slug": "some-one-7"}}],
+  ["url", "https://images.pexels.com/photos/4/pexels-photo-4.jpeg", {"collection": "some-slug-a1b2c3", "collection_id": "a1b2c3", "created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "extension": "jpg", "filename": "pexels-some one-4", "id": 4, "image": {"download_link": "https://images.pexels.com/photos/4/pexels-photo-4.jpeg?cs=srgb&dl=pexels-some%20one-4.jpg&fm=jpg"}, "type": "photo", "user": {"id": 7, "slug": "some-one-7"}}]
+ ],
+ "order": [1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "", "content-type": "application/json", "priority": "u=4", "referer": "https://www.pexels.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "secret-key": "H2jk9uKnhRmL6WPwh89zBezWvr", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client-type": "react", "x-forwarded-cf-connecting-ip": "", "x-forwarded-cf-ipregioncode": "", "x-forwarded-http_cf_ipcountry": ""}, "method": "GET", "url": "https://www.pexels.com/en-us/api/v3/collections/a1b2c3/media?page=1&per_page=24"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pexels.com/en-us/api/v3/collections/a1b2c3/media?page=2&per_page=24"}
+ ],
+ "root": "https://www.pexels.com",
+ "status": 0,
+ "subcategory": "collection"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pexels",
+ "class": "PexelsCollectionExtractor",
+ "directory": ["{category}", "Collections", "{collection}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "", "content-type": "application/json", "priority": "u=4", "referer": "https://www.pexels.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "secret-key": "H2jk9uKnhRmL6WPwh89zBezWvr", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client-type": "react", "x-forwarded-cf-connecting-ip": "", "x-forwarded-cf-ipregioncode": "", "x-forwarded-http_cf_ipcountry": ""}, "method": "GET", "url": "https://www.pexels.com/en-us/api/v3/collections/a1b2c3/media?page=1&per_page=24"}
+ ],
+ "root": "https://www.pexels.com",
+ "status": 0,
+ "subcategory": "collection"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pexels",
+ "class": "PexelsSearchExtractor",
+ "directory": ["{category}", "Searches", "{search_tags}"],
+ "error": ["AbortExtraction", "API request failed"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "pexels", "Waiting for 10 minutes until 12:10:00 (rate limit)"]
+ ],
+ "messages": [
+  ["directory", {"created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "id": 1, "image": {"download_link": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg?cs=srgb&dl=pexels-some%20one-1.jpg&fm=jpg"}, "search_tags": "two%20words", "user": {"id": 7, "slug": "some-one-7"}}],
+  ["url", "https://images.pexels.com/photos/1/pexels-photo-1.jpeg", {"created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "extension": "jpg", "filename": "pexels-some one-1", "id": 1, "image": {"download_link": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg?cs=srgb&dl=pexels-some%20one-1.jpg&fm=jpg"}, "search_tags": "two%20words", "user": {"id": 7, "slug": "some-one-7"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "", "content-type": "application/json", "priority": "u=4", "referer": "https://www.pexels.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "secret-key": "H2jk9uKnhRmL6WPwh89zBezWvr", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client-type": "react", "x-forwarded-cf-connecting-ip": "", "x-forwarded-cf-ipregioncode": "", "x-forwarded-http_cf_ipcountry": ""}, "method": "GET", "url": "https://www.pexels.com/en-us/api/v3/search/photos?query=two%2520words&page=1&per_page=24&orientation=all&size=all&color=all&sort=popular"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pexels.com/en-us/api/v3/search/photos?query=two%2520words&page=1&per_page=24&orientation=all&size=all&color=all&sort=popular"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pexels.com/en-us/api/v3/search/photos?query=two%2520words&page=2&per_page=24&orientation=all&size=all&color=all&sort=popular"}
+ ],
+ "root": "https://www.pexels.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pexels",
+ "class": "PexelsSearchExtractor",
+ "directory": ["{category}", "Searches", "{search_tags}"],
+ "error": ["AbortExtraction", "API request failed"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "pexels", "'500 Internal Server Error' for 'https://www.pexels.com/en-us/api/v3/search/photos?query=word&page=1&per_page=24&orientation=all&size=all&color=all&sort=popular'"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "", "content-type": "application/json", "priority": "u=4", "referer": "https://www.pexels.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "secret-key": "H2jk9uKnhRmL6WPwh89zBezWvr", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client-type": "react", "x-forwarded-cf-connecting-ip": "", "x-forwarded-cf-ipregioncode": "", "x-forwarded-http_cf_ipcountry": ""}, "method": "GET", "url": "https://www.pexels.com/en-us/api/v3/search/photos?query=word&page=1&per_page=24&orientation=all&size=all&color=all&sort=popular"}
+ ],
+ "root": "https://www.pexels.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pexels",
+ "class": "PexelsUserExtractor",
+ "directory": ["{category}", "@{user[slug]}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "id": 1, "image": {"download_link": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg?cs=srgb&dl=pexels-some%20one-1.jpg&fm=jpg"}, "user": {"id": 7, "slug": "some-one-7"}}],
+  ["url", "https://images.pexels.com/photos/1/pexels-photo-1.jpeg", {"created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "extension": "jpg", "filename": "pexels-some one-1", "id": 1, "image": {"download_link": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg?cs=srgb&dl=pexels-some%20one-1.jpg&fm=jpg"}, "user": {"id": 7, "slug": "some-one-7"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "", "content-type": "application/json", "priority": "u=4", "referer": "https://www.pexels.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "secret-key": "H2jk9uKnhRmL6WPwh89zBezWvr", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client-type": "react", "x-forwarded-cf-connecting-ip": "", "x-forwarded-cf-ipregioncode": "", "x-forwarded-http_cf_ipcountry": ""}, "method": "GET", "url": "https://www.pexels.com/en-us/api/v3/users/12345/media/recent?page=1&per_page=24"}
+ ],
+ "root": "https://www.pexels.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pexels",
+ "class": "PexelsUserExtractor",
+ "directory": ["{category}", "@{user[slug]}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "id": 1, "image": {"download_link": "https://images.pexels.com/photos/1/one.jpeg"}, "user": {"id": 7, "slug": "some-one-7"}}],
+  ["url", "https://images.pexels.com/photos/1/one.jpeg", {"created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "extension": "", "filename": "", "id": 1, "image": {"download_link": "https://images.pexels.com/photos/1/one.jpeg"}, "user": {"id": 7, "slug": "some-one-7"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "", "content-type": "application/json", "priority": "u=4", "referer": "https://www.pexels.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "secret-key": "H2jk9uKnhRmL6WPwh89zBezWvr", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client-type": "react", "x-forwarded-cf-connecting-ip": "", "x-forwarded-cf-ipregioncode": "", "x-forwarded-http_cf_ipcountry": ""}, "method": "GET", "url": "https://www.pexels.com/en-us/api/v3/users/@someone/media/recent?page=1&per_page=24"}
+ ],
+ "root": "https://www.pexels.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pexels",
+ "class": "PexelsUserExtractor",
+ "directory": ["{category}", "@{user[slug]}"],
+ "error": ["KeyError", "'type'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "id": 1, "image": {"download_link": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg?cs=srgb&dl=pexels-some%20one-1.jpg&fm=jpg"}, "type": "photo", "user": {"id": 7, "slug": "some-one-7"}}],
+  ["url", "https://images.pexels.com/photos/1/pexels-photo-1.jpeg", {"created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "extension": "jpg", "filename": "pexels-some one-1", "id": 1, "image": {"download_link": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg?cs=srgb&dl=pexels-some%20one-1.jpg&fm=jpg"}, "type": "photo", "user": {"id": 7, "slug": "some-one-7"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "", "content-type": "application/json", "priority": "u=4", "referer": "https://www.pexels.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "secret-key": "H2jk9uKnhRmL6WPwh89zBezWvr", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client-type": "react", "x-forwarded-cf-connecting-ip": "", "x-forwarded-cf-ipregioncode": "", "x-forwarded-http_cf_ipcountry": ""}, "method": "GET", "url": "https://www.pexels.com/en-us/api/v3/users/12345/media/recent?page=1&per_page=24"}
+ ],
+ "root": "https://www.pexels.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pexels",
+ "class": "PexelsImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "id": 12345, "image": {"download_link": "https://images.pexels.com/photos/12345/pexels-photo-12345.jpeg?cs=srgb&dl=pexels-some%20one-12345.jpg&fm=jpg"}, "title": "A \"title\"", "type": "photo", "user": {"id": 7, "slug": "some-one-7"}}],
+  ["url", "https://images.pexels.com/photos/12345/pexels-photo-12345.jpeg", {"created_at": "2023-06-01T10:20:30.000Z", "date": {"$date": "2023-06-01T10:20:30"}, "extension": "jpg", "filename": "pexels-some one-12345", "id": 12345, "image": {"download_link": "https://images.pexels.com/photos/12345/pexels-photo-12345.jpeg?cs=srgb&dl=pexels-some%20one-12345.jpg&fm=jpg"}, "title": "A \"title\"", "type": "photo", "user": {"id": 7, "slug": "some-one-7"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pexels.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pexels.com/photo/some-photo-12345/"}
+ ],
+ "root": "https://www.pexels.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pexels",
+ "class": "PexelsImageExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'medium'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pexels.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pexels.com/photo/12345/"}
+ ],
+ "root": "https://www.pexels.com",
+ "status": 0,
+ "subcategory": "image"
+}]

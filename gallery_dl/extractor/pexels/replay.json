@@ -1,0 +1,43 @@
+{
+ "cases": [
+  {"url": "https://www.pexels.com/collections/some-slug-a1b2c3/",
+   "responses": [
+    {"url": "https://www.pexels.com/en-us/api/v3/collections/a1b2c3/media?page=1&per_page=24", "json": {"data": [{"id": "1", "type": "photo", "attributes": {"id": 1, "created_at": "2023-06-01T10:20:30.000Z", "user": {"id": 7, "slug": "some-one-7"}, "image": {"download_link": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg?cs=srgb&dl=pexels-some%20one-1.jpg&fm=jpg"}, "type": "old"}}, {"id": "2", "type": "video", "attributes": {"id": 2, "created_at": "2023-06-01T10:20:30.000Z", "video": {"src": "https://videos.pexels.com/video-files/2/2-hd.MP4?x=1", "download_link": "https://www.pexels.com/download/video/2/"}}}, {"id": "3", "type": "audio", "attributes": {"id": 3, "created_at": "invalid"}}, {"type": "audio", "attributes": {"created_at": "2023-06-01T10:20:30.000Z"}}], "pagination": {"current_page": 1, "total_pages": 2}}},
+    {"url": "https://www.pexels.com/en-us/api/v3/collections/a1b2c3/media?page=2&per_page=24", "json": {"data": [{"id": 4, "created_at": "2023-06-01T10:20:30.000Z", "user": {"id": 7, "slug": "some-one-7"}, "image": {"download_link": "https://images.pexels.com/photos/4/pexels-photo-4.jpeg?cs=srgb&dl=pexels-some%20one-4.jpg&fm=jpg"}, "type": "photo"}], "pagination": {"current_page": 2, "total_pages": 2}}}
+   ]},
+  {"url": "pexels.com/collections/a1b2c3",
+   "responses": [
+    {"url": "https://www.pexels.com/en-us/api/v3/collections/a1b2c3/media?page=1&per_page=24", "json": {"data": [], "pagination": {"current_page": 1, "total_pages": 0}}}
+   ]},
+  {"url": "https://www.pexels.com/search/two%20words/",
+   "responses": [
+    {"url": "https://www.pexels.com/en-us/api/v3/search/photos?query=two%2520words&page=1&per_page=24&orientation=all&size=all&color=all&sort=popular", "status": 429, "reason": "Too Many Requests", "text": ""},
+    {"url": "https://www.pexels.com/en-us/api/v3/search/photos?query=two%2520words&page=1*", "json": {"data": [{"id": 1, "created_at": "2023-06-01T10:20:30.000Z", "user": {"id": 7, "slug": "some-one-7"}, "image": {"download_link": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg?cs=srgb&dl=pexels-some%20one-1.jpg&fm=jpg"}}], "pagination": {"current_page": 1, "total_pages": 2}}},
+    {"url": "https://www.pexels.com/en-us/api/v3/search/photos?query=two%2520words&page=2*", "status": 403, "reason": "Forbidden", "text": "no"}
+   ]},
+  {"url": "https://www.pexels.com/search/word/", "options": {"retries": 0},
+   "responses": [
+    {"url": "https://www.pexels.com/en-us/api/v3/search/photos*", "status": 500, "reason": "Internal Server Error", "text": ""}
+   ]},
+  {"url": "https://www.pexels.com/@some-one-12345/",
+   "responses": [
+    {"url": "https://www.pexels.com/en-us/api/v3/users/12345/media/recent?page=1&per_page=24", "json": {"data": [{"id": 1, "created_at": "2023-06-01T10:20:30.000Z", "user": {"id": 7, "slug": "some-one-7"}, "image": {"download_link": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg?cs=srgb&dl=pexels-some%20one-1.jpg&fm=jpg"}}], "pagination": {"current_page": 1, "total_pages": 1}}}
+   ]},
+  {"url": "https://www.pexels.com/@someone",
+   "responses": [
+    {"url": "https://www.pexels.com/en-us/api/v3/users/@someone/media/recent?page=1&per_page=24", "json": {"data": [{"id": 1, "created_at": "2023-06-01T10:20:30.000Z", "user": {"id": 7, "slug": "some-one-7"}, "image": {"download_link": "https://images.pexels.com/photos/1/one.jpeg"}}, {"id": 2, "created_at": null, "user": {"id": 7, "slug": "some-one-7"}, "image": {"download_link": "https://images.pexels.com/photos/2/pexels-photo-2.jpeg?cs=srgb&dl=pexels-some%20one-2.jpg&fm=jpg"}}], "pagination": {"current_page": 1, "total_pages": 1}}}
+   ]},
+  {"url": "https://www.pexels.com/@12345",
+   "responses": [
+    {"url": "https://www.pexels.com/en-us/api/v3/users/12345/media/recent?page=1&per_page=24", "json": {"data": [{"type": "photo", "attributes": {"id": 1, "created_at": "2023-06-01T10:20:30.000Z", "user": {"id": 7, "slug": "some-one-7"}, "image": {"download_link": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg?cs=srgb&dl=pexels-some%20one-1.jpg&fm=jpg"}}}, {"attributes": {"id": 2, "created_at": "2023-06-01T10:20:30.000Z", "user": {"id": 7, "slug": "some-one-7"}, "image": {"download_link": "https://images.pexels.com/photos/2/pexels-photo-2.jpeg?cs=srgb&dl=pexels-some%20one-2.jpg&fm=jpg"}}}], "pagination": {"current_page": 1, "total_pages": 1}}}
+   ]},
+  {"url": "https://www.pexels.com/photo/some-photo-12345/",
+   "responses": [
+    {"url": "https://www.pexels.com/photo/some-photo-12345/", "text": "<script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"medium\": {\"type\": \"photo\", \"id\": \"12345\", \"attributes\": {\"id\": 12345, \"created_at\": \"2023-06-01T10:20:30.000Z\", \"user\": {\"id\": 7, \"slug\": \"some-one-7\"}, \"image\": {\"download_link\": \"https://images.pexels.com/photos/12345/pexels-photo-12345.jpeg?cs=srgb&dl=pexels-some%20one-12345.jpg&fm=jpg\"}, \"title\": \"A \\\"title\\\"\"}}}}}</script>"}
+   ]},
+  {"url": "https://www.pexels.com/photo/12345/",
+   "responses": [
+    {"url": "https://www.pexels.com/photo/12345/", "text": "<script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {}}}</script>"}
+   ]}
+ ]
+}

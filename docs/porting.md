@@ -33,8 +33,10 @@ Python module becomes a V module, and its functions keep their names, so `text.e
 | `http` | `requests`, `http.cookiejar` | sessions, responses, cookies |
 | `aes` | `aes.py` | AES |
 | `argparse` | `argparse` | the parser of command line arguments, for `option` |
+| `xml` | `xml.etree.ElementTree` | the XML parser and its elements |
 | `expr` | `eval` | Python expressions, for filters and `\fE` |
 | `util` | `util.py` | everything else that is shared |
+| `netrc` | `netrc` | the names and passwords of `~/.netrc` |
 | `config`, `formatter`, `output`, `cache`, `path`, `archive`, `cookies`, `oauth`, `ytdl` | the same | the same |
 | `random` | `random` | random numbers, which tests can turn off |
 | `extractor` | `extractor/__init__.py`, `extractor/common.py` | the base of all extractors |

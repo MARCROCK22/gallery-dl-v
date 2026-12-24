@@ -261,8 +261,21 @@ pub fn (mut x Extractor) request_location(url string, a RequestArgs) !string {
 }
 
 // request_json is the JSON data of a response. With `fatal: .no`, it is an empty dict after an error.
+// The request has the headers of one that a script sends, unless `headers` is an empty map. They are added
+// to `headers` as well if it is a dict in a Value.
 pub fn (mut x Extractor) request_json(url string, a RequestArgs) !Value {
-	mut response := x.request(url, a)!
+	mut headers := a.headers.headers()
+	if headers.len() > 0 || a.headers is http.Headers || a.headers == http.HeaderMap(value.none_) {
+		for header in [['Referer', x.root + '/'], ['Origin', x.root], ['Sec-Fetch-Dest', 'empty'],
+			['Sec-Fetch-Mode', 'cors'], ['Sec-Fetch-Site', 'same-site']] {
+			headers.setdefault(header[0], header[1])
+			if a.headers is Value && a.headers.is_dict() {
+				// upstream changes the dict itself, and some extractors use it again
+				a.headers.setdefault(header[0], header[1])
+			}
+		}
+	}
+	mut response := x.request(url, RequestArgs{ ...a, headers: headers })!
 	return util.json_loads(response.text()) or {
 		x.invalid_data(mut response, a, err)!
 		return new_dict()

@@ -285,6 +285,37 @@ fn test_download_parent_metadata_extractor() {
 	assert capture(mut j)! == '11\n'
 }
 
+fn test_download_opt_children() {
+	before_each()
+	config.set(['output'], 'mode', v('pipe'))
+	set('download', v(false))
+	mut j := new_download_job('test:parent')!
+	assert capture(mut j)!.count('\n') == 3
+
+	// upstream reads the option when it prepares the first file, unless 'init' says to do that before
+	set('children', v(false))
+	j = new_download_job('test:parent')!
+	assert capture(mut j)!.count('\n') == 3
+	set('init', v(true))
+	j = new_download_job('test:parent')!
+	assert capture(mut j)! == ''
+}
+
+fn test_download_interval() {
+	before_each()
+	set('init', v(true))
+	mut j := new_download_job('test:noop')!
+	j.extractor.download_interval = '5.0'
+	j.init(mut j)!
+	assert j.sleep.get() == 5.0
+
+	set('sleep', v(2))
+	j = new_download_job('test:noop')!
+	j.extractor.download_interval = '5.0'
+	j.init(mut j)!
+	assert j.sleep.get() == 2.0
+}
+
 // --------------------------------------------------------------------
 // errors: the exit status, and what goes on to the caller
 
@@ -729,6 +760,30 @@ fn test_data_jsonl() {
 	}
 }
 
+fn test_data_jsonl_resolve() {
+	before_each()
+	config.set(['output'], 'jsonl', v(true))
+	mut buffer := &Buffer{}
+	mut j := new_data_job('test:parent:3', file: buffer.write, resolve: 1)!
+	j.run()!
+	lines := buffer.text.split_into_lines()
+	assert lines.len == j.data.len()
+	assert lines.filter(it.starts_with('[6,"test:parent:1"')).len == 9
+}
+
+fn test_data_jsonl_exception() {
+	before_each()
+	config.set(['output'], 'jsonl', v(true))
+	mut buffer := &Buffer{}
+	mut j := new_data_job('test:exception', file: buffer.write)!
+	j.run()!
+	assert j.data.idx(0)! == value.tuple([v(-1), value.dict({
+		'error':   v('ZeroDivisionError')
+		'message': v('division by zero')
+	})])
+	assert buffer.text == '[-1,{"error":"ZeroDivisionError","message":"division by zero"}]\n'
+}
+
 fn test_data_opt_init() {
 	before_each()
 	set('init', v(true))
@@ -748,6 +803,22 @@ fn test_data_opt_follow() {
 		'https://example1.org/content/abc',
 		'https://example2.org/content?query=123',
 		'https://example3.org/content/#frag',
+	])
+}
+
+fn test_data_opt_follow_list() {
+	before_each()
+	set('follow', v(['{foo}', '{user[bio]!R}', '+++ http://bar.baz/{user[id]} +++']))
+	mut j := new_data_job('test:urls', file: none)!
+	j.run()!
+	assert j.data_urls == v([
+		'https://example.org/1.jpg',
+		'https://example.org/2.jpg',
+		'https://example.org/3.jpg',
+		'https://example1.org/content/abc',
+		'https://example2.org/content?query=123',
+		'https://example3.org/content/#frag',
+		'http://bar.baz/123',
 	])
 }
 

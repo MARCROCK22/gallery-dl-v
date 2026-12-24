@@ -17,8 +17,8 @@ const base_pattern = r'(?:https?://)?(?:web\.)?500px\.com'
 // site is what the classes have in common.
 const site = Class{
 	category:       '500px'
-	directory_fmt:  ['{category}', '{user[username]}']
-	filename_fmt:   '{id}_{name}.{extension}'
+	directory_fmt:  ['{category}', '{user[username]}', '{group[title]:?//}{group[id]:? (/)/}']
+	filename_fmt:   '{num:?/ />02}{date:%Y-%m-%d} {title:?/ /}({id}).{extension}'
 	archive_fmt:    '{id}'
 	root:           'https://500px.com'
 	cookies_domain: '.500px.com'
@@ -39,32 +39,28 @@ pub const classes = [
 		...site
 		name:          '_500pxGalleryExtractor'
 		subcategory:   'gallery'
-		directory_fmt: ['{category}', '{user[username]}', '{gallery[name]}']
-		pattern:       base_pattern + '/(?!photo/)(?:p/)?([^/?#]+)/galleries/([^/?#]+)'
-		example:       'https://500px.com/USER/galleries/GALLERY'
+		directory_fmt: ['{category}', '{user[username]}', 'Galleries', '{gallery[name]} ({gallery[id]})']
+		pattern:       base_pattern + '/gallery/([^/?#]+)'
+		example:       'https://500px.com/gallery/ID'
 		new:           fn () Site {
 			return &X500pxGallery{}
 		}
 	},
 	Class{
 		...site
-		name:        '_500pxFavoriteExtractor'
-		subcategory: 'favorite'
-		pattern:     base_pattern + '/liked/?\$'
-		example:     'https://500px.com/liked'
-		new:         fn () Site {
-			return &X500pxFavorite{}
-		}
+		name:        '_500pxGroupExtractor'
+		subcategory: 'group'
+		pattern:     base_pattern + '/photo-group/([^/?#]+)'
+		example:     'https://500px.com/photo-group/1a2B3'
+		new:         extractor.unported
 	},
 	Class{
 		...site
-		name:        '_500pxImageExtractor'
-		subcategory: 'image'
-		pattern:     base_pattern + r'/photo/(\d+)'
-		example:     'https://500px.com/photo/12345/TITLE'
-		new:         fn () Site {
-			return &X500pxImage{}
-		}
+		name:        '_500pxPostExtractor'
+		subcategory: 'post'
+		pattern:     base_pattern + '/(photo|video)/([^/?#]+)'
+		example:     'https://500px.com/photo/1a2B3'
+		new:         extractor.unported
 	},
 ]
 

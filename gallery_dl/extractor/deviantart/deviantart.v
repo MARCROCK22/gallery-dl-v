@@ -188,8 +188,8 @@ pub const classes = [
 		name:        'DeviantartDeviationExtractor'
 		subcategory: 'deviation'
 		archive_fmt: 'g_{_username}_{index}.{extension}'
-		pattern:     base_pattern + r'/(art|journal)/(?:[^/?#]+-)?(\d+)|(?:https?://)?(?:www\.)?(?:fx)?deviantart\.com/(?:view/|deviation/|view(?:-full)?\.php/*\?(?:[^#]+&)?id=)(\d+)|(?:https?://)?fav\.me/d([0-9a-z]+)'
-		example:     'https://www.deviantart.com/UsER/art/TITLE-12345'
+		pattern:     base_pattern + r'/(art|journal|status-update)/(?:[^/?#]+-)?(\d+)|(?:https?://)?(?:www\.)?(?:fx)?deviantart\.com/(?:view/|deviation/|view(?:-full)?\.php/*\?(?:[^#]+&)?id=)(\d+)|(?:https?://)?fav\.me/([0-9a-z]+)'
+		example:     'https://www.deviantart.com/USER/art/TITLE-12345'
 		new:         fn () Site {
 			return &DeviantartDeviation{}
 		}

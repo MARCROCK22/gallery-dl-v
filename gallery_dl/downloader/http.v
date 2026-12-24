@@ -44,6 +44,7 @@ pub mut:
 	verify           Value
 	mtime            bool
 	rate             util.Selection
+	interval_retry   util.Backoff
 	interval_429     util.Backoff
 	consume_content  bool
 mut:
@@ -70,12 +71,13 @@ fn new_http_downloader(mut job hooks.Job) !Downloader {
 	} else {
 		value.v(extr.retries)
 	}), 'int')!
-	d.retry_codes = d.config('retry-codes', value.list(extr.retry_codes.map(value.v(it))))
 	d.timeout = d.config('timeout', extr.timeout)
 	d.verify = d.config('verify', extr.verify)
 	d.mtime = d.config('mtime', value.v(true)).truthy()
 	rate := d.config('rate')
+	retry_codes := d.config('retry-codes')
 	interval_429 := d.config('sleep-429')
+	interval_retry := d.config('sleep-retries')
 
 	// Without it, the underlying TCP connection is reset, and therefore
 	// if the program makes another request to the same domain,
@@ -121,12 +123,31 @@ fn new_http_downloader(mut job hooks.Job) !Downloader {
 	if !progress.is_none() {
 		d.progress = math.max(number(progress, 'float')!, 0.0)
 	}
+	d.interval_retry = extr.interval_retry
+	if !interval_retry.is_none() && !interval_retry.truthy() {
+		// upstream has None here, and fails when it calls it
+		d.interval_retry = util.no_wait
+	} else if !interval_retry.is_none() {
+		d.interval_retry = util.build_duration_func_ex(interval_retry) or {
+			d.log.error("Invalid 'sleep-retries' value: '${interval_retry}' (${exception.name(err)}: ${err.msg()})")
+			extr.interval_retry
+		}
+	}
 	d.interval_429 = extr.interval_429
 	if !interval_429.is_none() {
 		d.interval_429 = util.build_duration_func_ex(interval_429) or {
-			d.log.error("Invalid 'sleep-429' value '${interval_429}' (${exception.name(err)}: ${err.msg()})")
+			d.log.error("Invalid 'sleep-429' value: '${interval_429}' (${exception.name(err)}: ${err.msg()})")
 			extr.interval_429
 		}
+	}
+	if retry_codes.is_none() {
+		mut codes := extr.retry_codes.clone()
+		if d.interval_429.set && 429 !in codes {
+			codes << 429
+		}
+		d.retry_codes = value.list(codes.map(value.v(it)))
+	} else {
+		d.retry_codes = retry_codes
 	}
 	return d
 }
@@ -201,7 +222,9 @@ fn (mut d HttpDownloader) download_impl(first_url string, mut pathfmt path.PathF
 	}
 
 	for {
-		check_flag()!
+		if flagged()! {
+			return true
+		}
 
 		if tries > 0 {
 			if !isnil(d.response) && d.response.ok() {
@@ -215,12 +238,21 @@ fn (mut d HttpDownloader) download_impl(first_url string, mut pathfmt path.PathF
 				return false
 			}
 
-			mut seconds := f64(tries)
+			mut seconds := if d.interval_retry.set {
+				d.interval_retry.get(tries)
+			} else {
+				f64(tries)
+			}
+			mut reason := 'retry'
 			if code == 429 && d.interval_429.set {
 				seconds = math.max(d.interval_429.get(tries), seconds)
+				reason = '429 Too Many Requests'
 			}
-			dt.sleep(seconds)
-			interrupt.check()!
+			if seconds > 0 {
+				d.log.debug('Sleeping ${seconds:.2f} seconds (${reason})')
+				dt.sleep(seconds)
+				interrupt.check()!
+			}
 			code = 0
 		}
 
@@ -413,11 +445,16 @@ fn (mut d HttpDownloader) download_impl(first_url string, mut pathfmt path.PathF
 					return false
 				}
 			}
-			if validate_ext && d.adjust_file_extension(mut pathfmt, file_header)!
-				&& pathfmt.exists()! {
-				pathfmt.temppath = ''
-				d.response.close()
-				return true
+			if validate_ext {
+				adjusted := d.adjust_file_extension(mut pathfmt, file_header)!
+				if adjusted == .html {
+					return false
+				}
+				if adjusted == .changed && pathfmt.exists()! {
+					pathfmt.temppath = ''
+					d.response.close()
+					return true
+				}
 			}
 		}
 
@@ -443,12 +480,16 @@ fn (mut d HttpDownloader) download_impl(first_url string, mut pathfmt path.PathF
 			&& pathfmt.extension in signature_checks {
 			mut header := []u8{len: 16}
 			n := fp.read(mut header) or { 0 }
-			d.adjust_file_extension(mut pathfmt, header[..n]) or {
+			adjusted := d.adjust_file_extension(mut pathfmt, header[..n]) or {
 				fp.close()
 				return err
 			}
+			if adjusted == .html {
+				fp.close()
+				return false
+			}
 		}
-		fsize := d.write_content(mut fp, pathfmt.path, file_header, size, offset) or {
+		fsize, received := d.write_content(mut fp, pathfmt.path, file_header, size, offset) or {
 			fp.close()
 			if err is http.HttpError {
 				msg = err.msg()
@@ -467,7 +508,15 @@ fn (mut d HttpDownloader) download_impl(first_url string, mut pathfmt path.PathF
 		fp.close()
 
 		// check file size
-		if size > 0 && fsize < size {
+		if size < 0 {
+			// upstream does not count the first bytes, which it has used to check the signature: a small
+			// file of unknown size fails, too
+			if received == 0 {
+				msg = 'No data received'
+				output.stderr_write('\n')!
+				continue
+			}
+		} else if fsize < size {
 			segmented := kwdict.get('_http_segmented')
 			if (segmented.is_bool() && segmented.truthy()) || segmented == value.v(fsize) {
 				tries--
@@ -497,14 +546,17 @@ fn (mut d HttpDownloader) download_impl(first_url string, mut pathfmt path.PathF
 	return true
 }
 
-// check_flag does what the flag for downloads says, if it is set. That is always an error. It also
-// returns what a Ctrl+C or the actions of a log message have raised.
-fn check_flag() ! {
+// flagged does what the flag for downloads says, if it is set. That is an error, unless there was a
+// pause: then it returns true, and the file is left as it is, as upstream does. It also returns what a
+// Ctrl+C or the actions of a log message have raised.
+pub fn flagged() !bool {
 	interrupt.check()!
 	mut flags := util.flags()
-	if !flags.download.is_none() {
-		flags.process('download')!
+	if flags.download.is_none() {
+		return false
 	}
+	flags.process('download')!
+	return true
 }
 
 // count is a number of tries: an integer, or 'inf'.
@@ -580,8 +632,8 @@ mut:
 }
 
 // write_content writes the header and the rest of a file from an offset on, and returns the size that
-// the file has then.
-fn (mut d HttpDownloader) write_content(mut fp os.File, name string, file_header []u8, size i64, offset i64) !i64 {
+// the file has then, and how many bytes came after the header.
+fn (mut d HttpDownloader) write_content(mut fp os.File, name string, file_header []u8, size i64, offset i64) !(i64, i64) {
 	d.out.start(name)!
 	mut start := offset
 	if file_header.len > 0 {
@@ -597,10 +649,12 @@ fn (mut d HttpDownloader) write_content(mut fp os.File, name string, file_header
 		bytes_start: start
 	}
 	d.response.iter_content(d.chunk()!, fn [mut d, mut t] (data []u8) ! {
-		check_flag()!
+		if flagged()! {
+			return value.stop_iteration()
+		}
 		d.receive(mut t, data)!
-	})!
-	return start + t.bytes_downloaded
+	}) or { value.stopped(err)! }
+	return start + t.bytes_downloaded, t.bytes_downloaded
 }
 
 // receive writes a piece of a file, shows the progress, and waits if it came too fast.
@@ -647,20 +701,31 @@ fn (d &HttpDownloader) find_extension(response &http.Response) string {
 	return 'bin'
 }
 
-// adjust_file_extension checks the filename extension against the file header, and tells whether it
-// has changed.
-fn (d &HttpDownloader) adjust_file_extension(mut pathfmt path.PathFormat, file_header []u8) !bool {
-	if !signature_matches(pathfmt.extension, file_header)! {
-		for ext in signature_checks {
-			if signature_matches(ext, file_header)! {
-				d.log.debug("Adjusting filename extension of '${pathfmt.filename}' to '${ext}'")
-				pathfmt.set_extension(ext)
-				pathfmt.build_path()!
-				return true
+enum Adjusted {
+	unchanged
+	changed
+	html // the file is a page
+}
+
+// adjust_file_extension checks the filename extension against the file header.
+fn (d &HttpDownloader) adjust_file_extension(mut pathfmt path.PathFormat, file_header []u8) !Adjusted {
+	if signature_matches(pathfmt.extension, file_header) {
+		return .unchanged
+	}
+	for ext in signature_checks {
+		if signature_matches(ext, file_header) {
+			if ext == 'html' {
+				d.log.warning('HTML response')
+				return .html
 			}
+			d.log.debug("Adjusting filename extension of '${pathfmt.filename}' to '${ext}'")
+			pathfmt.set_extension(ext)
+			pathfmt.build_path()!
+			return .changed
 		}
 	}
-	return false
+	d.log.debug("Unable to determine correct filename extension of '${pathfmt.filename}'")
+	return .unchanged
 }
 
 pub const mime_types = {
@@ -724,7 +789,7 @@ const signature_checks = ['jpg', 'png', 'gif', 'bmp', 'webp', 'avif', 'heic', 's
 
 // signature_matches tells whether the first bytes of a file are those of its extension.
 // https://en.wikipedia.org/wiki/List_of_file_signatures
-fn signature_matches(ext string, s []u8) !bool {
+fn signature_matches(ext string, s []u8) bool {
 	return match ext {
 		'jpg' {
 			has_at(s, 0, '\xFF\xD8\xFF')
@@ -742,9 +807,6 @@ fn signature_matches(ext string, s []u8) !bool {
 			has_at(s, 0, 'RIFF') && has_at(s, 8, 'WEBP')
 		}
 		'avif' {
-			if has_at(s, 4, 'ftypavi') && s.len == 11 {
-				return value.new_error('IndexError', 'index out of range')
-			}
 			has_at(s, 4, 'ftypavif', 'ftypavis')
 		}
 		'heic' {
@@ -808,9 +870,8 @@ fn signature_matches(ext string, s []u8) !bool {
 			has_at(s, 0, 'CWS', 'FWS')
 		}
 		'html', 'htm' {
-			start := if s.len > 14 { s[..14] } else { s }
-			tag := start.bytestr().trim_left(' \t\n\r\v\f').to_lower_ascii()
-			tag != '' && '<!doctype html'.starts_with(tag)
+			start := s.bytestr().trim_left(' \t\n\r\v\f')
+			start != '' && '<!doctype html'.starts_with(start#[..14].to_lower_ascii())
 		}
 		'blend' {
 			has_at(s, 0, 'BLENDER')

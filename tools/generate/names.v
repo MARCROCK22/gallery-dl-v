@@ -4,35 +4,49 @@ module main
 const category_names = {
 	'2chan':                 'Futaba Channel'
 	'35photo':               '35PHOTO'
+	'4archive':              '4Archive'
+	'4chanarchives':         '4ChanAArchives'
 	'adultempire':           'Adult Empire'
+	'adultphotosets':        'AdultPhotoSets'
 	'agnph':                 'AGNPH'
 	'ahottie':               'AHottie'
 	'aibooru':               'AIBooru'
 	'allgirlbooru':          'All girl'
 	'allporncomic':          'AllPornComic'
+	'animepictures':         'Anime pictures and wallpapers'
 	'ao3':                   'Archive of Our Own'
 	'archivedmoe':           'Archived.Moe'
 	'archiveofsins':         'Archive of Sins'
 	'arena':                 'Are.na'
+	'artfight':              'Art Fight'
 	'artstation':            'ArtStation'
 	'aryion':                "Eka's Portal"
+	'asurascans':            'Asura Scans'
 	'atfbooru':              'ATFBooru'
 	'atfforum':              'All The Fallen'
 	'azurlanewiki':          'Azur Lane Wiki'
 	'b4k':                   'arch.b4k.dev'
+	'bakashots':             'BakaCOMPARE'
 	'baraag':                'baraag'
+	'batcave':               'BatCave.biz'
 	'batoto':                'BATO.TO'
 	'bbc':                   'BBC'
+	'bilibili':              'BiliBili'
 	'blacktowhite':          'BlacktoWhite'
 	'booth':                 'BOOTH'
+	'bunkr':                 'BUNKR'
 	'celebforum':            'celebforum'
 	'cfake':                 'Celebrity Fakes'
+	'cgcosplay':             'CG Cosplay'
 	'cien':                  'Ci-en'
 	'cohost':                'cohost!'
 	'comedywildlifephoto':   'Comedy Wildlife Photography Awards'
+	'comicartfans':          'Comic Art Fans'
 	'comicvine':             'Comic Vine'
+	'coomerfans':            'Coomer Fans'
 	'cyberfile':             'CyberFile'
 	'dankefuerslesen':       'Danke fürs Lesen'
+	'dcinside':              'DCinside'
 	'deviantart':            'DeviantArt'
 	'drawfriends':           'Draw Friends'
 	'dynastyscans':          'Dynasty Reader'
@@ -41,35 +55,39 @@ const category_names = {
 	'e6ai':                  'e6AI'
 	'erome':                 'EroMe'
 	'eporner':               'EPORNER'
-	'everia':                'EVERIA.CLUB'
+	'eshuushuu':             'e-shuushuu'
+	'everia':                'Everia.club'
 	'fallenangels':          'Fallen Angels Scans'
 	'fanbox':                'pixivFANBOX'
 	'fappic':                'Fappic.com'
 	'fashionnova':           'Fashion Nova'
+	'fastpic':               'FastPic'
 	'fikfap':                'FikFap'
 	'filester':              'filester.me'
 	'fitnakedgirls':         'FitNakedGirls'
 	'foriio':                'foriio'
+	'framedsc':              'FRAMED. Screenshot Community'
 	'furaffinity':           'Fur Affinity'
-	'furry34':               'Furry 34 com'
+	'furry34':               'Furry 34'
+	'ganknow':               'Gank'
 	'girlswithmuscle':       'Girls with Muscle'
+	'Girlsreleased':         '-GR-'
+	'goonbox':               'GoonBox'
+	'gurochan':              'GUROchan'
+	'harvardlawnuremberg':   'Harvard Law School Nuremberg Trials Project'
 	'hatenablog':            'HatenaBlog'
 	'hbrowse':               'HBrowse'
-	'hdoujin':               'HDoujin Galleries'
 	'hentai2read':           'Hentai2Read'
 	'hentaicosplay':         'Hentai Cosplay'
 	'hentaienvy':            'HentaiEnvy'
 	'hentaiera':             'HentaiEra'
-	'hentaifoundry':         'Hentai Foundry'
 	'hentaifox':             'HentaiFox'
-	'hentaihand':            'HentaiHand'
 	'hentaihere':            'HentaiHere'
 	'hentaiimg':             'Hentai Image'
-	'hentainexus':           'HentaiNexus'
 	'hentairox':             'HentaiRox'
 	'hentaizap':             'HentaiZap'
 	'hiperdex':              'HiperDEX'
-	'hitomi':                'Hitomi.la'
+	'hmofa':                 'hmofa gallery'
 	'horne':                 'horne'
 	'idolcomplex':           'Idol Complex'
 	'illusioncardsbooru':    'Illusion Game Cards'
@@ -83,8 +101,9 @@ const category_names = {
 	'imgbox':                'imgbox'
 	'imagechest':            'ImageChest'
 	'imgdrive':              'ImgDrive.net'
+	'imdb':                  'IMDb'
 	'imgkiwi':               'IMG.Kiwi'
-	'imglike':               'Nude Celeb'
+	'imglike':               'Foxglove Vault'
 	'imgpile':               'imgpile'
 	'imgpv':                 'IMGPV'
 	'imgtaxi':               'ImgTaxi.com'
@@ -94,17 +113,18 @@ const category_names = {
 	'imhentai':              'IMHentai'
 	'imxto':                 'IMX.to'
 	'joyreactor':            'JoyReactor'
-	'itchio':                'itch.io'
 	'jpgfish':               'JPG Fish'
 	'kabeuchi':              'かべうち'
 	'kaliscan':              'KaliScan'
+	'khinsider':             'KHInsider'
+	'leftybooru':            'leftybooru'
 	'mangafire':             'MangaFire'
 	'mangafreak':            'MangaFreak'
 	'mangareader':           'MangaReader'
 	'mangataro':             'MangaTaro'
 	'mgewiki':               'Monster Girl Encyclopedia Wiki'
+	'onlyhaven':             'OnlyHaven'
 	's3ndpics':              'S3ND'
-	'schalenetwork':         'Schale Network'
 	'leakgallery':           'Leak Gallery'
 	'livedoor':              'livedoor Blog'
 	'lofter':                'LOFTER'
@@ -121,6 +141,7 @@ const category_names = {
 	'mariowiki':             'Super Mario Wiki'
 	'mastodon.social':       'mastodon.social'
 	'mediawiki':             'MediaWiki'
+	'mgrenders':             'MG Anime Renders'
 	'micmicidol':            'MIC MIC IDOL'
 	'mixdrop':               'MixDrop'
 	'myhentaigallery':       'My Hentai Gallery'
@@ -130,7 +151,6 @@ const category_names = {
 	'naver-chzzk':           'CHZZK'
 	'naver-webtoon':         'Naver Webtoon'
 	'nelomanga':             'MangaNelo'
-	'nhentai':               'nhentai'
 	'nijie':                 'nijie'
 	'nozomi':                'Nozomi.la'
 	'nozrip':                'GaryC Booru'
@@ -147,14 +167,16 @@ const category_names = {
 	'pixhost':               'PiXhost'
 	'pixiv':                 '[pixiv]'
 	'pixiv-novel':           '[pixiv] Novels'
+	'porngifpic':            'PornGifPic'
 	'pornimage':             'Porn Image'
 	'pornpics':              'PornPics.com'
 	'pornreactor':           'PornReactor'
 	'pornstarstube':         'PORNSTARS.TUBE'
 	'postimg':               'Postimages'
-	'readcomiconline':       'Read Comic Online'
+	'prequelfanart':         'Prequel Fanart'
 	'rbt':                   'RebeccaBlackTech'
 	'redgifs':               'RedGIFs'
+	'ricardoadacor':         'Ricardo Milos Database'
 	'rozenarcana':           'Rozen Arcana'
 	'rule34':                'Rule 34'
 	'rule34hentai':          'Rule34Hentai'
@@ -168,6 +190,7 @@ const category_names = {
 	'senmanga':              'Sen Manga'
 	'sensescans':            'Sense-Scans'
 	'sexcom':                'Sex.com'
+	'shareimage':            'Share-Image'
 	'silverpic':             'SilverPic.com'
 	'simpcity':              'SimpCity Forums'
 	'simplyhentai':          'Simply Hentai'
@@ -176,7 +199,9 @@ const category_names = {
 	'slideshare':            'SlideShare'
 	'smugmug':               'SmugMug'
 	'socialmediagirlsforum': 'Social Media Girls Forums'
+	'sofurry':               'SoFurry'
 	'speakerdeck':           'Speaker Deck'
+	'steamcommunity':        'Steam Community'
 	'steamgriddb':           'SteamGridDB'
 	'subscribestar':         'SubscribeStar'
 	'tbib':                  'The Big ImageBoard'
@@ -187,14 +212,19 @@ const category_names = {
 	'thecollection':         'The /co/llection'
 	'thecollectionS':        'The /co/llection'
 	'thefap':                'TheFap'
+	'thefappeningforum':     'The Fappening Forum'
+	'thehentai':             'The Hentai'
 	'thehentaiworld':        'The Hentai World'
+	'thirsthub':             'ThirstHub'
 	'tiktok':                'TikTok'
 	'titsintops':            'Tits In Tops Forum'
 	'tmohentai':             'TMOHentai'
 	'tumblrgallery':         'TumblrGallery'
 	'turboimagehost':        'TurboImageHost.com'
 	'turbo':                 'turbo.cr'
+	'tw6':                   'JAEGER SIXTH'
 	'vanillarock':           'もえぴりあ'
+	'vanlifetrader':         'Vanlife Trader'
 	'vidyart2':              '/v/idyart2'
 	'vidyapics':             'Vidya Booru'
 	'vipr':                  'Vipr.im'
@@ -206,9 +236,11 @@ const category_names = {
 	'webtoons':              'WEBTOON'
 	'weebcentral':           'Weeb Central'
 	'weebdex':               'WeebDex'
+	'whitekitten':           'kitty-booru'
 	'wikiart':               'WikiArt.org'
 	'wikigg':                'wiki.gg'
 	'wikimediacommons':      'Wikimedia Commons'
+	'xamvn':                 'XamVN'
 	'xbunkr':                'xBunkr'
 	'xhamster':              'xHamster'
 	'xvideos':               'XVideos'
@@ -240,7 +272,9 @@ const subcategory_names = {
 	'tweets':          ''
 	'user':            'User Profiles'
 	'watch':           'Watches'
+	'dm':              'DMs'
 	'direct-messages': 'DMs'
+	'direct-link':     'Direct Links'
 	'following':       'Followed Users'
 	'related-pin':     'related Pins'
 	'related-board':   ''
@@ -248,6 +282,10 @@ const subcategory_names = {
 
 // the same for the subcategories of a category or basecategory. Those without a text are not listed.
 const special_subcategory_names = {
+	'500px':          {
+		'groups': 'Photo Groups'
+		'post':   'Photos | Videos'
+	}
 	'arcalive':       {
 		'user': 'User Posts'
 	}
@@ -257,6 +295,10 @@ const special_subcategory_names = {
 	}
 	'audiochan':      {
 		'audio': 'Audios'
+	}
+	'aryion':         {
+		'messagepage': 'Message Page Submissions'
+		'watch':       'Watched Users'
 	}
 	'bilibili':       {
 		'user-articles-favorite': 'User Article Favorites'
@@ -270,9 +312,6 @@ const special_subcategory_names = {
 	'booth':          {
 		'category': 'Item Categories'
 	}
-	'cfake':          {
-		'created': 'Created'
-	}
 	'civitai':        {
 		'models':        'Model Listings'
 		'images':        'Image Listings'
@@ -280,14 +319,19 @@ const special_subcategory_names = {
 		'posts':         'Post Listings'
 		'search-models': 'Model Searches'
 		'search-images': 'Image Searches'
-		'user-images':   'User Images, Image Reactions'
-		'user-videos':   'User Videos, Video Reactions'
+		'user-images':   'User Images | Image Reactions'
+		'user-videos':   'User Videos | Video Reactions'
 		'generated':     'Generated Files'
 	}
 	'coomer':         {
 		'discord':        ''
 		'discord-server': ''
 		'posts':          ''
+	}
+	'cosplayrule34':  {
+		'listing': 'Models | Cosplays | Fandoms | Categories | Searches'
+		'posts':   'Frontpage Posts'
+		'top':     'Top Pages'
 	}
 	'cyberfile':      {
 		'shared': 'Shares'
@@ -296,9 +340,6 @@ const special_subcategory_names = {
 		'favgroup': 'Favorite Groups'
 		'random':   'Random Posts'
 	}
-	'desktopography': {
-		'site': ''
-	}
 	'deviantart':     {
 		'stash':       'Sta.sh'
 		'status':      'Status Updates'
@@ -306,6 +347,9 @@ const special_subcategory_names = {
 	}
 	'discord':        {
 		'direct-message': ''
+	}
+	'eshuushuu':      {
+		'recommended': 'Recommended Posts'
 	}
 	'facebook':       {
 		'photos': 'Profile Photos'
@@ -320,18 +364,19 @@ const special_subcategory_names = {
 	'fansly':         {
 		'lists': 'Account Lists'
 	}
+	'ganknow':        {
+		'user': 'User Posts'
+	}
 	'fapello':        {
-		'path': 'Videos, Trending Posts, Popular Videos, Top Models'
+		'path': 'Videos | Trending Posts | Popular Videos | Top Models'
 	}
 	'furaffinity':    {
+		'journals':    'Journal Listings'
 		'submissions': 'New Submissions'
 	}
 	'hatenablog':     {
 		'archive': 'Archive'
 		'entry':   'Individual Posts'
-	}
-	'hentaifoundry':  {
-		'story': ''
 	}
 	'imgur':          {
 		'favorite-folder': 'Favorites Folders'
@@ -375,6 +420,13 @@ const special_subcategory_names = {
 		'followed': 'Followed Users'
 		'nuita':    'Nuita History'
 	}
+	'onlyhaven':      {
+		'posts':    'Post Listings'
+		'user-dms': 'User DMs'
+	}
+	'pawchive':       {
+		'posts': 'Post Listings'
+	}
 	'pinterest':      {
 		'board':   ''
 		'pinit':   'pin.it Links'
@@ -396,7 +448,9 @@ const special_subcategory_names = {
 		'post': 'Posts Images'
 	}
 	'pornhub':        {
-		'gifs': ''
+		'asset': 'Avatars | Banners'
+		'gif':   'GIFs'
+		'gifs':  'User GIFs'
 	}
 	'raddle':         {
 		'usersubmissions': 'User Profiles'
@@ -428,6 +482,14 @@ const special_subcategory_names = {
 	'smugmug':        {
 		'path': 'Images from Users and Folders'
 	}
+	'snapchat':       {
+		'story':     ''
+		'spotlight': ''
+	}
+	'steamcommunity': {
+		'game': 'Game Media'
+		'user': 'User Media'
+	}
 	'steamgriddb':    {
 		'asset': 'Individual Assets'
 	}
@@ -458,7 +520,7 @@ const special_subcategory_names = {
 		'uploads':     ''
 	}
 	'wallpapercave':  {
-		'image': 'individual Images, Search Results'
+		'image': 'individual Images | Search Results'
 	}
 	'weasyl':         {
 		'journals':    ''
@@ -472,7 +534,7 @@ const special_subcategory_names = {
 		'artists': 'Artist Listings'
 	}
 	'wikimedia':      {
-		'article': 'Articles, Categories, Files'
+		'article': 'Articles | Categories | Files'
 	}
 	'xenforo':        {
 		'media-user':     'User Media'
@@ -493,6 +555,7 @@ const family_names = {
 	'imagehost':      'Image Hosting Sites'
 	'IMHentai':       'IMHentai and Mirror Sites'
 	'jschan':         'jschan Imageboards'
+	'kokonotsuba':    'Kokonotsuba Imageboards'
 	'lolisafe':       'lolisafe and chibisafe'
 	'lynxchan':       'LynxChan Imageboards'
 	'manganelo':      'MangaNelo and Mirror Sites'
@@ -503,10 +566,31 @@ const family_names = {
 	'xenforo':        'XenForo Forums'
 }
 
-// the URLs of instances that do not have a single one
+// the URLs of sites that have several, and of instances without one
 const instance_urls = {
-	'blogspot':  'https://www.blogger.com/'
-	'wikimedia': 'https://www.wikimedia.org/'
+	'blogspot':      ['https://www.blogger.com/']
+	'wikimedia':     ['https://www.wikimedia.org/']
+	'2ch':           ['https://2ch.su/', 'https://2ch.org/', 'https://2ch.life/', 'https://2ch.hk/']
+	'8chan':         ['https://8chan.moe/', 'https://8chan.st/', 'https://8chan.cc/']
+	'ao3':           ['https://archiveofourown.org/', 'https://ao3.org/']
+	'cien':          ['https://ci-en.net/', 'https://ci-en.dlsite.com/']
+	'civitai':       ['https://civitai.com/', 'https://civitai.red/']
+	'hatenablog':    ['https://hatena.blog/']
+	'idolcomplex':   ['https://www.idolcomplex.com/', 'https://idol.sankakucomplex.com/',
+		'https://iapi.sankakucomplex.com/']
+	'iwara':         ['https://www.iwara.tv/', 'https://www.iwara.ai/']
+	'joyreactor':    ['https://joyreactor.com/', 'https://joyreactor.cc/']
+	'kagane':        ['https://kagane.si/', 'https://kagane.cx/', 'https://kagane.moe/',
+		'https://kagane.net/']
+	'konachan':      ['https://konachan.com/', 'https://konachan.net/']
+	'koofer':        ['https://koofr.eu/', 'https://app.koofr.net/']
+	'mgrenders':     ['https://a.mg-renders.net/', 'https://h.mg-renders.net/']
+	'picazor':       ['https://picazor.com/', 'https://picazor.one/']
+	'sankaku':       ['https://sankaku.app/', 'https://www.sankakucomplex.com/',
+		'https://chan.sankakucomplex.com/']
+	'subscribestar': ['https://www.subscribestar.com/', 'https://www.subscribestar.adult/']
+	'twitter':       ['https://x.com/', 'https://twitter.com/']
+	'vk':            ['https://vk.ru/', 'https://vk.com/']
 }
 
 // how a site supports to log in
@@ -515,63 +599,67 @@ const authentication = {
 	'ao3':             'Supported'
 	'aryion':          'Supported'
 	'atfbooru':        'Supported'
-	'baraag':          '<a href="https://github.com/mikf/gallery-dl#oauth">OAuth</a>'
+	'baraag':          '<a href="https://codeberg.org/mikf/gallery-dl#oauth">OAuth</a>'
+	'batcave':         '<a href="https://codeberg.org/mikf/gallery-dl#cookies">Cookies</a>'
 	'bluesky':         'Supported'
 	'booruvar':        'Supported'
-	'boosty':          '<a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a>'
+	'boosty':          '<a href="https://codeberg.org/mikf/gallery-dl#cookies">Cookies</a>'
 	'coomer':          'Supported'
 	'danbooru':        'Supported'
 	'derpibooru':      '<a href="https://gdl-org.github.io/docs/configuration.html#extractor-derpibooru-api-key">API Key</a>'
-	'deviantart':      '<a href="https://github.com/mikf/gallery-dl#oauth">OAuth</a>'
+	'deviantart':      '<a href="https://codeberg.org/mikf/gallery-dl#oauth">OAuth</a>'
 	'e621':            'Supported'
 	'e6ai':            'Supported'
 	'e926':            'Supported'
-	'facebook':        '<a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a>'
-	'fanbox':          '<a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a>'
-	'fantia':          '<a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a>'
-	'flickr':          '<a href="https://github.com/mikf/gallery-dl#oauth">OAuth</a>'
-	'furaffinity':     '<a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a>'
+	'facebook':        '<a href="https://codeberg.org/mikf/gallery-dl#cookies">Cookies</a>'
+	'fanbox':          '<a href="https://codeberg.org/mikf/gallery-dl#cookies">Cookies</a>'
+	'fantia':          '<a href="https://codeberg.org/mikf/gallery-dl#cookies">Cookies</a>'
+	'flickr':          '<a href="https://codeberg.org/mikf/gallery-dl#oauth">OAuth</a>'
+	'furaffinity':     '<a href="https://codeberg.org/mikf/gallery-dl#cookies">Cookies</a>'
+	'ganknow':         '<a href="https://codeberg.org/mikf/gallery-dl#cookies">Cookies</a>'
 	'furbooru':        'API Key'
 	'girlswithmuscle': 'Supported'
 	'horne':           'Required'
 	'idolcomplex':     'Supported'
 	'imgbb':           'Supported'
 	'inkbunny':        'Supported'
-	'instagram':       '<a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a>'
+	'instagram':       '<a href="https://codeberg.org/mikf/gallery-dl#cookies">Cookies</a>'
 	'iwara':           'Supported'
 	'kemono':          'Supported'
 	'madokami':        'Required'
 	'mangadex':        'Supported'
 	'mangoxo':         'Supported'
-	'mastodon.social': '<a href="https://github.com/mikf/gallery-dl#oauth">OAuth</a>'
+	'mastodon.social': '<a href="https://codeberg.org/mikf/gallery-dl#oauth">OAuth</a>'
 	'newgrounds':      'Supported'
 	'nijie':           'Required'
 	'nudostarforum':   'Supported'
-	'patreon':         '<a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a>'
-	'pawoo':           '<a href="https://github.com/mikf/gallery-dl#oauth">OAuth</a>'
+	'patreon':         '<a href="https://codeberg.org/mikf/gallery-dl#cookies">Cookies</a>'
+	'pawchive':        'Supported'
+	'pawoo':           '<a href="https://codeberg.org/mikf/gallery-dl#oauth">OAuth</a>'
 	'pillowfort':      'Supported'
-	'pinterest':       '<a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a>'
-	'pixiv':           '<a href="https://github.com/mikf/gallery-dl#oauth">OAuth</a>'
-	'pixiv-novel':     '<a href="https://github.com/mikf/gallery-dl#oauth">OAuth</a>'
-	'poipiku':         '<a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a>'
+	'pinterest':       '<a href="https://codeberg.org/mikf/gallery-dl#cookies">Cookies</a>'
+	'pixiv':           '<a href="https://codeberg.org/mikf/gallery-dl#oauth">OAuth</a>'
+	'pixiv-novel':     '<a href="https://codeberg.org/mikf/gallery-dl#oauth">OAuth</a>'
+	'poipiku':         'Supported'
 	'ponybooru':       'API Key'
-	'reddit':          '<a href="https://github.com/mikf/gallery-dl#oauth">OAuth</a>'
+	'reddit':          '<a href="https://codeberg.org/mikf/gallery-dl#oauth">OAuth</a>'
 	'rule34world':     'Supported'
 	'rule34xyz':       'Supported'
 	'sankaku':         'Supported'
 	'scrolller':       'Supported'
 	'seiga':           'Supported'
 	'simpcity':        'Supported'
-	'smugmug':         '<a href="https://github.com/mikf/gallery-dl#oauth">OAuth</a>'
+	'smugmug':         '<a href="https://codeberg.org/mikf/gallery-dl#oauth">OAuth</a>'
 	'subscribestar':   'Supported'
 	'tapas':           'Supported'
-	'tiktok':          '<a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a>'
+	'tiktok':          '<a href="https://codeberg.org/mikf/gallery-dl#cookies">Cookies</a>'
 	'tsumino':         'Supported'
-	'tumblr':          '<a href="https://github.com/mikf/gallery-dl#oauth">OAuth</a>'
-	'twitter':         '<a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a>'
+	'tumblr':          '<a href="https://codeberg.org/mikf/gallery-dl#oauth">OAuth</a>'
+	'twitter':         '<a href="https://codeberg.org/mikf/gallery-dl#cookies">Cookies</a>'
 	'vipergirls':      'Supported'
 	'wallhaven':       '<a href="https://gdl-org.github.io/docs/configuration.html#extractor-wallhaven-api-key">API Key</a>'
 	'weasyl':          '<a href="https://gdl-org.github.io/docs/configuration.html#extractor-weasyl-api-key">API Key</a>'
+	'xamvn':           'Supported'
 	'zerochan':        'Supported'
 }
 

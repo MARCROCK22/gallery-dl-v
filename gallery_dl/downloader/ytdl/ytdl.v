@@ -158,8 +158,9 @@ pub fn (mut d YoutubeDLDownloader) download(url string, mut pathfmt path.PathFor
 		}
 
 		for {
-			interrupt.check()!
-			check_flag()!
+			if downloader.flagged()! {
+				return true
+			}
 
 			tries++
 			d.error_ = none
@@ -189,8 +190,9 @@ pub fn (mut d YoutubeDLDownloader) download(url string, mut pathfmt path.PathFor
 	}
 
 	for {
-		interrupt.check()!
-		check_flag()!
+		if downloader.flagged()! {
+			return true
+		}
 
 		tries++
 		d.error_ = none
@@ -218,14 +220,6 @@ fn ytdl_object[T](x Value) &T {
 		}
 	}
 	return unsafe { nil }
-}
-
-// check_flag does what the flag for downloads says, if it is set.
-fn check_flag() ! {
-	mut flags := util.flags()
-	if !flags.download.is_none() {
-		flags.process('download')!
-	}
 }
 
 enum Outcome {
@@ -341,11 +335,18 @@ fn (d &YoutubeDLDownloader) extract(instance &youtube_dl.YoutubeDL, url string, 
 }
 
 fn (mut d YoutubeDLDownloader) download_info(instance &youtube_dl.YoutubeDL, mut pathfmt path.PathFormat, mut info youtube_dl.InfoDict) !bool {
-	return if info.data.has('entries') {
-		d.download_playlist(instance, mut pathfmt, mut info)!
-	} else {
-		d.download_video(instance, mut pathfmt, mut info)!
+	if !info.data.has('entries') {
+		return d.download_video(instance, mut pathfmt, mut info)!
 	}
+	index := pathfmt.kwdict.get('_ytdl_index')
+	if index.is_none() {
+		return d.download_playlist(instance, mut pathfmt, mut info)!
+	}
+	mut entry := youtube_dl.new_info_dict(call('entry', info.object, index)!)!
+	defer {
+		entry.release() or {}
+	}
+	return d.download_video(instance, mut pathfmt, mut entry)!
 }
 
 fn (mut d YoutubeDLDownloader) download_video(instance &youtube_dl.YoutubeDL, mut pathfmt path.PathFormat, mut info youtube_dl.InfoDict) !bool {

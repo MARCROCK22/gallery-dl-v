@@ -23,6 +23,7 @@ pub const extension_map = {
 	'jfif': 'jpg'
 	'jif':  'jpg'
 	'jfi':  'jpg'
+	'html': 'htm'
 }
 
 const restrict_windows = '\\\\|/<>:"?*'
@@ -104,6 +105,8 @@ pub:
 	basedirectory_conditions []BasedirectoryCondition
 	basedirectory            string
 	strip                    string
+	sub                      Value // the options 'path-sub'
+	sublist                  Value // and 'path-subl': what replaces a segment as a whole
 pub mut:
 	kwdict        Value = new_dict()
 	delete        bool
@@ -115,6 +118,7 @@ pub mut:
 	path          string
 	realpath      string
 	temppath      string
+	part          bool
 	// enumerate makes exists() look for a name that is still free: check_file = _enum_file
 	enumerate bool
 	// overwrite makes exists() never find a file: exists = lambda: False
@@ -173,6 +177,8 @@ pub fn new_path_format(x &extractor.Extractor) !&PathFormat {
 			strip.str() == 'windows' { '. ' }
 			else { strip.str() }
 		}
+		sub:                  x.config('path-sub').or_(value.none_)
+		sublist:              sublist_option(x)
 		extended:             system.windows && x.config('path-extended', v(true)).truthy()
 	}
 
@@ -183,6 +189,23 @@ pub fn new_path_format(x &extractor.Extractor) !&PathFormat {
 		basedirectory:            directory
 		basedirectory_conditions: conditions
 	}
+}
+
+// sublist_option is what replaces the segments of a list: those of 'path-sub', too.
+fn sublist_option(x &extractor.Extractor) Value {
+	sub := x.config('path-sub')
+	sublist := x.config('path-subl')
+	if sublist.truthy() {
+		return if sub.is_none() { sublist } else { sub.merge(sublist) }
+	}
+	if !sublist.is_none() {
+		return sub
+	}
+	dots := value.dict({
+		'.':  v('․')
+		'..': v('․․')
+	})
+	return if sub.is_none() { dots } else { dots.merge(sub) }
 }
 
 fn filename_options(x &extractor.Extractor, kwdefault Value, mut conditions []FilenameCondition) !&formatter.Formatter {
@@ -315,6 +338,9 @@ pub fn (p &PathFormat) attr(name string) ?Value {
 		'temppath' { v(p.temppath) }
 		'basedirectory' { v(p.basedirectory) }
 		'strip' { v(p.strip) }
+		'sub' { p.sub }
+		'sublist' { p.sublist }
+		'part' { v(p.part) }
 		'extended' { v(p.extended) }
 		else { none }
 	}
@@ -409,6 +435,7 @@ pub fn extended_path(path string) string {
 
 // set_filename sets general filename data.
 pub fn (mut p PathFormat) set_filename(kwdict Value) ! {
+	p.part = false
 	p.kwdict = kwdict
 	p.filename = ''
 	p.temppath = ''
@@ -505,6 +532,7 @@ fn (p &PathFormat) build_segments(kwdict Value, segments []string) ![]Value {
 	for fmt in formatters {
 		segment := fmt.format_map(kwdict)!
 		// assume list
+		sub := if segment.is_str() { p.sub } else { p.sublist }
 		for part in if segment.is_str() { [segment] } else { segment.iter()! } {
 			if !part.is_str() {
 				return value.new_error('AttributeError', "'${part.type_name()}' object has no attribute 'strip'")
@@ -513,8 +541,12 @@ fn (p &PathFormat) build_segments(kwdict Value, segments []string) ![]Value {
 			if p.strip != '' && s !in ['.', '..'] {
 				s = rstrip(s, p.strip)
 			}
-			if s != '' {
-				res << p.clean_segment(v(s))!
+			if sub.is_none() && !segment.is_str() {
+				return value.new_error('TypeError', "argument of type 'NoneType' is not iterable")
+			}
+			replaced := if sub.has(s) { sub.get(s) } else { v(s) }
+			if replaced.truthy() {
+				res << p.clean_segment(replaced)!
 			}
 		}
 	}
@@ -590,6 +622,9 @@ pub fn (p &PathFormat) generate_path(segments []string) !string {
 
 // part_enable enables .part file usage.
 pub fn (mut p PathFormat) part_enable(part_directory ?PartDirectory) ! {
+	if p.part {
+		return
+	}
 	if p.extension != '' {
 		p.temppath += '.part'
 	} else {
@@ -597,7 +632,10 @@ pub fn (mut p PathFormat) part_enable(part_directory ?PartDirectory) ! {
 		p.build_path()!
 	}
 
-	part := part_directory or { return }
+	part := part_directory or {
+		p.part = true
+		return
+	}
 	mut directory := part.directory
 	if part.conditional {
 		mut found := false
@@ -613,6 +651,7 @@ pub fn (mut p PathFormat) part_enable(part_directory ?PartDirectory) ! {
 		}
 	}
 	p.temppath = util.join_path(directory, util.basename(p.temppath))
+	p.part = true
 }
 
 // part_size returns the size of the .part file.
@@ -631,6 +670,8 @@ pub fn (p &PathFormat) set_mtime(path ...string) {
 
 // finalize moves the tempfile to its target location.
 pub fn (mut p PathFormat) finalize() ! {
+	p.part = false
+
 	if p.delete {
 		p.delete = false
 		fs.unlink(p.temppath)!

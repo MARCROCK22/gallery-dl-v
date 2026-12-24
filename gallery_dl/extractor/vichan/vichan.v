@@ -21,11 +21,6 @@ const family = extractor.new_family('vichan', [
 		category: 'smugloli'
 		pattern:  r'smuglo(?:\.li|li\.net)'
 	},
-	Instance{
-		category: 'gurochan'
-		root:     'https://boards.guro.cx'
-		pattern:  r'boards\.guro\.cx'
-	},
 ])
 
 // site is what the classes have in common.

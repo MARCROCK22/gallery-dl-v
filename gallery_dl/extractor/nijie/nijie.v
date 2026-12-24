@@ -28,6 +28,7 @@ const family = extractor.new_family('Nijie', [
 
 // site is what the classes have in common.
 const site = Class{
+	async_mode:       true
 	basecategory:     'Nijie'
 	directory_fmt:    ['{category}', '{user_id}']
 	filename_fmt:     '{image_id}_p{num}.{extension}'

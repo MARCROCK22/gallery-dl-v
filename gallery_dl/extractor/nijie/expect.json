@@ -317,7 +317,7 @@
  "category": "nijie",
  "class": "NijieImageExtractor",
  "directory": ["{category}", "{user_id}"],
- "error": ["AuthenticationError", "Username and password required"],
+ "error": ["AuthRequired", "autheticated cookies needed"],
  "filename": "{image_id}_p{num}.{extension}",
  "kwdict": {},
  "log": [],
@@ -334,20 +334,13 @@
  "category": "nijie",
  "class": "NijieImageExtractor",
  "directory": ["{category}", "{user_id}"],
+ "error": ["AuthenticationError", "Login with username & password is no longer possible due to Cloudflare Turnstile. Use browser cookies instead."],
  "filename": "{image_id}_p{num}.{extension}",
  "kwdict": {},
- "log": [
-  ["info", "nijie", "Logging in as u"]
- ],
- "messages": [
-  ["directory", {"artist_id": 77, "artist_name": "artist", "count": 1, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "image_id": 1, "tags": ["tag1", "tag2", "x&y"], "title": "title", "user_id": 77, "user_name": "artist"}],
-  ["url", "https://pic.nijie.net/01/1_0.jpg", {"artist_id": 77, "artist_name": "artist", "count": 1, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "extension": "jpg", "filename": "1_0", "image_id": 1, "num": 0, "tags": ["tag1", "tag2", "x&y"], "title": "title", "url": "https://pic.nijie.net/01/1_0.jpg", "user_id": 77, "user_name": "artist"}]
- ],
- "order": [2, 2],
- "requests": [
-  {"body": "email=u&password=p&save=on", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "26", "content-type": "application/x-www-form-urlencoded", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://nijie.info/login_int.php"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nijie_tok=abc; NIJIEIJIEID=1", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nijie.info/view.php?id=1"}
- ],
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
  "root": "https://nijie.info",
  "status": 0,
  "subcategory": "image"
@@ -358,17 +351,13 @@
  "category": "horne",
  "class": "NijieImageExtractor",
  "directory": ["{category}", "{user_id}"],
- "error": ["AuthenticationError", "Invalid login credentials"],
+ "error": ["AuthenticationError", "Login with username & password is no longer possible due to Cloudflare Turnstile. Use browser cookies instead."],
  "filename": "{image_id}_p{num}.{extension}",
  "kwdict": {},
- "log": [
-  ["info", "horne", "Logging in as u"]
- ],
+ "log": [],
  "messages": [],
  "order": [],
- "requests": [
-  {"body": "email=u&password=p&save=on", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "26", "content-type": "application/x-www-form-urlencoded", "referer": "https://horne.red/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://horne.red/login_int.php"}
- ],
+ "requests": [],
  "root": "https://horne.red",
  "status": 0,
  "subcategory": "image"

@@ -43,23 +43,16 @@
  "category": "vsco",
  "class": "VscoGalleryExtractor",
  "directory": ["{category}", "{user}"],
+ "error": ["KeyError", "'userId'"],
  "filename": "{id}.{extension}",
- "kwdict": {},
+ "kwdict": {"site_id": 123},
  "log": [],
  "messages": [
-  ["directory", {"user": "user"}],
-  ["url", "https://image-aws-us-west-2.vsco.co/3c69ae/304128/a%20b/vsco1.jpg", {"date": {"$date": "2019-07-21T19:12:11"}, "description": "text", "extension": "jpg", "filename": "vsco1", "grid": "user", "height": 200, "id": "i1", "meta": {"make": "Some"}, "tags": ["one", "twö"], "user": "user", "video": false, "width": 100}],
-  ["url", "https://image.vsco.co/1/5c1b/2/vsco2.PNG", {"date": {"$date": "2019-07-21T19:12:11"}, "description": "", "extension": "png", "filename": "vsco2", "grid": "user", "height": 200, "id": "i2", "meta": {}, "tags": [], "user": "user", "video": false, "width": 100}],
-  ["url", "https://img.vsco.co/3/vsco3.jpg", {"date": {"$date": "2019-07-21T19:12:11"}, "description": "", "extension": "jpg", "filename": "vsco3", "grid": "user", "height": 200, "id": "i3", "meta": {}, "tags": [], "user": "user", "video": false, "width": 100}],
-  ["url", "https://img.vsco.co/cdn-cgi/3/vsco4", {"date": {"$date": "2019-07-21T19:12:11"}, "description": "", "extension": "", "filename": "vsco4", "grid": "user", "height": 200, "id": "i4", "meta": {}, "tags": [], "user": "user", "video": false, "width": 100}],
-  ["url", "https://img.vsco.co/3/vsco5.mp4", {"date": {"$date": "2019-07-21T19:12:11"}, "description": "", "extension": "mp4", "filename": "vsco5", "grid": "user", "height": 200, "id": "i5", "meta": {}, "tags": [], "user": "user", "video": true, "width": 100}],
-  ["url", "ytdl:https://stream.mux.com/0a1b.m3u8?token=ey", {"_ytdl_manifest": "hls", "date": {"$date": "2020-02-04T15:11:52"}, "description": "video", "extension": "mp4", "filename": "0a1b", "grid": "", "height": 1232, "id": "v1", "meta": {}, "tags": [], "user": "user", "video": true, "width": 624}]
+  ["directory", {"user": "user"}]
  ],
- "order": [0, 2, 2, 2, 2, 2, 3],
+ "order": [0],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/gallery"},
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "connection": "keep-alive", "referer": "https://vsco.co/user", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client-build": "1", "x-client-platform": "web"}, "method": "GET", "url": "https://vsco.co/api/3.0/medias/profile?site_id=123&limit=14"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://vsco.co/api/3.0/medias/profile?site_id=123&limit=14&cursor=c%2B%2F1"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/gallery"}
  ],
  "root": "https://vsco.co",
  "status": 0,
@@ -71,18 +64,16 @@
  "category": "vsco",
  "class": "VscoGalleryExtractor",
  "directory": ["{category}", "{user}"],
+ "error": ["KeyError", "'userId'"],
  "filename": "{id}.{extension}",
- "kwdict": {},
+ "kwdict": {"site_id": "123"},
  "log": [],
  "messages": [
-  ["directory", {"user": "user"}],
-  ["url", "https://image.vsco.co/1/6.jpg", {"date": {"$date": "2019-07-21T19:12:11"}, "description": "", "extension": "jpg", "filename": "6", "grid": "user", "height": 200, "id": "i6", "meta": {}, "tags": [], "user": "user", "video": false, "width": 100}]
+  ["directory", {"user": "user"}]
  ],
- "order": [0, 2],
+ "order": [0],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/gallery"},
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "connection": "keep-alive", "referer": "https://vsco.co/user", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client-build": "1", "x-client-platform": "web"}, "method": "GET", "url": "https://vsco.co/api/3.0/medias/profile?site_id=123&limit=14"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://vsco.co/api/3.0/medias/profile?site_id=123&limit=14&cursor=2"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/gallery"}
  ],
  "root": "https://vsco.co",
  "status": 0,
@@ -103,7 +94,7 @@
  ],
  "order": [0],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/missing/gallery"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/missing/gallery"}
  ],
  "root": "https://vsco.co",
  "status": 4,
@@ -124,7 +115,7 @@
  ],
  "order": [0],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/gallery"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/gallery"}
  ],
  "root": "https://vsco.co",
  "status": 0,
@@ -136,22 +127,16 @@
  "category": "vsco",
  "class": "VscoCollectionExtractor",
  "directory": ["{category}", "{user}", "collection"],
+ "error": ["KeyError", "'id'"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"user": "user"}],
-  ["url", "https://image-aws-us-west-2.vsco.co/1/m1.jpg", {"date": {"$date": "2019-07-21T19:12:11"}, "description": "", "extension": "jpg", "filename": "m1", "grid": "other", "height": 2, "id": "m1", "meta": {"iso": 100}, "tags": [], "user": "user", "video": false, "width": 1}],
-  ["url", "https://img.vsco.co/m3.mp4", {"date": {"$date": "2019-07-21T19:12:11"}, "description": "", "extension": "mp4", "filename": "m3", "grid": "other", "height": 2, "id": "m3", "meta": {}, "tags": [], "user": "user", "video": true, "width": 1}],
-  ["url", "https://image.vsco.co/1/m4.jpg", {"date": {"$date": "2019-07-21T19:12:11"}, "description": "", "extension": "jpg", "filename": "m4", "grid": "other", "height": 200, "id": "m4", "meta": {}, "tags": [], "user": "user", "video": false, "width": 100}],
-  ["url", "https://image.vsco.co/1/m6.jpg", {"date": {"$date": "2019-07-21T19:12:11"}, "description": "", "extension": "jpg", "filename": "m6", "grid": "other", "height": 200, "id": "m6", "meta": {}, "tags": [], "user": "user", "video": false, "width": 100}]
+  ["directory", {"user": "user"}]
  ],
- "order": [0, 1, 1, 2, 3],
+ "order": [0],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/collection/1"},
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "connection": "keep-alive", "referer": "https://vsco.co/user", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client-build": "1", "x-client-platform": "web"}, "method": "GET", "url": "https://vsco.co/api/2.0/collections/c1/medias?page=2&size=20"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://vsco.co/api/2.0/collections/c1/medias?page=3&size=20"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://vsco.co/api/2.0/collections/c1/medias?page=4&size=20"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/collection/1"}
  ],
  "root": "https://vsco.co",
  "status": 0,
@@ -163,17 +148,16 @@
  "category": "vsco",
  "class": "VscoCollectionExtractor",
  "directory": ["{category}", "{user}", "collection"],
- "error": ["KeyError", "'m2'"],
+ "error": ["KeyError", "'id'"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"user": "user"}],
-  ["url", "https://image.vsco.co/1/m1.jpg", {"date": {"$date": "2019-07-21T19:12:11"}, "description": "", "extension": "jpg", "filename": "m1", "grid": "other", "height": 2, "id": "m1", "meta": {}, "tags": [], "user": "user", "video": false, "width": 1}]
+  ["directory", {"user": "user"}]
  ],
- "order": [0, 1],
+ "order": [0],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/collection/1"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/collection/1"}
  ],
  "root": "https://vsco.co",
  "status": 0,
@@ -196,8 +180,8 @@
  ],
  "order": [0, 1, 1, 2],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/spaces/a1b2c3"},
-  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "connection": "keep-alive", "content-type": "application/json", "referer": "https://vsco.co/spaces/a1b2c3", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/grpc/spaces/a1b2c3/posts?cursor=p1"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/spaces/a1b2c3"},
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.9", "authorization": "Bearer abc", "connection": "keep-alive", "content-type": "application/json", "origin": "https://vsco.co", "priority": "u=0, i", "referer": "https://vsco.co/spaces/a1b2c3", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/grpc/spaces/a1b2c3/posts?cursor=p1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://vsco.co/grpc/spaces/a1b2c3/posts?cursor=p3"}
  ],
  "root": "https://vsco.co",
@@ -219,7 +203,7 @@
  ],
  "order": [0],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/spaces/a1b2c3"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/spaces/a1b2c3"}
  ],
  "root": "https://vsco.co",
  "status": 0,
@@ -240,7 +224,7 @@
  ],
  "order": [0],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/spaces/a1b2c3"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/spaces/a1b2c3"}
  ],
  "root": "https://vsco.co",
  "status": 0,
@@ -252,17 +236,14 @@
  "category": "vsco",
  "class": "VscoSpacesExtractor",
  "directory": ["{category}", "{user}"],
+ "error": ["KeyError", "'id'"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
- "messages": [
-  ["queue", "https://vsco.co/spaces/a1b2c3", {"_extractor": "VscoSpaceExtractor", "id": "a1b2c3", "title": "Some space"}],
-  ["queue", "https://vsco.co/spaces/d4e5f6", {"_extractor": "VscoSpaceExtractor", "id": "d4e5f6"}]
- ],
- "order": [2, 2],
+ "messages": [],
+ "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/spaces"},
-  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc", "connection": "keep-alive", "content-type": "application/json", "referer": "https://vsco.co/user/spaces", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/grpc/spaces/user/456"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/spaces"}
  ],
  "root": "https://vsco.co",
  "status": 0,
@@ -274,17 +255,16 @@
  "category": "vsco",
  "class": "VscoAvatarExtractor",
  "directory": ["{category}", "{user}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"user": "user"}],
-  ["url", "https://im.vsco.co/aws-us-west-2/3c69ae/304128/652d9f/vscoprofile-avatar.jpg", {"date": {"$date": "1970-01-01T00:00:00"}, "description": "", "extension": "jpg", "filename": "vscoprofile-avatar", "grid": "", "height": 0, "id": "652d9f", "meta": {}, "tags": [], "user": "user", "video": false, "width": 0}]
+  ["directory", {"user": "user"}]
  ],
- "order": [0, 2],
+ "order": [0],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/gallery"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://im.vsco.co/652d9f"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/gallery"}
  ],
  "root": "https://vsco.co",
  "status": 0,
@@ -296,7 +276,7 @@
  "category": "vsco",
  "class": "VscoAvatarExtractor",
  "directory": ["{category}", "{user}"],
- "error": ["KeyError", "'location'"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
@@ -305,8 +285,7 @@
  ],
  "order": [0],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/gallery"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://im.vsco.co/"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/gallery"}
  ],
  "root": "https://vsco.co",
  "status": 0,
@@ -318,16 +297,16 @@
  "category": "vsco",
  "class": "VscoImageExtractor",
  "directory": ["{category}", "{user}"],
+ "error": ["KeyError", "'users'"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"user": "user"}],
-  ["url", "https://image-aws-us-west-2.vsco.co/1/2/vsco.jpg", {"date": {"$date": "2019-07-21T19:12:11"}, "description": "text", "extension": "jpg", "filename": "vsco", "grid": "user", "height": 1537, "id": "5d34b93ef632433030707ce2", "meta": {"aperture": null, "iso": 100}, "tags": ["one"], "user": "user", "video": false, "width": 1537}]
+  ["directory", {"user": "user"}]
  ],
- "order": [0, 1],
+ "order": [0],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/media/5d34b93ef632433030707ce2"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/media/5d34b93ef632433030707ce2"}
  ],
  "root": "https://vsco.co",
  "status": 0,
@@ -339,7 +318,7 @@
  "category": "vsco",
  "class": "VscoImageExtractor",
  "directory": ["{category}", "{user}"],
- "error": ["KeyError", "'popitem(): dictionary is empty'"],
+ "error": ["KeyError", "'users'"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
@@ -348,7 +327,7 @@
  ],
  "order": [0],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/media/0123"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/media/0123"}
  ],
  "root": "https://vsco.co",
  "status": 0,
@@ -360,16 +339,16 @@
  "category": "vsco",
  "class": "VscoVideoExtractor",
  "directory": ["{category}", "{user}"],
+ "error": ["KeyError", "'users'"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"user": "user"}],
-  ["url", "ytdl:https://stream.mux.com/0a1b.m3u8?token=ey", {"_ytdl_manifest": "hls", "date": {"$date": "2020-02-04T15:11:52"}, "description": "some video", "extension": "mp4", "filename": "0a1b", "grid": "", "height": 1232, "id": "c5eb34bb-dd13", "meta": {}, "tags": [], "user": "user", "video": true, "width": 624}]
+  ["directory", {"user": "user"}]
  ],
- "order": [0, 1],
+ "order": [0],
  "requests": [
-  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "referer": "https://vsco.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/video/c5eb34bb-dd13"}
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "priority": "u=0, i", "referer": "https://vsco.co/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "same-site", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vsco.co/user/video/c5eb34bb-dd13"}
  ],
  "root": "https://vsco.co",
  "status": 0,

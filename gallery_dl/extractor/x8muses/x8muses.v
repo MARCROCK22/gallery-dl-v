@@ -23,8 +23,8 @@ pub const classes = [
 		filename_fmt:  '{page:>03}.{extension}'
 		archive_fmt:   '{hash}'
 		root:          'https://comics.8muses.com'
-		pattern:       r'(?:https?://)?(?:comics\.|www\.)?8muses\.com(/comics/album/[^?#]+)(\?[^#]+)?'
-		example:       'https://comics.8muses.com/comics/album/PATH/TITLE'
+		pattern:       r'(?:https?://)?(?:comics\.|www\.)?8muses\.com/(?:porn|comics)/(album/[^?#]+)(\?[^#]+)?'
+		example:       'https://comics.8muses.com/porn/album/PATH/TITLE'
 		new:           fn () Site {
 			return &Album{}
 		}

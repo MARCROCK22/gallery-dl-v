@@ -11,12 +11,12 @@ import gallery_dl.extractor { Class, Site }
 import gallery_dl.text
 import gallery_dl.value { Emit, Value, new_dict, v }
 
-const base_pattern = r'(?:https?://)?(?:www\.)?dandadan\.net'
+const base_pattern = r'(?:https?://)?(?:w(?:\d+|ww)\.)?dandadan\.net'
 
 // site is what the classes have in common.
 const site = Class{
 	category: 'dandadan'
-	root:     'https://dandadan.net'
+	root:     'https://w6.dandadan.net'
 }
 
 pub const classes = [
@@ -24,7 +24,7 @@ pub const classes = [
 		...extractor.chapter_class
 		name:     'DandadanChapterExtractor'
 		category: 'dandadan'
-		root:     'https://dandadan.net'
+		root:     'https://w6.dandadan.net'
 		pattern:  base_pattern + '(/manga/dandadan-chapter-([^/?#]+)/?)'
 		example:  'https://dandadan.net/manga/dandadan-chapter-123/'
 		new:      fn () Site {

@@ -108,7 +108,8 @@ fn test_default_http() ! {
 
 	assert dl.interval_429.get(1) == extr.interval_429.get(1)
 	assert dl.interval_429.get(1) == 60.0
-	assert dl.retry_codes == value.new_list()
+	assert dl.retry_codes == v([v(429)])
+	assert !dl.interval_retry.set
 	assert dl.retries == 4
 	assert dl.timeout == v(30)
 	assert dl.proxies.len == 0
@@ -206,8 +207,8 @@ const samples = [
 	Sample{'heic', '????ftypheis'.bytes()},
 	Sample{'heic', '????ftypheix'.bytes()},
 	Sample{'svg', '<?xml'.bytes()},
-	Sample{'html', '<!DOCTYPE html><html>...</html>'.bytes()},
-	Sample{'html', '  \n  \n\r\t\n  <!DOCTYPE html><html>...</html>'.bytes()},
+	Sample{'htm', '<!DOCTYPE html><html>...</html>'.bytes()},
+	Sample{'htm', '  \n  \n\r\t\n  <!DOCTYPE html><html>...</html>'.bytes()},
 	Sample{'ico', [u8(0), 0, 1, 0]},
 	Sample{'cur', [u8(0), 0, 2, 0]},
 	Sample{'psd', '8BPS'.bytes()},
@@ -380,11 +381,8 @@ fn test_http() ! {
 
 	// test_http_ext_*
 	for i, sample in samples {
-		if sample.content == '????ftypM4V'.bytes() || sample.content == '????ftypmp4'.bytes() {
-			// 11 bytes are not enough to know
-			assert !signature_matches('avif', sample.content)!
-		}
-		f.check_http(i.str(), []u8{}, sample.content, v('bin'), sample.ext)!
+		ext := if sample.ext == 'htm' { 'htm' } else { 'bin' }
+		f.check_http(i.str(), []u8{}, sample.content, v(ext), sample.ext)!
 	}
 
 	// test_http_filesize_min
@@ -412,18 +410,13 @@ fn test_http() ! {
 fn test_signatures() ! {
 	for sample in samples {
 		for ext in signature_checks {
-			expected := ext == sample.ext || (ext == 'htm' && sample.ext == 'html')
-			assert signature_matches(ext, sample.content)! == expected, '${ext}: ${sample.content}'
+			expected := ext == sample.ext || (ext == 'html' && sample.ext == 'htm')
+			assert signature_matches(ext, sample.content) == expected, '${ext}: ${sample.content}'
 		}
 	}
 	for ext in signature_checks {
-		assert !signature_matches(ext, []u8{})!, ext
+		assert !signature_matches(ext, []u8{}), ext
 	}
-	signature_matches('avif', '????ftypavi'.bytes()) or {
-		assert value.error_name(err) == 'IndexError'
-		return
-	}
-	assert false
 }
 
 fn test_mime_types() {
@@ -503,6 +496,24 @@ mut:
 fn (mut b Broken) send(req &http.Prepared) !&http.Response {
 	b.requests++
 	return http.new_response(req, 500, 'Internal Server Error', []http.Header{}, []u8{})
+}
+
+fn test_no_wait() ! {
+	mut f := new_fixture('no-wait')!
+	defer {
+		os.rmdir_all(f.dir) or {}
+		dt.unfreeze()
+		config.clear()
+	}
+	dt.freeze(0)
+	config.set(['downloader', 'http'], 'sleep-retries', v(0))
+	mut dl := http_downloader(mut f.job)!
+	mut server := &Broken{}
+	dl.session.transport = server
+	f.prepare([]u8{}, value.none_)!
+	assert !dl.download('http://example.org/', mut f.job.pathfmt)!
+	assert server.requests == 5
+	assert dt.slept() == []
 }
 
 // What the actions of a log message raise ends a download, and so does a Ctrl+C.

@@ -179,7 +179,12 @@ fn (c &Case) add_directories(files Value, directory string) ! {
 	for name in os.ls(directory)! {
 		full := os.join_path(directory, name)
 		if os.is_dir(full) {
-			files.set(full[c.dir.len + 1..] + '/', '')
+			key := full[c.dir.len + 1..] + '/'
+			files.set(key, '')
+			mtime := os.file_last_mod_unix(full)
+			if mtime < 1599999999 {
+				files.set(key + ' mtime', mtime)
+			}
 			c.add_directories(files, full)!
 		}
 	}

@@ -13,7 +13,7 @@ import gallery_dl.http
 import gallery_dl.text
 import gallery_dl.value { Value, v }
 
-const base_pattern = r'(?:https?://)?pixeldrain\.com'
+const base_pattern = r'(?:https?://)?pixeldrain\.(?:com|net)'
 
 // site is what the classes have in common.
 const site = Class{

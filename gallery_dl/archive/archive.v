@@ -26,6 +26,41 @@ mut:
 	close()
 }
 
+// Connections are the databases that several archives share ("archive-reuse"). They stay open until
+// the end of the program.
+@[heap]
+struct Connections {
+mut:
+	paths      []string
+	sqlite     map[string]sqlite.DB
+	postgresql map[string]&PostgresqlConnection
+}
+
+const connections = &Connections{}
+
+// close_cached closes the databases that archives share. The program does it at its end.
+pub fn close_cached() {
+	mut c := unsafe { connections }
+	if c.paths.len == 0 {
+		return
+	}
+	log.debug('Closing database connections')
+	for location in c.paths {
+		log.debug('- ${location}')
+		if db := c.sqlite[location] {
+			mut con := db
+			con.close() or {}
+		}
+		if con_ := c.postgresql[location] {
+			mut con := unsafe { con_ }
+			con.close()
+		}
+	}
+	c.paths.clear()
+	c.sqlite.clear()
+	c.postgresql.clear()
+}
+
 // Archive knows which files have been downloaded before.
 @[heap]
 pub struct Archive {
@@ -46,6 +81,7 @@ pub:
 	table     Value
 	mode      Value // 'memory', or anything else
 	pragma    Value
+	reuse     bool // whether to use the connection of another archive with the same path
 	pathfmt   &path.PathFormat = unsafe { nil }
 	cache_key string           = '_archive_key'
 }
@@ -67,9 +103,9 @@ pub fn connect(location Value, prefix Value, format Value, a ConnectArgs) !&Arch
 
 	store := if location.is_str() && (location.s.starts_with('postgres://')
 		|| location.s.starts_with('postgresql://')) {
-		Store(connect_postgresql(location.s, name)!)
+		Store(connect_postgresql(location.s, name, a.reuse)!)
 	} else {
-		Store(connect_sqlite(file_of(location, a.pathfmt)!, name, a.pragma)!)
+		Store(connect_sqlite(file_of(location, a.pathfmt)!, name, a.pragma, a.reuse)!)
 	}
 	return &Archive{
 		keygen:    keygen
@@ -84,10 +120,7 @@ fn file_of(location Value, pathfmt &path.PathFormat) !string {
 		return pathfmt.generate_path(location.strings())!
 	}
 	if !location.is_str() {
-		return value.new_error('TypeError', "argument of type '${location.type_name()}' is not iterable")
-	}
-	if location.s.contains('{') {
-		log.error("Replacement fields in 'string' archive paths are no longer supported. Use a list of strings instead.")
+		return value.new_error('TypeError', 'expected str, bytes or os.PathLike object, not ${location.type_name()}')
 	}
 	return util.expand_path(location.s)
 }
@@ -144,11 +177,19 @@ pub fn (mut a Archive) close() {
 struct SqliteStore {
 	select_ string
 	insert  string
+	reuse   bool
 mut:
 	db sqlite.DB
 }
 
-fn connect_sqlite(file string, table string, pragma Value) !&SqliteStore {
+fn open_sqlite(file string, pragma Value, reuse bool) !sqlite.DB {
+	mut cached := unsafe { connections }
+	if reuse {
+		if db := cached.sqlite[file] {
+			return db
+		}
+	}
+
 	db := sqlite.connect(file) or {
 		fs.makedirs(util.dirname(file))!
 		sqlite.connect(file) or { return sqlite_error(err) }
@@ -160,6 +201,15 @@ fn connect_sqlite(file string, table string, pragma Value) !&SqliteStore {
 			db.exec('PRAGMA ${stmt}') or { return sqlite_error(err) }
 		}
 	}
+	if reuse {
+		cached.paths << file
+		cached.sqlite[file] = db
+	}
+	return db
+}
+
+fn connect_sqlite(file string, table string, pragma Value, reuse bool) !&SqliteStore {
+	db := open_sqlite(file, pragma, reuse)!
 	db.exec('CREATE TABLE IF NOT EXISTS ${table} (entry TEXT PRIMARY KEY) WITHOUT ROWID') or {
 		// fallback for missing WITHOUT ROWID support (#553)
 		db.exec('CREATE TABLE IF NOT EXISTS ${table} (entry TEXT PRIMARY KEY)') or {
@@ -169,6 +219,7 @@ fn connect_sqlite(file string, table string, pragma Value) !&SqliteStore {
 	return &SqliteStore{
 		select_: 'SELECT 1 FROM ${table} WHERE entry=? LIMIT 1'
 		insert:  'INSERT OR IGNORE INTO ${table} (entry) VALUES (?)'
+		reuse:   reuse
 		db:      db
 	}
 }
@@ -201,7 +252,9 @@ fn (s &SqliteStore) insert_all(keys []string) ! {
 }
 
 fn (mut s SqliteStore) close() {
-	s.db.close() or {}
+	if !s.reuse {
+		s.db.close() or {}
+	}
 }
 
 // sqlite_error is the exception that Python's sqlite3 has for an error.

@@ -15,6 +15,8 @@ import gallery_dl.value { Emit, Value, v }
 pub const classes = [
 	Class{
 		name:          'KhinsiderSoundtrackExtractor'
+		async_mode:    true
+		browser:       'chrome'
 		category:      'khinsider'
 		subcategory:   'soundtrack'
 		directory_fmt: ['{category}', '{album[name]}']

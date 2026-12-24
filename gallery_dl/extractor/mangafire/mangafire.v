@@ -30,8 +30,8 @@ pub const classes = [
 		filename_fmt:  '{manga}{volume:?_v//>02}{chapter:?_c//>03}{chapter_minor:?//}_{page:>03}.{extension}'
 		archive_fmt:   '{manga_id}_{chapter_id}_{page}'
 		enum_key:      'page'
-		pattern:       base_pattern + r'/read/([\w-]+\.(\w+))/([\w-]+)/((chapter|volume)-\d+(?:\D.*)?)'
-		example:       'https://mangafire.to/read/MANGA.ID/LANG/chapter-123'
+		pattern:       base_pattern + r'/(?:title|manga)/(\w+)[\w-]*/(chapter|volume)/(\d+)'
+		example:       'https://mangafire.to/title/ID-MANGA/chapter/123'
 		new:           fn () Site {
 			return &MangafireChapter{}
 		}
@@ -42,8 +42,8 @@ pub const classes = [
 		subcategory:      'manga'
 		categorytransfer: true
 		chapterclass:     'MangafireChapterExtractor'
-		pattern:          base_pattern + r'/manga/([\w-]+)\.(\w+)'
-		example:          'https://mangafire.to/manga/MANGA.ID'
+		pattern:          base_pattern + r'/(?:title|manga)/(\w+)'
+		example:          'https://mangafire.to/title/ID-MANGA'
 		new:              fn () Site {
 			return &MangafireManga{}
 		}

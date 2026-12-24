@@ -14,8 +14,9 @@ const base_pattern = r'(?:https?://)?(?:ww[\dw]\.)?mangafreak\.me'
 
 // site is what the classes have in common.
 const site = Class{
+	reverse:  false
 	category: 'mangafreak'
-	root:     'https://ww2.mangafreak.me'
+	root:     'https://ww3.mangafreak.me'
 }
 
 pub const classes = [
@@ -23,7 +24,7 @@ pub const classes = [
 		...extractor.chapter_class
 		name:     'MangafreakChapterExtractor'
 		category: 'mangafreak'
-		root:     'https://ww2.mangafreak.me'
+		root:     'https://ww3.mangafreak.me'
 		pattern:  base_pattern + r'(/Read1_([^/?#]+)_((\d+)([a-z])?))'
 		example:  'https://ww2.mangafreak.me/Read1_Onepunch_Man_1'
 		new:      fn () Site {

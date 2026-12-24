@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Tell which releases of gallery-dl are not ported yet, and what they change.
+"""Get the release of gallery-dl that this port follows, and tell what the ones after it change.
 
-    upstream.py                   print the issue about them
+    upstream.py --get DIRECTORY   get that release, without the extractors in EXCLUDED
+    upstream.py                   print the issue about the releases after it
     upstream.py --issue           open it in this repository, or bring the open one up to date
     upstream.py --check UPSTREAM  check that the place of every module of gallery-dl is known here
 
@@ -10,6 +11,8 @@ they only change the version number and the changelog there. docs/porting.md exp
 the issue.
 """
 
+import hashlib
+import io
 import json
 import os
 import re
@@ -20,10 +23,14 @@ import tempfile
 import time
 import urllib.request
 
-# The newest release of which everything is ported, and where the code that is ported comes from:
-# {commit} is the one that the CI compares the port with.
-RELEASE = "1.31.10"
-SOURCE = "https://github.com/mikf/gallery-dl/archive/{commit}.tar.gz"
+# The release that this port follows, and the SHA-256 of its archive
+RELEASE = "1.32.23"
+SHA256 = "0c9b7a05a0419870b0b2c2e48a24f3437f9479f64438ffeb5af8ce4ee0989c1a"
+
+# Extractors that are not ported: gallery-dl had to take them off GitHub, after the notice in
+# https://github.com/mikf/gallery-dl/discussions/9304
+EXCLUDED = ("exhentai", "hdoujin", "hentaifoundry", "hentaihand", "hentainexus", "hitomi", "nhentai",
+            "schalenetwork")
 
 CODEBERG = "https://codeberg.org/mikf/gallery-dl"
 API = "https://codeberg.org/api/v1/repos/mikf/gallery-dl"
@@ -70,6 +77,8 @@ def places(path):
     if name in PLACES:
         return PLACES[name]
     package, _, module = name.rpartition("/")
+    if module in EXCLUDED:
+        return []
     if package in ("downloader", "postprocessor"):
         return [f"gallery_dl/{name}.v"]
     if package == "extractor/utils":  # it is in the directory of the site that uses it
@@ -77,14 +86,6 @@ def places(path):
     if package.startswith("extractor"):
         return ["gallery_dl/extractor/" + ("x" if module[0].isdigit() else "") + module]
     return ["gallery_dl/" + name]
-
-
-def ported_commit():
-    with open(os.path.join(REPO, ".github", "workflows", "ci.yml"), encoding="utf-8") as fp:
-        commits = set(re.findall(r"repository: mikf/gallery-dl\s+ref: ([0-9a-f]{40})\b", fp.read()))
-    if len(commits) != 1:
-        sys.exit(f"ci.yml should have one commit of gallery-dl, not {sorted(commits)}")
-    return commits.pop()
 
 
 def fetch(url):
@@ -100,6 +101,51 @@ def fetch(url):
                 raise
             print(f"{url}: {exc}, again in {wait} seconds", file=sys.stderr)
             time.sleep(wait)
+
+
+def archive(name, directory):
+    """Extract the archive of a release, and return its directory"""
+    data = fetch(f"{CODEBERG}/archive/v{name}.tar.gz")
+    if name == RELEASE and hashlib.sha256(data).hexdigest() != SHA256:
+        sys.exit(f"The archive of {name} is not the one that this port was made from")
+    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+        tar.extractall(directory, filter="data")
+    root, = os.listdir(directory)
+    return os.path.join(directory, root)
+
+
+def exclude(root):
+    """Remove the extractors in EXCLUDED, and what the documents and scripts have about them"""
+
+    def edit(name, func):
+        path = os.path.join(root, *name.split("/"))
+        with open(path, encoding="utf-8") as fp:
+            old = fp.read()
+        new = func(old)
+        if new == old:
+            sys.exit(f"{name} has nothing about {', '.join(EXCLUDED)}")
+        with open(path, "w", encoding="utf-8") as fp:
+            fp.write(new)
+
+    names = "|".join(EXCLUDED)
+    for name in EXCLUDED:
+        os.unlink(os.path.join(root, "gallery_dl", "extractor", name + ".py"))
+        os.unlink(os.path.join(root, "test", "results", name + ".py"))
+    edit("gallery_dl/extractor/__init__.py", lambda text: re.sub(rf'    "(?:{names})",\n', "", text))
+    edit("scripts/supportedsites.py", lambda text: re.sub(
+        r"    # add e-hentai\.org\n(?:    .+\n)+\n", "", text))
+    edit("docs/gallery-dl.conf", lambda text: re.sub(
+        rf'(?m)^        "(?:{names})":\n        \{{\n(?:.*\n)*?        \}},\n', "", text))
+    edit("docs/configuration.rst", lambda text: re.sub(  # the options of a site, and its place in lists
+        rf"(?m)^extractor\.(?:{names})\..+\n-+\n(?:(?!.+\n(?:-{{3,}}|={{3,}})$).*\n)*"
+        rf"|^ +(?:\* )?``(?:{names})``(?: +\|)?\n", "", text))
+
+
+def get(directory):
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(directory))) as tmp:
+        root = archive(RELEASE, tmp)
+        exclude(root)
+        os.rename(root, directory)
 
 
 def version(name):
@@ -126,7 +172,7 @@ def releases():
 
 
 def compare(old, new):
-    """The files that differ between two archives: [(path, status, added lines, deleted lines)]"""
+    """The files that differ between two releases: [(path, status, added lines, deleted lines)]"""
     with tempfile.TemporaryDirectory() as tmp:
 
         def git(*args, cwd=tmp, index="index"):
@@ -135,19 +181,13 @@ def compare(old, new):
             return subprocess.run(["git", *args], check=True, stdout=subprocess.PIPE, encoding="utf-8",
                                   cwd=cwd, env=env).stdout
 
-        def tree(name, url):
-            path = os.path.join(tmp, name)
-            with open(path + ".tar.gz", "wb") as fp:
-                fp.write(fetch(url))
-            with tarfile.open(path + ".tar.gz") as tar:
-                tar.extractall(path, filter="data")
-            root, = os.listdir(path)
-            root = os.path.join(path, root)
+        def tree(name):
+            root = archive(name, os.path.join(tmp, name))
             git("add", "--all", "--force", ".", cwd=root, index=name + ".index")
             return git("write-tree", cwd=root, index=name + ".index").strip()
 
         git("init", "--quiet")
-        args = ("diff-tree", "-r", "-z", "--no-renames", tree("old", old), tree("new", new))
+        args = ("diff-tree", "-r", "-z", "--no-renames", tree(old), tree(new))
         status = git(*args, "--name-status").split("\0")
         status = dict(zip(status[1::2], status[::2]))
         files = []
@@ -175,7 +215,6 @@ def changes(text):
 
 def issue(new):
     """The title and the text of the issue about these releases"""
-    commit = ported_commit()
     newest = new[0]
     title = f"Port gallery-dl {newest['name']}"
     if len(new) > 1:
@@ -184,7 +223,7 @@ def issue(new):
     sections = {"The program": [], "Extractors": [], "Documents, tools and tests": []}
     results = 0
     nothing = []
-    for file in sorted(compare(SOURCE.format(commit=commit), f"{CODEBERG}/archive/v{newest['name']}.tar.gz")):
+    for file in sorted(compare(RELEASE, newest["name"])):
         path = file[0]
         if path.startswith("test/results/"):
             results += 1
@@ -199,9 +238,8 @@ def issue(new):
             f"- [ ] `test/results/` ({results} files): `tools/gen-docs.py`, and the `replay.json` of these sites")
 
     text = [f"<!-- release {newest['name']} -->",
-            f"gallery-dl {newest['name']} is of {newest['date']}. This port has everything up to {RELEASE}; the "
-            f"files are compared with commit {commit[:12]}, which the CI uses. [docs/porting.md]"
-            "(../blob/main/docs/porting.md#following-gallery-dl) explains how to go on.", "",
+            f"gallery-dl {newest['name']} is of {newest['date']}, and this port has everything up to {RELEASE}. "
+            "[docs/porting.md](../blob/main/docs/porting.md#following-gallery-dl) explains how to go on.", "",
             "A weekly workflow keeps this text up to date. A tick stays until its file changes again.", ""]
     for name, items in sections.items():
         if items:
@@ -258,7 +296,6 @@ def update_issue(title, text):
 
 def check(upstream):
     """Every module of the ported gallery-dl has to have its place"""
-    ported_commit()
     missing = []
     for directory, _, names in os.walk(os.path.join(upstream, "gallery_dl")):
         for name in names:
@@ -271,6 +308,8 @@ def check(upstream):
 
 
 def main(args):
+    if len(args) == 2 and args[0] == "--get":
+        return get(args[1])
     if len(args) == 2 and args[0] == "--check":
         return check(args[1])
     if args not in ([], ["--issue"]):

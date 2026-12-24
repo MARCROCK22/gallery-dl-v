@@ -334,15 +334,34 @@ fn action_wait(opts string) !Pair {
 }
 
 fn action_flag(opts string) !Pair {
-	m := re.re(r'(?i)(file|post|child|download)(?:\s*[= ]\s*(.+))?').match_(opts) or {
+	m := re.re(r'(?i)(file|post|child|download|clear)(?:\s*[= ]\s*(.+))?').match_(opts) or {
 		return no_match()
 	}
 	flag := m.group(1).to_lower()
+
+	if flag == 'clear' {
+		return Pair{
+			before: fn (mut _ Args) ! {
+				mut flags := util.flags()
+				flags.clear()
+			}
+		}
+	}
+	if m.has(2) && m.group(2) == 'toggle' {
+		return Pair{
+			before: fn [flag] (mut _ Args) ! {
+				mut flags := util.flags()
+				flags.set(flag, if flags.get(flag)!.is_none() { v('stop') } else { value.none_ })
+			}
+		}
+	}
 
 	val := if !m.has(2) {
 		v('stop')
 	} else if m.group(2) == 'skip' {
 		v(false)
+	} else if m.group(2) == 'clear' {
+		value.none_
 	} else {
 		v(text.lower(m.group(2)))
 	}

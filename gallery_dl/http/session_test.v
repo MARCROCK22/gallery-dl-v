@@ -638,7 +638,12 @@ fn test_keep_alive() ! {
 	get(mut s, server.url('/'))!
 	assert server.connections == 2
 	server.take()
-	// here it dies when the request is sent, which is then sent again
+	// here it dies when the request is sent, which is not sent again
+	if _ := get(mut s, server.url('/drop-second')) {
+		assert false
+	} else {
+		assert err.msg() == "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+	}
 	assert get(mut s, server.url('/drop-second'))!.text() == 'first'
 	assert server.take().map(it.connection) == [2, 3]
 	// sessions can share their connections

@@ -459,13 +459,10 @@ fn test_no_database() {
 		'"/proc/nope/x"': "FileNotFoundError: [Errno 2] No such file or directory: '/proc/nope/x'"
 	} {
 		reset(value.json_loads(file)!)
-		mut expected := [
+		expected := [
 			'[cache][debug] Failed to connect to SQLite3 database (${message})',
 			'[cache][error] No database connection (${message})',
 		]
-		if file == '5' {
-			expected.prepend('[gallery-dl][error] Non-string paths are no longer supported.')
-		}
 		assert logged(fn () {
 			assert database() == none
 			assert get('ALL') == none

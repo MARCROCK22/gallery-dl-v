@@ -1,4 +1,4 @@
-// Copyright 2022-2025 Mike Fährmann
+// Copyright 2022-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -89,9 +89,14 @@ pub fn load_cookies_firefox(browser_name string, profile ?string, container stri
 	defer {
 		db.close()
 	}
+	version := db.execute('PRAGMA user_version;', [], 'str')![0][0].int()
+	log_debug('Cookies database version: ${version}')
+	ms := version >= 16
+
 	mut cookies := []http.Cookie{}
 	for row in db.execute(query, parameters, 'str')! {
-		cookies << new_cookie(row[0].str(), row[1].str(), row[2].str(), row[3].str(), row[4].truthy(), row[5])
+		expires := if ms && !row[5].is_none() { v(row[5].int() / 1000) } else { row[5] }
+		cookies << new_cookie(row[0].str(), row[1].str(), row[2].str(), row[3].str(), row[4].truthy(), expires)
 	}
 
 	log_info('Extracted ${cookies.len} cookies from ${browser_name.capitalize()}')
@@ -165,7 +170,7 @@ pub fn load_cookies_chromium(browser_name string, profile ?string, keyring strin
 
 	mut failed_cookies := 0
 	mut unencrypted_cookies := 0
-	decryptor := chromium_cookie_decryptor(config.directory, config.keyring, keyring, meta_version)!
+	decryptor := chromium_cookie_decryptor(config.directories, config.keyring, keyring, meta_version)!
 
 	mut cookies := []http.Cookie{}
 	for row in rows {
@@ -185,7 +190,7 @@ pub fn load_cookies_chromium(browser_name string, profile ?string, keyring strin
 		mut expires := value.none_
 		if row[5].truthy() {
 			// https://stackoverflow.com/a/43520042
-			expires = v(math.divide_floored(row[5].to_int()!.int(), 1_000_000).quot - 11_644_473_600)
+			expires = v(row[5].to_int()!.int() / 1_000_000 - 11_644_473_600)
 		}
 
 		cookie_domain := decode(row[0].to_bytes())!
@@ -257,8 +262,7 @@ fn firefox_cookies_database(browser_name string, profile ?string, container stri
 
 		mut found := false
 		for context in identities.iter()! {
-			if context.get('name') == v(container)
-				|| container == text.extr(context.get('l10nID').str(), 'userContext', '.label') {
+			if is_container(context, container) {
 				container_id = context.at('userContextId')!
 				found = true
 				break
@@ -271,6 +275,23 @@ fn firefox_cookies_database(browser_name string, profile ?string, container stri
 	}
 
 	return path, container_id
+}
+
+// is_container tells whether a container has a name. Those that Firefox itself has made have the ID
+// of a translated text instead.
+fn is_container(context Value, container string) bool {
+	name := context.get('name')
+	if name.truthy() {
+		return name.str() == container
+	}
+	id := context.get('l10nId')
+	if id.truthy() {
+		s := id.str()
+		return (s.starts_with('user-context-') && s[13..] == container)
+			|| s.all_after_last('-') == container
+	}
+	old_id := context.get('l10nID')
+	return old_id.truthy() && text.extr(old_id.str(), 'userContext', '.label') == container
 }
 
 fn firefox_browser_directory(browser_name string) []string {
@@ -312,7 +333,10 @@ fn firefox_browser_directory(browser_name string) []string {
 					home + '/snap/firefox/common/.mozilla/firefox',
 				]
 			}
-			return ['${home}/.${browser_name}']
+			return [
+				join(config_home(), browser_name),
+				'${home}/.${browser_name}',
+			]
 		}
 	}
 }
@@ -434,25 +458,53 @@ struct ChromiumConfig {
 	keyring  string
 	profiles bool
 mut:
-	directory string
+	directories []string
 }
 
 fn chromium_cookies_database(profile ?string, mut config ChromiumConfig) !string {
-	mut search_root := config.directory
-	if name := profile {
-		if is_path(name) {
-			search_root = name
-			config.directory = if config.profiles { dirname(name) } else { name }
-		} else if config.profiles {
-			search_root = join(config.directory, name)
-		} else {
-			log_warning('%s does not support profiles', '${config.browser} does not support profiles')
-		}
+	mut search_root := config.directories.clone()
+	name := profile or { '' }
+	if name == '' {
+	} else if is_path(name) {
+		search_root = [name]
+		config.directories = [if config.profiles { dirname(name) } else { name }]
+	} else if config.profiles {
+		search_root = config.directories.map(chromium_profile(it, name))
+	} else {
+		log_warning('%s does not support profiles', '${config.browser} does not support profiles')
 	}
 
-	return find_most_recently_used_file([search_root], 'Cookies') or {
-		return value.new_error('FileNotFoundError', "Unable to find ${config.browser} cookies database in '${search_root}'")
+	return find_most_recently_used_file(search_root, 'Cookies') or {
+		// upstream has a tuple of directories, and makes a list of it for a profile
+		directories := if search_root.len == 1 {
+			search_root[0]
+		} else if name == '' {
+			value.tuple(search_root.map(v(it))).repr()
+		} else {
+			v(search_root).repr()
+		}
+		return value.new_error('FileNotFoundError', "Unable to find ${config.browser} cookies database in '${directories}'")
 	}
+}
+
+// chromium_profile is the directory of a profile, which can be given by the name that the browser
+// shows for it.
+fn chromium_profile(directory string, profile string) string {
+	name := profile_directory(join(directory, 'Local State'), profile) or {
+		log_debug("Error while searching profile '${profile}' (${value.error_name(err)}: ${err.msg()})")
+		profile
+	}
+	return join(directory, name)
+}
+
+fn profile_directory(state_path string, profile string) !string {
+	profiles := util.json_loads(util.read_file(state_path)!)!.at('profile', 'info_cache')!
+	for name, data in profiles.items() {
+		if data.at('name')! == v(profile) {
+			return name
+		}
+	}
+	return profile
 }
 
 fn chromium_browser_settings(browser_name string) ChromiumConfig {
@@ -521,16 +573,20 @@ fn chromium_browser_settings(browser_name string) ChromiumConfig {
 	browsers_without_profiles := ['opera']
 
 	return ChromiumConfig{
-		browser:   browser_name
-		directory: browser_dir
-		keyring:   keyring_name
-		profiles:  browser_name !in browsers_without_profiles
+		browser:     browser_name
+		directories: if browser_name == 'brave' {
+			[browser_dir, browser_dir.replace('Brave-Browser', 'Brave-Origin')]
+		} else {
+			[browser_dir]
+		}
+		keyring:     keyring_name
+		profiles:    browser_name !in browsers_without_profiles
 	}
 }
 
-fn chromium_cookie_decryptor(browser_root string, browser_keyring_name string, keyring string, meta_version i64) !ChromiumCookieDecryptor {
+fn chromium_cookie_decryptor(browser_roots []string, browser_keyring_name string, keyring string, meta_version i64) !ChromiumCookieDecryptor {
 	match state.platform {
-		'win32' { return new_windows_decryptor(browser_root, meta_version)! }
+		'win32' { return new_windows_decryptor(browser_roots, meta_version)! }
 		'darwin' { return new_mac_decryptor(browser_keyring_name, meta_version) }
 		else { return new_linux_decryptor(browser_keyring_name, keyring, meta_version)! }
 	}
@@ -686,8 +742,8 @@ struct WindowsChromiumCookieDecryptor {
 	offset        int
 }
 
-fn new_windows_decryptor(browser_root string, meta_version i64) !ChromiumCookieDecryptor {
-	v10_key := get_windows_v10_key(browser_root)!
+fn new_windows_decryptor(browser_roots []string, meta_version i64) !ChromiumCookieDecryptor {
+	v10_key := get_windows_v10_key(browser_roots)!
 	return WindowsChromiumCookieDecryptor{
 		v10_key:       if v10_key.is_none() { none } else { v10_key.to_bytes() }
 		cookie_counts: value.dict({
@@ -881,8 +937,8 @@ fn get_mac_keyring_password(browser_keyring_name string) ?[]u8 {
 }
 
 // get_windows_v10_key returns the key as bytes, or None.
-fn get_windows_v10_key(browser_root string) !Value {
-	path := find_most_recently_used_file([browser_root], 'Local State') or {
+fn get_windows_v10_key(browser_roots []string) !Value {
+	path := find_most_recently_used_file(browser_roots, 'Local State') or {
 		log_error('Unable to find Local State file', 'Unable to find Local State file')
 		return value.none_
 	}
@@ -1077,12 +1133,18 @@ fn pbkdf2_sha1(password []u8, salt []u8, iterations int, key_length int) []u8 {
 }
 
 fn decrypt_aes_cbc(ciphertext []u8, key []u8, offset int) !Value {
+	if ciphertext.len == 0 {
+		return v('')
+	}
 	initialization_vector := []u8{len: 16, init: ` `}
 	plaintext := aes.unpad_pkcs7(aes.aes_cbc_decrypt_bytes(ciphertext, key, initialization_vector)!)!
 	return v(decode(plaintext#[offset..]) or { return value.none_ })
 }
 
 fn decrypt_aes_gcm(ciphertext []u8, key []u8, nonce []u8, authentication_tag []u8, offset int) !Value {
+	if ciphertext.len == 0 {
+		return v('')
+	}
 	plaintext := aes.aes_gcm_decrypt_and_verify_bytes(ciphertext, key, authentication_tag, nonce) or {
 		log_warning('Failed to decrypt cookie (AES-GCM MAC)', 'Failed to decrypt cookie (AES-GCM MAC)')
 		return value.none_

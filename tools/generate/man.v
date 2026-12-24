@@ -83,6 +83,7 @@ fn parse_configuration(configuration string) map[string]map[string]map[string]st
 			// start of new option block
 			option_name = last.trim_space()
 			fields = map[string]string{}
+			name = ''
 		} else if option_name != '' && fields.len > 0 && raw == '' && last == '' {
 			// end of option block
 			options[option_name] = fields.clone()
@@ -93,6 +94,9 @@ fn parse_configuration(configuration string) map[string]map[string]map[string]st
 			if line[0].is_letter() {
 				name = line.trim_space()
 				fields[name] = ''
+			} else if name == '' {
+				// the title of something else
+				option_name = ''
 			} else {
 				line = text.strip(line)
 				if line.starts_with('* ') || line.starts_with('- ') {

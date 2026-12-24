@@ -235,8 +235,6 @@ def run(case, shared):
     from gallery_dl.extractor import common
     import requests
 
-    # with a thread, the order of messages and requests would depend on chance
-    common.AsynchronousMixin.__iter__ = common.Extractor.__iter__
     # a job gives its extractor a LoggerAdapter, which has this method
     logging.Logger.traceback = lambda self, exc: self.debug("", exc_info=exc)
 
@@ -469,7 +467,9 @@ def sites_of(args):
     if args.sites:
         return args.sites
     return sorted(d for d in os.listdir(base)
-                  if os.path.exists(os.path.join(base, d, "replay.json")))
+                  if os.path.exists(os.path.join(base, d, "replay.json"))
+                  # the port of such a site is older than the release in tools/upstream.py (#162)
+                  and not os.path.exists(os.path.join(base, d, "PENDING")))
 
 
 def record(site, args):

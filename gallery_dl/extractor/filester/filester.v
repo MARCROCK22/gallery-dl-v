@@ -13,7 +13,7 @@ import gallery_dl.random
 import gallery_dl.text
 import gallery_dl.value { new_dict, v }
 
-const base_pattern = r'(?:https?://)?(?:www\.)?filester\.me'
+const base_pattern = r'(?:https?://)?(?:www\.)?filester\.(?:me|s[hi]|gg)'
 
 // site is what the classes have in common.
 const site = Class{

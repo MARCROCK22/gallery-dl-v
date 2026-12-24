@@ -32,7 +32,7 @@ pub const classes = [
 		...site
 		name:        'FanboxCreatorExtractor'
 		subcategory: 'creator'
-		pattern:     r'(?:https?://)?(?:(?!www\.)([\w-]+)\.fanbox\.cc|(?:www\.)?fanbox\.cc/@([\w-]+))(?:/posts)?/?$'
+		pattern:     r'(?:https?://)?(?:(?!www\.)([\w-]+)\.fanbox\.cc|(?:www\.)?fanbox\.cc/@([\w-]+))(?:/posts)?/?(?:\?([^#]+))?$'
 		example:     'https://USER.fanbox.cc/'
 		new:         fn () Site {
 			return &FanboxCreator{}

@@ -108,6 +108,11 @@ pub fn (b Backoff) get(n int) f64 {
 	return if b.limited { math.min(res, f64(b.max)) } else { res }
 }
 
+// no_wait is the Backoff of an option that is set to 0.
+pub const no_wait = Backoff{
+	set: true
+}
+
 // build_duration_func_ex makes a Backoff out of a duration, 'linear[:start[:max]]=duration' or
 // 'exponential[:base[:start[:max]]]=duration'.
 pub fn build_duration_func_ex(x Value) !Backoff {

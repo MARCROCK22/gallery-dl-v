@@ -51,15 +51,13 @@ pub const classes = [
 	},
 	Class{
 		...site
-		name:          'AryionWatchExtractor'
-		subcategory:   'watch'
+		name:          'AryionMessagepageExtractor'
+		subcategory:   'messagepage'
 		directory_fmt: ['{category}', '{user!l}']
 		archive_fmt:   '{id}'
 		pattern:       base_pattern + r'/messagepage\.php()'
 		example:       'https://aryion.com/g4/messagepage.php'
-		new:           fn () Site {
-			return &AryionWatch{}
-		}
+		new:           extractor.unported
 	},
 	Class{
 		...site
@@ -96,6 +94,18 @@ pub const classes = [
 		example:       'https://aryion.com/g4/view/12345'
 		new:           fn () Site {
 			return &AryionPost{}
+		}
+	},
+	Class{
+		...site
+		name:          'AryionWatchExtractor'
+		subcategory:   'watch'
+		directory_fmt: ['{category}', '{user!l}']
+		archive_fmt:   '{id}'
+		pattern:       base_pattern + r'/watch\.php\?id=([^&#]+)'
+		example:       'https://aryion.com/g4/watch.php?id=USER'
+		new:           fn () Site {
+			return &AryionWatch{}
 		}
 	},
 ]

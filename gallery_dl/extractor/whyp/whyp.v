@@ -28,8 +28,8 @@ pub const classes = [
 		...site
 		name:        'WhypAudioExtractor'
 		subcategory: 'audio'
-		pattern:     base_pattern + r'/tracks/(\d+)(?:/[^/?#]+)?/?(?:\?([^#]+))?'
-		example:     'https://whyp.it/tracks/12345/SLUG'
+		pattern:     base_pattern + r'/tracks/(?:([^/?#]+-\w+)|(\d+)(?:/[^/?#]+)?)/?(?:\?([^#]+))?'
+		example:     'https://whyp.it/tracks/NAME-ID'
 		new:         fn () Site {
 			return &WhypAudio{}
 		}
@@ -38,8 +38,8 @@ pub const classes = [
 		...site
 		name:        'WhypUserExtractor'
 		subcategory: 'user'
-		pattern:     base_pattern + r'/users/(\d+)(?:/[^/?#]+)?/?(?:\?([^#]+))?'
-		example:     'https://whyp.it/users/123/NAME'
+		pattern:     base_pattern + r'/users/(?:([^/?#]+-\w+)|(\d+)(?:/[^/?#]+)?)/?(?:\?([^#]+))?'
+		example:     'https://whyp.it/users/NAME-ID'
 		new:         fn () Site {
 			return &WhypUser{}
 		}
@@ -48,8 +48,8 @@ pub const classes = [
 		...site
 		name:        'WhypCollectionExtractor'
 		subcategory: 'collection'
-		pattern:     base_pattern + r'/collections/(\d+)(?:/[^/?#]+)?/?(?:\?([^#]+))?'
-		example:     'https://whyp.it/collections/123/NAME'
+		pattern:     base_pattern + r'/collections/(?:([^/?#]+-\w+)|(\d+)(?:/[^/?#]+)?)/?(?:\?([^#]+))?'
+		example:     'https://whyp.it/collections/NAME-ID'
 		new:         fn () Site {
 			return &WhypCollection{}
 		}

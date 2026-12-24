@@ -8,6 +8,7 @@
 module util
 
 import crypto.md5 as crypto_md5
+import math
 import gallery_dl.random
 import crypto.sha1 as crypto_sha1
 import encoding.base64
@@ -17,6 +18,7 @@ import os.user
 import time
 import gallery_dl.aes
 import gallery_dl.dt
+import gallery_dl.expr
 import gallery_dl.fs
 import gallery_dl.text
 import gallery_dl.value { Value, new_dict, v }
@@ -58,6 +60,26 @@ pub fn b36decode(data string) !Value {
 	return value.parse_int(data, 36) or {
 		return value.new_error('ValueError', 'invalid literal for int() with base 36: ${value.str_repr(data)}')
 	}
+}
+
+// b64encode is base64 without padding.
+pub fn b64encode(s []u8) string {
+	return base64.encode(s).trim_right('=')
+}
+
+// b64rencode is base64 with padding.
+pub fn b64rencode(s []u8) string {
+	return base64.encode(s)
+}
+
+// b64decode is the text that base64, with or without padding, stands for.
+pub fn b64decode(data string) !string {
+	return text.decode_utf8(b64rdecode(data + '==')!)!
+}
+
+// b64rdecode are the bytes that base64 with padding stands for.
+pub fn b64rdecode(data string) ![]u8 {
+	return aes.a2b_base64(data) or { return value.new_error('Error', err.msg()) }
 }
 
 @[params]
@@ -127,7 +149,7 @@ pub fn contains(values Value, elements Value, separator ...string) bool {
 			vals = v(values.s.split(sep))
 		}
 	}
-	if elements.kind != .list {
+	if elements.kind !in [.list, .tuple] {
 		return vals.contains(elements)
 	}
 	for e in elements.arr() {
@@ -153,16 +175,39 @@ pub fn generate_token(size ...int) string {
 	return hex.encode(random.randbytes(size[0] or { 16 }))
 }
 
-// format_value is a number with a suffix for its size: 12345 is '12.34k'.
-pub fn format_value(num i64, suffixes ...string) string {
+// generate_uuid generates a UUIDv4 in hex representation.
+pub fn generate_uuid() string {
+	mut b := random.randbytes(16)
+	b[6] = (b[6] & 0x0f) | 0x40
+	b[8] = (b[8] & 0x3f) | 0x80
+	s := hex.encode(b)
+	return '${s[..8]}-${s[8..12]}-${s[12..16]}-${s[16..20]}-${s[20..]}'
+}
+
+const suffixes = 'KMGTPEZY'
+
+// format_bytes_decimal is a number with a suffix for its size: 12345 is '12.34K'.
+pub fn format_bytes_decimal(num i64) string {
 	s := num.str()
 	index := s.len - 4
 	if index >= 0 {
 		offset := (s.len - 1) % 3 + 1
-		letters := suffixes[0] or { 'kMGTPEZY' }
-		return '${s[..offset]}.${s[offset..offset + 2]}${letters[index / 3..index / 3 + 1]}'
+		return '${s[..offset]}.${s[offset..offset + 2]}${suffixes[index / 3..index / 3 + 1]}'
 	}
 	return s
+}
+
+// format_bytes_binary is a number with a suffix for its size in steps of 1024: 12345 is '12.06Ki'.
+pub fn format_bytes_binary(num i64) string {
+	if num <= 0 {
+		return '0'
+	}
+	index := int(math.log2(f64(num)) / 10)
+	if index < 1 {
+		return num.str()
+	}
+	number := expr.format_value(v(f64(num) / math.pow(1024, index)), '.2f') or { return '0' }
+	return '${number}${suffixes[index - 1..index]}i'
 }
 
 // combine_dict recursively combines the contents of 'b' into 'a'.
@@ -410,17 +455,13 @@ pub const codes = {
 
 // basic_auth is the value of an Authorization header: upstream's HTTPBasicAuth.
 pub fn basic_auth(username string, password string, typ ...string) string {
-	mut latin1 := []u8{}
-	for r in '${username}:${password}'.runes() {
-		latin1 << if r < 0x100 { u8(r) } else { `?` }
-	}
-	return '${typ[0] or { 'Basic' }} ${base64.encode(latin1)}'
+	return '${typ[0] or { 'Basic' }} ${base64.encode_str('${username}:${password}')}'
 }
 
 // The browsers release a version every 28 days.
 const ord_today = value.days_from_civil(time.utc().year, time.utc().month, time.utc().day) + 719163
-const ff_ver = (ord_today - 735_513) / 28 // 147 on 2026-01-13
-const ch_ver = (ord_today - 735_599) / 28 // 143 on 2025-12-18
+const ff_ver = (ord_today - 735_534) / 28 // 153 on 2026-07-21
+const ch_ver = (ord_today - 735_597) / 28 // 150 on 2026-06-30
 
 pub const windows = os.user_os() == 'windows'
 
@@ -429,8 +470,8 @@ pub const executable = true
 
 pub const special_extractors = ['oauth', 'recursive', 'generic']
 
-pub const exts_image = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'svg', 'psd', 'ico', 'webp', 'avif',
-	'heic', 'heif']
+pub const exts_image = ['jpg', 'jpeg', 'jpe', 'jfif', 'jif', 'jfi', 'png', 'gif', 'bmp', 'webp',
+	'avif', 'heic', 'heif', 'svg', 'psd', 'ico']
 pub const exts_video = ['mp4', 'm4v', 'mov', 'webm', 'mkv', 'ogv', 'flv', 'avi', 'wmv']
 pub const exts_archive = ['zip', 'rar', '7z', 'tar', 'gz', 'bz2', 'lzma', 'xz']
 

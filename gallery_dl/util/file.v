@@ -65,6 +65,45 @@ pub fn lexists(path string) bool {
 	return true
 }
 
+@[heap]
+struct Symlinks {
+mut:
+	follow bool
+}
+
+const symlinks = &Symlinks{}
+
+// follow_symlinks makes follow() do something ("follow-symlinks").
+pub fn follow_symlinks() {
+	mut s := unsafe { symlinks }
+	s.follow = true
+}
+
+// follow is the file that a symbolic link is for, so that a new one takes the place of that file
+// instead of the one of the link.
+pub fn follow(path string) string {
+	return if symlinks.follow && os.is_link(path) { target(path, 0) } else { path }
+}
+
+// target is Python's os.path.realpath(path) of a link. os.real_path() needs a file that exists.
+fn target(path string, depth int) string {
+	$if !windows {
+		if !os.exists(path) && depth < 40 {
+			directory := os.real_path(os.dir(path))
+			if os.is_link(path) {
+				link := os.readlink(path) or { return path }
+				return target(if os.is_abs_path(link) {
+					link
+				} else {
+					os.join_path(directory, link)
+				}, depth + 1)
+			}
+			return os.join_path(directory, os.file_name(path))
+		}
+	}
+	return os.real_path(path)
+}
+
 // copyfile is Python's shutil.copyfile(src, dst).
 pub fn copyfile(src string, dst string) ! {
 	mut fsrc := open_file(src, 'rb')!

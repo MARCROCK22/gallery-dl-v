@@ -52,6 +52,15 @@ pub const classes = [
 	},
 	Class{
 		...site
+		name:        'ImxtwImageExtractor'
+		category:    'imxtw'
+		subcategory: 'image'
+		pattern:     r'(?:https?://)?(?:www\.)?(imx\.(?:bz|tw)/(\w+))'
+		example:     'https://imx.bz/ID'
+		new:         extractor.unported
+	},
+	Class{
+		...site
 		name:        'AcidimgImageExtractor'
 		category:    'acidimg'
 		subcategory: 'image'
@@ -126,9 +135,9 @@ pub const classes = [
 		name:        'PixhostImageExtractor'
 		category:    'pixhost'
 		subcategory: 'image'
-		root:        'https://pixhost.to'
-		pattern:     r'(?:https?://)?(?:www\.)?pixhost\.(?:to|org)(/show/\d+/(\d+)_[^/?#]+)'
-		example:     'https://pixhost.to/show/123/12345_NAME.EXT'
+		root:        'https://pixhost.cc'
+		pattern:     r'(?:https?://)?(?:www\.)?pixhost\.(?:cc|to|org)(/show/\d+/(\d+)_[^/?#]+)'
+		example:     'https://pixhost.cc/show/123/12345_NAME.EXT'
 		new:         fn () Site {
 			return &PixhostImage{}
 		}
@@ -138,9 +147,9 @@ pub const classes = [
 		name:        'PixhostGalleryExtractor'
 		category:    'pixhost'
 		subcategory: 'gallery'
-		root:        'https://pixhost.to'
-		pattern:     r'(?:https?://)?(?:www\.)?pixhost\.(?:to|org)(/gallery/([^/?#]+))'
-		example:     'https://pixhost.to/gallery/ID'
+		root:        'https://pixhost.cc'
+		pattern:     r'(?:https?://)?(?:www\.)?pixhost\.(?:cc|to|org)(/gallery/([^/?#]+))'
+		example:     'https://pixhost.cc/gallery/ID'
 		new:         fn () Site {
 			return &PixhostGallery{}
 		}
@@ -227,6 +236,15 @@ pub const classes = [
 		new:         fn () Site {
 			return &FappicImage{}
 		}
+	},
+	Class{
+		...site
+		name:        'FastpicImageExtractor'
+		category:    'fastpic'
+		subcategory: 'image'
+		pattern:     r'(?:https?://)?((?:www\.)?fastpic\.org/view/\d+/\d+/\d+/(\w{10,})\.[\w\.]+)'
+		example:     'https://fastpic.org/view/1/2000/1000/abcde12345.EXT.html'
+		new:         extractor.unported
 	},
 	Class{
 		...site

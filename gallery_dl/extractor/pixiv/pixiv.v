@@ -137,7 +137,7 @@ pub const classes = [
 		subcategory:   'search'
 		directory_fmt: ['{category}', 'search', '{search[word]}']
 		archive_fmt:   's_{search[word]}_{id}{num}.{extension}'
-		pattern:       base_pattern + r'/(?:(?:en/)?tags/([^/?#]+)(?:/[^/?#]+)?/?|search\.php)(?:\?([^#]+))?'
+		pattern:       base_pattern + r'/(?:(?:en/)?tags/([^/?#]+)(?:/[^/?#]+)?/?|search(?:\.php)?)(?:\?([^#]+))?'
 		example:       'https://www.pixiv.net/en/tags/TAG'
 		new:           fn () Site {
 			return &PixivSearch{}

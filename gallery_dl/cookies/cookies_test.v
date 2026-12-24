@@ -23,10 +23,21 @@ INSERT INTO moz_cookies VALUES ('personal', '4', 'other.com', '/', 1, 1900000000
 INSERT INTO moz_cookies VALUES ('eleven', '5', '.other.com', '/', 1, 1900000000, '^userContextId=11');
 INSERT INTO moz_cookies VALUES ('extra', '6', 'other.com', '/', 0, 1900000000, '^userContextId=6&firstPartyDomain=x')"
 
+// a database with milliseconds
+const firefox_sql_new = "CREATE TABLE moz_cookies(name TEXT, value TEXT, host TEXT, path TEXT, isSecure INTEGER, expiry INTEGER, originAttributes TEXT);
+PRAGMA user_version = 16;
+INSERT INTO moz_cookies VALUES ('new', '8', 'example.org', '/', 0, 1900000000500, '^userContextId=2');
+INSERT INTO moz_cookies VALUES ('none', '9', 'example.org', '/', 0, NULL, '^userContextId=3')"
+
 const firefox_containers = '{"version": 5, "identities": [
 {"userContextId": 9, "public": false},
 {"userContextId": 1, "l10nID": "userContextPersonal.label", "public": true},
 {"userContextId": 6, "name": "Extra", "public": true}]}'
+
+const firefox_containers_new = '{"version": 5, "identities": [
+{"userContextId": 1, "l10nId": "user-context-personal"},
+{"userContextId": 2, "l10nId": "user-context-work-2"},
+{"userContextId": 3, "l10nId": "user-context-work-2", "name": "Bank"}]}'
 
 const firefox_sql_other = "CREATE TABLE moz_cookies(name TEXT, value TEXT, host TEXT, path TEXT, isSecure INTEGER, expiry INTEGER, originAttributes TEXT);
 INSERT INTO moz_cookies VALUES ('other', '7', 'example.org', '/', 0, 1900000000, '')"
@@ -74,7 +85,7 @@ const security = r'#!/bin/sh
 
 const binarycookies = '636f6f6b00000003000001150000000c0000005a0000010003000000180000006c000000bb00000000000000540000000000000005000000000000003800000045000000490000004b0000000000000000000000000060401482c5410000008093dcc4412e6578616d706c652e6f726700736964002f0076c3a46c75650000004f0000000000000000000000000000003800000044000000480000004a0000000000000000000000000000000000000000000000000000006578616d706c652e6f726700626164002f00fffe0000005a0000000000000000000000000000003c0000004c00000051000000570000000000000000000000000000000000f8bf0000000000000000616263647777772e6578616d706c652e6f7267006e616d65002f7061746800000000000001000000000000000000000001000100000010000000000000004a000000000000000100000000000000380000004200000044000000460000000000000000000000000000401482c54100000000000000006f746865722e636f6d0061002f00620000000000000000000000'
 
-const browser_directories = r'win32 brave: %LOCALAPPDATA%/BraveSoftware\Brave-Browser\User Data Brave true
+const browser_directories = r'win32 brave: %LOCALAPPDATA%/BraveSoftware\Brave-Browser\User Data %LOCALAPPDATA%/BraveSoftware\Brave-Origin\User Data Brave true
 win32 chrome: %LOCALAPPDATA%/Google\Chrome\User Data Chrome true
 win32 chromium: %LOCALAPPDATA%/Chromium\User Data Chromium true
 win32 edge: %LOCALAPPDATA%/Microsoft\Edge\User Data Chromium true
@@ -85,7 +96,7 @@ win32 firefox: %APPDATA%/Mozilla\Firefox\Profiles
 win32 librewolf: %APPDATA%/librewolf\Profiles
 win32 zen: %APPDATA%/zen\Profiles
 win32 floorp: %APPDATA%/Floorp\Profiles
-darwin brave: TMP/home/Library/Application Support/BraveSoftware/Brave-Browser Brave true
+darwin brave: TMP/home/Library/Application Support/BraveSoftware/Brave-Browser TMP/home/Library/Application Support/BraveSoftware/Brave-Origin Brave true
 darwin chrome: TMP/home/Library/Application Support/Google/Chrome Chrome true
 darwin chromium: TMP/home/Library/Application Support/Chromium Chromium true
 darwin edge: TMP/home/Library/Application Support/Microsoft Edge Microsoft Edge true
@@ -96,7 +107,7 @@ darwin firefox: TMP/home/Library/Application Support/Firefox/Profiles
 darwin librewolf: TMP/home/Library/Application Support/librewolf/Profiles
 darwin zen: TMP/home/Library/Application Support/zen/Profiles
 darwin floorp: TMP/home/Library/Application Support/Floorp/Profiles
-linux brave: TMP/config/BraveSoftware/Brave-Browser Brave true
+linux brave: TMP/config/BraveSoftware/Brave-Browser TMP/config/BraveSoftware/Brave-Origin Brave true
 linux chrome: TMP/config/google-chrome Chrome true
 linux chromium: TMP/config/chromium Chromium true
 linux edge: TMP/config/microsoft-edge Chromium true
@@ -104,9 +115,9 @@ linux opera: TMP/config/opera Chromium false
 linux thorium: TMP/config/Thorium Thorium true
 linux vivaldi: TMP/config/vivaldi Chrome true
 linux firefox: TMP/config/mozilla/firefox TMP/home/.mozilla/firefox TMP/home/.var/app/org.mozilla.firefox/config/mozilla/firefox TMP/home/.var/app/org.mozilla.firefox/.mozilla/firefox TMP/home/snap/firefox/common/.mozilla/firefox
-linux librewolf: TMP/home/.librewolf
-linux zen: TMP/home/.zen
-linux floorp: TMP/home/.floorp'
+linux librewolf: TMP/config/librewolf TMP/home/.librewolf
+linux zen: TMP/config/zen TMP/home/.zen
+linux floorp: TMP/config/floorp TMP/home/.floorp'
 
 const dbus_hello = '6c01000100000000010000006d00000001016f00150000002f6f72672f667265656465736b746f702f4442757300000002017300140000006f72672e667265656465736b746f702e4442757300000000030173000500000048656c6c6f00000006017300140000006f72672e667265656465736b746f702e4442757300000000'
 
@@ -224,6 +235,7 @@ fn test_firefox() {
 
 	check('["firefox"]', '[debug] Extracting cookies from TMP/home/.mozilla/firefox/aaaa.default/cookies.sqlite
 [debug] Only loading cookies not belonging to any container
+[debug] Cookies database version: 0
 [info] Extracted 4 cookies from Firefox
 sid=välue; Domain=.example.org; Path=/; Secure=true; Expires=1900000000
 a=1; Domain=example.org; Path=/path; Secure=false; Expires=1800000000
@@ -231,6 +243,7 @@ b=2; Domain=www.example.org; Path=; Secure=false; Expires=0
 session=; Domain=; Path=/; Secure=false; Expires=None')!
 
 	check('["Firefox", "aaaa.default", null, "all"]', '[debug] Extracting cookies from TMP/home/.mozilla/firefox/aaaa.default/cookies.sqlite
+[debug] Cookies database version: 0
 [info] Extracted 8 cookies from Firefox
 sid=välue; Domain=.example.org; Path=/; Secure=true; Expires=1900000000
 a=1; Domain=example.org; Path=/path; Secure=false; Expires=1800000000
@@ -243,17 +256,20 @@ extra=6; Domain=other.com; Path=/; Secure=false; Expires=1900000000')!
 
 	check('["firefox", "bbbb.other", "", "none"]', '[debug] Extracting cookies from TMP/home/.mozilla/firefox/bbbb.other/cookies.sqlite
 [debug] Only loading cookies not belonging to any container
+[debug] Cookies database version: 0
 [info] Extracted 1 cookies from Firefox
 other=7; Domain=example.org; Path=/; Secure=false; Expires=1900000000')!
 
 	check('["firefox", "TMP/home/.mozilla/firefox/aaaa.default", null, "Personal"]', "[debug] Extracting cookies from TMP/home/.mozilla/firefox/aaaa.default/cookies.sqlite
 [debug] Only loading cookies from container 'Personal' (ID 1)
+[debug] Cookies database version: 0
 [info] Extracted 2 cookies from Firefox
 personal=3; Domain=.example.org; Path=/; Secure=true; Expires=1900000000
 personal=4; Domain=other.com; Path=/; Secure=true; Expires=1900000000")!
 
 	check('["firefox", "", "", "Extra"]', "[debug] Extracting cookies from TMP/home/.mozilla/firefox/aaaa.default/cookies.sqlite
 [debug] Only loading cookies from container 'Extra' (ID 6)
+[debug] Cookies database version: 0
 [info] Extracted 1 cookies from Firefox
 extra=6; Domain=other.com; Path=/; Secure=false; Expires=1900000000")!
 
@@ -268,12 +284,14 @@ ValueError: Unable to find Firefox container 'Personal'")!
 FileNotFoundError: [Errno 2] No such file or directory: 'TMP/a%41?#/containers.json'")!
 
 	check('["firefox", null, null, "all", "example.org"]', '[debug] Extracting cookies from TMP/home/.mozilla/firefox/aaaa.default/cookies.sqlite
+[debug] Cookies database version: 0
 [info] Extracted 3 cookies from Firefox
 sid=välue; Domain=.example.org; Path=/; Secure=true; Expires=1900000000
 a=1; Domain=example.org; Path=/path; Secure=false; Expires=1800000000
 personal=3; Domain=.example.org; Path=/; Secure=true; Expires=1900000000')!
 
 	check('["firefox", null, null, "all", ".example.org"]', '[debug] Extracting cookies from TMP/home/.mozilla/firefox/aaaa.default/cookies.sqlite
+[debug] Cookies database version: 0
 [info] Extracted 4 cookies from Firefox
 sid=välue; Domain=.example.org; Path=/; Secure=true; Expires=1900000000
 a=1; Domain=example.org; Path=/path; Secure=false; Expires=1800000000
@@ -282,12 +300,14 @@ personal=3; Domain=.example.org; Path=/; Secure=true; Expires=1900000000')!
 
 	check('["firefox", null, null, "Personal", "other.com"]', "[debug] Extracting cookies from TMP/home/.mozilla/firefox/aaaa.default/cookies.sqlite
 [debug] Only loading cookies from container 'Personal' (ID 1)
+[debug] Cookies database version: 0
 [info] Extracted 1 cookies from Firefox
 personal=4; Domain=other.com; Path=/; Secure=true; Expires=1900000000")!
 
 	check('["firefox", "TMP/a%41?#"]', '[debug] Extracting cookies from TMP/a%41?#/cookies.sqlite
 [debug] Only loading cookies not belonging to any container
 [debug] Falling back to temporary database copy (OperationalError: unable to open database file)
+[debug] Cookies database version: 0
 [info] Extracted 1 cookies from Firefox
 other=7; Domain=example.org; Path=/; Secure=false; Expires=1900000000')!
 
@@ -296,6 +316,31 @@ other=7; Domain=example.org; Path=/; Secure=false; Expires=1900000000')!
 DatabaseError: file is not a database')!
 
 	check('["librewolf"]', 'FileNotFoundError: Unable to find Librewolf cookies database')!
+
+	write_database('config/librewolf/cccc.new/cookies.sqlite', firefox_sql_new, 1700000000)!
+	write_file('config/librewolf/cccc.new/containers.json', firefox_containers_new, 0o644)!
+	check('["librewolf", "cccc.new", null, "all"]', '[debug] Extracting cookies from TMP/config/librewolf/cccc.new/cookies.sqlite
+[debug] Cookies database version: 16
+[info] Extracted 2 cookies from Librewolf
+new=8; Domain=example.org; Path=/; Secure=false; Expires=1900000000
+none=9; Domain=example.org; Path=/; Secure=false; Expires=None')!
+	check('["librewolf", null, null, "work-2"]', "[debug] Extracting cookies from TMP/config/librewolf/cccc.new/cookies.sqlite
+[debug] Only loading cookies from container 'work-2' (ID 2)
+[debug] Cookies database version: 16
+[info] Extracted 1 cookies from Librewolf
+new=8; Domain=example.org; Path=/; Secure=false; Expires=1900000000")!
+	check('["librewolf", null, null, "2"]', "[debug] Extracting cookies from TMP/config/librewolf/cccc.new/cookies.sqlite
+[debug] Only loading cookies from container '2' (ID 2)
+[debug] Cookies database version: 16
+[info] Extracted 1 cookies from Librewolf
+new=8; Domain=example.org; Path=/; Secure=false; Expires=1900000000")!
+	check('["librewolf", null, null, "Bank"]', "[debug] Extracting cookies from TMP/config/librewolf/cccc.new/cookies.sqlite
+[debug] Only loading cookies from container 'Bank' (ID 3)
+[debug] Cookies database version: 16
+[info] Extracted 1 cookies from Librewolf
+none=9; Domain=example.org; Path=/; Secure=false; Expires=None")!
+	check('["librewolf", null, null, "work"]', "[debug] Extracting cookies from TMP/config/librewolf/cccc.new/cookies.sqlite
+ValueError: Unable to find Firefox container 'work'")!
 }
 
 fn test_chromium() {
@@ -359,7 +404,8 @@ v11=; Domain=example.org; Path=/path; Secure=false; Expires=1800000000")!
 v10=value of v10 ✓; Domain=.example.org; Path=/; Secure=true; Expires=1900000000
 v11=value of v11; Domain=example.org; Path=/path; Secure=false; Expires=1800000000")!
 
-	check('["chrome", "Profile 1", "kwallet", null, ".example.org"]', "[debug] Extracting cookies from TMP/config/google-chrome/Profile 1/Network/Cookies
+	check('["chrome", "Profile 1", "kwallet", null, ".example.org"]', "[debug] Error while searching profile 'Profile 1' (FileNotFoundError: [Errno 2] No such file or directory: 'TMP/config/google-chrome/Local State')
+[debug] Extracting cookies from TMP/config/google-chrome/Profile 1/Network/Cookies
 [warning] Failed to get cookie database meta version (OperationalError: no such table: meta)
 [debug] Chosen keyring: kwallet
 [debug] Using kwallet-query to obtain password from kwallet
@@ -387,7 +433,33 @@ nothing=; Domain=other.com; Path=; Secure=false; Expires=None")!
 
 	check('["vivaldi", null, "basictext"]', "FileNotFoundError: Unable to find vivaldi cookies database in 'TMP/config/vivaldi'")!
 
-	check('["chromium", "Default", "basictext"]', "FileNotFoundError: Unable to find chromium cookies database in 'TMP/config/chromium/Default'")!
+	check('["brave", null, "basictext"]', "FileNotFoundError: Unable to find brave cookies database in '('TMP/config/BraveSoftware/Brave-Browser', 'TMP/config/BraveSoftware/Brave-Origin')'")!
+	check('["brave", "Work", "basictext"]', "[debug] Error while searching profile 'Work' (FileNotFoundError: [Errno 2] No such file or directory: 'TMP/config/BraveSoftware/Brave-Browser/Local State')
+[debug] Error while searching profile 'Work' (FileNotFoundError: [Errno 2] No such file or directory: 'TMP/config/BraveSoftware/Brave-Origin/Local State')
+FileNotFoundError: Unable to find brave cookies database in '['TMP/config/BraveSoftware/Brave-Browser/Work', 'TMP/config/BraveSoftware/Brave-Origin/Work']'")!
+	write_database('config/BraveSoftware/Brave-Origin/Profile 2/Cookies', chrome_sql_old, 1600000000)!
+	write_file('config/BraveSoftware/Brave-Origin/Local State', '{"profile": {"info_cache": {"Default": {"name": "Me"}, "Profile 2": {"name": "Work"}}}}', 0o644)!
+	write_file('config/BraveSoftware/Brave-Browser/Local State', '{"profile": {}}', 0o644)!
+	check('["brave", null, "basictext", null, "other.com"]', "[debug] Extracting cookies from TMP/config/BraveSoftware/Brave-Origin/Profile 2/Cookies
+[warning] Failed to get cookie database meta version (OperationalError: no such table: meta)
+[debug] Chosen keyring: basictext
+[info] Extracted 2 cookies from Brave (1 could not be decrypted)
+[debug] version breakdown: {'v10': 0, 'v11': 0, 'other': 1, 'unencrypted': 2}
+plain=not encrypted; Domain=.other.com; Path=/; Secure=false; Expires=-11644473600
+nothing=; Domain=other.com; Path=; Secure=false; Expires=None")!
+	check('["brave", "Work", "basictext", null, "other.com"]', "[debug] Error while searching profile 'Work' (KeyError: 'info_cache')
+[debug] Extracting cookies from TMP/config/BraveSoftware/Brave-Origin/Profile 2/Cookies
+[warning] Failed to get cookie database meta version (OperationalError: no such table: meta)
+[debug] Chosen keyring: basictext
+[info] Extracted 2 cookies from Brave (1 could not be decrypted)
+[debug] version breakdown: {'v10': 0, 'v11': 0, 'other': 1, 'unencrypted': 2}
+plain=not encrypted; Domain=.other.com; Path=/; Secure=false; Expires=-11644473600
+nothing=; Domain=other.com; Path=; Secure=false; Expires=None")!
+	check('["brave", "None", "basictext"]', "[debug] Error while searching profile 'None' (KeyError: 'info_cache')
+FileNotFoundError: Unable to find brave cookies database in '['TMP/config/BraveSoftware/Brave-Browser/None', 'TMP/config/BraveSoftware/Brave-Origin/None']'")!
+
+	check('["chromium", "Default", "basictext"]', "[debug] Error while searching profile 'Default' (FileNotFoundError: [Errno 2] No such file or directory: 'TMP/config/chromium/Local State')
+FileNotFoundError: Unable to find chromium cookies database in 'TMP/config/chromium/Default'")!
 
 	check('["chrome", "TMP/broken", "basictext"]', '[debug] Extracting cookies from TMP/broken/Cookies
 [warning] Failed to get cookie database meta version (DatabaseError: file is not a database)
@@ -464,7 +536,8 @@ fn test_macos() {
 old=old välue; Domain=example.org; Path=/; Secure=false; Expires=None")!
 
 	write_file('bin/security', security, 0o755)!
-	check('["chrome", "Default"]', "[debug] Extracting cookies from TMP/home/Library/Application Support/Google/Chrome/Default/Cookies
+	check('["chrome", "Default"]', "[debug] Error while searching profile 'Default' (FileNotFoundError: [Errno 2] No such file or directory: 'TMP/home/Library/Application Support/Google/Chrome/Local State')
+[debug] Extracting cookies from TMP/home/Library/Application Support/Google/Chrome/Default/Cookies
 [debug] Using find-generic-password to obtain password from OSX keychain
 [info] Extracted 2 cookies from Chrome
 [debug] version breakdown: {'v10': 1, 'other': 1, 'unencrypted': 0}
@@ -556,7 +629,7 @@ fn test_browser_directories() {
 		set_platform(name)
 		for browser in supported_browsers_chromium {
 			c := chromium_browser_settings(browser)
-			lines << '${name} ${c.browser}: ${c.directory} ${c.keyring} ${c.profiles}'
+			lines << '${name} ${c.browser}: ${c.directories.join(' ')} ${c.keyring} ${c.profiles}'
 		}
 		for browser in supported_browsers_firefox {
 			lines << '${name} ${browser}: ${firefox_browser_directory(browser).join(' ')}'
@@ -570,11 +643,11 @@ fn test_browser_directories() {
 		os.unsetenv('LOCALAPPDATA')
 		os.setenv('XDG_CONFIG_HOME', '${tmp}/config', true)
 	}
-	assert chromium_browser_settings('vivaldi').directory == '${tmp}/home/.config/vivaldi'
+	assert chromium_browser_settings('vivaldi').directories == ['${tmp}/home/.config/vivaldi']
 	assert firefox_browser_directory('firefox')[0] == '${tmp}/home/.config/mozilla/firefox'
 	set_platform('win32')
-	assert chromium_browser_settings('opera').directory == r'C:\Roaming/Opera Software\Opera Stable'
-	assert chromium_browser_settings('edge').directory == r'C:\Local/Microsoft\Edge\User Data'
+	assert chromium_browser_settings('opera').directories == [r'C:\Roaming/Opera Software\Opera Stable']
+	assert chromium_browser_settings('edge').directories == [r'C:\Local/Microsoft\Edge\User Data']
 	assert firefox_browser_directory('zen') == [r'C:\Roaming/zen\Profiles']
 	assert lines.join('\n').replace(tmp, 'TMP') == browser_directories
 }

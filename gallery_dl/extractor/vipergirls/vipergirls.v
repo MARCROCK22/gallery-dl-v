@@ -13,7 +13,7 @@ import gallery_dl.text
 import gallery_dl.value { Value, v }
 import gallery_dl.xml
 
-const base_pattern = r'(?:https?://)?(?:www\.)?vipergirls\.to'
+const base_pattern = r'(?:https?://)?(?:www\.)?(?:viper(?:(?:girls)?\.to|bb\.rocks|kats\.eu|ohilia\.art|proxy\.org|vault\.link)|planetviper\.club)'
 
 // site is what the classes have in common.
 const site = Class{

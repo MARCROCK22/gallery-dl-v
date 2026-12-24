@@ -241,6 +241,9 @@ def parse_command_line(module, argv):
                 key, _, value = h.partition(":")
                 std_headers[key] = value
 
+    if getattr(opts, "impersonate", None) is not None:
+        opts.impersonate = module.ImpersonateTarget.from_str(
+            opts.impersonate.lower())
     if opts.ratelimit is not None:
         opts.ratelimit = parse_bytes(opts.ratelimit)
     if getattr(opts, "throttledratelimit", None) is not None:
@@ -581,6 +584,7 @@ def parse_command_line(module, argv):
         "geo_bypass_ip_block": getattr(
             opts, "geo_bypass_ip_block", None),
         "compat_opts": compat_opts,
+        "impersonate": getattr(opts, "impersonate", None),
     }
 
 

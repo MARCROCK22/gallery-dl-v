@@ -297,6 +297,7 @@ const default_map = [
 	['coomerparty', 'coomer'],
 	['kemonoparty', 'kemono'],
 	['giantessbooru', 'sizebooru'],
+	['koharu', 'schalenetwork'],
 	['naver', 'naver-blog'],
 	['chzzk', 'naver-chzzk'],
 	['naverwebtoon', 'naver-webtoon'],
@@ -327,8 +328,9 @@ pub fn remap_categories() {
 		}
 	}
 	for pair in pairs {
-		if opts.has(pair[0]) && !opts.has(pair[1]) {
-			opts.set(pair[1], opts.get(pair[0]))
+		if opts.has(pair[0]) {
+			old := opts.get(pair[0])
+			opts.set(pair[1], if opts.has(pair[1]) { old.merge(opts.get(pair[1])) } else { old })
 		}
 	}
 }
@@ -355,7 +357,7 @@ pub fn load(paths []string, a LoadArgs) ! {
 		}
 		conf := parse(text, a) or {
 			log.error("${exception.name(err)} when loading '${path}': ${err.msg()}")
-			if a.strict {
+			if a.strict || os.getenv('GDL_CONFIG_STRICT') != '' {
 				return exception.exit(2)
 			}
 			continue

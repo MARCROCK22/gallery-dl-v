@@ -25,8 +25,8 @@ pub const classes = [
 		category:      'myhentaigallery'
 		directory_fmt: ['{category}', '{gallery_id} {artist:?[/] /J, }{title}']
 		root:          'https://myhentaigallery.com'
-		pattern:       base_pattern + r'/g(?:allery/(?:thumbnails|show))?/(\d+)'
-		example:       'https://myhentaigallery.com/g/12345'
+		pattern:       base_pattern + r'/(?:a|g(?:allery/(?:thumbnails|show))?)/(\d+)'
+		example:       'https://myhentaigallery.com/a/12345'
 		new:           fn () Site {
 			return &MyhentaigalleryGallery{}
 		}
@@ -35,8 +35,8 @@ pub const classes = [
 		...site
 		name:        'MyhentaigalleryTagExtractor'
 		subcategory: 'tag'
-		pattern:     base_pattern + r'(/g/(artist|category|group|parody)/(\d+).*)'
-		example:     'https://myhentaigallery.com/g/category/123'
+		pattern:     base_pattern + r'/[ag]/((artist|category|group|parody)/(\d+).*)'
+		example:     'https://myhentaigallery.com/a/category/123'
 		new:         fn () Site {
 			return &MyhentaigalleryTag{}
 		}

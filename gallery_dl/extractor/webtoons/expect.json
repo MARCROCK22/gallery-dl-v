@@ -4,7 +4,7 @@
  "category": "webtoons",
  "class": "WebtoonsEpisodeExtractor",
  "directory": ["{category}", "{comic}"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
@@ -28,7 +28,7 @@
  "category": "webtoons",
  "class": "WebtoonsEpisodeExtractor",
  "directory": ["{category}", "{comic}"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
@@ -45,7 +45,7 @@
  "order": [4, 4, 4, 4, 4, 4, 4, 4, 4],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/en/comedy/some-comic/ep-5/viewer?title_no=352&episode_no=572"},
-  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.webtoons.com", "referer": "https://www.webtoons.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "cross-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apis.naver.com/audiocweb/audiocplayogwweb/play/audio/AB1/hls/token?quality=HIGH&acceptCodecs=AAC%2CMP3"},
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.webtoons.com", "referer": "https://www.webtoons.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apis.naver.com/audiocweb/audiocplayogwweb/play/audio/AB1/hls/token?quality=HIGH&acceptCodecs=AAC%2CMP3"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://apis.naver.com/audiocweb/audiocplayogwweb/play/audio/AB2/hls/token?quality=HIGH&acceptCodecs=AAC%2CMP3"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://apis.naver.com/audiocweb/audiocplayogwweb/play/audio/AB3/hls/token?quality=HIGH&acceptCodecs=AAC%2CMP3"}
  ],
@@ -59,7 +59,7 @@
  "category": "webtoons",
  "class": "WebtoonsEpisodeExtractor",
  "directory": ["{category}", "{comic}"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
@@ -75,7 +75,7 @@
  "order": [4, 4, 4, 4, 4, 4, 4, 4],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/en/comedy/some-comic/ep-5/viewer?title_no=352&episode_no=572"},
-  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.webtoons.com", "referer": "https://www.webtoons.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "cross-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apis.naver.com/audiocweb/audiocplayogwweb/play/audio/AB1/hls/token?quality=HIGH&acceptCodecs=AAC%2CMP3"},
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.webtoons.com", "referer": "https://www.webtoons.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apis.naver.com/audiocweb/audiocplayogwweb/play/audio/AB1/hls/token?quality=HIGH&acceptCodecs=AAC%2CMP3"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://apis.naver.com/audiocweb/audiocplayogwweb/play/audio/AB2/hls/token?quality=HIGH&acceptCodecs=AAC%2CMP3"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://apis.naver.com/audiocweb/audiocplayogwweb/play/audio/AB3/hls/token?quality=HIGH&acceptCodecs=AAC%2CMP3"}
  ],
@@ -89,7 +89,7 @@
  "category": "webtoons",
  "class": "WebtoonsEpisodeExtractor",
  "directory": ["{category}", "{comic}"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
@@ -113,7 +113,7 @@
  "category": "webtoons",
  "class": "WebtoonsEpisodeExtractor",
  "directory": ["{category}", "{comic}"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
@@ -137,7 +137,7 @@
  "category": "webtoons",
  "class": "WebtoonsEpisodeExtractor",
  "directory": ["{category}", "{comic}"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
@@ -161,14 +161,14 @@
  "category": "webtoons",
  "class": "WebtoonsEpisodeExtractor",
  "directory": ["{category}", "{comic}"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
   ["directory", {"author_name": "Some & One", "comic": "some-comic", "comic_name": "Some & Comic", "count": 4, "description": "Silly \"comics\"", "episode": "5", "episode_name": "Ep. 5 & more", "episode_no": "572", "genre": "comedy", "lang": "en", "language": "English", "title": "Some Comic - Ep. 5 & more", "title_no": "352", "username": "some1"}],
   ["url", "https://swebtoon-phinf.pstatic.net/20200513_1/1_PNG/15.png?type=opti", {"author_name": "Some & One", "comic": "some-comic", "comic_name": "Some & Comic", "count": 4, "description": "Silly \"comics\"", "episode": "5", "episode_name": "Ep. 5 & more", "episode_no": "572", "extension": "png", "filename": "15", "genre": "comedy", "lang": "en", "language": "English", "num": 1, "title": "Some Comic - Ep. 5 & more", "title_no": "352", "username": "some1"}],
-  ["url", "https://swebtoon-phinf.pstatic.net/20200513_2/2_JPEG/16.JPG?type=qTrue", {"author_name": "Some & One", "comic": "some-comic", "comic_name": "Some & Comic", "count": 4, "description": "Silly \"comics\"", "episode": "5", "episode_name": "Ep. 5 & more", "episode_no": "572", "extension": "jpg", "filename": "16", "genre": "comedy", "lang": "en", "language": "English", "num": 2, "title": "Some Comic - Ep. 5 & more", "title_no": "352", "username": "some1"}],
-  ["url", "https://swebtoon-phinf.pstatic.net/20200513_3/3_JPEG/17.jpeg?type=qTrue", {"author_name": "Some & One", "comic": "some-comic", "comic_name": "Some & Comic", "count": 4, "description": "Silly \"comics\"", "episode": "5", "episode_name": "Ep. 5 & more", "episode_no": "572", "extension": "jpeg", "filename": "17", "genre": "comedy", "lang": "en", "language": "English", "num": 3, "title": "Some Comic - Ep. 5 & more", "title_no": "352", "username": "some1"}],
+  ["url", "https://swebtoon-phinf.pstatic.net/20200513_2/2_JPEG/16.JPG?type=q90", {"author_name": "Some & One", "comic": "some-comic", "comic_name": "Some & Comic", "count": 4, "description": "Silly \"comics\"", "episode": "5", "episode_name": "Ep. 5 & more", "episode_no": "572", "extension": "jpg", "filename": "16", "genre": "comedy", "lang": "en", "language": "English", "num": 2, "title": "Some Comic - Ep. 5 & more", "title_no": "352", "username": "some1"}],
+  ["url", "https://swebtoon-phinf.pstatic.net/20200513_3/3_JPEG/17.jpeg?type=q90", {"author_name": "Some & One", "comic": "some-comic", "comic_name": "Some & Comic", "count": 4, "description": "Silly \"comics\"", "episode": "5", "episode_name": "Ep. 5 & more", "episode_no": "572", "extension": "jpeg", "filename": "17", "genre": "comedy", "lang": "en", "language": "English", "num": 3, "title": "Some Comic - Ep. 5 & more", "title_no": "352", "username": "some1"}],
   ["url", "https://swebtoon-phinf.pstatic.net/20200513_4/4.webp?type=x", {"author_name": "Some & One", "comic": "some-comic", "comic_name": "Some & Comic", "count": 4, "description": "Silly \"comics\"", "episode": "5", "episode_name": "Ep. 5 & more", "episode_no": "572", "extension": "webp", "filename": "4", "genre": "comedy", "lang": "en", "language": "English", "num": 4, "title": "Some Comic - Ep. 5 & more", "title_no": "352", "username": "some1"}]
  ],
  "order": [1, 1, 1, 1, 1],
@@ -185,7 +185,7 @@
  "category": "webtoons",
  "class": "WebtoonsEpisodeExtractor",
  "directory": ["{category}", "{comic}"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
@@ -210,14 +210,14 @@
  "class": "WebtoonsEpisodeExtractor",
  "directory": ["{category}", "{comic}"],
  "error": ["AttributeError", "'NoneType' object has no attribute 'rfind'"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],
  "order": [],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/en/comedy/some-comic/ep-5/viewer?title_no=352&episode_no=572"},
-  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.webtoons.com", "referer": "https://www.webtoons.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "cross-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apis.naver.com/audiocweb/audiocplayogwweb/play/audio/AB1/hls/token?quality=HIGH&acceptCodecs=AAC%2CMP3"}
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.webtoons.com", "referer": "https://www.webtoons.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apis.naver.com/audiocweb/audiocplayogwweb/play/audio/AB1/hls/token?quality=HIGH&acceptCodecs=AAC%2CMP3"}
  ],
  "root": "https://www.webtoons.com",
  "status": 0,
@@ -229,7 +229,7 @@
  "category": "webtoons",
  "class": "WebtoonsEpisodeExtractor",
  "directory": ["{category}", "{comic}"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
@@ -250,7 +250,7 @@
  "class": "WebtoonsEpisodeExtractor",
  "directory": ["{category}", "{comic}"],
  "error": ["NotFoundError", "Requested episode could not be found"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],
@@ -269,7 +269,7 @@
  "class": "WebtoonsEpisodeExtractor",
  "directory": ["{category}", "{comic}"],
  "error": ["AbortExtraction", "HTTP redirect to age gate check ('https://www.webtoons.com/en/ageGate')"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],
@@ -291,12 +291,8 @@
  "filename": "{type}.{extension}",
  "kwdict": {"comic": "some-comic", "genre": "comedy", "lang": "en", "page": 3, "title_no": 919},
  "log": [],
- "messages": [
-  ["queue", "https://www.webtoons.com/en/comedy/some-comic/ep-14/viewer?title_no=919&episode_no=14", {"_extractor": "WebtoonsEpisodeExtractor", "episode_no": 14}],
-  ["queue", "https://www.webtoons.com/en/comedy/some-comic/ep-13/viewer?title_no=919&episode_no=13", {"_extractor": "WebtoonsEpisodeExtractor", "episode_no": 13}],
-  ["queue", "https://www.webtoons.com/en/comedy/some-comic/ep-12/viewer?title_no=919&episode_no=12", {"_extractor": "WebtoonsEpisodeExtractor", "episode_no": 12}]
- ],
- "order": [1, 1, 2],
+ "messages": [],
+ "order": [],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/en/comedy/some-comic/list?title_no=919&page=1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.webtoons.com/en/comedy/some-comic/list?title_no=919&page=2"}
@@ -316,10 +312,9 @@
  "log": [],
  "messages": [
   ["directory", {"extension": "png", "filename": "banner_PC", "type": "banner", "url": "https://swebtoon-phinf.pstatic.net/2019/banner_PC.png?a=b"}],
-  ["url", "https://swebtoon-phinf.pstatic.net/2019/banner_PC.png?a=b", "="],
-  ["queue", "https://www.webtoons.com/en/comedy/some-comic/ep-3/viewer?title_no=919&episode_no=3", {"_extractor": "WebtoonsEpisodeExtractor", "episode_no": 3}]
+  ["url", "https://swebtoon-phinf.pstatic.net/2019/banner_PC.png?a=b", "="]
  ],
- "order": [2, 2, 2],
+ "order": [2, 2],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/en/comedy/some-comic/list?title_no=919&page=3"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.webtoons.com/en/canvas/new-name/list?title_no=919&page=3"},
@@ -392,7 +387,7 @@
  "category": "webtoons",
  "class": "WebtoonsArtistExtractor",
  "directory": ["{category}", "{comic}"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
@@ -402,7 +397,7 @@
  "order": [2, 2],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/p/community/en/u/abc12"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "language": "ENGLISH", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/p/community/api/v1/creator/cr1/titles?language=ENGLISH&nextSize=50"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "language": "ENGLISH", "origin": "https://www.webtoons.com", "referer": "https://www.webtoons.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/p/community/api/v1/creator/cr1/titles?language=ENGLISH&nextSize=50"}
  ],
  "root": "https://www.webtoons.com",
  "status": 0,
@@ -415,7 +410,7 @@
  "class": "WebtoonsArtistExtractor",
  "directory": ["{category}", "{comic}"],
  "error": ["AttributeError", "'NoneType' object has no attribute 'upper'"],
- "filename": "{episode_no}-{num:>02}{type:?-//}.{extension}",
+ "filename": "{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],

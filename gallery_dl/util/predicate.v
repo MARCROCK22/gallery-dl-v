@@ -260,7 +260,7 @@ pub fn predicate_range(rangespec Value, a RangeArgs) !Predicate {
 			first = if r.start < first { r.start } else { first }
 		}
 		if a.skip != unsafe { nil } && first > 1 {
-			index.n = a.skip(int(first))!
+			index.n = a.skip(int(first) - 1)!
 		}
 	}
 

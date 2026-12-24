@@ -16,6 +16,9 @@ import gallery_dl.value { Emit, Value, v }
 
 // site is what the classes have in common.
 const site = Class{
+	filename_fmt:     '{plurk_id}_{num}.{extension}'
+	directory_fmt:    ['{category}', '{user_id}']
+	archive_fmt:      '{plurk_id}_{num}'
 	category:         'plurk'
 	root:             'https://www.plurk.com'
 	request_interval: '0.5-1.5'
@@ -26,7 +29,7 @@ pub const classes = [
 		...site
 		name:        'PlurkTimelineExtractor'
 		subcategory: 'timeline'
-		pattern:     r'(?:https?://)?(?:www\.)?plurk\.com/(?!p/)(\w+)/?(?:$|[?#])'
+		pattern:     r'(?:https?://)?(?:www\.)?plurk\.com/(?!p/)([^/?#]+)'
 		example:     'https://www.plurk.com/USER'
 		new:         fn () Site {
 			return &Timeline{}
@@ -36,7 +39,7 @@ pub const classes = [
 		...site
 		name:        'PlurkPostExtractor'
 		subcategory: 'post'
-		pattern:     r'(?:https?://)?(?:www\.)?plurk\.com/p/(\w+)'
+		pattern:     r'(?:https?://)?(?:www\.)?plurk\.com/p/([^/?#]+)'
 		example:     'https://www.plurk.com/p/12345'
 		new:         fn () Site {
 			return &Post{}

@@ -30,7 +30,7 @@ pub const classes = [
 		...site
 		name:        'ImagepondFileExtractor'
 		subcategory: 'file'
-		pattern:     base_pattern + '(/(?:i(?:mg|mage)?|video)/[^/?#]+)'
+		pattern:     base_pattern + '(/(?:i(?:mg|mage)?|videos?)/[^/?#]+)'
 		example:     'https://www.imagepond.net/i/ID'
 		new:         fn () Site {
 			return &ImagepondFile{}

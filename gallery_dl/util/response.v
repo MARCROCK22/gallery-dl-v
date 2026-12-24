@@ -55,6 +55,20 @@ Request Headers
 ---------------
 ${header_lines(req_headers)}
 '.bytes()
+		request_cookies := request.headers.get_or('Cookie', '')
+		if request_cookies != '' {
+			out << '
+Request Cookies
+---------------
+'.bytes()
+			lines := request_cookies.split('; ').map(if a.hide_auth {
+				it#[..it.index('=') or { -1 }]
+			} else {
+				it.replace_once('=', ': ')
+			})
+			out << lines.join('\n').bytes()
+			out << `\n`
+		}
 		body := request.body or { []u8{} }
 		if body.len > 0 {
 			out << '
@@ -69,6 +83,20 @@ Response Headers
 ----------------
 ${header_lines(res_headers)}
 '.bytes()
+		cookies := response.cookies.all()
+		if cookies.len > 0 {
+			out << '
+Response Cookies
+----------------
+'.bytes()
+			lines := cookies.map(if a.hide_auth {
+				it.name
+			} else {
+				'${it.name}: ${if it.no_value { 'None' } else { it.value }} (${it.expires or { 0 }})'
+			})
+			out << lines.join('\n').bytes()
+			out << `\n`
+		}
 	}
 
 	if !a.no_content {

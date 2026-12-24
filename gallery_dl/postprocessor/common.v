@@ -59,6 +59,7 @@ fn (mut p Common) archive_init(job &hooks.Job, options Value, prefix ...string) 
 	p.archive = archive.connect(archive_path, archive_prefix, archive_format,
 		table:     archive_table
 		mode:      v('file')
+		reuse:     options.get('archive-reuse').truthy()
 		pragma:    options.get('archive-pragma')
 		pathfmt:   job.pathfmt
 		cache_key: '_archive_' + p.name
@@ -143,10 +144,6 @@ fn add_strings(a string, b Value) !string {
 
 // expand_path is util.expand_path() of an option.
 fn expand_path(x Value) !string {
-	if !x.is_str() && x.truthy() {
-		logging.get_logger('gallery-dl').error('Non-string paths are no longer supported.')
-		interrupt.check()!
-	}
 	return util.expand_path(path_of(x)!)
 }
 
@@ -158,6 +155,17 @@ fn items_of(x Value) !map[string]Value {
 }
 
 // is_exception tells whether `except Exception` catches an error.
+// check_pair fails for a list that cannot be unpacked into two variables.
+fn check_pair(pair []Value) ! {
+	if pair.len != 2 {
+		return new_error('ValueError', if pair.len > 2 {
+			'too many values to unpack (expected 2)'
+		} else {
+			'not enough values to unpack (expected 2, got ${pair.len})'
+		})
+	}
+}
+
 fn is_exception(err IError) bool {
 	return err !is exception.Exit
 		&& value.error_name(err) !in ['KeyboardInterrupt', 'GeneratorExit', 'BaseException']

@@ -27,6 +27,18 @@ pub const classes = [
 			return &Album{}
 		}
 	},
+	Class{
+		name:         'NsfwalbumImageExtractor'
+		category:     'nsfwalbum'
+		subcategory:  'image'
+		filename_fmt: '{id}.{extension}'
+		archive_fmt:  '{id}'
+		root:         'https://nsfwalbum.com'
+		referer:      false
+		pattern:      r'(?:https?://)?(?:www\.)?nsfwalbum\.com/photo/(\d+)'
+		example:      'https://nsfwalbum.com/photo/12345'
+		new:          extractor.unported
+	},
 ]
 
 // Album is for image albums on nsfwalbum.com

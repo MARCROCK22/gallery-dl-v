@@ -48,7 +48,7 @@ def normalize(text, case):
     # macOS complains about Python
     text = re.sub(r"(?m)^\S+ \S+ Python\[\d+:\d+\] .*\n", "", text)
     # where to report issues
-    text = text.replace("/MARCROCK22/gallery-dl-v/issues", "/mikf/gallery-dl/issues")
+    text = text.replace("https://github.com/MARCROCK22/gallery-dl-v/issues", "https://codeberg.org/mikf/gallery-dl/issues")
     # how fast a download is
     text = re.sub(r"[ \d.]{6,7}[kMG]?B/s", "   N B/s", text)
     return replace(text, case)
@@ -108,6 +108,28 @@ def tree(root, start):
             if not name.startswith(("home/.cache", "home/AppData/Roaming/gallery-dl/cache"))}
 
 
+def start(command, args, directory, env):
+    """Start a program that listens for the URLs of others"""
+    path = directory + ".log"
+    with open(path, "wb") as fp:
+        process = subprocess.Popen(
+            command + args, cwd=directory, env=env, stdin=subprocess.DEVNULL, stdout=fp, stderr=fp)
+    for _ in range(600):
+        with open(path, "rb") as fp:
+            if b"Listening on" in fp.read() or process.poll() is not None:
+                break
+        time.sleep(0.1)
+    return process, path
+
+
+def idle(path):
+    """Wait until a program has written nothing to its log for a second"""
+    size = -1
+    while size != os.path.getsize(path):
+        size = os.path.getsize(path)
+        time.sleep(1)
+
+
 def run(command, case, directory, server):
     shutil.rmtree(directory, ignore_errors=True)
     os.makedirs(directory + "/home")
@@ -124,6 +146,9 @@ def run(command, case, directory, server):
             content = json.dumps(content)
         with open(path, "wb") as fp:
             fp.write(fill(content).encode() if isinstance(content, str) else content)
+
+    for name, target in case.get("links", {}).items():
+        os.symlink(target, os.path.join(directory, name))
 
     env = {
         "PATH": os.environ["PATH"],
@@ -142,7 +167,9 @@ def run(command, case, directory, server):
     env.update({k: fill(v) for k, v in case.get("env", {}).items()})
     outputs = []
     status = []
-    start = time.time()
+    begin = time.time()
+    if "server" in case:
+        process, log = start(command, [fill(arg) for arg in case["server"]], directory, env)
     for args in case["runs"] if "runs" in case else [case["args"]]:
         args = [fill(arg) for arg in args]
         result = subprocess.run(
@@ -151,7 +178,12 @@ def run(command, case, directory, server):
         status.append(result.returncode)
         outputs.append((result.stdout.decode(errors="replace"),
                         result.stderr.decode(errors="replace")))
-        time.sleep(case.get("pause", 0))
+        if "server" in case:
+            idle(log)
+    if "server" in case:
+        status.append(process.wait(120))
+        with open(log, "rb") as fp:
+            outputs.append((fp.read().decode(errors="replace"), ""))
 
     requests = [
         [method, path, [replace(f"{k}: {v}", case) for k, v in headers], body]
@@ -161,7 +193,7 @@ def run(command, case, directory, server):
         "status": status,
         "stdout": [normalize(out, case) for out, _ in outputs],
         "stderr": [normalize(err, case) for _, err in outputs],
-        "files": tree(directory, start),
+        "files": tree(directory, begin),
         "requests": requests,
     }
 

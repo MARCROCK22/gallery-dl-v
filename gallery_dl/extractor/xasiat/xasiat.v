@@ -11,7 +11,7 @@ import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.value { Emit, Value, v }
 
-const base_pattern = r'(?:https?://)?(?:www\.)?xasiat\.com((?:/fr|/ja)?/albums'
+const base_pattern = r'(?:https?://)?(?:www\.)?xasiat\.com((?:/(fr|ja))?'
 
 // site is what the classes have in common.
 const site = Class{
@@ -26,7 +26,7 @@ pub const classes = [
 		...site
 		name:        'XasiatAlbumExtractor'
 		subcategory: 'album'
-		pattern:     base_pattern + r'/(\d+)/[^/?#]+)'
+		pattern:     base_pattern + r'/albums/(\d+)/[^/?#]+)'
 		example:     'https://www.xasiat.com/albums/12345/TITLE/'
 		new:         fn () Site {
 			return &XasiatAlbum{}
@@ -34,33 +34,60 @@ pub const classes = [
 	},
 	Class{
 		...site
-		name:        'XasiatTagExtractor'
-		subcategory: 'tag'
-		pattern:     base_pattern + '/tags/[^/?#]+)'
-		example:     'https://www.xasiat.com/albums/tags/TAG/'
-		new:         fn () Site {
+		name:          'XasiatVideoExtractor'
+		subcategory:   'video'
+		directory_fmt: ['{category}']
+		filename_fmt:  '{video_id} {title}.{extension}'
+		archive_fmt:   '{video_url}'
+		pattern:       base_pattern + r'/videos/(\d+)/[^/?#]+)'
+		example:       'https://www.xasiat.com/videos/12345/TITLE/'
+		new:           extractor.unported
+	},
+	Class{
+		...site
+		name:          'XasiatTagExtractor'
+		archive_fmt:   ''
+		directory_fmt: ['{category}']
+		subcategory:   'tag'
+		pattern:       base_pattern + '/(albums/)?tags/[^/?#]+)'
+		example:       'https://www.xasiat.com/albums/tags/TAG/'
+		new:           fn () Site {
 			return &Xasiat{}
 		}
 	},
 	Class{
 		...site
-		name:        'XasiatCategoryExtractor'
-		subcategory: 'category'
-		pattern:     base_pattern + '/categories/[^/?#]+)'
-		example:     'https://www.xasiat.com/albums/categories/CATEGORY/'
-		new:         fn () Site {
+		name:          'XasiatCategoryExtractor'
+		archive_fmt:   ''
+		directory_fmt: ['{category}']
+		subcategory:   'category'
+		pattern:       base_pattern + '/(albums/)?categories/[^/?#]+)'
+		example:       'https://www.xasiat.com/albums/categories/CATEGORY/'
+		new:           fn () Site {
 			return &Xasiat{}
 		}
 	},
 	Class{
 		...site
-		name:        'XasiatModelExtractor'
-		subcategory: 'model'
-		pattern:     base_pattern + '/models/[^/?#]+)'
-		example:     'https://www.xasiat.com/albums/models/MODEL/'
-		new:         fn () Site {
+		name:          'XasiatModelExtractor'
+		archive_fmt:   ''
+		directory_fmt: ['{category}']
+		subcategory:   'model'
+		pattern:       base_pattern + '/(albums/)?models/[^/?#]+)'
+		example:       'https://www.xasiat.com/albums/models/MODEL/'
+		new:           fn () Site {
 			return &Xasiat{}
 		}
+	},
+	Class{
+		...site
+		name:          'XasiatSearchExtractor'
+		subcategory:   'search'
+		directory_fmt: ['{category}']
+		archive_fmt:   ''
+		pattern:       base_pattern + '/(search/))([^/?#]+)'
+		example:       'https://www.xasiat.com/search/QUERY/'
+		new:           extractor.unported
 	},
 ]
 

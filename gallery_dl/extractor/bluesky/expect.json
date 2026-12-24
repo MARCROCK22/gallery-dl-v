@@ -98,7 +98,7 @@
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=someone.bsky.social"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did%3Aplc%3Aaaa&filter=posts_and_author_threads&limit=100"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"},
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did%3Aplc%3Aaaa&filter=posts_and_author_threads&limit=100&cursor=2025-01-01T00%3A00%3A00Z"}
  ],
  "root": "https://bsky.app",
@@ -125,7 +125,7 @@
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=someone.bsky.social"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did%3Aplc%3Aaaa&filter=posts_and_author_threads&limit=100"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://plc.directory/did:plc:bbb"}
  ],
  "root": "https://bsky.app",
@@ -167,7 +167,7 @@
  "order": [1, 1, 2],
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did%3Aplc%3Aaaa&filter=posts_with_media&limit=100"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
  ],
  "root": "https://bsky.app",
  "status": 0,
@@ -189,7 +189,7 @@
  "order": [1, 2],
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did%3Aplc%3Aaaa&filter=posts_with_video&limit=100"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
  ],
  "root": "https://bsky.app",
  "status": 0,
@@ -211,7 +211,7 @@
  "order": [1, 2],
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getActorLikes?actor=did%3Aplc%3Aaaa&limit=100"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:bbb"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:bbb"},
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getActorLikes?actor=did%3Aplc%3Aaaa&limit=100&cursor=c1"}
  ],
  "root": "https://bsky.app",
@@ -240,7 +240,7 @@
  "order": [4, 4, 4],
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=someone.bsky.social"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"},
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://pds.example.org/xrpc/com.atproto.repo.listRecords?repo=did%3Aplc%3Aaaa&collection=app.bsky.feed.like&limit=100"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=2&parentHeight=0"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2Fdeleted&depth=2&parentHeight=0"},
@@ -395,7 +395,7 @@
  "requests": [
   {"body": "{\"identifier\":\"someone.bsky.social\",\"password\":\"secret\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "56", "content-type": "application/json", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://bsky.social/xrpc/com.atproto.server.createSession"},
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer access1", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bsky.social/xrpc/app.bsky.bookmark.getBookmarks"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"},
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer access1", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bsky.social/xrpc/app.bsky.bookmark.getBookmarks?cursor=c1"}
  ],
  "root": "https://bsky.app",
@@ -420,7 +420,7 @@
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=someone.bsky.social"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
  ],
  "root": "https://bsky.app",
  "status": 0,
@@ -442,7 +442,7 @@
  "order": [1, 2],
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
  ],
  "root": "https://bsky.app",
  "status": 0,
@@ -467,7 +467,7 @@
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
  ],
  "root": "https://bsky.app",
  "status": 0,
@@ -533,7 +533,7 @@
  "order": [1, 1, 2, 2, 2],
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
  ],
  "root": "https://bsky.app",
  "status": 0,
@@ -573,7 +573,7 @@
  "order": [1, 2],
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aweb%3Aexample.org%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/.well-known/did.json"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/.well-known/did.json"}
  ],
  "root": "https://bsky.app",
  "status": 0,
@@ -599,7 +599,7 @@
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:bbb"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:bbb"}
  ],
  "root": "https://bsky.app",
  "status": 4,
@@ -623,7 +623,7 @@
  "order": [1, 2, 2, 3],
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://plc.directory/did:plc:bbb"}
  ],
  "root": "https://bsky.app",
@@ -666,7 +666,7 @@
  "order": [1, 2],
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Aaaa%2Fapp.bsky.feed.post%2F9&depth=0&parentHeight=0"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
  ],
  "root": "https://bsky.app",
  "status": 0,
@@ -750,7 +750,7 @@
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=someone.bsky.social"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
  ],
  "root": "https://bsky.app",
  "status": 0,
@@ -772,7 +772,7 @@
  "order": [1, 2],
  "requests": [
   {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=did%3Aplc%3Aaaa"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bsky.app/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://bsky.app", "referer": "https://bsky.app/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://plc.directory/did:plc:aaa"}
  ],
  "root": "https://bsky.app",
  "status": 0,

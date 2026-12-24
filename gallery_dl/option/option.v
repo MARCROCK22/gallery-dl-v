@@ -38,6 +38,7 @@ pub mut:
 	filename          string
 	directory         ?string
 	extractor_sources []string
+	server            bool
 	// Update Options
 	update string // 'latest', 'check', or CHANNEL[@TAG]
 	// Input Options
@@ -61,9 +62,10 @@ pub mut:
 	configs_toml  []string
 	config_type   string
 	config_load   bool
+	config_strict bool
 	config        string // 'init', 'status' or 'open'
 	// Cache Options
-	cache_file   string
+	cache_file   ?string
 	cache_status bool
 	cache_show   string
 	cache_clear  string
@@ -120,8 +122,14 @@ fn new_args(ns Value) Args {
 		configs_toml:         ns.get('configs_toml').strings()
 		config_type:          ns.get('config_type').s
 		config_load:          ns.get('config_load').truthy()
+		config_strict:        ns.get('config_strict').truthy()
+		server:               ns.get('server').truthy()
 		config:               ns.get('config').s
-		cache_file:           ns.get('cache_file').s
+		cache_file:           if ns.get('cache_file').is_none() {
+			none
+		} else {
+			ns.get('cache_file').s
+		}
 		cache_status:         ns.get('cache_status').truthy()
 		cache_show:           ns.get('cache_show').s
 		cache_clear:          ns.get('cache_clear').s
@@ -437,6 +445,11 @@ pub fn build_parser() &Parser {
 		call:   config_const_action
 		const_: v('compat')
 		help:   "Restore legacy 'category' names"
+	)
+	general.add_argument(['-S', '--server'],
+		dest:   'server'
+		action: .store_true
+		help:   'Enable server mode. Send input URLs to a gallery-dl server or create an IPC server when no input URLs are given'
 	)
 
 	mut update := parser.add_argument_group('Update Options')
@@ -842,6 +855,11 @@ pub fn build_parser() &Parser {
 		dest:   'config_load'
 		action: .store_false
 		help:   argparse.suppress
+	)
+	configuration.add_argument(['--config-strict'],
+		dest:   'config_strict'
+		action: .store_true
+		help:   'Exit on invalid default configuration files'
 	)
 	configuration.add_argument(['--config-create'],
 		dest:   'config'

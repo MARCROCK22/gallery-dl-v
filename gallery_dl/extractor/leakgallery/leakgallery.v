@@ -14,6 +14,7 @@ const base_pattern = r'(?:https?://)?(?:www\.)?leakgallery\.com'
 
 // site is what the classes have in common.
 const site = Class{
+	root:          'https://leakgallery.com'
 	category:      'leakgallery'
 	directory_fmt: ['{category}', '{creator}']
 	filename_fmt:  '{id}_{filename}.{extension}'
@@ -54,9 +55,10 @@ pub const classes = [
 	Class{
 		...site
 		name:        'LeakgalleryPostExtractor'
+		browser:     'firefox'
 		subcategory: 'post'
-		pattern:     base_pattern + r'/([^/?#]+)/(\d+)'
-		example:     'https://leakgallery.com/CREATOR/12345'
+		pattern:     base_pattern + r'/([^/?#]+)/((?:[\w-]+-)?\d+)'
+		example:     'https://leakgallery.com/CREATOR/SLUG-12345'
 		new:         fn () Site {
 			return &LeakgalleryPost{}
 		}

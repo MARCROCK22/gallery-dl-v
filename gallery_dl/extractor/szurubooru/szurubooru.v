@@ -34,6 +34,11 @@ const family = extractor.new_family('szurubooru', [
 		root:     'https://www.visuabusters.com/booru'
 		pattern:  r'(?:www\.)?visuabusters\.com/booru'
 	},
+	Instance{
+		category: 'ricardoadacor'
+		root:     'https://ricardo.adacor.org'
+		pattern:  r'ricardo\.adacor\.org'
+	},
 ])
 
 // site is what the classes have in common.

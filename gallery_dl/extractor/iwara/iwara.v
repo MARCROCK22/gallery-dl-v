@@ -13,7 +13,7 @@ import gallery_dl.text
 import gallery_dl.util
 import gallery_dl.value { Emit, Value, dict, new_dict, new_list, v }
 
-const base_pattern = r'(?:https?://)?(?:www\.)?iwara\.(tv|ai)'
+const base_pattern = r'(?:https?://)?(?:www\.|ecchi\.)?iwara\.(tv|ai)'
 
 // site is what the classes have in common.
 const site = Class{

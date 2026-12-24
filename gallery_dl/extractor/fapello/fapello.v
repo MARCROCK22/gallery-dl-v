@@ -14,6 +14,7 @@ const base_pattern = r'(?:https?://)?(?:www\.)?fapello\.(?:com|su)'
 
 // site is what the classes have in common.
 const site = Class{
+	root:     'https://fapello.com'
 	category: 'fapello'
 }
 
@@ -36,7 +37,7 @@ pub const classes = [
 		name:        'FapelloModelExtractor'
 		subcategory: 'model'
 		pattern:     base_pattern + '/(?!top-(?:likes|followers)|popular_videos|videos|trending|search/?\$)([^/?#]+)/?\$'
-		example:     'https://fapello.com/model/'
+		example:     'https://fapello.com/MODEL/'
 		new:         fn () Site {
 			return &Model{}
 		}

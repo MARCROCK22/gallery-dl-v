@@ -26,9 +26,19 @@ const family = extractor.new_family('E621', [
 		pattern:  r'e926\.net'
 	},
 	Instance{
-		category: 'e6ai'
-		root:     'https://e6ai.net'
-		pattern:  r'e6ai\.net'
+		category: 'blep'
+		root:     'https://blep.art'
+		pattern:  r'blep\.art'
+	},
+	Instance{
+		category: 'hmofa'
+		root:     'https://hmofa.gallery'
+		pattern:  r'hmofa\.gallery'
+	},
+	Instance{
+		category: 'floofgens'
+		root:     'https://floofgens.net'
+		pattern:  r'floofgens\.net'
 	},
 ])
 
@@ -85,7 +95,7 @@ pub const classes = [
 		subcategory:   'popular'
 		directory_fmt: ['{category}', 'popular', '{scale}', '{date}']
 		archive_fmt:   'P_{scale[0]}_{date}_{id}'
-		pattern:       r'/explore/posts/popular(?:\?([^#]*))?'
+		pattern:       r'/(?:explore/posts/)?popular(?:\?([^#]*))?'
 		example:       'https://e621.net/explore/posts/popular'
 		new:           fn () Site {
 			return &E621Popular{}

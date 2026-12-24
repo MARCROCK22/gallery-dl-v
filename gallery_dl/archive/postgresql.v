@@ -73,15 +73,37 @@ fn load_libpq() !&Libpq {
 }
 
 @[heap]
-struct PostgresqlStore {
-	pq      &Libpq = unsafe { nil }
-	select_ string
-	insert  string
+struct PostgresqlConnection {
+	pq &Libpq = unsafe { nil }
 mut:
 	conn voidptr
 }
 
-fn connect_postgresql(uri string, table string) !&PostgresqlStore {
+fn (mut c PostgresqlConnection) close() {
+	if !isnil(c.conn) {
+		c.pq.finish(c.conn)
+		c.conn = unsafe { nil }
+	}
+}
+
+@[heap]
+struct PostgresqlStore {
+	pq      &Libpq = unsafe { nil }
+	select_ string
+	insert  string
+	reuse   bool
+mut:
+	connection &PostgresqlConnection = unsafe { nil }
+}
+
+fn open_postgresql(uri string, reuse bool) !&PostgresqlConnection {
+	mut cached := unsafe { connections }
+	if reuse {
+		if con := cached.postgresql[uri] {
+			return con
+		}
+	}
+
 	pq := load_libpq()!
 	conn := pq.connectdb(&char(uri.str))
 	if pq.status(conn) != 0 {
@@ -91,11 +113,25 @@ fn connect_postgresql(uri string, table string) !&PostgresqlStore {
 	}
 	pq.set_client_encoding(conn, c'UTF8')
 
+	con := &PostgresqlConnection{
+		pq:   pq
+		conn: conn
+	}
+	if reuse {
+		cached.paths << uri
+		cached.postgresql[uri] = con
+	}
+	return con
+}
+
+fn connect_postgresql(uri string, table string, reuse bool) !&PostgresqlStore {
+	con := open_postgresql(uri, reuse)!
 	mut s := &PostgresqlStore{
-		pq:      pq
-		select_: 'SELECT true FROM ${table} WHERE entry=\$1 LIMIT 1'
-		insert:  'INSERT INTO ${table} (entry) VALUES (\$1) ON CONFLICT DO NOTHING'
-		conn:    conn
+		pq:         con.pq
+		select_:    'SELECT true FROM ${table} WHERE entry=\$1 LIMIT 1'
+		insert:     'INSERT INTO ${table} (entry) VALUES (\$1) ON CONFLICT DO NOTHING'
+		reuse:      reuse
+		connection: con
 	}
 	s.exec('CREATE TABLE IF NOT EXISTS ${table} (entry TEXT PRIMARY KEY)') or {
 		log.error("${s}: ${value.error_name(err)} when creating '${table}' table: ${err.msg()}")
@@ -112,7 +148,7 @@ fn (s &PostgresqlStore) str() string {
 // exec runs a statement and returns the number of rows of its result.
 fn (s &PostgresqlStore) exec(statement string, params ...string) !int {
 	values := params.map(&char(it.str))
-	result := s.pq.exec_params(s.conn, &char(statement.str), params.len, unsafe { nil },
+	result := s.pq.exec_params(s.connection.conn, &char(statement.str), params.len, unsafe { nil },
 		unsafe { &&char(values.data) }, unsafe { nil }, unsafe { nil }, 0)
 	defer {
 		s.pq.clear(result)
@@ -174,8 +210,7 @@ fn (s &PostgresqlStore) add_all(keys []string) ! {
 }
 
 fn (mut s PostgresqlStore) close() {
-	if !isnil(s.conn) {
-		s.pq.finish(s.conn)
-		s.conn = unsafe { nil }
+	if !s.reuse {
+		s.connection.close()
 	}
 }

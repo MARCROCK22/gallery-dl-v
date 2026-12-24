@@ -13,15 +13,16 @@ import gallery_dl.text
 import gallery_dl.unicodedata
 import gallery_dl.value { Emit, Value, dict, new_dict, new_list, v }
 
-const base_pattern = r'(?:https?://)?civitai\.com'
+const base_pattern = r'(?:https?://)?civitai\.(?:red|com)'
 
 // site is what the classes have in common.
 const site = Class{
+	browser:          'firefox'
 	category:         'civitai'
 	directory_fmt:    ['{category}', '{user[username]}', 'images']
 	filename_fmt:     '{file[id]}.{extension}'
 	archive_fmt:      '{file[uuid]}'
-	root:             'https://civitai.com'
+	root:             'https://civitai.red'
 	request_interval: '0.5-1.5'
 }
 
@@ -33,7 +34,7 @@ pub const classes = [
 		directory_fmt: ['{category}', '{user[username]}', '{model[id]}{model[name]:? //}',
 			'{version[id]}{version[name]:? //}']
 		pattern:       base_pattern + r'/models/(\d+)(?:/?\?modelVersionId=(\d+))?'
-		example:       'https://civitai.com/models/12345/TITLE'
+		example:       'https://civitai.red/models/12345/TITLE'
 		new:           fn () Site {
 			return &CivitaiModel{}
 		}
@@ -43,7 +44,7 @@ pub const classes = [
 		name:        'CivitaiImageExtractor'
 		subcategory: 'image'
 		pattern:     base_pattern + r'/images/(\d+)'
-		example:     'https://civitai.com/images/12345'
+		example:     'https://civitai.red/images/12345'
 		new:         fn () Site {
 			return &CivitaiImage{}
 		}
@@ -55,7 +56,7 @@ pub const classes = [
 		directory_fmt: ['{category}', '{user_collection[username]}', 'collections',
 			'{collection[id]}{collection[name]:? //}']
 		pattern:       base_pattern + r'/collections/(\d+)'
-		example:       'https://civitai.com/collections/12345'
+		example:       'https://civitai.red/collections/12345'
 		new:           fn () Site {
 			return &CivitaiCollection{}
 		}
@@ -67,7 +68,7 @@ pub const classes = [
 		directory_fmt: ['{category}', '{username|user[username]}', 'posts',
 			'{post[id]}{post[title]:? //}']
 		pattern:       base_pattern + r'/posts/(\d+)'
-		example:       'https://civitai.com/posts/12345'
+		example:       'https://civitai.red/posts/12345'
 		new:           fn () Site {
 			return &CivitaiPost{}
 		}
@@ -77,7 +78,7 @@ pub const classes = [
 		name:        'CivitaiTagExtractor'
 		subcategory: 'tag'
 		pattern:     base_pattern + '/tag/([^/?&#]+)'
-		example:     'https://civitai.com/tag/TAG'
+		example:     'https://civitai.red/tag/TAG'
 		new:         fn () Site {
 			return &CivitaiTag{}
 		}
@@ -87,7 +88,7 @@ pub const classes = [
 		name:        'CivitaiSearchModelsExtractor'
 		subcategory: 'search-models'
 		pattern:     base_pattern + r'/search/models\?([^#]+)'
-		example:     'https://civitai.com/search/models?query=QUERY'
+		example:     'https://civitai.red/search/models?query=QUERY'
 		new:         fn () Site {
 			return &CivitaiSearchModels{}
 		}
@@ -97,7 +98,7 @@ pub const classes = [
 		name:        'CivitaiSearchImagesExtractor'
 		subcategory: 'search-images'
 		pattern:     base_pattern + r'/search/images\?([^#]+)'
-		example:     'https://civitai.com/search/images?query=QUERY'
+		example:     'https://civitai.red/search/images?query=QUERY'
 		new:         fn () Site {
 			return &CivitaiSearchImages{}
 		}
@@ -107,7 +108,7 @@ pub const classes = [
 		name:        'CivitaiModelsExtractor'
 		subcategory: 'models'
 		pattern:     base_pattern + r'/models(?:/?\?([^#]+))?(?:$|#)'
-		example:     'https://civitai.com/models'
+		example:     'https://civitai.red/models'
 		new:         fn () Site {
 			return &CivitaiModels{}
 		}
@@ -117,7 +118,7 @@ pub const classes = [
 		name:        'CivitaiImagesExtractor'
 		subcategory: 'images'
 		pattern:     base_pattern + r'/images(?:/?\?([^#]+))?(?:$|#)'
-		example:     'https://civitai.com/images'
+		example:     'https://civitai.red/images'
 		new:         fn () Site {
 			return &CivitaiImages{}
 		}
@@ -127,7 +128,7 @@ pub const classes = [
 		name:        'CivitaiVideosExtractor'
 		subcategory: 'videos'
 		pattern:     base_pattern + r'/videos(?:/?\?([^#]+))?(?:$|#)'
-		example:     'https://civitai.com/videos'
+		example:     'https://civitai.red/videos'
 		new:         fn () Site {
 			return &CivitaiVideos{}
 		}
@@ -137,7 +138,7 @@ pub const classes = [
 		name:        'CivitaiPostsExtractor'
 		subcategory: 'posts'
 		pattern:     base_pattern + r'/posts(?:/?\?([^#]+))?(?:$|#)'
-		example:     'https://civitai.com/posts'
+		example:     'https://civitai.red/posts'
 		new:         fn () Site {
 			return &CivitaiPosts{}
 		}
@@ -149,7 +150,7 @@ pub const classes = [
 		no_cookies:  true
 		dispatch:    true
 		pattern:     base_pattern + r'/user/([^/?#]+)/?(?:$|\?|#)'
-		example:     'https://civitai.com/user/USER'
+		example:     'https://civitai.red/user/USER'
 		new:         fn () Site {
 			return &CivitaiUser{}
 		}
@@ -159,7 +160,7 @@ pub const classes = [
 		name:        'CivitaiUserModelsExtractor'
 		subcategory: 'user-models'
 		pattern:     base_pattern + r'/user/([^/?#]+)/models/?(?:\?([^#]+))?'
-		example:     'https://civitai.com/user/USER/models'
+		example:     'https://civitai.red/user/USER/models'
 		new:         fn () Site {
 			return &CivitaiUserModels{}
 		}
@@ -171,7 +172,7 @@ pub const classes = [
 		directory_fmt: ['{category}', '{username|user[username]}', 'posts',
 			'{post[id]}{post[title]:? //}']
 		pattern:       base_pattern + r'/user/([^/?#]+)/posts/?(?:\?([^#]+))?'
-		example:       'https://civitai.com/user/USER/posts'
+		example:       'https://civitai.red/user/USER/posts'
 		new:           fn () Site {
 			return &CivitaiUserPosts{}
 		}
@@ -181,7 +182,7 @@ pub const classes = [
 		name:        'CivitaiUserImagesExtractor'
 		subcategory: 'user-images'
 		pattern:     base_pattern + r'/user/([^/?#]+)/images/?(?:\?([^#]+))?'
-		example:     'https://civitai.com/user/USER/images'
+		example:     'https://civitai.red/user/USER/images'
 		new:         fn () Site {
 			return &CivitaiUserImages{}
 		}
@@ -192,7 +193,7 @@ pub const classes = [
 		subcategory:   'user-videos'
 		directory_fmt: ['{category}', '{username|user[username]}', 'videos']
 		pattern:       base_pattern + r'/user/([^/?#]+)/videos/?(?:\?([^#]+))?'
-		example:       'https://civitai.com/user/USER/videos'
+		example:       'https://civitai.red/user/USER/videos'
 		new:           fn () Site {
 			return &CivitaiUserVideos{}
 		}
@@ -202,7 +203,7 @@ pub const classes = [
 		name:        'CivitaiUserCollectionsExtractor'
 		subcategory: 'user-collections'
 		pattern:     base_pattern + r'/user/([^/?#]+)/collections/?(?:\?([^#]+))?'
-		example:     'https://civitai.com/user/USER/collections'
+		example:     'https://civitai.red/user/USER/collections'
 		new:         fn () Site {
 			return &CivitaiUserCollections{}
 		}
@@ -214,7 +215,7 @@ pub const classes = [
 		directory_fmt: ['{category}', 'generated']
 		filename_fmt:  '{filename}.{extension}'
 		pattern:       base_pattern + '/generate'
-		example:       'https://civitai.com/generate'
+		example:       'https://civitai.red/generate'
 		new:           fn () Site {
 			return &CivitaiGenerated{}
 		}

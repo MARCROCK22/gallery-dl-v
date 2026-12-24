@@ -77,13 +77,14 @@ mut:
 // Auth adds the authentication to a request.
 pub type Auth = fn (mut req Prepared) !
 
-// new_basic_auth is requests' HTTPBasicAuth.
+// new_basic_auth is upstream's HTTPBasicAuth, for names and passwords in UTF-8.
 pub fn new_basic_auth(username string, password string) Auth {
 	return fn [username, password] (mut req Prepared) ! {
-		req.headers.set('Authorization', basic_auth(username, password)!)
+		req.headers.set('Authorization', 'Basic ' + base64.encode_str('${username}:${password}'))
 	}
 }
 
+// basic_auth is what requests makes of a name and a password in a URL or in ~/.netrc.
 fn basic_auth(username string, password string) !string {
 	mut credentials := encode_latin1(username)!
 	credentials << `:`

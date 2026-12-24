@@ -224,6 +224,14 @@ fn test_load() {
 	load([path4])!
 	load([path4], strict: true) or { status = err.code() }
 	assert status == 2
+	os.setenv('GDL_CONFIG_STRICT', '1', true)
+	defer {
+		os.unsetenv('GDL_CONFIG_STRICT')
+	}
+	status = 0
+	load([path1 + '-missing'])!
+	load([path4]) or { status = err.code() }
+	assert status == 2
 }
 
 fn test_types() {
@@ -250,9 +258,11 @@ fn test_remap_categories() {
 	set(['extractor', 'pixiv'], 'x', v(1))
 	set(['extractor', 'naver'], 'x', v(2))
 	set(['extractor', 'naver-blog'], 'x', v(3))
+	set(['extractor', 'naver'], 'y', v(4))
 	remap_categories()
-	assert get(['extractor', 'pixiv-novel'], 'x') == v(1)
-	assert get(['extractor', 'naver-blog'], 'x') == v(3)
+	assert get(['extractor'], 'pixiv-novel').same(get(['extractor'], 'pixiv'))
+	assert get(['extractor'], 'naver-blog').repr() == "{'x': 3, 'y': 4}"
+	assert get(['extractor'], 'naver').repr() == "{'x': 2, 'y': 4}"
 
 	clear()
 	set(['extractor', 'pixiv'], 'x', v(1))
@@ -260,6 +270,14 @@ fn test_remap_categories() {
 		'pixiv': v('foo')
 	}))
 	remap_categories()
+	assert get(['extractor', 'foo'], 'x') == v(1)
+	assert get(['extractor', 'pixiv-novel'], 'x').is_none()
+
+	clear()
+	set(['extractor', 'pixiv'], 'x', v(1))
+	set(['extractor'], 'config-map', value.json_loads('[["pixiv", "nijie"], ["pixiv", "foo"]]')!)
+	remap_categories()
+	assert get(['extractor', 'nijie'], 'x') == v(1)
 	assert get(['extractor', 'foo'], 'x') == v(1)
 	assert get(['extractor', 'pixiv-novel'], 'x').is_none()
 	clear()

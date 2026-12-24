@@ -111,6 +111,7 @@ pub fn gallery_items(mut s GallerySite) ! {
 	x.yield_directory(data)!
 
 	enum_key := x.enum_key
+	first := i64(x.enum_start)
 	for asset in assets {
 		url := asset.at('url')!.str()
 		asset.update(data)
@@ -139,19 +140,21 @@ pub fn gallery_items(mut s GallerySite) ! {
 	if s.images_lazy {
 		if reverse {
 			for i := imgs.len - 1; i >= 0; i-- {
-				send(i + 1, imgs[i])!
+				send(i + first, imgs[i])!
 			}
 			return
 		}
-		if limit == 0 {
+		// upstream's range(start, count + 1)
+		last := limit + 1 - first
+		if has_count && last <= 0 {
 			return
 		}
 		seen := value.new_list()
-		s.images(page, fn [seen, limit, send] (img Value) ! {
+		s.images(page, fn [seen, has_count, last, first, send] (img Value) ! {
 			seen.push(value.none_)
 			num := i64(seen.len())
-			send(num, img)!
-			if num == limit {
+			send(num - 1 + first, img)!
+			if has_count && num == last {
 				return value.stop_iteration()
 			}
 		}) or { value.stopped(err)! }
@@ -159,14 +162,15 @@ pub fn gallery_items(mut s GallerySite) ! {
 	}
 
 	count := if has_count { limit } else { i64(imgs.len) }
+	last := if has_count && !reverse { limit + 1 - first } else { count }
 	for i in 0 .. imgs.len {
-		if i64(i) >= count {
+		if i64(i) >= last {
 			break
 		}
 		if reverse {
-			send(count - i, imgs[imgs.len - 1 - i])!
+			send(count - 1 + first - i, imgs[imgs.len - 1 - i])!
 		} else {
-			send(i + 1, imgs[i])!
+			send(i + first, imgs[i])!
 		}
 	}
 }
@@ -234,22 +238,24 @@ pub:
 }
 
 // dispatch_extractors sends the URLs of those subcategories that the 'include' option chooses to
-// their extractors: `data` has [class name, URL].
+// their extractors: `data` has [class name, URL], and maybe a name instead of the subcategory.
 pub fn (mut x Extractor) dispatch_extractors(data [][]string, a DispatchArgs) ! {
 	mut extractors := map[string][]string{}
 	for entry in data {
 		cls := class_named(entry[0]) or {
 			return value.new_error('NameError', "name '${entry[0]}' is not defined")
 		}
-		extractors[cls.subcategory] = entry
+		extractors[entry[2] or { cls.subcategory }] = entry
 	}
 
-	option := x.config('include', v(a.default))
+	option := x.config('include')
 	mut include := []string{}
 	if option.is_str() && option.s == 'all' {
 		include = extractors.keys()
 	} else {
-		if option.is_str() {
+		if option.is_none() {
+			include = a.default.clone()
+		} else if option.is_str() {
 			if option.s != '' {
 				include = option.s.replace(' ', '').split(',')
 			}

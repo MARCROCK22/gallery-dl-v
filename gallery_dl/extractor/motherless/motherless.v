@@ -14,13 +14,13 @@ import gallery_dl.http
 import gallery_dl.text
 import gallery_dl.value { DateTime, Emit, Value, new_dict, v }
 
-const base_pattern = r'(?:https?://)?motherless\.com'
+const base_pattern = r'(?:https?://)?motherless\.(?:xxx|com)'
 
 // site is what the classes have in common.
 const site = Class{
 	category:     'motherless'
 	filename_fmt: '{id} {title}.{extension}'
-	root:         'https://motherless.com'
+	root:         'https://motherless.xxx'
 }
 
 pub const classes = [
@@ -30,7 +30,7 @@ pub const classes = [
 		subcategory: 'media'
 		archive_fmt: '{id}'
 		pattern:     base_pattern + '/((?:g/[^/?#]+/|G[IV]?[A-Z0-9]+/)?(?!G)[A-Z0-9]+)'
-		example:     'https://motherless.com/ABC123'
+		example:     'https://motherless.xxx/ABC123'
 		new:         fn () Site {
 			return &MotherlessMedia{}
 		}
@@ -42,7 +42,7 @@ pub const classes = [
 		directory_fmt: ['{category}', '{uploader}', '{gallery_id} {gallery_title}']
 		archive_fmt:   '{gallery_id}_{id}'
 		pattern:       base_pattern + '/G([IVG])?([A-Z0-9]+)/?\$'
-		example:       'https://motherless.com/GABC123'
+		example:       'https://motherless.xxx/GABC123'
 		new:           fn () Site {
 			return &MotherlessGallery{}
 		}
@@ -54,7 +54,7 @@ pub const classes = [
 		directory_fmt: ['{category}', '{uploader}', '{group_id} {group_title}']
 		archive_fmt:   '{group_id}_{id}'
 		pattern:       base_pattern + '/g([iv]?)/?([a-z0-9_]+)/?\$'
-		example:       'https://motherless.com/g/abc123'
+		example:       'https://motherless.xxx/g/abc123'
 		new:           fn () Site {
 			return &MotherlessGroup{}
 		}

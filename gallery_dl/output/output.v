@@ -31,6 +31,28 @@ pub const char_skip = '# '
 pub const char_success = if util.windows { '* ' } else { '✔ ' }
 pub const char_ellipsies = if util.windows { '...' } else { '…' }
 
+// Units is how the numbers of bytes are written.
+struct Units {
+mut:
+	format_bytes fn (num i64) string = util.format_bytes_decimal
+	offset_bytes int                 = 7
+}
+
+const units = &Units{}
+
+// format_bytes is a number of bytes as the option 'units' wants it.
+pub fn format_bytes(num i64) string {
+	return units.format_bytes(num)
+}
+
+// configure_units chooses the units of the 'output' option 'units'.
+pub fn configure_units() {
+	mut u := unsafe { units }
+	binary := config.get(['output'], 'units').str() in ['binary', 'base-2', 'iec']
+	u.format_bytes = if binary { util.format_bytes_binary } else { util.format_bytes_decimal }
+	u.offset_bytes = if binary { 8 } else { 7 }
+}
+
 fn default_colors() Value {
 	res := new_dict()
 	if colors {
@@ -265,8 +287,8 @@ pub fn terminal_output() !&Output {
 }
 
 fn terminal_progress(bytes_total i64, bytes_downloaded i64, bytes_per_second i64) ! {
-	bdl := rjust(util.format_value(bytes_downloaded), 7)
-	bps := rjust(util.format_value(bytes_per_second), 7)
+	bdl := rjust(format_bytes(bytes_downloaded), units.offset_bytes)
+	bps := rjust(format_bytes(bytes_per_second), units.offset_bytes)
 	if bytes_total < 0 {
 		stderr_write('\r${bdl}B ${bps}B/s ')!
 	} else {
@@ -314,13 +336,13 @@ pub fn custom_output(options Value) !&Output {
 		start:    custom_message(options.get('start'))!
 		success:  custom_message(options.get('success'))!
 		progress: fn [progress, progress_total] (bytes_total i64, bytes_downloaded i64, bytes_per_second i64) ! {
-			bdl := v(util.format_value(bytes_downloaded))
-			bps := v(util.format_value(bytes_per_second))
+			bdl := v(format_bytes(bytes_downloaded))
+			bps := v(format_bytes(bytes_per_second))
 			if bytes_total < 0 {
 				stderr_write(expr.str_format(progress, [bdl, bps], new_dict())!)!
 			} else {
-				stderr_write(expr.str_format(progress_total, [bdl, bps,
-					v(util.format_value(bytes_total)), v(percentage(bytes_downloaded, bytes_total)!)], new_dict())!)!
+				stderr_write(expr.str_format(progress_total, [bdl, bps, v(format_bytes(bytes_total)),
+					v(percentage(bytes_downloaded, bytes_total)!)], new_dict())!)!
 			}
 		}
 	}

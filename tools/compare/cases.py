@@ -4,10 +4,11 @@
                working directory
     runs       several lists of arguments, one after the other, instead of `args`
     files      files that are there before: text, bytes, or data for JSON
+    links      symbolic links, and what they point to
     env        environment variables
     stdin      the standard input
     colors     True to not set NO_COLOR
-    pause      seconds to wait after each run
+    server     the arguments of a program that waits for URLs while the others run. Its output comes last.
     normalize  regular expressions and replacements for the output and the requests, where they cannot be
                the same
 
@@ -173,6 +174,10 @@ for name in ("windows", "windows+", "unix", "ascii", "ascii+", "/!<>"):
 case("windows-filenames", "--windows-filenames", "-f", "{id}_{tags}.{extension}", ALL)
 case("path-options", "-o", "path-remove=e", "-o", "path-replace=-", "-o", "path-strip=windows",
      "-o", "path-convert=upper", "-f", "{id}_{tags}. .{extension}", ALL)
+case("path-sub", "-o", "path-sub={\"127.0.0.1\": \"home\", \"s\": \"..\"}", "-o",
+     "directory=[\"{category}\", \"{rating}\", \"a\"]", ALL)
+case("path-sub-list", "-o", "directory=[\"{category}\", \"{id}\"]", "-o",
+     "path-subl={\"1\": \"one\", \"2\": \"\"}", ALL)
 case("extension-map", "-o", "extension-map={\"jpg\": \"jpeg\", \"png\": \"p\"}", ALL)
 case("keywords-option", "-o", "keywords={\"kw\": \"{id}!\", \"n\": 3}", "-f",
      "{kw}{n}{id}.{extension}", ALL)
@@ -224,6 +229,7 @@ case("archive-memory", "--download-archive", "$DIR/a.db", "-o", "archive-mode=me
 case("archive-events", runs=[
     BOARD + ["--download-archive", "$DIR/a.db", "-o", "archive-event=skip", ALL]] * 2)
 case("archive-path-format", "--download-archive", "$DIR/{category}.db", ALL)
+case("archive-reuse", "-v", "-o", "archive-reuse=true", "--download-archive", "$DIR/a.db", ALL, IMAGE)
 case("archive-bad", "--download-archive", "$DIR/a.db", ALL, files={"a.db": "not a database" * 99})
 case("archive-simulate", "-s", "--download-archive", "$DIR/a.db", "-o",
      "archive-event=[\"file\", \"skip\"]", ALL)
@@ -268,6 +274,8 @@ for mode in ("null", "pipe", "terminal", "color"):
 case("output-custom", "-o", "output.mode={\"start\": \"> {}\", \"success\": [3, \"= {}\\n\"], "
      "\"skip\": \"# {}\\n\"}", ALL)
 case("output-no-skip", runs=[BOARD + ["-o", "output.skip=false", SKY]] * 2)
+case("units-binary", "-o", "output.units=binary", "--print-traffic", "$URL/image/5.jpg", colors=True)
+case("units-unknown", "-o", "output.units=stone", "$URL/image/5.jpg")
 case("log-format", "-v", "-o", "output.log={levelname} {extractor.category} {name}: {message}",
      IMAGE, normalize=[(r"debug None gallery-dl: (Version|Python|requests|V) .*\n", "")])
 case("log-format-levels", files=config({"output": {"log": {
@@ -298,6 +306,19 @@ case("print-to-file", "--print-to-file", "{id} {tags}", "ids.txt", ALL)
 case("zip", "--zip", ALL)
 case("cbz", "--cbz", ALL)
 case("mtime", "--mtime", "date", ALL)
+case("mtime-directory", "-P", "mtime", "-O", "target=directory", "-O", "event=post", ALL)
+case("metadata-empty", "-P", "metadata", "-O", "mode=custom", "-O", "format={nothing:?//}", "-O",
+     "empty=true", ALL)
+case("python-arguments", files={**config({"extractor": {"postprocessors": [
+    {"name": "python", "function": "$DIR/names.py:show", "args": ["{id}", "\fE score * 2"],
+     "kwargs": {"tags": "{tags!u}"}}]}}),
+    "names.py": "def show(kwdict, *args, **kwargs):\n    print(kwdict['id'], args, kwargs, flush=True)\n"},
+    args=CONF + [ALL])
+for name, kwargs in ("pairs", [["b", "{id}"], ["a", "2"]]), ("three", [["b", "1", "2"]]), ("name", [[1, "x"]]):
+    case(f"python-arguments-{name}", files={**config({"extractor": {"postprocessors": [
+        {"name": "python", "function": "$DIR/names.py:show", "kwargs": kwargs}]}}),
+        "names.py": "def show(kwdict, **kwargs):\n    print(kwdict['id'], kwargs, flush=True)\n"},
+        args=CONF + [ALL])
 case("mtime-from-date", "--mtime-from-date", ALL)
 case("rename-to", runs=[BOARD + [ALL], BOARD + ["--rename-to", "{id}.{extension}", ALL]])
 case("rename", runs=[BOARD + ["-f", "{id}.{extension}", ALL],
@@ -425,6 +446,37 @@ case("module-format", "-f", "\\fM $DIR/names.py:name", ALL, files={
 case("template-format", "-f", "\\fT template.txt", ALL, files={
     "template.txt": "{id}_{rating}.{extension}"})
 case("signals-ignore", "-o", "signals-ignore=SIGTERM,SIGNOTHING", IMAGE)
+
+case("config-strict", "--config-strict", IMAGE, files={"home/.gallery-dl.conf": "{\"a\": "},
+     ignore=False)
+case("config-not-strict", IMAGE, files={"home/.gallery-dl.conf": "{\"a\": "}, ignore=False)
+case("environment", "-o", "environment=[[\"OUT\", \"$DIR/out\"], [\"SUB\", \"$OUT/sub\"]]", "-d", "$SUB", IMAGE)
+case("environment-expand", "-o", "environment=[[\"OUT\", \"out\"], [\"SUB\", \"$OUT/sub\"]]",
+     "-o", "environment-expand=false", "-d", "$SUB", IMAGE)
+case("follow-values", "-o", "follow=[\"{source}\", \"{tags!s}$URL/image/1.png\"]", "-g", SKY)
+case("async", "-o", "async=true", ALL)
+case("async-limit", "-o", "async=1", "-A", "1", ALL, IMAGE)
+case("children", "-o", "children=false", "recursive:$URL/list.txt")
+case("children-init", "-o", "children=false", "-o", "init=true", "recursive:$URL/list.txt")
+case("symlink", "-x", "urls.txt", files={"list.txt": INPUT}, links={"urls.txt": "list.txt"})
+case("follow-symlinks", "-o", "follow-symlinks=true", "-x", "urls.txt",
+     files={"list.txt": INPUT}, links={"urls.txt": "list.txt"})
+case("follow-symlinks-missing", "-o", "follow-symlinks=true", "-o", "cookies={\"a\": \"b\"}", "-o",
+     "cookies-update=link.txt", ALL, links={"link.txt": "new.txt"})
+
+# --------------------------------------------------------------------
+# the server
+
+for name, port, listen, *runs in (
+    ("one", 64701, [], ["-S", IMAGE]),
+    ("several", 64702, ["-o", "output.mode=pipe"], ["-S", IMAGE, "$URL/404.jpg", ALL], ["-S", IMAGE]),
+    ("enabled", 64703, [], ["-o", "server.enabled=true", IMAGE]),
+    ("other-key", 64704, ["-o", "server.key=a"], ["-S", IMAGE], ["-S", "-o", "server.key=a", IMAGE]),
+):
+    port = ["-o", f"server.port={port}"]
+    case(f"server-{name}", server=BOARD + port + ["-S", "-o", "server.timeout=3"] + listen,
+         runs=[port + args for args in runs])
+case("server-missing", "-S", "-o", "server.port=64705", IMAGE)
 
 # --------------------------------------------------------------------
 # cache

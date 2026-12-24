@@ -93,9 +93,11 @@ fn (mut s Steps) run(kwdict Value, parentdir string) ! {
 	s.check(p, 'build_path', outcome(fn [mut p] () ! {
 		p.build_path()!
 	}))
-	s.check(p, 'part_enable', outcome(fn [mut p] () ! {
-		p.part_enable(none)!
-	}))
+	for _ in 0 .. 2 {
+		s.check(p, 'part_enable', outcome(fn [mut p] () ! {
+			p.part_enable(none)!
+		}))
+	}
 	s.check(p, 'set_filename', outcome(fn [mut p, kwdict] () ! {
 		p.set_filename(kwdict)!
 	}))
@@ -222,6 +224,7 @@ fn test_extension_map() {
 		'jfif': 'jpg'
 		'jif':  'jpg'
 		'jfi':  'jpg'
+		'html': 'htm'
 	} {
 		p.set_extension(ext)
 		assert p.extension == expected

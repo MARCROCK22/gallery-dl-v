@@ -67,7 +67,7 @@ fn new_ugoira(mut job hooks.Job, options Value) !PostProcessor {
 	mkvmerge := options.get('mkvmerge-location')
 	mut p := &UgoiraPP{
 		Common:        new_common(job, 'ugoira')
-		args:          options.get('ffmpeg-args').or_(new_list())
+		args:          options.get('ffmpeg-args').or_(v(['-pix_fmt', 'yuv420p']))
 		twopass:       options.get('ffmpeg-twopass').truthy()
 		output:        options.get_or('ffmpeg-output', 'error')
 		delete:        !options.get('keep-files').truthy()
@@ -116,7 +116,7 @@ fn new_ugoira(mut job hooks.Job, options Value) !PostProcessor {
 			p.demuxer = .concat
 		}
 	}
-	p.log.debug('using ${mode} demuxer')
+	p.log.debug("Using '${mode}' strategy")
 	interrupt.check()!
 
 	rate := options.get_or('framerate', 'auto')
@@ -622,7 +622,7 @@ fn (p &UgoiraPP) write_mkvmerge_timecodes(tempdir string) !string {
 }
 
 fn write_lines(filename string, content []string) ! {
-	mut fp := open_text(filename, v('w'), v('utf-8'), value.none_)!
+	mut fp := open_text(filename, v('w'), v('utf-8'), value.none_, value.none_)!
 	defer {
 		fp.close()
 	}

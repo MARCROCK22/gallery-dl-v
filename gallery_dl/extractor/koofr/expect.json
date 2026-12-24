@@ -9,11 +9,11 @@
  "log": [],
  "messages": [
   ["directory", {"count": 1, "hash": "0123456789abcdef", "modified": 1766538123456, "name": "one & two.JSON", "path": [], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "0123-45", "title": "A post"}, "size": 10, "type": "file"}],
-  ["url", "https://files.example.org/content/links/0123-45/files/get/one &amp; two.JSON?path=/&force", {"_http_headers": {"Referer": "https://app.koofr.net/links/0123-45"}, "count": 1, "date": {"$date": "2025-12-24T01:02:03"}, "extension": "json", "filename": "one & two", "hash": "0123456789abcdef", "modified": 1766538123456, "name": "one & two.JSON", "num": 1, "path": [], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "0123-45", "title": "A post"}, "size": 10, "type": "file"}]
+  ["url", "https://files.example.org/content/links/0123-45/files/get/one%20%26%20two.JSON?path=/&force", {"_http_headers": {"Referer": "https://app.koofr.net/links/0123-45"}, "count": 1, "date": {"$date": "2025-12-24T01:02:03"}, "extension": "json", "filename": "one & two", "hash": "0123456789abcdef", "modified": 1766538123456, "name": "one & two.JSON", "num": 1, "path": [], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "0123-45", "title": "A post"}, "size": 10, "type": "file"}]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://app.koofr.net/links/0123-45", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/0123-45?password="}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://app.koofr.net", "referer": "https://app.koofr.net/links/0123-45", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/0123-45?password="}
  ],
  "root": "https://app.koofr.net",
  "status": 0,
@@ -30,12 +30,12 @@
  "log": [],
  "messages": [
   ["directory", {"count": 1, "hash": "0123456789abcdef", "modified": 1000, "name": "one.txt", "path": [], "post": {"date": {"$date": "1970-01-01T00:00:01"}, "id": "6789-01", "title": "A post"}, "size": 10, "type": "file"}],
-  ["url", "https://app.koofr.net/content/links/6789-01/files/get/one.txt?path=/&password=a&amp;b c&force", {"_http_headers": {"Referer": "https://app.koofr.net/links/6789-01"}, "count": 1, "date": {"$date": "1970-01-01T00:00:01"}, "extension": "txt", "filename": "one", "hash": "0123456789abcdef", "modified": 1000, "name": "one.txt", "num": 1, "path": [], "post": {"date": {"$date": "1970-01-01T00:00:01"}, "id": "6789-01", "title": "A post"}, "size": 10, "type": "file"}]
+  ["url", "https://app.koofr.net/content/links/6789-01/files/get/one.txt?path=/&password=a%26b%20c&force", {"_http_headers": {"Referer": "https://app.koofr.net/links/6789-01"}, "count": 1, "date": {"$date": "1970-01-01T00:00:01"}, "extension": "txt", "filename": "one", "hash": "0123456789abcdef", "modified": 1000, "name": "one.txt", "num": 1, "path": [], "post": {"date": {"$date": "1970-01-01T00:00:01"}, "id": "6789-01", "title": "A post"}, "size": 10, "type": "file"}]
  ],
  "order": [2, 2],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://app.koofr.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://k00.fr/AbC"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://app.koofr.net/links/6789-01", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/6789-01?password=a%26b+c"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://app.koofr.net", "referer": "https://app.koofr.net/links/6789-01", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/6789-01?password=a%26b+c"}
  ],
  "root": "https://app.koofr.net",
  "status": 0,
@@ -55,14 +55,14 @@
   ["url", "https://app.koofr.net/content/links/dir1/files/get/a.txt?path=/a.txt&password=pw", {"_http_headers": {"Referer": "https://app.koofr.net/links/dir1"}, "count": 2, "date": {"$date": "2025-12-24T01:02:03"}, "extension": "txt", "filename": "a", "hash": "0123456789abcdef", "modified": 1766538123456, "name": "a.txt", "num": 1, "path": [], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "dir1", "title": "A folder"}, "size": 10, "type": "file"}],
   ["url", "https://app.koofr.net/content/links/dir1/files/get/b?path=/b&password=pw", {"_http_headers": {"Referer": "https://app.koofr.net/links/dir1"}, "count": 2, "date": {"$date": "2025-12-24T01:02:03"}, "extension": "", "filename": "b", "hash": "0123456789abcdef", "modified": 1766538123456, "name": "b", "num": 2, "path": [], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "dir1", "title": "A folder"}, "size": 10, "type": "file"}],
   ["directory", {"count": 1, "modified": 1766538123456, "name": "sub 1", "path": ["sub 1"], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "dir1", "title": "A folder"}, "size": 0, "type": "dir"}],
-  ["url", "https://app.koofr.net/content/links/dir1/files/get/c&lt;d&gt;.png?path=/sub 1/c&lt;d&gt;.png&password=pw", {"_http_headers": {"Referer": "https://app.koofr.net/links/dir1"}, "count": 1, "date": {"$date": "2025-12-24T01:02:03"}, "extension": "png", "filename": "c<d>", "hash": "0123456789abcdef", "modified": 1766538123456, "name": "c<d>.png", "num": 1, "path": ["sub 1"], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "dir1", "title": "A folder"}, "size": 10, "type": "file"}],
+  ["url", "https://app.koofr.net/content/links/dir1/files/get/c%3Cd%3E.png?path=/sub%201/c%3Cd%3E.png&password=pw", {"_http_headers": {"Referer": "https://app.koofr.net/links/dir1"}, "count": 1, "date": {"$date": "2025-12-24T01:02:03"}, "extension": "png", "filename": "c<d>", "hash": "0123456789abcdef", "modified": 1766538123456, "name": "c<d>.png", "num": 1, "path": ["sub 1"], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "dir1", "title": "A folder"}, "size": 10, "type": "file"}],
   ["directory", {"count": 1, "modified": 1766538123456, "name": "deep", "path": ["sub 1", "deep"], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "dir1", "title": "A folder"}, "size": 0, "type": "dir"}],
-  ["url", "https://app.koofr.net/content/links/dir1/files/get/e.png?path=/sub 1/deep/e.png&password=pw", {"_http_headers": {"Referer": "https://app.koofr.net/links/dir1"}, "count": 1, "date": {"$date": "2025-12-24T01:02:03"}, "extension": "png", "filename": "e", "hash": "0123456789abcdef", "modified": 1766538123456, "name": "e.png", "num": 1, "path": ["sub 1", "deep"], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "dir1", "title": "A folder"}, "size": 10, "type": "file"}],
+  ["url", "https://app.koofr.net/content/links/dir1/files/get/e.png?path=/sub%201/deep/e.png&password=pw", {"_http_headers": {"Referer": "https://app.koofr.net/links/dir1"}, "count": 1, "date": {"$date": "2025-12-24T01:02:03"}, "extension": "png", "filename": "e", "hash": "0123456789abcdef", "modified": 1766538123456, "name": "e.png", "num": 1, "path": ["sub 1", "deep"], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "dir1", "title": "A folder"}, "size": 10, "type": "file"}],
   ["directory", {"count": 0, "modified": 1766538123456, "name": "sub2", "path": ["sub2"], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "dir1", "title": "A folder"}, "size": 0, "type": "dir"}]
  ],
  "order": [2, 2, 2, 3, 3, 4, 4, 5],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://app.koofr.net/links/dir1", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/dir1?password=pw"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://app.koofr.net", "referer": "https://app.koofr.net/links/dir1", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/dir1?password=pw"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/dir1/bundle?password=pw&path=%2F"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/dir1/bundle?password=pw&path=%2Fsub+1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/dir1/bundle?password=pw&path=%2Fsub+1%2Fdeep"},
@@ -83,11 +83,11 @@
  "log": [],
  "messages": [
   ["directory", {"count": 1, "modified": 1766538123456, "name": "A folder", "path": [], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "dir2", "title": "A folder"}, "size": 0, "type": "dir"}],
-  ["url", "https://app.koofr.net/content/links/dir2/files/get/A folder?path=/&force", {"_http_headers": {"Referer": "https://app.koofr.net/links/dir2"}, "count": 1, "date": {"$date": "2025-12-24T01:02:03"}, "extension": "", "filename": "A folder", "modified": 1766538123456, "name": "A folder", "num": 1, "path": [], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "dir2", "title": "A folder"}, "size": 0, "type": "dir"}]
+  ["url", "https://app.koofr.net/content/links/dir2/files/get/A%20folder?path=/&force", {"_http_headers": {"Referer": "https://app.koofr.net/links/dir2"}, "count": 1, "date": {"$date": "2025-12-24T01:02:03"}, "extension": "", "filename": "A folder", "modified": 1766538123456, "name": "A folder", "num": 1, "path": [], "post": {"date": {"$date": "2025-12-24T01:02:03"}, "id": "dir2", "title": "A folder"}, "size": 0, "type": "dir"}]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://app.koofr.net/links/dir2", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/dir2?password="}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://app.koofr.net", "referer": "https://app.koofr.net/links/dir2", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/dir2?password="}
  ],
  "root": "https://app.koofr.net",
  "status": 0,
@@ -106,7 +106,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://app.koofr.net/links/none", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/none?password="}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://app.koofr.net", "referer": "https://app.koofr.net/links/none", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/none?password="}
  ],
  "root": "https://app.koofr.net",
  "status": 4,
@@ -125,7 +125,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://app.koofr.net/links/nofile", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/nofile?password="}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://app.koofr.net", "referer": "https://app.koofr.net/links/nofile", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/nofile?password="}
  ],
  "root": "https://app.koofr.net",
  "status": 0,
@@ -145,7 +145,7 @@
  "order": [],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://app.koofr.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://k00.fr/Nothing"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://app.koofr.net/links/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/?password="}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://app.koofr.net", "referer": "https://app.koofr.net/links/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-client": "newfrontend", "x-koofr-version": "2.1"}, "method": "GET", "url": "https://app.koofr.net/api/v2/public/links/?password="}
  ],
  "root": "https://app.koofr.net",
  "status": 0,

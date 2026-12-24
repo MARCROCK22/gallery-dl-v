@@ -59,7 +59,10 @@ mut:
 	metadata_http string
 	logger_extra  map[string]Value
 	// what log messages do besides being logged (the option 'actions')
-	actions    ?actions.Actions
+	actions ?actions.Actions
+	// ulog gets the URLs without an extractor
+	ulog       &logging.Logger = unsafe { nil }
+	async_mode bool
 	pred_url   util.Predicate = no_predicate
 	pred_post  util.Predicate = no_predicate
 	pred_queue util.Predicate = no_predicate
@@ -90,6 +93,8 @@ fn (mut j Job) setup(site extractor.Site, parent &Job) ! {
 	j.extractor = extr
 	j.build_config_path(parent)
 
+	j.async_mode = extr.config('async', v(extr.async_mode)).truthy()
+
 	actionspec := extr.config('actions')
 	if actionspec.truthy() {
 		j.actions = actions.parse_logging(actionspec)!
@@ -114,6 +119,11 @@ fn (mut j Job) setup(site extractor.Site, parent &Job) ! {
 	extr.log = j.wrap_logger(extr.log)
 	extr.log.debug("Using ${extr.name} for '${extr.url}'")
 	interrupt.check()!
+
+	if !isnil(shared_.ulog) {
+		// upstream does not use the actions for these messages
+		j.ulog = shared_.ulog.adapter(j.logger_extra)
+	}
 
 	j.metadata_url = option_name(extr.config2('metadata-url', 'url-metadata', v('_url')))
 	j.metadata_http = option_name(extr.config2('metadata-http', 'http-metadata'))
@@ -315,8 +325,8 @@ mut:
 	job           &Job = unsafe { nil }
 	runner        Runner
 	found         bool
-	process       bool                 = true
-	follow        &formatter.Formatter = unsafe { nil }
+	process       bool = true
+	follow        []&formatter.Formatter
 	follow_urls   []string
 	follow_kwdict Value
 }
@@ -330,9 +340,16 @@ fn dispatch(mut r Runner) !bool {
 	}
 	follow := j.extractor.config('follow')
 	if follow.truthy() {
-		d.follow = formatter.parse(follow.str(), identity: true)!
+		for format in if follow.is_str() { [follow] } else { follow.iter()! } {
+			d.follow << formatter.parse(format.to_str()!, identity: true)!
+		}
 	}
 
+	if j.async_mode {
+		// upstream gets the messages in another thread, with a few of them in advance
+		j.extractor.log.debug('Starting background thread')
+		interrupt.check()!
+	}
 	extractor.run(mut j.site, fn [mut d] (msg extractor.Message, url string, kwdict value.Value) ! {
 		d.handle(msg, url, kwdict)!
 	})!
@@ -353,11 +370,11 @@ fn (mut d Dispatcher) handle(msg extractor.Message, url_ string, kwdict Value) !
 		if j.pred_post(url_, kwdict)! {
 			d.process = true
 			d.runner.handle_directory(kwdict)!
-			if !isnil(d.follow) {
-				d.follow_urls = collect_urls(d.follow.format_map(kwdict)!)
-				if d.follow_urls.len > 0 {
-					d.follow_kwdict = kwdict.copy()
-				}
+			for format in d.follow {
+				d.follow_urls << collect_urls(format.format_map(kwdict)!)
+			}
+			if d.follow_urls.len > 0 {
+				d.follow_kwdict = kwdict.copy()
 			}
 		} else {
 			d.process = false
@@ -476,6 +493,19 @@ fn (mut j Job) prepare_predicates(target string, alt string, skip fn (num int) !
 		predicates << util.predicate_unique()
 	}
 
+	filter := option('filter')
+	if filter.truthy() {
+		if predicate := util.predicate_filter(filter, target) {
+			predicates << predicate
+		} else {
+			if exception.name(err) !in ['SyntaxError', 'IndentationError', 'ValueError', 'TypeError'] {
+				return err
+			}
+			extr.log.warning(err.msg())
+			interrupt.check()!
+		}
+	}
+
 	if target == 'post' {
 		after := date_of(extr.config('date-after'))
 		before := date_of(extr.config('date-before'))
@@ -496,19 +526,6 @@ fn (mut j Job) prepare_predicates(target string, alt string, skip fn (num int) !
 				tags = j.import_blacklist(tags)!
 			}
 			predicates << util.predicate_tags(tags, whitelist.truthy())!
-		}
-	}
-
-	filter := option('filter')
-	if filter.truthy() {
-		if predicate := util.predicate_filter(filter, target) {
-			predicates << predicate
-		} else {
-			if exception.name(err) !in ['SyntaxError', 'IndentationError', 'ValueError', 'TypeError'] {
-				return err
-			}
-			extr.log.warning(err.msg())
-			interrupt.check()!
 		}
 	}
 
@@ -566,8 +583,8 @@ fn (j &Job) wrap_logger(logger &logging.Logger) &logging.Logger {
 }
 
 fn (j &Job) write_unsupported(url string) {
-	if !isnil(shared_.ulog) {
-		shared_.ulog.info(url)
+	if !isnil(j.ulog) {
+		j.ulog.info(url)
 	}
 }
 
@@ -703,7 +720,9 @@ fn (o ExtractorObject) attr(name string) ?Value {
 			if x.no_cookies { value.none_ } else { v(x.cookies_domain) }
 		}
 		'example' { v(x.example) }
-		'request_interval' { v(x.request_interval) }
+		'request_interval' { interval_of(x.request_interval) }
+		'download_interval' { interval_of(x.download_interval) }
+		'async_mode' { v(x.async_mode) }
 		'kwdict' { x.kwdict }
 		'status' { v(x.status) }
 		'groups' {

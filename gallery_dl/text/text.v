@@ -241,6 +241,14 @@ pub fn rextr(txt string, begin string, end string, a RextrArgs) string {
 	return txt[first + begin.len..last]
 }
 
+// iextr extracts the text between 'begin' and 'end' around the position of 'needle'.
+pub fn iextr(txt string, needle string, begin string, end string, default ...string) string {
+	pos := index(txt, needle, 0) or { return default[0] or { '' } }
+	first := txt[..pos].last_index(begin) or { return default[0] or { '' } }
+	last := index(txt, end, pos + needle.len) or { return default[0] or { '' } }
+	return txt[first + begin.len..last]
+}
+
 @[params]
 pub struct ExtractAllArgs {
 pub:
@@ -416,8 +424,12 @@ pub fn parse_unicode_escapes(txt string) string {
 
 // parse_bytes converts a bytes-amount ("500k", "2.5M", ...) to int.
 pub fn parse_bytes[T](x T, default ...i64) i64 {
+	return parse_bytes_base(x, 1024, default[0] or { i64(0) })
+}
+
+// parse_bytes_base is parse_bytes() where "1k" is `base`.
+pub fn parse_bytes_base[T](x T, base int, def i64) i64 {
 	val := v(x)
-	def := default[0] or { i64(0) }
 	if !val.truthy() {
 		return def
 	}
@@ -428,7 +440,7 @@ pub fn parse_bytes[T](x T, default ...i64) i64 {
 	mut mul := f64(1)
 	last := s[s.len - 1..].to_lower()
 	if i := 'bkmgtp'.index(last) {
-		mul = math.pow(1024, i)
+		mul = math.pow(base, i)
 		s = s[..s.len - 1]
 	}
 	f := value.parse_float(s) or { return def }

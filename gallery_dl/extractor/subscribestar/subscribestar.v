@@ -16,7 +16,7 @@ import gallery_dl.text
 import gallery_dl.util
 import gallery_dl.value { Emit, Value, new_list, v }
 
-const base_pattern = r'(?:https?://)?(?:www\.)?subscribestar\.(com|adult)'
+const base_pattern = r'(?:https?://)?(?:www\.)?subscribestar\.(com|art|adult)'
 
 // site is what the classes have in common.
 const site = Class{
@@ -82,9 +82,10 @@ mut:
 }
 
 fn (mut x Subscribestar) setup() ! {
-	if x.group(0) == 'adult' {
-		x.root = 'https://subscribestar.adult'
-		x.cookies_domain = '.subscribestar.adult'
+	tld := x.group(0)
+	if tld != 'com' {
+		x.root = 'https://subscribestar.${tld}'
+		x.cookies_domain = '.subscribestar.${tld}'
 		x.set_category(x.cls.category, x.cls.subcategory + '-adult')
 	}
 	x.item = x.group(1)
@@ -187,7 +188,7 @@ fn (mut x Subscribestar) login() ! {
 fn (mut x Subscribestar) login_impl(username string, password util.Secret) !Value {
 	x.log.info('Logging in as ${username}')
 
-	if x.root.ends_with('.adult') {
+	if !x.root.ends_with('.com') {
 		x.cookies.set('18_plus_agreement_generic', 'true', x.cookies_domain)
 	}
 

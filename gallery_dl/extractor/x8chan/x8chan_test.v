@@ -129,7 +129,8 @@ fn test_thread() {
 	} else {
 		assert false
 	}
-	assert server.requests == ['${root}/vhs/res/4.json ${root}/vhs/res/4.html TOS20260101=1']
+	// request_json() has a 'Referer' of its own
+	assert server.requests == ['${root}/vhs/res/4.json ${root}/ TOS20260101=1']
 
 	list := messages.arr()
 	assert list.map(it.idx(0)!.str()) == ['directory', 'url', 'url', 'url']

@@ -130,7 +130,8 @@ fn (mut p ExecPP) exec_command(command Command, pathfmt &path.PathFormat) !int {
 		p.exec_string(command, pathfmt)!
 	}
 
-	if !isnil(archive) {
+	// upstream has the process itself as the status of a command that it does not wait for, which is not 0
+	if !isnil(archive) && retcode == 0 && !p.async {
 		archive.add(kwdict)!
 	}
 	return retcode
@@ -201,7 +202,9 @@ fn (mut p ExecPP) exec_many(pathfmt &path.PathFormat) !int {
 
 	if !isnil(archive) {
 		p.archive = archive
-		archive.add(pathfmt.kwdict)!
+		if retcode == 0 {
+			archive.add(pathfmt.kwdict)!
+		}
 	}
 	return retcode
 }

@@ -76,6 +76,31 @@ fn test_b36() {
 	assert false
 }
 
+fn test_b64() {
+	for data, encoded in {
+		'':            ''
+		'foo':         'Zm9v'
+		'bar':         'YmFy'
+		'foobar':      'Zm9vYmFy'
+		'Hello World': 'SGVsbG8gV29ybGQ='
+		'Hello Worl':  'SGVsbG8gV29ybA=='
+	} {
+		assert b64encode(data.bytes()) == encoded.trim_right('=')
+		assert b64rencode(data.bytes()) == encoded
+		assert b64decode(encoded)! == data
+		assert b64decode(encoded.trim_right('='))! == data
+		assert b64rdecode(encoded)! == data.bytes()
+	}
+	assert b64decode('SGVsbG8gV29ybG==')! == 'Hello Worl'
+	assert b64decode('SGVsbG8gV29ybG')! == 'Hello Worl'
+	b64rdecode('SGVsbG8gV29ybGQ') or {
+		assert value.error_name(err) == 'Error'
+		assert err.msg() == 'Incorrect padding'
+		return
+	}
+	assert false
+}
+
 fn test_decrypt_xor() {
 	assert decrypt_xor('CQAVBwY=', 'ab'.bytes())! == 'hbteg'
 	assert decrypt_xor('0a07', 'ab'.bytes(), base64: false, fromhex: true)! == 'ke'
@@ -112,6 +137,7 @@ fn test_contains() {
 	assert contains(c, v(1))
 	assert contains(c, v('foo'))
 	assert contains(c, json('[1, 3, "5"]'))
+	assert contains(c, value.tuple([v(1), v(3), v('5')]))
 	assert contains(c, v(['a', 'b', '5']))
 	assert !contains(c, v('bar'))
 	assert !contains(c, json('[2, 5, "bar"]'))
@@ -327,18 +353,39 @@ fn test_generate_token() {
 	assert generate_token(80).len == 80 * 2
 }
 
-fn test_format_value() {
-	assert format_value(0) == '0'
-	assert format_value(1) == '1'
-	assert format_value(12) == '12'
-	assert format_value(123) == '123'
-	assert format_value(1234) == '1.23k'
-	assert format_value(12345) == '12.34k'
-	assert format_value(123456) == '123.45k'
-	assert format_value(1234567) == '1.23M'
-	assert format_value(12345678) == '12.34M'
-	assert format_value(123456789) == '123.45M'
-	assert format_value(1234567890) == '1.23G'
+fn test_generate_uuid() {
+	mut uuids := map[string]bool{}
+	for _ in 0 .. 100 {
+		uuid := generate_uuid()
+		uuids[uuid] = true
+		assert uuid.split('-').map(it.len) == [8, 4, 4, 4, 12]
+		assert uuid.replace('-', '').bytes().all(it in '0123456789abcdef'.bytes())
+		assert uuid[14] == `4`
+		assert uuid[19] in [`8`, `9`, `a`, `b`]
+	}
+	assert uuids.len >= 99
+}
+
+fn test_format_bytes() {
+	for num, expected in {
+		0:                        ['0', '0']
+		1:                        ['1', '1']
+		12:                       ['12', '12']
+		123:                      ['123', '123']
+		1023:                     ['1.02K', '1023']
+		1024:                     ['1.02K', '1.00Ki']
+		1234:                     ['1.23K', '1.21Ki']
+		12345:                    ['12.34K', '12.06Ki']
+		123456:                   ['123.45K', '120.56Ki']
+		1179648:                  ['1.17M', '1.12Mi']
+		1234567:                  ['1.23M', '1.18Mi']
+		12345678:                 ['12.34M', '11.77Mi']
+		123456789:                ['123.45M', '117.74Mi']
+		1234567890:               ['1.23G', '1.15Gi']
+		i64(1234567890123456789): ['1.23E', '1.07Ei']
+	} {
+		assert [format_bytes_decimal(num), format_bytes_binary(num)] == expected
+	}
 }
 
 fn combined(a string, b string) string {
@@ -505,7 +552,7 @@ fn test_basic_auth() {
 	assert basic_auth('', '') == 'Basic Og=='
 	assert basic_auth('foo', 'bar') == 'Basic Zm9vOmJhcg=='
 	assert basic_auth('ewsxcvbhnjtr', 'RVXQ4i9Ju5ypi86VGJ8MqhDYpDKluS0sxiSRBAG7ymB3Imok') == 'Basic ZXdzeGN2YmhuanRyOlJWWFE0aTlKdTV5cGk4NlZHSjhNcWhEWXBES2x1UzBzeGlTUkJBRzd5bUIzSW1vaw=='
-	assert basic_auth('ä', 'b', 'X') == 'X 5Dpi'
+	assert basic_auth('ä', 'b', 'X') == 'X w6Q6Yg=='
 }
 
 fn test_expand_path() {

@@ -3,7 +3,7 @@
 
     tools/gen-ytdl-tests.py UPSTREAM
 
-UPSTREAM is a checkout of gallery-dl at the commit in docs/porting.md. The cases are in
+UPSTREAM is the release of gallery-dl in docs/porting.md. The cases are in
 gallery_dl/downloader/ytdl/testdata/cases.json, and the results go to expect.json next to it. The
 lines of upstream's module that no case reaches are listed. Instead of yt-dlp there is
 gallery_dl/ytdl/testdata/fake_downloader.py, which says what its options are.

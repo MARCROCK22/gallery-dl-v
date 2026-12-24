@@ -33,9 +33,19 @@ pub const classes = [
 	},
 	Class{
 		...site
+		name:          'ToyhouseCharacterGalleryExtractor'
+		subcategory:   'character-gallery'
+		directory_fmt: ['{category}', '{user}', 'Characters', '{character} ({character_id})',
+			'{tab:?//}{tab_id:? (/)/}']
+		pattern:       r'(?:https?://)?(?:www\.)?toyhou\.se/(\d+\.[\w-]*)/(?:(\d+\.[\w-]*)/)?gallery'
+		example:       'https://www.toyhou.se/12345.CHARACTER/gallery'
+		new:           extractor.unported
+	},
+	Class{
+		...site
 		name:        'ToyhouseImageExtractor'
 		subcategory: 'image'
-		pattern:     r'(?:https?://)?(?:(?:www\.)?toyhou\.se/~images|f\d+\.toyhou\.se/file/[^/?#]+/(?:image|watermark)s)/(\d+)'
+		pattern:     r'(?:https?://)?(?:(?:www\.)?toyhou\.se/(~images|\d+\.[\w-]*(/\d+\.[\w-]*)?)|f\d+\.toyhou\.se/file/[^/?#]+/(?:image|watermark|thumbnail)s)/(\d+)'
 		example:     'https://toyhou.se/~images/12345'
 		new:         fn () Site {
 			return &ToyhouseImage{}

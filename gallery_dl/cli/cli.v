@@ -9,6 +9,7 @@ module cli
 
 import os
 import gallery_dl.actions
+import gallery_dl.archive
 import gallery_dl.cache
 import gallery_dl.config
 import gallery_dl.exception
@@ -22,6 +23,7 @@ import gallery_dl.logging
 import gallery_dl.option
 import gallery_dl.output
 import gallery_dl.python
+import gallery_dl.server
 import gallery_dl.text
 import gallery_dl.update
 import gallery_dl.util
@@ -39,6 +41,9 @@ pub:
 pub fn run(args []string, a RunArgs) int {
 	interrupt.install()
 	interrupt.ignore_pipe()
+	defer {
+		archive.close_cached()
+	}
 
 	return main_(args, a) or {
 		if err is exception.Exit {
@@ -141,6 +146,9 @@ fn configure(args option.Args, log &logging.Logger) ! {
 		config.default(args.config_type) or { config.log.error(err.msg()) }
 	}
 	if args.config_load {
+		if args.config_strict {
+			os.setenv('GDL_CONFIG_STRICT', '1', true)
+		}
 		config.load([])!
 	}
 	if args.configs_extra.len > 0 {
@@ -188,6 +196,7 @@ fn configure(args option.Args, log &logging.Logger) ! {
 	}
 	if args.cookies_from_browser != '' {
 		config.set([], 'cookies', browser_cookies(args.cookies_from_browser))
+		config.set([], 'cookies-select', value.none_)
 	}
 	if args.options_pp.truthy() {
 		config.set([], 'postprocessor-options', args.options_pp)
@@ -196,7 +205,10 @@ fn configure(args option.Args, log &logging.Logger) ! {
 		config.set(opt.path, opt.key, opt.val)
 	}
 
+	set_environment()!
+
 	output.configure_standard_streams()
+	output.configure_units()
 
 	// signals
 	mut signals := config.get([], 'signals-ignore')
@@ -244,6 +256,11 @@ fn configure(args option.Args, log &logging.Logger) ! {
 		util.update_globals(python.import_file(globals.str())!.names()!)
 	}
 
+	// symlinks
+	if config.get([], 'follow-symlinks').truthy() {
+		util.follow_symlinks()
+	}
+
 	// loglevels
 	output.configure_logging(args.loglevel)!
 	if args.loglevel >= logging.warning {
@@ -256,8 +273,30 @@ fn configure(args option.Args, log &logging.Logger) ! {
 		log.debug('Configuration Files ${v(config.files())}')
 	}
 
-	if args.cache_file != '' {
-		config.set(['cache'], 'file', v(args.cache_file))
+	if file := args.cache_file {
+		config.set(['cache'], 'file', v(file))
+	}
+}
+
+// set_environment sets the environment variables of the option "environment".
+fn set_environment() ! {
+	env := config.get([], 'environment')
+	if !env.truthy() {
+		return
+	}
+	expand := config.get([], 'environment-expand', v(true)).truthy()
+	// upstream fails with a dict: AttributeError: 'dict' object has no attribute 'dicts'
+	mut pairs := []Value{}
+	if env.is_dict() {
+		for name, val in env.items() {
+			pairs << v([v(name), val])
+		}
+	} else {
+		pairs = env.iter()!
+	}
+	for pair in pairs {
+		val := pair.idx(1)!.to_str()!
+		os.setenv(pair.idx(0)!.to_str()!, if expand { util.expand_path(val) } else { val }, true)
 	}
 }
 
@@ -276,7 +315,7 @@ fn browser_cookies(arg string) Value {
 		profile, _, container = text.partition(profile, '::')
 		profile_ = v(profile)
 	}
-	return value.tuple([v(browser), profile_, v(keyring), v(container), v(domain)])
+	return v([v(browser), profile_, v(keyring), v(container), v(domain)])
 }
 
 // connect_http gives the module http what it needs of the logging and the options.
@@ -330,17 +369,20 @@ fn load_sources(paths []string, log &logging.Logger) ! {
 
 	mut internal := false
 	for source in sources {
-		if !source.truthy() {
+		if source.is_str() {
+			path := util.expand_path(source.s)
+			names := fs.listdir(path) or {
+				log.warning('Unable to load modules from ${path} (${exception.name(err)}: ${err.msg()})')
+				continue
+			}
+			if names.any(it.ends_with('.py')) {
+				log.warning('Unable to load modules from ${path} (ImportError: extractors in Python are not supported)')
+			}
+		} else if source.is_dict() {
+			path := util.expand_path(source.at('from')!.str())
+			log.warning('Unable to load modules [${source.at('import')!}] from ${path} (ImportError: extractors in Python are not supported)')
+		} else {
 			internal = true
-			continue
-		}
-		path := util.expand_path(source.str())
-		names := fs.listdir(path) or {
-			log.warning('Unable to load modules from ${path} (${exception.name(err)}: ${err.msg()})')
-			continue
-		}
-		if names.any(it.ends_with('.py')) {
-			log.warning('Unable to load modules from ${path} (ImportError: extractors in Python are not supported)')
 		}
 	}
 	if !internal {
@@ -384,7 +426,7 @@ fn cache_status() !int {
 		key_max = 24
 	}
 
-	output.stdout_write('File:\n  ${path}\nSize:\n  ${util.format_value(size)}\nEntries:\n')!
+	output.stdout_write('File:\n  ${path}\nSize:\n  ${output.format_bytes(size)}\nEntries:\n')!
 	keys.sort_with_compare(fn [counts] (a &string, b &string) int {
 		x, y := counts[*a], counts[*b]
 		return if x != y { y - x } else { compare_strings(a, b) }
@@ -421,7 +463,7 @@ fn cache_vacuum() !int {
 	db.exec('VACUUM') or { return value.new_error('OperationalError', err.msg()) }
 	after := i64(os.file_size(path))
 	if before != after {
-		cache.log.info('Reduced database size by ${util.format_value(before - after)} bytes')
+		cache.log.info('Reduced database size by ${output.format_bytes(before - after)} bytes')
 	}
 	return 0
 }
@@ -504,8 +546,11 @@ fn process_urls(mut args option.Args, parser &option.Parser, log &logging.Logger
 		}
 	}
 
-	if args.urls.len == 0 && args.input_files.len == 0 {
-		if args.cookies_from_browser != ''
+	nourls := args.urls.len == 0 && args.input_files.len == 0
+	if !args.server {
+		if !nourls {
+			args.server = config.get(['server'], 'enabled', v(false)).truthy()
+		} else if args.cookies_from_browser != ''
 			|| config.interpolate(['extractor'], 'cookies').truthy() {
 			args.urls << 'noop'
 		} else {
@@ -515,6 +560,9 @@ fn process_urls(mut args option.Args, parser &option.Parser, log &logging.Logger
 
 	jobtype := job_type(args)
 	mut input := InputManager{}
+	if args.server && nourls {
+		input.server = server.start()!
+	}
 
 	// unsupported file logging handler
 	if handler, found := setup_file('unsupportedfile', 'w') {
@@ -547,8 +595,13 @@ fn process_urls(mut args option.Args, parser &option.Parser, log &logging.Logger
 		}
 	}
 
+	if args.server && input.urls.len > 0 {
+		// upstream's exit status is the bool that send() returns: 1 if it has worked
+		return int(server.send(input.urls.map(it.value))!)
+	}
+
 	pformat := config.get(['output'], 'progress', v(true))
-	if pformat.truthy() && input.urls.len > 1 && args.loglevel < logging.error {
+	if pformat.truthy() && args.loglevel < logging.error && (args.server || input.urls.len > 1) {
 		input.progress(pformat)
 	}
 
@@ -632,6 +685,7 @@ fn category_map(option_ Value) !map[string][]string {
 			'coomer':               ['coomerparty']
 			'kemono':               ['kemonoparty']
 			'turbo':                ['saint']
+			'schalenetwork':        ['koharu']
 			'naver-blog':           ['naver']
 			'naver-chzzk':          ['chzzk']
 			'naver-webtoon':        ['naverwebtoon']

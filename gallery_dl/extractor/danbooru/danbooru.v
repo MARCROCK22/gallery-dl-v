@@ -18,20 +18,33 @@ const family = extractor.new_family('Danbooru', [
 	Instance{
 		category: 'danbooru'
 		pattern:  r'(?:(?:danbooru|hijiribe|sonohara|safebooru)\.donmai\.us|donmai\.moe)'
+		info:     dict({
+			'cookies-domain': value.none_
+		})
 	},
 	Instance{
 		category: 'atfbooru'
 		root:     'https://booru.allthefallen.moe'
 		pattern:  r'booru\.allthefallen\.moe'
+		info:     dict({
+			'cookies-domain': v('booru.allthefallen.moe')
+		})
 	},
 	Instance{
 		category: 'aibooru'
 		pattern:  r'(?:safe\.|general\.)?aibooru\.(?:online|download)'
+		info:     dict({
+			'cookies-domain': v('.aibooru.online')
+		})
 	},
 	Instance{
 		category: 'booruvar'
 		root:     'https://booru.borvar.art'
 		pattern:  r'booru\.borvar\.art'
+		info:     dict({
+			'cookies-domain':  v('.borvar.art')
+			'cookies-session': v('_booruvar_session')
+		})
 	},
 ])
 

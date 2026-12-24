@@ -19,8 +19,8 @@
  ],
  "order": [4, 4, 4, 4, 6, 6],
  "requests": [
-  {"body": "username=guest&password=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "24", "content-type": "application/x-www-form-urlencoded", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_userrating.php?tag%5B2%5D=yes&tag%5B3%5D=yes&tag%5B4%5D=yes&tag%5B5%5D=yes&sid=SID1"},
+  {"body": "username=guest&password=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "24", "content-type": "application/x-www-form-urlencoded", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_userrating.php?tag%5B2%5D=yes&tag%5B3%5D=yes&tag%5B4%5D=yes&tag%5B5%5D=yes&sid=SID1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_search.php?username=someone&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1%2C2&show_description=yes&show_pools=yes&sid=SID1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_search.php?username=someone&page=2&submission_ids_only=yes&sid=SID1&rid=abcdef"},
@@ -48,8 +48,8 @@
  ],
  "order": [3, 3],
  "requests": [
-  {"body": "username=me&password=secret", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "27", "content-type": "application/x-www-form-urlencoded", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?username=someone&scraps=no&orderby=unread_datetime&unread_submissions=yes&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"},
+  {"body": "username=me&password=secret", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "27", "content-type": "application/x-www-form-urlencoded", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?username=someone&scraps=no&orderby=unread_datetime&unread_submissions=yes&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
@@ -71,7 +71,7 @@
  ],
  "order": [2, 2],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?username=someone&scraps=only&orderby=views&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?username=someone&scraps=only&orderby=views&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
@@ -110,7 +110,7 @@
  ],
  "order": [2, 2],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?pool_id=55&orderby=pool_order&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?pool_id=55&orderby=pool_order&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
@@ -129,7 +129,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?pool_id=56&orderby=title&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?pool_id=56&orderby=title&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -147,7 +147,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?orderby=pool_order&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?orderby=pool_order&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -169,7 +169,7 @@
  "order": [3, 3],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/userfavorites_process.php?favs_user_id=9"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_search.php?favs_user_id=9&orderby=fav_datetime&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?favs_user_id=9&orderby=fav_datetime&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
@@ -189,7 +189,7 @@
  "order": [],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/userfavorites_process.php?favs_user_id=9"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_search.php?favs_user_id=9&orderby=unread_datetime&unread_submissions=yes&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?favs_user_id=9&orderby=unread_datetime&unread_submissions=yes&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -208,7 +208,7 @@
  "order": [],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/userfavorites_process.php?favs_user_id=9"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_search.php?favs_user_id=9&orderby=title&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?favs_user_id=9&orderby=title&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -227,7 +227,7 @@
  "order": [],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/userfavorites_process.php?favs_user_id=None"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_search.php?orderby=fav_datetime&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?orderby=fav_datetime&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -248,7 +248,7 @@
  ],
  "order": [2, 2],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?page=1&orderby=unread_datetime&unread_submissions=yes&get_rid=yes&submission_ids_only=yes&sid=SID1"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?page=1&orderby=unread_datetime&unread_submissions=yes&get_rid=yes&submission_ids_only=yes&sid=SID1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
@@ -271,7 +271,7 @@
  "order": [3, 3],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/Other"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_search.php?mode=search&page=1&text=cute+thing&string_join_type=and&dayslimit=3&username=some&favs_user_id=77&get_rid=yes&submission_ids_only=yes&sid=SID1"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?mode=search&page=1&text=cute+thing&string_join_type=and&dayslimit=3&username=some&favs_user_id=77&get_rid=yes&submission_ids_only=yes&sid=SID1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
@@ -290,7 +290,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?mode=search&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?mode=search&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -375,11 +375,11 @@
  ],
  "order": [6, 6],
  "requests": [
-  {"body": "username=guest&password=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "24", "content-type": "application/x-www-form-urlencoded", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_userrating.php?tag%5B2%5D=yes&tag%5B3%5D=yes&tag%5B4%5D=yes&tag%5B5%5D=yes&sid=SID1"},
+  {"body": "username=guest&password=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "24", "content-type": "application/x-www-form-urlencoded", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_userrating.php?tag%5B2%5D=yes&tag%5B3%5D=yes&tag%5B4%5D=yes&tag%5B5%5D=yes&sid=SID1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1"},
-  {"body": "username=guest&password=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "24", "content-type": "application/x-www-form-urlencoded", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_userrating.php?tag%5B2%5D=yes&tag%5B3%5D=yes&tag%5B4%5D=yes&tag%5B5%5D=yes&sid=SID2"},
+  {"body": "username=guest&password=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "24", "content-type": "application/x-www-form-urlencoded", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_userrating.php?tag%5B2%5D=yes&tag%5B3%5D=yes&tag%5B4%5D=yes&tag%5B5%5D=yes&sid=SID2"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID2"}
  ],
  "root": "https://inkbunny.net",
@@ -403,9 +403,9 @@
  ],
  "order": [3, 3],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1"},
-  {"body": "username=me&password=secret", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "27", "content-type": "application/x-www-form-urlencoded", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID2"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1"},
+  {"body": "username=me&password=secret", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "27", "content-type": "application/x-www-form-urlencoded", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID2"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -424,7 +424,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -443,7 +443,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -462,7 +462,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -481,7 +481,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -502,7 +502,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "username=me&password=secret", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "27", "content-type": "application/x-www-form-urlencoded", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"}
+  {"body": "username=me&password=secret", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "27", "content-type": "application/x-www-form-urlencoded", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -523,7 +523,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "username=me&password=secret", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "27", "content-type": "application/x-www-form-urlencoded", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"}
+  {"body": "username=me&password=secret", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "27", "content-type": "application/x-www-form-urlencoded", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://inkbunny.net/api_login.php"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -544,7 +544,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -563,7 +563,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=2&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -582,7 +582,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?username=someone&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?username=someone&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1%2C2&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
@@ -602,7 +602,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?username=someone&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?username=someone&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",
  "status": 0,
@@ -621,7 +621,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://inkbunny.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?username=someone&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://inkbunny.net", "referer": "https://inkbunny.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://inkbunny.net/api_search.php?username=someone&page=1&get_rid=yes&submission_ids_only=yes&sid=SID1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://inkbunny.net/api_submissions.php?submission_ids=1&show_description=yes&show_pools=yes&sid=SID1"}
  ],
  "root": "https://inkbunny.net",

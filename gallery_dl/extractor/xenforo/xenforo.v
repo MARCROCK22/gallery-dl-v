@@ -38,8 +38,8 @@ const family = extractor.new_family('xenforo', [
 	},
 	Instance{
 		category: 'celebforum'
-		root:     'https://celebforum.to'
-		pattern:  r'(?:www\.)?celebforum\.to'
+		root:     'https://celebforum.cc'
+		pattern:  r'(?:www\.)?celebforum\.(?:cc|to)'
 	},
 	Instance{
 		category: 'titsintops'
@@ -55,6 +55,25 @@ const family = extractor.new_family('xenforo', [
 		category: 'blacktowhite'
 		root:     'https://www.blacktowhite.net'
 		pattern:  r'(?:www\.)?blacktowhite\.net'
+	},
+	Instance{
+		category: 'xamvn'
+		pattern:  r'(?:www\.)?xamvn\.(?:help|lat|lifestyle|team|work)'
+	},
+	Instance{
+		category: 'thefappeningforum'
+		root:     'https://thefappeningblog.com/forum'
+		pattern:  r'(?:www\.)?thefappeningblog\.com/forum'
+	},
+	Instance{
+		category: 'thirsthub'
+		root:     'https://thirsthub.cc'
+		pattern:  r'thirsthub\.cc'
+	},
+	Instance{
+		category: 'darkwanderer'
+		root:     'https://darkwanderer.net'
+		pattern:  r'(?:www\.)?darkwanderer\.net'
 	},
 ])
 
@@ -73,7 +92,7 @@ pub const classes = [
 		directory_fmt: ['{category}', '{thread[section]}', '{thread[title]} ({thread[id]})']
 		filename_fmt:  '{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}'
 		archive_fmt:   '{post[id]}/{type[0]}{id}_{filename}'
-		pattern:       r'(/(?:index\.php\?)?threads/[^/?#]+/(?:page-\d+)?#?post-|/posts/)(\d+)'
+		pattern:       r'(/(?:index\.php\?)?th(?:read[sz]?|ema)/[^/?#]+/(?:page-\d+)?#?post-|/posts/)(\d+)'
 		example:       'https://simpcity.cr/threads/TITLE.12345/post-54321'
 		new:           fn () Site {
 			return &XenforoPost{}
@@ -86,7 +105,7 @@ pub const classes = [
 		directory_fmt: ['{category}', '{thread[section]}', '{thread[title]} ({thread[id]})']
 		filename_fmt:  '{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}'
 		archive_fmt:   '{post[id]}/{type[0]}{id}_{filename}'
-		pattern:       r'(/(?:index\.php\?)?threads/(?:[^/?#]+\.)?\d+)(?:/page-(\d+))?'
+		pattern:       r'(/(?:index\.php\?)?th(?:read[sz]?|ema)/(?:[^/?#]+\.)?\d+)(?:/page-(\d+))?'
 		example:       'https://simpcity.cr/threads/TITLE.12345/'
 		new:           fn () Site {
 			return &XenforoThread{}
@@ -99,7 +118,7 @@ pub const classes = [
 		directory_fmt: ['{category}', '{thread[section]}', '{thread[title]} ({thread[id]})']
 		filename_fmt:  '{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}'
 		archive_fmt:   '{post[id]}/{type[0]}{id}_{filename}'
-		pattern:       r'(/(?:index\.php\?)?forums/(?:[^/?#]+\.)?[^/?#]+)(?:/page-(\d+))?'
+		pattern:       r'(/(?:index\.php\?)?forums?/(?:[^/?#]+\.)?[^/?#]+)(?:/page-(\d+))?'
 		example:       'https://simpcity.cr/forums/TITLE.123/'
 		new:           fn () Site {
 			return &XenforoForum{}

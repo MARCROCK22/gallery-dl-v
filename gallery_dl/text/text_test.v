@@ -226,6 +226,19 @@ fn test_extr() {
 	assert extr_opt(txt, '<', '>')? == 'a'
 }
 
+fn test_iextr() {
+	txt := "foo <b id='e'>/b/a/r/</b> baz"
+	assert iextr(txt, '/', '>', '<') == '/b/a/r/'
+	assert iextr(txt, 'b', '<', '>') == "b id='e'"
+	assert iextr(txt, "'e'", '<', '>') == "b id='e'"
+	assert iextr(txt, '=', 'b ', '>') == "id='e'"
+
+	assert iextr(txt, 'z', 'X', '>') == ''
+	assert iextr(txt, 'X', '<', '>') == ''
+	assert iextr(txt, 'z', '<', '>') == ''
+	assert iextr(txt, 'z', '[', ']', 'none') == 'none'
+}
+
 fn rextract_is(txt string, begin string, end string, pos int, want string, want_pos int) bool {
 	res, next := rextract(txt, begin, end, pos)
 	return res == want && next == want_pos
@@ -379,6 +392,13 @@ fn test_parse_bytes() {
 	assert parse_bytes('invalid') == 0
 	assert parse_bytes(' 123 kb ') == 0
 	assert parse_bytes('invalid', -1) == -1
+
+	assert parse_bytes_base('0', 1000, 0) == 0
+	assert parse_bytes_base('50', 1000, 0) == 50
+	assert parse_bytes_base('50k', 1000, 0) == 50_000
+	assert parse_bytes_base('50m', 1000, 0) == 50_000_000
+	assert parse_bytes_base(' 50p ', 10, 0) == 5_000_000
+	assert parse_bytes_base('invalid', 1000, -1) == -1
 }
 
 fn test_parse_int() {
@@ -467,6 +487,10 @@ fn test_build_query() {
 	assert build_query(v({
 		'foo': '1'
 		'bar': '2'
+	})) == 'foo=1&bar=2'
+	assert build_query(value.dict({
+		'foo': v(1)
+		'bar': v('2')
 	})) == 'foo=1&bar=2'
 
 	assert build_query(v({

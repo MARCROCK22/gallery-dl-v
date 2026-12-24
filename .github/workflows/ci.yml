@@ -16,14 +16,14 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-22.04
-    timeout-minutes: 45
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/toolchain
-      - name: Format
-        run: v fmt -verify main.v gallery_dl tools
-      - name: Build
-        run: v -o gallery-dl . && ./gallery-dl --version
       - run: pip install -q jinja2==3.1.6 yt-dlp==2026.10.21 youtube-dl==2021.12.17
       - name: PostgreSQL
         run: |
@@ -31,18 +31,33 @@ jobs:
           sudo -u postgres psql -c "CREATE USER gdl PASSWORD 'gdl' SUPERUSER"
           echo GDL_TEST_POSTGRESQL=postgresql://gdl:gdl@localhost/postgres >> "$GITHUB_ENV"
       - name: Tests
-        run: tools/test.sh
+        run: tools/test.sh ${{ matrix.part }} 3
+
+  extractors:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/toolchain
       - name: Extractors
         run: mkdir -p build && v -o build/replay tools/replay && build/replay
+      - name: Format
+        run: v fmt -verify main.v gallery_dl tools
+
+  program:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
       - uses: actions/checkout@v4
-        with:
-          repository: mikf/gallery-dl
-          ref: 856b72931b3a51fda276e557fd6ad1d266db9940
-          path: build/upstream
+      - uses: ./.github/actions/toolchain
+      - name: Build
+        run: v -o gallery-dl . && ./gallery-dl --version
+      - uses: ./.github/actions/upstream
       - run: pip install -q requests==2.32.5 urllib3==2.5.0 brotli==1.2.0 zstandard==0.25.0 pyyaml==6.0.3 toml==0.10.2
+      - run: pip install -q jinja2==3.1.6 yt-dlp==2026.10.21 youtube-dl==2021.12.17
       - name: Generated files
         run: |
-          v -o build/generate tools/generate
+          mkdir -p build && v -o build/generate tools/generate
           build/generate . options supportedsites && git diff --exit-code
           build/generate . && python3 tools/compare/scripts.py build/upstream .
       - name: Compare the programs
@@ -56,11 +71,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: mikf/gallery-dl
-          ref: 856b72931b3a51fda276e557fd6ad1d266db9940
-          path: build/upstream
+      - uses: ./.github/actions/upstream
       - run: pip install -q requests==2.32.5 urllib3==2.5.0
       - run: python3 tools/upstream.py --check build/upstream
       - run: python3 tools/replay/record.py --check build/upstream
@@ -68,5 +79,6 @@ jobs:
       - run: python3 tools/gen-formatter-tests.py build/upstream && git diff --exit-code
       - run: python3 tools/gen-docs.py build/upstream && git diff --exit-code
       - run: python3 tools/gen-downloader-tests.py build/upstream && git diff --exit-code
+      - run: python3 tools/gen-path-tests.py build/upstream && git diff --exit-code
       - run: python3 tools/gen-postprocessor-tests.py build/upstream && git diff --exit-code
       - run: python3 tools/gen-ytdl-tests.py build/upstream && git diff --exit-code

@@ -59,6 +59,8 @@ fn attributes(c &Class) Value {
 		'request_interval':     v(c.request_interval)
 		'request_interval_min': v(c.request_interval_min)
 		'request_interval_429': v(c.request_interval_429)
+		'download_interval':    v(c.download_interval)
+		'async_mode':           v(c.async_mode)
 		'pattern':              v(c.full_pattern())
 		'example':              v(c.example)
 		'dispatch':             v(c.dispatch)

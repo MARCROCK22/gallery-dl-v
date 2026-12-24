@@ -15,7 +15,7 @@ import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.value { Emit, Value, new_list, v }
 
-const base_pattern = r'(?:https?://)?(?:www\.)?erome\.com'
+const base_pattern = r'(?:https?://)?(?:www\.|[a-z]{2}\.)?erome\.com'
 
 // site is what the classes have in common.
 const site = Class{

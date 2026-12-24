@@ -53,7 +53,7 @@ pub const classes = [
 		...site
 		name:        'BehanceCollectionExtractor'
 		subcategory: 'collection'
-		pattern:     r'(?:https?://)?(?:www\.)?behance\.net/collection/(\d+)'
+		pattern:     r'(?:https?://)?(?:www\.)?behance\.net/(?:moodboard|collection)/(\d+)'
 		example:     'https://www.behance.net/collection/12345/TITLE'
 		new:         fn () Site {
 			return &BehanceCollection{}

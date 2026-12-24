@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Write what upstream's formatter, path and archive modules do, for the tests of ours.
+"""Write what upstream's formatter module does, for the tests of ours.
 
     tools/gen-formatter-tests.py UPSTREAM
 
-UPSTREAM is a checkout of gallery-dl at the commit in docs/porting.md. The files are
-gallery_dl/formatter/testdata/formatter.json and gallery_dl/path/testdata/path.json.
+UPSTREAM is the release of gallery-dl in docs/porting.md. The file is
+gallery_dl/formatter/testdata/formatter.json.
 """
 
 import datetime
@@ -19,7 +19,7 @@ sys.path[:0] = [sys.argv[1], os.path.join(sys.argv[1], "test")]
 os.environ["TZ"] = "UTC"
 logging.disable()
 
-from gallery_dl import config, extractor, formatter, path, util  # noqa: E402
+from gallery_dl import formatter, util  # noqa: E402
 import test_formatter  # noqa: E402
 
 # the metadata, as an expression that both sides evaluate
@@ -350,212 +350,6 @@ def formatter_table():
     return {"names": NAMES, "cases": table}
 
 
-KWDICTS = {
-    "a": {
-        "category" : "test",
-        "filename" : "file",
-        "extension": "ext",
-        "name"     : "test-テスト-'&>-/:~",
-        "ext"      : "txt",
-        "foo"      : "bar",
-        "id"       : 123,
-    },
-    "b": {
-        "category" : "Test:Site",
-        "filename" : " a\\b|c/d<e>f:g\"h?i*j\x00\x1f\x7f. ",
-        "extension": "JPEG",
-        "name"     : "..",
-        "tags"     : ["one", " two. ", "", "th/ree"],
-        "id"       : 0,
-        "date"     : datetime.datetime(2010, 1, 2, 3, 4, 5),
-    },
-    "c": {
-        "category" : "",
-        "filename" : "",
-        "extension": "",
-        "name"     : ".",
-        "id"       : None,
-    },
-    "d": {
-        "category" : "test",
-        "filename" : "file.",
-        "extension": "jpeg",
-        "name"     : " ",
-        "id"       : -5,
-    },
-}
-
-OPTIONS = [
-    {},
-    {"filename": "{name}.{extension}"},
-    {"filename": "{id}"},
-    {"filename": "{missing}_{id:>05}.{extension}"},
-    {"filename": "{missing}", "keywords-default": "ND"},
-    {"filename": "{missing}", "keywords-default": ""},
-    {"filename": "\fE id"},
-    {"filename": "\fE tags"},
-    {"filename": "{name!z}"},
-    {"filename": "{name"},
-    {"filename": "{name!n}"},
-    {"filename": 5},
-    {"filename": {"foo == 'baz'": "foo", "id % 2": "bar", "": "baz"}},
-    {"filename": {"id > 0": "{id}"}},
-    {"filename": {"id >": "{id}"}},
-    {"filename": {"error(1)": "{id}"}},
-    {"directory": []},
-    {"directory": ["{name}"]},
-    {"directory": ["{name}", "{id}", "a/b", " c. "]},
-    {"directory": ["{name}", " c. "], "path-strip": "unix"},
-    {"directory": ["{name}", " c. "], "path-strip": "windows"},
-    {"directory": ["{name}", " c. ", "xyz"], "path-strip": "z.c"},
-    {"directory": ["\fE tags"]},
-    {"directory": ["\fE id"]},
-    {"directory": ["\fE [1, 2]"]},
-    {"directory": "ab"},
-    {"directory": 5},
-    {"directory": {"foo == 'baz'": ["a", "b"], "id % 2": ["odd", "{id}"],
-                   "": ["{name}", "bar"]}},
-    {"directory": {"id > 0": ["{id}"]}},
-    {"base-directory": ""},
-    {"base-directory": "base"},
-    {"base-directory": "/base/"},
-    {"base-directory": "$_GDL_TEST/a\x01b"},
-    {"base-directory": ["a"]},
-    {"base-directory": {"id % 2": "./odd", "": "./default"}},
-    {"base-directory": {"id % 2": "./odd"}},
-    {"base-directory": {"": ""}},
-    {"path-restrict": "unix"},
-    {"path-restrict": "windows"},
-    {"path-restrict": "windows+"},
-    {"path-restrict": "ascii"},
-    {"path-restrict": "ascii+"},
-    {"path-restrict": "ts-"},
-    {"path-restrict": "e"},
-    {"path-restrict": "^a-z"},
-    {"path-restrict": ""},
-    {"path-restrict": None},
-    {"path-restrict": "]["},
-    {"path-restrict": 5},
-    {"path-restrict": {"t": "A", "s": "B", "-": "###", "/": "|"}},
-    {"path-restrict": {"a-z": "x", "テ": "te", "ス": "su", "ト": "to"}},
-    {"path-restrict": {"abc": "x", "b": "y", "e": None, "i": 65}},
-    {"path-restrict": {"a": ["x"]}},
-    {"path-restrict": {"": "x"}},
-    {"path-restrict": "windows", "path-replace": "***"},
-    {"path-restrict": "windows", "path-replace": ""},
-    {"path-restrict": "windows", "path-replace": "\\"},
-    {"path-restrict": "windows", "path-replace": "[\\g<0>]"},
-    {"path-convert": "l"},
-    {"path-convert": "u", "path-restrict": "t"},
-    {"path-convert": "ug"},
-    {"path-convert": "n"},
-    {"path-convert": "z"},
-    {"path-convert": "lz"},
-    {"path-remove": "-&/"},
-    {"path-remove": "a-z0-9"},
-    {"path-remove": ""},
-    {"path-remove": {"e": "", "a-c": "Z"}},
-    {"path-strip": ""},
-    {"extension-map": {}},
-    {"extension-map": {"ext": "txt", "JPEG": "jpg", "": "none", "part": "p"}},
-    {"_parentdir": "/parent/dir/"},
-]
-
-SEGMENTS = [
-    [],
-    ["foo"],
-    ["foo", "bar", "{id}"],
-    [":", "a"],
-    [":b", "a", "{name}"],
-    [":d", "a"],
-    [":directory"],
-    [":$_GDL_TEST", "a"],
-    [":$_GDL_MISSING", "a"],
-    [":other", "a"],
-    ["/abs", "{id}"],
-    ["/"],
-    ["", "a"],
-    ["{missing}", "a"],
-    ["\fE tags", "a"],
-    ["{id!z}"],
-]
-
-
-def attempt(func, *args):
-    try:
-        return func(*args)
-    except Exception as exc:
-        return [exc.__class__.__name__, str(exc)]
-
-
-ATTRIBUTES = ("prefix", "filename", "extension", "directory", "realdirectory",
-              "path", "realpath", "temppath", "basedirectory", "strip")
-
-
-def steps(options, name):
-    config.clear()
-    options = options.copy()
-    extr = extractor.find("noop")
-    extr._parentdir = options.pop("_parentdir", "")
-    for key, value in options.items():
-        # a copy, because upstream changes dicts
-        config.set((), key, json.loads(json.dumps(value)))
-
-    pathfmt = attempt(path.PathFormat, extr)
-    if isinstance(pathfmt, list):
-        return [["init", pathfmt]]
-
-    result = []
-    known = {}
-
-    def state(step, value):
-        now = {key: getattr(pathfmt, key) for key in ATTRIBUTES}
-        now["ext"] = pathfmt.kwdict.get("extension")
-        # only what is new
-        result.append([step, value, {
-            key: value for key, value in now.items()
-            if key not in known or known[key] != value
-        }])
-        known.update(now)
-
-    kwdict = KWDICTS[name].copy()
-    state("init", None)
-    state("set_directory", attempt(pathfmt.set_directory, kwdict))
-    state("set_filename", attempt(pathfmt.set_filename, kwdict))
-    state("fix_extension", attempt(pathfmt.fix_extension))
-    state("build_path", attempt(pathfmt.build_path))
-    state("part_enable", attempt(pathfmt.part_enable))
-    state("set_filename", attempt(pathfmt.set_filename, kwdict))
-    state("part_enable", attempt(pathfmt.part_enable, "/parts/dir"))
-    state("set_extension", attempt(pathfmt.set_extension, "jfif"))
-    state("build_path", attempt(pathfmt.build_path))
-    return result
-
-
-def generate(name, segments):
-    config.clear()
-    pathfmt = path.PathFormat(extractor.find("noop"))
-    pathfmt.set_directory(KWDICTS[name].copy())
-    return attempt(pathfmt.generate_path, segments)
-
-
-def path_table():
-    os.environ["_GDL_TEST"] = "/opt"
-    return {
-        "kwdicts": expression(KWDICTS),
-        "cases": [
-            [options, name, steps(options, name)]
-            for options in OPTIONS
-            for name in KWDICTS
-        ],
-        "generate": [
-            [name, segments, generate(name, segments)]
-            for segments in SEGMENTS
-            for name in ("a", "b")
-        ],
-    }
-
-
 def dumps(x):
     return json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 
@@ -572,4 +366,3 @@ def write(name, data):
 
 
 write("formatter/testdata/formatter.json", formatter_table())
-write("path/testdata/path.json", path_table())

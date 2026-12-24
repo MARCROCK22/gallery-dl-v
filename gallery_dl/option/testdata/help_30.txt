@@ -38,6 +38,13 @@ General Options:
   --compat
         Restore legacy
         'category' names
+  -S, --server
+        Enable server mode.
+        Send input URLs to a
+        gallery-dl server or
+        create an IPC server
+        when no input URLs
+        are given
 
 Update Options:
   -U, --update
@@ -316,6 +323,10 @@ Configuration Options:
         (json, yaml, toml)
   --config-ignore
         Do not load default
+        configuration files
+  --config-strict
+        Exit on invalid
+        default
         configuration files
   --config-create
         Create a basic

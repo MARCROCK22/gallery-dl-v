@@ -14,14 +14,6 @@ import gallery_dl.value { Emit, Value, dict, v }
 
 const family = extractor.new_family('shimmie2', [
 	Instance{
-		category: 'cavemanon'
-		root:     'https://booru.cavemanon.xyz'
-		pattern:  r'booru\.cavemanon\.xyz'
-		info:     dict({
-			'file_url': v('{0}/index.php?q=image/{2}.{4}')
-		})
-	},
-	Instance{
 		category: 'rule34hentai'
 		root:     'https://rule34hentai.net'
 		pattern:  r'rule34hentai\.net'
@@ -42,9 +34,14 @@ const family = extractor.new_family('shimmie2', [
 		pattern:  r'co\.llection\.pics'
 	},
 	Instance{
-		category: 'soybooru'
-		root:     'https://soybooru.com'
-		pattern:  r'soybooru\.com'
+		category: 'prequelfanart'
+		root:     'https://www.prequeladventure.com/fanartbooru'
+		pattern:  r'(?:www\.)?prequeladventure\.com/fanartbooru'
+	},
+	Instance{
+		category: 'candybooru'
+		root:     'https://www.bittersweetcandybowl.com/candybooru'
+		pattern:  r'(?:www\.)?bittersweetcandybowl\.com/candybooru'
 		info:     dict({
 			'quote': v("'")
 		})

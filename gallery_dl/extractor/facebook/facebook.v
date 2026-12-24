@@ -17,7 +17,7 @@ const base_pattern = r'(?:https?://)?(?:[\w-]+\.)?facebook\.com'
 // site is what the classes have in common.
 const site = Class{
 	category:      'facebook'
-	directory_fmt: ['{category}', '{username}', '{title}{set_id:? (/)/}']
+	directory_fmt: ['{category}', '{username}', '{title[:220]}{set_id:? (/)/}']
 	filename_fmt:  '{id}.{extension}'
 	archive_fmt:   '{id}.{extension}'
 	root:          'https://www.facebook.com'
@@ -38,7 +38,7 @@ pub const classes = [
 		...site
 		name:        'FacebookSetExtractor'
 		subcategory: 'set'
-		pattern:     base_pattern + r'/(?:(?:media/set|photo)/?\?(?:[^&#]+&)*set=([^&#]+)[^/?#]*(?<!&setextract)$|[^/?#]+/posts/([^/?#]+)|photo/\?(?:[^&#]+&)*fbid=([^/?&#]+)&set=([^/?&#]+)&setextract|(?:groups/)?(?:[^/?#]+/)?(?:permalink|posts)(?:\.php)?(?:/(\d+)|\?\w+=([^/?#]+))|events/[^/?#]+/\??post_id=(\d+))'
+		pattern:     base_pattern + r'/(?:(?:media/set|photo)/?\?(?:[^&#]+&)*set=([^&#]+)[^/?#]*(?<!&setextract)$|([^/?#]+/posts/[^?#]+)|photo/?\?(?:[^&#]+&)*fbid=([^/?&#]+)&set=([^/?&#]+)&setextract|(?:groups/)?(?:[^/?#]+/)?(?:permalink|posts)(?:\.php)?(?:/(\d+)|\?\w+=([^/?#]+))|events/[^/?#]+/\??post_id=(\d+))'
 		example:     'https://www.facebook.com/media/set/?set=SET_ID'
 		new:         fn () Site {
 			return &FacebookSet{}
@@ -49,7 +49,7 @@ pub const classes = [
 		name:          'FacebookVideoExtractor'
 		subcategory:   'video'
 		directory_fmt: ['{category}', '{username}', '{subcategory}']
-		pattern:       base_pattern + r'/(?:[^/?#]+/videos/|watch/?\?v=)([^/?&#]+)'
+		pattern:       base_pattern + r'/(reel/|[^/?#]+/videos/|watch/?\?v=)([^/?&#]+)'
 		example:       'https://www.facebook.com/watch/?v=VIDEO_ID'
 		new:           fn () Site {
 			return &FacebookVideo{}

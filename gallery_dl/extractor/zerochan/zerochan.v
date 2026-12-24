@@ -36,7 +36,7 @@ pub const classes = [
 		name:          'ZerochanTagExtractor'
 		subcategory:   'tag'
 		directory_fmt: ['{category}', '{search_tags}']
-		pattern:       base_pattern + r'/(?!\d+$)([^/?#]+)/?(?:\?([^#]+))?'
+		pattern:       base_pattern + r'/(?!\d+$)([^?#]+)/?(?:\?([^#]+))?'
 		example:       'https://www.zerochan.net/TAG'
 		new:           fn () Site {
 			return &ZerochanTag{}

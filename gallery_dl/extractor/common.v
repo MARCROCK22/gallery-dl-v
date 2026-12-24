@@ -359,7 +359,10 @@ fn (mut x Extractor) init_options() {
 
 	sleep_retries := x.config('sleep-retries')
 	x.interval_retry = util.Backoff{}
-	if !sleep_retries.is_none() {
+	if !sleep_retries.is_none() && !sleep_retries.truthy() {
+		// upstream has None here, and fails when it calls it
+		x.interval_retry = util.no_wait
+	} else if !sleep_retries.is_none() {
 		x.interval_retry = util.build_duration_func_ex(sleep_retries) or {
 			x.log.error("Invalid 'sleep-retries' value: '${sleep_retries}' (${exception.name(err)}: ${err.msg()})")
 			util.Backoff{}

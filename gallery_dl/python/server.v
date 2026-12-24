@@ -57,7 +57,8 @@ mut:
 // sent_number is the number of the error `sent`.
 const sent_number = -1
 
-const server = &Server{}
+// It cannot be called `server`, as the module. V bug: https://github.com/vlang/v/issues/36049
+const python_server = &Server{}
 
 fn find_python() !string {
 	for name in ['python3', 'python'] {

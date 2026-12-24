@@ -23,6 +23,7 @@ const base_pattern = r'(?:https?://)?(?:www\.)?instagram\.com'
 
 // site is what the classes have in common.
 const site = Class{
+	browser:          'chrome'
 	category:         'instagram'
 	directory_fmt:    ['{category}', '{username}']
 	filename_fmt:     '{sidecar_media_id:?/_/}{media_id}.{extension}'
@@ -36,9 +37,17 @@ const site = Class{
 pub const classes = [
 	Class{
 		...site
+		name:        'InstagramShareExtractor'
+		subcategory: 'share'
+		pattern:     base_pattern + '/share/(?:(?:p|tv|reels?())/)?[^/?#]+'
+		example:     'https://www.instagram.com/share/abcdefg/'
+		new:         extractor.unported
+	},
+	Class{
+		...site
 		name:        'InstagramPostExtractor'
 		subcategory: 'post'
-		pattern:     base_pattern + '/(?:share()(?:/(?:p|tv|reels?()))?|(?:[^/?#]+/)?(?:p|tv|reels?()))/([^/?#]+)'
+		pattern:     base_pattern + '/(?:[^/?#]+/)?(?:p|tv|reels?())/([^/?#]+)'
 		example:     'https://www.instagram.com/p/abcdefg/'
 		new:         fn () Site {
 			return &InstagramPost{}
@@ -69,6 +78,14 @@ pub const classes = [
 	},
 	Class{
 		...site
+		name:        'InstagramPhotosExtractor'
+		subcategory: 'photos'
+		pattern:     base_pattern + '/(?!(?:p|tv|reel|explore|stories)/)([^/?#]+)/photos'
+		example:     'https://www.instagram.com/USER/photos/'
+		new:         extractor.unported
+	},
+	Class{
+		...site
 		name:        'InstagramReelsExtractor'
 		subcategory: 'reels'
 		pattern:     base_pattern + '/(?!(?:p|tv|reel|explore|stories)/)([^/?#]+)/reels'
@@ -89,13 +106,11 @@ pub const classes = [
 	},
 	Class{
 		...site
-		name:        'InstagramGuideExtractor'
-		subcategory: 'guide'
-		pattern:     base_pattern + r'/(?!(?:p|tv|reel|explore|stories)/)([^/?#]+)/guide/[^/?#]+/(\d+)'
-		example:     'https://www.instagram.com/USER/guide/NAME/12345'
-		new:         fn () Site {
-			return &InstagramGuide{}
-		}
+		name:        'InstagramRepostsExtractor'
+		subcategory: 'reposts'
+		pattern:     base_pattern + '/(?!(?:p|tv|reel|explore|stories)/)([^/?#]+)/reposts'
+		example:     'https://www.instagram.com/USER/reposts/'
+		new:         extractor.unported
 	},
 	Class{
 		...site
@@ -131,11 +146,19 @@ pub const classes = [
 		...site
 		name:        'InstagramStoriesExtractor'
 		subcategory: 'stories'
-		pattern:     base_pattern + r'/s(?:tories/(?:highlights/(\d+)|([^/?#]+)(?:/(\d+))?)|/(aGlnaGxpZ2h0[^?#]+)(?:\?story_media_id=(\d+))?)'
+		pattern:     base_pattern + r'/s(?:tories/(?:highlights/(\d+)|([^/?#]+)(?:/(\d+))?)|/(aGlnaGxpZ2h0[^/?#]+)(?:\?story_media_id=(\d+))?)'
 		example:     'https://www.instagram.com/stories/USER/'
 		new:         fn () Site {
 			return &InstagramStories{}
 		}
+	},
+	Class{
+		...site
+		name:        'InstagramHighlightsCoversExtractor'
+		subcategory: 'highlights-covers'
+		pattern:     base_pattern + '/(?!(?:p|tv|reel|explore|stories)/)([^/?#]+)/(?:highlights/)?covers'
+		example:     'https://www.instagram.com/USER/highlights/covers/'
+		new:         extractor.unported
 	},
 	Class{
 		...site
@@ -978,7 +1001,7 @@ struct InstagramPost {
 }
 
 fn (mut x InstagramPost) setup() ! {
-	if x.has_group(1) || x.has_group(2) {
+	if x.has_group(0) {
 		x.set_category(x.cls.category, 'reel')
 	}
 }

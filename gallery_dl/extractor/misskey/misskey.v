@@ -28,11 +28,6 @@ const family = extractor.new_family('misskey', [
 		pattern:  r'misskey\.art'
 	},
 	Instance{
-		category: 'lesbian.energy'
-		root:     'https://lesbian.energy'
-		pattern:  r'lesbian\.energy'
-	},
-	Instance{
 		category: 'sushi.ski'
 		root:     'https://sushi.ski'
 		pattern:  r'sushi\.ski'
@@ -55,7 +50,7 @@ pub const classes = [
 		subcategory: 'user'
 		no_cookies:  true
 		dispatch:    true
-		pattern:     '/@([^/?#]+)/?\$'
+		pattern:     '/(@[^/?#]+|users/[^/?#]+)/?\$'
 		example:     'https://misskey.io/@USER'
 		new:         fn () Site {
 			return &MisskeyUser{}
@@ -65,7 +60,7 @@ pub const classes = [
 		...site
 		name:        'MisskeyNotesExtractor'
 		subcategory: 'notes'
-		pattern:     '/@([^/?#]+)/notes'
+		pattern:     '/(@[^/?#]+|users/[^/?#]+)/notes'
 		example:     'https://misskey.io/@USER/notes'
 		new:         fn () Site {
 			return &MisskeyNotes{}
@@ -75,7 +70,7 @@ pub const classes = [
 		...site
 		name:        'MisskeyInfoExtractor'
 		subcategory: 'info'
-		pattern:     '/@([^/?#]+)/info'
+		pattern:     '/(@[^/?#]+|users/[^/?#]+)/info'
 		example:     'https://misskey.io/@USER/info'
 		new:         fn () Site {
 			return &MisskeyInfo{}
@@ -85,7 +80,7 @@ pub const classes = [
 		...site
 		name:        'MisskeyAvatarExtractor'
 		subcategory: 'avatar'
-		pattern:     '/@([^/?#]+)/avatar'
+		pattern:     '/(@[^/?#]+|users/[^/?#]+)/avatar'
 		example:     'https://misskey.io/@USER/avatar'
 		new:         fn () Site {
 			return &MisskeyImage{
@@ -98,7 +93,7 @@ pub const classes = [
 		...site
 		name:        'MisskeyBackgroundExtractor'
 		subcategory: 'background'
-		pattern:     '/@([^/?#]+)/ba(?:nner|ckground)'
+		pattern:     '/(@[^/?#]+|users/[^/?#]+)/ba(?:nner|ckground)'
 		example:     'https://misskey.io/@USER/banner'
 		new:         fn () Site {
 			return &MisskeyImage{
@@ -111,7 +106,7 @@ pub const classes = [
 		...site
 		name:        'MisskeyFollowingExtractor'
 		subcategory: 'following'
-		pattern:     '/@([^/?#]+)/following'
+		pattern:     '/(@[^/?#]+|users/[^/?#]+)/following'
 		example:     'https://misskey.io/@USER/following'
 		new:         fn () Site {
 			return &MisskeyFollowing{}
@@ -136,6 +131,17 @@ pub const classes = [
 		new:         fn () Site {
 			return &MisskeyFavorite{}
 		}
+	},
+	Class{
+		...site
+		name:          'MisskeyEmojiExtractor'
+		subcategory:   'emoji'
+		directory_fmt: ['misskey', '{instance}', 'Emoji', "{emoji_category|''}"]
+		filename_fmt:  '{name|filename}.{extension}'
+		archive_fmt:   'E/{filename}'
+		pattern:       '/about'
+		example:       'https://misskey.io/about'
+		new:           extractor.unported
 	},
 ]
 

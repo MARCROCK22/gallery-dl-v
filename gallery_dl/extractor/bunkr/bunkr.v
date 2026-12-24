@@ -18,14 +18,14 @@ import gallery_dl.text
 import gallery_dl.util
 import gallery_dl.value { Emit, Value, new_dict, new_list, v }
 
-const base_pattern = r'(?:bunkr:(?:https?://)?([^/?#]+)|(?:https?://)?(?:app\.)?(bunkr+\.(?:s[kiu]|c[ir]|fi|p[hks]|ru|la|is|to|a[cx]|black|cat|media|red|site|ws|org)))'
+const base_pattern = r'(?:bunkr:(?:https?://)?([^/?#]+)|(?:https?://)?(?:app\.)?(bunkr+\.(?:s[kiux]|c[irx]|fi|p[hks]|ru|l[av]|is|to|a[cx]|by|black|cat|media|red|site|ws|org)))'
 
 // site is what the classes have in common.
 const site = Class{
 	category:     'bunkr'
 	basecategory: 'lolisafe'
 	archive_fmt:  '{album_id}_{id|id_url|slug}'
-	root:         'https://bunkr.si'
+	root:         'https://bunkr.cr'
 }
 
 pub const classes = [
@@ -38,7 +38,7 @@ pub const classes = [
 		pattern_fn:    fn () string {
 			return tlds_pattern('/a/([^/?#]+)')
 		}
-		example:       'https://bunkr.si/a/ID'
+		example:       'https://bunkr.cr/a/ID'
 		new:           fn () Site {
 			return &BunkrAlbum{}
 		}
@@ -51,10 +51,18 @@ pub const classes = [
 		pattern_fn:  fn () string {
 			return tlds_pattern('(/[fvid]/[^/?#]+)')
 		}
-		example:     'https://bunkr.si/f/FILENAME'
+		example:     'https://bunkr.cr/f/FILENAME'
 		new:         fn () Site {
 			return &BunkrMedia{}
 		}
+	},
+	Class{
+		...site
+		name:        'BunkrDirectLinkExtractor'
+		subcategory: 'direct-link'
+		pattern:     r'https://cdn\d*\.bunkr\.ru()()(/.+)'
+		example:     'https://cdn123.bunkr.ru/NAME-ID.EXT'
+		new:         extractor.unported
 	},
 ]
 

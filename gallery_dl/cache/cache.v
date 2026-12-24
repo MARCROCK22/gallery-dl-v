@@ -126,7 +126,6 @@ fn (mut s State) file() !string {
 		if !file.truthy() {
 			return value.new_error('TypeError', 'open: path should be string, bytes or os.PathLike, not ${file.type_name()}')
 		}
-		logging.get_logger('gallery-dl').error('Non-string paths are no longer supported.')
 		return value.new_error('TypeError', 'expected str, bytes or os.PathLike object, not ${file.type_name()}')
 	}
 	parent := if util.windows {

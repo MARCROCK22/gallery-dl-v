@@ -54,7 +54,7 @@ pub const classes = [
 		subcategory: 'user'
 		no_cookies:  true
 		dispatch:    true
-		pattern:     base_pattern + '/((?:users|model|pornstar)/[^/?#]+)/?\$'
+		pattern:     base_pattern + '/((?:channels|users|model|pornstar)/[^/?#]+)/?\$'
 		example:     'https://www.pornhub.com/model/USER'
 		new:         fn () Site {
 			return &User{}
@@ -64,7 +64,7 @@ pub const classes = [
 		...site
 		name:        'PornhubPhotosExtractor'
 		subcategory: 'photos'
-		pattern:     base_pattern + '/((?:users|model|pornstar)/[^/?#]+)/(photos(?:/[^/?#]+)?)'
+		pattern:     base_pattern + '/((?:channels|users|model|pornstar)/[^/?#]+)/(photos(?:/[^/?#]+)?)'
 		example:     'https://www.pornhub.com/model/USER/photos'
 		new:         fn () Site {
 			return &Listing{ cls_name: 'PornhubGalleryExtractor', begin: 'id="albumphoto', path_: '/album/' }
@@ -74,11 +74,22 @@ pub const classes = [
 		...site
 		name:        'PornhubGifsExtractor'
 		subcategory: 'gifs'
-		pattern:     base_pattern + '/((?:users|model|pornstar)/[^/?#]+)/(gifs(?:/[^/?#]+)?)'
+		pattern:     base_pattern + '/((?:channels|users|model|pornstar)/[^/?#]+)/(gifs(?:/[^/?#]+)?)'
 		example:     'https://www.pornhub.com/model/USER/gifs'
 		new:         fn () Site {
 			return &Listing{ cls_name: 'PornhubGifExtractor', begin: 'id="gif', path_: '/gif/' }
 		}
+	},
+	Class{
+		...site
+		name:          'PornhubAssetExtractor'
+		subcategory:   'asset'
+		directory_fmt: ['{category}', '{user}']
+		filename_fmt:  '{type} {id}.{extension}'
+		archive_fmt:   '{user}/{type}/{id}'
+		pattern:       base_pattern + '/((?:channels|users|model|pornstar)/[^/?#]+)/(?:avatar|ba(nner|ckground))'
+		example:       'https://www.pornhub.com/model/USER/avatar'
+		new:           extractor.unported
 	},
 ]
 

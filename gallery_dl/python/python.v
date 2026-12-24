@@ -7,7 +7,7 @@ import gallery_dl.value { Value, new_dict, v }
 
 // ask calls one of the server's functions.
 fn ask(name string, args ...Value) !Value {
-	mut s := unsafe { server }
+	mut s := unsafe { python_server }
 	return s.request(name, args)!
 }
 
@@ -30,7 +30,7 @@ pub fn load(name string, source string) !Module {
 
 // keep makes Python able to call a function after the call that has the function as an argument.
 pub fn keep(func Value) Value {
-	mut s := unsafe { server }
+	mut s := unsafe { python_server }
 	s.keep(func)
 	return func
 }

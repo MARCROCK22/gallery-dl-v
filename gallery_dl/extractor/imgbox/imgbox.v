@@ -23,6 +23,7 @@ pub const classes = [
 	Class{
 		...site
 		name:          'ImgboxGalleryExtractor'
+		async_mode:    true
 		subcategory:   'gallery'
 		directory_fmt: ['{category}', '{title} - {gallery_key}']
 		filename_fmt:  '{num:>03}-{filename}.{extension}'

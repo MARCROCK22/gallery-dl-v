@@ -144,10 +144,6 @@ fn add_strings(a string, b Value) !string {
 
 // expand_path is util.expand_path() of an option.
 fn expand_path(x Value) !string {
-	if !x.is_str() && x.truthy() {
-		logging.get_logger('gallery-dl').error('Non-string paths are no longer supported.')
-		interrupt.check()!
-	}
 	return util.expand_path(path_of(x)!)
 }
 

@@ -144,6 +144,8 @@ fn test_flag() {
 		'child=restart':     "'restart'"
 		'download abort':    "'abort'"
 		'download  =  skip': 'False'
+		'file clear':        'None'
+		'post toggle':       "'stop'"
 		'files':             "'stop'"
 	} {
 		run_actions('{"info": "flag ${spec}"}')
@@ -151,6 +153,17 @@ fn test_flag() {
 		assert flags.get(name)!.repr() == expected, spec
 		flags.set(name, value.none_)
 	}
+
+	flags.post = v('abort')
+	run_actions('{"info": "flag post toggle"}')
+	assert flags.post.is_none()
+	flags.post = v('abort')
+	run_actions('{"info": "flag post clear"}')
+	assert flags.post.is_none()
+	flags.post = v('abort')
+	flags.child = v('stop')
+	run_actions('{"info": "flag clear"}')
+	assert flags.post.is_none() && flags.child.is_none()
 }
 
 fn test_keyword() {

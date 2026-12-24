@@ -15,7 +15,7 @@ import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.value { DateTime, Emit, Value, dict, new_dict, new_list, v }
 
-const base_pattern = r'(?:tumblr:(?:https?://)?([^/]+)|(?:https?://)?(?:(?:www\.)?tumblr\.com/(?:blog/(?:view/)?)?([\w-]+)|([\w-]+\.tumblr\.com)))'
+const base_pattern = r'(?:tumblr:(?:https?://)?([^/]+)|(?:https?://)?(?:(?:www\.)?tumblr\.com/(?:blog/(?:view/)?)?([\w:-]+)|([\w-]+\.tumblr\.com)))'
 
 // site is what the classes have in common.
 const site = Class{

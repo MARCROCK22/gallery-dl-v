@@ -11,7 +11,7 @@ import gallery_dl.extractor { Class, Site }
 import gallery_dl.extractor.booru
 import gallery_dl.extractor.sankaku
 
-const base_pattern = r'(?:https?://)?(?:www\.)?idol(?:\.sankaku)?complex\.com(?:/[a-z]{2}(?:[-_][A-Z]{2})?)?'
+const base_pattern = r'(?:https?://)?(?:(?:www\.)?idol|i(?:dol|api)\.sankaku)complex\.com(?:/[a-z]{2}(?:[-_][A-Z]{2})?)?'
 
 // site is what the classes have in common.
 const site = Class{

@@ -23,7 +23,7 @@ const base_pattern = r'(?:https?://)?(?:www\.)?webtoons\.com'
 const site = Class{
 	category:         'webtoons'
 	directory_fmt:    ['{category}', '{comic}']
-	filename_fmt:     '{episode_no}-{num:>02}{type:?-//}.{extension}'
+	filename_fmt:     '{episode_no}-{num:>02}{type:?-//}{sortOrder:?//}.{extension}'
 	archive_fmt:      '{title_no}_{episode_no}_{num}'
 	root:             'https://www.webtoons.com'
 	cookies_domain:   '.webtoons.com'

@@ -18,6 +18,7 @@ const base_pattern = r'(?:https?://)?(?:www\.)?vsco\.co'
 
 // site is what the classes have in common.
 const site = Class{
+	tls12:         false
 	category:      'vsco'
 	directory_fmt: ['{category}', '{user}']
 	filename_fmt:  '{id}.{extension}'

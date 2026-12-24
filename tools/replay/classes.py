@@ -62,6 +62,8 @@ for cls in order:
         "request_interval": interval(cls.request_interval),
         "request_interval_min": float(cls.request_interval_min),
         "request_interval_429": interval(cls.request_interval_429),
+        "download_interval": interval(cls.download_interval),
+        "async_mode": bool(cls.async_mode),
         "pattern": cls.pattern.pattern,
         "example": cls.example,
         "dispatch": issubclass(cls, common.Dispatch),

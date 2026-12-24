@@ -190,7 +190,7 @@ pub fn load_cookies_chromium(browser_name string, profile ?string, keyring strin
 		mut expires := value.none_
 		if row[5].truthy() {
 			// https://stackoverflow.com/a/43520042
-			expires = v(i64(f64(row[5].to_int()!.int()) / 1_000_000) - 11_644_473_600)
+			expires = v(row[5].to_int()!.int() / 1_000_000 - 11_644_473_600)
 		}
 
 		cookie_domain := decode(row[0].to_bytes())!
@@ -573,14 +573,14 @@ fn chromium_browser_settings(browser_name string) ChromiumConfig {
 	browsers_without_profiles := ['opera']
 
 	return ChromiumConfig{
-		browser:   browser_name
+		browser:     browser_name
 		directories: if browser_name == 'brave' {
 			[browser_dir, browser_dir.replace('Brave-Browser', 'Brave-Origin')]
 		} else {
 			[browser_dir]
 		}
-		keyring:   keyring_name
-		profiles:  browser_name !in browsers_without_profiles
+		keyring:     keyring_name
+		profiles:    browser_name !in browsers_without_profiles
 	}
 }
 

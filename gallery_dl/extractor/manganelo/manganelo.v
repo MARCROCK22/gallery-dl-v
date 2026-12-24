@@ -40,33 +40,44 @@ const family = extractor.new_family('manganelo', [
 
 // site is what the classes have in common.
 const site = Class{
-	basecategory: 'manganelo'
-	family:       family
+	request_interval: '0.5-1.5'
+	basecategory:     'manganelo'
+	family:           family
 }
 
 pub const classes = [
 	Class{
 		...extractor.chapter_class
-		name:         'ManganeloChapterExtractor'
-		basecategory: 'manganelo'
-		family:       family
-		pattern:      '(/manga/[^/?#]+/chapter-[^/?#]+)'
-		example:      'https://www.mangakakalot.gg/manga/MANGA_NAME/chapter-123'
-		new:          fn () Site {
+		name:             'ManganeloChapterExtractor'
+		request_interval: '0.5-1.5'
+		basecategory:     'manganelo'
+		family:           family
+		pattern:          '(/manga/[^/?#]+/chapter-[^/?#]+)'
+		example:          'https://www.mangakakalot.gg/manga/MANGA_NAME/chapter-123'
+		new:              fn () Site {
 			return &ManganeloChapter{}
 		}
 	},
 	Class{
 		...extractor.manga_class
-		name:         'ManganeloMangaExtractor'
-		basecategory: 'manganelo'
-		chapterclass: 'ManganeloChapterExtractor'
-		family:       family
-		pattern:      '(/manga/[^/?#]+)\$'
-		example:      'https://www.mangakakalot.gg/manga/MANGA_NAME'
-		new:          fn () Site {
+		name:             'ManganeloMangaExtractor'
+		request_interval: '0.5-1.5'
+		basecategory:     'manganelo'
+		chapterclass:     'ManganeloChapterExtractor'
+		family:           family
+		pattern:          '(/manga/[^/?#]+)\$'
+		example:          'https://www.mangakakalot.gg/manga/MANGA_NAME'
+		new:              fn () Site {
 			return &ManganeloManga{}
 		}
+	},
+	Class{
+		...site
+		name:        'ManganeloGenreExtractor'
+		subcategory: 'genre'
+		pattern:     '/genre/([^/?#]+)'
+		example:     'https://www.mangakakalot.gg/genre/GENRE'
+		new:         extractor.unported
 	},
 	Class{
 		...site

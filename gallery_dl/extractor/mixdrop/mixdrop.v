@@ -18,7 +18,7 @@ pub const classes = [
 		filename_fmt: '{title} ({id}).{extension}'
 		archive_fmt:  '{id}'
 		root:         'https://mixdrop.ag'
-		pattern:      r'(?:https?://)?(?:www\.)?m[1i]xdrop\.(?:com|net|top|ag|bz)/[fe]/([^/?#]+)'
+		pattern:      r'(?:https?://)?(?:www\.)?m[1i]?xdrop\.(?:ag|com|net|top|bz|click)/[fe]/([^/?#]+)'
 		example:      'https://mixdrop.ag/f/0123456789abcdef'
 		new:          fn () Site {
 			return &MixdropFile{}

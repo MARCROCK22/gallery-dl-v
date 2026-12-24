@@ -26,8 +26,8 @@ pub const classes = [
 		category:    'hentaihere'
 		archive_fmt: '{chapter_id}_{page}'
 		root:        'https://hentaihere.com'
-		pattern:     r'(?:https?://)?(?:www\.)?hentaihere\.com/m/S(\d+)/([^/?#]+)'
-		example:     'https://hentaihere.com/m/S12345/1/1/'
+		pattern:     r'(?:https?://)?(?:www\.)?hentaihere\.com(/reader/\d+(?:-[^/?#]*)?/\d+|/m/S\d+/[^/?#]+())'
+		example:     'https://hentaihere.com/reader/12345-TITLE/12345'
 		new:         fn () Site {
 			return &HentaihereChapter{}
 		}
@@ -38,8 +38,8 @@ pub const classes = [
 		subcategory:      'manga'
 		categorytransfer: true
 		chapterclass:     'HentaihereChapterExtractor'
-		pattern:          r'(?:https?://)?(?:www\.)?hentaihere\.com(/m/S\d+)/?$'
-		example:          'https://hentaihere.com/m/S12345'
+		pattern:          r'(?:https?://)?(?:www\.)?hentaihere\.com(/(?:original|doujinshi)/(\d+)(?:-[^/?#]*)?|/m/S(\d+))'
+		example:          'https://hentaihere.com/original/12345-TITLE'
 		new:              fn () Site {
 			return &HentaihereManga{}
 		}

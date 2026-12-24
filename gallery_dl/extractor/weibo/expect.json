@@ -56,7 +56,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=some_name"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=some_name"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -76,7 +76,7 @@
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?screen_name=%E5%90%8D%E5%AD%97"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?screen_name=%E5%90%8D%E5%AD%97"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -92,11 +92,11 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "mid": "1", "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "mid": "1", "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/a.jpg", "width": 10}],
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 2, "idstr": "2", "mid": "2", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 3, "idstr": "3", "mid": "3", "pic_ids": ["b"], "pic_infos": {"b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://wx1.example.org/large/b.jpg", {"extension": "jpg", "filename": "b", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 3, "idstr": "3", "mid": "3", "pic_ids": ["b"], "pic_infos": {"b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/b.jpg", "width": 10}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "like": null, "mid": "1", "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "like": null, "mid": "1", "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/a.jpg", "width": 10}],
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 2, "idstr": "2", "like": null, "mid": "2", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 3, "idstr": "3", "like": null, "mid": "3", "pic_ids": ["b"], "pic_infos": {"b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/b.jpg", {"extension": "jpg", "filename": "b", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 3, "idstr": "3", "like": null, "mid": "3", "pic_ids": ["b"], "pic_infos": {"b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/b.jpg", "width": 10}]
  ],
  "order": [1, 1, 1, 2, 2],
  "requests": [
@@ -118,11 +118,11 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 20, "idstr": "20", "mid": "20", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 19, "idstr": "19", "mid": "19", "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 19, "idstr": "19", "mid": "19", "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/a.jpg", "width": 10}],
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 18, "idstr": "18", "mid": "18", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 17, "idstr": "17", "mid": "17", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 20, "idstr": "20", "like": null, "mid": "20", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 19, "idstr": "19", "like": null, "mid": "19", "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 19, "idstr": "19", "like": null, "mid": "19", "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/a.jpg", "width": 10}],
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 18, "idstr": "18", "like": null, "mid": "18", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 17, "idstr": "17", "like": null, "mid": "17", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [1, 1, 1, 2, 3],
  "requests": [
@@ -145,8 +145,8 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 20, "idstr": "20", "mid": "20", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 19, "idstr": "19", "mid": "19", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 20, "idstr": "20", "like": null, "mid": "20", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 19, "idstr": "19", "like": null, "mid": "19", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [1, 2],
  "requests": [
@@ -242,7 +242,7 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}}]
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "like": null}]
  ],
  "order": [1],
  "requests": [
@@ -262,7 +262,7 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 5, "idstr": "5", "mid": "5", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 5, "idstr": "5", "like": null, "mid": "5", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [3],
  "requests": [
@@ -285,9 +285,9 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 6, "idstr": "6", "mid": "6", "page_info": {"media_info": {"stream_url": "https://f.example.org/6.mp4?x=1"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://f.example.org/6.mp4?x=1", {"extension": "mp4", "filename": "6", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 6, "idstr": "6", "mid": "6", "page_info": {"media_info": {"stream_url": "https://f.example.org/6.mp4?x=1"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://f.example.org/6.mp4?x=1"}],
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 7, "idstr": "7", "mid": "7", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 6, "idstr": "6", "like": null, "mid": "6", "page_info": {"media_info": {"stream_url": "https://f.example.org/6.mp4?x=1"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://f.example.org/6.mp4?x=1", {"extension": "mp4", "filename": "6", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 6, "idstr": "6", "like": null, "mid": "6", "page_info": {"media_info": {"stream_url": "https://f.example.org/6.mp4?x=1"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "video", "url": "https://f.example.org/6.mp4?x=1"}],
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 7, "idstr": "7", "like": null, "mid": "7", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [1, 1, 2],
  "requests": [
@@ -308,7 +308,7 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 8, "idstr": "8", "mid": "8", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 8, "idstr": "8", "like": null, "mid": "8", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [1],
  "requests": [
@@ -329,13 +329,13 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "mid": "1", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "mid": "1", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/a.jpg", "width": 10}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "like": null, "mid": "1", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "like": null, "mid": "1", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/a.jpg", "width": 10}]
  ],
  "order": [2, 2],
  "requests": [
   {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/u/1234567890", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=1&isGetLongText=true"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=1&isGetLongText=true"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=2&isGetLongText=true"},
   {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/u/1234567890", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=s1"}
  ],
@@ -355,16 +355,16 @@
  "messages": [
   ["directory", {}],
   ["url", "https://weibo.com/ajax/common/download?pid=p1", {"extension": "jpg", "filename": "p1", "pid": "p1", "type": "pic"}],
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "mid": "1", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "mid": "1", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/a.jpg", "width": 10}],
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "like": null, "mid": "1", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "like": null, "mid": "1", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/a.jpg", "width": 10}],
   ["directory", {}]
  ],
  "order": [2, 2, 4, 4, 4],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
   {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/u/1234567890", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=s1&has_album=true"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=1&isGetLongText=true"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=1&isGetLongText=true"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=2&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
@@ -392,7 +392,7 @@
  ],
  "order": [2, 3, 4, 5, 5, 6, 6, 6],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?screen_name=name"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?screen_name=name"},
   {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/u/1234567890", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://weibo.com/ajax/profile/getAlbumDetail?uid=1234567890&containerid=c%3A1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://weibo.com/ajax/profile/getAlbumDetail?uid=1234567890&containerid=c%3A1&since_id=x"},
@@ -418,7 +418,7 @@
  ],
  "order": [2, 3],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
   {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/u/1234567890", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://weibo.com/ajax/profile/getAlbumDetail?uid=1234567890&containerid=c2"}
  ],
@@ -440,7 +440,7 @@
  ],
  "order": [2],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
   {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/u/1234567890", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://weibo.com/ajax/profile/getAlbumDetail?uid=1234567890&containerid=c2"}
  ],
@@ -461,7 +461,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
   {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/u/1234567890", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true"}
  ],
  "root": "https://weibo.com",
@@ -483,7 +483,7 @@
  ],
  "order": [2, 3],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
   {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/u/1234567890", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://weibo.com/ajax/profile/getAlbumDetail?uid=1234567890&containerid=c2"}
  ],
@@ -504,7 +504,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
   {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/u/1234567890", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true"}
  ],
  "root": "https://weibo.com",
@@ -525,7 +525,7 @@
  ],
  "order": [2],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/profile/info?custom=1234567890"},
   {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/u/1234567890", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true"}
  ],
  "root": "https://weibo.com",
@@ -542,15 +542,15 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 100, "idstr": "100", "mid": "100", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 100, "idstr": "100", "mid": "100", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/a.jpg", "width": 10}],
-  ["url", "https://wx1.example.org/large/b.jpg", {"extension": "jpg", "filename": "b", "height": 20, "num": 2, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 100, "idstr": "100", "mid": "100", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/b.jpg", "width": 10}],
-  ["url", "https://wx1.example.org/large/c.jpg", {"extension": "jpg", "filename": "c", "height": 20, "num": 3, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 100, "idstr": "100", "mid": "100", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/c.jpg", "width": 10}],
-  ["url", "https://video.example.org/c.mov", {"extension": "mov", "filename": "c", "num": 4, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 100, "idstr": "100", "mid": "100", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://video.example.org/c.mov"}]
+  ["directory", {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 100, "idstr": "100", "like": null, "mid": "100", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 100, "idstr": "100", "like": null, "mid": "100", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/a.jpg", "width": 10}],
+  ["url", "https://wx1.example.org/large/b.jpg", {"extension": "jpg", "filename": "b", "height": 20, "num": 2, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 100, "idstr": "100", "like": null, "mid": "100", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "gif", "url": "https://wx1.example.org/large/b.jpg", "width": 10}],
+  ["url", "https://wx1.example.org/large/c.jpg", {"extension": "jpg", "filename": "c", "height": 20, "num": 3, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 100, "idstr": "100", "like": null, "mid": "100", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "livephoto", "url": "https://wx1.example.org/large/c.jpg", "width": 10}],
+  ["url", "https://video.example.org/c.mov", {"extension": "mov", "filename": "c", "num": 4, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 100, "idstr": "100", "like": null, "mid": "100", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "livephoto", "url": "https://video.example.org/c.mov"}]
  ],
  "order": [1, 1, 1, 1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=100&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=100&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -566,14 +566,14 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 3, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 101, "idstr": "101", "mid": "101", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 3, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 101, "idstr": "101", "mid": "101", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/a.jpg", "width": 10}],
-  ["url", "https://video.example.org/b.mp4", {"extension": "mp4", "filename": "b", "num": 2, "status": {"count": 3, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 101, "idstr": "101", "mid": "101", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://video.example.org/b.mp4"}],
-  ["url", "https://wx1.example.org/large/c.jpg", {"extension": "jpg", "filename": "c", "height": 20, "num": 3, "status": {"count": 3, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 101, "idstr": "101", "mid": "101", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/c.jpg", "width": 10}]
+  ["directory", {"count": 3, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 101, "idstr": "101", "like": null, "mid": "101", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 3, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 101, "idstr": "101", "like": null, "mid": "101", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/a.jpg", "width": 10}],
+  ["url", "https://video.example.org/b.mp4", {"extension": "mp4", "filename": "b", "num": 2, "status": {"count": 3, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 101, "idstr": "101", "like": null, "mid": "101", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "gif", "url": "https://video.example.org/b.mp4"}],
+  ["url", "https://wx1.example.org/large/c.jpg", {"extension": "jpg", "filename": "c", "height": 20, "num": 3, "status": {"count": 3, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 101, "idstr": "101", "like": null, "mid": "101", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "livephoto", "url": "https://wx1.example.org/large/c.jpg", "width": 10}]
  ],
  "order": [1, 1, 1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=101&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=101&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -589,15 +589,15 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 102, "idstr": "102", "mid": "102", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 102, "idstr": "102", "mid": "102", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/a.jpg", "width": 10}],
-  ["url", "https://wx1.example.org/large/b.jpg", {"extension": "jpg", "filename": "b", "height": 20, "num": 2, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 102, "idstr": "102", "mid": "102", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/b.jpg", "width": 10}],
-  ["url", "https://wx1.example.org/large/c.jpg", {"extension": "jpg", "filename": "c", "height": 20, "num": 3, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 102, "idstr": "102", "mid": "102", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/c.jpg", "width": 10}],
-  ["url", "https://video.example.org/c.mov", {"extension": "mov", "filename": "c", "num": 4, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 102, "idstr": "102", "mid": "102", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://video.example.org/c.mov"}]
+  ["directory", {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 102, "idstr": "102", "like": null, "mid": "102", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 102, "idstr": "102", "like": null, "mid": "102", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/a.jpg", "width": 10}],
+  ["url", "https://wx1.example.org/large/b.jpg", {"extension": "jpg", "filename": "b", "height": 20, "num": 2, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 102, "idstr": "102", "like": null, "mid": "102", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "gif", "url": "https://wx1.example.org/large/b.jpg", "width": 10}],
+  ["url", "https://wx1.example.org/large/c.jpg", {"extension": "jpg", "filename": "c", "height": 20, "num": 3, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 102, "idstr": "102", "like": null, "mid": "102", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "livephoto", "url": "https://wx1.example.org/large/c.jpg", "width": 10}],
+  ["url", "https://video.example.org/c.mov", {"extension": "mov", "filename": "c", "num": 4, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 102, "idstr": "102", "like": null, "mid": "102", "ok": 1, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "gif", "video": "https://video.example.org/b.mp4"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/c.mov"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "livephoto", "url": "https://video.example.org/c.mov"}]
  ],
  "order": [1, 1, 1, 1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=102&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=102&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -615,13 +615,13 @@
   ["warning", "weibo", "Unknown media type 'audio'"]
  ],
  "messages": [
-  ["directory", {"count": 2, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 103, "idstr": "103", "mid": "103", "mix_media_info": {"items": [{"data": {"largest": {"height": 20, "url": "https://wx1.example.org/large/m.jpg", "width": 10}, "pic_id": "m", "type": "pic"}, "type": "pic"}, {"data": {"media_info": {"playback_list": [{"meta": {"quality_index": 480}, "play_info": {"bitrate": 1, "url": "http://f.example.org/low.mp4?q=1"}}, {"meta": {"quality_index": 1080}, "play_info": {"bitrate": 3, "url": "http://f.example.org/high.mp4?q=2"}}, {"meta": {"quality_index": 1080}, "play_info": {"bitrate": 2, "url": "http://f.example.org/same.mp4"}}]}}, "type": "video"}, {"type": "audio"}]}, "ok": 1, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://wx1.example.org/large/m.jpg", {"extension": "jpg", "filename": "m", "height": 20, "num": 1, "status": {"count": 2, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 103, "idstr": "103", "mid": "103", "mix_media_info": {"items": [{"data": {"largest": {"height": 20, "url": "https://wx1.example.org/large/m.jpg", "width": 10}, "pic_id": "m", "type": "pic"}, "type": "pic"}, {"data": {"media_info": {"playback_list": [{"meta": {"quality_index": 480}, "play_info": {"bitrate": 1, "url": "http://f.example.org/low.mp4?q=1"}}, {"meta": {"quality_index": 1080}, "play_info": {"bitrate": 3, "url": "http://f.example.org/high.mp4?q=2"}}, {"meta": {"quality_index": 1080}, "play_info": {"bitrate": 2, "url": "http://f.example.org/same.mp4"}}]}}, "type": "video"}, {"type": "audio"}]}, "ok": 1, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/m.jpg", "width": 10}],
-  ["url", "https://f.example.org/high.mp4?q=2", {"bitrate": 3, "extension": "mp4", "filename": "high", "num": 2, "status": {"count": 2, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 103, "idstr": "103", "mid": "103", "mix_media_info": {"items": [{"data": {"largest": {"height": 20, "url": "https://wx1.example.org/large/m.jpg", "width": 10}, "pic_id": "m", "type": "pic"}, "type": "pic"}, {"data": {"media_info": {"playback_list": [{"meta": {"quality_index": 480}, "play_info": {"bitrate": 1, "url": "http://f.example.org/low.mp4?q=1"}}, {"meta": {"quality_index": 1080}, "play_info": {"bitrate": 3, "url": "http://f.example.org/high.mp4?q=2"}}, {"meta": {"quality_index": 1080}, "play_info": {"bitrate": 2, "url": "http://f.example.org/same.mp4"}}]}}, "type": "video"}, {"type": "audio"}]}, "ok": 1, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "http://f.example.org/high.mp4?q=2"}]
+  ["directory", {"count": 2, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 103, "idstr": "103", "like": null, "mid": "103", "mix_media_info": {"items": [{"data": {"largest": {"height": 20, "url": "https://wx1.example.org/large/m.jpg", "width": 10}, "pic_id": "m", "type": "pic"}, "type": "pic"}, {"data": {"media_info": {"playback_list": [{"meta": {"quality_index": 480}, "play_info": {"bitrate": 1, "url": "http://f.example.org/low.mp4?q=1"}}, {"meta": {"quality_index": 1080}, "play_info": {"bitrate": 3, "url": "http://f.example.org/high.mp4?q=2"}}, {"meta": {"quality_index": 1080}, "play_info": {"bitrate": 2, "url": "http://f.example.org/same.mp4"}}]}}, "type": "video"}, {"type": "audio"}]}, "ok": 1, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/m.jpg", {"extension": "jpg", "filename": "m", "height": 20, "num": 1, "status": {"count": 2, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 103, "idstr": "103", "like": null, "mid": "103", "mix_media_info": {"items": [{"data": {"largest": {"height": 20, "url": "https://wx1.example.org/large/m.jpg", "width": 10}, "pic_id": "m", "type": "pic"}, "type": "pic"}, {"data": {"media_info": {"playback_list": [{"meta": {"quality_index": 480}, "play_info": {"bitrate": 1, "url": "http://f.example.org/low.mp4?q=1"}}, {"meta": {"quality_index": 1080}, "play_info": {"bitrate": 3, "url": "http://f.example.org/high.mp4?q=2"}}, {"meta": {"quality_index": 1080}, "play_info": {"bitrate": 2, "url": "http://f.example.org/same.mp4"}}]}}, "type": "video"}, {"type": "audio"}]}, "ok": 1, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/m.jpg", "width": 10}],
+  ["url", "https://f.example.org/high.mp4?q=2", {"bitrate": 3, "extension": "mp4", "filename": "high", "num": 2, "status": {"count": 2, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 103, "idstr": "103", "like": null, "mid": "103", "mix_media_info": {"items": [{"data": {"largest": {"height": 20, "url": "https://wx1.example.org/large/m.jpg", "width": 10}, "pic_id": "m", "type": "pic"}, "type": "pic"}, {"data": {"media_info": {"playback_list": [{"meta": {"quality_index": 480}, "play_info": {"bitrate": 1, "url": "http://f.example.org/low.mp4?q=1"}}, {"meta": {"quality_index": 1080}, "play_info": {"bitrate": 3, "url": "http://f.example.org/high.mp4?q=2"}}, {"meta": {"quality_index": 1080}, "play_info": {"bitrate": 2, "url": "http://f.example.org/same.mp4"}}]}}, "type": "video"}, {"type": "audio"}]}, "ok": 1, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "video", "url": "http://f.example.org/high.mp4?q=2"}]
  ],
  "order": [1, 1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=103&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=103&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -637,11 +637,11 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 104, "idstr": "104", "mid": "104", "mix_media_info": {"items": [{"data": {"media_info": {}}, "type": "video"}]}, "ok": 1, "page_info": {"media_info": {"stream_url": "x"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 104, "idstr": "104", "like": null, "mid": "104", "mix_media_info": {"items": [{"data": {"media_info": {}}, "type": "video"}]}, "ok": 1, "page_info": {"media_info": {"stream_url": "x"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=104&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=104&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -657,12 +657,12 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 105, "idstr": "105", "mid": "105", "ok": 1, "page_info": {"media_info": {"playback_list": [], "replay_hd": "", "stream_url": "https://live.example.org/sd.m3u8", "stream_url_hd": "https://live.example.org/hd.m3u8"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "ytdl:https://live.example.org/hd.m3u8", {"_ytdl_manifest": "hls", "extension": "mp4", "filename": "hd", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 105, "idstr": "105", "mid": "105", "ok": 1, "page_info": {"media_info": {"playback_list": [], "replay_hd": "", "stream_url": "https://live.example.org/sd.m3u8", "stream_url_hd": "https://live.example.org/hd.m3u8"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://live.example.org/hd.m3u8"}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 105, "idstr": "105", "like": null, "mid": "105", "ok": 1, "page_info": {"media_info": {"playback_list": [], "replay_hd": "", "stream_url": "https://live.example.org/sd.m3u8", "stream_url_hd": "https://live.example.org/hd.m3u8"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "ytdl:https://live.example.org/hd.m3u8", {"_ytdl_manifest": "hls", "extension": "mp4", "filename": "hd", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 105, "idstr": "105", "like": null, "mid": "105", "ok": 1, "page_info": {"media_info": {"playback_list": [], "replay_hd": "", "stream_url": "https://live.example.org/sd.m3u8", "stream_url_hd": "https://live.example.org/hd.m3u8"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "video", "url": "https://live.example.org/hd.m3u8"}]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=105&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=105&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -678,12 +678,12 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 106, "idstr": "106", "mid": "106", "ok": 1, "page_info": {"media_info": {"playback_list": null, "replay_hd": "https://us.sinaimg.example.org/replay.json"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://us.sinaimg.example.org/replay.json", {"extension": "mp4", "filename": "replay", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 106, "idstr": "106", "mid": "106", "ok": 1, "page_info": {"media_info": {"playback_list": null, "replay_hd": "https://us.sinaimg.example.org/replay.json"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://us.sinaimg.example.org/replay.json"}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 106, "idstr": "106", "like": null, "mid": "106", "ok": 1, "page_info": {"media_info": {"playback_list": null, "replay_hd": "https://us.sinaimg.example.org/replay.json"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://us.sinaimg.example.org/replay.json", {"extension": "mp4", "filename": "replay", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 106, "idstr": "106", "like": null, "mid": "106", "ok": 1, "page_info": {"media_info": {"playback_list": null, "replay_hd": "https://us.sinaimg.example.org/replay.json"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "video", "url": "https://us.sinaimg.example.org/replay.json"}]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=106&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=106&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -699,11 +699,11 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 107, "idstr": "107", "mid": "107", "ok": 1, "page_info": {"media_info": {"live_status": 1, "stream_url": "x"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 107, "idstr": "107", "like": null, "mid": "107", "ok": 1, "page_info": {"media_info": {"live_status": 1, "stream_url": "x"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=107&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=107&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -719,11 +719,11 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 108, "idstr": "108", "mid": "108", "ok": 1, "page_info": {"media_info": {}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 108, "idstr": "108", "like": null, "mid": "108", "ok": 1, "page_info": {"media_info": {}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=108&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=108&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -739,11 +739,11 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 109, "idstr": "109", "mid": "109", "ok": 1, "page_info": {"media_info": {"stream_url": "https://f.example.org/movie.mp4"}, "type": "5"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 109, "idstr": "109", "like": null, "mid": "109", "ok": 1, "page_info": {"media_info": {"stream_url": "https://f.example.org/movie.mp4"}, "type": "5"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=109&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=109&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -759,12 +759,12 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 110, "idstr": "110", "mid": "110", "ok": 1, "page_info": {"media_info": {"stream_url": "https://f.example.org/movie.mp4"}, "type": "5"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://f.example.org/movie.mp4", {"extension": "mp4", "filename": "movie", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 110, "idstr": "110", "mid": "110", "ok": 1, "page_info": {"media_info": {"stream_url": "https://f.example.org/movie.mp4"}, "type": "5"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://f.example.org/movie.mp4"}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 110, "idstr": "110", "like": null, "mid": "110", "ok": 1, "page_info": {"media_info": {"stream_url": "https://f.example.org/movie.mp4"}, "type": "5"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://f.example.org/movie.mp4", {"extension": "mp4", "filename": "movie", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 110, "idstr": "110", "like": null, "mid": "110", "ok": 1, "page_info": {"media_info": {"stream_url": "https://f.example.org/movie.mp4"}, "type": "5"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "video", "url": "https://f.example.org/movie.mp4"}]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=110&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=110&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -780,11 +780,11 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 111, "idstr": "111", "mid": "111", "ok": 1, "page_info": {"type": "2"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 111, "idstr": "111", "like": null, "mid": "111", "ok": 1, "page_info": {"type": "2"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=111&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=111&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -803,7 +803,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=112&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=112&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -819,13 +819,13 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 113, "idstr": "113", "mid": "113", "ok": 1, "page_info": {"media_info": {"stream_url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play?id=1"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "ytdl:https://live.example.org/a.m3u8?b=c", {"_ytdl_manifest": "hls", "extension": "mp4", "filename": "a", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 113, "idstr": "113", "mid": "113", "ok": 1, "page_info": {"media_info": {"stream_url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play?id=1"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "http://live.example.org/a.m3u8?b=c"}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 113, "idstr": "113", "like": null, "mid": "113", "ok": 1, "page_info": {"media_info": {"stream_url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play?id=1"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "ytdl:https://live.example.org/a.m3u8?b=c", {"_ytdl_manifest": "hls", "extension": "mp4", "filename": "a", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 113, "idstr": "113", "like": null, "mid": "113", "ok": 1, "page_info": {"media_info": {"stream_url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play?id=1"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "video", "url": "http://live.example.org/a.m3u8?b=c"}]
  ],
  "order": [2, 2],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=113&isGetLongText=true"},
-  {"body": "", "headers": "=", "method": "HEAD", "url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play?id=1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=113&isGetLongText=true"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play?id=1"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -843,12 +843,12 @@
   ["warning", "weibo", "HttpError: '404 Not Found' for 'http://x.example.org//wblive-out.api.example.org/2/wblive/room/play'"]
  ],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 114, "idstr": "114", "mid": "114", "ok": 1, "page_info": {"media_info": {"stream_url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 114, "idstr": "114", "like": null, "mid": "114", "ok": 1, "page_info": {"media_info": {"stream_url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [2],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=114&isGetLongText=true"},
-  {"body": "", "headers": "=", "method": "HEAD", "url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=114&isGetLongText=true"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play"}
  ],
  "root": "https://weibo.com",
  "status": 4,
@@ -864,12 +864,12 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 115, "idstr": "115", "mid": "115", "ok": 1, "page_info": {"media_info": {"stream_url": "http://x.example.org//wblive-out.api.example.org/a.mp4"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://x.example.org//wblive-out.api.example.org/a.mp4", {"extension": "mp4", "filename": "a", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 115, "idstr": "115", "mid": "115", "ok": 1, "page_info": {"media_info": {"stream_url": "http://x.example.org//wblive-out.api.example.org/a.mp4"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "http://x.example.org//wblive-out.api.example.org/a.mp4"}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 115, "idstr": "115", "like": null, "mid": "115", "ok": 1, "page_info": {"media_info": {"stream_url": "http://x.example.org//wblive-out.api.example.org/a.mp4"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://x.example.org//wblive-out.api.example.org/a.mp4", {"extension": "mp4", "filename": "a", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 115, "idstr": "115", "like": null, "mid": "115", "ok": 1, "page_info": {"media_info": {"stream_url": "http://x.example.org//wblive-out.api.example.org/a.mp4"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "video", "url": "http://x.example.org//wblive-out.api.example.org/a.mp4"}]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=115&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=115&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -888,7 +888,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=116&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=116&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -907,7 +907,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=117&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=117&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -925,7 +925,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=118&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=118&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -941,12 +941,12 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 119, "idstr": "119", "mid": "119", "ok": 1, "ori_mid": "1", "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 119, "idstr": "119", "mid": "119", "ok": 1, "ori_mid": "1", "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/a.jpg", "width": 10}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 119, "idstr": "119", "like": null, "mid": "119", "ok": 1, "ori_mid": "1", "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 119, "idstr": "119", "like": null, "mid": "119", "ok": 1, "ori_mid": "1", "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/a.jpg", "width": 10}]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=119&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=119&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -964,7 +964,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=120&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=120&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -980,13 +980,13 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 2, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 121, "idstr": "121", "mid": "121", "ok": 1, "page_info": {"media_info": {"stream_url": "https://f.example.org/v.mp4"}, "type": "11"}, "retweeted_status": {"created_at": "Sat Dec 30 13:56:36 +0800 2023", "id": 1, "idstr": "1", "mid": "1", "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://f.example.org/v.mp4", {"extension": "mp4", "filename": "v", "num": 1, "status": {"count": 2, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 121, "idstr": "121", "mid": "121", "ok": 1, "page_info": {"media_info": {"stream_url": "https://f.example.org/v.mp4"}, "type": "11"}, "retweeted_status": {"created_at": "Sat Dec 30 13:56:36 +0800 2023", "id": 1, "idstr": "1", "mid": "1", "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://f.example.org/v.mp4"}],
-  ["url", "https://wx1.example.org/large/r.jpg", {"extension": "jpg", "filename": "r", "height": 20, "num": 2, "status": {"count": 2, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 121, "idstr": "121", "mid": "121", "ok": 1, "page_info": {"media_info": {"stream_url": "https://f.example.org/v.mp4"}, "type": "11"}, "retweeted_status": {"created_at": "Sat Dec 30 13:56:36 +0800 2023", "id": 1, "idstr": "1", "mid": "1", "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/r.jpg", "width": 10}]
+  ["directory", {"count": 2, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 121, "idstr": "121", "like": null, "mid": "121", "ok": 1, "page_info": {"media_info": {"stream_url": "https://f.example.org/v.mp4"}, "type": "11"}, "retweeted_status": {"created_at": "Sat Dec 30 13:56:36 +0800 2023", "id": 1, "idstr": "1", "mid": "1", "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://f.example.org/v.mp4", {"extension": "mp4", "filename": "v", "num": 1, "status": {"count": 2, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 121, "idstr": "121", "like": null, "mid": "121", "ok": 1, "page_info": {"media_info": {"stream_url": "https://f.example.org/v.mp4"}, "type": "11"}, "retweeted_status": {"created_at": "Sat Dec 30 13:56:36 +0800 2023", "id": 1, "idstr": "1", "mid": "1", "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "video", "url": "https://f.example.org/v.mp4"}],
+  ["url", "https://wx1.example.org/large/r.jpg", {"extension": "jpg", "filename": "r", "height": 20, "num": 2, "status": {"count": 2, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 121, "idstr": "121", "like": null, "mid": "121", "ok": 1, "page_info": {"media_info": {"stream_url": "https://f.example.org/v.mp4"}, "type": "11"}, "retweeted_status": {"created_at": "Sat Dec 30 13:56:36 +0800 2023", "id": 1, "idstr": "1", "mid": "1", "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/r.jpg", "width": 10}]
  ],
  "order": [1, 1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=121&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=121&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -1002,12 +1002,12 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "mid": "1", "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://wx1.example.org/large/r.jpg", {"extension": "jpg", "filename": "r", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "mid": "1", "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/r.jpg", "width": 10}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "like": null, "mid": "1", "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/r.jpg", {"extension": "jpg", "filename": "r", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "like": null, "mid": "1", "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/r.jpg", "width": 10}]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=122&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=122&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -1026,7 +1026,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=123&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=123&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -1046,7 +1046,7 @@
  ],
  "order": [2],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=124&isGetLongText=true"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=124&isGetLongText=true"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=124&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
@@ -1063,11 +1063,11 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 125, "idstr": "125", "isLongText": true, "mid": "125", "ok": 1, "text": "short", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 125, "idstr": "125", "isLongText": true, "like": null, "mid": "125", "ok": 1, "text": "short", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=125&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=125&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -1083,11 +1083,11 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 0, "created_at": "?", "date": {"$date": null}, "id": 126, "idstr": "126", "mid": "126", "ok": 1, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 0, "created_at": "?", "date": {"$date": null}, "id": 126, "idstr": "126", "like": null, "mid": "126", "ok": 1, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=126&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=126&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -1106,7 +1106,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=Nabc&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=Nabc&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -1125,7 +1125,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=Nabd&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=Nabd&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 4,
@@ -1143,16 +1143,16 @@
   ["info", "weibo", "Sina Visitor System"]
  ],
  "messages": [
-  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 200, "idstr": "200", "mid": "200", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
-  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 200, "idstr": "200", "mid": "200", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "url": "https://wx1.example.org/large/a.jpg", "width": 10}]
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 200, "idstr": "200", "like": null, "mid": "200", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 200, "idstr": "200", "like": null, "mid": "200", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/a.jpg", "width": 10}]
  ],
  "order": [5, 5],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=200&isGetLongText=true"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=200&isGetLongText=true"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://passport.weibo.com/visitor/visitor?entry=miniblog"},
   {"body": "cb=visitor_gray_callback&ver=20250916&tid=&from=weibo&webdriver=false&return_url=https%3A%2F%2Fweibo.com%2F", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "107", "content-type": "application/x-www-form-urlencoded", "cookie": "SUB=_s; SUBP=_p", "referer": "https://passport.weibo.com/visitor/visitor?entry=miniblog", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://passport.weibo.com/visitor/genvisitor2"},
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "SUB=_s; SUBP=_p", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://passport.weibo.com/visitor/visitor?a=crossdomain&t=t%3D&sp=_p&s=_s&from=weibo&_rand=0.0&url=https%3A%2F%2Fpassport.weibo.com%2Fvisitor%2Fvisitor%3Fentry%3Dminiblog"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=200&isGetLongText=true"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "SUB=_s; SUBP=_p", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=200&isGetLongText=true"}
  ],
  "root": "https://weibo.com",
  "status": 0,
@@ -1171,7 +1171,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=201&isGetLongText=true"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=201&isGetLongText=true"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://login.sina.com.cn/sso/login.php?url=x"}
  ],
  "root": "https://weibo.com",
@@ -1188,11 +1188,11 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 202, "idstr": "202", "mid": "202", "ok": 1, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 202, "idstr": "202", "like": null, "mid": "202", "ok": 1, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
  ],
  "order": [2],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weibo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=202&isGetLongText=true"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=202&isGetLongText=true"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://weibo.com/other"}
  ],
  "root": "https://weibo.com",

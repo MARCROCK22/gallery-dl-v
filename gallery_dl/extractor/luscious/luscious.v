@@ -28,7 +28,7 @@ pub const classes = [
 		directory_fmt: ['{category}', '{album[id]} {album[title]}']
 		filename_fmt:  '{category}_{album[id]}_{num:>03}.{extension}'
 		archive_fmt:   '{album[id]}_{id}'
-		pattern:       r'(?:https?://)?(?:www\.|members\.)?luscious\.net/(?:albums|pictures/c/[^/?#]+/album)/[^/?#]+_(\d+)'
+		pattern:       r'(?:https?://)?(?:www\.|members\.)?luscious\.net/(?:albums|pictures/(?:c/[^/?#]+/)?album)/(?:[^/?#]*_)?(\d+)'
 		example:       'https://luscious.net/albums/TITLE_12345/'
 		new:           fn () Site {
 			return &LusciousAlbum{}
@@ -38,7 +38,7 @@ pub const classes = [
 		...site
 		name:        'LusciousSearchExtractor'
 		subcategory: 'search'
-		pattern:     r'(?:https?://)?(?:www\.|members\.)?luscious\.net/albums/list/?(?:\?([^#]+))?'
+		pattern:     r'(?:https?://)?(?:www\.|members\.)?luscious\.net/albums/list(?:/([^?#]+))?/?(?:\?([^#]+))?'
 		example:     'https://luscious.net/albums/list/?tagged=TAG'
 		new:         fn () Site {
 			return &LusciousSearch{}

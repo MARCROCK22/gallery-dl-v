@@ -3,7 +3,7 @@
 
     tools/gen-postprocessor-tests.py UPSTREAM
 
-UPSTREAM is a checkout of gallery-dl at the commit in docs/porting.md. The file is
+UPSTREAM is the release of gallery-dl in docs/porting.md. The file is
 gallery_dl/postprocessor/testdata/postprocessor.json.
 
 A case is (name, options, metadata, steps, other things). Every step is an event, or an object:
@@ -150,6 +150,9 @@ CASES = [
                                                                 "after", "finalize"], {"popen": [0, 1]}),
     ("exec", {"command": ["a"], "archive": "$DIR/a.sqlite3", "archive-prefix": "p", "archive-format": "{filename}!",
               "archive-table": "{category}", "archive-pragma": ["synchronous=0"]}, "", ["after", "after", "finalize"]),
+    ("exec", {"command": "a", "archive": "$DIR/a.sqlite3"}, "", ["after", "finalize"], {"popen": [1]}),
+    ("exec", {"command": ["a"], "archive": "$DIR/a.sqlite3"}, "",
+     ["after", {"next": "{'filename': 'b'}"}, "after", "finalize"], {"popen": [1, 0]}),
     ("exec", {"command": "a", "archive": "$DIR/a.sqlite3", "archive-table": "t"}, "", ["after", "finalize"]),
     ("exec", {"command": "a", "archive": "$DIR"}, "", ["after", "finalize"]),
     ("exec", {"command": "a", "archive": ["$DIR", "{category}.sqlite3"]}, "", ["after", "finalize"]),
@@ -292,6 +295,13 @@ CASES = [
                                                      "finalize"]),
     ("metadata", {"archive": "$DIR/a.sqlite3", "archive-prefix": "", "archive-format": "{id}"}, "'id': 5",
      ["file", "finalize"]),
+    *[("metadata", {"empty": empty, **options}, data, ["file"])
+      for empty in (False, True) for options, data in (
+          ({"include": "x"}, ""), ({"mode": "jsonl", "include": "x"}, ""), ({"mode": "tags"}, "'tags': []"),
+          ({"format": "{x:?//}"}, ""), ({"format": "{x:?//}", "filename": "-"}, ""))],
+    *[("metadata", {"errors": errors, "encoding": encoding, "open": mode, "format": "aé€b"}, "", ["file"])
+      for errors in ("strict", "ignore", "replace", "backslashreplace", "xmlcharrefreplace", "foo", None, 5)
+      for encoding, mode in (("ascii", "w"), ("latin-1", "a"))],
 
     ("mtime", {}, "'date': " + DATE, ["file"]),
     ("mtime", {}, "'date': 315532800", ["file"]),
@@ -303,6 +313,11 @@ CASES = [
     ("mtime", {"key": "foo"}, "'foo': 5", ["file"]),
     ("mtime", {"mode": "foo", "key": "bar"}, "'foo': 5, 'bar': 6", ["file"]),
     ("mtime", {"key": None}, "'date': 5", ["file"]),
+    *[("mtime", {**options, "key": "foo"}, "'foo': " + foo, [{"mkdir": "$DIR/test"}, "file", "post-after"])
+      for options in ({"target": "directory"}, {"mode": "dir"}, {"target": "file", "mode": "dir"}, {"target": "x"},
+                      {"target": "dir", "event": "file"})
+      for foo in ("5000", "datetime(2001, 2, 3, 4, 5, 6)", "None")],
+    ("mtime", {"target": "directory"}, "'date': 5000", ["post-after"]),
     ("mtime", {"value": "{foo}", "event": "prepare"}, "'foo': 7", ["prepare"]),
     ("mtime", {"value": "{foo} "}, "'foo': 7", ["file"]),
     ("mtime", {"value": "{foo}"}, "", ["file"]),
@@ -571,7 +586,11 @@ class Case:
         files = {}
         for directory, dirs, names in os.walk(self.dir):
             for name in dirs:
-                files[os.path.relpath(os.path.join(directory, name), self.dir) + "/"] = ""
+                full = os.path.join(directory, name)
+                key = os.path.relpath(full, self.dir) + "/"
+                files[key] = ""
+                if (mtime := int(os.stat(full).st_mtime)) < 1599999999:
+                    files[key + " mtime"] = mtime
             for name in names:
                 full = os.path.join(directory, name)
                 key = os.path.relpath(full, self.dir)

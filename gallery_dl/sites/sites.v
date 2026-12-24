@@ -3,16 +3,21 @@ module sites
 
 import gallery_dl.extractor
 import gallery_dl.extractor.adultempire
+import gallery_dl.extractor.adultphotosets
 import gallery_dl.extractor.agnph
-import gallery_dl.extractor.ahottie
 import gallery_dl.extractor.allporncomic
+import gallery_dl.extractor.animepictures
 import gallery_dl.extractor.ao3
 import gallery_dl.extractor.arcalive
 import gallery_dl.extractor.architizer
 import gallery_dl.extractor.arena
+import gallery_dl.extractor.artfight
 import gallery_dl.extractor.artstation
 import gallery_dl.extractor.aryion
+import gallery_dl.extractor.asurascans
 import gallery_dl.extractor.audiochan
+import gallery_dl.extractor.bakashots
+import gallery_dl.extractor.batcave
 import gallery_dl.extractor.bbc
 import gallery_dl.extractor.behance
 import gallery_dl.extractor.bellazon
@@ -22,20 +27,25 @@ import gallery_dl.extractor.bluesky
 import gallery_dl.extractor.boosty
 import gallery_dl.extractor.booth
 import gallery_dl.extractor.bunkr
+import gallery_dl.extractor.cara
 import gallery_dl.extractor.catbox
-import gallery_dl.extractor.cfake
+import gallery_dl.extractor.cgcosplay
 import gallery_dl.extractor.chevereto
 import gallery_dl.extractor.cien
 import gallery_dl.extractor.civitai
+import gallery_dl.extractor.clonr
 import gallery_dl.extractor.comedywildlifephoto
-import gallery_dl.extractor.comick
+import gallery_dl.extractor.comicartfans
 import gallery_dl.extractor.comicvine
+import gallery_dl.extractor.coomerfans
+import gallery_dl.extractor.cosmos
+import gallery_dl.extractor.cosplayrule34
 import gallery_dl.extractor.cyberdrop
 import gallery_dl.extractor.cyberfile
 import gallery_dl.extractor.danbooru
 import gallery_dl.extractor.dandadan
 import gallery_dl.extractor.dankefuerslesen
-import gallery_dl.extractor.desktopography
+import gallery_dl.extractor.dcinside
 import gallery_dl.extractor.deviantart
 import gallery_dl.extractor.directlink
 import gallery_dl.extractor.discord
@@ -43,6 +53,7 @@ import gallery_dl.extractor.dynastyscans
 import gallery_dl.extractor.e621
 import gallery_dl.extractor.eporner
 import gallery_dl.extractor.erome
+import gallery_dl.extractor.eshuushuu
 import gallery_dl.extractor.everia
 import gallery_dl.extractor.facebook
 import gallery_dl.extractor.fanbox
@@ -50,6 +61,7 @@ import gallery_dl.extractor.fansly
 import gallery_dl.extractor.fantia
 import gallery_dl.extractor.fapachi
 import gallery_dl.extractor.fapello
+import gallery_dl.extractor.febri
 import gallery_dl.extractor.fikfap
 import gallery_dl.extractor.filester
 import gallery_dl.extractor.fitnakedgirls
@@ -57,9 +69,10 @@ import gallery_dl.extractor.flickr
 import gallery_dl.extractor.foolfuuka
 import gallery_dl.extractor.foolslide
 import gallery_dl.extractor.foriio
+import gallery_dl.extractor.framedsc
 import gallery_dl.extractor.furaffinity
 import gallery_dl.extractor.furry34
-import gallery_dl.extractor.fuskator
+import gallery_dl.extractor.ganknow
 import gallery_dl.extractor.gelbooru
 import gallery_dl.extractor.gelbooru_v01
 import gallery_dl.extractor.gelbooru_v02
@@ -67,9 +80,12 @@ import gallery_dl.extractor.generic
 import gallery_dl.extractor.girlsreleased
 import gallery_dl.extractor.girlswithmuscle
 import gallery_dl.extractor.gofile
+import gallery_dl.extractor.goonbox
+import gallery_dl.extractor.harvardlawnuremberg
 import gallery_dl.extractor.hatenablog
 import gallery_dl.extractor.hentai2read
 import gallery_dl.extractor.hentaicosplays
+import gallery_dl.extractor.hentaidad
 import gallery_dl.extractor.hentaihere
 import gallery_dl.extractor.hiperdex
 import gallery_dl.extractor.hotleak
@@ -80,6 +96,7 @@ import gallery_dl.extractor.imagefap
 import gallery_dl.extractor.imagehosts
 import gallery_dl.extractor.imagepond
 import gallery_dl.extractor.imageshack
+import gallery_dl.extractor.imdb
 import gallery_dl.extractor.imgbb
 import gallery_dl.extractor.imgbox
 import gallery_dl.extractor.imgpile
@@ -90,18 +107,20 @@ import gallery_dl.extractor.inkbunny
 import gallery_dl.extractor.instagram
 import gallery_dl.extractor.issuu
 import gallery_dl.extractor.itaku
-import gallery_dl.extractor.itchio
 import gallery_dl.extractor.iwara
 import gallery_dl.extractor.joyreactor
 import gallery_dl.extractor.jschan
 import gallery_dl.extractor.kabeuchi
+import gallery_dl.extractor.kagane
 import gallery_dl.extractor.kaliscan
 import gallery_dl.extractor.keenspot
 import gallery_dl.extractor.kemono
 import gallery_dl.extractor.khinsider
+import gallery_dl.extractor.kokonotsuba
 import gallery_dl.extractor.komikcast
 import gallery_dl.extractor.koofr
 import gallery_dl.extractor.leakgallery
+import gallery_dl.extractor.leftybooru
 import gallery_dl.extractor.lensdump
 import gallery_dl.extractor.lexica
 import gallery_dl.extractor.lightroom
@@ -123,18 +142,20 @@ import gallery_dl.extractor.mangaread
 import gallery_dl.extractor.mangareader
 import gallery_dl.extractor.mangataro
 import gallery_dl.extractor.mangatown
+import gallery_dl.extractor.mangayi
 import gallery_dl.extractor.mangoxo
 import gallery_dl.extractor.mastodon
+import gallery_dl.extractor.mgrenders
 import gallery_dl.extractor.misskey
 import gallery_dl.extractor.mixdrop
 import gallery_dl.extractor.moebooru
 import gallery_dl.extractor.motherless
+import gallery_dl.extractor.myfigurecollection
 import gallery_dl.extractor.myhentaigallery
 import gallery_dl.extractor.myportfolio
 import gallery_dl.extractor.naverblog
 import gallery_dl.extractor.naverchzzk
 import gallery_dl.extractor.naverwebtoon
-import gallery_dl.extractor.nekohouse
 import gallery_dl.extractor.newgrounds
 import gallery_dl.extractor.nijie
 import gallery_dl.extractor.nitter
@@ -144,8 +165,10 @@ import gallery_dl.extractor.nsfwalbum
 import gallery_dl.extractor.nudostar
 import gallery_dl.extractor.oauth
 import gallery_dl.extractor.okporn
+import gallery_dl.extractor.onlyhaven
 import gallery_dl.extractor.paheal
 import gallery_dl.extractor.patreon
+import gallery_dl.extractor.pawchive
 import gallery_dl.extractor.pexels
 import gallery_dl.extractor.philomena
 import gallery_dl.extractor.pholder
@@ -162,13 +185,14 @@ import gallery_dl.extractor.pixnet
 import gallery_dl.extractor.plurk
 import gallery_dl.extractor.poipiku
 import gallery_dl.extractor.poringa
+import gallery_dl.extractor.porngifpic
 import gallery_dl.extractor.pornhub
 import gallery_dl.extractor.pornpics
 import gallery_dl.extractor.pornstarstube
 import gallery_dl.extractor.postmill
+import gallery_dl.extractor.postype
 import gallery_dl.extractor.rawkuma
 import gallery_dl.extractor.reactor
-import gallery_dl.extractor.readcomiconline
 import gallery_dl.extractor.realbooru
 import gallery_dl.extractor.recursive
 import gallery_dl.extractor.reddit
@@ -177,6 +201,7 @@ import gallery_dl.extractor.rule34us
 import gallery_dl.extractor.rule34vault
 import gallery_dl.extractor.rule34xyz
 import gallery_dl.extractor.s3ndpics
+import gallery_dl.extractor.sakuhentai
 import gallery_dl.extractor.sankaku
 import gallery_dl.extractor.sankakucomplex
 import gallery_dl.extractor.scatbooru
@@ -184,6 +209,7 @@ import gallery_dl.extractor.scrolller
 import gallery_dl.extractor.seiga
 import gallery_dl.extractor.senmanga
 import gallery_dl.extractor.sexcom
+import gallery_dl.extractor.shareimage
 import gallery_dl.extractor.shimmie2
 import gallery_dl.extractor.shopify
 import gallery_dl.extractor.simplyhentai
@@ -192,8 +218,11 @@ import gallery_dl.extractor.skeb
 import gallery_dl.extractor.slickpic
 import gallery_dl.extractor.slideshare
 import gallery_dl.extractor.smugmug
+import gallery_dl.extractor.snapchat
+import gallery_dl.extractor.sofurry
 import gallery_dl.extractor.soundgasm
 import gallery_dl.extractor.speakerdeck
+import gallery_dl.extractor.steamcommunity
 import gallery_dl.extractor.steamgriddb
 import gallery_dl.extractor.subscribestar
 import gallery_dl.extractor.sxypix
@@ -203,14 +232,18 @@ import gallery_dl.extractor.tcbscans
 import gallery_dl.extractor.telegraph
 import gallery_dl.extractor.tenor
 import gallery_dl.extractor.thefap
+import gallery_dl.extractor.thehentai
 import gallery_dl.extractor.thehentaiworld
 import gallery_dl.extractor.tiktok
+import gallery_dl.extractor.tistory
 import gallery_dl.extractor.tmohentai
+import gallery_dl.extractor.topfaps
 import gallery_dl.extractor.toyhouse
 import gallery_dl.extractor.tumblr
 import gallery_dl.extractor.tumblrgallery
 import gallery_dl.extractor.tungsten
 import gallery_dl.extractor.turbo
+import gallery_dl.extractor.tw6
 import gallery_dl.extractor.twibooru
 import gallery_dl.extractor.twitter
 import gallery_dl.extractor.unsplash
@@ -218,6 +251,7 @@ import gallery_dl.extractor.uploadir
 import gallery_dl.extractor.urlgalleries
 import gallery_dl.extractor.urlshortener
 import gallery_dl.extractor.vanillarock
+import gallery_dl.extractor.vanlifetrader
 import gallery_dl.extractor.vichan
 import gallery_dl.extractor.vipergirls
 import gallery_dl.extractor.vk
@@ -229,8 +263,8 @@ import gallery_dl.extractor.weasyl
 import gallery_dl.extractor.webmshare
 import gallery_dl.extractor.webtoons
 import gallery_dl.extractor.weebcentral
-import gallery_dl.extractor.weebdex
 import gallery_dl.extractor.weibo
+import gallery_dl.extractor.whitekitten
 import gallery_dl.extractor.whyp
 import gallery_dl.extractor.wikiart
 import gallery_dl.extractor.wikifeet
@@ -239,7 +273,6 @@ import gallery_dl.extractor.x2ch
 import gallery_dl.extractor.x2chan
 import gallery_dl.extractor.x2chen
 import gallery_dl.extractor.x35photo
-import gallery_dl.extractor.x3dbooru
 import gallery_dl.extractor.x4archive
 import gallery_dl.extractor.x4chan
 import gallery_dl.extractor.x4chanarchives
@@ -262,7 +295,6 @@ pub fn load() {
 	extractor.add_module('2chan', x2chan.classes)
 	extractor.add_module('2chen', x2chen.classes)
 	extractor.add_module('35photo', x35photo.classes)
-	extractor.add_module('3dbooru', x3dbooru.classes)
 	extractor.add_module('4chan', x4chan.classes)
 	extractor.add_module('4archive', x4archive.classes)
 	extractor.add_module('4chanarchives', x4chanarchives.classes)
@@ -270,16 +302,21 @@ pub fn load() {
 	extractor.add_module('8chan', x8chan.classes)
 	extractor.add_module('8muses', x8muses.classes)
 	extractor.add_module('adultempire', adultempire.classes)
+	extractor.add_module('adultphotosets', adultphotosets.classes)
 	extractor.add_module('agnph', agnph.classes)
-	extractor.add_module('ahottie', ahottie.classes)
 	extractor.add_module('allporncomic', allporncomic.classes)
+	extractor.add_module('animepictures', animepictures.classes)
 	extractor.add_module('ao3', ao3.classes)
 	extractor.add_module('arcalive', arcalive.classes)
 	extractor.add_module('architizer', architizer.classes)
 	extractor.add_module('arena', arena.classes)
+	extractor.add_module('artfight', artfight.classes)
 	extractor.add_module('artstation', artstation.classes)
 	extractor.add_module('aryion', aryion.classes)
+	extractor.add_module('asurascans', asurascans.classes)
 	extractor.add_module('audiochan', audiochan.classes)
+	extractor.add_module('bakashots', bakashots.classes)
+	extractor.add_module('batcave', batcave.classes)
 	extractor.add_module('bbc', bbc.classes)
 	extractor.add_module('behance', behance.classes)
 	extractor.add_module('bellazon', bellazon.classes)
@@ -289,26 +326,32 @@ pub fn load() {
 	extractor.add_module('boosty', boosty.classes)
 	extractor.add_module('booth', booth.classes)
 	extractor.add_module('bunkr', bunkr.classes)
+	extractor.add_module('cara', cara.classes)
 	extractor.add_module('catbox', catbox.classes)
-	extractor.add_module('cfake', cfake.classes)
+	extractor.add_module('cgcosplay', cgcosplay.classes)
 	extractor.add_module('chevereto', chevereto.classes)
 	extractor.add_module('cien', cien.classes)
 	extractor.add_module('civitai', civitai.classes)
+	extractor.add_module('clonr', clonr.classes)
 	extractor.add_module('comedywildlifephoto', comedywildlifephoto.classes)
-	extractor.add_module('comick', comick.classes)
+	extractor.add_module('comicartfans', comicartfans.classes)
 	extractor.add_module('comicvine', comicvine.classes)
+	extractor.add_module('coomerfans', coomerfans.classes)
+	extractor.add_module('cosmos', cosmos.classes)
+	extractor.add_module('cosplayrule34', cosplayrule34.classes)
 	extractor.add_module('cyberdrop', cyberdrop.classes)
 	extractor.add_module('cyberfile', cyberfile.classes)
 	extractor.add_module('danbooru', danbooru.classes)
 	extractor.add_module('dandadan', dandadan.classes)
 	extractor.add_module('dankefuerslesen', dankefuerslesen.classes)
-	extractor.add_module('desktopography', desktopography.classes)
+	extractor.add_module('dcinside', dcinside.classes)
 	extractor.add_module('deviantart', deviantart.classes)
 	extractor.add_module('discord', discord.classes)
 	extractor.add_module('dynastyscans', dynastyscans.classes)
 	extractor.add_module('e621', e621.classes)
 	extractor.add_module('eporner', eporner.classes)
 	extractor.add_module('erome', erome.classes)
+	extractor.add_module('eshuushuu', eshuushuu.classes)
 	extractor.add_module('everia', everia.classes)
 	extractor.add_module('facebook', facebook.classes)
 	extractor.add_module('fanbox', fanbox.classes)
@@ -316,23 +359,28 @@ pub fn load() {
 	extractor.add_module('fantia', fantia.classes)
 	extractor.add_module('fapello', fapello.classes)
 	extractor.add_module('fapachi', fapachi.classes)
+	extractor.add_module('febri', febri.classes)
 	extractor.add_module('fikfap', fikfap.classes)
 	extractor.add_module('filester', filester.classes)
 	extractor.add_module('fitnakedgirls', fitnakedgirls.classes)
 	extractor.add_module('flickr', flickr.classes)
 	extractor.add_module('foriio', foriio.classes)
+	extractor.add_module('framedsc', framedsc.classes)
 	extractor.add_module('furaffinity', furaffinity.classes)
 	extractor.add_module('furry34', furry34.classes)
-	extractor.add_module('fuskator', fuskator.classes)
+	extractor.add_module('ganknow', ganknow.classes)
 	extractor.add_module('gelbooru', gelbooru.classes)
 	extractor.add_module('gelbooru_v01', gelbooru_v01.classes)
 	extractor.add_module('gelbooru_v02', gelbooru_v02.classes)
 	extractor.add_module('girlsreleased', girlsreleased.classes)
 	extractor.add_module('girlswithmuscle', girlswithmuscle.classes)
 	extractor.add_module('gofile', gofile.classes)
+	extractor.add_module('goonbox', goonbox.classes)
+	extractor.add_module('harvardlawnuremberg', harvardlawnuremberg.classes)
 	extractor.add_module('hatenablog', hatenablog.classes)
 	extractor.add_module('hentai2read', hentai2read.classes)
 	extractor.add_module('hentaicosplays', hentaicosplays.classes)
+	extractor.add_module('hentaidad', hentaidad.classes)
 	extractor.add_module('hentaihere', hentaihere.classes)
 	extractor.add_module('hiperdex', hiperdex.classes)
 	extractor.add_module('hotleak', hotleak.classes)
@@ -342,6 +390,7 @@ pub fn load() {
 	extractor.add_module('imagefap', imagefap.classes)
 	extractor.add_module('imagepond', imagepond.classes)
 	extractor.add_module('imageshack', imageshack.classes)
+	extractor.add_module('imdb', imdb.classes)
 	extractor.add_module('imgbb', imgbb.classes)
 	extractor.add_module('imgbox', imgbox.classes)
 	extractor.add_module('imgpile', imgpile.classes)
@@ -352,18 +401,20 @@ pub fn load() {
 	extractor.add_module('instagram', instagram.classes)
 	extractor.add_module('issuu', issuu.classes)
 	extractor.add_module('itaku', itaku.classes)
-	extractor.add_module('itchio', itchio.classes)
 	extractor.add_module('iwara', iwara.classes)
 	extractor.add_module('joyreactor', joyreactor.classes)
 	extractor.add_module('jschan', jschan.classes)
 	extractor.add_module('kabeuchi', kabeuchi.classes)
 	extractor.add_module('kaliscan', kaliscan.classes)
+	extractor.add_module('kagane', kagane.classes)
 	extractor.add_module('keenspot', keenspot.classes)
 	extractor.add_module('kemono', kemono.classes)
 	extractor.add_module('khinsider', khinsider.classes)
+	extractor.add_module('kokonotsuba', kokonotsuba.classes)
 	extractor.add_module('komikcast', komikcast.classes)
 	extractor.add_module('koofr', koofr.classes)
 	extractor.add_module('leakgallery', leakgallery.classes)
+	extractor.add_module('leftybooru', leftybooru.classes)
 	extractor.add_module('lensdump', lensdump.classes)
 	extractor.add_module('lexica', lexica.classes)
 	extractor.add_module('lightroom', lightroom.classes)
@@ -384,16 +435,18 @@ pub fn load() {
 	extractor.add_module('mangareader', mangareader.classes)
 	extractor.add_module('mangataro', mangataro.classes)
 	extractor.add_module('mangatown', mangatown.classes)
+	extractor.add_module('mangayi', mangayi.classes)
 	extractor.add_module('mangoxo', mangoxo.classes)
+	extractor.add_module('mgrenders', mgrenders.classes)
 	extractor.add_module('misskey', misskey.classes)
 	extractor.add_module('mixdrop', mixdrop.classes)
 	extractor.add_module('motherless', motherless.classes)
+	extractor.add_module('myfigurecollection', myfigurecollection.classes)
 	extractor.add_module('myhentaigallery', myhentaigallery.classes)
 	extractor.add_module('myportfolio', myportfolio.classes)
 	extractor.add_module('naverblog', naverblog.classes)
 	extractor.add_module('naverchzzk', naverchzzk.classes)
 	extractor.add_module('naverwebtoon', naverwebtoon.classes)
-	extractor.add_module('nekohouse', nekohouse.classes)
 	extractor.add_module('newgrounds', newgrounds.classes)
 	extractor.add_module('nijie', nijie.classes)
 	extractor.add_module('nitter', nitter.classes)
@@ -401,8 +454,10 @@ pub fn load() {
 	extractor.add_module('nsfwalbum', nsfwalbum.classes)
 	extractor.add_module('nudostar', nudostar.classes)
 	extractor.add_module('okporn', okporn.classes)
+	extractor.add_module('onlyhaven', onlyhaven.classes)
 	extractor.add_module('paheal', paheal.classes)
 	extractor.add_module('patreon', patreon.classes)
+	extractor.add_module('pawchive', pawchive.classes)
 	extractor.add_module('pexels', pexels.classes)
 	extractor.add_module('philomena', philomena.classes)
 	extractor.add_module('pholder', pholder.classes)
@@ -419,13 +474,14 @@ pub fn load() {
 	extractor.add_module('plurk', plurk.classes)
 	extractor.add_module('poipiku', poipiku.classes)
 	extractor.add_module('poringa', poringa.classes)
+	extractor.add_module('porngifpic', porngifpic.classes)
 	extractor.add_module('pornhub', pornhub.classes)
 	extractor.add_module('pornpics', pornpics.classes)
 	extractor.add_module('pornstarstube', pornstarstube.classes)
 	extractor.add_module('postmill', postmill.classes)
+	extractor.add_module('postype', postype.classes)
 	extractor.add_module('rawkuma', rawkuma.classes)
 	extractor.add_module('reactor', reactor.classes)
-	extractor.add_module('readcomiconline', readcomiconline.classes)
 	extractor.add_module('realbooru', realbooru.classes)
 	extractor.add_module('reddit', reddit.classes)
 	extractor.add_module('redgifs', redgifs.classes)
@@ -433,6 +489,7 @@ pub fn load() {
 	extractor.add_module('rule34vault', rule34vault.classes)
 	extractor.add_module('rule34xyz', rule34xyz.classes)
 	extractor.add_module('s3ndpics', s3ndpics.classes)
+	extractor.add_module('sakuhentai', sakuhentai.classes)
 	extractor.add_module('sankaku', sankaku.classes)
 	extractor.add_module('sankakucomplex', sankakucomplex.classes)
 	extractor.add_module('scatbooru', scatbooru.classes)
@@ -440,6 +497,7 @@ pub fn load() {
 	extractor.add_module('seiga', seiga.classes)
 	extractor.add_module('senmanga', senmanga.classes)
 	extractor.add_module('sexcom', sexcom.classes)
+	extractor.add_module('shareimage', shareimage.classes)
 	extractor.add_module('shimmie2', shimmie2.classes)
 	extractor.add_module('simplyhentai', simplyhentai.classes)
 	extractor.add_module('sizebooru', sizebooru.classes)
@@ -447,8 +505,11 @@ pub fn load() {
 	extractor.add_module('slickpic', slickpic.classes)
 	extractor.add_module('slideshare', slideshare.classes)
 	extractor.add_module('smugmug', smugmug.classes)
+	extractor.add_module('snapchat', snapchat.classes)
+	extractor.add_module('sofurry', sofurry.classes)
 	extractor.add_module('soundgasm', soundgasm.classes)
 	extractor.add_module('speakerdeck', speakerdeck.classes)
+	extractor.add_module('steamcommunity', steamcommunity.classes)
 	extractor.add_module('steamgriddb', steamgriddb.classes)
 	extractor.add_module('subscribestar', subscribestar.classes)
 	extractor.add_module('sxypix', sxypix.classes)
@@ -458,14 +519,18 @@ pub fn load() {
 	extractor.add_module('telegraph', telegraph.classes)
 	extractor.add_module('tenor', tenor.classes)
 	extractor.add_module('thefap', thefap.classes)
+	extractor.add_module('thehentai', thehentai.classes)
 	extractor.add_module('thehentaiworld', thehentaiworld.classes)
 	extractor.add_module('tiktok', tiktok.classes)
+	extractor.add_module('tistory', tistory.classes)
 	extractor.add_module('tmohentai', tmohentai.classes)
+	extractor.add_module('topfaps', topfaps.classes)
 	extractor.add_module('toyhouse', toyhouse.classes)
 	extractor.add_module('tumblr', tumblr.classes)
 	extractor.add_module('tumblrgallery', tumblrgallery.classes)
 	extractor.add_module('tungsten', tungsten.classes)
 	extractor.add_module('turbo', turbo.classes)
+	extractor.add_module('tw6', tw6.classes)
 	extractor.add_module('twibooru', twibooru.classes)
 	extractor.add_module('twitter', twitter.classes)
 	extractor.add_module('urlgalleries', urlgalleries.classes)
@@ -473,6 +538,7 @@ pub fn load() {
 	extractor.add_module('uploadir', uploadir.classes)
 	extractor.add_module('urlshortener', urlshortener.classes)
 	extractor.add_module('vanillarock', vanillarock.classes)
+	extractor.add_module('vanlifetrader', vanlifetrader.classes)
 	extractor.add_module('vichan', vichan.classes)
 	extractor.add_module('vipergirls', vipergirls.classes)
 	extractor.add_module('vk', vk.classes)
@@ -484,8 +550,8 @@ pub fn load() {
 	extractor.add_module('webmshare', webmshare.classes)
 	extractor.add_module('webtoons', webtoons.classes)
 	extractor.add_module('weebcentral', weebcentral.classes)
-	extractor.add_module('weebdex', weebdex.classes)
 	extractor.add_module('weibo', weibo.classes)
+	extractor.add_module('whitekitten', whitekitten.classes)
 	extractor.add_module('whyp', whyp.classes)
 	extractor.add_module('wikiart', wikiart.classes)
 	extractor.add_module('wikifeet', wikifeet.classes)

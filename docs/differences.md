@@ -20,7 +20,7 @@ it is not, that is a bug.
   which knows more forms of ISO 8601.
 - `--verbose` prints the last line of a traceback only: V errors do not know where they come from. It has
   the version of V where gallery-dl has those of Python and its modules.
-- The names of characters (`"\N{BULLET}"`) are not known.
+- The names of characters (`"\N{BULLET}"`) are not known, and neither is the error handler `namereplace`.
 
 ## Program
 
@@ -37,6 +37,9 @@ it is not, that is a bug.
 - The certificates that it trusts are those of the system, or Mozilla's if the system has none. The option
   `truststore` has nothing to change then.
 - Errors of TLS connections do not have the place in the source of Python: `(_ssl.c:1007)`.
+- `environment` can be an object, as its documentation says; gallery-dl ends with an `AttributeError`.
+- The server that `--server` starts goes on after a message that it cannot read. gallery-dl's one receives nothing
+  any more then.
 - Extractors that fetch the next pages in a thread while files are being downloaded do it between two
   downloads instead. The requests and files are the same.
 - An action that raises an error (`"actions": {"warning": "abort"}`) does so at the next step of the job
@@ -50,6 +53,7 @@ it is not, that is a bug.
   loses the bytes of the last, incomplete chunk.
 - With `http-metadata`, an invalid `Last-Modified` header is ignored; gallery-dl ends with a `TypeError`.
 - The extensions for MIME types are those of Python 3.10.
+- `sleep-retries` can be 0, for extractors as well; gallery-dl ends with a `TypeError` when it tries again.
 
 ## Postprocessors and actions
 
@@ -71,5 +75,5 @@ All of these are about data that sites do not send, or options with a value of t
 - **gelbooru:** a single favorite in reversed order works; gallery-dl fails with an `AttributeError`.
 - **leakgallery:** an error of the job itself is not logged as one of the page.
 
-Where gallery-dl has a bug, the port has it too, with a comment in the code: `8chan` and `comick` always fail,
-`chapter-reverse` has no effect on `manganelo`, and so on.
+Where gallery-dl has a bug, the port has it too, with a comment in the code: `chapter-reverse` has no effect on
+`manganelo`, and so on.

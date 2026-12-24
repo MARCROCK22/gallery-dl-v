@@ -240,4 +240,11 @@ fn test_flags() {
 	assert processed('download') == 'StopDownload'
 	assert f.download.is_none()
 	assert processed('unknown') == 'KeyError'
+
+	f.file = v('stop')
+	f.post = v('abort')
+	f.child = v('restart')
+	f.download = v(false)
+	f.clear()
+	assert f.file.is_none() && f.post.is_none() && f.child.is_none() && f.download.is_none()
 }

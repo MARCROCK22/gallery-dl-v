@@ -547,11 +547,10 @@ fn process_urls(mut args option.Args, parser &option.Parser, log &logging.Logger
 	}
 
 	nourls := args.urls.len == 0 && args.input_files.len == 0
-	if args.server {
-	} else if !nourls {
-		args.server = config.get(['server'], 'enabled', v(false)).truthy()
-	} else {
-		if args.cookies_from_browser != ''
+	if !args.server {
+		if !nourls {
+			args.server = config.get(['server'], 'enabled', v(false)).truthy()
+		} else if args.cookies_from_browser != ''
 			|| config.interpolate(['extractor'], 'cookies').truthy() {
 			args.urls << 'noop'
 		} else {

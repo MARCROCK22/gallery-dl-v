@@ -26,8 +26,8 @@ pub const classes = [
 		category:    'hentai2read'
 		archive_fmt: '{chapter_id}_{page}'
 		root:        'https://hentai2read.com'
-		pattern:     r'(?:https?://)?(?:www\.)?hentai2read\.com(/[^/?#]+/([^/?#]+))'
-		example:     'https://hentai2read.com/TITLE/1/'
+		pattern:     r'(?:https?://)?(?:www\.)?hentai2read\.com(/reader/\d+(?:-[^/?#]*)?/\d+)'
+		example:     'https://hentai2read.com/reader/12345-TITLE/12345'
 		new:         fn () Site {
 			return &Hentai2readChapter{}
 		}
@@ -38,8 +38,8 @@ pub const classes = [
 		subcategory:      'manga'
 		categorytransfer: true
 		chapterclass:     'Hentai2readChapterExtractor'
-		pattern:          r'(?:https?://)?(?:www\.)?hentai2read\.com(/[^/?#]+)/?$'
-		example:          'https://hentai2read.com/TITLE/'
+		pattern:          r'(?:https?://)?(?:www\.)?hentai2read\.com(/((?:original|doujinshi)/\d+(?:-[^/?#]*)?|[^/?#]+))'
+		example:          'https://hentai2read.com/original/12345-TITLE/'
 		new:              fn () Site {
 			return &Hentai2readManga{}
 		}

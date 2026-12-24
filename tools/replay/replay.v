@@ -34,7 +34,9 @@ fn main() {
 		exit(if replay_site(args[1], only)! { 0 } else { 1 })
 	}
 	if args.len == 0 {
-		args = os.ls(base)!.filter(os.exists('${base}/${it}/replay.json'))
+		// PENDING: the port of a site is older than the release in tools/upstream.py (#162)
+		args = os.ls(base)!.filter(os.exists('${base}/${it}/replay.json')
+			&& !os.exists('${base}/${it}/PENDING'))
 		args.sort()
 	}
 

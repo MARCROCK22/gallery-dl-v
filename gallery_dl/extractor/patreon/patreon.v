@@ -23,7 +23,7 @@ const site = Class{
 	archive_fmt:    '{id}_{num}'
 	root:           'https://www.patreon.com'
 	cookies_domain: '.patreon.com'
-	useragent:      'Patreon/126.9.0.15 (Android; Android 14; Scale/2.10)'
+	useragent:      'Patreon/126.24.0.9 (Android; Android 14; Scale/2.10)'
 }
 
 pub const classes = [
@@ -37,6 +37,16 @@ pub const classes = [
 		example:       'https://www.patreon.com/collection/12345'
 		new:           fn () Site {
 			return &PatreonCollection{}
+		}
+	},
+	Class{
+		...site
+		name:        'PatreonPostExtractor'
+		subcategory: 'post'
+		pattern:     r'(?:https?://)?(?:www\.)?patreon\.com/(?:[^/?#]+/)?posts/(?:[^/?#]*-)?(\d+)'
+		example:     'https://www.patreon.com/posts/TITLE-12345'
+		new:         fn () Site {
+			return &PatreonPost{}
 		}
 	},
 	Class{
@@ -57,16 +67,6 @@ pub const classes = [
 		example:     'https://www.patreon.com/home'
 		new:         fn () Site {
 			return &PatreonUser{}
-		}
-	},
-	Class{
-		...site
-		name:        'PatreonPostExtractor'
-		subcategory: 'post'
-		pattern:     r'(?:https?://)?(?:www\.)?patreon\.com/posts/([^/?#]+)'
-		example:     'https://www.patreon.com/posts/TITLE-12345'
-		new:         fn () Site {
-			return &PatreonPost{}
 		}
 	},
 ]

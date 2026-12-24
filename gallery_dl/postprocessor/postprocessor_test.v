@@ -26,6 +26,9 @@ fn testsuite_begin() {
 	os.write_file(os.join_path(basedir, 'gdl_module.py'), '
 def calc(kwdict):
     kwdict["_result"] = kwdict["_value"] * 2
+
+def calc_fma(kwdict, a, b, c):
+    kwdict["_result"] = a * b + int(c)
 ')!
 }
 
@@ -739,6 +742,24 @@ fn test_python() {
 		assert !m.job.pathfmt.kwdict.has('_result')
 		m.trigger()!
 		assert m.get('_result') == v(246)
+		m.restore()
+	}
+}
+
+fn test_python_arguments() {
+	for options, expected in {
+		'"args": ["{\'1\'!i}", "\\fE 2", "3"]':                                                        1 * 2 + 3
+		r'"args": ["{_v1:A-120/I}"], "kwargs": {"c": "\fF -{2*_v1 - _v2}", "b": "\fE _v2 // 23"}':     3 * 10 - 12
+		r'"args": ["{_v1:A-120/I}"], "kwargs": [["c", "\fF -{2*_v1 - _v2}"], ["b", "\fE _v2 // 23"]]': 3 * 10 - 12
+		r'"kwargs": {"a": "\fE 1", "b": "\fE 2", "c": "{_v1}"}':                                       1 * 2 + 123
+	} {
+		mut m := new_mock({
+			'_v1': v(123)
+			'_v2': v(234)
+		})
+		m.create('python', '{"function": "gdl_module:calc_fma", ${options}}')!
+		m.trigger()!
+		assert m.get('_result') == v(expected), options
 		m.restore()
 	}
 }

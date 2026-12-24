@@ -341,8 +341,8 @@ pub fn custom_output(options Value) !&Output {
 			if bytes_total < 0 {
 				stderr_write(expr.str_format(progress, [bdl, bps], new_dict())!)!
 			} else {
-				stderr_write(expr.str_format(progress_total, [bdl, bps,
-					v(format_bytes(bytes_total)), v(percentage(bytes_downloaded, bytes_total)!)], new_dict())!)!
+				stderr_write(expr.str_format(progress_total, [bdl, bps, v(format_bytes(bytes_total)),
+					v(percentage(bytes_downloaded, bytes_total)!)], new_dict())!)!
 			}
 		}
 	}

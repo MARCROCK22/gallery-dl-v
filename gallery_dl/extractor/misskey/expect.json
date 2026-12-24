@@ -80,9 +80,9 @@
  ],
  "order": [2, 2, 2, 2, 2, 2, 2, 2, 3, 3],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"n5\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "79", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"n5\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "79", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
   {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"n4\"}", "headers": "=", "method": "POST", "url": "https://misskey.io/api/users/notes"}
  ],
  "root": "https://misskey.io",
@@ -106,9 +106,9 @@
  ],
  "order": [2, 2, 2, 2],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":\"example.org\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "43", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":true,\"withFiles\":false}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":true,\"withFiles\":false,\"untilId\":\"n3\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "79", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+  {"body": "{\"username\":\"someone\",\"host\":\"example.org\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "43", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":true,\"withFiles\":false}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":true,\"withFiles\":false,\"untilId\":\"n3\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "79", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -129,9 +129,9 @@
  ],
  "order": [2, 2],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":true,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "63", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":true,\"withFiles\":true,\"untilId\":\"n6\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "78", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":true,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "63", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":true,\"withFiles\":true,\"untilId\":\"n6\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "78", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -149,8 +149,8 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1735689600000,\"untilDate\":1738411200000}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "116", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1735689600000,\"untilDate\":1738411200000}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "116", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -168,8 +168,8 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1735689600000,\"untilDate\":1768479400000}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "116", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1735689600000,\"untilDate\":1768479400000}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "116", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -187,8 +187,8 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilDate\":1735689600500.0}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "92", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilDate\":1735689600500.0}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "92", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -208,8 +208,8 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -234,9 +234,9 @@
  ],
  "order": [2, 2, 2, 2, 3, 3],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "78", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1,\"sinceId\":\"n2\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "93", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "78", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1,\"sinceId\":\"n2\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "93", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -254,8 +254,8 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1735689600000}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "90", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1735689600000}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "90", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -276,9 +276,9 @@
  ],
  "order": [2, 2],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"n1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "79", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"n1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "79", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -296,8 +296,8 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1500.0}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "83", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1500.0}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "83", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -317,7 +317,7 @@
  ],
  "order": [1],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -338,7 +338,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -359,7 +359,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -377,7 +377,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -398,7 +398,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -416,7 +416,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -438,9 +438,9 @@
  ],
  "order": [2, 2, 3],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/following"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"b\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "78", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/following"},
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/following"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"b\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "78", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/following"},
   {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"c\"}", "headers": "=", "method": "POST", "url": "https://misskey.io/api/users/following"}
  ],
  "root": "https://misskey.io",
@@ -460,8 +460,8 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
-  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/following"}
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/following"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -482,7 +482,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "{\"noteId\":\"n9\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "15", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/notes/show"}
+  {"body": "{\"noteId\":\"n9\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "15", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/notes/show"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -501,7 +501,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "{\"noteId\":\"n9\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "15", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/notes/show"}
+  {"body": "{\"noteId\":\"n9\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "15", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/notes/show"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -520,7 +520,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "{\"noteId\":\"n9\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "15", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/notes/show"}
+  {"body": "{\"noteId\":\"n9\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "15", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/notes/show"}
  ],
  "root": "https://misskey.io",
  "status": 4,
@@ -558,8 +558,8 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "{\"i\":\"secret\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "63", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/i/favorites"},
-  {"body": "{\"i\":\"secret\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"fav1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "80", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/i/favorites"}
+  {"body": "{\"i\":\"secret\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "63", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/i/favorites"},
+  {"body": "{\"i\":\"secret\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"fav1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "80", "content-type": "application/json", "origin": "https://misskey.io", "referer": "https://misskey.io/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/i/favorites"}
  ],
  "root": "https://misskey.io",
  "status": 0,
@@ -580,7 +580,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "{\"noteId\":\"n1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "15", "content-type": "application/json", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://example.org/api/notes/show"}
+  {"body": "{\"noteId\":\"n1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "15", "content-type": "application/json", "origin": "https://example.org", "referer": "https://example.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://example.org/api/notes/show"}
  ],
  "root": "https://example.org",
  "status": 0,

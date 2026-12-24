@@ -252,7 +252,11 @@ fn item(data Value, source Value) !Value {
 	}
 	if data.kind == .bytes {
 		raw := data.to_bytes()
-		return if i < raw.len { v(int(raw[i])) } else { new_error('IndexError', 'index out of range') }
+		return if i < raw.len {
+			v(int(raw[i]))
+		} else {
+			new_error('IndexError', 'index out of range')
+		}
 	}
 	return data.idx(int(i))!
 }

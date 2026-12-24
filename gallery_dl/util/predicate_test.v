@@ -94,10 +94,15 @@ fn test_predicate_range_skip() {
 	mut asked := &Index{}
 	mut skip := fn [mut asked] (num int) !int {
 		asked.n = num
-		return num - 1
+		return num
 	}
 	assert results(predicate_range(v('5-6'), skip: skip)!) == '11.'
-	assert asked.n == 5
+	assert asked.n == 4
+	assert results(predicate_range(v('5'),
+		skip: fn (_ int) !int {
+			return 3
+		}
+	)!) == '01.'
 	skip = fn [mut asked] (num int) !int {
 		asked.n = num
 		return 0

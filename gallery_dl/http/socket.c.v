@@ -27,7 +27,7 @@ mut:
 
 // os_error is the OSError for an error code of the system.
 fn os_error(code int) IError {
-	name, message := describe(code)
+	name, message := describe_error(code)
 	return net_error(.os, '[${errno_prefix} ${code}] ${message}', '${name}(${code}, ${value.str_repr(message)})')
 }
 
@@ -35,11 +35,11 @@ const errno_prefix = $if windows { 'WinError' } $else { 'Errno' }
 
 // socket_error is Python's own exception for an error code of the system.
 pub fn socket_error(code int) IError {
-	name, message := describe(code)
+	name, message := describe_error(code)
 	return value.new_error(name, '[${errno_prefix} ${code}] ${message}')
 }
 
-fn describe(code int) (string, string) {
+fn describe_error(code int) (string, string) {
 	// Python removes the end of the messages of Windows, too
 	message := $if windows { os.get_error_msg(code).trim_right(' .\r\n') } $else { os.get_error_msg(code) }
 	name := $if windows {
@@ -67,8 +67,8 @@ fn describe(code int) (string, string) {
 // send_to connects to a host and sends it some data. The timeout is in milliseconds.
 pub fn send_to(host string, port int, data []u8, timeout i64) ! {
 	send_all(host, port, data, timeout) or {
-		if err is HttpError {
-			name := err.reason.all_before('(')
+		if err is NetError {
+			name := err.repr.all_before('(')
 			return value.new_error(if name == 'timeout' { 'TimeoutError' } else { name }, err.msg())
 		}
 		return err

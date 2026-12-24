@@ -40,7 +40,7 @@ pub const classes = [
 		...site
 		name:          'ScrolllerUserExtractor'
 		subcategory:   'user'
-		directory_fmt: ['{category}', 'User', '{posted_by}']
+		directory_fmt: ['{category}', 'User', '{reddit_posted_by}']
 		pattern:       base_pattern + r'/reddit-user/([^/?#]+)(?:/?\?([^#]+))?'
 		example:       'https://scrolller.com/reddit-user/USER'
 		new:           fn () Site {

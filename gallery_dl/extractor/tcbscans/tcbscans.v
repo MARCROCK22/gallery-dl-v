@@ -9,7 +9,7 @@ import gallery_dl.extractor { Class, Site }
 import gallery_dl.text
 import gallery_dl.value { Emit, Value, v }
 
-const base_pattern = r'(?:https?://)?(?:tcb(?:-backup\.bihar-mirchi|scans)|onepiecechapters)\.(?:com|me)'
+const base_pattern = r'(?:https?://)?(?:tcb(?:-backup\.bihar-mirchi|scans)|(?:tcb)?onepiecechapters)\.(?:com|me)'
 
 // site is what the classes have in common.
 const site = Class{
@@ -20,9 +20,10 @@ pub const classes = [
 	Class{
 		...extractor.chapter_class
 		name:     'TcbscansChapterExtractor'
+		root:     'https://tcbonepiecechapters.com'
 		category: 'tcbscans'
 		pattern:  base_pattern + r'(/chapters/\d+/[^/?#]+)'
-		example:  'https://tcbscans.me/chapters/12345/MANGA-chapter-123'
+		example:  'https://tcbonepiecechapters.com/chapters/123/MANGA-chapter-123'
 		new:      fn () Site {
 			return &TcbscansChapter{}
 		}
@@ -30,10 +31,11 @@ pub const classes = [
 	Class{
 		...extractor.manga_class
 		name:         'TcbscansMangaExtractor'
+		root:         'https://tcbonepiecechapters.com'
 		category:     'tcbscans'
 		chapterclass: 'TcbscansChapterExtractor'
 		pattern:      base_pattern + r'(/mangas/\d+/[^/?#]+)'
-		example:      'https://tcbscans.me/mangas/123/MANGA'
+		example:      'https://tcbonepiecechapters.com/mangas/123/MANGA'
 		new:          fn () Site {
 			return &TcbscansManga{}
 		}

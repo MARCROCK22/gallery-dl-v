@@ -71,6 +71,16 @@ pub const classes = [
 	},
 	Class{
 		...site
+		name:          'FuraffinityJournalsExtractor'
+		subcategory:   'journals'
+		directory_fmt: ['{category}', '{user!l}', 'Journals']
+		archive_fmt:   'j_{id}'
+		pattern:       base_pattern + r'/journals/([^/?#]+)(/\d+)?'
+		example:       'https://www.furaffinity.net/journals/USER/'
+		new:           extractor.unported
+	},
+	Class{
+		...site
 		name:          'FuraffinitySearchExtractor'
 		subcategory:   'search'
 		directory_fmt: ['{category}', 'Search', '{search}']
@@ -89,6 +99,16 @@ pub const classes = [
 		new:         fn () Site {
 			return &FuraffinityPost{}
 		}
+	},
+	Class{
+		...site
+		name:          'FuraffinityJournalExtractor'
+		subcategory:   'journal'
+		directory_fmt: ['{category}', '{user!l}', 'Journals']
+		archive_fmt:   'j_{id}'
+		pattern:       base_pattern + r'/journal/(\d+)'
+		example:       'https://www.furaffinity.net/journal/12345/'
+		new:           extractor.unported
 	},
 	Class{
 		...site

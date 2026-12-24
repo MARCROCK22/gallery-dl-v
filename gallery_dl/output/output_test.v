@@ -190,11 +190,21 @@ fn test_modes() {
 		'null':     ''
 		'pipe':     'dir/file.jpg\n# dir/file.jpg\n'
 		'Default':  'dir/file.jpg\n# dir/file.jpg\n'
-		'terminal': '  dir/file.jpgE\r  5.00kB   2.00kB/s E\r 25%   5.00kB   1.50MB/s \r${char_success}dir/file.jpg\n# dir/file.jpg\n'
-		'color':    'dir/file.jpgE\r  5.00kB   2.00kB/s E\r 25%   5.00kB   1.50MB/s \r\x1b[1;32mdir/file.jpg\x1b[0m\n\x1b[2mdir/file.jpg\x1b[0m\n'
+		'terminal': '  dir/file.jpgE\r  5.00KB   2.00KB/s E\r 25%   5.00KB   1.50MB/s \r${char_success}dir/file.jpg\n# dir/file.jpg\n'
+		'color':    'dir/file.jpgE\r  5.00KB   2.00KB/s E\r 25%   5.00KB   1.50MB/s \r\x1b[1;32mdir/file.jpg\x1b[0m\n\x1b[2mdir/file.jpg\x1b[0m\n'
 	} {
 		config.set(['output'], 'mode', v(mode))
 		assert messages(select_()!)! == expected, mode
+	}
+
+	for units_, expected in {
+		'binary':  '  dir/file.jpgE\r  4.88KiB   1.95KiB/s E\r 25%   4.88KiB   1.43MiB/s \r${char_success}dir/file.jpg\n# dir/file.jpg\n'
+		'decimal': '  dir/file.jpgE\r  5.00KB   2.00KB/s E\r 25%   5.00KB   1.50MB/s \r${char_success}dir/file.jpg\n# dir/file.jpg\n'
+	} {
+		config.set(['output'], 'mode', v('terminal'))
+		config.set(['output'], 'units', v(units_))
+		configure_units()
+		assert messages(select_()!)! == expected, units_
 	}
 
 	config.set(['output'], 'mode', v(false))
@@ -217,7 +227,7 @@ fn test_custom_mode() {
 	config.set(['output'], 'mode', mode)
 	sep := char_ellipsies
 	expected := if sep.len_utf8() == 1 {
-		'<dir/${sep}e.jpgE\r  5.00kB   2.00kB/s E5.00k 1.50M 20.00k 25\r+dir${sep}.jpg\n-dir/${sep}e.jpg\n'
+		'<dir/${sep}e.jpgE\r  5.00KB   2.00KB/s E5.00K 1.50M 20.00K 25\r+dir${sep}.jpg\n-dir/${sep}e.jpg\n'
 	} else {
 		''
 	}
@@ -225,7 +235,14 @@ fn test_custom_mode() {
 		assert messages(select_()!)! == expected
 	}
 	config.set(['output'], 'shorten', v(false))
-	assert messages(select_()!)! == '<dir/file.jpgE\r  5.00kB   2.00kB/s E5.00k 1.50M 20.00k 25\r+dir/file.jpg\n-dir/file.jpg\n'
+	assert messages(select_()!)! == '<dir/file.jpgE\r  5.00KB   2.00KB/s E5.00K 1.50M 20.00K 25\r+dir/file.jpg\n-dir/file.jpg\n'
+
+	config.set(['output'], 'units', v('binary'))
+	configure_units()
+	defer {
+		configure_units()
+	}
+	assert messages(select_()!)! == '<dir/file.jpgE\r 4.88KiB  1.95KiB/s E4.88Ki 1.43Mi 19.53Ki 25\r+dir/file.jpg\n-dir/file.jpg\n'
 
 	config.set(['output'], 'mode', value.json_loads('{"start": "a"}')!)
 	select_() or {

@@ -193,7 +193,7 @@ pub fn new_path_format(x &extractor.Extractor) !&PathFormat {
 
 // sublist_option is what replaces the segments of a list: those of 'path-sub', too.
 fn sublist_option(x &extractor.Extractor) Value {
-	sub := x.config('path-sub').or_(value.none_)
+	sub := x.config('path-sub')
 	sublist := x.config('path-subl')
 	if sublist.truthy() {
 		return if sub.is_none() { sublist } else { sub.merge(sublist) }

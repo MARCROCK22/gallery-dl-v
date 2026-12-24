@@ -3,7 +3,7 @@
 
     tools/gen-downloader-tests.py UPSTREAM
 
-UPSTREAM is a checkout of gallery-dl at the commit in docs/porting.md. It needs requests 2.32.5 and
+UPSTREAM is the release of gallery-dl in docs/porting.md. It needs requests 2.32.5 and
 urllib3 2.5.0: older versions of urllib3 do not notice a body that is too short. The cases are in
 gallery_dl/downloader/testdata/cases.json, and the results go to expect.json next to it. The lines of
 upstream's modules that no case reaches are listed.

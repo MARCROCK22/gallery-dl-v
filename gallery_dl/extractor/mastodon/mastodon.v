@@ -20,9 +20,17 @@ const family = extractor.new_family('mastodon', [
 		root:     'https://mastodon.social'
 		pattern:  r'mastodon\.social'
 		info:     dict({
-			'access-token':  v('Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48')
 			'client-id':     v('dBSHdpsnOUZgxOnjKSQrWEPakO3ctM7HmsyoOd4FcRo')
 			'client-secret': v('DdrODTHs_XoeOsNVXnILTMabtdpWrWOAtrmw91wU1zI')
+		})
+	},
+	Instance{
+		category: 'mastodon.art'
+		root:     'https://mastodon.art'
+		pattern:  r'mastodon\.art'
+		info:     dict({
+			'client-id':     v('pLZ57rlS2GRaDCZBcl7dWAYUuPtqXPU3pXIZO2FPcNQ')
+			'client-secret': v('m1bANc_yx1nxpU7amu_AkyzQepbuJ3aiUAxoepussb4')
 		})
 	},
 	Instance{
@@ -30,7 +38,6 @@ const family = extractor.new_family('mastodon', [
 		root:     'https://pawoo.net'
 		pattern:  r'pawoo\.net'
 		info:     dict({
-			'access-token':  v('c12c9d275050bce0dc92169a28db09d70d62d0a75a8525953098c167eacd3668')
 			'client-id':     v('978a25f843ec01e53d09be2c290cd75c782bc3b7fdbd7ea4164b9f3c3780c8ff')
 			'client-secret': v('9208e3d4a7997032cf4f1b0e12e5df388428ef1fadb446dcfeb4f5ed6872d97b')
 		})
@@ -40,9 +47,17 @@ const family = extractor.new_family('mastodon', [
 		root:     'https://baraag.net'
 		pattern:  r'baraag\.net'
 		info:     dict({
-			'access-token':  v('53P1Mdigf4EJMH-RmeFOOSM9gdSDztmrAYFgabOKKE0')
 			'client-id':     v('czxx2qilLElYHQ_sm-lO8yXuGwOHxLX9RYYaD0-nq1o')
 			'client-secret': v('haMaFdMBgK_-BIxufakmI2gFgkYjqmgXGEO2tB-R2xY')
+		})
+	},
+	Instance{
+		category: 'aethy'
+		root:     'https://aethy.com'
+		pattern:  r'aethy\.com'
+		info:     dict({
+			'client-id':     v('7usJCzmRTVm37KGDkyJhhmvx-iJrv4oShZLdE_5udHs')
+			'client-secret': v('f29ef4f54vKFt0BxSceL7DEoE3xu-yQGUQ9RXE4DJ4g')
 		})
 	},
 ])

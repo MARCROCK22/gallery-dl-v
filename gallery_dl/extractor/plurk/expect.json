@@ -1,21 +1,22 @@
 [{
- "archive": "",
+ "archive": "{plurk_id}_{num}",
  "basecategory": "",
  "category": "plurk",
  "class": "PlurkTimelineExtractor",
- "directory": ["{category}"],
- "filename": "{filename}.{extension}",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{plurk_id}_{num}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["queue", "https://example.org/1", {"content": "<a href=\"https://example.org/1\">x</a> <a href=\"https://example.org/2\">x</a> ", "id": 1, "posted": "Fri, 01 May 2020 10:11:12 GMT"}],
-  ["queue", "https://example.org/2", "="],
-  ["queue", "https://example.org/3", {"content": "<a href=\"https://example.org/3\">x</a> ", "id": 3, "posted": "Fri, 02 May 2020 10:11:12 GMT"}]
+  ["directory", {"content": "<a href=\"https://example.org/1\">x</a> <a href=\"https://example.org/2\">x</a> ", "date": {"$date": "2020-05-01T10:11:12"}, "id": 1, "plurk_id_base36": "", "posted": "Fri, 01 May 2020 10:11:12 GMT"}],
+  ["directory", {"content": "none", "date": {"$date": "2020-05-01T10:11:12"}, "id": 2, "plurk_id_base36": "", "posted": "Fri, 01 May 2020 10:11:12 GMT"}],
+  ["directory", {"content": "<a href=\"https://example.org/3\">x</a> ", "date": {"$date": "2020-05-02T10:11:12"}, "id": 3, "plurk_id_base36": "", "posted": "Fri, 02 May 2020 10:11:12 GMT"}],
+  ["directory", {"content": null, "date": {"$date": "2020-05-03T10:11:12"}, "id": 4, "plurk_id_base36": "", "posted": "Fri, 03 May 2020 10:11:12 GMT"}]
  ],
- "order": [1, 1, 2],
+ "order": [1, 1, 2, 2],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.plurk.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.plurk.com/someone"},
-  {"body": "user_id=42&offset=2020-05-01T10%3A11%3A12.000Z", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "46", "content-type": "application/x-www-form-urlencoded", "referer": "https://www.plurk.com/someone", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/TimeLine/getPlurks"},
+  {"body": "user_id=42&offset=2020-05-01T10%3A11%3A12.000Z", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "46", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com/someone", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/TimeLine/getPlurks"},
   {"body": "user_id=42&offset=2020-05-03T10%3A11%3A12.000Z", "headers": "=", "method": "POST", "url": "https://www.plurk.com/TimeLine/getPlurks"}
  ],
  "root": "https://www.plurk.com",
@@ -23,93 +24,87 @@
  "subcategory": "timeline"
 },
 {
- "archive": "",
+ "archive": "{plurk_id}_{num}",
  "basecategory": "",
  "category": "plurk",
  "class": "PlurkTimelineExtractor",
- "directory": ["{category}"],
- "filename": "{filename}.{extension}",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{plurk_id}_{num}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["queue", "https://example.org/1", {"content": "<a href=\"https://example.org/1\">x</a> <a href=\"https://example.org/2\">x</a> ", "id": 1, "posted": "Fri, 01 May 2020 10:11:12 GMT"}],
-  ["queue", "https://example.org/2", "="],
-  ["queue", "https://example.org/c1", "="],
-  ["queue", "https://example.org/c2", "="],
-  ["queue", "https://example.org/c3", "="],
-  ["queue", "https://example.org/c4", "="]
+  ["directory", {"content": "<a href=\"https://example.org/1\">x</a> <a href=\"https://example.org/2\">x</a> ", "date": {"$date": "2020-05-01T10:11:12"}, "id": 1, "plurk_id_base36": "", "posted": "Fri, 01 May 2020 10:11:12 GMT"}],
+  ["directory", {"content": "none", "date": {"$date": "2020-05-01T10:11:12"}, "id": 2, "plurk_id_base36": "", "posted": "Fri, 01 May 2020 10:11:12 GMT"}],
+  ["directory", {"content": "", "date": {"$date": null}, "id": 5, "plurk_id_base36": "", "posted": "x"}]
  ],
- "order": [1, 1, 2, 2, 3, 4],
+ "order": [1, 4, 6],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.plurk.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.plurk.com/someone"},
-  {"body": "plurk_id=1&count=200", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"},
-  {"body": "plurk_id=1&count=200&from_response_id=13", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "40", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"},
-  {"body": "plurk_id=1&from_response_id=14", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "30", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"},
-  {"body": "plurk_id=2&count=200", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"},
-  {"body": "user_id=42&offset=2020-05-01T10%3A11%3A12.000Z", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "46", "content-type": "application/x-www-form-urlencoded", "referer": "https://www.plurk.com/someone", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/TimeLine/getPlurks"},
-  {"body": "plurk_id=5&count=200", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"},
-  {"body": "user_id=42&offset=1-01-01T00%3A00%3A00.000Z", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "43", "content-type": "application/x-www-form-urlencoded", "referer": "https://www.plurk.com/someone", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/TimeLine/getPlurks"}
+  {"body": "plurk_id=1&count=200", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"},
+  {"body": "plurk_id=1&count=200&from_response_id=13", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "40", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"},
+  {"body": "plurk_id=1&from_response_id=14", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "30", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"},
+  {"body": "plurk_id=2&count=200", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"},
+  {"body": "user_id=42&offset=2020-05-01T10%3A11%3A12.000Z", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "46", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com/someone", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/TimeLine/getPlurks"},
+  {"body": "plurk_id=5&count=200", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"},
+  {"body": "user_id=42&offset=1-01-01T00%3A00%3A00.000Z", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "43", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com/someone", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/TimeLine/getPlurks"}
  ],
  "root": "https://www.plurk.com",
  "status": 0,
  "subcategory": "timeline"
 },
 {
- "archive": "",
+ "archive": "{plurk_id}_{num}",
  "basecategory": "",
  "category": "plurk",
  "class": "PlurkTimelineExtractor",
- "directory": ["{category}"],
+ "directory": ["{category}", "{user_id}"],
  "error": ["KeyError", "'count'"],
- "filename": "{filename}.{extension}",
+ "filename": "{plurk_id}_{num}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["queue", "https://example.org/1", {"content": "<a href=\"https://example.org/1\">x</a> <a href=\"https://example.org/2\">x</a> ", "id": 1, "posted": "Fri, 01 May 2020 10:11:12 GMT"}],
-  ["queue", "https://example.org/2", "="],
-  ["queue", "https://example.org/d", "="]
+  ["directory", {"content": "<a href=\"https://example.org/1\">x</a> <a href=\"https://example.org/2\">x</a> ", "date": {"$date": "2020-05-01T10:11:12"}, "id": 1, "plurk_id_base36": "", "posted": "Fri, 01 May 2020 10:11:12 GMT"}]
  ],
- "order": [1, 1, 3],
+ "order": [1],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.plurk.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.plurk.com/someone"},
-  {"body": "plurk_id=1&count=200", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"},
-  {"body": "plurk_id=1&from_response_id=12", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "30", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"}
+  {"body": "plurk_id=1&count=200", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"},
+  {"body": "plurk_id=1&from_response_id=12", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "30", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"}
  ],
  "root": "https://www.plurk.com",
  "status": 0,
  "subcategory": "timeline"
 },
 {
- "archive": "",
+ "archive": "{plurk_id}_{num}",
  "basecategory": "",
  "category": "plurk",
  "class": "PlurkTimelineExtractor",
- "directory": ["{category}"],
+ "directory": ["{category}", "{user_id}"],
  "error": ["IndexError", "list index out of range"],
- "filename": "{filename}.{extension}",
+ "filename": "{plurk_id}_{num}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["queue", "https://example.org/1", {"content": "<a href=\"https://example.org/1\">x</a> <a href=\"https://example.org/2\">x</a> ", "id": 1, "posted": "Fri, 01 May 2020 10:11:12 GMT"}],
-  ["queue", "https://example.org/2", "="]
+  ["directory", {"content": "<a href=\"https://example.org/1\">x</a> <a href=\"https://example.org/2\">x</a> ", "date": {"$date": "2020-05-01T10:11:12"}, "id": 1, "plurk_id_base36": "", "posted": "Fri, 01 May 2020 10:11:12 GMT"}]
  ],
- "order": [1, 1],
+ "order": [1],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.plurk.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.plurk.com/someone"},
-  {"body": "plurk_id=1&count=200", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"}
+  {"body": "plurk_id=1&count=200", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"}
  ],
  "root": "https://www.plurk.com",
  "status": 0,
  "subcategory": "timeline"
 },
 {
- "archive": "",
+ "archive": "{plurk_id}_{num}",
  "basecategory": "",
  "category": "plurk",
  "class": "PlurkTimelineExtractor",
- "directory": ["{category}"],
+ "directory": ["{category}", "{user_id}"],
  "error": ["NotFoundError", "Requested user could not be found"],
- "filename": "{filename}.{extension}",
+ "filename": "{plurk_id}_{num}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],
@@ -122,13 +117,13 @@
  "subcategory": "timeline"
 },
 {
- "archive": "",
+ "archive": "{plurk_id}_{num}",
  "basecategory": "",
  "category": "plurk",
  "class": "PlurkTimelineExtractor",
- "directory": ["{category}"],
+ "directory": ["{category}", "{user_id}"],
  "error": ["AttributeError", "'NoneType' object has no attribute 'strip'"],
- "filename": "{filename}.{extension}",
+ "filename": "{plurk_id}_{num}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],
@@ -141,12 +136,12 @@
  "subcategory": "timeline"
 },
 {
- "archive": "",
+ "archive": "{plurk_id}_{num}",
  "basecategory": "",
  "category": "plurk",
  "class": "PlurkTimelineExtractor",
- "directory": ["{category}"],
- "filename": "{filename}.{extension}",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{plurk_id}_{num}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],
@@ -159,40 +154,39 @@
  "subcategory": "timeline"
 },
 {
- "archive": "",
+ "archive": "{plurk_id}_{num}",
  "basecategory": "",
  "category": "plurk",
  "class": "PlurkPostExtractor",
- "directory": ["{category}"],
- "filename": "{filename}.{extension}",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{plurk_id}_{num}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["queue", "https://example.org/p", {"content": "<a href=\"https://example.org/p\">x</a> ", "id": 9, "posted": "Fri, 01 May 2020 10:11:12 GMT", "user": {"id": 42, "since": "Fri, 01 May 2020 10:11:12 GMT"}}],
-  ["queue", "https://example.org/q", "="]
+  ["directory", {"content": "<a href=\"https://example.org/p\">x</a> ", "date": {"$date": "2020-05-01T10:11:12"}, "id": 9, "plurk_id_base36": "", "posted": "Fri, 01 May 2020 10:11:12 GMT", "user": {"id": 42, "since": "Fri, 01 May 2020 10:11:12 GMT"}}]
  ],
- "order": [1, 2],
+ "order": [1],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.plurk.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.plurk.com/p/abc12"},
-  {"body": "plurk_id=9&count=200", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"}
+  {"body": "plurk_id=9&count=200", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.plurk.com", "referer": "https://www.plurk.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.plurk.com/Responses/get"}
  ],
  "root": "https://www.plurk.com",
  "status": 0,
  "subcategory": "post"
 },
 {
- "archive": "",
+ "archive": "{plurk_id}_{num}",
  "basecategory": "",
  "category": "plurk",
  "class": "PlurkPostExtractor",
- "directory": ["{category}"],
- "filename": "{filename}.{extension}",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{plurk_id}_{num}.{extension}",
  "kwdict": {},
  "log": [
   ["warning", "plurk", "abc13: Failed to extract 'user' data"]
  ],
  "messages": [
-  ["queue", "https://example.org/p", {"content": "<a href=\"https://example.org/p\">x</a> ", "id": 9, "posted": "Fri, 01 May 2020 10:11:12 GMT"}]
+  ["directory", {"content": "<a href=\"https://example.org/p\">x</a> ", "date": {"$date": "2020-05-01T10:11:12"}, "id": 9, "plurk_id_base36": "", "posted": "Fri, 01 May 2020 10:11:12 GMT"}]
  ],
  "order": [1],
  "requests": [
@@ -203,19 +197,21 @@
  "subcategory": "post"
 },
 {
- "archive": "",
+ "archive": "{plurk_id}_{num}",
  "basecategory": "",
  "category": "plurk",
  "class": "PlurkPostExtractor",
- "directory": ["{category}"],
+ "directory": ["{category}", "{user_id}"],
  "error": ["KeyError", "'content'"],
- "filename": "{filename}.{extension}",
+ "filename": "{plurk_id}_{num}.{extension}",
  "kwdict": {},
  "log": [
   ["warning", "plurk", "abc14: Failed to extract 'user' data"]
  ],
- "messages": [],
- "order": [],
+ "messages": [
+  ["directory", {"date": {"$date": null}, "id": 1, "plurk_id_base36": ""}]
+ ],
+ "order": [1],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.plurk.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.plurk.com/p/abc14"}
  ],
@@ -224,13 +220,13 @@
  "subcategory": "post"
 },
 {
- "archive": "",
+ "archive": "{plurk_id}_{num}",
  "basecategory": "",
  "category": "plurk",
  "class": "PlurkPostExtractor",
- "directory": ["{category}"],
+ "directory": ["{category}", "{user_id}"],
  "error": ["NotFoundError", "Requested user could not be found"],
- "filename": "{filename}.{extension}",
+ "filename": "{plurk_id}_{num}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],

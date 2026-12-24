@@ -131,6 +131,29 @@ fn test_table_and_path() {
 	assert entries(file, '"{category}"')! == ['6']
 }
 
+fn test_reuse() {
+	file := os.join_path(dir, 'reuse.sqlite3')
+	mut a := connect(v(file), v(''), v('{id}'), reuse: true)!
+	mut b := connect(v(file), v('b'), v('{id}'), reuse: true)!
+	a.add(kw(v(1)))!
+	b.add(kw(v(1)))!
+	a.close()
+	// the connection is still open
+	b.add(kw(v(2)))!
+	assert a.check(kw(v(1)))!
+	b.close()
+	close_cached()
+	assert entries(file, 'archive')! == ['1', 'b1', 'b2']
+
+	mut c := connect(v(file), v('b'), v('{id}'), reuse: true, mode: v('memory'))!
+	assert c.check(kw(v(2)))!
+	c.add(kw(v(3)))!
+	c.finalize()!
+	c.close()
+	close_cached()
+	assert entries(file, 'archive')! == ['1', 'b1', 'b2', 'b3']
+}
+
 fn test_none() {
 	mut a := connect(v(':memory:'), v(''), v('\fE id'))!
 	assert !a.check(kw(v('')))!
@@ -153,8 +176,8 @@ fn test_errors() {
 		assert error_of(err) == 'DatabaseError: file is not a database'
 	}
 	for location, message in {
-		'1':    "TypeError: argument of type 'int' is not iterable"
-		'null': "TypeError: argument of type 'NoneType' is not iterable"
+		'1':    'TypeError: expected str, bytes or os.PathLike object, not int'
+		'null': 'TypeError: expected str, bytes or os.PathLike object, not NoneType'
 	} {
 		if _ := connect(value.json_loads(location)!, v(''), v('{id}')) {
 			assert false

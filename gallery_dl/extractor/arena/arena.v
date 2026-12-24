@@ -9,21 +9,25 @@ module arena
 
 import gallery_dl.dt
 import gallery_dl.extractor { Class, Site }
+import gallery_dl.util
 import gallery_dl.value { Emit, Value, v }
 
 pub const classes = [
 	Class{
-		name:          'ArenaChannelExtractor'
-		category:      'arena'
-		subcategory:   'channel'
-		directory_fmt: ['{category}', '{user[full_name]} ({user[id]})',
+		name:             'ArenaChannelExtractor'
+		request_interval: '0.5-1.5'
+		useragent:        util.useragent_gallerydl
+		referer:          false
+		category:         'arena'
+		subcategory:      'channel'
+		directory_fmt:    ['{category}', '{user[full_name]} ({user[id]})',
 			'{channel[title]} ({channel[id]})']
-		filename_fmt:  '{num:>03}{block[id]:? //}.{extension}'
-		archive_fmt:   '{channel[id]}/{block[id]}'
-		root:          'https://are.na'
-		pattern:       r'(?:https?://)?(?:www\.)?are\.na/[^/?#]+/([^/?#]+)'
-		example:       'https://are.na/evan-collins-1522646491/cassette-futurism'
-		new:           fn () Site {
+		filename_fmt:     '{num:>03}{block[id]:? //}.{extension}'
+		archive_fmt:      '{channel[id]}/{block[id]}'
+		root:             'https://are.na'
+		pattern:          r'(?:https?://)?(?:www\.)?are\.na/[^/?#]+/([^/?#]+)'
+		example:          'https://are.na/evan-collins-1522646491/cassette-futurism'
+		new:              fn () Site {
 			return &Channel{
 				images_lazy: true
 			}

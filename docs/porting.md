@@ -3,9 +3,9 @@
 How gallery-dl's Python becomes V in this repository. The port is 1:1: when in doubt, upstream's
 behaviour decides, its error messages and its quirks included.
 
-Upstream is commit `856b72931b3a51fda276e557fd6ad1d266db9940` of gallery-dl's repository on GitHub. Its
-version is 1.32.23, but its code is that of 2026-04-04, between 1.31.10 and 1.32.0: see
-[Following gallery-dl](#following-gallery-dl).
+Upstream is release 1.32.23 of gallery-dl on Codeberg, without the extractors in `EXCLUDED` of
+`tools/upstream.py`: see [Following gallery-dl](#following-gallery-dl). `python3 tools/upstream.py --get DIRECTORY`
+gets it.
 
 ## How the work is done
 
@@ -26,15 +26,18 @@ takedown notice because of [some of its extractors](https://github.com/mikf/gall
 which are not in the repository on GitHub any more. Releases there only change the version number and the
 changelog.
 
-The Upstream workflow runs `tools/upstream.py` every week. It compares the commit above with the newest release
+The Upstream workflow runs `tools/upstream.py` every week. It compares the release above with the newest one
 on Codeberg, and keeps one issue with the label `upstream`: which files have changed, where they are here, and
 the changelogs. When everything in it is ported:
 
-- the commit in `ci.yml` and `release.yml`, or how they get gallery-dl, is that of the new release;
-- `RELEASE` and `SOURCE` in `tools/upstream.py`, `gallery_dl/version/version.v` and `v.mod` have its version, and
-  so do this file, `README.md` and `docs/differences.md`;
+- `RELEASE` and `SHA256` in `tools/upstream.py`, `gallery_dl/version/version.v` and `v.mod` are those of the new
+  release, and this file, `README.md` and `docs/differences.md` name it;
 - the commands of the job `upstream` in `ci.yml`, without `--check`, have written the files that are made from
   gallery-dl.
+
+If it takes several pull requests, the first one changes `tools/upstream.py`, the tables of the classes and what all
+sites use. A site whose code is not that of the new release yet has an empty file `PENDING` in its directory, and
+the tests of the extractors leave it out. The pull request that ports it deletes that file.
 
 A module that is not in the directory of its name needs a line in `PLACES` of `tools/upstream.py`.
 

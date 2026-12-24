@@ -19,7 +19,7 @@ pub const classes = [
 		archive_fmt:   '{id}_{num}'
 		root:          'https://picazor.com'
 		browser:       'firefox'
-		pattern:       r'(?:https?://)?(?:www\.)?picazor\.com/[a-z]{2}/([^/?#]+)'
+		pattern:       r'(?:https?://)?(?:www\.)?picazor\.(com|one)/[a-z]{2}/([^/?#]+)'
 		example:       'https://picazor.com/en/USERNAME'
 		new:           fn () Site {
 			return &User{}

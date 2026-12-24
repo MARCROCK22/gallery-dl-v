@@ -14,6 +14,15 @@ import gallery_dl.value { v }
 
 pub const classes = [
 	Class{
+		name:        'WebmshareSearchExtractor'
+		category:    'webmshare'
+		subcategory: 'search'
+		root:        'https://webmshare.com'
+		pattern:     r'(?:https?://)?webmshare\.com/results\?q=([^&#]+)'
+		example:     'https://webmshare.com/results?q=QUERY'
+		new:         extractor.unported
+	},
+	Class{
 		name:         'WebmshareVideoExtractor'
 		category:     'webmshare'
 		subcategory:  'video'

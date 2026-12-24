@@ -115,8 +115,10 @@ fn test_args_default() {
 	assert args.configs_toml == []
 	assert args.config_type == ''
 	assert args.config_load
+	assert !args.config_strict
+	assert !args.server
 	assert args.config == ''
-	assert args.cache_file == ''
+	assert args.cache_file == none
 	assert !args.cache_status
 	assert args.cache_show == ''
 	assert args.cache_clear == ''
@@ -133,9 +135,9 @@ fn test_args() {
 		'zip', '--cbz', '--list-modules', '--list-extractors', 'pixiv', 'imgur', '--print-traffic',
 		'--no-colors', '-o', 'a.b.c={"d": [1]}', '-u', 'me', '-c', '1', '--config-json', '2',
 		'--config-yaml', '3', '--config-toml', '4', '--config-type', 'yaml', '--config-ignore',
-		'--config-open', '--cache-file', 'c.db', '--cache-status', '--cache-show', 'ALL',
-		'--cache-clear', 'EXP', '--cache-vacuum', '--cookies-from-browser', 'firefox', '-A', '3:manga',
-		'-T', '5', '-O', 'x=2.5', 'url1', 'url2'])!
+		'--config-strict', '-S', '--config-open', '--cache-file', 'c.db', '--cache-status',
+		'--cache-show', 'ALL', '--cache-clear', 'EXP', '--cache-vacuum', '--cookies-from-browser',
+		'firefox', '-A', '3:manga', '-T', '5', '-O', 'x=2.5', 'url1', 'url2'])!
 	assert args.filename == '{id}'
 	assert args.directory or { 'none' } == ''
 	assert args.extractor_sources == ['a', 'b']
@@ -164,8 +166,10 @@ fn test_args() {
 	assert args.configs_toml == ['4']
 	assert args.config_type == 'yaml'
 	assert !args.config_load
+	assert args.config_strict
+	assert args.server
 	assert args.config == 'open'
-	assert args.cache_file == 'c.db'
+	assert args.cache_file or { 'none' } == 'c.db'
 	assert args.cache_status
 	assert args.cache_show == 'ALL'
 	assert args.cache_clear == 'EXP'

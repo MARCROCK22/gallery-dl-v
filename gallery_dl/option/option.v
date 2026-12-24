@@ -123,8 +123,13 @@ fn new_args(ns Value) Args {
 		config_type:          ns.get('config_type').s
 		config_load:          ns.get('config_load').truthy()
 		config_strict:        ns.get('config_strict').truthy()
+		server:               ns.get('server').truthy()
 		config:               ns.get('config').s
-		cache_file:           if ns.get('cache_file').is_none() { none } else { ns.get('cache_file').s }
+		cache_file:           if ns.get('cache_file').is_none() {
+			none
+		} else {
+			ns.get('cache_file').s
+		}
 		cache_status:         ns.get('cache_status').truthy()
 		cache_show:           ns.get('cache_show').s
 		cache_clear:          ns.get('cache_clear').s

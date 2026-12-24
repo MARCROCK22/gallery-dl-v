@@ -148,7 +148,7 @@ pub fn contains(values Value, elements Value, separator ...string) bool {
 			vals = v(values.s.split(sep))
 		}
 	}
-	if elements.kind != .list {
+	if elements.kind !in [.list, .tuple] {
 		return vals.contains(elements)
 	}
 	for e in elements.arr() {

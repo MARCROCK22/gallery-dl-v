@@ -409,7 +409,7 @@ fn (mut c Connection) send_request(head []u8, body []u8) ! {
 	}
 }
 
-// send sends one request. A connection from the pool that turns out to be dead is replaced once.
+// send sends one request.
 pub fn (mut a Adapter) send(req &Prepared) !&Response {
 	t := new_target(req)!
 	request := t.request_head(req)!
@@ -436,11 +436,6 @@ pub fn (mut a Adapter) send(req &Prepared) !&Response {
 		conn.stream.set_timeout(req.settings.timeout.read)
 		head := conn.exchange(request, body) or {
 			conn.stream.close()
-			if conn.reused && conn.count == 0 && err is NetError && err.kind == .os {
-				// the idle connections are as old as this one
-				pool.drop_idle()
-				continue
-			}
 			return t.error(err)
 		}
 		conn.reused = true
@@ -458,11 +453,4 @@ pub fn (mut a Adapter) send(req &Prepared) !&Response {
 		return response
 	}
 	return error('unreachable')
-}
-
-fn (mut p Pool) drop_idle() {
-	for {
-		mut conn := p.get() or { return }
-		conn.stream.close()
-	}
 }

@@ -45,7 +45,7 @@ pub const classes = [
 		name:        'TwitterNotificationsExtractor'
 		subcategory: 'notifications'
 		pattern:     base_pattern + '/(?:notifications|i/timeline())'
-		example:     'https://x.com/notifications'
+		example:     'https://x.com/i/timeline'
 		new:         fn () Site {
 			return &TwitterFeed{ source: .notifications }
 		}
@@ -54,7 +54,7 @@ pub const classes = [
 		...site
 		name:        'TwitterSearchExtractor'
 		subcategory: 'search'
-		pattern:     base_pattern + r'/search/?\?(?:[^&#]+&)*q=([^&#]+)'
+		pattern:     base_pattern + r'/search/?\?([^#]+)'
 		example:     'https://x.com/search?q=QUERY'
 		new:         fn () Site {
 			return &TwitterSearch{}
@@ -97,8 +97,8 @@ pub const classes = [
 		...site
 		name:        'TwitterTweetsExtractor'
 		subcategory: 'tweets'
-		pattern:     base_pattern + r'/([^/?#]+)/tweets(?!\w)'
-		example:     'https://x.com/USER/tweets'
+		pattern:     base_pattern + r'/([^/?#]+)/(all|tweets|posts)(?!\w)'
+		example:     'https://x.com/USER/all'
 		new:         fn () Site {
 			return &TwitterFeed{ source: .tweets }
 		}
@@ -107,11 +107,19 @@ pub const classes = [
 		...site
 		name:        'TwitterWithRepliesExtractor'
 		subcategory: 'with-replies'
-		pattern:     base_pattern + r'/([^/?#]+)/with_replies(?!\w)'
+		pattern:     base_pattern + r'/([^/?#]+)/(?:with_)?replies(?!\w)'
 		example:     'https://x.com/USER/with_replies'
 		new:         fn () Site {
 			return &TwitterFeed{ source: .with_replies }
 		}
+	},
+	Class{
+		...site
+		name:        'TwitterRepostsExtractor'
+		subcategory: 'reposts'
+		pattern:     base_pattern + r'/([^/?#]+)/reposts(?!\w)'
+		example:     'https://x.com/USER/reposts'
+		new:         extractor.unported
 	},
 	Class{
 		...site
@@ -125,9 +133,17 @@ pub const classes = [
 	},
 	Class{
 		...site
+		name:        'TwitterArticlesExtractor'
+		subcategory: 'articles'
+		pattern:     base_pattern + r'/([^/?#]+)/articles(?!\w)'
+		example:     'https://x.com/USER/articles'
+		new:         extractor.unported
+	},
+	Class{
+		...site
 		name:        'TwitterMediaExtractor'
 		subcategory: 'media'
-		pattern:     base_pattern + r'/([^/?#]+)/media(?!\w)'
+		pattern:     base_pattern + r'/([^/?#]+)/media(?:/?\?filter=([^&#]+))?(?!\w)'
 		example:     'https://x.com/USER/media'
 		new:         fn () Site {
 			return &TwitterFeed{ source: .media }
@@ -137,8 +153,8 @@ pub const classes = [
 		...site
 		name:        'TwitterLikesExtractor'
 		subcategory: 'likes'
-		pattern:     base_pattern + r'/([^/?#]+)/likes(?!\w)'
-		example:     'https://x.com/USER/likes'
+		pattern:     base_pattern + r'/(i/history|[^/?#]+)/likes(?!\w)'
+		example:     'https://x.com/i/history/likes'
 		new:         fn () Site {
 			return &TwitterLikes{}
 		}
@@ -147,8 +163,8 @@ pub const classes = [
 		...site
 		name:        'TwitterBookmarkExtractor'
 		subcategory: 'bookmark'
-		pattern:     base_pattern + '/i/bookmarks()'
-		example:     'https://x.com/i/bookmarks'
+		pattern:     base_pattern + r'/i/(?:history(?:/bookmarks(?:/(\d+))?)?|bookmarks)/?$'
+		example:     'https://x.com/i/history'
 		new:         fn () Site {
 			return &TwitterBookmark{}
 		}
@@ -187,7 +203,7 @@ pub const classes = [
 		...site
 		name:        'TwitterFollowersExtractor'
 		subcategory: 'followers'
-		pattern:     base_pattern + r'/([^/?#]+)/followers(?!\w)'
+		pattern:     base_pattern + r'/([^/?#]+)/(verified_)?followers(_you_follow)?(?!\w)'
 		example:     'https://x.com/USER/followers'
 		new:         fn () Site {
 			return &TwitterUsers{ source: .followers }

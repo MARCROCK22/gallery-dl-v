@@ -124,7 +124,10 @@ fn new_http_downloader(mut job hooks.Job) !Downloader {
 		d.progress = math.max(number(progress, 'float')!, 0.0)
 	}
 	d.interval_retry = extr.interval_retry
-	if !interval_retry.is_none() {
+	if !interval_retry.is_none() && !interval_retry.truthy() {
+		// upstream has None here, and fails when it calls it
+		d.interval_retry = util.no_wait
+	} else if !interval_retry.is_none() {
 		d.interval_retry = util.build_duration_func_ex(interval_retry) or {
 			d.log.error("Invalid 'sleep-retries' value: '${interval_retry}' (${exception.name(err)}: ${err.msg()})")
 			extr.interval_retry

@@ -50,9 +50,9 @@ pub mut:
 	example      string
 	dispatch     bool   // upstream's Dispatch
 	chapterclass string // of a manga: the name of the class for its chapters
-	reverse      bool       = true // of a manga: the site lists the last chapter first
-	enum_key     string     = 'num'  // of a gallery: what has the number of a file
-	enum_start   int        = 1      // the number of its first file: upstream's `start`
+	reverse      bool   = true // of a manga: the site lists the last chapter first
+	enum_key     string = 'num'  // of a gallery: what has the number of a file
+	enum_start   int    = 1    // the number of its first file: upstream's `start`
 	async_mode   bool // upstream gets the messages in a thread, unless the option 'async' says no
 	new          fn () Site = unported
 }

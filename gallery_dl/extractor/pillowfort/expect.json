@@ -17,7 +17,7 @@
  ],
  "order": [1, 1, 1, 1, 1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pillowfort.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/1/json/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.pillowfort.social", "referer": "https://www.pillowfort.social/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/1/json/"}
  ],
  "root": "https://www.pillowfort.social",
  "status": 0,
@@ -40,7 +40,7 @@
  ],
  "order": [1, 1, 1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pillowfort.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/1/json/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.pillowfort.social", "referer": "https://www.pillowfort.social/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/1/json/"}
  ],
  "root": "https://www.pillowfort.social",
  "status": 0,
@@ -59,7 +59,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pillowfort.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/2/json/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.pillowfort.social", "referer": "https://www.pillowfort.social/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/2/json/"}
  ],
  "root": "https://www.pillowfort.social",
  "status": 0,
@@ -78,7 +78,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pillowfort.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/3/json/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.pillowfort.social", "referer": "https://www.pillowfort.social/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/3/json/"}
  ],
  "root": "https://www.pillowfort.social",
  "status": 0,
@@ -90,19 +90,17 @@
  "category": "pillowfort",
  "class": "PillowfortUserExtractor",
  "directory": ["{category}", "{username}"],
+ "error": ["KeyError", "'total_count'"],
  "filename": "{post_id} {title|original_post[title]:?/ /}{num:>02}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
   ["directory", {"content": "", "count": 1, "created_at": "2020-01-02T03:04:05.678Z", "date": {"$date": "2020-01-02T03:04:05"}, "post_id": 100, "title": "t100", "username": "nick"}],
-  ["url", "https://img2.example.net/posts/abc6_pic_6.PNG?x", {"content": "", "count": 1, "created_at": "2020-02-03T04:05:06.000Z", "date": {"$date": "2020-02-03T04:05:06"}, "embed_code": null, "extension": "png", "filename": "pic_6", "hash": "abc6", "id": 6, "num": 1, "post_id": 100, "title": "t100", "url": "https://img2.example.net/posts/abc6_pic_6.PNG?x", "username": "nick"}],
-  ["directory", {"content": "", "count": 1, "created_at": "2020-01-02T03:04:05.678Z", "date": {"$date": "2020-01-02T03:04:05"}, "post_id": 200, "title": "t200", "username": "nick"}],
-  ["url", "https://img2.example.net/posts/abc7_pic_7.PNG?x", {"content": "", "count": 1, "created_at": "2020-02-03T04:05:07.000Z", "date": {"$date": "2020-02-03T04:05:07"}, "embed_code": null, "extension": "png", "filename": "pic_7", "hash": "abc7", "id": 7, "num": 1, "post_id": 200, "title": "t200", "url": "https://img2.example.net/posts/abc7_pic_7.PNG?x", "username": "nick"}]
+  ["url", "https://img2.example.net/posts/abc6_pic_6.PNG?x", {"content": "", "count": 1, "created_at": "2020-02-03T04:05:06.000Z", "date": {"$date": "2020-02-03T04:05:06"}, "embed_code": null, "extension": "png", "filename": "pic_6", "hash": "abc6", "id": 6, "num": 1, "post_id": 100, "title": "t100", "url": "https://img2.example.net/posts/abc6_pic_6.PNG?x", "username": "nick"}]
  ],
- "order": [1, 1, 2, 2],
+ "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pillowfort.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/nick/json/?p=1"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pillowfort.social/nick/json/?p=2"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.pillowfort.social", "referer": "https://www.pillowfort.social/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/nick/json/?p=1"}
  ],
  "root": "https://www.pillowfort.social",
  "status": 0,
@@ -114,13 +112,14 @@
  "category": "pillowfort",
  "class": "PillowfortUserExtractor",
  "directory": ["{category}", "{username}"],
+ "error": ["KeyError", "'total_count'"],
  "filename": "{post_id} {title|original_post[title]:?/ /}{num:>02}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pillowfort.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/nick/tagged/some%20tag/json/?p=1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.pillowfort.social", "referer": "https://www.pillowfort.social/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/nick/tagged/some%20tag/json/?p=1"}
  ],
  "root": "https://www.pillowfort.social",
  "status": 0,
@@ -145,7 +144,7 @@
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pillowfort.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/users/sign_in"},
   {"body": "utf8=%E2%9C%93&authenticity_token=tok%2Ben%3D%3D&user%5Bemail%5D=u%40example.org&user%5Bpassword%5D=p%26w&user%5Bremember_me%5D=1", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "129", "content-type": "application/x-www-form-urlencoded", "origin": "https://www.pillowfort.social", "referer": "https://www.pillowfort.social/users/sign_in", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.pillowfort.social/users/sign_in"},
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_Pf_new_session=abc; remember_user_token=def", "origin": "https://www.pillowfort.social", "referer": "https://www.pillowfort.social/users/sign_in", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_Pf_new_session=abc; remember_user_token=def", "referer": "https://www.pillowfort.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/9/json/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_Pf_new_session=abc; remember_user_token=def", "origin": "https://www.pillowfort.social", "referer": "https://www.pillowfort.social/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/9/json/"}
  ],
  "root": "https://www.pillowfort.social",
  "status": 0,
@@ -187,7 +186,7 @@
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "remember_user_token=cached", "referer": "https://www.pillowfort.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/9/json/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "remember_user_token=cached", "origin": "https://www.pillowfort.social", "referer": "https://www.pillowfort.social/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/9/json/"}
  ],
  "root": "https://www.pillowfort.social",
  "status": 0,
@@ -207,7 +206,7 @@
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_Pf_new_session=s", "referer": "https://www.pillowfort.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/9/json/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_Pf_new_session=s", "origin": "https://www.pillowfort.social", "referer": "https://www.pillowfort.social/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/9/json/"}
  ],
  "root": "https://www.pillowfort.social",
  "status": 0,
@@ -227,7 +226,7 @@
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "remember_user_token=t", "referer": "https://www.pillowfort.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/9/json/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "remember_user_token=t", "origin": "https://www.pillowfort.social", "referer": "https://www.pillowfort.social/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pillowfort.social/posts/9/json/"}
  ],
  "root": "https://www.pillowfort.social",
  "status": 0,

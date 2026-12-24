@@ -26,7 +26,7 @@ pub const classes = [
 		...site
 		name:        'LivedoorBlogExtractor'
 		subcategory: 'blog'
-		pattern:     r'(?:https?://)?blog\.livedoor\.jp/(\w+)/?(?:$|[?#])'
+		pattern:     r'(?:https?://)?(blog\.livedoor\.jp/(\w+)|(\w+)\.livedoor\.(?:blog|jp))/?($|\?|#)'
 		example:     'http://blog.livedoor.jp/USER/'
 		new:         fn () Site {
 			return &LivedoorBlog{}
@@ -36,7 +36,7 @@ pub const classes = [
 		...site
 		name:        'LivedoorPostExtractor'
 		subcategory: 'post'
-		pattern:     r'(?:https?://)?blog\.livedoor\.jp/(\w+)/archives/(\d+)'
+		pattern:     r'(?:https?://)?(blog\.livedoor\.jp/(\w+)|(\w+)\.livedoor\.(?:blog|jp))/archives/(\d+)\.html'
 		example:     'http://blog.livedoor.jp/USER/archives/12345.html'
 		new:         fn () Site {
 			return &LivedoorPost{}

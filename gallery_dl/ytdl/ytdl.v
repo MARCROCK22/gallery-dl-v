@@ -100,9 +100,9 @@ pub fn construct(module_ python.Module, a ConstructArgs) !&YoutubeDL {
 		rate := util.build_selection_func(options.get('rate'), bytes: true)!
 		if rate.upper != none {
 			dynamic.rate = rate
-			return value.none_
+			return v(false)
 		}
-		return v(i64(rate.get())).or_(value.none_)
+		return v(i64(rate.get()))
 	})
 	object := script()!.call('construct_YoutubeDL', [
 		module_.object,

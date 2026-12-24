@@ -127,7 +127,12 @@ def construct_YoutubeDL(module, options, log, ratelimit,
     if opts.get("overwrites") is None and not config("skip", True):
         opts["overwrites"] = True
     if opts.get("ratelimit") is None:
-        opts["ratelimit"] = ratelimit() if config("rate") else None
+        if config("rate"):
+            # False: a range, out of which the downloader chooses limits
+            if (rate := ratelimit()) is not False:
+                opts["ratelimit"] = rate or None
+        else:
+            opts["ratelimit"] = None
 
     if raw_opts := config("raw-options"):
         opts.update(raw_opts)

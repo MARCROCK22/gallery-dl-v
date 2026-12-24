@@ -119,6 +119,7 @@ pub fn (mut x Extractor) base_request(url string, a RequestArgs) !&http.Response
 	mut response := &http.Response(unsafe { nil })
 	mut challenge := ''
 	mut msg := ''
+	mut name := '' // the class of the exception that upstream has in `msg`
 	mut tries := i64(1)
 
 	if x.interval_request.set && interval {
@@ -142,12 +143,15 @@ pub fn (mut x Extractor) base_request(url string, a RequestArgs) !&http.Response
 			shared.request_timestamp = dt.time()
 		}
 
+		name = ''
 		if isnil(response) {
 			if mut failure is http.HttpError {
 				msg = failure.msg()
+				name = failure.name
 				if failure.is_connection_error() {
 					if failure.cause != '' {
 						reason := failure.reason.all_after(':')
+						name = ''
 						msg = ' ${failure.cause}: ' +
 							(if reason != '' { reason } else { failure.reason.all_before(':') }).trim_left(' ')
 					}
@@ -234,7 +238,7 @@ pub fn (mut x Extractor) base_request(url string, a RequestArgs) !&http.Response
 	}
 
 	exc := if challenge == '' {
-		exception.http_error(msg, response)
+		exception.http_error(if name == '' { msg } else { '${name}: ${msg}' }, response)
 	} else {
 		exception.challenge(challenge, response)
 	}

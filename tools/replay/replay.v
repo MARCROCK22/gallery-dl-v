@@ -361,6 +361,11 @@ fn plain(x Value, lazy bool) Value {
 			}
 			return res
 		}
+		.iterator {
+			// a generator, which record.py's plain() reads to its end
+			vals := x.iter() or { [v('error: ${err.msg()}')] }
+			return plain(v(vals), false)
+		}
 		.custom_none {
 			// record.py's plain() finds an iterator without anything in it
 			return new_list()

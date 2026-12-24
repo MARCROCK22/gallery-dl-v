@@ -1,0 +1,65 @@
+[{
+ "archive": "{gid}_{num}",
+ "basecategory": "",
+ "category": "architizer",
+ "class": "ArchitizerProjectExtractor",
+ "directory": ["{category}", "{firm}", "{title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "description": "one & two\nthree", "firm": "Atelier É", "gid": "225496", "location": "Czechia", "size": "1000 sqft - 3000 sqft", "slug": "house-lo", "status": "Built", "title": "House LO", "type": "Residential › Private House", "year": "2020"}],
+  ["url", "https://img.example.org/media/uploads/1/a.jpg", {"count": 2, "description": "one & two\nthree", "extension": "jpg", "filename": "a", "firm": "Atelier É", "gid": "225496", "location": "Czechia", "num": 1, "size": "1000 sqft - 3000 sqft", "slug": "house-lo", "status": "Built", "title": "House LO", "type": "Residential › Private House", "year": "2020"}],
+  ["url", "https://img.example.org/media/uploads/2/b%20c.JPG", {"count": 2, "description": "one & two\nthree", "extension": "jpg", "filename": "b c", "firm": "Atelier É", "gid": "225496", "location": "Czechia", "num": 2, "size": "1000 sqft - 3000 sqft", "slug": "house-lo", "status": "Built", "title": "House LO", "type": "Residential › Private House", "year": "2020"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://architizer.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://architizer.com/projects/house-lo/"}
+ ],
+ "root": "https://architizer.com",
+ "status": 0,
+ "subcategory": "project"
+},
+{
+ "archive": "{gid}_{num}",
+ "basecategory": "",
+ "category": "architizer",
+ "class": "ArchitizerProjectExtractor",
+ "directory": ["{category}", "{firm}", "{title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "description": "", "firm": "", "gid": "12", "location": "", "size": "", "slug": "", "status": "", "title": "", "type": "", "year": ""}],
+  ["url", "https://img.example.org/b.png", {"count": 2, "description": "", "extension": "png", "filename": "b", "firm": "", "gid": "12", "location": "", "num": 2, "size": "", "slug": "", "status": "", "title": "", "type": "", "year": ""}],
+  ["url", "https://img.example.org/a", {"count": 2, "description": "", "extension": "", "filename": "a", "firm": "", "gid": "12", "location": "", "num": 1, "size": "", "slug": "", "status": "", "title": "", "type": "", "year": ""}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://architizer.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://architizer.com/projects/empty/"}
+ ],
+ "root": "https://architizer.com",
+ "status": 0,
+ "subcategory": "project"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "architizer",
+ "class": "ArchitizerFirmExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://architizer.com/projects/house-lo/", {"_extractor": "ArchitizerProjectExtractor"}],
+  ["queue", "https://architizer.com/projects/two/", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://architizer.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://architizer.com/firms/some-firm/?requesting_merlin=pages"}
+ ],
+ "root": "https://architizer.com",
+ "status": 0,
+ "subcategory": "firm"
+}]

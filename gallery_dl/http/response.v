@@ -337,6 +337,7 @@ pub fn (r &Response) attr(name string) ?value.Value {
 		'status_code' { value.v(r.status) }
 		'reason' { value.v(r.reason) }
 		'url' { value.v(r.url) }
+		'headers' { value.object(r.headers) }
 		'history' { value.list(r.history.map(value.object(it))) }
 		else { none }
 	}

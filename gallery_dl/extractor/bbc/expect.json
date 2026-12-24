@@ -1,0 +1,145 @@
+[{
+ "archive": "{programme}_{num}",
+ "basecategory": "",
+ "category": "bbc",
+ "class": "BbcGalleryExtractor",
+ "directory": ["{category}", "{path:I}"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "description": "Desc \"x\"", "path": ["BBC One", "Doctor Some (2005–2022)", "The Children", "BBC One"], "programme": "p084qtzs", "title": "The Children & more"}],
+  ["url", "https://img.example.org/images/ic/1920xn/p1.jpg", {"_fallback": ["https://img.example.org/images/ic/1600xn/p1.jpg", "https://img.example.org/images/ic/1280xn/p1.jpg", "https://img.example.org/images/ic/976xn/p1.jpg"], "count": 2, "description": "Desc \"x\"", "extension": "jpg", "filename": "p1", "num": 1, "path": ["BBC One", "Doctor Some (2005–2022)", "The Children", "BBC One"], "programme": "p084qtzs", "synopsis": "Synopsis & 1", "title": "The Children & more", "title_image": "Title \"1\""}],
+  ["url", "https://img.example.org/images/ic/1920xn/p2.jpg", {"_fallback": ["https://img.example.org/images/ic/1600xn/p2.jpg", "https://img.example.org/images/ic/1280xn/p2.jpg", "https://img.example.org/images/ic/976xn/p2.jpg"], "count": 2, "description": "Desc \"x\"", "extension": "jpg", "filename": "p2", "num": 2, "path": ["BBC One", "Doctor Some (2005–2022)", "The Children", "BBC One"], "programme": "p084qtzs", "synopsis": "Synopsis & 2", "title": "The Children & more", "title_image": "Title \"2\""}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bbc.co.uk/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bbc.co.uk/programmes/p084qtzs/p085g9kg"}
+ ],
+ "root": "https://www.bbc.co.uk",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{programme}_{num}",
+ "basecategory": "",
+ "category": "bbc",
+ "class": "BbcGalleryExtractor",
+ "directory": ["{category}", "{path:I}"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "description": "Desc \"x\"", "path": ["BBC One", "Doctor Some (2005–2022)", "The Children", "BBC One"], "programme": "p084qtzs", "title": "The Children & more"}],
+  ["url", "", {"_fallback": ["/976xn/"], "count": 3, "description": "Desc \"x\"", "extension": "", "filename": "", "num": 3, "path": ["BBC One", "Doctor Some (2005–2022)", "The Children", "BBC One"], "programme": "p084qtzs", "synopsis": "", "title": "The Children & more", "title_image": ""}],
+  ["url", "https://img.example.org/images/ic/1280xn/p2.jpg", {"_fallback": ["https://img.example.org/images/ic/976xn/p2.jpg"], "count": 3, "description": "Desc \"x\"", "extension": "jpg", "filename": "p2", "num": 2, "path": ["BBC One", "Doctor Some (2005–2022)", "The Children", "BBC One"], "programme": "p084qtzs", "synopsis": "Synopsis & 2", "title": "The Children & more", "title_image": "Title \"2\""}],
+  ["url", "https://img.example.org/images/ic/1280xn/p1.jpg", {"_fallback": ["https://img.example.org/images/ic/976xn/p1.jpg"], "count": 3, "description": "Desc \"x\"", "extension": "jpg", "filename": "p1", "num": 1, "path": ["BBC One", "Doctor Some (2005–2022)", "The Children", "BBC One"], "programme": "p084qtzs", "synopsis": "Synopsis & 1", "title": "The Children & more", "title_image": "Title \"1\""}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bbc.co.uk/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bbc.co.uk/programmes/p084qtzs"}
+ ],
+ "root": "https://www.bbc.co.uk",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{programme}_{num}",
+ "basecategory": "",
+ "category": "bbc",
+ "class": "BbcGalleryExtractor",
+ "directory": ["{category}", "{path:I}"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "description": "", "path": [], "programme": "p1", "title": ""}],
+  ["url", "https://img.example.org/images/ic/976xn/p3.jpg", {"_fallback": [], "count": 1, "description": "", "extension": "jpg", "filename": "p3", "num": 1, "path": [], "programme": "p1", "synopsis": "Synopsis & 3", "title": "", "title_image": "Title \"3\""}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bbc.co.uk/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bbc.co.uk/programmes/p1/p2"}
+ ],
+ "root": "https://www.bbc.co.uk",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{programme}_{num}",
+ "basecategory": "",
+ "category": "bbc",
+ "class": "BbcGalleryExtractor",
+ "directory": ["{category}", "{path:I}"],
+ "error": ["KeyError", "'itemListElement'"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bbc.co.uk/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bbc.co.uk/programmes/p1/p3"}
+ ],
+ "root": "https://www.bbc.co.uk",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{programme}_{num}",
+ "basecategory": "",
+ "category": "bbc",
+ "class": "BbcGalleryExtractor",
+ "directory": ["{category}", "{path:I}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bbc.co.uk/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bbc.co.uk/programmes/p1/p4"}
+ ],
+ "root": "https://www.bbc.co.uk",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "bbc",
+ "class": "BbcProgrammeExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.bbc.co.uk/programmes/p01", {"_extractor": "BbcGalleryExtractor"}],
+  ["queue", "https://www.bbc.co.uk/programmes/p02", "="],
+  ["queue", "https://www.bbc.co.uk/programmes/p03", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bbc.co.uk/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bbc.co.uk/programmes/b006q2x0/galleries?page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.bbc.co.uk/programmes/b006q2x0/galleries?page=2"}
+ ],
+ "root": "https://www.bbc.co.uk",
+ "status": 0,
+ "subcategory": "programme"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "bbc",
+ "class": "BbcProgrammeExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bbc.co.uk/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bbc.co.uk/programmes/b006q2x0/galleries?page=25"}
+ ],
+ "root": "https://www.bbc.co.uk",
+ "status": 0,
+ "subcategory": "programme"
+}]

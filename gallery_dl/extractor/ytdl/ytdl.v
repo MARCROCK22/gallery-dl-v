@@ -11,7 +11,6 @@ import math
 import gallery_dl.config
 import gallery_dl.exception
 import gallery_dl.extractor { Class, Site }
-import gallery_dl.python
 import gallery_dl.value { Value, dict, v }
 import gallery_dl.ytdl
 

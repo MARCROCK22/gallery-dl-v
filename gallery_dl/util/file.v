@@ -3,7 +3,7 @@ module util
 import os
 import gallery_dl.value
 
-// file_error is the exception that Python has for the failure of a function of `os`.
+// file_error is the exception of open() and of the file that it returns.
 fn file_error(err IError, path string) IError {
 	mut errno := err.code()
 	$if windows {
@@ -65,31 +65,6 @@ pub fn lexists(path string) bool {
 	return true
 }
 
-// makedirs is Python's os.makedirs(path): it is a FileExistsError if there is something at `path`.
-pub fn makedirs(path string) ! {
-	if path == '' {
-		return value.os_error(2, path)
-	}
-	short := path.trim_right('/${os.path_separator}')
-	if short == '' || lexists(short) {
-		return value.os_error(17, path)
-	}
-	os.mkdir_all(path) or { return file_error(err, path) }
-}
-
-// makedirs_exist_ok is Python's os.makedirs(path, exist_ok=True).
-pub fn makedirs_exist_ok(path string) ! {
-	if os.is_dir(path) {
-		return
-	}
-	makedirs(path)!
-}
-
-// replace is Python's os.replace(src, dst).
-pub fn replace(src string, dst string) ! {
-	os.rename(src, dst) or { return file_error(err, src) }
-}
-
 // copyfile is Python's shutil.copyfile(src, dst).
 pub fn copyfile(src string, dst string) ! {
 	mut fsrc := open_file(src, 'rb')!
@@ -108,11 +83,6 @@ pub fn copyfile(src string, dst string) ! {
 		}
 		fdst.write(buf[..n]) or { return file_error(err, dst) }
 	}
-}
-
-// unlink is Python's os.unlink(path).
-pub fn unlink(path string) ! {
-	os.rm(path) or { return file_error(err, path) }
 }
 
 // basename is Python's os.path.basename(path).

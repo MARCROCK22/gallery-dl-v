@@ -10,6 +10,7 @@ module path
 import os
 import gallery_dl.exception
 import gallery_dl.extractor
+import gallery_dl.fs
 import gallery_dl.formatter
 import gallery_dl.re
 import gallery_dl.text
@@ -335,7 +336,7 @@ pub fn (p &PathFormat) open(mode string) !(os.File, bool) {
 			// '.part' file no longer exists
 			return os.File{}, false
 		}
-		util.makedirs(p.realdirectory)!
+		fs.makedirs(p.realdirectory)!
 		return util.open_file(p.temppath, mode)!, true
 	}
 	return fp, true
@@ -632,14 +633,14 @@ pub fn (p &PathFormat) set_mtime(path ...string) {
 pub fn (mut p PathFormat) finalize() ! {
 	if p.delete {
 		p.delete = false
-		util.unlink(p.temppath)!
+		fs.unlink(p.temppath)!
 		return
 	}
 
 	if p.temppath != p.realpath {
 		// Move temp file to its actual location
 		for {
-			util.replace(p.temppath, p.realpath) or {
+			fs.replace(p.temppath, p.realpath) or {
 				if util.is_file_not_found(err) {
 					// delayed directory creation
 					if !p.make_directory()! {
@@ -658,7 +659,7 @@ pub fn (mut p PathFormat) finalize() ! {
 					}
 					util.copyfile(p.temppath, p.realpath)!
 				}
-				util.unlink(p.temppath)!
+				fs.unlink(p.temppath)!
 			}
 			break
 		}
@@ -669,7 +670,7 @@ pub fn (mut p PathFormat) finalize() ! {
 
 // make_directory returns false when the directory is there already.
 fn (p &PathFormat) make_directory() !bool {
-	util.makedirs(p.realdirectory) or {
+	fs.makedirs(p.realdirectory) or {
 		if value.error_name(err) == 'FileExistsError' {
 			return false
 		}

@@ -11,6 +11,7 @@ import os
 import toml
 import yaml
 import gallery_dl.exception
+import gallery_dl.fs
 import gallery_dl.logging
 import gallery_dl.util
 import gallery_dl.value { Value, new_dict }
@@ -180,7 +181,7 @@ pub fn initialize() int {
 }
 
 fn create(path string) ! {
-	util.makedirs_exist_ok(os.dir(path))!
+	fs.makedirs_exist_ok(util.dirname(path))!
 	mut fp := util.open_file(path, 'x')!
 	defer {
 		fp.close()

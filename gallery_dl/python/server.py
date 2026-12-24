@@ -29,6 +29,7 @@ import queue
 import signal
 import sys
 import threading
+import time
 import types
 
 
@@ -555,12 +556,25 @@ class Server(logging.Handler):
 
     def interrupt(self, error):
         self.interrupted = error
+        self.wake()
+        threading.Thread(target=self.insist, args=(error,), daemon=True).start()
+
+    def wake(self):
+        """End what the main thread waits for, and make it call on_signal()"""
         if hasattr(signal, "pthread_kill"):
-            # this also ends what the main thread waits for
             signal.pthread_kill(
                 threading.main_thread().ident, signal.SIGINT)
         else:
             _thread.interrupt_main()
+
+    def insist(self, error):
+        # A signal that arrives right before the main thread starts to wait
+        # does not end that
+        while True:
+            time.sleep(0.05)
+            if self.interrupted is not error or not self.busy:
+                break
+            self.wake()
 
     def on_signal(self, signum, frame):
         # On a terminal, Ctrl+C is for both processes. gallery-dl decides

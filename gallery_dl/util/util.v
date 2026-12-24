@@ -17,6 +17,7 @@ import os.user
 import time
 import gallery_dl.aes
 import gallery_dl.dt
+import gallery_dl.fs
 import gallery_dl.text
 import gallery_dl.value { Value, new_dict, v }
 import gallery_dl.version
@@ -334,11 +335,11 @@ fn expand_vars(path string) string {
 }
 
 pub fn remove_file(path string) {
-	os.rm(path) or {}
+	fs.unlink(path) or {}
 }
 
 pub fn remove_directory(path string) {
-	os.rmdir(path) or {}
+	fs.rmdir(path) or {}
 }
 
 // set_mtime sets the modification time of a file: a timestamp, or a date like

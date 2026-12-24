@@ -435,6 +435,45 @@ case("cache-clear", "--cache-file", "$DIR/home/.cache/a.db", "--cache-clear", "A
 case("cache-show", "--cache-file", "$DIR/home/.cache/a.db", "--cache-show", "ALL")
 
 # --------------------------------------------------------------------
+# what the system says when something goes wrong with a file
+
+BLOCKED = {"blocked": "a file", "directory/image.png/file": "x"}
+
+case("blocked-directory", "-D", "$DIR/blocked", IMAGE, files=BLOCKED)
+case("blocked-directory-parent", "-D", "$DIR/blocked/a/b", IMAGE, files=BLOCKED)
+case("blocked-file", "-D", "$DIR/directory", "-f", "image.png", "-o", "skip=false", IMAGE,
+     files=BLOCKED)
+case("blocked-part-directory", "-o", "downloader.part-directory=$DIR/blocked/a", IMAGE, files=BLOCKED)
+case("blocked-archive", "--download-archive", "$DIR/blocked/a/b.sqlite3", IMAGE, files=BLOCKED)
+case("blocked-archive-directory", "--download-archive", "$DIR/directory", IMAGE, files=BLOCKED)
+case("blocked-log", "--write-log", "$DIR/blocked/a/log.txt", IMAGE, files=BLOCKED)
+case("blocked-metadata", "-D", "out", "-P", "metadata", "-O", "directory=$DIR/blocked/a", IMAGE,
+     files=BLOCKED)
+case("blocked-zip", "-D", "$DIR/blocked/a", "--zip", IMAGE, files=BLOCKED)
+case("blocked-rename", "-D", "$DIR/out", "-f", "a.png", "-P", "rename", "-O", "to=image.png", "-O",
+     "skip=false", "-o", "skip=false", IMAGE, files={"out/image.png/file": "x"})
+case("blocked-cookies", "--cookies-export", "$DIR/directory/image.png", IMAGE, files=BLOCKED)
+case("module-sources", "-o", "extractor.module-sources=[null, \"$DIR/nothing\", \"$DIR/blocked\", "
+     "\"$DIR/nothing/a\"]", IMAGE, files=BLOCKED)
+
+for name, expression in enumerate((
+    "std.os.listdir('nothing')", "std.os.listdir('blocked')", "std.os.listdir('')",
+    "std.os.mkdir('blocked')", "std.os.mkdir('nothing/a')", "std.os.mkdir('a/')",
+    "std.os.makedirs('blocked')", "std.os.makedirs('blocked/a')", "std.os.makedirs('blocked/a/b')",
+    "std.os.makedirs('directory', exist_ok=True)", "std.os.makedirs('blocked', exist_ok=True)",
+    "std.os.makedirs('a//b/./c/')", "std.os.makedirs('')",
+    "std.os.rmdir('directory')", "std.os.rmdir('blocked')", "std.os.rmdir('nothing')",
+    "std.os.unlink('nothing')", "std.os.unlink('directory')", "std.os.remove('nothing/a')",
+    "std.os.unlink('blocked')", "std.os.rename('blocked', 'directory')",
+    "std.os.rename('nothing', 'a')", "std.os.replace('blocked', 'directory/image.png/file')",
+    "std.os.replace('blocked', 'nothing/a')", "std.os.replace('directory', 'a')",
+    "std.os.stat('nothing')", "std.os.stat('nothing/a')", "std.os.path.getsize('blocked/a')",
+    "std.os.devnull",
+), 1):
+    case(f"os-{name}", "-o", "filters-environment=raw", "--filter", expression, "-N",
+         f"\\fE {expression}", IMAGE, files=BLOCKED)
+
+# --------------------------------------------------------------------
 # animations. FFmpeg and mkvmerge do the work where they are installed. Without them, both programs have to
 # complain alike.
 

@@ -4,6 +4,7 @@ module zipfile
 import hash.crc32
 import os
 import time
+import gallery_dl.fs
 import gallery_dl.text
 import gallery_dl.util
 import gallery_dl.value
@@ -136,7 +137,7 @@ pub fn new_info(filename string, date_time ...int) !&ZipInfo {
 // from_file constructs an appropriate ZipInfo for a file on the filesystem, whose name in the archive
 // is `arcname`.
 pub fn from_file(filename string, arcname string) !&ZipInfo {
-	st := os.stat(filename) or { return value.os_error(err.code(), filename) }
+	st := fs.stat(filename)!
 	isdir := st.mode & 0xf000 == 0x4000
 	mtime := time.unix(st.mtime).local()
 
@@ -765,11 +766,11 @@ fn (mut z ZipFile) extract_member(member &ZipInfo, path string) ! {
 	// Create all upper directories if necessary.
 	upperdirs := util.dirname(targetpath)
 	if upperdirs != '' && !os.exists(upperdirs) {
-		util.makedirs(upperdirs)!
+		fs.makedirs(upperdirs)!
 	}
 	if member.is_dir() {
 		if !os.is_dir(targetpath) {
-			util.makedirs(targetpath)!
+			fs.makedirs(targetpath)!
 		}
 		return
 	}

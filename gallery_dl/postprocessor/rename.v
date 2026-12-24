@@ -6,11 +6,11 @@
 
 module postprocessor
 
+import gallery_dl.fs
 import gallery_dl.formatter
 import gallery_dl.hooks
 import gallery_dl.interrupt
 import gallery_dl.path
-import gallery_dl.util
 import gallery_dl.value
 import os
 
@@ -100,7 +100,7 @@ fn (p &RenamePP) rename(path_old string, name_old string, path_new string, name_
 
 	p.log.info("'${name_old}' -> '${name_new}'")
 	interrupt.check()!
-	util.replace(path_old, path_new)!
+	fs.replace(path_old, path_new)!
 }
 
 // name_of applies the metadata of a file to a format string, or to the one of the option 'filename'.

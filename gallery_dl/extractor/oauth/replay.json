@@ -1,0 +1,123 @@
+{
+ "cases": [
+  {"url": "oauth:flickr", "show_cache": true, "options": {"oauth": {"browser": false}, "flickr": {"api-key": "mykey", "api-secret": "mysecret"}},
+   "callback": "GET /?oauth_token=req&oauth_verifier=ver%20ifier HTTP/1.1\r\nHost: localhost:6414\r\n\r\n", "responses": [
+    {"url": "https://www.flickr.com/services/oauth/request_token?*", "text": "oauth_callback_confirmed=true&oauth_token=req&oauth_token_secret=reqsecret"},
+    {"url": "https://www.flickr.com/services/oauth/access_token?*", "text": "fullname=X&oauth_token=acc%2Dess&oauth_token_secret=accsecret"}
+  ]},
+  {"url": "oauth:flickr", "options": {"oauth": {"browser": false, "port": 16414, "host": "127.0.0.1", "cache": false}},
+   "callback": "GET /?oauth_token=req&oauth_verifier=v HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://www.flickr.com/services/oauth/request_token?*", "text": "oauth_token=req&oauth_token_secret=reqsecret"},
+    {"url": "https://www.flickr.com/services/oauth/access_token?*", "text": "oauth_token=access&oauth_token_secret=accsecret"}
+  ]},
+  {"url": "oauth:smugmug", "show_cache": true, "options": {"oauth": {"browser": false, "port": 16414}, "smugmug": {"access-token": "old"}},
+   "callback": "GET /?oauth_token=req&oauth_verifier=v HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://api.smugmug.com/services/oauth/1.0a/getRequestToken?*", "text": "oauth_token=req&oauth_token_secret=reqsecret"},
+    {"url": "https://api.smugmug.com/services/oauth/1.0a/getAccessToken?*", "text": "oauth_token=access&oauth_token_secret=accsecret"}
+  ]},
+  {"url": "oauth:smugmug", "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "", "responses": [
+    {"url": "https://api.smugmug.com/services/oauth/1.0a/getRequestToken?*", "text": "oauth_token=req&oauth_token_secret=reqsecret"}
+  ]},
+  {"url": "oauth:smugmug", "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "it's\r\n", "responses": [
+    {"url": "https://api.smugmug.com/services/oauth/1.0a/getRequestToken?*", "text": "oauth_token=req&oauth_token_secret=reqsecret"}
+  ]},
+  {"url": "oauth:smugmug", "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "GET /ÿ HTTP/1.1", "responses": [
+    {"url": "https://api.smugmug.com/services/oauth/1.0a/getRequestToken?*", "text": "oauth_token=req&oauth_token_secret=reqsecret"}
+  ]},
+  {"url": "oauth:smugmug", "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "GET / HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://api.smugmug.com/services/oauth/1.0a/getRequestToken?*", "text": "oauth_token=req&oauth_token_secret=reqsecret"},
+    {"url": "https://api.smugmug.com/services/oauth/1.0a/getAccessToken*", "text": "oauth_problem=parameter_absent"}
+  ]},
+  {"url": "oauth:tumblr", "show_cache": true, "options": {"oauth": {"browser": false, "port": 16414}, "tumblr": {"access-token": "cache"}},
+   "callback": "GET /?oauth_token=req&oauth_verifier=v HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://www.tumblr.com/oauth/request_token?*", "text": "oauth_token=req&oauth_token_secret=reqsecret"},
+    {"url": "https://www.tumblr.com/oauth/access_token?*", "text": "oauth_token=access&oauth_token_secret=accsecret"}
+  ]},
+  {"url": "oauth:tumblr", "options": {"oauth": {"browser": false}}, "responses": [
+    {"url": "https://www.tumblr.com/oauth/request_token?*", "text": "oauth_problem=x"}
+  ]},
+  {"url": "oauth:tumblr", "options": {"oauth": {"browser": false}}, "responses": [
+    {"url": "https://www.tumblr.com/oauth/request_token?*", "status": 401, "reason": "Unauthorized", "text": "no"}
+  ]},
+  {"url": "oauth:deviantart", "show_cache": true, "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "GET /?code=abc&state=gallery-dl_deviantart_aaaaaaaa HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://www.deviantart.com/oauth2/token", "method": "POST", "json": {"access_token": "at", "refresh_token": "rt"}}
+  ]},
+  {"url": "oauth:deviantart", "show_cache": true, "options": {"oauth": {"browser": false, "port": 16414}, "deviantart": {"client-id": 12345, "client-secret": "sécret", "refresh-token": "old"}},
+   "callback": "GET /?code=abc&state=gallery-dl_deviantart_aaaaaaaa HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://www.deviantart.com/oauth2/token", "method": "POST", "json": {"access_token": "at", "refresh_token": "rt"}}
+  ]},
+  {"url": "oauth:deviantart", "options": {"oauth": {"browser": false, "port": 16414, "cache": false}, "deviantart": {"refresh-token": "cache"}},
+   "callback": "GET /?code=abc&state=gallery-dl_deviantart_aaaaaaaa HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://www.deviantart.com/oauth2/token", "method": "POST", "json": {"access_token": "at", "refresh_token": "rt"}}
+  ]},
+  {"url": "oauth:deviantart", "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "GET /?code=abc&state=other HTTP/1.1\r\n\r\n"},
+  {"url": "oauth:deviantart", "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "GET / HTTP/1.1\r\n\r\n"},
+  {"url": "oauth:deviantart", "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "GET /?error=access_denied&error_description=The+user&state=gallery-dl_deviantart_aaaaaaaa HTTP/1.1\r\n\r\n"},
+  {"url": "oauth:deviantart", "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "GET /?state=gallery-dl_deviantart_aaaaaaaa HTTP/1.1\r\n\r\n"},
+  {"url": "oauth:deviantart", "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "GET /?code=abc&state=gallery-dl_deviantart_aaaaaaaa HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://www.deviantart.com/oauth2/token", "method": "POST", "json": {"error": "invalid_request", "error_code": null, "ok": false}}
+  ]},
+  {"url": "oauth:deviantart", "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "GET /?code=abc&state=gallery-dl_deviantart_aaaaaaaa HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://www.deviantart.com/oauth2/token", "method": "POST", "json": {"access_token": "at"}}
+  ]},
+  {"url": "oauth:deviantart", "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "GET /?code=abc&state=gallery-dl_deviantart_aaaaaaaa HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://www.deviantart.com/oauth2/token", "method": "POST", "json": {"refresh_token": 5}}
+  ]},
+  {"url": "oauth:deviantart", "options": {"oauth": {"browser": false, "port": "80"}}},
+  {"url": "oauth:deviantart", "options": {"oauth": {"browser": false, "port": 65536}}},
+  {"url": "oauth:deviantart", "options": {"oauth": {"browser": false, "host": "8.8.8.8"}}},
+  {"url": "oauth:reddit", "show_cache": true, "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "GET /?state=gallery-dl_reddit_aaaaaaaa&code=abc HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://www.reddit.com/api/v1/access_token", "method": "POST", "json": {"access_token": "at", "refresh_token": "rt"}}
+  ]},
+  {"url": "oauth:reddit", "show_cache": true, "options": {"oauth": {"browser": false, "port": 16414}, "reddit": {"client-id": "own"}},
+   "callback": "GET /?state=gallery-dl_reddit_aaaaaaaa&code=abc HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://www.reddit.com/api/v1/access_token", "method": "POST", "json": {"access_token": "at", "refresh_token": "rt"}}
+  ]},
+  {"url": "oauth:mastodon:https://mastodon.social/", "show_cache": true, "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "GET /?state=gallery-dl_mastodon_aaaaaaaa&code=abc HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://mastodon.social/oauth/token", "method": "POST", "json": {"access_token": "at"}}
+  ]},
+  {"url": "oauth:mastodon:example.org", "show_cache": true, "options": {"oauth": {"browser": false, "port": 16414}},
+   "callback": "GET /?state=gallery-dl_mastodon_aaaaaaaa&code=abc HTTP/1.1\r\n\r\n", "responses": [
+    {"url": "https://example.org/api/v1/apps", "method": "POST", "json": {"id": "1", "client_id": "cid", "client_secret": "csecret"}},
+    {"url": "https://example.org/oauth/token", "method": "POST", "json": {"access_token": "at"}}
+  ]},
+  {"url": "oauth:mastodon:example.org", "options": {"oauth": {"browser": false}}, "responses": [
+    {"url": "https://example.org/api/v1/apps", "method": "POST", "json": {"client_id": "cid", "it's": null}}
+  ]},
+  {"url": "oauth:pixiv", "show_cache": true, "options": {"oauth": {"browser": false, "input": true}},
+   "input": "pixiv://account/login?code=the-code&via=login", "responses": [
+    {"url": "https://oauth.secure.pixiv.net/auth/token", "method": "POST", "json": {"refresh_token": "rt"}}
+  ]},
+  {"url": "oauth:pixiv", "show_cache": true, "options": {"oauth": {"browser": false, "input": true}, "pixiv": {"username": "me", "client-id": "cid", "client-secret": "sec"}},
+   "input": " the-code ", "responses": [
+    {"url": "https://oauth.secure.pixiv.net/auth/token", "method": "POST", "json": {"refresh_token": "rt"}}
+  ]},
+  {"url": "oauth:pixiv", "show_cache": true, "options": {"oauth": {"browser": false, "input": true, "cache": false}},
+   "input": "code", "responses": [
+    {"url": "https://oauth.secure.pixiv.net/auth/token", "method": "POST", "json": {"refresh_token": "rt"}}
+  ]},
+  {"url": "oauth:pixiv", "options": {"oauth": {"browser": false, "input": true}},
+   "input": "code", "responses": [
+    {"url": "https://oauth.secure.pixiv.net/auth/token", "method": "POST", "json": {"error": "invalid_grant", "has_error": true}}
+  ]},
+  {"url": "oauth:pixiv", "options": {"oauth": {"browser": false, "input": true}},
+   "input": "code", "responses": [
+    {"url": "https://oauth.secure.pixiv.net/auth/token", "method": "POST", "json": {"error": "other"}}
+  ]},
+  {"url": "oauth:pixiv", "options": {"oauth": {"browser": false, "input": false}}}
+ ]
+}

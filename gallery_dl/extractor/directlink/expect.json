@@ -1,0 +1,133 @@
+[{
+ "archive": "{domain}/{path}/{filename}.{extension}",
+ "basecategory": "",
+ "category": "directlink",
+ "class": "DirectlinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{domain}/{path}/{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": {"$bytes": "68747470733a2f2f656e2e77696b6970656469612e6f72672f7374617469632f696d616765732f70726f6a6563742d6c6f676f732f656e77696b692e706e67"}}, "domain": "en.wikipedia.org", "extension": "png", "filename": "enwiki", "fragment": null, "path": "static/images/project-logos", "query": null}],
+  ["url", "https://en.wikipedia.org/static/images/project-logos/enwiki.png", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "wikipedia.org"
+},
+{
+ "archive": "{domain}/{path}/{filename}.{extension}",
+ "basecategory": "",
+ "category": "directlink",
+ "class": "DirectlinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{domain}/{path}/{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": {"$bytes": "68747470733a2f2f6578616d706c652e6f72672f66696c652e7765626d"}}, "domain": "example.org", "extension": "webm", "filename": "file", "fragment": null, "path": "", "query": null}],
+  ["url", "https://example.org/file.webm", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{domain}/{path}/{filename}.{extension}",
+ "basecategory": "",
+ "category": "directlink",
+ "class": "DirectlinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{domain}/{path}/{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": {"$bytes": "68747470733a2f2f6578616d706c652e6f72672f706174682f746f2f66696c652e7765626d3f7175653d313f2672793d322f23667261676d656e74"}}, "domain": "example.org", "extension": "webm", "filename": "file", "fragment": "fragment", "path": "path/to", "query": "que=1?&ry=2/"}],
+  ["url", "https://example.org/path/to/file.webm?que=1?&ry=2/#fragment", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{domain}/{path}/{filename}.{extension}",
+ "basecategory": "",
+ "category": "directlink",
+ "class": "DirectlinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{domain}/{path}/{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": {"$bytes": "68747470733a2f2f6578616d706c652e6f72672f2532372533432532332f2532332533452532372e6a70673f6b65793d253343253236253345"}}, "domain": "example.org", "extension": "jpg", "filename": "#>'", "fragment": null, "path": "'<#", "query": "key=<&>"}],
+  ["url", "https://example.org/%27%3C%23/%23%3E%27.jpg?key=%3C%26%3E", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{domain}/{path}/{filename}.{extension}",
+ "basecategory": "",
+ "category": "directlink",
+ "class": "DirectlinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{domain}/{path}/{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": {"$bytes": "68747470733a2f2f6578616d706c652e6f72672f612f322e4a50473f23"}}, "domain": "example.org", "extension": "jpg", "filename": "2", "fragment": "", "path": "a", "query": ""}],
+  ["url", "https://example.org/a/2.JPG?#", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{domain}/{path}/{filename}.{extension}",
+ "basecategory": "",
+ "category": "directlink",
+ "class": "DirectlinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{domain}/{path}/{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": {"$bytes": "68747470733a2f2f72e46b736df67267e5732e6a6f73656673736f6e2e6f72672f72e46b732f2e7461722e7a6970"}}, "domain": "räksmörgås.josefsson.org", "extension": "zip", "filename": "Ω.tar", "fragment": null, "path": "räks", "query": null}],
+  ["url", "https://räksmörgås.josefsson.org/räks/Ω.tar.zip", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "josefsson.org"
+},
+{
+ "archive": "{domain}/{path}/{filename}.{extension}",
+ "basecategory": "",
+ "category": "directlink",
+ "class": "DirectlinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{domain}/{path}/{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": {"$bytes": "48545450533a2f2f6c6f63616c686f73742f612546462f2e6d7034"}}, "domain": "localhost", "extension": "mp4", "filename": "", "fragment": null, "path": "a�", "query": null}],
+  ["url", "HTTPS://localhost/a%FF/.mp4", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "localhost"
+}]

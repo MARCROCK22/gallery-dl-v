@@ -200,6 +200,10 @@ a response or an option can reach: a line that is not reached is a line whose po
   after the initialization: `{"files": 100}`, and `"import_blacklist": true` calls that method.
   `limit` ends a case after so many messages. `class` names the extractor class where the URL alone
   does not choose it.
+- An extractor that asks the user or waits for a browser gets `input`, the text of its standard input,
+  and `callback`, what is sent to the local server that it listens on; `expect.json` then has the
+  answer. `show_cache` adds what is in the cache at the end of the case. What an extractor writes to
+  its standard output is always compared.
 - The responses are made up, short, and have only what the extractor looks at. No copies of real pages,
   no real people.
 

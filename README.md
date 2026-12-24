@@ -1,15 +1,13 @@
 # gallery-dl-v
 
-A port of [gallery-dl](https://github.com/mikf/gallery-dl) to the [V programming language](https://vlang.io):
+A port of [gallery-dl](https://codeberg.org/mikf/gallery-dl) to the [V programming language](https://vlang.io):
 the same command line, the same configuration file, the same extractors and the same output, as a single
 native program that needs no Python.
 
-It is a port of [gallery-dl's repository on GitHub](https://github.com/mikf/gallery-dl/tree/856b72931b3a51fda276e557fd6ad1d266db9940),
-with all of the extractors there. **That is the code of April 2026**, although its version is 1.32.23:
-gallery-dl is developed [on Codeberg](https://codeberg.org/mikf/gallery-dl) since then, and the changes of its
-releases from 1.32.0 on are not ported yet. The [issues with the label
-`upstream`](https://github.com/MARCROCK22/gallery-dl-v/issues?q=label%3Aupstream) list them. What else is different is in
-[docs/differences.md](docs/differences.md).
+It follows release [1.32.23](https://codeberg.org/mikf/gallery-dl/releases/tag/v1.32.23), with all of its
+extractors but eight: `exhentai`, `hdoujin`, `hentaifoundry`, `hentaihand`, `hentainexus`, `hitomi`, `nhentai` and
+`schalenetwork`, which gallery-dl [had to take off GitHub](https://github.com/mikf/gallery-dl/discussions/9304). What
+else is different is in [docs/differences.md](docs/differences.md).
 
 ## Installation
 
@@ -71,7 +69,7 @@ gallery-dl looks for its configuration in `/etc/gallery-dl.conf`, `~/.config/gal
 
 Logging in with a username and password, with cookies (`--cookies`, `--cookies-from-browser`), and with OAuth
 (`gallery-dl oauth:SITE`) works as described in
-[gallery-dl's README](https://github.com/mikf/gallery-dl#authentication).
+[gallery-dl's README](https://codeberg.org/mikf/gallery-dl#authentication).
 
 ## Development
 

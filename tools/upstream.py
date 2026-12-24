@@ -109,7 +109,10 @@ def archive(name, directory):
     if name == RELEASE and hashlib.sha256(data).hexdigest() != SHA256:
         sys.exit(f"The archive of {name} is not the one that this port was made from")
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:
-        tar.extractall(directory, filter="data")
+        if name == RELEASE and not hasattr(tarfile, "data_filter"):
+            tar.extractall(directory)  # Python 3.10.11 on Windows and macOS. The hash is right, so no filter is needed
+        else:
+            tar.extractall(directory, filter="data")
     root, = os.listdir(directory)
     return os.path.join(directory, root)
 

@@ -463,6 +463,8 @@ case("follow-symlinks", "-o", "follow-symlinks=true", "-x", "urls.txt",
      files={"list.txt": INPUT}, links={"urls.txt": "list.txt"})
 case("follow-symlinks-missing", "-o", "follow-symlinks=true", "-o", "cookies={\"a\": \"b\"}", "-o",
      "cookies-update=link.txt", ALL, links={"link.txt": "new.txt"})
+case("follow-symlinks-chain", "-o", "follow-symlinks=true", "-o", "cookies={\"a\": \"b\"}", "-o",
+     "cookies-update=link.txt", ALL, links={"link.txt": "two.txt", "two.txt": "new.txt"})
 
 # --------------------------------------------------------------------
 # the server

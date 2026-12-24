@@ -1,0 +1,84 @@
+{
+ "files": ["booru.py"],
+ "cases": [
+  {"url": "https://yande.re/post?page=2&tags=some+one%20%C3%A4", "options": {"tags": true, "notes": true},
+   "responses": [
+    {"url": "https://yande.re/post.json?tags=some+one+%C3%A4&page=1&limit=100", "json": [{"id": 12, "created_at": 1300000012, "md5": "0000000000000000000000000000000c", "tags": "one two", "file_url": "https://files.example.org/image/0000000000000000000000000000000c/some%2012.jpg"}, {"id": 11, "created_at": "1300000000", "md5": "0000000000000000000000000000000b", "tags": "one two", "file_url": "/image/11.png"}, {"id": 10, "created_at": 1300000010, "md5": "0000000000000000000000000000000a", "tags": "one two"}]},
+    {"url": "https://yande.re/post/show/12", "text": "<html><div id=\"note-container\">\n<div class=\"note-box\" style=\"width: 283px; height: 529px; top: 626px; left: 90px;\" id=\"note-box-7096\"></div><div class=\"note-body\" id=\"note-body-7096\" title=\"x\">Some &amp;<br/> text</div>\n<div class=\"note-box\" style=\"width: 3px; height: 5px; top: 6px; left: 9px;\" id=\"note-box-7\"></div><div class=\"note-body\" id=\"note-body-7\" title=\"x\"></div>\n<img src=\"x\"></div>\n<ul id=\"tag-sidebar\"><li class=\"tag-type-artist\"><a href=\"/x\">?</a> <a href=\"/post?tags=some_one\">some one</a></li>\n<li class='tag-type-general'><a href=\"/post?page=1&amp;tags=two%28x%29\">x</a></li>\n<li class=\"tag-type-general\"><a href=\"/post?tags=three+-x\">x</a></li></ul></html>"},
+    {"url": "https://yande.re/post/show/11", "text": "<html></html>"}
+   ]},
+  {"url": "https://konachan.net/post?tags=two+pages",
+   "responses": [
+    {"url": "https://konachan.com/post.json?tags=two+pages&page=1&limit=100", "json": [{"id": 200, "created_at": 0, "file_url": "/0.jpg"}, {"id": 199, "created_at": 0, "file_url": "/1.jpg"}, {"id": 198, "created_at": 0, "file_url": "/2.jpg"}, {"id": 197, "created_at": 0, "file_url": "/3.jpg"}, {"id": 196, "created_at": 0, "file_url": "/4.jpg"}, {"id": 195, "created_at": 0, "file_url": "/5.jpg"}, {"id": 194, "created_at": 0, "file_url": "/6.jpg"}, {"id": 193, "created_at": 0, "file_url": "/7.jpg"}, {"id": 192, "created_at": 0, "file_url": "/8.jpg"}, {"id": 191, "created_at": 0, "file_url": "/9.jpg"}, {"id": 190, "created_at": 0, "file_url": "/10.jpg"}, {"id": 189, "created_at": 0, "file_url": "/11.jpg"}, {"id": 188, "created_at": 0, "file_url": "/12.jpg"}, {"id": 187, "created_at": 0, "file_url": "/13.jpg"}, {"id": 186, "created_at": 0, "file_url": "/14.jpg"}, {"id": 185, "created_at": 0, "file_url": "/15.jpg"}, {"id": 184, "created_at": 0, "file_url": "/16.jpg"}, {"id": 183, "created_at": 0, "file_url": "/17.jpg"}, {"id": 182, "created_at": 0, "file_url": "/18.jpg"}, {"id": 181, "created_at": 0, "file_url": "/19.jpg"}, {"id": 180, "created_at": 0, "file_url": "/20.jpg"}, {"id": 179, "created_at": 0, "file_url": "/21.jpg"}, {"id": 178, "created_at": 0, "file_url": "/22.jpg"}, {"id": 177, "created_at": 0, "file_url": "/23.jpg"}, {"id": 176, "created_at": 0, "file_url": "/24.jpg"}, {"id": 175, "created_at": 0, "file_url": "/25.jpg"}, {"id": 174, "created_at": 0, "file_url": "/26.jpg"}, {"id": 173, "created_at": 0, "file_url": "/27.jpg"}, {"id": 172, "created_at": 0, "file_url": "/28.jpg"}, {"id": 171, "created_at": 0, "file_url": "/29.jpg"}, {"id": 170, "created_at": 0, "file_url": "/30.jpg"}, {"id": 169, "created_at": 0, "file_url": "/31.jpg"}, {"id": 168, "created_at": 0, "file_url": "/32.jpg"}, {"id": 167, "created_at": 0, "file_url": "/33.jpg"}, {"id": 166, "created_at": 0, "file_url": "/34.jpg"}, {"id": 165, "created_at": 0, "file_url": "/35.jpg"}, {"id": 164, "created_at": 0, "file_url": "/36.jpg"}, {"id": 163, "created_at": 0, "file_url": "/37.jpg"}, {"id": 162, "created_at": 0, "file_url": "/38.jpg"}, {"id": 161, "created_at": 0, "file_url": "/39.jpg"}, {"id": 160, "created_at": 0, "file_url": "/40.jpg"}, {"id": 159, "created_at": 0, "file_url": "/41.jpg"}, {"id": 158, "created_at": 0, "file_url": "/42.jpg"}, {"id": 157, "created_at": 0, "file_url": "/43.jpg"}, {"id": 156, "created_at": 0, "file_url": "/44.jpg"}, {"id": 155, "created_at": 0, "file_url": "/45.jpg"}, {"id": 154, "created_at": 0, "file_url": "/46.jpg"}, {"id": 153, "created_at": 0, "file_url": "/47.jpg"}, {"id": 152, "created_at": 0, "file_url": "/48.jpg"}, {"id": 151, "created_at": 0, "file_url": "/49.jpg"}, {"id": 150, "created_at": 0, "file_url": "/50.jpg"}, {"id": 149, "created_at": 0, "file_url": "/51.jpg"}, {"id": 148, "created_at": 0, "file_url": "/52.jpg"}, {"id": 147, "created_at": 0, "file_url": "/53.jpg"}, {"id": 146, "created_at": 0, "file_url": "/54.jpg"}, {"id": 145, "created_at": 0, "file_url": "/55.jpg"}, {"id": 144, "created_at": 0, "file_url": "/56.jpg"}, {"id": 143, "created_at": 0, "file_url": "/57.jpg"}, {"id": 142, "created_at": 0, "file_url": "/58.jpg"}, {"id": 141, "created_at": 0, "file_url": "/59.jpg"}, {"id": 140, "created_at": 0, "file_url": "/60.jpg"}, {"id": 139, "created_at": 0, "file_url": "/61.jpg"}, {"id": 138, "created_at": 0, "file_url": "/62.jpg"}, {"id": 137, "created_at": 0, "file_url": "/63.jpg"}, {"id": 136, "created_at": 0, "file_url": "/64.jpg"}, {"id": 135, "created_at": 0, "file_url": "/65.jpg"}, {"id": 134, "created_at": 0, "file_url": "/66.jpg"}, {"id": 133, "created_at": 0, "file_url": "/67.jpg"}, {"id": 132, "created_at": 0, "file_url": "/68.jpg"}, {"id": 131, "created_at": 0, "file_url": "/69.jpg"}, {"id": 130, "created_at": 0, "file_url": "/70.jpg"}, {"id": 129, "created_at": 0, "file_url": "/71.jpg"}, {"id": 128, "created_at": 0, "file_url": "/72.jpg"}, {"id": 127, "created_at": 0, "file_url": "/73.jpg"}, {"id": 126, "created_at": 0, "file_url": "/74.jpg"}, {"id": 125, "created_at": 0, "file_url": "/75.jpg"}, {"id": 124, "created_at": 0, "file_url": "/76.jpg"}, {"id": 123, "created_at": 0, "file_url": "/77.jpg"}, {"id": 122, "created_at": 0, "file_url": "/78.jpg"}, {"id": 121, "created_at": 0, "file_url": "/79.jpg"}, {"id": 120, "created_at": 0, "file_url": "/80.jpg"}, {"id": 119, "created_at": 0, "file_url": "/81.jpg"}, {"id": 118, "created_at": 0, "file_url": "/82.jpg"}, {"id": 117, "created_at": 0, "file_url": "/83.jpg"}, {"id": 116, "created_at": 0, "file_url": "/84.jpg"}, {"id": 115, "created_at": 0, "file_url": "/85.jpg"}, {"id": 114, "created_at": 0, "file_url": "/86.jpg"}, {"id": 113, "created_at": 0, "file_url": "/87.jpg"}, {"id": 112, "created_at": 0, "file_url": "/88.jpg"}, {"id": 111, "created_at": 0, "file_url": "/89.jpg"}, {"id": 110, "created_at": 0, "file_url": "/90.jpg"}, {"id": 109, "created_at": 0, "file_url": "/91.jpg"}, {"id": 108, "created_at": 0, "file_url": "/92.jpg"}, {"id": 107, "created_at": 0, "file_url": "/93.jpg"}, {"id": 106, "created_at": 0, "file_url": "/94.jpg"}, {"id": 105, "created_at": 0, "file_url": "/95.jpg"}, {"id": 104, "created_at": 0, "file_url": "/96.jpg"}, {"id": 103, "created_at": 0, "file_url": "/97.jpg"}, {"id": 102, "created_at": 0, "file_url": "/98.jpg"}, {"id": 101, "created_at": 0, "file_url": "/99.jpg"}]},
+    {"url": "https://konachan.com/post.json?tags=two+pages&page=2&limit=100", "json": [{"id": 1, "created_at": 1300000001, "md5": "00000000000000000000000000000001", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000001/some%201.jpg"}]}
+   ]},
+  {"url": "https://www.sakugabooru.com/post?tags=", "skip": {"files": 250},
+   "responses": [
+    {"url": "https://www.sakugabooru.com/post.json?tags=&page=3&limit=100", "json": [{"id": 1, "created_at": null, "md5": "00000000000000000000000000000001", "tags": "one two", "file_url": "https://www.sakugabooru.com/data/ab.mp4", "extension": "mp4"}]}
+   ]},
+  {"url": "moebooru:https://booru.example.org/post?tags=x", "options": {"url": ["jpeg_url", "file_url"]},
+   "responses": [
+    {"url": "https://booru.example.org/post.json?tags=x&page=1&limit=100", "json": [{"id": 2, "created_at": 1300000002, "md5": "00000000000000000000000000000002", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000002/some%202.jpg", "jpeg_url": "/jpeg/2.jpg"}, {"id": 1, "created_at": 1300000001, "md5": "00000000000000000000000000000001", "tags": "one two", "file_url": ""}]}
+   ]},
+  {"url": "https://yande.re/pool/show/318",
+   "responses": [
+    {"url": "https://yande.re/post.json?tags=pool%3A318&page=1&limit=100", "json": [{"id": 5, "created_at": 1300000005, "md5": "00000000000000000000000000000005", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000005/some%205.jpg"}]}
+   ]},
+  {"url": "https://yande.re/pool/show/318", "options": {"moebooru": {"pool": {"metadata": false}}, "yandere": {"pool": {"metadata": true}}},
+   "responses": [
+    {"url": "https://yande.re/pool/show/318.json", "json": {"id": 318, "name": "Some_pool_name", "post_count": 1, "posts": [{"id": 5}]}},
+    {"url": "https://yande.re/post.json?tags=pool%3A318&page=1&limit=100", "json": [{"id": 5, "created_at": 1300000005, "md5": "00000000000000000000000000000005", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000005/some%205.jpg"}]}
+   ]},
+  {"url": "https://yande.re/pool/show/319", "options": {"metadata": true},
+   "responses": [
+    {"url": "https://yande.re/pool/show/319.json", "json": {"id": 319}}
+   ]},
+  {"url": "https://lolibooru.moe/post/show/281305", "options": {"url": "sample_url"},
+   "responses": [
+    {"url": "https://lolibooru.moe/post.json?tags=id%3A281305", "json": [{"id": 281305, "created_at": 1300281305, "md5": "00000000000000000000000000044ad9", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000044ad9/some%20281305.jpg", "sample_url": "/sample/1.jpg"}]}
+   ]},
+  {"url": "https://yande.re/post/show/1",
+   "responses": [
+    {"url": "https://yande.re/post.json?tags=id%3A1", "json": [{"id": 1, "md5": "00000000000000000000000000000001", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000001/some%201.jpg"}]}
+   ]},
+  {"url": "https://yande.re/post/show/2",
+   "responses": [
+    {"url": "https://yande.re/post.json?tags=id%3A2", "json": {"success": false, "reason": "access denied"}, "status": 403, "reason": "Forbidden"}
+   ]},
+  {"url": "https://yande.re/post/show/3",
+   "responses": [
+    {"url": "https://yande.re/post.json?tags=id%3A3", "json": {"success": false}}
+   ]},
+  {"url": "https://yande.re/post/show/4", "options": {"notes": true},
+   "responses": [
+    {"url": "https://yande.re/post.json?tags=id%3A4", "json": [{"id": 4, "created_at": 1300000004, "md5": "00000000000000000000000000000004", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000004/some%204.jpg"}]},
+    {"url": "https://yande.re/post/show/4", "text": "id=\"note-container\"><div class=\"note-box\" style=\"top: 1px\"></div><img >"}
+   ]},
+  {"url": "https://yande.re/post/popular_recent",
+   "responses": [
+    {"url": "https://yande.re/post/popular_recent.json", "json": [{"id": 1, "created_at": 1300000001, "md5": "00000000000000000000000000000001", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000001/some%201.jpg"}]}
+   ]},
+  {"url": "https://yande.re/post/popular_recent?period=1w",
+   "responses": [
+    {"url": "https://yande.re/post/popular_recent.json?period=1w", "json": []}
+   ]},
+  {"url": "https://yande.re/post/popular_by_day?day=1&month=9&year=2014",
+   "responses": [
+    {"url": "https://yande.re/post/popular_by_day.json?day=1&month=9&year=2014", "json": [{"id": 1, "created_at": 1300000001, "md5": "00000000000000000000000000000001", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000001/some%201.jpg"}]}
+   ]},
+  {"url": "https://yande.re/post/popular_by_week?day=3&month=9&year=2014",
+   "responses": [
+    {"url": "https://yande.re/post/popular_by_week.json?day=3&month=9&year=2014", "json": [{"id": 1, "created_at": 1300000001, "md5": "00000000000000000000000000000001", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000001/some%201.jpg"}]}
+   ]},
+  {"url": "https://yande.re/post/popular_by_week",
+   "responses": [
+    {"url": "https://yande.re/post/popular_by_week.json", "json": [{"id": 1, "created_at": 1300000001, "md5": "00000000000000000000000000000001", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000001/some%201.jpg"}]}
+   ]},
+  {"url": "https://yande.re/post/popular_by_week?year=2014&month=13"},
+  {"url": "https://yande.re/post/popular_by_week?year=20140"},
+  {"url": "https://yande.re/post/popular_by_month?year=814",
+   "responses": [
+    {"url": "https://yande.re/post/popular_by_month.json?year=814", "json": [{"id": 1, "created_at": 1300000001, "md5": "00000000000000000000000000000001", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000001/some%201.jpg"}]}
+   ]}
+ ]
+}

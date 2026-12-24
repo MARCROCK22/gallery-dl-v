@@ -101,8 +101,16 @@ fn replace_file(path_tmp string, path string, content string) ! {
 	os.rename(path_tmp, path)!
 }
 
-// cookies_update updates the session's cookiejar with name-value pairs from a dict.
+// cookies_update updates the session's cookiejar with name-value pairs from a dict, or with the cookies
+// of a cookie_jar().
 pub fn (mut x Extractor) cookies_update(pairs Value, domain ...string) {
+	if pairs.is_str() {
+		x.set_cookies(util.cookiestxt_load(pairs.s) or {
+			x.log.warning('cookies: ${err.msg()}')
+			return
+		})
+		return
+	}
 	x.cookies_update_dict(pairs, domain[0] or { x.cookies_domain })
 }
 
@@ -166,4 +174,10 @@ pub fn cookie_dict(jar &http.CookieJar) Value {
 		d.set(cookie.name, cookie.value)
 	}
 	return d
+}
+
+// cookie_jar makes a Value of a jar, to cache its cookies with their domains, paths and expiry:
+// upstream's `return self.cookies`. It is the text of a cookies.txt file.
+pub fn cookie_jar(jar &http.CookieJar) Value {
+	return v(util.cookiestxt_store(jar.all()))
 }

@@ -7,7 +7,9 @@
 // Extractors for https://www.idolcomplex.com/
 module idolcomplex
 
-import gallery_dl.extractor { Class }
+import gallery_dl.extractor { Class, Site }
+import gallery_dl.extractor.booru
+import gallery_dl.extractor.sankaku
 
 const base_pattern = r'(?:https?://)?(?:www\.)?idol(?:\.sankaku)?complex\.com(?:/[a-z]{2}(?:[-_][A-Z]{2})?)?'
 
@@ -29,7 +31,9 @@ pub const classes = [
 		archive_fmt:   't_{search_tags}_{id}'
 		pattern:       base_pattern + r'(?:/posts)?/?\?([^#]*)'
 		example:       'https://www.idolcomplex.com/en/posts?tags=TAGS'
-		new:           extractor.unported
+		new:           fn () Site {
+			return &IdolcomplexTag{}
+		}
 	},
 	Class{
 		...site
@@ -39,7 +43,9 @@ pub const classes = [
 		archive_fmt:   'p_{pool}_{id}'
 		pattern:       base_pattern + r'/pools?/(?:show/)?(\w+)'
 		example:       'https://www.idolcomplex.com/en/pools/0123456789abcdef'
-		new:           extractor.unported
+		new:           fn () Site {
+			return &IdolcomplexPool{}
+		}
 	},
 	Class{
 		...site
@@ -48,6 +54,54 @@ pub const classes = [
 		archive_fmt: '{id}'
 		pattern:     base_pattern + r'/posts?(?:/show)?/(\w+)'
 		example:     'https://www.idolcomplex.com/en/posts/0123456789abcdef'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &IdolcomplexPost{}
+		}
 	},
 ]
+
+// init_ is what the _init() of all classes does.
+fn init_(mut x sankaku.SankakuExtractor) ! {
+	x.api = sankaku.new_api(mut x.BooruExtractor)!
+	x.api.root = 'https://i.sankakuapi.com'
+	x.api.headers.set('Origin', x.root)
+}
+
+// IdolcomplexTag extracts idolcomplex tag searches.
+struct IdolcomplexTag {
+	sankaku.SankakuTag
+}
+
+fn (mut x IdolcomplexTag) init() ! {
+	init_(mut x.SankakuExtractor)!
+}
+
+fn (mut x IdolcomplexTag) items() ! {
+	booru.items(mut x)!
+}
+
+// IdolcomplexPool extracts idolcomplex pools.
+struct IdolcomplexPool {
+	sankaku.SankakuPool
+}
+
+fn (mut x IdolcomplexPool) init() ! {
+	init_(mut x.SankakuExtractor)!
+}
+
+fn (mut x IdolcomplexPool) items() ! {
+	booru.items(mut x)!
+}
+
+// IdolcomplexPost extracts individual idolcomplex posts.
+struct IdolcomplexPost {
+	sankaku.SankakuPost
+}
+
+fn (mut x IdolcomplexPost) init() ! {
+	init_(mut x.SankakuExtractor)!
+}
+
+fn (mut x IdolcomplexPost) items() ! {
+	booru.items(mut x)!
+}

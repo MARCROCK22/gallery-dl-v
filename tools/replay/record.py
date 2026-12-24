@@ -190,6 +190,11 @@ def run(case, shared):
     from gallery_dl.extractor import common
     import requests
 
+    # with a thread, the order of messages and requests would depend on chance
+    common.AsynchronousMixin.__iter__ = common.Extractor.__iter__
+    # a job gives its extractor a LoggerAdapter, which has this method
+    logging.Logger.traceback = lambda self, exc: self.debug("", exc_info=exc)
+
     config.clear()
     config.set((), "cache", None)
     config._config.clear()
@@ -211,6 +216,8 @@ def run(case, shared):
     root.handlers[:] = [handler]
     root.setLevel(logging.DEBUG)
     logging.getLogger("urllib3").setLevel(logging.ERROR)
+    # a job gives its extractor a LoggerAdapter, which has this method
+    logging.Logger.traceback = lambda self, exc: self.debug("", exc_info=exc)
 
     expect = {}
     messages = []
@@ -245,6 +252,8 @@ def run(case, shared):
                 from gallery_dl import dt
                 num = dt.convert(num)
             expect.setdefault("skipped", {})[what] = plain(func(num))
+        if case.get("import_blacklist"):
+            expect["blacklist"] = plain(extr.import_blacklist())
         for msg, url, data in extr:
             order.append(len(adapter.requests))
             if msg == common.Message.Directory:

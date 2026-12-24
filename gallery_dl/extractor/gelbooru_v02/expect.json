@@ -1,0 +1,431 @@
+[{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "safebooru",
+ "class": "GelbooruV02TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {"search_count": 6, "search_tags": "some tag x", "total": 6},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "file_url": "https://img.example.org//images/4615/105ab.jpeg", "filename": "105ab", "height": "600", "id": "105", "md5": "105ab", "notes": [{"body": "some text & more", "height": 65, "id": 91, "width": 116, "x": 22, "y": 333}, {"body": "some text & more", "height": 65, "id": 92, "width": 116, "x": 22, "y": 333}], "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_105ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "tags_artist": "some_éone", "tags_general": "two_&_two", "width": "800"}],
+  ["url", "https://img.example.org//images/4615/105ab.jpeg", "="],
+  ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "png", "file_url": "//img.example.org/104.PNG", "filename": "104", "height": "600", "id": "104", "md5": "104ab", "notes": [], "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_104ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "tags_artist": "some_éone", "tags_general": "two_&_two", "width": "800"}],
+  ["url", "https://safebooru.org//img.example.org/104.PNG", "="],
+  ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "file_url": "https://img.example.org//images/4615/103ab.jpeg", "filename": "103ab", "height": "600", "id": "103", "md5": "103ab", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_103ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://img.example.org//images/4615/103ab.jpeg", "="],
+  ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "file_url": "https://img.example.org//images/4615/102ab.jpeg", "filename": "102ab", "height": "600", "id": "102", "md5": "102ab", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_102ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://img.example.org//images/4615/102ab.jpeg", "="],
+  ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "file_url": "https://img.example.org//images/4615/101ab.jpeg", "filename": "101ab", "height": "600", "id": "101", "md5": "101ab", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_101ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://img.example.org//images/4615/101ab.jpeg", "="],
+  ["directory", {"created_at": "yesterday", "date": {"$date": null}, "extension": "jpeg", "file_url": "https://img.example.org//images/4615/100ab.jpeg", "filename": "100ab", "height": "600", "id": "100", "md5": "100ab", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_100ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://img.example.org//images/4615/100ab.jpeg", "="]
+ ],
+ "order": [2, 2, 3, 3, 6, 6, 10, 10, 11, 11, 12, 12],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://safebooru.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://safebooru.org/index.php?page=dapi&s=post&q=index&tags=some+tag+x&pid=0&limit=100&api_key=k&user_id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=post&s=view&id=105"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=post&s=view&id=104"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=dapi&s=post&q=index&tags=some+tag+x&pid=1&limit=100&api_key=k&user_id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=dapi&s=post&q=index&tags=some+tag+x+id%3A%3C104&pid=0&limit=100&api_key=k&user_id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=post&s=view&id=103"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=dapi&s=post&q=index&tags=some+tag+x+id%3A%3C104&pid=1&limit=100&api_key=k&user_id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=dapi&s=post&q=index&tags=some+tag+x+id%3A%3C103&pid=0&limit=100&api_key=k&user_id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=dapi&s=post&q=index&tags=some+tag+x+id%3A%3C103&pid=0&limit=100&api_key=k&user_id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=post&s=view&id=102"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=post&s=view&id=101"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=post&s=view&id=100"}
+ ],
+ "root": "https://safebooru.org",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "safebooru",
+ "class": "GelbooruV02TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["ParseError", "no element found: line 1, column 31"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {"search_tags": "all"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://safebooru.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://safebooru.org/index.php?page=dapi&s=post&q=index&tags=&pid=0&limit=100"}
+ ],
+ "root": "https://safebooru.org",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "gelbooru_v02",
+ "blacklist": ["one", "two_&_two", "three"],
+ "category": "safebooru",
+ "class": "GelbooruV02TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {"search_tags": ""},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "file_url": "https://img.example.org//images/4615/1ab.jpeg", "filename": "1ab", "height": "600", "id": "1", "md5": "1ab", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_1ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://img.example.org//images/4615/1ab.jpeg", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://safebooru.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://safebooru.org/index.php?page=account&s=options"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=dapi&s=post&q=index&tags=&pid=2&limit=100"}
+ ],
+ "root": "https://safebooru.org",
+ "skipped": {"files": 200},
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "gelbooru_v02",
+ "blacklist": [],
+ "category": "safebooru",
+ "class": "GelbooruV02PostExtractor",
+ "directory": ["{category}"],
+ "error": ["ParseError", "no element found: line 1, column 31"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://safebooru.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://safebooru.org/index.php?page=account&s=options"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=dapi&s=post&q=index&id=5&pid=0&limit=100"}
+ ],
+ "root": "https://safebooru.org",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "rule34",
+ "class": "GelbooruV02TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {"search_count": 3, "search_tags": "x", "total": 3},
+ "log": [
+  ["warning", "rule34", "Unable to fetch download URL for post 1 (md5: 1ab)"]
+ ],
+ "messages": [
+  ["directory", {"_fallback": ["https://api-cdn.rule34.xxx/images/1/3ab.jpeg"], "created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "file_url": "https://wimg.rule34.xxx/images/1/3ab.jpeg", "filename": "3ab", "height": "600", "id": "3", "md5": "3ab", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_3ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://wimg.rule34.xxx/images/1/3ab.jpeg", "="],
+  ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "mp4", "file_url": "https://api-cdn.rule34.xxx/images/1/2ab.mp4", "filename": "2ab", "height": "600", "id": "2", "md5": "2ab", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_2ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://api-cdn.rule34.xxx/images/1/2ab.mp4", "="]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rule34.xxx/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&tags=x&pid=0&limit=100"}
+ ],
+ "root": "https://rule34.xxx",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "rule34",
+ "class": "GelbooruV02PostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpg", "file_url": "https://img.example.org//images/4615/863ab.jpeg", "filename": "sample_863ab", "height": "600", "id": "863", "md5": "863ab", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_863ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://img.example.org//samples/4615/sample_863ab.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rule34.xxx/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=863&pid=0&limit=100"}
+ ],
+ "root": "https://rule34.xxx",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "rule34",
+ "class": "GelbooruV02PostExtractor",
+ "directory": ["{category}"],
+ "error": ["AuthRequired", "'api-key' & 'user-id' needed to access the API ('Missing authentication. Go to api.example.org')"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rule34.xxx/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=864&pid=0&limit=100"}
+ ],
+ "root": "https://rule34.xxx",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "xbooru",
+ "class": "GelbooruV02PostExtractor",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "'Search error: too many'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://xbooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://xbooru.com/index.php?page=dapi&s=post&q=index&id=7&pid=0&limit=100"}
+ ],
+ "root": "https://xbooru.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "xbooru",
+ "class": "GelbooruV02PostExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'lower'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://xbooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://xbooru.com/index.php?page=dapi&s=post&q=index&id=8&pid=0&limit=100"}
+ ],
+ "root": "https://xbooru.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "xbooru",
+ "class": "GelbooruV02PostExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'created_at'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {"total": 1},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://xbooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://xbooru.com/index.php?page=dapi&s=post&q=index&id=9&pid=0&limit=100"}
+ ],
+ "root": "https://xbooru.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "xbooru",
+ "class": "GelbooruV02PostExtractor",
+ "directory": ["{category}"],
+ "error": ["ValueError", "invalid literal for int() with base 10: ''"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {"total": 1},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://xbooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://xbooru.com/index.php?page=dapi&s=post&q=index&id=10&pid=0&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://xbooru.com/index.php?page=post&s=view&id=10"}
+ ],
+ "root": "https://xbooru.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "p_{pool}_{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "rule34",
+ "class": "GelbooruV02PoolExtractor",
+ "directory": ["{category}", "pool", "{pool}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_fallback": ["https://img.example.org//images/4615/1000ab.jpeg"], "created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "file_url": "https://wimg.example.org//images/4615/1000ab.jpeg", "filename": "1000ab", "height": "600", "id": "1000", "md5": "1000ab", "pool": 179, "pool_name": "One & Two", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_1000ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://wimg.example.org//images/4615/1000ab.jpeg", "="],
+  ["directory", {"_fallback": ["https://img.example.org//images/4615/2000ab.jpeg"], "created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "file_url": "https://wimg.example.org//images/4615/2000ab.jpeg", "filename": "2000ab", "height": "600", "id": "2000", "md5": "2000ab", "pool": 179, "pool_name": "One & Two", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_2000ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://wimg.example.org//images/4615/2000ab.jpeg", "="]
+ ],
+ "order": [3, 3, 49, 49],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rule34.xxx/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rule34.xxx/index.php?page=pool&s=show&id=179"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://rule34.xxx/index.php?page=pool&s=show&id=179&pid=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1000"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1001"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1002"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1003"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1004"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1005"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1006"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1007"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1008"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1009"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1010"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1011"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1012"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1013"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1014"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1015"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1016"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1017"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1018"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1019"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1020"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1021"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1022"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1023"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1024"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1025"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1026"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1027"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1028"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1029"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1030"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1031"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1032"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1033"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1034"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1035"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1036"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1037"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1038"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1039"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1040"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1041"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1042"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1043"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=1044"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://rule34.xxx/index.php?page=pool&s=show&id=179&pid=45"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=2000"}
+ ],
+ "root": "https://rule34.xxx",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "p_{pool}_{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "rule34",
+ "class": "GelbooruV02PoolExtractor",
+ "directory": ["{category}", "pool", "{pool}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rule34.xxx/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rule34.xxx/index.php?page=pool&s=show&id=180"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://rule34.xxx/index.php?page=pool&s=show&id=180&pid=90"}
+ ],
+ "root": "https://rule34.xxx",
+ "skipped": {"files": 2},
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "p_{pool}_{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "safebooru",
+ "class": "GelbooruV02PoolExtractor",
+ "directory": ["{category}", "pool", "{pool}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "file_url": "https://img.example.org//images/4615/2ab.jpeg", "filename": "2ab", "height": "600", "id": "2", "md5": "2ab", "pool": 11, "pool_name": "Some pool", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_2ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://img.example.org//images/4615/2ab.jpeg", "="],
+  ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "file_url": "https://img.example.org//images/4615/3ab.jpeg", "filename": "3ab", "height": "600", "id": "3", "md5": "3ab", "pool": 11, "pool_name": "Some pool", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_3ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://img.example.org//images/4615/3ab.jpeg", "="]
+ ],
+ "order": [2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://safebooru.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://safebooru.org/index.php?page=pool&s=show&id=11"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=dapi&s=post&q=index&id=2&api_key=k&user_id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.org/index.php?page=dapi&s=post&q=index&id=3&api_key=k&user_id=1"}
+ ],
+ "root": "https://safebooru.org",
+ "skipped": {"files": 1},
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "p_{pool}_{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "tbib",
+ "class": "GelbooruV02PoolExtractor",
+ "directory": ["{category}", "pool", "{pool}"],
+ "error": ["NotFoundError", "Requested pool could not be found"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tbib.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tbib.org/index.php?page=pool&s=show&id=12"}
+ ],
+ "root": "https://tbib.org",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "f_{favorite_id}_{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "hypnohub",
+ "class": "GelbooruV02FavoriteExtractor",
+ "directory": ["{category}", "favorites", "{favorite_id}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "favorite_id": 13, "file_url": "https://img.example.org//images/4615/5ab.jpeg", "filename": "5ab", "height": "600", "id": "5", "md5": "5ab", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_5ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://img.example.org//images/4615/5ab.jpeg", "="],
+  ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "favorite_id": 13, "file_url": "https://img.example.org//images/4615/6ab.jpeg", "filename": "6ab", "height": "600", "id": "6", "md5": "6ab", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_6ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://img.example.org//images/4615/6ab.jpeg", "="]
+ ],
+ "order": [2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hypnohub.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hypnohub.net/index.php?page=favorites&s=view&id=13&pid=50"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hypnohub.net/index.php?page=dapi&s=post&q=index&id=5"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hypnohub.net/index.php?page=dapi&s=post&q=index&id=6"}
+ ],
+ "root": "https://hypnohub.net",
+ "skipped": {"files": 50},
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "{id}",
+ "basecategory": "gelbooru_v02",
+ "category": "booru.example.org",
+ "class": "GelbooruV02PostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {"total": 1},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "Sat Dec 19 10:33:34 +0100 2009", "date": {"$date": "2009-12-19T09:33:34"}, "extension": "jpeg", "file_url": "https://img.example.org//images/4615/14ab.jpeg", "filename": "14ab", "height": "600", "id": "14", "md5": "14ab", "rating": "s", "sample_url": "https://img.example.org//samples/4615/sample_14ab.jpg", "score": "5", "source": "", "tags": "one two_&_two", "width": "800"}],
+  ["url", "https://img.example.org//images/4615/14ab.jpeg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://booru.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booru.example.org/index.php?page=dapi&s=post&q=index&id=14&pid=0&limit=100"}
+ ],
+ "root": "https://booru.example.org",
+ "status": 0,
+ "subcategory": "post"
+}]

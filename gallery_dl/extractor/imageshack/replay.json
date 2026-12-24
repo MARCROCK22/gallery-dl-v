@@ -1,0 +1,46 @@
+{
+ "cases": [
+  {"url": "https://imageshack.com/i/abc1",
+   "responses": [
+    {"url": "https://imageshack.com/rest_api//v2/images/abc1?ts=1768478400", "json": {"result": {"id": "i1", "title": "Image 1", "creation_date": 1700000001, "direct_link": "imagizer.example.org/v2/xq90/1/abc1.jpg", "original_filename": "IMG 1.JPG", "owner": {"username": "someone"}}}}
+   ]},
+  {"url": "www.imageshack.com/i/abc2",
+   "responses": [
+    {"url": "https://imageshack.com/rest_api//v2/images/abc2?ts=1768478400", "json": {"result": {"id": "i2", "title": "Image 2", "creation_date": null, "direct_link": "//imagizer.example.org/a.b/c%20d.PNG?x=1", "original_filename": null, "owner": {"username": "someone"}}}}
+   ]},
+  {"url": "https://imageshack.com/i/abc3",
+   "responses": [
+    {"url": "https://imageshack.com/rest_api//v2/images/abc3?ts=1768478400", "json": {"result": {"id": "i3", "title": "Image 3", "creation_date": 1700000003, "direct_link": "http://imagizer.example.org/e.GIF", "original_filename": "name", "owner": {"username": "someone"}}}}
+   ]},
+  {"url": "https://imageshack.com/i/abc4",
+   "responses": [
+    {"url": "https://imageshack.com/rest_api//v2/images/abc4?ts=1768478400", "json": {"success": false}}
+   ]},
+  {"url": "https://imageshack.com/i/abc5",
+   "responses": [
+    {"url": "https://imageshack.com/rest_api//v2/images/abc5?ts=1768478400", "json": {"result": {"id": 5}}}
+   ]},
+  {"url": "https://imageshack.com/a/GAL",
+   "responses": [
+    {"url": "https://imageshack.com/rest_api//v2/albums/GAL?limit=40&offset=0&hide_empty=true&show_private=false&ts=1768478400", "json": {"success": true, "result": {"images": [{"id": "i1", "title": "Image 1", "creation_date": 1700000001, "direct_link": "imagizer.example.org/v2/xq90/1/abc1.jpg", "original_filename": "IMG 1.JPG", "owner": {"username": "someone"}}, {"id": "i2", "title": "Image 2", "creation_date": 1700000002, "direct_link": "imagizer.example.org/v2/xq90/2/abc2.jpg", "original_filename": "IMG 2.JPG", "owner": {"username": "someone"}}], "limit": 40, "offset": 0, "total": 42, "id": "GAL", "title": "Gallery", "description": "", "owner": {"username": "someone"}, "creation_date": "1700000000"}}},
+    {"url": "https://imageshack.com/rest_api//v2/albums/GAL?limit=40&offset=40&hide_empty=true&show_private=false&ts=1768478400", "json": {"success": true, "result": {"images": [{"id": "i3", "title": "Image 3", "creation_date": 1700000003, "direct_link": "imagizer.example.org/v2/xq90/3/abc3.jpg", "original_filename": "IMG 3.JPG", "owner": {"username": "someone"}}], "limit": 40, "offset": 40, "total": 42}}},
+    {"url": "https://imageshack.com/rest_api//v2/albums/GAL?limit=40&offset=80&hide_empty=true&show_private=false&ts=1768478400", "json": {"success": true, "result": {"images": [], "limit": 40, "offset": 80, "total": 42}}}
+   ]},
+  {"url": "https://imageshack.com/a/GAL",
+   "responses": [
+    {"url": "https://imageshack.com/rest_api//v2/albums/GAL?limit=40&offset=0&hide_empty=true&show_private=false&ts=1768478400", "json": {"success": true, "result": {"images": [{"id": "i1", "title": "Image 1", "creation_date": 1700000001, "direct_link": "imagizer.example.org/v2/xq90/1/abc1.jpg", "original_filename": "IMG 1.JPG", "owner": {"username": "someone"}}], "limit": 40, "offset": 0}}}
+   ]},
+  {"url": "https://imageshack.com/a/GAL",
+   "responses": [
+    {"url": "https://imageshack.com/rest_api//v2/albums/GAL?limit=40&offset=0&hide_empty=true&show_private=false&ts=1768478400", "json": {"success": true, "result": {"images": [{"id": "i1", "title": "Image 1", "creation_date": 1700000001, "direct_link": "imagizer.example.org/v2/xq90/1/abc1.jpg", "original_filename": "IMG 1.JPG", "owner": {"username": "someone"}}], "limit": 40, "total": 5}}}
+   ]},
+  {"url": "https://imageshack.com/user/some%20one", "skip": {"files": 40, "posts": 5},
+   "responses": [
+    {"url": "https://imageshack.com/rest_api//v2/images?username=some%2520one&limit=40&offset=45&hide_empty=true&ts=1768478400", "json": {"success": true, "result": {"images": [{"id": "i1", "title": "Image 1", "creation_date": 1700000001, "direct_link": "imagizer.example.org/v2/xq90/1/abc1.jpg", "original_filename": "IMG 1.JPG", "owner": {"username": "someone"}}], "limit": 40, "offset": 45, "total": 45}}}
+   ]},
+  {"url": "https://imageshack.com/user/nobody",
+   "responses": [
+    {"url": "https://imageshack.com/rest_api//v2/images?*", "json": {"result": {"total": 0}}}
+   ]}
+ ]
+}

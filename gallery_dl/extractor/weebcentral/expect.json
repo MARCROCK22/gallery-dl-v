@@ -1,0 +1,174 @@
+[{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "weebcentral",
+ "class": "WeebcentralChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": ["One", "Two"], "chapter": 12, "chapter_id": "01JHABCDEF", "chapter_minor": ".5", "chapter_type": "Chapter", "count": 2, "description": "One &amp; two", "lang": "en", "language": "English", "manga": "Some & Manga", "manga_id": "01J7ABCDEF", "official": true, "release": "2020", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "type": "Manga"}],
+  ["url", "https://img.example.org/a/1.png", {"author": ["One", "Two"], "chapter": 12, "chapter_id": "01JHABCDEF", "chapter_minor": ".5", "chapter_type": "Chapter", "count": 2, "description": "One &amp; two", "extension": "png", "filename": "1", "height": 1200, "lang": "en", "language": "English", "manga": "Some & Manga", "manga_id": "01J7ABCDEF", "official": true, "page": 1, "release": "2020", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "type": "Manga", "width": 800}],
+  ["url", "https://img.example.org/a/2.png", {"author": ["One", "Two"], "chapter": 12, "chapter_id": "01JHABCDEF", "chapter_minor": ".5", "chapter_type": "Chapter", "count": 2, "description": "One &amp; two", "extension": "png", "filename": "2", "height": 1201, "lang": "en", "language": "English", "manga": "Some & Manga", "manga_id": "01J7ABCDEF", "official": true, "page": 2, "release": "2020", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "type": "Manga", "width": 1600}]
+ ],
+ "order": [3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weebcentral.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/chapters/01JHABCDEF"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://weebcentral.com/series/01J7ABCDEF"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "hx-current-url": "https://weebcentral.com/chapters/01JHABCDEF", "hx-request": "true", "referer": "https://weebcentral.com/chapters/01JHABCDEF", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/chapters/01JHABCDEF/images?is_prev=False&current_page=1&reading_style=long_strip"}
+ ],
+ "root": "https://weebcentral.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "weebcentral",
+ "class": "WeebcentralChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": [], "chapter": 3, "chapter_id": "01JHABCDEF", "chapter_minor": "", "chapter_type": "Chapter", "count": 2, "description": "", "lang": "en", "language": "English", "manga": "X", "manga_id": "01J7ABCDEF", "official": false, "release": "", "status": "", "tags": [], "type": ""}],
+  ["url", "https://img.example.org/a/2.png", {"author": [], "chapter": 3, "chapter_id": "01JHABCDEF", "chapter_minor": "", "chapter_type": "Chapter", "count": 2, "description": "", "extension": "png", "filename": "2", "height": 0, "lang": "en", "language": "English", "manga": "X", "manga_id": "01J7ABCDEF", "official": false, "page": 2, "release": "", "status": "", "tags": [], "type": "", "width": 0}],
+  ["url", "https://img.example.org/a/1.png", {"author": [], "chapter": 3, "chapter_id": "01JHABCDEF", "chapter_minor": "", "chapter_type": "Chapter", "count": 2, "description": "", "extension": "png", "filename": "1", "height": 0, "lang": "en", "language": "English", "manga": "X", "manga_id": "01J7ABCDEF", "official": false, "page": 1, "release": "", "status": "", "tags": [], "type": "", "width": 0}]
+ ],
+ "order": [3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weebcentral.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/chapters/01JHABCDEF"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://weebcentral.com/series/01J7ABCDEF"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "hx-current-url": "https://weebcentral.com/chapters/01JHABCDEF", "hx-request": "true", "referer": "https://weebcentral.com/chapters/01JHABCDEF", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/chapters/01JHABCDEF/images?is_prev=False&current_page=1&reading_style=long_strip"}
+ ],
+ "root": "https://weebcentral.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "weebcentral",
+ "class": "WeebcentralChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": ["One", "Two"], "chapter": 12, "chapter_id": "01JHABCDEF", "chapter_minor": ".5", "chapter_type": "Chapter", "count": 0, "description": "One &amp; two", "lang": "en", "language": "English", "manga": "Some & Manga", "manga_id": "01J7ABCDEF", "official": true, "release": "2020", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "type": "Manga"}]
+ ],
+ "order": [3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weebcentral.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/chapters/01JHABCDEF"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://weebcentral.com/series/01J7ABCDEF"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "hx-current-url": "https://weebcentral.com/chapters/01JHABCDEF", "hx-request": "true", "referer": "https://weebcentral.com/chapters/01JHABCDEF", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/chapters/01JHABCDEF/images?is_prev=False&current_page=1&reading_style=long_strip"}
+ ],
+ "root": "https://weebcentral.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "weebcentral",
+ "class": "WeebcentralChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["NotFoundError", "Requested chapter could not be found"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weebcentral.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/chapters/01JHABCDEF"}
+ ],
+ "root": "https://weebcentral.com",
+ "status": 4,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "weebcentral",
+ "class": "WeebcentralMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://weebcentral.com/chapters/01C", {"_extractor": "WeebcentralChapterExtractor", "author": ["One", "Two"], "chapter": 0, "chapter_id": "01C", "chapter_minor": "", "chapter_type": "Special", "date": {"$date": null}, "description": "One &amp; two", "lang": "en", "language": "English", "manga": "Some & Manga", "manga_id": "01J7ABCDEF", "official": true, "release": "2020", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "type": "Manga"}],
+  ["queue", "https://weebcentral.com/chapters/01B", {"_extractor": "WeebcentralChapterExtractor", "author": ["One", "Two"], "chapter": 2, "chapter_id": "01B", "chapter_minor": "", "chapter_type": "Volume", "date": {"$date": "2024-01-02T03:04:05"}, "description": "One &amp; two", "lang": "en", "language": "English", "manga": "Some & Manga", "manga_id": "01J7ABCDEF", "official": true, "release": "2020", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "type": "Manga"}],
+  ["queue", "https://weebcentral.com/chapters/01A", {"_extractor": "WeebcentralChapterExtractor", "author": ["One", "Two"], "chapter": 12, "chapter_id": "01A", "chapter_minor": ".5", "chapter_type": "Chapter", "date": {"$date": "2025-01-02T03:04:05"}, "description": "One &amp; two", "lang": "en", "language": "English", "manga": "Some & Manga", "manga_id": "01J7ABCDEF", "official": true, "release": "2020", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "type": "Manga"}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "hx-current-url": "https://weebcentral.com/series/01J7ABCDEF", "hx-request": "true", "hx-target": "chapter-list", "referer": "https://weebcentral.com/series/01J7ABCDEF", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/series/01J7ABCDEF/full-chapter-list"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weebcentral.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/series/01J7ABCDEF"}
+ ],
+ "root": "https://weebcentral.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "weebcentral",
+ "class": "WeebcentralMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://weebcentral.com/chapters/01A", {"_extractor": "WeebcentralChapterExtractor", "author": ["One", "Two"], "chapter": 12, "chapter_id": "01A", "chapter_minor": ".5", "chapter_type": "Chapter", "date": {"$date": "2025-01-02T03:04:05"}, "description": "One &amp; two", "lang": "en", "language": "English", "manga": "Some & Manga", "manga_id": "01J7ABCDEF", "official": true, "release": "2020", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "type": "Manga"}],
+  ["queue", "https://weebcentral.com/chapters/01B", {"_extractor": "WeebcentralChapterExtractor", "author": ["One", "Two"], "chapter": 2, "chapter_id": "01B", "chapter_minor": "", "chapter_type": "Volume", "date": {"$date": "2024-01-02T03:04:05"}, "description": "One &amp; two", "lang": "en", "language": "English", "manga": "Some & Manga", "manga_id": "01J7ABCDEF", "official": true, "release": "2020", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "type": "Manga"}],
+  ["queue", "https://weebcentral.com/chapters/01C", {"_extractor": "WeebcentralChapterExtractor", "author": ["One", "Two"], "chapter": 0, "chapter_id": "01C", "chapter_minor": "", "chapter_type": "Special", "date": {"$date": null}, "description": "One &amp; two", "lang": "en", "language": "English", "manga": "Some & Manga", "manga_id": "01J7ABCDEF", "official": true, "release": "2020", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "type": "Manga"}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "hx-current-url": "https://weebcentral.com/series/01J7ABCDEF", "hx-request": "true", "hx-target": "chapter-list", "referer": "https://weebcentral.com/series/01J7ABCDEF", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/series/01J7ABCDEF/full-chapter-list"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weebcentral.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/series/01J7ABCDEF"}
+ ],
+ "root": "https://weebcentral.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "weebcentral",
+ "class": "WeebcentralMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "hx-current-url": "https://weebcentral.com/series/01J7ABCDEF", "hx-request": "true", "hx-target": "chapter-list", "referer": "https://weebcentral.com/series/01J7ABCDEF", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/series/01J7ABCDEF/full-chapter-list"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weebcentral.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/series/01J7ABCDEF"}
+ ],
+ "root": "https://weebcentral.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "weebcentral",
+ "class": "WeebcentralMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://weebcentral.com/series/01J7ABCDEF'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "hx-current-url": "https://weebcentral.com/series/01J7ABCDEF", "hx-request": "true", "hx-target": "chapter-list", "referer": "https://weebcentral.com/series/01J7ABCDEF", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/series/01J7ABCDEF/full-chapter-list"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://weebcentral.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weebcentral.com/series/01J7ABCDEF"}
+ ],
+ "root": "https://weebcentral.com",
+ "status": 4,
+ "subcategory": "manga"
+}]

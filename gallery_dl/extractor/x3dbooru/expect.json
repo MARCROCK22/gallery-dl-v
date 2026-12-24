@@ -1,0 +1,124 @@
+[{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "3dbooru",
+ "class": "_3dbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": {"json_class": "Time", "s": 1}, "date": {"$date": null}, "extension": "jpg", "file_url": "https://files.example.org/image/00000000000000000000000000000002/some%202.jpg", "filename": "some 2", "id": 2, "md5": "00000000000000000000000000000002", "search_tags": "one two", "tags": "one two", "tags_artist": "some_one", "tags_general": "two(x) three"}],
+  ["url", "https://files.example.org/image/00000000000000000000000000000002/some%202.jpg", "="],
+  ["directory", {"created_at": 1300000001, "date": {"$date": "2011-03-13T07:06:41"}, "extension": "jpg", "file_url": "https://files.example.org/image/00000000000000000000000000000001/some%201.jpg", "filename": "some 1", "id": 1, "md5": "00000000000000000000000000000001", "search_tags": "one two", "tags": "one two"}],
+  ["url", "https://files.example.org/image/00000000000000000000000000000001/some%201.jpg", "="]
+ ],
+ "order": [2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://behoimi.org/post/show/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://behoimi.org/post/index.json?tags=one+two&page=1&limit=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://behoimi.org/post/show/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://behoimi.org/post/show/1"}
+ ],
+ "root": "http://behoimi.org",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "3dbooru",
+ "class": "_3dbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://behoimi.org/post/show/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://behoimi.org/post/index.json?tags=one&page=2&limit=100"}
+ ],
+ "root": "http://behoimi.org",
+ "skipped": {"files": 100},
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "p_{pool}_{id}",
+ "basecategory": "booru",
+ "category": "3dbooru",
+ "class": "_3dbooruPoolExtractor",
+ "directory": ["{category}", "pool", "{pool}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": 1300000003, "date": {"$date": "2011-03-13T07:06:43"}, "extension": "jpg", "file_url": "https://files.example.org/image/00000000000000000000000000000003/some%203.jpg", "filename": "some 3", "id": 3, "md5": "00000000000000000000000000000003", "pool": 27, "tags": "one two"}],
+  ["url", "https://files.example.org/image/00000000000000000000000000000003/some%203.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://behoimi.org/post/show/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://behoimi.org/post/index.json?tags=pool%3A27&page=1&limit=100"}
+ ],
+ "root": "http://behoimi.org",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "3dbooru",
+ "class": "_3dbooruPostExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'_3dbooruPostExtractor' object has no attribute 'post_id'"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "http://behoimi.org",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "P_{scale[0]}_{date}_{id}",
+ "basecategory": "booru",
+ "category": "3dbooru",
+ "class": "_3dbooruPopularExtractor",
+ "directory": ["{category}", "popular", "{scale}", "{date}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": 1300000004, "date": {"$date": "2011-03-13T07:06:44"}, "extension": "jpg", "file_url": "https://files.example.org/image/00000000000000000000000000000004/some%204.jpg", "filename": "some 4", "id": 4, "md5": "00000000000000000000000000000004", "scale": "month", "tags": "one two"}],
+  ["url", "https://files.example.org/image/00000000000000000000000000000004/some%204.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://behoimi.org/post/show/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://behoimi.org/post/popular_by_month.json?month=2&year=2013"}
+ ],
+ "root": "http://behoimi.org",
+ "status": 0,
+ "subcategory": "popular"
+},
+{
+ "archive": "P_{scale[0]}_{date}_{id}",
+ "basecategory": "booru",
+ "category": "3dbooru",
+ "class": "_3dbooruPopularExtractor",
+ "directory": ["{category}", "popular", "{scale}", "{date}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": 1300000004, "date": {"$date": "2011-03-13T07:06:44"}, "extension": "jpg", "file_url": "https://files.example.org/image/00000000000000000000000000000004/some%204.jpg", "filename": "some 4", "id": 4, "md5": "00000000000000000000000000000004", "scale": "recent", "tags": "one two"}],
+  ["url", "https://files.example.org/image/00000000000000000000000000000004/some%204.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://behoimi.org/post/show/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://behoimi.org/post/popular_recent.json"}
+ ],
+ "root": "http://behoimi.org",
+ "status": 0,
+ "subcategory": "popular"
+}]

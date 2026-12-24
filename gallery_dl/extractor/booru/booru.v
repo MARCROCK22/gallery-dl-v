@@ -53,6 +53,9 @@ pub fn items(mut s BooruSite) ! {
 	s.posts(fn [mut s, mut x, data, tags, notes, fetch_html, url_key] (post Value) ! {
 		url := file_url_of(mut s, post, url_key) or {
 			x.log.debug('${value.error_name(err)}: ${err.msg()}')
+			if !post.is_dict() {
+				return value.new_error('AttributeError', "'${post.type_name()}' object has no attribute 'get'")
+			}
 			x.log.warning('Unable to fetch download URL for post ${post.get('id')} (md5: ${post.get('md5')})')
 			return
 		}

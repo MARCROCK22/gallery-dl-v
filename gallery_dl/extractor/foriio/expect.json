@@ -1,0 +1,420 @@
+[{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "image", "work_id": 1}],
+  ["url", "https://foriio.imgix.net/store/a b.jpg", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "jpg", "file_id": 3, "filename": "a b", "height": 20, "num": 1, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "image", "width": 30, "work_id": 1}],
+  ["url", "https://foriio.imgix.net/store/cd.psd", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "psd", "file_id": 4, "filename": "cd", "height": 20, "num": 2, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "image", "width": 40, "work_id": 1}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/1"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"id": 9, "screen_name": "someone"}, "count": 0, "date": {"$date": "2025-12-14T05:13:15"}, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "image", "work_id": 1}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/1"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "video", "work_id": 2}],
+  ["url", "ytdl:https://video.example.org/watch?v=abc", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "mp4", "file_id": "abc", "num": 1, "picture_url": "https://foriio.example.net/store/p1.jpg", "platform": "x", "published_at": "2025-12-14T05:13:15.506Z", "title": "First", "type": "video", "url": "https://video.example.org/watch?v=abc", "video_id": "abc", "work_id": 2}],
+  ["url", "ytdl:https://video.example.org/2", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "mp4", "file_id": "Second", "num": 2, "picture_url": "https://foriio.example.net/store/p2.png?x=1", "platform": "x", "published_at": "2025-12-14T05:13:15.506Z", "title": "Second", "type": "video", "url": "https://video.example.org/2", "video_id": null, "work_id": 2}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/2"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "video", "work_id": 2}],
+  ["url", "ytdl:https://video.example.org/watch?v=abc", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "mp4", "file_id": "abc", "num": 1, "picture_url": "https://foriio.example.net/store/p1.jpg", "platform": "x", "published_at": "2025-12-14T05:13:15.506Z", "title": "First", "type": "video", "url": "https://video.example.org/watch?v=abc", "video_id": "abc", "work_id": 2}],
+  ["url", "https://foriio.imgix.net/store/p1.jpg", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "jpg", "file_id": "abc", "filename": "p1", "num": 1, "picture_url": "https://foriio.example.net/store/p1.jpg", "platform": "x", "published_at": "2025-12-14T05:13:15.506Z", "title": "First", "type": "video", "url": "https://video.example.org/watch?v=abc", "video_id": "abc", "work_id": 2}],
+  ["url", "ytdl:https://video.example.org/2", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "mp4", "file_id": "Second", "filename": "p1", "num": 2, "picture_url": "https://foriio.example.net/store/p2.png?x=1", "platform": "x", "published_at": "2025-12-14T05:13:15.506Z", "title": "Second", "type": "video", "url": "https://video.example.org/2", "video_id": null, "work_id": 2}],
+  ["url", "https://foriio.imgix.net/store/p2.png?x=1", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "png", "file_id": "Second", "filename": "p2", "num": 2, "picture_url": "https://foriio.example.net/store/p2.png?x=1", "platform": "x", "published_at": "2025-12-14T05:13:15.506Z", "title": "Second", "type": "video", "url": "https://video.example.org/2", "video_id": null, "work_id": 2}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/2"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "video", "work_id": 2}],
+  ["url", "https://foriio.imgix.net/store/p1.jpg", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "jpg", "file_id": "abc", "filename": "p1", "num": 1, "picture_url": "https://foriio.example.net/store/p1.jpg", "platform": "x", "published_at": "2025-12-14T05:13:15.506Z", "title": "First", "type": "video", "url": "https://video.example.org/watch?v=abc", "video_id": "abc", "work_id": 2}],
+  ["url", "https://foriio.imgix.net/store/p2.png?x=1", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "png", "file_id": "Second", "filename": "p2", "num": 2, "picture_url": "https://foriio.example.net/store/p2.png?x=1", "platform": "x", "published_at": "2025-12-14T05:13:15.506Z", "title": "Second", "type": "video", "url": "https://video.example.org/2", "video_id": null, "work_id": 2}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/2"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"id": 9, "screen_name": "someone"}, "count": 1, "date": {"$date": "2025-12-14T05:13:15"}, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "video", "work_id": 2}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/2"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "error": ["KeyError", "'title'"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"id": 9, "screen_name": "someone"}, "count": 1, "date": {"$date": "2025-12-14T05:13:15"}, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "video", "work_id": 2}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/2"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "sound", "work_id": 3}],
+  ["url", "ytdl:http://sound.example.org/one", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "mp3", "file_id": "One", "num": 1, "picture_url": "https://foriio.example.net/store/s1.jpg", "published_at": "2025-12-14T05:13:15.506Z", "title": "One", "type": "sound", "url": "http://sound.example.org/one", "work_id": 3}],
+  ["url", "ytdl:http://sound.example.org/two", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "mp3", "file_id": "Two", "num": 2, "picture_url": "https://foriio.example.net/store/s2.jpg", "published_at": "2025-12-14T05:13:15.506Z", "title": "Two", "type": "sound", "url": "http://sound.example.org/two", "work_id": 3}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/3"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "sound", "work_id": 3}],
+  ["url", "https://foriio.imgix.net/store/s1.jpg", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "jpg", "file_id": "One", "filename": "s1", "num": 1, "picture_url": "https://foriio.example.net/store/s1.jpg", "published_at": "2025-12-14T05:13:15.506Z", "title": "One", "type": "sound", "url": "http://sound.example.org/one", "work_id": 3}],
+  ["url", "https://foriio.imgix.net/store/s2.jpg", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "jpg", "file_id": "Two", "filename": "s2", "num": 2, "picture_url": "https://foriio.example.net/store/s2.jpg", "published_at": "2025-12-14T05:13:15.506Z", "title": "Two", "type": "sound", "url": "http://sound.example.org/two", "work_id": 3}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/3"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "web_article", "work_id": 4}],
+  ["queue", "https://www.example.org/", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "domain": "www.example.org", "file_id": "Page", "image": "https://foriio.example.net/store/w1.webp", "num": 1, "published_at": "2025-12-14T05:13:15.506Z", "title": "Page", "type": "web_article", "url": "https://www.example.org/", "work_id": 4}],
+  ["queue", "https://www.example.org/2", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "domain": "www.example.org", "file_id": "Other", "image": "w2.webp", "num": 2, "published_at": "2025-12-14T05:13:15.506Z", "title": "Other", "type": "web_article", "url": "https://www.example.org/2", "work_id": 4}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/4"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "web_article", "work_id": 4}],
+  ["url", "https://foriio.imgix.net/store/w1.webp", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "domain": "www.example.org", "extension": "webp", "file_id": "Page", "filename": "w1", "image": "https://foriio.example.net/store/w1.webp", "num": 1, "published_at": "2025-12-14T05:13:15.506Z", "title": "Page", "type": "web_article", "url": "https://www.example.org/", "work_id": 4}],
+  ["url", "https://foriio.imgix.net/store/w2.webp", {"author": {"id": 9, "screen_name": "someone"}, "count": 2, "date": {"$date": "2025-12-14T05:13:15"}, "domain": "www.example.org", "extension": "webp", "file_id": "Other", "filename": "w2", "image": "w2.webp", "num": 2, "published_at": "2025-12-14T05:13:15.506Z", "title": "Other", "type": "web_article", "url": "https://www.example.org/2", "work_id": 4}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/4"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": {"id": 9, "screen_name": "someone"}, "copy_writing": {"id": 55, "image": "https://foriio.example.net/store/cw_image_x.png", "title": "Some"}, "count": 1, "date": {"$date": "2025-12-14T05:13:15"}, "file_id": 55, "num": 1, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "copy_writing", "work_id": 5}],
+  ["url", "https://foriio.imgix.net/store/cw_image_x.png", {"author": {"id": 9, "screen_name": "someone"}, "copy_writing": {"id": 55, "image": "https://foriio.example.net/store/cw_image_x.png", "title": "Some"}, "count": 1, "date": {"$date": "2025-12-14T05:13:15"}, "extension": "png", "file_id": 55, "filename": "cw_image_x", "num": 1, "published_at": "2025-12-14T05:13:15.506Z", "title": "Some Work", "type": "copy_writing", "work_id": 5}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/5"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "error": ["KeyError", "'id'"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/6"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "error": ["NotFoundError", "Requested work could not be found"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/7"}
+ ],
+ "root": "https://foriio.com",
+ "status": 4,
+ "subcategory": "work"
+},
+{
+ "archive": "{work_id}/{file_id}/{num}",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioWorkExtractor",
+ "directory": ["{category}", "{author[screen_name]} ({author[id]})", "{date:%Y-%m-%d} {title[b:230]} ({work_id})"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'partition'"],
+ "filename": "{num:>02} {file_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "date": {"$date": null}, "published_at": null, "work_id": 8}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/works/8"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "work"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://foriio.com/works/1", {"_extractor": "ForiioWorkExtractor", "id": 1, "title": "Work 1", "type": "image"}],
+  ["queue", "https://foriio.com/works/2", {"_extractor": "ForiioWorkExtractor", "id": 2, "title": "Work 2", "type": "video"}],
+  ["queue", "https://foriio.com/works/3", {"_extractor": "ForiioWorkExtractor", "id": 3, "title": "Work 3", "type": "image"}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://foriio.com", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/users/some-one/works?page=1&per_page=20"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.foriio.com/api/v1/users/some-one/works?page=2&per_page=20"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://foriio.com/works/2", {"_extractor": "ForiioWorkExtractor", "id": 2, "title": "Work 2", "type": "video"}],
+  ["queue", "https://foriio.com/works/3", {"_extractor": "ForiioWorkExtractor", "id": 3, "title": "Work 3", "type": "sound"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://foriio.com", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/users/some-one/works?page=1&per_page=20"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://foriio.com/works/1", {"_extractor": "ForiioWorkExtractor", "id": 1, "title": "Work 1", "type": "image"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://foriio.com", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/users/some-one/works?page=1&per_page=20"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioUserExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'type'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://foriio.com", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/users/some-one/works?page=1&per_page=20"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "foriio",
+ "class": "ForiioUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://foriio.com", "referer": "https://foriio.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.foriio.com/api/v1/users/some-one/works?page=1&per_page=20"}
+ ],
+ "root": "https://foriio.com",
+ "status": 0,
+ "subcategory": "user"
+}]

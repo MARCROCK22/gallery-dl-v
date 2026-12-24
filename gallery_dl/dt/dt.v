@@ -8,6 +8,7 @@
 module dt
 
 import math
+import time as systime
 import gallery_dl.value { DateTime, TimeDelta, Value, v }
 
 // none_ is a date that is not one: falsy, and '[Invalid DateTime]' as a string.
@@ -102,6 +103,16 @@ pub fn now() DateTime {
 	return from_ts(i64(time())) or { none_ }
 }
 
+// today is Python's date.today(): the current date in the local time zone.
+pub fn today() DateTime {
+	t := systime.unix(i64(time())).local()
+	return DateTime{
+		year:  t.year
+		month: t.month
+		day:   t.day
+	}
+}
+
 // to_ts converts a naive UTC datetime to a Unix timestamp.
 pub fn to_ts(d DateTime) f64 {
 	return f64(d.micros()) / 1_000_000
@@ -193,6 +204,14 @@ pub fn fromisoformat(s string) !DateTime {
 		return value.new_datetime(year, month, day, 0, 0, 0, 0)
 	}
 	return iso_time(s, pos, year, month, day)
+}
+
+// date_fromisoformat is Python 3.11's date.fromisoformat.
+pub fn date_fromisoformat(s string) !DateTime {
+	if s.len !in [7, 8, 10] {
+		return value.new_error('ValueError', 'Invalid isoformat string: ${value.str_repr(s)}')
+	}
+	return fromisoformat(s)!
 }
 
 // iso_time reads the separator and the time after a date.

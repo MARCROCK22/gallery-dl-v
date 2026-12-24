@@ -37,6 +37,7 @@ Python module becomes a V module, and its functions keep their names, so `text.e
 | `xml` | `xml.etree.ElementTree` | the XML parser and its elements |
 | `expr` | `eval` | Python expressions, for filters and `\fE` |
 | `util` | `util.py` | everything else that is shared |
+| `python` | - | the user's own Python modules and Jinja templates, which run in a `python3` process |
 | `netrc` | `netrc` | the names and passwords of `~/.netrc` |
 | `config`, `formatter`, `output`, `cache`, `path`, `archive`, `cookies`, `ytdl` | the same | the same |
 | `random` | `random` | random numbers, which tests can turn off |
@@ -145,6 +146,8 @@ A method cannot be stored in a variable: use a closure, `fn [mut x] (emit Emit) 
 | `self._get_auth_info()` | `username, password := x.get_auth_info()!`; `password.str()` asks for it |
 | `self.cache(self._login_impl, username, password, _exp=N, _mem=False)` | `x.cache('site._login_impl-${username}', fn [mut x] () !Value {...}, exp: N, mem: false)!` |
 | `self.cookies_check(("a",))`, `cookies_update(d)`, `self.cookies.set(...)` | `x.cookies_check(['a'])`, `x.cookies_update(d)`, `x.cookies.set(...)` |
+| `return self.cookies` in a cached `_login_impl` | `return extractor.cookie_jar(x.cookies)`: a `Value` that `x.cookies_update()` takes |
+| `AsynchronousMixin` | nothing: the messages are the same without its thread |
 | `self.wait(seconds=60)`, `time.time()`, `time.sleep(n)` | `x.wait(seconds: 60)!`, `dt.time()`, `dt.sleep(n)` |
 | `random.choice(x)`, `random.randrange(1, 6)` | `random.choice(x)`, `random.randrange(1, 6)` of `gallery_dl.random` |
 | `self.log.warning("%s: %s", a, b)` | `x.log.warning('${a}: ${b}')` |
@@ -190,8 +193,9 @@ a response or an option can reach: a line that is not reached is a line whose po
 - A response has `json`, `text` or `base64`. It is used once, in the order of the list; the last one for
   a URL is used again when all are used up. A `*` at the end of `url` stands for anything.
 - `cache` sets cached values: `{"site._login_impl-u": ...}`. `skip` calls `skip_files` and the like
-  after the initialization: `{"files": 100}`. `limit` ends a case after so many messages. `class` names
-  the extractor class where the URL alone does not choose it.
+  after the initialization: `{"files": 100}`, and `"import_blacklist": true` calls that method.
+  `limit` ends a case after so many messages. `class` names the extractor class where the URL alone
+  does not choose it.
 - The responses are made up, short, and have only what the extractor looks at. No copies of real pages,
   no real people.
 

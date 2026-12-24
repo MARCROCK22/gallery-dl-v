@@ -1,0 +1,53 @@
+{
+ "cases": [
+  {"url": "http://www.poringa.net/posts/imagenes/12345/TITLE.html",
+   "responses": [
+    {"url": "http://www.poringa.net/posts/imagenes/12345", "headers": {"Set-Cookie": ["a=1; Path=/; Domain=.poringa.net", "b=2"]}, "text": "<head><title>Please wait a few moments</title></head>"},
+    {"url": "http://www.poringa.net/posts/imagenes/12345", "text": "<meta property=\"og:title\" content=\"A &amp; title\"/><div class=\"main-info\"><a href=\"http://www.poringa.net/some%20one\">x</a></div><div property=\"dc:content\" role=\"main\"><img class=\"imagen\" border=\"0\" src=\"http://img-1.example.org/one.JPG\"><img class=\"imagen\" border=\"0\" src=\"http://img-1.example.org/two.png?x=1\"></div>"}
+   ]},
+  {"url": "poringa.net/posts/imagenes/1", "cache": {"poringa._cookie_cache": {"x": "y"}},
+   "responses": [
+    {"url": "http://www.poringa.net/posts/imagenes/1", "text": "<meta property=\"og:title\" content=\"A &amp; title\"/><div property=\"dc:content\" role=\"main\"></div>"}
+   ]},
+  {"url": "http://www.poringa.net/posts/imagenes/2",
+   "responses": [
+    {"url": "http://www.poringa.net/posts/imagenes/2", "text": "<meta property=\"og:title\" content=\"A &amp; title\"/><div class=\"main-info\"><a href=\"http://www.poringa.net/\">x</a></div><div property=\"dc:content\" role=\"main\"><img class=\"imagen\" border=\"0\" src=\"http://img-1.example.org/1.jpg\"></div>"}
+   ]},
+  {"url": "http://www.poringa.net/posts/imagenes/3",
+   "responses": [
+    {"url": "http://www.poringa.net/posts/imagenes/3", "status": 302, "reason": "Found", "headers": {"Location": "/registro-login?origin=x"}, "text": ""},
+    {"url": "http://www.poringa.net/registro-login?origin=x", "text": "<html></html>"}
+   ]},
+  {"url": "http://www.poringa.net/posts/imagenes/4",
+   "responses": [
+    {"url": "http://www.poringa.net/posts/imagenes/4", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "http://www.poringa.net/posts/imagenes/5",
+   "responses": [
+    {"url": "http://www.poringa.net/posts/imagenes/5", "text": "<div class=\"main-info\"><a href=\"http://www.poringa.net/some%20one\">x</a></div><div property=\"dc:content\" role=\"main\"><img class=\"imagen\" border=\"0\" src=\"http://img-1.example.org/1.jpg\"></div>"}
+   ]},
+  {"url": "http://www.poringa.net/posts/imagenes/6",
+   "responses": [
+    {"url": "http://www.poringa.net/posts/imagenes/6", "text": "<head><title>Please wait a few moments</title></head>"}
+   ]},
+  {"url": "http://www.poringa.net/posts/imagenes/7",
+   "responses": [
+    {"url": "http://www.poringa.net/posts/imagenes/7", "text": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <head><title>Please wait a few moments</title></head><div class=\"main-info\"></div><meta property=\"og:title\" content=\"A &amp; title\"/><div property=\"dc:content\" role=\"main\"><img class=\"imagen\" border=\"0\" src=\"http://img-1.example.org/1.jpg\"></div>"}
+   ]},
+  {"url": "http://www.poringa.net/someone",
+   "responses": [
+    {"url": "http://www.poringa.net/buscar/?q=someone&p=1", "text": "<a href=\"http://www.poringa.net/posts/imagenes/1/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/2/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/2/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/1/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/3/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/4/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/5/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/6/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/7/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/8/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/9/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/10/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/11/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/12/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/13/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/14/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/15/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/16/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/17/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/18/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/19/x.html\">x</a>"},
+    {"url": "http://www.poringa.net/buscar/?q=someone&p=2", "text": "<a href=\"http://www.poringa.net/posts/imagenes/1/x.html\">x</a><a href=\"http://www.poringa.net/posts/imagenes/20/x.html\">x</a>"},
+    {"url": "http://www.poringa.net/posts/imagenes/3", "status": 410, "reason": "Gone", "text": ""},
+    {"url": "http://www.poringa.net/posts/imagenes/*", "text": "<meta property=\"og:title\" content=\"A &amp; title\"/><div class=\"main-info\"><a href=\"http://www.poringa.net/some%20one\">x</a></div><div property=\"dc:content\" role=\"main\"><img class=\"imagen\" border=\"0\" src=\"http://img-1.example.org/1.jpg\"></div>"}
+   ]},
+  {"url": "http://www.poringa.net/buscar/?&q=two%20words",
+   "responses": [
+    {"url": "http://www.poringa.net/buscar/?q=two%2520words&p=1", "text": ""}
+   ]},
+  {"url": "http://www.poringa.net/buscar/?q=word",
+   "responses": [
+    {"url": "http://www.poringa.net/buscar/?q=word&p=1", "text": "<head><title>Please wait a few moments</title></head>"}
+   ]}
+ ]
+}

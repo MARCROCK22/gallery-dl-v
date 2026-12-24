@@ -1,0 +1,146 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "xhamster",
+ "class": "XhamsterGalleryExtractor",
+ "directory": ["{category}", "{user[name]}", "{gallery[id]} {gallery[title]}"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "gallery": {"date": {"$date": "2023-11-14T22:13:20"}, "description": "", "dislikes": 0, "id": 12345, "likes": 3, "tags": ["A", "B"], "thumbnail": "https://t/x.jpg", "title": "T", "views": 10}, "user": {"id": 77, "name": "u", "subscribers": 7, "url": "https://xhamster.com/users/u", "verified": true}}],
+  ["url", "https://ic.xhcdn.com/a/1_1000.jpg", {"count": 3, "extension": "webp", "filename": "1_1000", "gallery": {"date": {"$date": "2023-11-14T22:13:20"}, "description": "", "dislikes": 0, "id": 12345, "likes": 3, "tags": ["A", "B"], "thumbnail": "https://t/x.jpg", "title": "T", "views": 10}, "id": "1", "imageURL": "https://ic.xhcdn.com/a/1_1000.jpg", "num": 1, "user": {"id": 77, "name": "u", "subscribers": 7, "url": "https://xhamster.com/users/u", "verified": true}, "views": 1}],
+  ["url", "https://ic.xhcdn.com/a/2_1000.jpg", {"count": 3, "extension": "webp", "filename": "2_1000", "gallery": {"date": {"$date": "2023-11-14T22:13:20"}, "description": "", "dislikes": 0, "id": 12345, "likes": 3, "tags": ["A", "B"], "thumbnail": "https://t/x.jpg", "title": "T", "views": 10}, "id": "2", "imageURL": "https://ic.xhcdn.com/a/2_1000.jpg", "num": 2, "user": {"id": 77, "name": "u", "subscribers": 7, "url": "https://xhamster.com/users/u", "verified": true}, "views": 2}],
+  ["url", "https://ic.xhcdn.com/a/3_1000.jpg", {"count": 3, "extension": "webp", "filename": "3_1000", "gallery": {"date": {"$date": "2023-11-14T22:13:20"}, "description": "", "dislikes": 0, "id": 12345, "likes": 3, "tags": ["A", "B"], "thumbnail": "https://t/x.jpg", "title": "T", "views": 10}, "id": "3", "imageURL": "https://ic.xhcdn.com/a/3_1000.jpg", "num": 3, "user": {"id": 77, "name": "u", "subscribers": 7, "url": "https://xhamster.com/users/u", "verified": true}, "views": 3}]
+ ],
+ "order": [1, 1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://xhamster.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://xhamster.com/photos/gallery/12345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://xhamster.com/photos/gallery/12345/2"}
+ ],
+ "root": "https://xhamster.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "xhamster",
+ "class": "XhamsterGalleryExtractor",
+ "directory": ["{category}", "{user[name]}", "{gallery[id]} {gallery[title]}"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "gallery": {"date": {"$date": null}, "description": "", "dislikes": 0, "id": 12345, "likes": 3, "tags": ["A", "B"], "thumbnail": "https://t/x.jpg", "title": "T", "views": 10}, "user": {"id": 77, "name": "u", "subscribers": 7, "url": "https://xhamster.com/users/u", "verified": false}}],
+  ["url", "https://ic.xhcdn.com/a/5_1000.jpg", {"count": 3, "extension": "webp", "filename": "5_1000", "gallery": {"date": {"$date": null}, "description": "", "dislikes": 0, "id": 12345, "likes": 3, "tags": ["A", "B"], "thumbnail": "https://t/x.jpg", "title": "T", "views": 10}, "id": "5", "imageURL": "https://ic.xhcdn.com/a/5_1000.jpg", "num": 1, "user": {"id": 77, "name": "u", "subscribers": 7, "url": "https://xhamster.com/users/u", "verified": false}, "views": 5}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://de.xhamster3.desi/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://de.xhamster3.desi/photos/gallery/title-5"}
+ ],
+ "root": "https://de.xhamster3.desi",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "xhamster",
+ "class": "XhamsterGalleryExtractor",
+ "directory": ["{category}", "{user[name]}", "{gallery[id]} {gallery[title]}"],
+ "error": ["KeyError", "'thumbURL'"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://xhamster.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://xhamster.com/photos/gallery/3"}
+ ],
+ "root": "https://xhamster.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "xhamster",
+ "class": "XhamsterGalleryExtractor",
+ "directory": ["{category}", "{user[name]}", "{gallery[id]} {gallery[title]}"],
+ "error": ["KeyError", "'modelName'"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "gallery": {"date": {"$date": "2023-11-14T22:13:20"}, "description": "", "dislikes": 0, "id": 12345, "likes": 3, "tags": ["A", "B"], "thumbnail": "https://t/x.jpg", "title": "T", "views": 10}, "user": {"id": 77, "name": "u", "subscribers": 7, "url": "https://xhamster.com/users/u", "verified": true}}],
+  ["url", "https://ic.xhcdn.com/a/6_1000.jpg", {"count": 3, "extension": "webp", "filename": "6_1000", "gallery": {"date": {"$date": "2023-11-14T22:13:20"}, "description": "", "dislikes": 0, "id": 12345, "likes": 3, "tags": ["A", "B"], "thumbnail": "https://t/x.jpg", "title": "T", "views": 10}, "id": "6", "imageURL": "https://ic.xhcdn.com/a/6_1000.jpg", "num": 1, "user": {"id": 77, "name": "u", "subscribers": 7, "url": "https://xhamster.com/users/u", "verified": true}, "views": 6}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://xhamster.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://xhamster.com/photos/gallery/4"}
+ ],
+ "root": "https://xhamster.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "xhamster",
+ "class": "XhamsterGalleryExtractor",
+ "directory": ["{category}", "{user[name]}", "{gallery[id]} {gallery[title]}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://xhamster.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://xhamster.com/photos/gallery/6"}
+ ],
+ "root": "https://xhamster.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "xhamster",
+ "class": "XhamsterUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://xhamster.com/photos/gallery/a-1", {"_extractor": "XhamsterGalleryExtractor"}],
+  ["queue", "https://xhamster.com/photos/gallery/b-2", "="],
+  ["queue", "https://xhamster.com/photos/gallery/c-3", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://xhamster.porncache.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://xhamster.porncache.net/users/u/photos"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://xhamster.com/users/u/photos/2"}
+ ],
+ "root": "https://xhamster.porncache.net",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "xhamster",
+ "class": "XhamsterUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://xhamster.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://xhamster.com/users/v/photos"}
+ ],
+ "root": "https://xhamster.com",
+ "status": 0,
+ "subcategory": "user"
+}]

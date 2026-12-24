@@ -1,0 +1,22 @@
+{
+ "cases": [
+  {"url": "https://www.speakerdeck.com/some-one/a-title?x=1",
+   "responses": [
+    {"url": "https://speakerdeck.com/oembed.json?url=https%3A%2F%2Fspeakerdeck.com%2Fsome-one%2Fa-title", "json": {"title": "A title", "author_name": "Some One", "html": "<iframe id=\"x\" src=\"//speakerdeck.com/player/0a1b\" width=\"1\"></iframe>"}},
+    {"url": "https://speakerdeck.com/player/0a1b", "text": "<div class=\"sd-slide js-sd-slide\"\n   data-url=\"https://files.example.org/0a1b/slide_0.jpg\">\n<div class=\"js-sd-slide\"\tdata-url=\"https://files.example.org/0a1b/slide_1.JPG?1\"><div class=\"js-sd-slide\">"}
+   ]},
+  {"url": "https://speakerdeck.com/some-one/null",
+   "responses": [
+    {"url": "https://speakerdeck.com/oembed.json?url=https%3A%2F%2Fspeakerdeck.com%2Fsome-one%2Fnull", "json": {"title": null, "author_name": null, "html": null}},
+    {"url": "https://speakerdeck.com/player/", "text": ""}
+   ]},
+  {"url": "https://speakerdeck.com/some-one/keys",
+   "responses": [
+    {"url": "https://speakerdeck.com/oembed.json?url=https%3A%2F%2Fspeakerdeck.com%2Fsome-one%2Fkeys", "json": {"html": ""}}
+   ]},
+  {"url": "https://speakerdeck.com/some-one/gone",
+   "responses": [
+    {"url": "https://speakerdeck.com/oembed.json?url=https%3A%2F%2Fspeakerdeck.com%2Fsome-one%2Fgone", "json": {"title": "A title", "author_name": "Some One", "html": "<iframe id=\"x\" src=\"//speakerdeck.com/player/0a1b\" width=\"1\"></iframe>"}, "status": 404, "reason": "Not Found"}
+   ]}
+ ]
+}

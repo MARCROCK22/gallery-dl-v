@@ -1,0 +1,84 @@
+[{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "sxypix",
+ "class": "SxypixGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "gallery_id": "0a1b2c", "title": "A & title"}],
+  ["url", "https://x.example.org/one.webp", {"count": 3, "extension": "webp", "filename": "one", "gallery_id": "0a1b2c", "num": 1, "title": "A & title"}],
+  ["url", "https://x.example.org/two.JPG?x=1", {"count": 3, "extension": "jpg", "filename": "two", "gallery_id": "0a1b2c", "num": 2, "title": "A & title"}],
+  ["url", "https://x.", {"count": 3, "extension": "", "filename": "x", "gallery_id": "0a1b2c", "num": 3, "title": "A & title"}]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sxypix.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sxypix.com/w/0a1b2c"},
+  {"body": "aid=12&ghash=0a1b", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "17", "content-type": "application/x-www-form-urlencoded", "referer": "https://sxypix.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://sxypix.com/php/gall.php"}
+ ],
+ "root": "https://sxypix.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "sxypix",
+ "class": "SxypixGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "gallery_id": "1", "title": ""}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sxypix.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sxypix.com/w/1"},
+  {"body": "aid=&ghash=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "11", "content-type": "application/x-www-form-urlencoded", "referer": "https://sxypix.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://sxypix.com/php/gall.php"}
+ ],
+ "root": "https://sxypix.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "sxypix",
+ "class": "SxypixGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["KeyError", "'r'"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sxypix.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sxypix.com/w/2"},
+  {"body": "aid=12&ghash=0a1b", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "17", "content-type": "application/x-www-form-urlencoded", "referer": "https://sxypix.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://sxypix.com/php/gall.php"}
+ ],
+ "root": "https://sxypix.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "sxypix",
+ "class": "SxypixGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["NotFoundError", "Requested gallery could not be found"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sxypix.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sxypix.com/w/3"}
+ ],
+ "root": "https://sxypix.com",
+ "status": 4,
+ "subcategory": "gallery"
+}]

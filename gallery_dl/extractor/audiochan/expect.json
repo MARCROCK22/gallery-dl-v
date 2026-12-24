@@ -1,0 +1,343 @@
+[{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanAudioExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.1.MP3", "id": "f1", "stream_url": "https://stream.audiochan.com/v?token=1", "updated_at": "2025-02-03T04:05:06+01:00", "url": "https://content.audiochan.com/audios/1.mp3"}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": ["First.", "Second.", "Last."], "id": "a1", "slug": "slug1", "tags": ["genre:calm", "voice:low"], "title": "Title 1", "user": {"display_name": "Some User", "id": "u1"}}],
+  ["url", "https://content.audiochan.com/audios/1.mp3", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.1.MP3", "id": "f1", "stream_url": "https://stream.audiochan.com/v?token=1", "updated_at": "2025-02-03T04:05:06+01:00", "url": "https://content.audiochan.com/audios/1.mp3"}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": ["First.", "Second.", "Last."], "extension": "mp3", "filename": "name.1", "id": "a1", "slug": "slug1", "tags": ["genre:calm", "voice:low"], "title": "Title 1", "user": {"display_name": "Some User", "id": "u1"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/audios/slug/slug1"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanAudioExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "_http_segmented": 600000, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.1.MP3", "id": "f1", "stream_url": "https://stream.audiochan.com/v?token=1", "updated_at": "2025-02-03T04:05:06+01:00", "url": null}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": [], "id": "a1", "slug": "slug1", "tags": [], "title": "Title 1", "user": {"display_name": "Some User", "id": "u1"}}],
+  ["url", "https://stream.audiochan.com/v?token=1", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "_http_segmented": 600000, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.1.MP3", "id": "f1", "stream_url": "https://stream.audiochan.com/v?token=1", "updated_at": "2025-02-03T04:05:06+01:00", "url": null}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": [], "extension": "mp3", "filename": "name.1", "id": "a1", "slug": "slug1", "tags": [], "title": "Title 1", "user": {"display_name": "Some User", "id": "u1"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/audios/slug/slug1"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanAudioExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/audios/slug/slug1"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanAudioExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.1.MP3", "id": "f1", "stream_url": "https://stream.audiochan.com/v?token=1", "updated_at": "2025-02-03T04:05:06+01:00", "url": "https://content.audiochan.com/audios/1.mp3"}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": [], "id": "a1", "slug": "slug1", "tags": ["genre:calm", "voice:low"], "title": "Title 1", "user": {"display_name": "Some User", "id": "u1"}}],
+  ["url", "https://content.audiochan.com/audios/1.mp3", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.1.MP3", "id": "f1", "stream_url": "https://stream.audiochan.com/v?token=1", "updated_at": "2025-02-03T04:05:06+01:00", "url": "https://content.audiochan.com/audios/1.mp3"}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": [], "extension": "mp3", "filename": "name.1", "id": "a1", "slug": "slug1", "tags": ["genre:calm", "voice:low"], "title": "Title 1", "user": {"display_name": "Some User", "id": "u1"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/audios/slug/slug1"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanAudioExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/audios/slug/slug1"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanAudioExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "error": ["KeyError", "'category'"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/audios/slug/slug1"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanAudioExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "error": ["TypeError", "argument of type 'int' is not iterable"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/audios/slug/slug1"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanAudioExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/audios/slug/slug1"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanAudioExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/audios/slug/slug1"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanAudioExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "error": ["KeyError", "'audioFile'"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/audios/slug/slug1"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanAudioExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "error": ["KeyError", "'description'"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/audios/slug/slug1"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "audio"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanAudioExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://api.audiochan.com/audios/slug/slug1'"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/audios/slug/slug1"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 4,
+ "subcategory": "audio"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanUserExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {"user": {"display_name": "Some User", "id": "u1"}},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.1.MP3", "id": "f1", "stream_url": "https://stream.audiochan.com/v?token=1", "updated_at": "2025-02-03T04:05:06+01:00", "url": "https://content.audiochan.com/audios/1.mp3"}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": ["First.", "Second.", "Last."], "id": "a1", "slug": "slug1", "tags": ["genre:calm", "voice:low"], "title": "Title 1"}],
+  ["url", "https://content.audiochan.com/audios/1.mp3", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.1.MP3", "id": "f1", "stream_url": "https://stream.audiochan.com/v?token=1", "updated_at": "2025-02-03T04:05:06+01:00", "url": "https://content.audiochan.com/audios/1.mp3"}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": ["First.", "Second.", "Last."], "extension": "mp3", "filename": "name.1", "id": "a1", "slug": "slug1", "tags": ["genre:calm", "voice:low"], "title": "Title 1"}],
+  ["directory", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "_http_segmented": 600000, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.2.MP3", "id": "f2", "stream_url": "https://stream.audiochan.com/v?token=2", "updated_at": "2025-02-03T04:05:06+01:00", "url": null}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": ["First.", "Second.", "Last."], "id": "a2", "slug": "slug2", "tags": ["genre:calm", "voice:low"], "title": "Title 2"}],
+  ["url", "https://stream.audiochan.com/v?token=2", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "_http_segmented": 600000, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.2.MP3", "id": "f2", "stream_url": "https://stream.audiochan.com/v?token=2", "updated_at": "2025-02-03T04:05:06+01:00", "url": null}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": ["First.", "Second.", "Last."], "extension": "mp3", "filename": "name.2", "id": "a2", "slug": "slug2", "tags": ["genre:calm", "voice:low"], "title": "Title 2"}],
+  ["directory", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.3.MP3", "id": "f3", "stream_url": "https://stream.audiochan.com/v?token=3", "updated_at": "2025-02-03T04:05:06+01:00", "url": "https://content.audiochan.com/audios/3.mp3"}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": ["First.", "Second.", "Last."], "id": "a3", "slug": "slug3", "tags": ["genre:calm", "voice:low"], "title": "Title 3"}],
+  ["url", "https://content.audiochan.com/audios/3.mp3", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.3.MP3", "id": "f3", "stream_url": "https://stream.audiochan.com/v?token=3", "updated_at": "2025-02-03T04:05:06+01:00", "url": "https://content.audiochan.com/audios/3.mp3"}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": ["First.", "Second.", "Last."], "extension": "mp3", "filename": "name.3", "id": "a3", "slug": "slug3", "tags": ["genre:calm", "voice:low"], "title": "Title 3"}]
+ ],
+ "order": [2, 2, 2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/users/some-user"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.audiochan.com/users/some-user/audios?sfw_only=false&sort=new&page=1&limit=12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.audiochan.com/users/some-user/audios?sfw_only=false&sort=new&page=2&limit=12"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanUserExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "error": ["KeyError", "'data'"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/users/some-user"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanCollectionExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {"collection": {"id": "c1", "title": "Collection"}},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.1.MP3", "id": "f1", "stream_url": "https://stream.audiochan.com/v?token=1", "updated_at": "2025-02-03T04:05:06+01:00", "url": "https://content.audiochan.com/audios/1.mp3"}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": ["First.", "Second.", "Last."], "id": "a1", "slug": "slug1", "tags": ["genre:calm", "voice:low"], "title": "Title 1"}],
+  ["url", "https://content.audiochan.com/audios/1.mp3", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.1.MP3", "id": "f1", "stream_url": "https://stream.audiochan.com/v?token=1", "updated_at": "2025-02-03T04:05:06+01:00", "url": "https://content.audiochan.com/audios/1.mp3"}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": ["First.", "Second.", "Last."], "extension": "mp3", "filename": "name.1", "id": "a1", "slug": "slug1", "tags": ["genre:calm", "voice:low"], "title": "Title 1"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/collections/col"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.audiochan.com/collections/slug/col/items?page=1&limit=12"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "collection"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanSearchExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {"search_tags": "some one"},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.1.MP3", "id": "f1", "stream_url": "https://stream.audiochan.com/v?token=1", "updated_at": "2025-02-03T04:05:06+01:00", "url": "https://content.audiochan.com/audios/1.mp3"}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": ["First.", "Second.", "Last."], "id": "a1", "slug": "slug1", "tags": ["genre:calm", "voice:low"], "title": "Title 1", "user": {"display_name": "Some User", "id": "u1"}}],
+  ["url", "https://content.audiochan.com/audios/1.mp3", {"_http_headers": {"Accept": "audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5", "Accept-Encoding": "identity", "Sec-Fetch-Dest": "audio", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-site"}, "audioFile": {"created_at": "2025-01-02T03:04:05.678Z", "filename": "name.1.MP3", "id": "f1", "stream_url": "https://stream.audiochan.com/v?token=1", "updated_at": "2025-02-03T04:05:06+01:00", "url": "https://content.audiochan.com/audios/1.mp3"}, "credits": [{"user": {"display_name": "Some User", "id": "u1"}}, {"user": {"display_name": "Other", "id": "u2"}}], "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:05:06"}, "description": ["First.", "Second.", "Last."], "extension": "mp3", "filename": "name.1", "id": "a1", "slug": "slug1", "tags": ["genre:calm", "voice:low"], "title": "Title 1", "user": {"display_name": "Some User", "id": "u1"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/search?q=some+one&sort=new&page=1&sfw_only=false&limit=12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.audiochan.com/search?q=some+one&sort=new&page=2&sfw_only=false&limit=12"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{audioFile[id]}",
+ "basecategory": "",
+ "category": "audiochan",
+ "class": "AudiochanSearchExtractor",
+ "directory": ["{category}", "{user[display_name]}"],
+ "error": ["KeyError", "'audios'"],
+ "filename": "{title} ({slug}).{extension}",
+ "kwdict": {"search_tags": null},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://audiochan.com", "referer": "https://audiochan.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.audiochan.com/search?tags=x&sfw_only=false&page=1&limit=12"}
+ ],
+ "root": "https://audiochan.com",
+ "status": 0,
+ "subcategory": "search"
+}]

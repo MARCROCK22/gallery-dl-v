@@ -1,0 +1,649 @@
+[{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "fansly", "100/m4: Downloading Preview"],
+  ["warning", "fansly", "100/m5: No format available"],
+  ["info", "fansly", "100/m6: Downloading Preview"],
+  ["warning", "fansly", "100/m6: No format available"],
+  ["warning", "fansly", "100/m7: No format available"],
+  ["info", "fansly", "100/m8: Downloading Preview"],
+  ["error", "fansly", "100/m9, Failed to extract media (KeyError: 'media')"],
+  ["error", "fansly", "100/m10, Failed to extract media (AttributeError: 'NoneType' object has no attribute 'pop')"],
+  ["error", "fansly", "100/m11, Failed to extract media (KeyError: 'variants')"],
+  ["error", "fansly", "100/m12, Failed to extract media (KeyError: 'Key-Pair-Id')"],
+  ["error", "fansly", "100/m13, Failed to extract media (KeyError: 'width')"],
+  ["warning", "fansly", "100/m16: No format available"],
+  ["error", "fansly", "100/m17, Failed to extract media (AttributeError: 'NoneType' object has no attribute 'startswith')"],
+  ["warning", "fansly", "100/m19: No format available"]
+ ],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 8, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "100"}],
+  ["url", "https://cdn3.example.org/9/i1a.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 8, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 2, "height": 2000, "id": "i1a", "location": "/9/i1a", "mimetype": "image/jpeg", "originalWidth": 4000, "preview": false, "type": "image", "width": 1}, "filename": "i1a", "id": "100", "num": 1, "url": "https://cdn3.example.org/9/i1a.jpeg?Expires=1&Policy=p"}],
+  ["url", "ytdl:https://cdn3.example.org/9/v1.m3u8?Expires=1&Policy=p", {"_fallback": ["https://cdn3.example.org/9/v1.jpeg?Expires=1&Policy=p"], "_ytdl_manifest": "hls", "_ytdl_manifest_cookies": [["CloudFront-Key-Pair-Id", "KP"], ["CloudFront-Signature", "SI"], ["CloudFront-Policy", "PO"]], "account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 8, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "m3u8", "file": {"date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 302, "height": 1080, "id": "v1a", "location": "/9/v1a", "mimetype": "application/vnd.apple.mpegurl", "preview": false, "type": "video", "width": 1080}, "filename": "v1", "id": "100", "num": 2, "url": "ytdl:https://cdn3.example.org/9/v1.m3u8?Expires=1&Policy=p"}],
+  ["url", "ytdl:https://cdn3.example.org/9/v2.mpd?Expires=1&Policy=p", {"_fallback": [], "_ytdl_manifest": "dash", "_ytdl_manifest_cookies": [["CloudFront-Key-Pair-Id", "KP"], ["CloudFront-Signature", "SI"], ["CloudFront-Policy", "PO"]], "account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 8, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "mpd", "file": {"date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 303, "height": 1920, "id": "v2a", "location": "/9/v2a", "mimetype": "application/dash+xml", "preview": false, "type": "video", "width": 1920}, "filename": "v2", "id": "100", "num": 3, "url": "ytdl:https://cdn3.example.org/9/v2.mpd?Expires=1&Policy=p"}],
+  ["url", "https://cdn3.example.org/9/p4.jpeg?Expires=1&Policy=p", {"_fallback": [], "_ytdl_manifest": "dash", "_ytdl_manifest_cookies": [["CloudFront-Key-Pair-Id", "KP"], ["CloudFront-Signature", "SI"], ["CloudFront-Policy", "PO"]], "account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 8, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 500, "id": "p4", "location": "/9/p4", "mimetype": "image/jpeg", "preview": true, "type": "image", "updatedAt": 1759799306, "width": 500}, "filename": "p4", "id": "100", "num": 4, "url": "https://cdn3.example.org/9/p4.jpeg?Expires=1&Policy=p"}],
+  ["url", "https://cdn3.example.org/9/p8.jpeg?Expires=1&Policy=p", {"_fallback": [], "_ytdl_manifest": "dash", "_ytdl_manifest_cookies": [["CloudFront-Key-Pair-Id", "KP"], ["CloudFront-Signature", "SI"], ["CloudFront-Policy", "PO"]], "account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 8, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 500, "id": "p8", "location": "/9/p8", "mimetype": "image/jpeg", "preview": true, "type": "image", "updatedAt": 1759799306, "width": 500}, "filename": "p8", "id": "100", "num": 5, "url": "https://cdn3.example.org/9/p8.jpeg?Expires=1&Policy=p"}],
+  ["url", "https://cdn3.example.org/9/i14.jpeg?Expires=1&Policy=p", {"_fallback": [], "_ytdl_manifest": "dash", "_ytdl_manifest_cookies": [["CloudFront-Key-Pair-Id", "KP"], ["CloudFront-Signature", "SI"], ["CloudFront-Policy", "PO"]], "account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 8, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i14", "location": "/9/i14", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i14", "id": "100", "num": 6, "url": "https://cdn3.example.org/9/i14.jpeg?Expires=1&Policy=p"}],
+  ["url", "https://cdn3.example.org/9/v4.jpeg?Expires=1&Policy=p", {"_fallback": [], "_ytdl_manifest": "dash", "_ytdl_manifest_cookies": [["CloudFront-Key-Pair-Id", "KP"], ["CloudFront-Signature", "SI"], ["CloudFront-Policy", "PO"]], "account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 8, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 2, "height": 720, "id": "v4", "location": "/9/v4", "mimetype": "video/mp4", "preview": false, "type": "video", "updatedAt": 1759799306, "width": 720}, "filename": "v4", "id": "100", "num": 7, "url": "https://cdn3.example.org/9/v4.jpeg?Expires=1&Policy=p"}],
+  ["url", "https://cdn3.example.org/9/i18.jpeg?Expires=1&Policy=p", {"_fallback": [], "_ytdl_manifest": "dash", "_ytdl_manifest_cookies": [["CloudFront-Key-Pair-Id", "KP"], ["CloudFront-Signature", "SI"], ["CloudFront-Policy", "PO"]], "account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 8, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": null, "date": {"$date": null}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i18", "location": "/9/i18", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i18", "id": "100", "num": 8, "url": "https://cdn3.example.org/9/i18.jpeg?Expires=1&Policy=p"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "fansly", "No 'token' provided"],
+  ["warning", "fansly", "100/m4: No format available"],
+  ["warning", "fansly", "100/m8: No format available"]
+ ],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 0, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "100"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "fansly", "100/m2: No format available"]
+ ],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 2, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "100"}],
+  ["url", "https://cdn3.example.org/9/i1a.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 2, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 2, "height": 2000, "id": "i1a", "location": "/9/i1a", "mimetype": "image/jpeg", "originalWidth": 4000, "preview": false, "type": "image", "width": 1}, "filename": "i1a", "id": "100", "num": 1, "url": "https://cdn3.example.org/9/i1a.jpeg?Expires=1&Policy=p"}],
+  ["url", "ytdl:https://cdn3.example.org/9/v2.mpd?Expires=1&Policy=p", {"_fallback": [], "_ytdl_manifest": "dash", "_ytdl_manifest_cookies": [["CloudFront-Key-Pair-Id", "KP"], ["CloudFront-Signature", "SI"], ["CloudFront-Policy", "PO"]], "account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 2, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "mpd", "file": {"date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 303, "height": 1920, "id": "v2a", "location": "/9/v2a", "mimetype": "application/dash+xml", "preview": false, "type": "video", "width": 1920}, "filename": "v2", "id": "100", "num": 2, "url": "ytdl:https://cdn3.example.org/9/v2.mpd?Expires=1&Policy=p"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 2, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "100"}],
+  ["url", "https://cdn3.example.org/9/i1a.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 2, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 2, "height": 2000, "id": "i1a", "location": "/9/i1a", "mimetype": "image/jpeg", "originalWidth": 4000, "preview": false, "type": "image", "width": 1}, "filename": "i1a", "id": "100", "num": 1, "url": "https://cdn3.example.org/9/i1a.jpeg?Expires=1&Policy=p"}],
+  ["url", "ytdl:https://cdn3.example.org/9/v1.m3u8?Expires=1&Policy=p", {"_fallback": ["https://cdn3.example.org/9/v1.jpeg?Expires=1&Policy=p"], "_ytdl_manifest": "hls", "_ytdl_manifest_cookies": [["CloudFront-Key-Pair-Id", "KP"], ["CloudFront-Signature", "SI"], ["CloudFront-Policy", "PO"]], "account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 2, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "m3u8", "file": {"date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 302, "height": 1080, "id": "v1a", "location": "/9/v1a", "mimetype": "application/vnd.apple.mpegurl", "preview": false, "type": "video", "width": 1080}, "filename": "v1", "id": "100", "num": 2, "url": "ytdl:https://cdn3.example.org/9/v1.m3u8?Expires=1&Policy=p"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "error": ["TypeError", "'int' object is not iterable"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "fansly", "100/m1, Failed to extract media (KeyError: 'variants')"]
+ ],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "100"}],
+  ["url", "ytdl:https://cdn3.example.org/9/v.m3u8?Expires=1&Policy=p", {"_fallback": [], "_ytdl_manifest": "hls", "_ytdl_manifest_cookies": [["CloudFront-Key-Pair-Id", "KP"], ["CloudFront-Signature", "SI"], ["CloudFront-Policy", "PO"]], "account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "m3u8", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 302, "height": 720, "id": "v1", "location": "/9/v1", "mimetype": "image/jpeg", "preview": false, "type": "video", "updatedAt": 1759799306, "width": 720}, "filename": "v", "id": "100", "num": 1, "url": "ytdl:https://cdn3.example.org/9/v.m3u8?Expires=1&Policy=p"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "fansly", "100/m7: No format available"]
+ ],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 4, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "100"}],
+  ["url", "https://cdn3.example.org/9/i1a.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 4, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 2, "height": 2000, "id": "i1a", "location": "/9/i1a", "mimetype": "image/jpeg", "originalWidth": 4000, "preview": false, "type": "image", "width": 1}, "filename": "i1a", "id": "100", "num": 1, "url": "https://cdn3.example.org/9/i1a.jpeg?Expires=1&Policy=p"}],
+  ["url", "https://cdn3.example.org/9/v4.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 4, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 2, "height": 720, "id": "v4", "location": "/9/v4", "mimetype": "video/mp4", "preview": false, "type": "video", "updatedAt": 1759799306, "width": 720}, "filename": "v4", "id": "100", "num": 2, "url": "https://cdn3.example.org/9/v4.jpeg?Expires=1&Policy=p"}],
+  ["url", "https://cdn3.example.org/9/x1.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 4, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "x1", "location": "/9/x1", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "x1", "id": "100", "num": 3, "url": "https://cdn3.example.org/9/x1.jpeg?Expires=1&Policy=p"}],
+  ["url", "https://cdn3.example.org/9/x2.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 4, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "x2", "location": "/9/x2", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "x2", "id": "100", "num": 4, "url": "https://cdn3.example.org/9/x2.jpeg?Expires=1&Policy=p"}]
+ ],
+ "order": [2, 2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/account/media?ids=e1%2Ce2%2Ce3&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "fansly", "100: Unhandled 'contentId' u1"],
+  ["warning", "fansly", "100: Unhandled 'contentId' None"]
+ ],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "100"}],
+  ["url", "https://cdn3.example.org/9/i1a.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 2, "height": 2000, "id": "i1a", "location": "/9/i1a", "mimetype": "image/jpeg", "originalWidth": 4000, "preview": false, "type": "image", "width": 1}, "filename": "i1a", "id": "100", "num": 1, "url": "https://cdn3.example.org/9/i1a.jpeg?Expires=1&Policy=p"}],
+  ["directory", {"content": "Post é", "count": 0, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "101"}],
+  ["directory", {"count": 1, "createdAt": null, "date": {"$date": null}, "id": "102"}],
+  ["url", "https://cdn3.example.org/9/i20.jpeg?Expires=1&Policy=p", {"count": 1, "createdAt": null, "date": {"$date": null}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i20", "location": "/9/i20", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i20", "id": "102", "num": 1, "url": "https://cdn3.example.org/9/i20.jpeg?Expires=1&Policy=p"}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "fansly", "No 'token' provided"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "error": ["KeyError", "'accounts'"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "fansly", "No 'token' provided"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "error": ["KeyError", "'attachments'"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "fansly", "No 'token' provided"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "error": ["HttpError", "'401 Unauthorized' for 'https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true'"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "fansly", "No 'token' provided"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "error": ["KeyError", "'response'"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "fansly", "No 'token' provided"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyPostExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 0, "createdAt": "x", "date": {"$date": null}, "id": "100"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/post?ids=100&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyHomeExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "300"}],
+  ["url", "https://cdn3.example.org/9/i1.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i1", "location": "/9/i1", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i1", "id": "300", "num": 1, "url": "https://cdn3.example.org/9/i1.jpeg?Expires=1&Policy=p"}],
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "205"}],
+  ["url", "https://cdn3.example.org/9/i2.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i2", "location": "/9/i2", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i2", "id": "205", "num": 1, "url": "https://cdn3.example.org/9/i2.jpeg?Expires=1&Policy=p"}],
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 0, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "210"}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/timeline/home?before=0&after=0&mode=0&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/timeline/home?before=205&after=0&mode=0&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "home"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyHomeExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "300"}],
+  ["url", "https://cdn3.example.org/9/i1.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i1", "location": "/9/i1", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i1", "id": "300", "num": 1, "url": "https://cdn3.example.org/9/i1.jpeg?Expires=1&Policy=p"}],
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "205"}],
+  ["url", "https://cdn3.example.org/9/i2.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i2", "location": "/9/i2", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i2", "id": "205", "num": 1, "url": "https://cdn3.example.org/9/i2.jpeg?Expires=1&Policy=p"}],
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 0, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "210"}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/timeline/home?before=0&after=0&mode=1&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/timeline/home?before=205&after=0&mode=1&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "home"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyHomeExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "300"}],
+  ["url", "https://cdn3.example.org/9/i1.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i1", "location": "/9/i1", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i1", "id": "300", "num": 1, "url": "https://cdn3.example.org/9/i1.jpeg?Expires=1&Policy=p"}],
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "205"}],
+  ["url", "https://cdn3.example.org/9/i2.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i2", "location": "/9/i2", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i2", "id": "205", "num": 1, "url": "https://cdn3.example.org/9/i2.jpeg?Expires=1&Policy=p"}],
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 0, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "210"}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/timeline/home?before=0&after=0&listId=12&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/timeline/home?before=205&after=0&listId=12&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "home"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyHomeExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/timeline/home?before=0&after=0&mode=0&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "home"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyListExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://fansly.com/a/posts", {"_extractor": "FanslyCreatorPostsExtractor", "id": "9", "username": "a"}],
+  ["queue", "https://fansly.com/b/posts", {"_extractor": "FanslyCreatorPostsExtractor", "id": "8", "username": "b"}],
+  ["queue", "https://fansly.com/c/posts", {"_extractor": "FanslyCreatorPostsExtractor", "id": "7", "username": "c"}]
+ ],
+ "order": [2, 2, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/lists/itemsnew?listId=55&limit=50&sortMode=3&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/account?ids=9%2C8&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/lists/itemsnew?listId=55&limit=50&after=s2&sortMode=3&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/account?ids=7&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/lists/itemsnew?listId=55&limit=50&after=s3&sortMode=3&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "list"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyListExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "error": ["KeyError", "'9'"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/lists/itemsnew?listId=55&limit=50&sortMode=3&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/account?ids=9&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "list"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyListsExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://fansly.com/lists/55#My é", {"_extractor": "FanslyListExtractor", "id": "55", "label": "My é"}],
+  ["queue", "https://fansly.com/lists/56#x y", {"_extractor": "FanslyListExtractor", "id": "56", "label": "x y"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/lists/account?itemId=&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "lists"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyCreatorPostsExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {"wall": {"id": "w2", "name": "Two"}},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "300"}],
+  ["url", "https://cdn3.example.org/9/i1.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i1", "location": "/9/i1", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i1", "id": "300", "num": 1, "url": "https://cdn3.example.org/9/i1.jpeg?Expires=1&Policy=p"}],
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "205"}],
+  ["url", "https://cdn3.example.org/9/i2.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i2", "location": "/9/i2", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i2", "id": "205", "num": 1, "url": "https://cdn3.example.org/9/i2.jpeg?Expires=1&Policy=p"}],
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 0, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "44"}]
+ ],
+ "order": [2, 2, 2, 2, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/account?usernames=creator&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/timelinenew/9?before=0&after=0&wallId=w1&contentSearch=&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/timelinenew/9?before=205&after=0&wallId=w1&contentSearch=&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/timelinenew/9?before=0&after=0&wallId=w2&contentSearch=&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/timelinenew/9?before=44&after=0&wallId=w2&contentSearch=&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "creator-posts"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyCreatorPostsExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {"wall": {"id": "2"}},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "300"}],
+  ["url", "https://cdn3.example.org/9/i1.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i1", "location": "/9/i1", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i1", "id": "300", "num": 1, "url": "https://cdn3.example.org/9/i1.jpeg?Expires=1&Policy=p"}],
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "205"}],
+  ["url", "https://cdn3.example.org/9/i2.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i2", "location": "/9/i2", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i2", "id": "205", "num": 1, "url": "https://cdn3.example.org/9/i2.jpeg?Expires=1&Policy=p"}]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/account?usernames=creator&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/timelinenew/9?before=0&after=0&wallId=2&contentSearch=&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/timelinenew/9?before=205&after=0&wallId=2&contentSearch=&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "creator-posts"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyCreatorPostsExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "error": ["NotFoundError", "Requested wall could not be found"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/account?usernames=creator&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "creator-posts"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyCreatorPostsExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/account?ids=9&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "creator-posts"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyCreatorPostsExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/account?usernames=nobody&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "creator-posts"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyCreatorMediaExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {"wall": {"id": "w2", "name": "Two"}},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 2, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "300"}],
+  ["url", "https://cdn3.example.org/9/i1.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 2, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i1", "location": "/9/i1", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i1", "id": "300", "num": 1, "url": "https://cdn3.example.org/9/i1.jpeg?Expires=1&Policy=p"}],
+  ["url", "https://cdn3.example.org/9/izz.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 2, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "izz", "location": "/9/izz", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "izz", "id": "300", "num": 2, "url": "https://cdn3.example.org/9/izz.jpeg?Expires=1&Policy=p"}],
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "id": "205"}],
+  ["url", "https://cdn3.example.org/9/i2.jpeg?Expires=1&Policy=p", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 1, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "i2", "location": "/9/i2", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "i2", "id": "205", "num": 1, "url": "https://cdn3.example.org/9/i2.jpeg?Expires=1&Policy=p"}],
+  ["directory", {"account": {"displayName": "C", "id": "9", "username": "creator"}, "content": "Post é", "count": 0, "createdAt": 1759799318, "date": {"$date": "2025-10-07T01:08:38"}, "extension": "jpeg", "file": {"accountId": "9", "createdAt": 1759799297, "date": {"$date": "2025-10-07T01:08:17"}, "date_updated": {"$date": "2025-10-07T01:08:26"}, "format": 1, "height": 1000, "id": "izz", "location": "/9/izz", "mimetype": "image/jpeg", "preview": false, "type": "image", "updatedAt": 1759799306, "width": 1000}, "filename": "izz", "id": "300", "num": 2, "url": "https://cdn3.example.org/9/izz.jpeg?Expires=1&Policy=p"}]
+ ],
+ "order": [3, 3, 3, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/account?usernames=creator&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/mediaoffers/location?locationId=w1&locationType=1002&accountId=9&mediaType=&before=&after=0&limit=30&offset=0&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/account/media?ids=zz&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/mediaoffers/location?locationId=w1&locationType=1002&accountId=9&mediaType=&before=o3&after=0&limit=30&offset=0&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/mediaoffers/location?locationId=w2&locationType=1002&accountId=9&mediaType=&before=&after=0&limit=30&offset=0&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "creator-media"
+},
+{
+ "archive": "{file[id]}",
+ "basecategory": "",
+ "category": "fansly",
+ "class": "FanslyCreatorMediaExtractor",
+ "directory": ["{category}", "{account[username]} ({account[id]})"],
+ "error": ["KeyError", "'5'"],
+ "filename": "{id}_{num}_{file[id]}.{extension}",
+ "kwdict": {"wall": {"id": "2"}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "abcdefghij", "fansly-client-ts": "1768478400000", "origin": "https://fansly.com", "referer": "https://fansly.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://apiv3.fansly.com/api/v1/account?usernames=creator&ngsw-bypass=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://apiv3.fansly.com/api/v1/mediaoffers/location?locationId=2&locationType=1002&accountId=9&mediaType=&before=&after=0&limit=30&offset=0&ngsw-bypass=true"}
+ ],
+ "root": "https://fansly.com",
+ "status": 0,
+ "subcategory": "creator-media"
+}]

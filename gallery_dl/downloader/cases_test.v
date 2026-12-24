@@ -448,7 +448,8 @@ fn test_stream() ! {
 		}),
 	])!
 	mut job := new_job([][]string{})!
-	mut dl := http_downloader(mut job)!
+	cls := find('http') or { panic('no class') }
+	mut dl := cls.new(mut job)!
 	mut pathfmt := job.pathfmt
 	pathfmt.set_directory(value.new_dict())!
 	pathfmt.set_filename(value.dict({

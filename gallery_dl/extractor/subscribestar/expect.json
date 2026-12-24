@@ -1,0 +1,638 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "subscribestar", "no '_personalization_id' cookie set"]
+ ],
+ "messages": [
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "post_id": 5, "tags": ["t1"], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "post_id": 5, "tags": ["t1"], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "subscribestar", "Logging in as me@example.org"]
+ ],
+ "messages": [
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "post_id": 5, "tags": ["t1"], "title": ""}]
+ ],
+ "order": [4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/login"},
+  {"body": "email=me%40example.org", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "22", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session.json"},
+  {"body": "password=p%26w", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "14", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "cookie": "first=1", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session/password.json"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=xyz; other=2; _personalization_id=xyz; first=1; other=2", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "subscribestar", "Logging in as me@example.org"]
+ ],
+ "messages": [
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "post_id": 5, "tags": ["t1"], "title": ""}]
+ ],
+ "order": [4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "18_plus_agreement_generic=true", "referer": "https://subscribestar.adult/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://subscribestar.adult/login"},
+  {"body": "email=me%40example.org", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "22", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "cookie": "18_plus_agreement_generic=true", "referer": "https://subscribestar.adult/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://subscribestar.adult/session.json"},
+  {"body": "password=p%26w", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "14", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "cookie": "18_plus_agreement_generic=true; first=1", "referer": "https://subscribestar.adult/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://subscribestar.adult/session/password.json"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "18_plus_agreement_generic=true; _personalization_id=xyz; other=2; _personalization_id=xyz; first=1; other=2", "referer": "https://subscribestar.adult/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://subscribestar.adult/posts/5"}
+ ],
+ "root": "https://subscribestar.adult",
+ "status": 0,
+ "subcategory": "post-adult"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "subscribestar", "Logging in as me@example.org"]
+ ],
+ "messages": [
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "post_id": 5, "tags": ["t1"], "title": ""}]
+ ],
+ "order": [4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/login"},
+  {"body": "email=me%40example.org", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "22", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session.json"},
+  {"body": "password=p%26w", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "14", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "cookie": "first=1", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session/password.json"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "first=1", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "post_id": 5, "tags": ["t1"], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=cached", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["AuthenticationError", "\"Wrong password\""],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "subscribestar", "Logging in as me@example.org"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/login"},
+  {"body": "email=me%40example.org", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "22", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session.json"},
+  {"body": "password=p%26w", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "14", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "cookie": "first=1", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session/password.json"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["AuthenticationError", "\"['a', 'b']\""],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "subscribestar", "Logging in as me@example.org"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/login"},
+  {"body": "email=me%40example.org", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "22", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session.json"},
+  {"body": "password=p%26w", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "14", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "cookie": "first=1", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session/password.json"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["AuthenticationError", "Invalid login credentials"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "subscribestar", "Logging in as me@example.org"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/login"},
+  {"body": "email=me%40example.org", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "22", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session.json"},
+  {"body": "password=p%26w", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "14", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "cookie": "first=1", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session/password.json"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["AuthenticationError", "Invalid login credentials"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "subscribestar", "Logging in as me@example.org"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/login"},
+  {"body": "email=me%40example.org", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "22", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session.json"},
+  {"body": "password=p%26w", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "14", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "cookie": "first=1", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session/password.json"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["AuthenticationError", "\"Not found\""],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "subscribestar", "Logging in as me@example.org"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/login"},
+  {"body": "email=me%40example.org", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "22", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session.json"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "subscribestar", "Logging in as me@example.org"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/login"},
+  {"body": "email=me%40example.org", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "22", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session.json"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "subscribestar", "Logging in as me@example.org"],
+  ["warning", "subscribestar", "'500 Server Error' for 'https://www.subscribestar.com/session.json'"],
+  ["warning", "subscribestar", "'500 Server Error' for 'https://www.subscribestar.com/session/password.json'"]
+ ],
+ "messages": [
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "post_id": 5, "tags": ["t1"], "title": ""}]
+ ],
+ "order": [4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/login"},
+  {"body": "email=me%40example.org", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "22", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session.json"},
+  {"body": "password=p%26w", "headers": {"accept": "*/*;q=0.5, text/javascript, application/javascript, application/ecmascript, application/x-ecmascript", "accept-language": "en-US,en;q=0.5", "content-length": "14", "content-type": "application/x-www-form-urlencoded; charset=UTF-8", "referer": "https://www.subscribestar.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "a&b=", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.subscribestar.com/session/password.json"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarUserExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "subscribestar", "Preview image detected"]
+ ],
+ "messages": [
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some \"One\"", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "post_id": 1, "tags": ["a", "b c"], "title": ""}],
+  ["url", "https://www.subscribestar.com/post_uploads?payload=x1", {"author_id": 77, "author_name": "some&one", "author_nick": "Some \"One\"", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "extension": "png", "filename": "one%20a", "id": 1, "num": 1, "original_filename": "one%20a.PNG", "post_id": 1, "tags": ["a", "b c"], "title": "", "type": "image", "url": "/post_uploads?payload=x1", "width": 5}],
+  ["url", "https://ss.example.org/v/four%20b.mp4?x=1", {"author_id": 77, "author_name": "some&one", "author_nick": "Some \"One\"", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "extension": "mp4", "filename": "four b", "id": 4, "name": "", "num": 2, "original_filename": null, "post_id": 1, "tags": ["a", "b c"], "title": "", "type": "video", "url": "https://ss.example.org/v/four%20b.mp4?x=1"}],
+  ["url", "https://www.subscribestar.com/doc?a=1&b=2", {"author_id": 77, "author_name": "some&one", "author_nick": "Some \"One\"", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "extension": "pdf", "filename": "a & b", "id": 51, "name": "a & b.pdf", "num": 3, "post_id": 1, "tags": ["a", "b c"], "title": "", "type": "attachment", "url": "/doc?a=1&b=2"}],
+  ["url", "https://ss.example.org/d/noid.zip", {"author_id": 77, "author_name": "some&one", "author_nick": "Some \"One\"", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "extension": "zip", "filename": "noid", "id": 0, "name": "", "num": 4, "post_id": 1, "tags": ["a", "b c"], "title": "", "type": "attachment", "url": "https://ss.example.org/d/noid.zip"}],
+  ["url", "https://www.subscribestar.com/audio?x=1&y=2", {"author_id": 77, "author_name": "some&one", "author_nick": "Some \"One\"", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "extension": "mp3", "filename": "song", "id": 61, "name": "song.mp3", "num": 5, "post_id": 1, "tags": ["a", "b c"], "title": "", "type": "audio", "url": "/audio?x=1&y=2"}],
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some \"One\"", "content": "<h1>The &amp; title</h1><p>x</p>", "date": {"$date": "2024-04-06T00:00:00"}, "post_id": 2, "tags": [], "title": "The & title"}],
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some \"One\"", "content": "<h1>a</h1><h1>b</h1>", "date": {"$date": null}, "post_id": 3, "tags": ["a", "b c"], "title": "b"}],
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some \"One\"", "content": "<p>text</p>", "date": {"$date": null}, "post_id": 4, "tags": ["a", "b c"], "title": ""}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.subscribestar.com/posts?page=2&x=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.subscribestar.com/posts?page=3"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarUserExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {"search_tags": "big cats"},
+ "log": [],
+ "messages": [
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some \"One\"", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "post_id": 1, "tags": ["a", "b c"], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=x", "referer": "https://subscribestar.adult/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://subscribestar.adult/someone?tag=big+cats&page=2"}
+ ],
+ "root": "https://subscribestar.adult",
+ "status": 0,
+ "subcategory": "user-adult"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarUserExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/someone?x=1"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarUserExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://www.subscribestar.com/someone'"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/someone"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 4,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarUserExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["KeyError", "'html'"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some \"One\"", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "post_id": 1, "tags": ["a", "b c"], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.subscribestar.com/n"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "subscribestar", "Preview image detected"]
+ ],
+ "messages": [
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<h1>T</h1>x", "date": {"$date": "2024-03-05T15:04:00"}, "post_id": 5, "tags": ["t1"], "title": "T"}],
+  ["url", "https://www.subscribestar.com/post_uploads?payload=x1", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<h1>T</h1>x", "date": {"$date": "2024-03-05T15:04:00"}, "extension": "png", "filename": "one%20a", "id": 1, "num": 1, "original_filename": "one%20a.PNG", "post_id": 5, "tags": ["t1"], "title": "T", "type": "image", "url": "/post_uploads?payload=x1", "width": 5}],
+  ["url", "https://ss.example.org/v/four%20b.mp4?x=1", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<h1>T</h1>x", "date": {"$date": "2024-03-05T15:04:00"}, "extension": "mp4", "filename": "four b", "id": 4, "name": "", "num": 2, "original_filename": null, "post_id": 5, "tags": ["t1"], "title": "T", "type": "video", "url": "https://ss.example.org/v/four%20b.mp4?x=1"}],
+  ["url", "https://www.subscribestar.com/doc?a=1&b=2", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<h1>T</h1>x", "date": {"$date": "2024-03-05T15:04:00"}, "extension": "pdf", "filename": "a & b", "id": 51, "name": "a & b.pdf", "num": 3, "post_id": 5, "tags": ["t1"], "title": "T", "type": "attachment", "url": "/doc?a=1&b=2"}],
+  ["url", "https://ss.example.org/d/noid.zip", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<h1>T</h1>x", "date": {"$date": "2024-03-05T15:04:00"}, "extension": "zip", "filename": "noid", "id": 0, "name": "", "num": 4, "post_id": 5, "tags": ["t1"], "title": "T", "type": "attachment", "url": "https://ss.example.org/d/noid.zip"}],
+  ["url", "https://www.subscribestar.com/audio?x=1&y=2", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<h1>T</h1>x", "date": {"$date": "2024-03-05T15:04:00"}, "extension": "mp3", "filename": "song", "id": 61, "name": "song.mp3", "num": 5, "post_id": 5, "tags": ["t1"], "title": "T", "type": "audio", "url": "/audio?x=1&y=2"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["IndexError", "string index out of range"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "post_id": 5, "tags": ["t1"], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["KeyError", "'url'"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_id": 0, "author_name": "", "author_nick": "", "content": "", "date": {"$date": null}, "post_id": 0, "tags": [], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["AbortExtraction", "HTTP redirect to https://www.subscribestar.com/verify_subscriber?a=1"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.subscribestar.com/verify_subscriber?a=1"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["AbortExtraction", "HTTP redirect to https://www.subscribestar.com/age_confirmation_warning"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.subscribestar.com/age_confirmation_warning"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_id": 0, "author_name": "", "author_nick": "", "content": "", "date": {"$date": null}, "post_id": 0, "tags": [], "title": ""}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.subscribestar.com/elsewhere"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_id": 77, "author_name": "some&one", "author_nick": "Some <One>", "content": "<p>text</p>", "date": {"$date": "2024-03-05T15:04:00"}, "post_id": 5, "tags": ["t1"], "title": ""}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.subscribestar.com/posts/5?a=1&b=2"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "error": ["AttributeError", "'str' object has no attribute 'decode'"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "subscribestar",
+ "class": "SubscribestarPostExtractor",
+ "directory": ["{category}", "{author_name}"],
+ "filename": "{post_id}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_id": 0, "author_name": "", "author_nick": "", "content": "", "date": {"$date": null}, "post_id": 0, "tags": [], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_personalization_id=abc", "referer": "https://www.subscribestar.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.subscribestar.com/posts/5"}
+ ],
+ "root": "https://www.subscribestar.com",
+ "status": 0,
+ "subcategory": "post"
+}]

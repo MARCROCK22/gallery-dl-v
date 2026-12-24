@@ -1,0 +1,851 @@
+[{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"closeup_description": null, "closeup_unified_description": "both", "count": 1, "description": "A pin", "extra": {"a": 1}, "id": "1", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/1.jpg", "width": 100}}}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/1.jpg", {"closeup_description": null, "closeup_unified_description": "both", "count": 1, "description": "A pin", "extension": "jpg", "extra": {"a": 1}, "filename": "1", "height": 200, "id": "1", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/1.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "url": "https://i.pinimg.com/originals/aa/bb/cc/1.jpg", "width": 100}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%221%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "pinterest", "2: Unsupported story block 'story_pin_new_block'"],
+  ["warning", "pinterest", "2: Unsupported story block 'None'"],
+  ["warning", "pinterest", "2: Unsupported story block 'None'"]
+ ],
+ "messages": [
+  ["directory", {"closeup_description": null, "count": 10, "description": "A pin", "id": "2", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/2.jpg", "width": 100}}, "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.png", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.webp"], "media_id": "a1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.jpg", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.webp"], "media_id": "b1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "height": 1920, "media_id": "v1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1", "media_id": "m1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song.mp3"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a", "media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}}],
+  ["url", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", {"_fallback": ["https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.png", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.webp"], "closeup_description": null, "count": 10, "description": "A pin", "extension": "jpg", "filename": "a1b2c3d4e5f6", "id": "2", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/2.jpg", "width": 100}}, "media_id": "a1b2c3d4e5f6", "num": 1, "page_id": "p1", "story_id": "900", "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.png", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.webp"], "media_id": "a1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.jpg", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.webp"], "media_id": "b1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "height": 1920, "media_id": "v1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1", "media_id": "m1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song.mp3"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a", "media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}, "url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}],
+  ["url", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", {"_fallback": ["https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.jpg", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.webp"], "closeup_description": null, "count": 10, "description": "A pin", "extension": "png", "filename": "b1b2c3d4e5f6", "id": "2", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/2.jpg", "width": 100}}, "media_id": "b1b2c3d4e5f6", "num": 2, "page_id": "p1", "story_id": "900", "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.png", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.webp"], "media_id": "a1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.jpg", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.webp"], "media_id": "b1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "height": 1920, "media_id": "v1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1", "media_id": "m1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song.mp3"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a", "media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}, "url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}],
+  ["url", "https://i.pinimg.com/originals/d1/b2/c3/d1b2c3d4e5f6.jpg", {"_fallback": ["https://i.pinimg.com/originals/d1/b2/c3/d1b2c3d4e5f6.png", "https://i.pinimg.com/originals/d1/b2/c3/d1b2c3d4e5f6.webp"], "closeup_description": null, "count": 10, "description": "A pin", "extension": "jpg", "filename": "d1b2c3d4e5f6", "id": "2", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/2.jpg", "width": 100}}, "media_id": "d1b2c3d4e5f6", "num": 3, "page_id": "p1", "story_id": "900", "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.png", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.webp"], "media_id": "a1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.jpg", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.webp"], "media_id": "b1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "height": 1920, "media_id": "v1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1", "media_id": "m1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song.mp3"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a", "media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}, "url": "https://i.pinimg.com/originals/d1/b2/c3/d1b2c3d4e5f6.jpg", "width": 10}],
+  ["url", "https://i.pinimg.com/originals/e1/b2/c3/e1b2c3d4e5f6.jpg", {"_fallback": ["https://i.pinimg.com/originals/e1/b2/c3/e1b2c3d4e5f6.png", "https://i.pinimg.com/originals/e1/b2/c3/e1b2c3d4e5f6.webp"], "closeup_description": null, "count": 10, "description": "A pin", "extension": "jpg", "filename": "e1b2c3d4e5f6", "id": "2", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/2.jpg", "width": 100}}, "media_id": "e1b2c3d4e5f6", "num": 4, "page_id": "p2", "story_id": "900", "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.png", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.webp"], "media_id": "a1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.jpg", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.webp"], "media_id": "b1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "height": 1920, "media_id": "v1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1", "media_id": "m1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song.mp3"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a", "media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}, "url": "https://i.pinimg.com/originals/e1/b2/c3/e1b2c3d4e5f6.jpg", "width": 10}],
+  ["url", "ytdl:https://v1.pinimg.com/videos/m.m3u8", {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "_ytdl_manifest": "hls", "closeup_description": null, "count": 10, "description": "A pin", "extension": "mp4", "filename": "m", "height": 1920, "id": "2", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/2.jpg", "width": 100}}, "media_id": "v1", "num": 5, "page_id": "p2", "story_id": "900", "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.png", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.webp"], "media_id": "a1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.jpg", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.webp"], "media_id": "b1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "height": 1920, "media_id": "v1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1", "media_id": "m1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song.mp3"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a", "media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}, "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}],
+  ["url", "https://v1.pinimg.com/videos/b.mp4", {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "_ytdl_manifest": "hls", "closeup_description": null, "count": 10, "description": "A pin", "extension": "mp4", "filename": "b", "height": 1920, "id": "2", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/2.jpg", "width": 100}}, "media_id": "", "num": 6, "page_id": "p2", "story_id": "900", "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.png", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.webp"], "media_id": "a1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.jpg", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.webp"], "media_id": "b1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "height": 1920, "media_id": "v1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1", "media_id": "m1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song.mp3"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a", "media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}, "url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}],
+  ["url", "https://v1.pinimg.com/audio/song.mp3", {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "_ytdl_manifest": "hls", "audio_url": "https://v1.pinimg.com/audio/song.mp3", "closeup_description": null, "count": 10, "description": "A pin", "extension": "mp3", "filename": "song", "height": 1920, "id": "m1", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/2.jpg", "width": 100}}, "media_id": "m1", "num": 7, "page_id": "p2", "story_id": "900", "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.png", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.webp"], "media_id": "a1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.jpg", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.webp"], "media_id": "b1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "height": 1920, "media_id": "v1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1", "media_id": "m1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song.mp3"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a", "media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}, "url": "https://v1.pinimg.com/audio/song.mp3", "width": 720}],
+  ["url", "https://v1.pinimg.com/audio/song2.m4a", {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "_ytdl_manifest": "hls", "audio_url": "https://v1.pinimg.com/audio/song2.m4a", "closeup_description": null, "count": 10, "description": "A pin", "extension": "m4a", "filename": "song2", "height": 1920, "id": "m1", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/2.jpg", "width": 100}}, "media_id": "", "num": 8, "page_id": "p2", "story_id": "900", "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.png", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.webp"], "media_id": "a1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.jpg", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.webp"], "media_id": "b1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "height": 1920, "media_id": "v1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1", "media_id": "m1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song.mp3"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a", "media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}, "url": "https://v1.pinimg.com/audio/song2.m4a", "width": 720}],
+  ["url", "text:Some ä text", {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "_ytdl_manifest": "hls", "audio_url": "https://v1.pinimg.com/audio/song2.m4a", "closeup_description": null, "count": 10, "description": "A pin", "extension": "txt", "filename": "text:Some ä text", "height": 1920, "id": "m1", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/2.jpg", "width": 100}}, "media_id": "t1", "num": 9, "page_id": "p2", "story_id": "900", "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.png", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.webp"], "media_id": "a1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.jpg", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.webp"], "media_id": "b1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "height": 1920, "media_id": "v1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1", "media_id": "m1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song.mp3"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a", "media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}, "url": "text:Some ä text", "width": 720}],
+  ["url", "https://i.pinimg.com/originals/f1/b2/c3/f1b2c3d4e5f6.jpg", {"_fallback": ["https://i.pinimg.com/originals/f1/b2/c3/f1b2c3d4e5f6.png", "https://i.pinimg.com/originals/f1/b2/c3/f1b2c3d4e5f6.webp"], "_ytdl_manifest": "hls", "audio_url": "https://v1.pinimg.com/audio/song2.m4a", "closeup_description": null, "count": 10, "description": "A pin", "extension": "jpg", "filename": "f1b2c3d4e5f6", "height": 1920, "id": "m1", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/2.jpg", "width": 100}}, "media_id": "f1b2c3d4e5f6", "num": 10, "page_id": "p2", "story_id": "900", "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.png", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.webp"], "media_id": "a1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"_fallback": ["https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.jpg", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.webp"], "media_id": "b1b2c3d4e5f6", "page_id": "p1", "story_id": "900", "url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "height": 1920, "media_id": "v1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1", "media_id": "m1", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song.mp3"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a", "media_id": "", "page_id": "p2", "story_id": "900", "url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}, "url": "https://i.pinimg.com/originals/f1/b2/c3/f1b2c3d4e5f6.jpg", "width": 720}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%222%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"closeup_description": null, "count": 1, "description": "A pin", "id": "3", "images": {"orig": {"height": 200, "page_id": "p1", "story_id": "901", "url": "https://i.pinimg.com/originals/aa/bb/cc/3.jpg", "width": 100}}, "story_pin_data": {"id": "901", "pages": [{"blocks": [{"image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}]}}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/3.jpg", {"closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "3", "height": 200, "id": "3", "images": {"orig": {"height": 200, "page_id": "p1", "story_id": "901", "url": "https://i.pinimg.com/originals/aa/bb/cc/3.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "p1", "story_id": "901", "story_pin_data": {"id": "901", "pages": [{"blocks": [{"image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}]}, "url": "https://i.pinimg.com/originals/aa/bb/cc/3.jpg", "width": 100}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%223%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"closeup_description": null, "count": 1, "description": "A pin", "id": "4", "images": null, "story_pin_data": {"id": "901", "pages": [{"blocks": [{"image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}]}}],
+  ["url", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", {"_fallback": ["https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.png", "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.webp"], "closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "a1b2c3d4e5f6", "id": "4", "images": null, "media_id": "a1b2c3d4e5f6", "num": 1, "page_id": "p1", "story_id": "901", "story_pin_data": {"id": "901", "pages": [{"blocks": [{"image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}]}, "url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%224%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"closeup_description": null, "count": 1, "description": "A pin", "id": "5", "images": {"orig": {"height": 200, "page_id": "p1", "story_id": "901", "url": "https://i.pinimg.com/originals/aa/bb/cc/5.jpg", "width": 100}}, "story_pin_data": {"id": "901", "pages": [{"blocks": [{"image_signature": null, "type": "story_pin_image_block"}], "id": "p1"}]}}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/5.jpg", {"closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "5", "height": 200, "id": "5", "images": {"orig": {"height": 200, "page_id": "p1", "story_id": "901", "url": "https://i.pinimg.com/originals/aa/bb/cc/5.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "p1", "story_id": "901", "story_pin_data": {"id": "901", "pages": [{"blocks": [{"image_signature": null, "type": "story_pin_image_block"}], "id": "p1"}]}, "url": "https://i.pinimg.com/originals/aa/bb/cc/5.jpg", "width": 100}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%225%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "pinterest", "16: Error when extracting download URLs (TypeError: 'NoneType' object is not subscriptable)"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%2216%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"carousel_data": {"carousel_slots": [{"images": {"60x60": {"url": "https://i.pinimg.com/60x60/c1.jpg"}, "736x": {"url": "https://i.pinimg.com/736x/aa/bb/736x/c1.jpg"}}, "media_id": "c1", "title": "x", "url": "https://i.pinimg.com/originals/aa/bb/736x/c1.jpg"}, {"images": {"474x": {"url": "https://i.pinimg.com/474x/aa/c2.png"}}, "media_id": "c2", "url": "https://i.pinimg.com/originals/aa/c2.png"}]}, "closeup_description": null, "count": 2, "description": "A pin", "id": "6", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/6.jpg", "width": 100}}, "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"height": 1920, "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/736x/c1.jpg", {"carousel_data": {"carousel_slots": [{"images": {"60x60": {"url": "https://i.pinimg.com/60x60/c1.jpg"}, "736x": {"url": "https://i.pinimg.com/736x/aa/bb/736x/c1.jpg"}}, "media_id": "c1", "title": "x", "url": "https://i.pinimg.com/originals/aa/bb/736x/c1.jpg"}, {"images": {"474x": {"url": "https://i.pinimg.com/474x/aa/c2.png"}}, "media_id": "c2", "url": "https://i.pinimg.com/originals/aa/c2.png"}]}, "closeup_description": null, "count": 2, "description": "A pin", "extension": "jpg", "filename": "c1", "id": "6", "images": {"60x60": {"url": "https://i.pinimg.com/60x60/c1.jpg"}, "736x": {"url": "https://i.pinimg.com/736x/aa/bb/736x/c1.jpg"}}, "media_id": "c1", "num": 1, "page_id": "", "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"height": 1920, "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}, "title": "x", "url": "https://i.pinimg.com/originals/aa/bb/736x/c1.jpg"}],
+  ["url", "https://i.pinimg.com/originals/aa/c2.png", {"carousel_data": {"carousel_slots": [{"images": {"60x60": {"url": "https://i.pinimg.com/60x60/c1.jpg"}, "736x": {"url": "https://i.pinimg.com/736x/aa/bb/736x/c1.jpg"}}, "media_id": "c1", "title": "x", "url": "https://i.pinimg.com/originals/aa/bb/736x/c1.jpg"}, {"images": {"474x": {"url": "https://i.pinimg.com/474x/aa/c2.png"}}, "media_id": "c2", "url": "https://i.pinimg.com/originals/aa/c2.png"}]}, "closeup_description": null, "count": 2, "description": "A pin", "extension": "png", "filename": "c2", "id": "6", "images": {"474x": {"url": "https://i.pinimg.com/474x/aa/c2.png"}}, "media_id": "c2", "num": 2, "page_id": "", "story_pin_data": {"id": "900", "pages": [{"blocks": [{"image": {"images": {"originals": {"url": "https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6.jpg", "width": 10}}}, "image_signature": "a1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image": {"images": {"originals": {"url": "https://i.pinimg.com/originals/b1/b2/c3/b1b2c3d4e5f6.png", "width": 10}}}, "image_signature": "b1b2c3d4e5f6", "type": "story_pin_image_block"}, {"image_signature": "d1b2c3d4e5f6", "type": "story_pin_image_block"}], "id": "p1"}, {"blocks": [{"type": "story_pin_image_block"}, {"type": "story_pin_video_block", "video": {"id": "v1", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_MOBILE": {"height": 1920, "url": "https://v1.pinimg.com/videos/m.m3u8", "width": 1080}}}}, {"type": "other", "video": {"id": null, "video_list": {"V_EXP3": {"url": "https://v1.pinimg.com/videos/a.mp4"}, "V_EXP7": {"url": "https://v1.pinimg.com/videos/b.mp4", "width": 720}, "V_EXP8": {"url": "https://v1.pinimg.com/videos/c.mp4", "width": 720}}}}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song.mp3", "id": "m1"}, "type": "story_pin_music_block"}, {"audio": {"audio_url": "https://v1.pinimg.com/audio/song2.m4a"}, "type": "sound"}, {"id": "t1", "text": "Some ä text", "type": "story_pin_paragraph_block"}, {"type": "story_pin_product_sticker_block"}, {"type": "story_pin_static_sticker_block"}, {"image_signature": "f1b2c3d4e5f6", "type": "story_pin_new_block"}], "id": "p2", "image_signature": "e1b2c3d4e5f6"}, {"blocks": [{"type": null}, {}]}]}, "title": "x", "url": "https://i.pinimg.com/originals/aa/c2.png"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%226%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"closeup_description": null, "count": 1, "description": "A pin", "id": "7", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/7.jpg", "width": 100}}, "videos": {"id": "9", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_WEB": {"height": 1920, "url": "https://v1.pinimg.com/videos/web.m3u8", "width": 1080}, "V_HLSV4": {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "height": 1920, "url": "https://v1.pinimg.com/videos/four.m3u8", "width": 1080}}}}],
+  ["url", "ytdl:https://v1.pinimg.com/videos/four.m3u8", {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "_ytdl_manifest": "hls", "closeup_description": null, "count": 1, "description": "A pin", "extension": "mp4", "filename": "four", "height": 1920, "id": "7", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/7.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "url": "https://v1.pinimg.com/videos/four.m3u8", "videos": {"id": "9", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}, "V_HLSV3_WEB": {"height": 1920, "url": "https://v1.pinimg.com/videos/web.m3u8", "width": 1080}, "V_HLSV4": {"_fallback": ["https://v1.pinimg.com/videos/720p/v.mp4"], "height": 1920, "url": "https://v1.pinimg.com/videos/four.m3u8", "width": 1080}}}, "width": 1080}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%227%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "pinterest", "8: Error when extracting download URLs (ValueError: max() arg is an empty sequence)"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%228%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"closeup_description": null, "count": 1, "description": "A pin", "id": "9", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/9.jpg", "width": 100}}, "videos": {"id": "9", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}}}}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/9.jpg", {"closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "9", "height": 200, "id": "9", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/9.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "url": "https://i.pinimg.com/originals/aa/bb/cc/9.jpg", "videos": {"id": "9", "video_list": {"V_720P": {"height": 1280, "url": "https://v1.pinimg.com/videos/720p/v.mp4", "width": 720}}}, "width": 100}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%229%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"closeup_description": null, "count": 0, "description": "A pin", "id": "10", "images": {}, "videos": null}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%2210%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "pinterest", "11: Error when extracting download URLs (StopIteration: )"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%2211%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'int' object has no attribute 'strip'"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%2212%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'get'"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%2213%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "pinterest", "14: Error when extracting download URLs (KeyError: 'id')"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%2214%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"closeup_description": null, "count": 1, "description": "A pin", "id": "15", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/15.jpg", "width": 100}}, "videos": {"id": "9", "video_list": {"V_HLSV3_WEB": {"height": 1920, "url": "https://v1.pinimg.com/videos/web.m3u8", "width": 1080}}}}],
+  ["url", "ytdl:https://v1.pinimg.com/videos/web.m3u8", {"_ytdl_manifest": "hls", "closeup_description": null, "count": 1, "description": "A pin", "extension": "mp4", "filename": "web", "height": 1920, "id": "15", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/15.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "url": "https://v1.pinimg.com/videos/web.m3u8", "videos": {"id": "9", "video_list": {"V_HLSV3_WEB": {"height": 1920, "url": "https://v1.pinimg.com/videos/web.m3u8", "width": 1080}}}, "width": 1080}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%2215%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested pin could not be found"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%22404%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestRelatedPinExtractor",
+ "directory": ["{category}", "related {original_pin[id]}"],
+ "error": ["NotFoundError", "Requested pin could not be found"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%22403%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "related-pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "API request failed"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "pinterest", "'500 Internal Server Error' for 'https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%22500%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url='"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%22500%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%22500%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "API request failed"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%22401%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'resource_response'"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%22200%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://de.pinterest.com/someone/a-board/", {"_extractor": "PinterestBoardExtractor", "id": "1", "name": "A board", "owner": {"username": "someone"}, "section_count": 2, "url": "/someone/a-board/"}],
+  ["queue", "https://de.pinterest.com/someone/b/", {"_extractor": "PinterestBoardExtractor", "id": "549", "name": "A board", "owner": {"username": "someone"}, "section_count": 2, "url": "/someone/b/"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://de.pinterest.com/resource/BoardsResource/get/?data=%7B%22options%22%3A%7B%22sort%22%3A%22last_pinned_to%22%2C%22field_set_key%22%3A%22profile_grid_item%22%2C%22filter_stories%22%3Afalse%2C%22username%22%3A%22some+one%22%2C%22page_size%22%3A25%2C%22include_archived%22%3Atrue%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://de.pinterest.com/resource/BoardsResource/get/?data=%7B%22options%22%3A%7B%22sort%22%3A%22last_pinned_to%22%2C%22field_set_key%22%3A%22profile_grid_item%22%2C%22filter_stories%22%3Afalse%2C%22username%22%3A%22some+one%22%2C%22page_size%22%3A25%2C%22include_archived%22%3Atrue%2C%22bookmarks%22%3A%5B%22bm1%22%5D%7D%7D&source_url="}
+ ],
+ "root": "https://de.pinterest.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.pinterest.co.uk/someone/a-board/", {"_extractor": "PinterestBoardExtractor", "id": "549", "name": "A board", "owner": {"username": "someone"}, "section_count": 2, "url": "/someone/a-board/"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.co.uk/resource/BoardsResource/get/?data=%7B%22options%22%3A%7B%22sort%22%3A%22last_pinned_to%22%2C%22field_set_key%22%3A%22profile_grid_item%22%2C%22filter_stories%22%3Afalse%2C%22username%22%3A%22some+one%22%2C%22page_size%22%3A25%2C%22include_archived%22%3Atrue%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.co.uk",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestAllpinsExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"closeup_description": null, "count": 1, "description": "A pin", "id": "21", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/21.jpg", "width": 100}}, "user": "someone"}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/21.jpg", {"closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "21", "height": 200, "id": "21", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/21.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "url": "https://i.pinimg.com/originals/aa/bb/cc/21.jpg", "user": "someone", "width": 100}],
+  ["directory", {"closeup_description": null, "count": 1, "description": "A pin", "id": "22", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/22.jpg", "width": 100}}, "user": "someone"}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/22.jpg", {"closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "22", "height": 200, "id": "22", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/22.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "url": "https://i.pinimg.com/originals/aa/bb/cc/22.jpg", "user": "someone", "width": 100}],
+  ["directory", {"closeup_description": null, "count": 1, "description": "A pin", "id": "23", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/23.jpg", "width": 100}}, "user": "someone"}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/23.jpg", {"closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "23", "height": 200, "id": "23", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/23.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "url": "https://i.pinimg.com/originals/aa/bb/cc/23.jpg", "user": "someone", "width": 100}]
+ ],
+ "order": [2, 2, 2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://pinterest.example/resource/UserPinsResource/get/?data=%7B%22options%22%3A%7B%22is_own_profile_pins%22%3Afalse%2C%22username%22%3A%22someone%22%2C%22field_set_key%22%3A%22grid_item%22%2C%22pin_filter%22%3Anull%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www2.pinterest.example/first"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www2.pinterest.example/resource/UserPinsResource/get/?data=%7B%22options%22%3A%7B%22is_own_profile_pins%22%3Afalse%2C%22username%22%3A%22someone%22%2C%22field_set_key%22%3A%22grid_item%22%2C%22pin_filter%22%3Anull%2C%22bookmarks%22%3A%5B%22bm1%22%2C%22x%22%5D%7D%7D&source_url="}
+ ],
+ "root": "https://pinterest.example",
+ "status": 0,
+ "subcategory": "allpins"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestCreatedExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"closeup_description": null, "count": 1, "description": "A pin", "id": "24", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/24.jpg", "width": 100}}, "user": "someone"}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/24.jpg", {"closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "24", "height": 200, "id": "24", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/24.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "url": "https://i.pinimg.com/originals/aa/bb/cc/24.jpg", "user": "someone", "width": 100}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://pinterest.example/resource/UserActivityPinsResource/get/?data=%7B%22options%22%3A%7B%22exclude_add_pin_rep%22%3Atrue%2C%22field_set_key%22%3A%22grid_item%22%2C%22is_own_profile_pins%22%3Afalse%2C%22username%22%3A%22someone%22%7D%7D&source_url="}
+ ],
+ "root": "https://pinterest.example",
+ "status": 0,
+ "subcategory": "created"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestCreatedExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"closeup_description": null, "count": 1, "description": "A pin", "id": "24", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/24.jpg", "width": 100}}, "user": "someone"}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/24.jpg", {"closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "24", "height": 200, "id": "24", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/24.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "url": "https://i.pinimg.com/originals/aa/bb/cc/24.jpg", "user": "someone", "width": 100}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/UserActivityPinsResource/get/?data=%7B%22options%22%3A%7B%22exclude_add_pin_rep%22%3Atrue%2C%22field_set_key%22%3A%22grid_item%22%2C%22is_own_profile_pins%22%3Afalse%2C%22username%22%3A%22someone%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "created"
+},
+{
+ "archive": "{board[id]}_{id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestSectionExtractor",
+ "directory": ["{category}", "{board[owner][username]}", "{board[name]}", "{section[title]}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}}, "closeup_description": null, "count": 1, "description": "A pin", "id": "31", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/31.jpg", "width": 100}}, "section": {"id": "777", "title": "A section"}}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/31.jpg", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}}, "closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "31", "height": 200, "id": "31", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/31.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "section": {"id": "777", "title": "A section"}, "url": "https://i.pinimg.com/originals/aa/bb/cc/31.jpg", "width": 100}],
+  ["directory", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}}, "count": 1, "id": "32", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/32.jpg", "width": 100}}, "section": {"id": "777", "title": "A section"}}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/32.jpg", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}}, "count": 1, "extension": "jpg", "filename": "32", "height": 200, "id": "32", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/32.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "section": {"id": "777", "title": "A section"}, "url": "https://i.pinimg.com/originals/aa/bb/cc/32.jpg", "width": 100}]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/BoardSectionResource/get/?data=%7B%22options%22%3A%7B%22board_slug%22%3A%22a-board%22%2C%22section_slug%22%3A%22a+section%22%2C%22username%22%3A%22someone%22%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pinterest.com/resource/BoardSectionPinsResource/get/?data=%7B%22options%22%3A%7B%22section_id%22%3A%22777%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "section"
+},
+{
+ "archive": "{board[id]}_{id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestSectionExtractor",
+ "directory": ["{category}", "{board[owner][username]}", "{board[name]}", "{section[title]}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}}, "closeup_description": null, "count": 1, "description": "A pin", "id": "33", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/33.jpg", "width": 100}}, "section": {"id": "777", "title": "A section"}}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/33.jpg", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}}, "closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "33", "height": 200, "id": "33", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/33.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "section": {"id": "777", "title": "A section"}, "url": "https://i.pinimg.com/originals/aa/bb/cc/33.jpg", "width": 100}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/BoardSectionResource/get/?data=%7B%22options%22%3A%7B%22section_id%22%3A%22777%22%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pinterest.com/resource/BoardSectionPinsResource/get/?data=%7B%22options%22%3A%7B%22section_id%22%3A%22777%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "section"
+},
+{
+ "archive": "{board[id]}_{id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestSectionExtractor",
+ "directory": ["{category}", "{board[owner][username]}", "{board[name]}", "{section[title]}"],
+ "error": ["KeyError", "'board'"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/BoardSectionResource/get/?data=%7B%22options%22%3A%7B%22section_id%22%3A%22778%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "section"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestSearchExtractor",
+ "directory": ["{category}", "Search", "{search}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"closeup_description": null, "count": 1, "description": "A pin", "id": "41", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/41.jpg", "width": 100}}, "search": "nature & sea"}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/41.jpg", {"closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "41", "height": 200, "id": "41", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/41.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "search": "nature & sea", "url": "https://i.pinimg.com/originals/aa/bb/cc/41.jpg", "width": 100}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/BaseSearchResource/get/?data=%7B%22options%22%3A%7B%22query%22%3A%22nature+%26+sea%22%2C%22scope%22%3A%22pins%22%2C%22rs%22%3A%22typed%22%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pinterest.com/resource/BaseSearchResource/get/?data=%7B%22options%22%3A%7B%22query%22%3A%22nature+%26+sea%22%2C%22scope%22%3A%22pins%22%2C%22rs%22%3A%22typed%22%2C%22bookmarks%22%3A%5B%22bm1%22%5D%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestSearchExtractor",
+ "directory": ["{category}", "Search", "{search}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/BaseSearchResource/get/?data=%7B%22options%22%3A%7B%22query%22%3A%22nothing%22%2C%22scope%22%3A%22pins%22%2C%22rs%22%3A%22typed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{board[id]}_{id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestBoardExtractor",
+ "directory": ["{category}", "{board[owner][username]}", "{board[name]}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}, "section_count": 2, "url": "/someone/a-board/"}, "closeup_description": null, "count": 1, "description": "A pin", "id": "51", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/51.jpg", "width": 100}}}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/51.jpg", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}, "section_count": 2, "url": "/someone/a-board/"}, "closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "51", "height": 200, "id": "51", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/51.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "url": "https://i.pinimg.com/originals/aa/bb/cc/51.jpg", "width": 100}],
+  ["directory", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}, "section_count": 2, "url": "/someone/a-board/"}, "closeup_description": null, "count": 1, "description": "A pin", "id": "52", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/52.jpg", "width": 100}}}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/52.jpg", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}, "section_count": 2, "url": "/someone/a-board/"}, "closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "52", "height": 200, "id": "52", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/52.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "url": "https://i.pinimg.com/originals/aa/bb/cc/52.jpg", "width": 100}],
+  ["queue", "https://www.pinterest.com/someone/a-board/id:777", {"_extractor": "PinterestSectionExtractor"}],
+  ["queue", "https://www.pinterest.com/someone/a-board/id:778", "="]
+ ],
+ "order": [4, 4, 5, 5, 5, 5],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A%7B%22slug%22%3A%22a-board%22%2C%22username%22%3A%22someone%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pinterest.com/resource/BoardSectionsResource/get/?data=%7B%22options%22%3A%7B%22board_id%22%3A%22549%22%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pinterest.com/resource/BoardSectionsResource/get/?data=%7B%22options%22%3A%7B%22board_id%22%3A%22549%22%2C%22bookmarks%22%3A%5B%22s1%22%5D%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A%7B%22board_id%22%3A%22549%22%2C%22field_set_key%22%3A%22react_grid_pin%22%2C%22prepend%22%3Afalse%2C%22bookmarks%22%3Anull%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A%7B%22board_id%22%3A%22549%22%2C%22field_set_key%22%3A%22react_grid_pin%22%2C%22prepend%22%3Afalse%2C%22bookmarks%22%3A%5B%22bm1%22%5D%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "{board[id]}_{id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestBoardExtractor",
+ "directory": ["{category}", "{board[owner][username]}", "{board[name]}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'get'"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}, "section_count": 2, "url": "/someone/a-board/"}, "closeup_description": null, "count": 1, "description": "A pin", "id": "53", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/53.jpg", "width": 100}}}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/53.jpg", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}, "section_count": 2, "url": "/someone/a-board/"}, "closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "53", "height": 200, "id": "53", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/53.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "url": "https://i.pinimg.com/originals/aa/bb/cc/53.jpg", "width": 100}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A%7B%22slug%22%3A%22a+board%22%2C%22username%22%3A%22someone%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A%7B%22board_id%22%3A%22549%22%2C%22field_set_key%22%3A%22react_grid_pin%22%2C%22prepend%22%3Afalse%2C%22bookmarks%22%3Anull%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "{board[id]}_{id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestBoardExtractor",
+ "directory": ["{category}", "{board[owner][username]}", "{board[name]}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'startswith'"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A%7B%22slug%22%3A%22empty%22%2C%22username%22%3A%22someone%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A%7B%22board_id%22%3A%22549%22%2C%22field_set_key%22%3A%22react_grid_pin%22%2C%22prepend%22%3Afalse%2C%22bookmarks%22%3Anull%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestRelatedPinExtractor",
+ "directory": ["{category}", "related {original_pin[id]}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"closeup_description": null, "count": 1, "description": "A pin", "id": "62", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/62.jpg", "width": 100}}, "original_pin": {"closeup_description": null, "description": "  A pin \n", "id": "61", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/61.jpg", "width": 100}}}}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/62.jpg", {"closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "62", "height": 200, "id": "62", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/62.jpg", "width": 100}}, "media_id": "", "num": 1, "original_pin": {"closeup_description": null, "description": "  A pin \n", "id": "61", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/61.jpg", "width": 100}}}, "page_id": "", "url": "https://i.pinimg.com/originals/aa/bb/cc/62.jpg", "width": 100}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%2261%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pinterest.com/resource/RelatedPinFeedResource/get/?data=%7B%22options%22%3A%7B%22pin%22%3A%2261%22%2C%22add_vase%22%3Atrue%2C%22pins_only%22%3Atrue%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "related-pin"
+},
+{
+ "archive": "{board[id]}_{id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestRelatedBoardExtractor",
+ "directory": ["{category}", "{board[owner][username]}", "{board[name]}", "related"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}, "section_count": 2, "url": "/someone/a-board/"}, "closeup_description": null, "count": 1, "description": "A pin", "id": "63", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/63.jpg", "width": 100}}}],
+  ["url", "https://i.pinimg.com/originals/aa/bb/cc/63.jpg", {"board": {"id": "549", "name": "A board", "owner": {"username": "someone"}, "section_count": 2, "url": "/someone/a-board/"}, "closeup_description": null, "count": 1, "description": "A pin", "extension": "jpg", "filename": "63", "height": 200, "id": "63", "images": {"orig": {"height": 200, "url": "https://i.pinimg.com/originals/aa/bb/cc/63.jpg", "width": 100}}, "media_id": "", "num": 1, "page_id": "", "url": "https://i.pinimg.com/originals/aa/bb/cc/63.jpg", "width": 100}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A%7B%22slug%22%3A%22a-board%22%2C%22username%22%3A%22someone%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pinterest.com/resource/BoardContentRecommendationResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%22549%22%2C%22type%22%3A%22board%22%2C%22add_vase%22%3Atrue%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "related-board"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinitExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.pinterest.com/pin/71/sent/?sfo=1", {"_extractor": "PinterestPinExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pinterest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://api.pinterest.com/url_shortener/abcde/redirect/"}
+ ],
+ "root": "https://pin.it",
+ "status": 0,
+ "subcategory": "pinit"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinitExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.pinterest.com/someone/a-board/?utm=1", {"_extractor": "PinterestBoardExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pinterest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://api.pinterest.com/url_shortener/abcde/redirect/"}
+ ],
+ "root": "https://pin.it",
+ "status": 0,
+ "subcategory": "pinit"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinitExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested pin could not be found"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pinterest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://api.pinterest.com/url_shortener/abcde/redirect/"}
+ ],
+ "root": "https://pin.it",
+ "status": 0,
+ "subcategory": "pinit"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinitExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested pin could not be found"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pinterest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://api.pinterest.com/url_shortener/abcde/redirect/"}
+ ],
+ "root": "https://pin.it",
+ "status": 0,
+ "subcategory": "pinit"
+}]

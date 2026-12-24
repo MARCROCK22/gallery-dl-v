@@ -50,3 +50,4 @@ jobs:
       - run: python3 tools/replay/record.py --check build/upstream
       - run: python3 tools/replay/classes.py build/upstream && git diff --exit-code
       - run: python3 tools/gen-formatter-tests.py build/upstream && git diff --exit-code
+      - run: python3 tools/gen-downloader-tests.py build/upstream && git diff --exit-code

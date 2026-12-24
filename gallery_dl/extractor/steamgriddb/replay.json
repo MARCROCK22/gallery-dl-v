@@ -1,0 +1,47 @@
+{
+ "cases": [
+  {"url": "https://www.steamgriddb.com/grid/132605",
+   "responses": [
+    {"url": "https://www.steamgriddb.com/api/public/asset/grid/132605", "json": {"success": true, "data": {"asset": {"id": 1, "url": "https://cdn2.steamgriddb.com/grid/0001.PNG", "game": {"id": 9, "name": "G"}, "fake_png": "https://cdn2.steamgriddb.com/fake/a%20b.png"}}}}
+   ]},
+  {"url": "https://www.steamgriddb.com/hero/2", "options": {"download-fake-png": false},
+   "responses": [
+    {"url": "https://www.steamgriddb.com/api/public/asset/hero/2", "json": {"success": true, "data": {"asset": {"id": 2, "url": "https://cdn2.steamgriddb.com/grid/0002.PNG", "game": {"id": 9, "name": "G"}, "fake_png": "https://x/y.png"}}}}
+   ]},
+  {"url": "steamgriddb.com/logo/3",
+   "responses": [
+    {"url": "https://www.steamgriddb.com/api/public/asset/logo/3", "json": {"success": true, "data": {"asset": {"id": 3, "url": "https://cdn2.steamgriddb.com/grid/0003.PNG", "game": {"id": 9, "name": "G"}, "fake_png": null}}}}
+   ]},
+  {"url": "https://www.steamgriddb.com/icon/4",
+   "responses": [
+    {"url": "https://www.steamgriddb.com/api/public/asset/icon/4", "json": {"success": true, "data": {"asset": null}}}
+   ]},
+  {"url": "https://www.steamgriddb.com/icon/5",
+   "responses": [
+    {"url": "https://www.steamgriddb.com/api/public/asset/icon/5", "json": {"success": false, "error": "Some error"}}
+   ]},
+  {"url": "https://www.steamgriddb.com/game/1234/grids",
+   "responses": [
+    {"url": "https://www.steamgriddb.com/api/public/search/assets", "method": "POST", "json": {"success": true, "data": {"assets": [{"id": 1, "url": "https://cdn2.steamgriddb.com/grid/0001.PNG", "game": {"id": 9, "name": "G"}}, {"id": 3, "url": "https://cdn2.steamgriddb.com/grid/0003.PNG"}], "game": {"id": 8}, "total": 50}}},
+    {"url": "https://www.steamgriddb.com/api/public/search/assets", "method": "POST", "json": {"success": true, "data": {"assets": [{"id": 4, "url": "https://cdn2.steamgriddb.com/grid/0004.PNG", "game": null}], "game": {"id": 7}, "total": 50}}},
+    {"url": "https://www.steamgriddb.com/api/public/search/assets", "method": "POST", "json": {"success": true, "data": {"assets": [], "total": 50}}}
+   ]},
+  {"url": "https://www.steamgriddb.com/collection/332/heroes/3", "options": {"sort": "age_asc", "static": false, "animated": false, "humor": false, "nsfw": false, "epilepsy": false, "untagged": false, "dimensions": "1920x620,1600x650", "styles": ["material"], "languages": "en,ja", "file-types": "png,jpg,jpeg,webp"},
+   "responses": [
+    {"url": "https://www.steamgriddb.com/api/public/search/assets", "method": "POST", "json": {"success": true, "data": {"assets": [], "total": 0}}}
+   ]},
+  {"url": "https://www.steamgriddb.com/game/0/logos/0", "options": {"dimensions": "x", "styles": ["white", "all"], "file-types": ["all"]},
+   "responses": [
+    {"url": "https://www.steamgriddb.com/api/public/search/assets", "method": "POST", "json": {"success": true, "data": {"assets": [], "total": -48}}}
+   ]},
+  {"url": "https://www.steamgriddb.com/game/5279790/icons", "options": {"dimensions": ["8x8", "1024x1024"], "file-types": ["ico"], "styles": []},
+   "responses": [
+    {"url": "https://www.steamgriddb.com/api/public/search/assets", "method": "POST", "json": {"success": false, "error": "Bad"}}
+   ]},
+  {"url": "https://www.steamgriddb.com/game/1/icons", "options": {"sort": "new"}},
+  {"url": "https://www.steamgriddb.com/game/1/grids", "options": {"dimensions": "8x8"}},
+  {"url": "https://www.steamgriddb.com/game/1/grids", "options": {"styles": "alternate,custom"}},
+  {"url": "https://www.steamgriddb.com/game/1/logos", "options": {"languages": ["en", "xx"]}},
+  {"url": "https://www.steamgriddb.com/game/1/logos", "options": {"file-types": ["png", 7]}}
+ ]
+}

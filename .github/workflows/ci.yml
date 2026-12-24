@@ -46,7 +46,8 @@ jobs:
           repository: mikf/gallery-dl
           ref: 856b72931b3a51fda276e557fd6ad1d266db9940
           path: build/upstream
-      - run: pip install -q requests==2.32.5
+      - run: pip install -q requests==2.32.5 urllib3==2.5.0
       - run: python3 tools/replay/record.py --check build/upstream
       - run: python3 tools/replay/classes.py build/upstream && git diff --exit-code
       - run: python3 tools/gen-formatter-tests.py build/upstream && git diff --exit-code
+      - run: python3 tools/gen-downloader-tests.py build/upstream && git diff --exit-code

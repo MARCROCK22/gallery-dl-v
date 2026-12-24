@@ -1,0 +1,28 @@
+{
+ "cases": [
+  {"url": "https://www.wikifeet.com/Some_Name",
+   "responses": [
+    {"url": "https://www.wikifeet.com/Some_Name", "text": "<script>{\"cname\":\"Some &quot;Name&quot;\",\"bplace\":\"Some &amp; Place\",\"bdate\":\"1990-01-15T00:00:00\",\"ssize\":7.5,\"score\":4.25,\"cname\":\"Some &quot;Name&quot;\",\"gallery\":[{\"pid\": 123, \"pw\": 800, \"ph\": 600, \"tags\": \"CTNASB\"},{\"pid\": \"45\", \"pw\": null, \"ph\": 1, \"tags\": \"XCY\"},{\"pid\": 6, \"pw\": 1, \"ph\": 2, \"tags\": \"\"}],\"x\":1}"}
+   ]},
+  {"url": "http://wikifeetx.com/Some_Name?x", "options": {"wikifeetx": {"page-reverse": true}},
+   "responses": [
+    {"url": "http://wikifeetx.com/Some_Name", "text": "<script>{\"cname\":\"Some &quot;Name&quot;\",\"bplace\":\"Some &amp; Place\",\"bdate\":\"1990-01-15T00:00:00\",\"ssize\":7.5,\"score\":4.25,\"cname\":\"Some &quot;Name&quot;\",\"gallery\":[{\"pid\": 1, \"pw\": 1, \"ph\": 1, \"tags\": \"C\"},{\"pid\": 2, \"pw\": 1, \"ph\": 1, \"tags\": \"B\"}],\"x\":1}"}
+   ]},
+  {"url": "https://men.wikifeet.com/Some_Name",
+   "responses": [
+    {"url": "https://men.wikifeet.com/Some_Name", "text": ""}
+   ]},
+  {"url": "https://www.wikifeet.com/broken",
+   "responses": [
+    {"url": "https://www.wikifeet.com/broken", "text": "\"gallery\":[{\"pid\":},],"}
+   ]},
+  {"url": "https://www.wikifeet.com/tags",
+   "responses": [
+    {"url": "https://www.wikifeet.com/tags", "text": "<script>{\"cname\":\"Some &quot;Name&quot;\",\"bplace\":\"Some &amp; Place\",\"bdate\":\"1990-01-15T00:00:00\",\"ssize\":7.5,\"score\":4.25,\"cname\":\"Some &quot;Name&quot;\",\"gallery\":[{\"pid\": 1, \"pw\": 1, \"ph\": 1, \"tags\": null}],\"x\":1}"}
+   ]},
+  {"url": "https://www.wikifeet.com/missing",
+   "responses": [
+    {"url": "https://www.wikifeet.com/missing", "text": "", "status": 404, "reason": "Not Found"}
+   ]}
+ ]
+}

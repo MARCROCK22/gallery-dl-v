@@ -1,0 +1,265 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "tenor",
+ "class": "TenorImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created": 1700000011.5, "date": {"$date": "2023-11-14T22:13:31"}, "description": "about 11", "duration": 1.5, "format": "gif", "height": 200, "id": "11", "id_format": "11gifID", "media_formats": {"gif": {"duration": 1.5, "name": "gif", "size": 1011, "url": "https://media.example.org/m/11gifID/some-name.gif"}, "mp4": {"dims": [111, 200], "duration": 1.5, "size": 1011, "url": "https://media.example.org/m/11mp4ID/some-name.mp4"}, "webm": {"dims": [111, 200], "duration": 1.5, "size": 1011, "url": "https://media.example.org/m/11webmID/some-name.webm"}}, "size": 1011, "tags": ["a", "b"], "title": "Title 11", "user": {"username": "some_user"}, "width": 111}],
+  ["url", "https://media.example.org/m/11gifID/some-name.gif", {"created": 1700000011.5, "date": {"$date": "2023-11-14T22:13:31"}, "description": "about 11", "duration": 1.5, "extension": "gif", "filename": "some-name", "format": "gif", "height": 200, "id": "11", "id_format": "11gifID", "media_formats": {"gif": {"duration": 1.5, "name": "gif", "size": 1011, "url": "https://media.example.org/m/11gifID/some-name.gif"}, "mp4": {"dims": [111, 200], "duration": 1.5, "size": 1011, "url": "https://media.example.org/m/11mp4ID/some-name.mp4"}, "webm": {"dims": [111, 200], "duration": 1.5, "size": 1011, "url": "https://media.example.org/m/11webmID/some-name.webm"}}, "size": 1011, "tags": ["a", "b"], "title": "Title 11", "user": {"username": "some_user"}, "width": 111}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tenor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tenor.com/view/11"}
+ ],
+ "root": "https://tenor.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "tenor",
+ "class": "TenorImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created": 1700000012.5, "date": {"$date": "2023-11-14T22:13:32"}, "description": "about 12", "duration": 1.5, "format": "webp", "height": 200, "id": "12", "id_format": "12webpID", "media_formats": {"gif": {"dims": [112, 200], "duration": 1.5, "size": 1012, "url": "https://media.example.org/m/12gifID/some-name.gif"}, "webp": {"duration": 1.5, "name": "webp", "size": 1012, "url": "https://media.example.org/m/12webpID/some-name.webp"}}, "size": 1012, "tags": ["a", "b"], "title": "No suffix", "user": {"username": "some_user"}, "width": 112}],
+  ["url", "https://media.example.org/m/12webpID/some-name.webp", {"created": 1700000012.5, "date": {"$date": "2023-11-14T22:13:32"}, "description": "about 12", "duration": 1.5, "extension": "webp", "filename": "some-name", "format": "webp", "height": 200, "id": "12", "id_format": "12webpID", "media_formats": {"gif": {"dims": [112, 200], "duration": 1.5, "size": 1012, "url": "https://media.example.org/m/12gifID/some-name.gif"}, "webp": {"duration": 1.5, "name": "webp", "size": 1012, "url": "https://media.example.org/m/12webpID/some-name.webp"}}, "size": 1012, "tags": ["a", "b"], "title": "No suffix", "user": {"username": "some_user"}, "width": 112}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tenor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tenor.com/view/12"}
+ ],
+ "root": "https://tenor.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "tenor",
+ "class": "TenorImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "tenor", "13: Selected format(s) not available"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tenor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tenor.com/view/13"}
+ ],
+ "root": "https://tenor.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "tenor",
+ "class": "TenorImageExtractor",
+ "directory": ["{category}"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tenor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tenor.com/view/14"}
+ ],
+ "root": "https://tenor.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "tenor",
+ "class": "TenorImageExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "expected string or bytes-like object"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tenor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tenor.com/view/15"}
+ ],
+ "root": "https://tenor.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "tenor",
+ "class": "TenorImageExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'popitem(): dictionary is empty'"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tenor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tenor.com/view/16"}
+ ],
+ "root": "https://tenor.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "tenor",
+ "class": "TenorImageExtractor",
+ "directory": ["{category}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tenor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tenor.com/view/17"}
+ ],
+ "root": "https://tenor.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "tenor",
+ "class": "TenorImageExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'endswith'"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tenor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tenor.com/view/18"}
+ ],
+ "root": "https://tenor.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "tenor",
+ "class": "TenorSearchExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {"search_tags": "some <words>"},
+ "log": [
+  ["warning", "tenor", "2: Selected format(s) not available"]
+ ],
+ "messages": [
+  ["directory", {"created": 1700000001.5, "date": {"$date": "2023-11-14T22:13:21"}, "description": "about 1", "duration": 1.5, "format": "gif", "height": 200, "id": "1", "id_format": "1gifID", "media_formats": {"gif": {"duration": 1.5, "name": "gif", "size": 1001, "url": "https://media.example.org/m/1gifID/some-name.gif"}}, "size": 1001, "tags": ["a", "b"], "title": "Title 1", "user": {"username": "some_user"}, "width": 101}],
+  ["url", "https://media.example.org/m/1gifID/some-name.gif", {"created": 1700000001.5, "date": {"$date": "2023-11-14T22:13:21"}, "description": "about 1", "duration": 1.5, "extension": "gif", "filename": "some-name", "format": "gif", "height": 200, "id": "1", "id_format": "1gifID", "media_formats": {"gif": {"duration": 1.5, "name": "gif", "size": 1001, "url": "https://media.example.org/m/1gifID/some-name.gif"}}, "size": 1001, "tags": ["a", "b"], "title": "Title 1", "user": {"username": "some_user"}, "width": 101}],
+  ["directory", {"created": 1700000003.5, "date": {"$date": "2023-11-14T22:13:23"}, "description": "about 3", "duration": 1.5, "format": "webp", "height": 200, "id": "3", "id_format": "3webpID", "media_formats": {"webp": {"duration": 1.5, "name": "webp", "size": 1003, "url": "https://media.example.org/m/3webpID/some-name.webp"}}, "size": 1003, "tags": ["a", "b"], "title": "Title 3", "user": {"username": "some_user"}, "width": 103}],
+  ["url", "https://media.example.org/m/3webpID/some-name.webp", {"created": 1700000003.5, "date": {"$date": "2023-11-14T22:13:23"}, "description": "about 3", "duration": 1.5, "extension": "webp", "filename": "some-name", "format": "webp", "height": 200, "id": "3", "id_format": "3webpID", "media_formats": {"webp": {"duration": 1.5, "name": "webp", "size": 1003, "url": "https://media.example.org/m/3webpID/some-name.webp"}}, "size": 1003, "tags": ["a", "b"], "title": "Title 3", "user": {"username": "some_user"}, "width": 103}],
+  ["directory", {"created": 1700000004.5, "date": {"$date": "2023-11-14T22:13:24"}, "description": "", "duration": 1.5, "format": "gif", "height": 0, "id": "4", "id_format": "4gifID", "media_formats": {"gif": {"duration": 1.5, "name": "gif", "size": 1004, "url": "https://media.example.org/m/4gifID/some-name.gif"}}, "size": 1004, "tags": ["a", "b"], "title": "", "user": {"username": "some_user"}, "width": 0}],
+  ["url", "https://media.example.org/m/4gifID/some-name.gif", {"created": 1700000004.5, "date": {"$date": "2023-11-14T22:13:24"}, "description": "", "duration": 1.5, "extension": "gif", "filename": "some-name", "format": "gif", "height": 0, "id": "4", "id_format": "4gifID", "media_formats": {"gif": {"duration": 1.5, "name": "gif", "size": 1004, "url": "https://media.example.org/m/4gifID/some-name.gif"}}, "size": 1004, "tags": ["a", "b"], "title": "", "user": {"username": "some_user"}, "width": 0}]
+ ],
+ "order": [1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://tenor.com", "referer": "https://tenor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tenor.googleapis.com/v2/search?appversion=browser-r20250225-1&prettyPrint=false&key=AIzaSyC-P6_qz3FzCoXGLk6tgitZo4jEJ5mLzD8&client_key=tenor_web&locale=en&anon_id=&q=some+%3Cwords%3E&limit=50&contentfilter=low&media_filter=gif%2Cgif_transparent%2Cmediumgif%2Ctinygif%2Ctinygif_transparent%2Cwebp%2Cwebp_transparent%2Ctinywebp%2Ctinywebp_transparent%2Ctinymp4%2Cmp4%2Cwebm%2Coriginalgif%2Cgifpreview&fields=next%2Cresults.id%2Cresults.media_formats%2Cresults.title%2Cresults.h1_title%2Cresults.long_title%2Cresults.itemurl%2Cresults.url%2Cresults.created%2Cresults.user%2Cresults.shares%2Cresults.embed%2Cresults.hasaudio%2Cresults.policy_status%2Cresults.source_id%2Cresults.flags%2Cresults.tags%2Cresults.content_rating%2Cresults.bg_color%2Cresults.legacy_info%2Cresults.geographic_restriction%2Cresults.content_description&component=web_desktop"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tenor.googleapis.com/v2/search?appversion=browser-r20250225-1&prettyPrint=false&key=AIzaSyC-P6_qz3FzCoXGLk6tgitZo4jEJ5mLzD8&client_key=tenor_web&locale=en&anon_id=&q=some+%3Cwords%3E&limit=50&contentfilter=low&media_filter=gif%2Cgif_transparent%2Cmediumgif%2Ctinygif%2Ctinygif_transparent%2Cwebp%2Cwebp_transparent%2Ctinywebp%2Ctinywebp_transparent%2Ctinymp4%2Cmp4%2Cwebm%2Coriginalgif%2Cgifpreview&fields=next%2Cresults.id%2Cresults.media_formats%2Cresults.title%2Cresults.h1_title%2Cresults.long_title%2Cresults.itemurl%2Cresults.url%2Cresults.created%2Cresults.user%2Cresults.shares%2Cresults.embed%2Cresults.hasaudio%2Cresults.policy_status%2Cresults.source_id%2Cresults.flags%2Cresults.tags%2Cresults.content_rating%2Cresults.bg_color%2Cresults.legacy_info%2Cresults.geographic_restriction%2Cresults.content_description&pos=TOKEN%2B1&component=web_desktop"}
+ ],
+ "root": "https://tenor.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "tenor",
+ "class": "TenorSearchExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {"search_tags": "words"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://tenor.com", "referer": "https://tenor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tenor.googleapis.com/v2/search?appversion=browser-r20250225-1&prettyPrint=false&key=AIzaSyC-P6_qz3FzCoXGLk6tgitZo4jEJ5mLzD8&client_key=tenor_web&locale=en&anon_id=&q=words&limit=50&contentfilter=low&media_filter=gif%2Cgif_transparent%2Cmediumgif%2Ctinygif%2Ctinygif_transparent%2Cwebp%2Cwebp_transparent%2Ctinywebp%2Ctinywebp_transparent%2Ctinymp4%2Cmp4%2Cwebm%2Coriginalgif%2Cgifpreview&fields=next%2Cresults.id%2Cresults.media_formats%2Cresults.title%2Cresults.h1_title%2Cresults.long_title%2Cresults.itemurl%2Cresults.url%2Cresults.created%2Cresults.user%2Cresults.shares%2Cresults.embed%2Cresults.hasaudio%2Cresults.policy_status%2Cresults.source_id%2Cresults.flags%2Cresults.tags%2Cresults.content_rating%2Cresults.bg_color%2Cresults.legacy_info%2Cresults.geographic_restriction%2Cresults.content_description&component=web_desktop"}
+ ],
+ "root": "https://tenor.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "tenor",
+ "class": "TenorSearchExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["KeyError", "'results'"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {"search_tags": "broken"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://tenor.com", "referer": "https://tenor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tenor.googleapis.com/v2/search?appversion=browser-r20250225-1&prettyPrint=false&key=AIzaSyC-P6_qz3FzCoXGLk6tgitZo4jEJ5mLzD8&client_key=tenor_web&locale=en&anon_id=&q=broken&limit=50&contentfilter=low&media_filter=gif%2Cgif_transparent%2Cmediumgif%2Ctinygif%2Ctinygif_transparent%2Cwebp%2Cwebp_transparent%2Ctinywebp%2Ctinywebp_transparent%2Ctinymp4%2Cmp4%2Cwebm%2Coriginalgif%2Cgifpreview&fields=next%2Cresults.id%2Cresults.media_formats%2Cresults.title%2Cresults.h1_title%2Cresults.long_title%2Cresults.itemurl%2Cresults.url%2Cresults.created%2Cresults.user%2Cresults.shares%2Cresults.embed%2Cresults.hasaudio%2Cresults.policy_status%2Cresults.source_id%2Cresults.flags%2Cresults.tags%2Cresults.content_rating%2Cresults.bg_color%2Cresults.legacy_info%2Cresults.geographic_restriction%2Cresults.content_description&component=web_desktop"}
+ ],
+ "root": "https://tenor.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "tenor",
+ "class": "TenorUserExtractor",
+ "directory": ["{category}", "@{user[username]}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created": 1700000001.5, "date": {"$date": "2023-11-14T22:13:21"}, "description": "about 1", "duration": 1.5, "format": "mp4", "height": 200, "id": "1", "id_format": "1mp4ID", "media_formats": {"gif": {"dims": [101, 200], "duration": 1.5, "size": 1001, "url": "https://media.example.org/m/1gifID/some-name.gif"}, "mp4": {"duration": 1.5, "name": "mp4", "size": 1001, "url": "https://media.example.org/m/1mp4ID/some-name.mp4"}}, "size": 1001, "tags": ["a", "b"], "title": "Title 1", "user": {"username": "some_user"}, "width": 101}],
+  ["url", "https://media.example.org/m/1mp4ID/some-name.mp4", {"created": 1700000001.5, "date": {"$date": "2023-11-14T22:13:21"}, "description": "about 1", "duration": 1.5, "extension": "mp4", "filename": "some-name", "format": "mp4", "height": 200, "id": "1", "id_format": "1mp4ID", "media_formats": {"gif": {"dims": [101, 200], "duration": 1.5, "size": 1001, "url": "https://media.example.org/m/1gifID/some-name.gif"}, "mp4": {"duration": 1.5, "name": "mp4", "size": 1001, "url": "https://media.example.org/m/1mp4ID/some-name.mp4"}}, "size": 1001, "tags": ["a", "b"], "title": "Title 1", "user": {"username": "some_user"}, "width": 101}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://tenor.com", "referer": "https://tenor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tenor.googleapis.com/v2/search?appversion=browser-r20250225-1&prettyPrint=false&key=AIzaSyC-P6_qz3FzCoXGLk6tgitZo4jEJ5mLzD8&client_key=tenor_web&locale=en&anon_id=&q=%40some_user&limit=50&contentfilter=low&media_filter=gif%2Cgif_transparent%2Cmediumgif%2Ctinygif%2Ctinygif_transparent%2Cwebp%2Cwebp_transparent%2Ctinywebp%2Ctinywebp_transparent%2Ctinymp4%2Cmp4%2Cwebm%2Coriginalgif%2Cgifpreview&fields=next%2Cresults.id%2Cresults.media_formats%2Cresults.title%2Cresults.h1_title%2Cresults.long_title%2Cresults.itemurl%2Cresults.url%2Cresults.created%2Cresults.user%2Cresults.shares%2Cresults.embed%2Cresults.hasaudio%2Cresults.policy_status%2Cresults.source_id%2Cresults.flags%2Cresults.tags%2Cresults.content_rating%2Cresults.bg_color%2Cresults.legacy_info%2Cresults.geographic_restriction%2Cresults.content_description&component=web_desktop"}
+ ],
+ "root": "https://tenor.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "tenor",
+ "class": "TenorUserExtractor",
+ "directory": ["{category}", "@{user[username]}"],
+ "error": ["KeyError", "'dims'"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created": "x", "date": {"$date": null}, "description": "about 1", "duration": 1.5, "format": "gif", "height": 200, "id": "1", "id_format": "1gifID", "media_formats": {"gif": {"duration": 1.5, "name": "gif", "size": 1001, "url": "https://media.example.org/m/1gifID/some-name.gif"}}, "size": 1001, "tags": ["a", "b"], "title": "Title 1", "user": {"username": "some_user"}, "width": 101}],
+  ["url", "https://media.example.org/m/1gifID/some-name.gif", {"created": "x", "date": {"$date": null}, "description": "about 1", "duration": 1.5, "extension": "gif", "filename": "some-name", "format": "gif", "height": 200, "id": "1", "id_format": "1gifID", "media_formats": {"gif": {"duration": 1.5, "name": "gif", "size": 1001, "url": "https://media.example.org/m/1gifID/some-name.gif"}}, "size": 1001, "tags": ["a", "b"], "title": "Title 1", "user": {"username": "some_user"}, "width": 101}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://tenor.com", "referer": "https://tenor.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tenor.googleapis.com/v2/search?appversion=browser-r20250225-1&prettyPrint=false&key=AIzaSyC-P6_qz3FzCoXGLk6tgitZo4jEJ5mLzD8&client_key=tenor_web&locale=en&anon_id=&q=%40SomeUser&limit=50&contentfilter=low&media_filter=gif%2Cgif_transparent%2Cmediumgif%2Ctinygif%2Ctinygif_transparent%2Cwebp%2Cwebp_transparent%2Ctinywebp%2Ctinywebp_transparent%2Ctinymp4%2Cmp4%2Cwebm%2Coriginalgif%2Cgifpreview&fields=next%2Cresults.id%2Cresults.media_formats%2Cresults.title%2Cresults.h1_title%2Cresults.long_title%2Cresults.itemurl%2Cresults.url%2Cresults.created%2Cresults.user%2Cresults.shares%2Cresults.embed%2Cresults.hasaudio%2Cresults.policy_status%2Cresults.source_id%2Cresults.flags%2Cresults.tags%2Cresults.content_rating%2Cresults.bg_color%2Cresults.legacy_info%2Cresults.geographic_restriction%2Cresults.content_description&component=web_desktop"}
+ ],
+ "root": "https://tenor.com",
+ "status": 0,
+ "subcategory": "user"
+}]

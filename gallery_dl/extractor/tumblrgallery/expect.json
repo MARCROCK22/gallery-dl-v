@@ -1,0 +1,161 @@
+[{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "tumblrgallery",
+ "class": "TumblrgalleryTumblrblogExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"gallery_id": 123, "title": "Some & Blog"}],
+  ["url", "https://64.media.example.org/tumblr_abc_1280.jpg", {"extension": "jpg", "filename": "tumblr_abc_1280", "gallery_id": 123, "id": "abc", "num": 1, "title": "Some & Blog"}],
+  ["url", "https://64.media.example.org/tumblr_inline_def_500.png", {"extension": "png", "filename": "tumblr_inline_def_500", "gallery_id": 123, "id": "def", "num": 2, "title": "Some & Blog"}],
+  ["url", "https://64.media.example.org/single.gif", {"extension": "gif", "filename": "single", "gallery_id": 123, "id": "single", "num": 3, "title": "Some & Blog"}],
+  ["url", "https://64.media.example.org/a_b.jpg", {"extension": "jpg", "filename": "a_b", "gallery_id": 123, "id": "b", "num": 4, "title": "Some & Blog"}]
+ ],
+ "order": [1, 2, 2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tumblrgallery.xyz/tumblrblog/gallery/00123.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tumblrgallery.xyz/tumblrblog/gallery/123/1.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tumblrgallery.xyz/tumblrblog/gallery/123/2.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tumblrgallery.xyz/tumblrblog/gallery/123/3.html"}
+ ],
+ "root": "https://tumblrgallery.xyz",
+ "status": 0,
+ "subcategory": "tumblrblog"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "tumblrgallery",
+ "class": "TumblrgalleryTumblrblogExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"gallery_id": 5, "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tumblrgallery.xyz/tumblrblog/gallery/5.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tumblrgallery.xyz/tumblrblog/gallery/5/1.html"}
+ ],
+ "root": "https://tumblrgallery.xyz",
+ "status": 0,
+ "subcategory": "tumblrblog"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "tumblrgallery",
+ "class": "TumblrgalleryTumblrblogExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"gallery_id": 6, "title": "x"}],
+  ["url", "https://64.media.example.org/x_1.jpg", {"extension": "jpg", "filename": "x_1", "gallery_id": 6, "id": "1", "num": 1, "title": "x"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tumblrgallery.xyz/tumblrblog/gallery/6.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tumblrgallery.xyz/tumblrblog/gallery/6/1.html"}
+ ],
+ "root": "https://tumblrgallery.xyz",
+ "status": 0,
+ "subcategory": "tumblrblog"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "tumblrgallery",
+ "class": "TumblrgalleryPostExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"gallery_id": 678, "title": "Some-title bold &amp; more"}],
+  ["url", "https://64.media.example.org/tumblr_one.jpg", {"extension": "jpg", "filename": "tumblr_one", "gallery_id": 678, "id": "one", "num": 1, "title": "Some-title bold &amp; more"}],
+  ["url", "https://64.media.example.org/tumblr_inline", {"extension": "", "filename": "tumblr_inline", "gallery_id": 678, "id": "tumblr_inline", "num": 2, "title": "Some-title bold &amp; more"}],
+  ["url", "https://64.media.example.org/inline", {"extension": "", "filename": "inline", "gallery_id": 678, "id": "inline", "num": 3, "title": "Some-title bold &amp; more"}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tumblrgallery.xyz/post/678.html"}
+ ],
+ "root": "https://tumblrgallery.xyz",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "tumblrgallery",
+ "class": "TumblrgalleryPostExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["NotFoundError", "Requested post could not be found"],
+ "filename": "{category}_{gallery_id}_{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tumblrgallery.xyz/post/9.html"}
+ ],
+ "root": "https://tumblrgallery.xyz",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "tumblrgallery",
+ "class": "TumblrgallerySearchExtractor",
+ "directory": ["{category}", "{search_term}"],
+ "filename": "{category}_{num:>03}_{gallery_id}_{id}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"search_term": "some+words"}],
+  ["url", "https://64.media.example.org/tumblr_11a_1.jpg", {"extension": "jpg", "filename": "tumblr_11a_1", "gallery_id": "11", "id": "11a", "num": 1, "search_term": "some+words", "title": "First-post"}],
+  ["url", "https://64.media.example.org/tumblr_11b_1.jpg", {"extension": "jpg", "filename": "tumblr_11b_1", "gallery_id": "11", "id": "11b", "num": 2, "search_term": "some+words", "title": "First-post"}],
+  ["url", "https://64.media.example.org/tumblr_13_1.jpg", {"extension": "jpg", "filename": "tumblr_13_1", "gallery_id": "13", "id": "13", "num": 3, "search_term": "some+words", "title": "Third"}]
+ ],
+ "order": [1, 3, 3, 6],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tumblrgallery.xyz/s.php?q=some+words"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tumblrgallery.xyz/s.php?q=some+words"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tumblrgallery.xyz/post/11.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tumblrgallery.xyz/post/12.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tumblrgallery.xyz/s.php?q=some+words&page=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tumblrgallery.xyz/post/13.html"}
+ ],
+ "root": "https://tumblrgallery.xyz",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "tumblrgallery",
+ "class": "TumblrgallerySearchExtractor",
+ "directory": ["{category}", "{search_term}"],
+ "filename": "{category}_{num:>03}_{gallery_id}_{id}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"search_term": "nothing"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tumblrgallery.xyz/s.php?q=nothing"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tumblrgallery.xyz/s.php?q=nothing"}
+ ],
+ "root": "https://tumblrgallery.xyz",
+ "status": 0,
+ "subcategory": "search"
+}]

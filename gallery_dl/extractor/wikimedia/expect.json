@@ -1,0 +1,240 @@
+[{
+ "archive": "{sha1}",
+ "basecategory": "wikimedia",
+ "category": "wikipedia",
+ "class": "WikimediaArticleExtractor",
+ "directory": ["{category}", "{page}"],
+ "filename": "{filename} ({sha1[:8]}).{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "wikipedia", "File Gone.png (or its revision) is missing"]
+ ],
+ "messages": [
+  ["directory", {"count": 1, "lang": "en", "ns": 6, "page": "Some Title", "pageid": 1, "title": "File:1 x.png"}],
+  ["url", "https://upload.wikimedia.org/a/A b.Png", {"canonicaltitle": "File:A b.Png", "commonmetadata": {"Software": "x"}, "count": 1, "date": {"$date": "2020-01-02T03:04:05"}, "extension": "png", "extmetadata": {}, "filename": "A b", "lang": "en", "metadata": {"m": [{"name": 0, "value": "x"}], "w": 1}, "ns": 6, "num": 1, "page": "Some Title", "pageid": 1, "sha1": "0123456789abcdef", "timestamp": "2020-01-02T03:04:05Z", "title": "File:1 x.png", "url": "https://upload.wikimedia.org/a/A b.Png"}],
+  ["directory", {"count": 2, "lang": "en", "ns": 6, "page": "Some Title", "pageid": -2, "title": "File:-2 x.png"}],
+  ["url", "https://upload.wikimedia.org/a/C.svg", {"canonicaltitle": "File:C.svg", "commonmetadata": {"Software": "x"}, "count": 2, "date": {"$date": "2020-01-02T03:04:05"}, "extension": "svg", "extmetadata": {}, "filename": "C", "lang": "en", "metadata": {"m": [{"name": 0, "value": "x"}], "w": 1}, "ns": 6, "num": 1, "page": "Some Title", "pageid": -2, "sha1": "0123456789abcdef", "timestamp": "2020-01-02T03:04:05Z", "title": "File:-2 x.png", "url": "https://upload.wikimedia.org/a/C.svg"}],
+  ["url", "https://upload.wikimedia.org/a/D:e.jpg", {"canonicaltitle": "File:D:e.jpg", "commonmetadata": {}, "count": 2, "date": {"$date": "2020-01-02T03:04:05"}, "extension": "jpg", "extmetadata": {}, "filename": "D:e", "lang": "en", "metadata": {}, "ns": 6, "num": 2, "page": "Some Title", "pageid": -2, "sha1": "0123456789abcdef", "timestamp": "2020-01-02T03:04:05Z", "title": "File:-2 x.png", "url": "https://upload.wikimedia.org/a/D:e.jpg"}],
+  ["directory", {"count": 0, "lang": "en", "ns": 6, "page": "Some Title", "pageid": 9, "title": "File:9 x.png"}],
+  ["directory", {"count": 2, "lang": "en", "ns": 6, "page": "Some Title", "pageid": 3, "title": "File:3 x.png"}],
+  ["url", "https://upload.wikimedia.org/a/F", {"canonicaltitle": "File:F", "commonmetadata": {"Software": "x"}, "count": 2, "date": {"$date": "2020-01-02T03:04:05"}, "extension": "", "extmetadata": {}, "filename": "F", "lang": "en", "metadata": {"m": [{"name": 0, "value": "x"}], "w": 1}, "ns": 6, "num": 1, "page": "Some Title", "pageid": 3, "sha1": "0123456789abcdef", "timestamp": "2020-01-02T03:04:05Z", "title": "File:3 x.png", "url": "https://upload.wikimedia.org/a/F"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://en.wikipedia.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://en.wikipedia.org/w/api.php?generator=images&gimlimit=50&titles=Some+Title&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://en.wikipedia.org/w/api.php?generator=images&gimlimit=50&titles=Some+Title&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1&gimcontinue=1%7Cx&continue=gimcontinue%7C%7C"}
+ ],
+ "root": "https://en.wikipedia.org",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{sha1}",
+ "basecategory": "wikimedia",
+ "category": "wiktionary",
+ "class": "WikimediaArticleExtractor",
+ "directory": ["{category}", "{page}"],
+ "filename": "{filename} ({sha1[:8]}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "lang": "de", "ns": 6, "page": "File:Xä.png", "pageid": 1, "title": "File:1 x.png"}],
+  ["url", "https://upload.wikimedia.org/a/Xä.png?format=webp", {"canonicaltitle": "File:Xä.png", "commonmetadata": {"Software": "x"}, "count": 2, "date": {"$date": "2020-01-02T03:04:05"}, "extension": "png", "extmetadata": {}, "filename": "Xä", "lang": "de", "metadata": {"m": [{"name": 0, "value": "x"}], "w": 1}, "ns": 6, "num": 1, "page": "File:Xä.png", "pageid": 1, "sha1": "0123456789abcdef", "timestamp": "2020-01-02T03:04:05Z", "title": "File:1 x.png", "url": "https://upload.wikimedia.org/a/Xä.png?format=webp"}],
+  ["url", "https://u/x.png?a=1&format=webp", {"canonicaltitle": "File:Xä.png", "commonmetadata": {"Software": "x"}, "count": 2, "date": {"$date": "2020-01-02T03:04:05"}, "extension": "png", "extmetadata": {}, "filename": "Xä", "lang": "de", "metadata": {"m": [{"name": 0, "value": "x"}], "w": 1}, "ns": 6, "num": 2, "page": "File:Xä.png", "pageid": 1, "sha1": "0123456789abcdef", "timestamp": "2020-01-02T03:04:05Z", "title": "File:1 x.png", "url": "https://u/x.png?a=1&format=webp"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://de.wiktionary.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://de.wiktionary.org/w/api.php?titles=File%3AX%C3%A4.png&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=3"}
+ ],
+ "root": "https://de.wiktionary.org",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{sha1}",
+ "basecategory": "wikimedia",
+ "category": "wikimediacommons",
+ "class": "WikimediaArticleExtractor",
+ "directory": ["{category}", "{page}"],
+ "filename": "{filename} ({sha1[:8]}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "lang": "", "ns": 6, "page": "Category:Cats_1", "pageid": 1, "title": "File:1 x.png"}],
+  ["url", "https://upload.wikimedia.org/a/A.png", {"canonicaltitle": "File:A.png", "commonmetadata": {"Software": "x"}, "count": 1, "date": {"$date": "2020-01-02T03:04:05"}, "extension": "png", "extmetadata": {}, "filename": "A", "lang": "", "metadata": {"m": [{"name": 0, "value": "x"}], "w": 1}, "ns": 6, "num": 1, "page": "Category:Cats_1", "pageid": 1, "sha1": "0123456789abcdef", "timestamp": "2020-01-02T03:04:05Z", "title": "File:1 x.png", "url": "https://upload.wikimedia.org/a/A.png"}],
+  ["queue", "https://commons.wikimedia.org/wiki/Category:Big_Cats", {"_extractor": "WikimediaArticleExtractor", "ns": 14, "pageid": 5, "title": "Category:Big Cats"}]
+ ],
+ "order": [1, 1, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://commons.wikimedia.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://commons.wikimedia.org/w/api.php?generator=categorymembers&gcmtitle=Category%3ACats_1&gcmtype=file&gcmlimit=10&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://commons.wikimedia.org/w/api.php?generator=categorymembers&gcmtitle=Category%3ACats_1&gcmtype=file&gcmlimit=10&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1&gcmcontinue=f"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://commons.wikimedia.org/w/api.php?generator=categorymembers&gcmtitle=Category%3ACats_1&gcmtype=subcat&gcmlimit=10&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1&gcmcontinue=f"}
+ ],
+ "root": "https://commons.wikimedia.org",
+ "status": 0,
+ "subcategory": "category"
+},
+{
+ "archive": "{sha1}",
+ "basecategory": "wikimedia",
+ "category": "wikispecies",
+ "class": "WikimediaArticleExtractor",
+ "directory": ["{category}", "{page}"],
+ "filename": "{filename} ({sha1[:8]}).{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "wikispecies", "bad: Some info"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://species.wikimedia.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://species.wikimedia.org/w/api.php?generator=categorymembers&gcmtitle=category%3AX&gcmtype=file&gcmlimit=50&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1"}
+ ],
+ "root": "https://species.wikimedia.org",
+ "status": 0,
+ "subcategory": "category"
+},
+{
+ "archive": "{sha1}",
+ "basecategory": "wikimedia",
+ "category": "fandom-some-wiki",
+ "class": "WikimediaArticleExtractor",
+ "directory": ["{category}", "{page}"],
+ "filename": "{filename} ({sha1[:8]}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "lang": "fr", "ns": 6, "page": "Page", "pageid": 1, "title": "File:1 x.png"}],
+  ["url", "https://static.wikia.nocookie.net/a/A.png/revision/latest?cb=1&format=original", {"canonicaltitle": "File:A.png", "commonmetadata": {"Software": "x"}, "count": 1, "date": {"$date": "2020-01-02T03:04:05"}, "extension": "png", "extmetadata": {}, "filename": "A", "lang": "fr", "metadata": {"m": [{"name": 0, "value": "x"}], "w": 1}, "ns": 6, "num": 1, "page": "Page", "pageid": 1, "sha1": "0123456789abcdef", "timestamp": "2020-01-02T03:04:05Z", "title": "File:1 x.png", "url": "https://static.wikia.nocookie.net/a/A.png/revision/latest?cb=1&format=original"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://some-wiki.fandom.com/fr/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://some-wiki.fandom.com/fr/api.php?generator=images&gimlimit=50&titles=Page&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1"}
+ ],
+ "root": "https://some-wiki.fandom.com/fr",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{sha1}",
+ "basecategory": "wikimedia",
+ "category": "fandom-some-wiki",
+ "class": "WikimediaWikiExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename} ({sha1[:8]}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://some-wiki.fandom.com/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://some-wiki.fandom.com/api.php?generator=allpages&gapnamespace=6&gaplimit=50&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1"}
+ ],
+ "root": "https://some-wiki.fandom.com",
+ "status": 0,
+ "subcategory": "wiki"
+},
+{
+ "archive": "{sha1}",
+ "basecategory": "wikimedia",
+ "category": "wikigg-game",
+ "class": "WikimediaArticleExtractor",
+ "directory": ["{category}", "{page}"],
+ "error": ["KeyError", "'commonmetadata'"],
+ "filename": "{filename} ({sha1[:8]}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "lang": "en", "ns": 6, "page": ":Odd", "pageid": 1, "title": "File:1 x.png"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://game.wiki.gg/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://game.wiki.gg/api.php?generator=images&gimlimit=50&titles=%3AOdd&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1"}
+ ],
+ "root": "https://game.wiki.gg",
+ "status": 0,
+ "subcategory": ""
+},
+{
+ "archive": "{sha1}",
+ "basecategory": "wikimedia",
+ "category": "azurlanewiki",
+ "class": "WikimediaArticleExtractor",
+ "directory": ["{category}", "{page}"],
+ "filename": "{filename} ({sha1[:8]}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://azurlane.koumakan.jp/", "user-agent": "Googlebot-Image/1.0"}, "method": "GET", "url": "https://azurlane.koumakan.jp/w/api.php?generator=images&gimlimit=50&titles=X&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1"}
+ ],
+ "root": "https://azurlane.koumakan.jp",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{sha1}",
+ "basecategory": "wikimedia",
+ "category": "pidgiwiki",
+ "class": "WikimediaWikiExtractor",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'500 Error' for 'https://www.pidgi.net/wiki/api.php?generator=allpages&gapnamespace=6&gaplimit=50&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1'"],
+ "filename": "{filename} ({sha1[:8]}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pidgi.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.pidgi.net/wiki/api.php?generator=allpages&gapnamespace=6&gaplimit=50&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1"}
+ ],
+ "root": "https://www.pidgi.net",
+ "status": 4,
+ "subcategory": "wiki"
+},
+{
+ "error": ["IndexError", "string index out of range"]
+},
+{
+ "archive": "{sha1}",
+ "basecategory": "wikimedia",
+ "category": "wiki.example.org",
+ "class": "WikimediaArticleExtractor",
+ "directory": ["{category}", "{page}"],
+ "filename": "{filename} ({sha1[:8]}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://wiki.example.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "HEAD", "url": "https://wiki.example.org/api.php"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://wiki.example.org/w/api.php"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://wiki.example.org/w/api.php?generator=images&gimlimit=50&titles=P&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1"}
+ ],
+ "root": "https://wiki.example.org",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "error": ["IndexError", "string index out of range"]
+},
+{
+ "archive": "{sha1}",
+ "basecategory": "wikimedia",
+ "category": "wiki2.example.org",
+ "class": "WikimediaArticleExtractor",
+ "directory": ["{category}", "{page}"],
+ "error": ["AbortExtraction", "Unable to find API endpoint"],
+ "filename": "{filename} ({sha1[:8]}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://wiki2.example.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "HEAD", "url": "https://wiki2.example.org/api.php"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://wiki2.example.org/w/api.php"},
+  {"body": "", "headers": "=", "method": "HEAD", "url": "https://wiki2.example.org/wiki/api.php"}
+ ],
+ "root": "https://wiki2.example.org",
+ "status": 0,
+ "subcategory": "article"
+}]

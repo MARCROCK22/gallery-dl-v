@@ -3,8 +3,10 @@
 module python
 
 import os
+import time
 import gallery_dl.exception
 import gallery_dl.expr
+import gallery_dl.interrupt
 import gallery_dl.logging
 import gallery_dl.util
 import gallery_dl.value { Value, dict, new_dict, new_list, v }
@@ -721,6 +723,82 @@ def inner(cls):
 		}
 	}
 	assert false
+}
+
+// test_interrupt: Ctrl+C ends what Python does, and Python goes on with the next request.
+fn test_interrupt() {
+	m := write_module('interrupts', '
+import os
+import signal
+import threading
+import time
+
+LOG = []
+
+def wait(func):
+    try:
+        func()
+        time.sleep(30)
+    except KeyboardInterrupt:
+        LOG.append("interrupted")
+        raise
+    finally:
+        LOG.append("finally")
+
+def press():
+    os.kill(os.getppid(), signal.SIGINT)
+    time.sleep(30)
+
+def press_in_thread():
+    threading.Timer(0.3, os.kill, (os.getppid(), signal.SIGINT)).start()
+    time.sleep(30)
+
+def own_signal():
+    os.kill(os.getpid(), signal.SIGINT)
+    time.sleep(0.1)
+    return "not interrupted"
+
+def log():
+    return LOG
+')
+	interrupt.install()
+	stop := value.func('stop', fn (_ []Value) !Value {
+		interrupt.set()
+		return value.none_
+	})
+	nothing := value.func('nothing', fn (_ []Value) !Value {
+		return value.none_
+	})
+	nested := value.func('nested', fn [m, stop] (_ []Value) !Value {
+		return m.call('wait', [stop])!
+	})
+	watch := time.new_stopwatch()
+	for i, args in [[stop], [nested], [v('press')], [v('press_in_thread')]] {
+		if args[0].is_str() {
+			m.call(args[0].s, []) or {
+				assert message(err) == 'KeyboardInterrupt: ', i.str()
+				assert interrupt.take()
+				continue
+			}
+		} else {
+			m.call('wait', args) or {
+				assert message(err) == 'KeyboardInterrupt: ', i.str()
+				assert interrupt.take()
+				continue
+			}
+		}
+		assert false, i.str()
+	}
+	// one that is still there is for the next request, too
+	interrupt.set()
+	m.call('wait', [nothing]) or { assert message(err) == 'KeyboardInterrupt: ' }
+	assert interrupt.take()
+	assert watch.elapsed() < 20 * time.second
+
+	assert m.call('own_signal', [])! == v('not interrupted')
+	log := m.call('log', [])!.strings()
+	assert log[..2] == ['interrupted', 'finally']
+	assert log[2..6] == ['interrupted', 'finally', 'interrupted', 'finally']
 }
 
 fn test_load() {

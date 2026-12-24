@@ -2,6 +2,7 @@ module python
 
 import os
 import gallery_dl.exception
+import gallery_dl.interrupt
 import gallery_dl.logging
 import gallery_dl.value { Value, dict, new_error, v }
 
@@ -48,6 +49,8 @@ mut:
 	numbers map[voidptr]int // of those in `kept`
 	last    int
 	errors  map[int]IError // of functions that Python has called
+	// interrupted is set when Python knows that the user has pressed Ctrl+C.
+	interrupted bool
 }
 
 const server = &Server{}
@@ -92,17 +95,26 @@ fn (mut s Server) start() ! {
 
 fn (mut s Server) read_line() !string {
 	mut parts := [s.unread]
+	mut buf := []u8{len: 65536}
 	for {
 		if i := parts.last().index('\n') {
 			last := parts.pop()
 			s.unread = last[i + 1..]
 			return parts.join('') + last[..i]
 		}
-		chunk, n := os.fd_read(s.output, 65536)
+		if interrupt.is_set() && !s.interrupted {
+			s.interrupted = true
+			os.fd_write(s.input, '{"interrupt":true}\n')
+		}
+		// os.fd_read() goes on after a signal
+		n := int(C.read(s.output, buf.data, buf.len))
+		if n < 0 && C.errno == C.EINTR {
+			continue
+		}
 		if n <= 0 {
 			break
 		}
-		parts << chunk
+		parts << buf[..n].bytestr()
 	}
 	os.fd_close(s.input)
 	os.fd_close(s.output)
@@ -187,6 +199,7 @@ fn (mut s Server) request(name string, args []Value) !Value {
 	}
 
 	first := s.last
+	s.interrupted = false
 	defer {
 		s.forget(first)
 	}

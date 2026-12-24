@@ -146,7 +146,7 @@ A method cannot be stored in a variable: use a closure, `fn [mut x] (emit Emit) 
 | `yield Message.Url, url, data` | `x.yield_url(url, data)!` |
 | `data["_extractor"] = X`, `yield Message.Queue, url, data` | `data.set('_extractor', 'X')`, `x.yield_queue(url, data)!` |
 | `self._dispatch_extractors(((A, url), ...), ("posts",))` | `x.dispatch_extractors([['A', url], ...], default: ['posts'])!` |
-| `data["_fallback"] = (url,)`; a generator | `data.set('_fallback', [url])`; `value.func('fallback', fn (args []Value) !Value { return v(list) })` if it makes requests, else the list |
+| `data["_fallback"] = (url,)`; a generator | `data.set('_fallback', [url])`; `value.func('fallback', fn (args []Value) !Value { return v(list) })` if it makes requests, or `value.iterator('generator', next)` if it makes one for each URL, else the list |
 | `self._get_auth_info()` | `username, password := x.get_auth_info()!`; `password.str()` asks for it |
 | `self.cache(self._login_impl, username, password, _exp=N, _mem=False)` | `x.cache('site._login_impl-${username}', fn [mut x] () !Value {...}, exp: N, mem: false)!` |
 | `self.cookies_check(("a",))`, `cookies_update(d)`, `self.cookies.set(...)` | `x.cookies_check(['a'])`, `x.cookies_update(d)`, `x.cookies.set(...)` |

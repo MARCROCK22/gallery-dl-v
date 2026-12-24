@@ -1,0 +1,195 @@
+[{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "pornpics",
+ "class": "PornpicsGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"categories": ["D"], "channel": ["Ch & 1"], "count": 2, "gallery_id": 123, "models": ["B b", "C"], "slug": "other-title", "tags": ["e", "f & g"], "title": "The & title", "views": 1234567}],
+  ["url", "https://cdni.example.net/1/001.jpg", {"categories": ["D"], "channel": ["Ch & 1"], "count": 2, "extension": "jpg", "filename": "001", "gallery_id": 123, "models": ["B b", "C"], "num": 1, "slug": "other-title", "tags": ["e", "f & g"], "title": "The & title", "views": 1234567}],
+  ["url", "https://cdni.example.net/1/002.jpg", {"categories": ["D"], "channel": ["Ch & 1"], "count": 2, "extension": "jpg", "filename": "002", "gallery_id": 123, "models": ["B b", "C"], "num": 2, "slug": "other-title", "tags": ["e", "f & g"], "title": "The & title", "views": 1234567}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornpics.com/galleries/some-title-123/"}
+ ],
+ "root": "https://www.pornpics.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "pornpics",
+ "class": "PornpicsGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"categories": [], "channel": [], "count": 0, "gallery_id": 125, "models": [], "slug": "", "tags": [], "title": "", "views": 1234}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornpics.com/galleries/125/"}
+ ],
+ "root": "https://www.pornpics.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "pornpics",
+ "class": "PornpicsTagExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.pornpics.com/galleries/a-1/", {"_extractor": "PornpicsGalleryExtractor", "g_url": "https://www.pornpics.com/galleries/a-1/"}],
+  ["queue", "https://www.pornpics.com/galleries/b-2/", {"_extractor": "PornpicsGalleryExtractor", "g_url": "https://www.pornpics.com/galleries/b-2/"}],
+  ["queue", "https://www.pornpics.com/galleries/g-0/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d0", "g_url": "https://www.pornpics.com/galleries/g-0/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-1/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d1", "g_url": "https://www.pornpics.com/galleries/g-1/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-2/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d2", "g_url": "https://www.pornpics.com/galleries/g-2/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-3/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d3", "g_url": "https://www.pornpics.com/galleries/g-3/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-4/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d4", "g_url": "https://www.pornpics.com/galleries/g-4/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-5/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d5", "g_url": "https://www.pornpics.com/galleries/g-5/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-6/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d6", "g_url": "https://www.pornpics.com/galleries/g-6/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-7/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d7", "g_url": "https://www.pornpics.com/galleries/g-7/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-8/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d8", "g_url": "https://www.pornpics.com/galleries/g-8/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-9/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d9", "g_url": "https://www.pornpics.com/galleries/g-9/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-10/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d10", "g_url": "https://www.pornpics.com/galleries/g-10/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-11/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d11", "g_url": "https://www.pornpics.com/galleries/g-11/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-12/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d12", "g_url": "https://www.pornpics.com/galleries/g-12/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-13/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d13", "g_url": "https://www.pornpics.com/galleries/g-13/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-14/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d14", "g_url": "https://www.pornpics.com/galleries/g-14/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-15/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d15", "g_url": "https://www.pornpics.com/galleries/g-15/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-16/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d16", "g_url": "https://www.pornpics.com/galleries/g-16/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-17/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d17", "g_url": "https://www.pornpics.com/galleries/g-17/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-18/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d18", "g_url": "https://www.pornpics.com/galleries/g-18/", "t_url": "x"}]
+ ],
+ "order": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornpics.com/tags/some-tag/"},
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/tags/some-tag/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pornpics.com/tags/some-tag/?offset=20&limit=20"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pornpics.com/tags/some-tag/?offset=30&limit=20"}
+ ],
+ "root": "https://www.pornpics.com",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "pornpics",
+ "class": "PornpicsSearchExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.pornpics.com/galleries/g-0/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d0", "g_url": "https://www.pornpics.com/galleries/g-0/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-1/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d1", "g_url": "https://www.pornpics.com/galleries/g-1/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-2/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d2", "g_url": "https://www.pornpics.com/galleries/g-2/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-3/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d3", "g_url": "https://www.pornpics.com/galleries/g-3/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-4/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d4", "g_url": "https://www.pornpics.com/galleries/g-4/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-5/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d5", "g_url": "https://www.pornpics.com/galleries/g-5/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-6/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d6", "g_url": "https://www.pornpics.com/galleries/g-6/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-7/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d7", "g_url": "https://www.pornpics.com/galleries/g-7/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-8/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d8", "g_url": "https://www.pornpics.com/galleries/g-8/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-9/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d9", "g_url": "https://www.pornpics.com/galleries/g-9/", "t_url": "x"}],
+  ["queue", "https://www.pornpics.com/galleries/g-10/", {"_extractor": "PornpicsGalleryExtractor", "desc": "d10", "g_url": "https://www.pornpics.com/galleries/g-10/", "t_url": "x"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pornpics.com/search/srch.php?q=some+thing&lang=en&offset=0&limit=20"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pornpics.com/search/srch.php?q=some+thing&lang=en&offset=10&limit=20"}
+ ],
+ "root": "https://www.pornpics.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "pornpics",
+ "class": "PornpicsSearchExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'g_url'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pornpics.com/search/srch.php?q=some+thing&lang=en&offset=0&limit=20"}
+ ],
+ "root": "https://www.pornpics.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "pornpics",
+ "class": "PornpicsListingExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.pornpics.com/galleries/a-1/", {"_extractor": "PornpicsGalleryExtractor", "g_url": "https://www.pornpics.com/galleries/a-1/"}],
+  ["queue", "/galleries/b-2/", {"_extractor": "PornpicsGalleryExtractor", "g_url": "/galleries/b-2/"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornpics.com/popular/"}
+ ],
+ "root": "https://www.pornpics.com",
+ "status": 0,
+ "subcategory": "listing"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "pornpics",
+ "class": "PornpicsCategoryExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornpics.com/ass/"},
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/ass/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pornpics.com/ass/?offset=20&limit=20"}
+ ],
+ "root": "https://www.pornpics.com",
+ "status": 0,
+ "subcategory": "category"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "pornpics",
+ "class": "PornpicsCategoryExtractor",
+ "directory": ["{category}"],
+ "error": ["IndexError", "string index out of range"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.pornpics.com/x", {"_extractor": "PornpicsGalleryExtractor", "g_url": "https://www.pornpics.com/x"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornpics.com/empty/"}
+ ],
+ "root": "https://www.pornpics.com",
+ "status": 0,
+ "subcategory": "category"
+}]

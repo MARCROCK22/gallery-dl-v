@@ -13,7 +13,7 @@ A case is (name, options, metadata, steps, other things). Every step is an event
                                         "times" says how often the text is repeated
     {"zip": {NAME: TEXT}, "to": PATH}   write a ZIP file
     {"set": {NAME: TEXT}}               set attributes of the PathFormat object
-    {"mkdir": PATH}, {"utime": PATH}    make a directory; set the modification time of a file
+    {"mkdir": PATH}                     make a directory
 
 $DIR is the base directory, and $TMP a temporary directory. No program is started: "popen" has the
 exit statuses, or the number of an OSError, and what the programs would get is written down.
@@ -427,6 +427,8 @@ CASES = [
     ("zip", {}, "", [{"write": "no zip", "to": "$DIR/test.zip"}, {"write": "3", "to": "temppath"}, "file", "finalize"]),
     ("zip", {"extension": 5}, "", []),
     ("zip", {"filter": "False"}, "", [{"write": "3", "to": "temppath"}, "file", "finalize"]),
+    ("zip", {}, "", [{"set": {"temppath": "$DIR/x"}}, {"write": "3", "to": "temppath"}, "file", "finalize"],
+     {"config": {"directory": ["a", "b"]}}),
     ("zip", {}, "", [{"write": "3", "to": "temppath"}, "file", "finalize"],
      {"config": {"directory": ["{category}", "a", "b"]}}),
 ]

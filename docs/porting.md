@@ -30,6 +30,7 @@ Python module becomes a V module, and its functions keep their names, so `text.e
 | `re` | `re` | Python's regular expressions |
 | `exception` | `exception.py` | the errors |
 | `logging` | `logging` | loggers and handlers |
+| `interrupt` | `signal` | Ctrl+C, signals, and [what the actions of a log message raise](#log-messages-that-raise) |
 | `dt`, `text` | `dt.py`, `text.py` | dates; strings and HTML |
 | `http` | `requests`, `http.cookiejar` | sessions, responses, cookies |
 | `aes` | `aes.py` | AES |
@@ -47,9 +48,12 @@ Python module becomes a V module, and its functions keep their names, so `text.e
 | `oauth` | `oauth.py` | OAuth 1.0, and the base of the APIs that use it |
 | `extractor.SITE` | `extractor/SITE.py` | see [Extractors](#extractors) |
 | `sites` | `extractor/__init__.py` | loads all sites |
+| `zipfile` | `zipfile` | ZIP archives |
 | `path`, `archive` | the same | the paths of a file; the archives in SQLite and PostgreSQL |
 | `hooks` | `job.py` | what downloaders and postprocessors see of a job, and `register_hooks` |
-| `downloader`, `postprocessor`, `job`, `actions`, `option`, `update` | the same | the same |
+| `actions` | `actions.py` | the options `actions` and `signals-actions` |
+| `postprocessor` | `postprocessor/` | a file for each; their tests are made by tools/gen-postprocessor-tests.py |
+| `downloader`, `job`, `option`, `update` | the same | the same |
 
 ## Python to V
 
@@ -94,6 +98,28 @@ local that is always a string is a `string`, a list of URLs is a `[]string`.
 - Generators stay lazy: `emit` each value as Python would `yield` it, before the next request is
   made. `--range` and `--abort` depend on it.
 - Errors pass through with `!`. Do not hide one with `or {}` where upstream lets it out.
+
+## Log messages that raise
+
+In Python, `log.warning()` can raise an exception: the option `actions` can end the extractor or the
+program at a log message, and a Ctrl+C can come at any time. `log.warning()` of V cannot fail. It calls
+`interrupt.raise(err)`, and the next `interrupt.check()!` returns the error. These call it: every
+request, message and `x.wait()` of an extractor, `extractor.run()`, `job.run(event)` of the hooks, and
+the downloaders before each try and at every piece of a file. `dt.sleep()` ends early. So the code of a
+site has nothing to do; what else logs a message and goes on with something that Python would not have
+done needs an `interrupt.check()!` after it.
+
+What `job` does:
+
+- `interrupt.install()` at the start of the program. A Ctrl+C then is a `KeyboardInterrupt` that
+  `check()` returns until `interrupt.take()`.
+- The job has the `status` and the `kwdict` that actions change. All loggers of the job and
+  `hooks.Job` get them: `actions.adapter(logger, extra, parsed, &j.status, j.kwdict)`, where `parsed` is
+  `actions.parse_logging(option)!`, and `hooks.Job{ status: &j.status, kwdict: j.kwdict }`.
+- `interrupt.check()!` after its own log messages, and after a call that cannot fail but logs.
+- `exception.Exit` ends the program with its status. If it has a `message`, that goes to stderr.
+- `actions.parse_signals(option)!` for `signals-actions`; `interrupt.signal_number(name)` and
+  `interrupt.ignore(number)!` for `signals-ignore`.
 
 ## Extractors
 

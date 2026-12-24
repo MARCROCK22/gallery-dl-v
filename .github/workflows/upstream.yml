@@ -1,0 +1,23 @@
+name: Upstream
+# Keeps an issue about the releases of gallery-dl that are not ported yet: see tools/upstream.py
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream
+
+jobs:
+  releases:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/upstream.py --issue
+        env:
+          GH_TOKEN: ${{ github.token }}

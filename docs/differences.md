@@ -1,7 +1,8 @@
 # Differences from gallery-dl
 
-What this port does in another way than gallery-dl 1.32.23, because it is no Python program, or because V
-has no equivalent. Everything else is meant to be the same; where it is not, that is a bug.
+What this port does in another way than [the code that it is made from](porting.md#following-gallery-dl),
+because it is no Python program, or because V has no equivalent. Everything else is meant to be the same; where
+it is not, that is a bug.
 
 ## Python
 

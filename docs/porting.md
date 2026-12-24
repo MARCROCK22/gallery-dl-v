@@ -3,7 +3,9 @@
 How gallery-dl's Python becomes V in this repository. The port is 1:1: when in doubt, upstream's
 behaviour decides, its error messages and its quirks included.
 
-Upstream is gallery-dl 1.32.23, commit `856b72931b3a51fda276e557fd6ad1d266db9940`.
+Upstream is commit `856b72931b3a51fda276e557fd6ad1d266db9940` of gallery-dl's repository on GitHub. Its
+version is 1.32.23, but its code is that of 2026-04-04, between 1.31.10 and 1.32.0: see
+[Following gallery-dl](#following-gallery-dl).
 
 ## How the work is done
 
@@ -16,6 +18,25 @@ Upstream is gallery-dl 1.32.23, commit `856b72931b3a51fda276e557fd6ad1d266db9940
 - A bug of V gets a minimal program, an issue in vlang/v (look for an existing one first), and a
   workaround here with a comment `// V bug: https://github.com/vlang/v/issues/N`.
 - Upstream's unit tests (`test/test_*.py`) are ported next to what they test, as `*_test.v`.
+
+## Following gallery-dl
+
+gallery-dl [moved to Codeberg](https://github.com/mikf/gallery-dl/issues/9374) in April 2026, after a
+takedown notice because of [some of its extractors](https://github.com/mikf/gallery-dl/discussions/9304),
+which are not in the repository on GitHub any more. Releases there only change the version number and the
+changelog.
+
+The Upstream workflow runs `tools/upstream.py` every week. It compares the commit above with the newest release
+on Codeberg, and keeps one issue with the label `upstream`: which files have changed, where they are here, and
+the changelogs. When everything in it is ported:
+
+- the commit in `ci.yml` and `release.yml`, or how they get gallery-dl, is that of the new release;
+- `RELEASE` and `SOURCE` in `tools/upstream.py`, `gallery_dl/version/version.v` and `v.mod` have its version, and
+  so do this file, `README.md` and `docs/differences.md`;
+- the commands of the job `upstream` in `ci.yml`, without `--check`, have written the files that are made from
+  gallery-dl.
+
+A module that is not in the directory of its name needs a line in `PLACES` of `tools/upstream.py`.
 
 ## Layout
 

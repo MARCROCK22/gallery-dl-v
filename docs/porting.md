@@ -38,9 +38,10 @@ Python module becomes a V module, and its functions keep their names, so `text.e
 | `expr` | `eval` | Python expressions, for filters and `\fE` |
 | `util` | `util.py` | everything else that is shared |
 | `netrc` | `netrc` | the names and passwords of `~/.netrc` |
-| `config`, `formatter`, `output`, `cache`, `path`, `archive`, `cookies`, `oauth`, `ytdl` | the same | the same |
+| `config`, `formatter`, `output`, `cache`, `path`, `archive`, `cookies`, `ytdl` | the same | the same |
 | `random` | `random` | random numbers, which tests can turn off |
 | `extractor` | `extractor/__init__.py`, `extractor/common.py` | the base of all extractors |
+| `oauth` | `oauth.py` | OAuth 1.0, and the base of the APIs that use it |
 | `extractor.SITE` | `extractor/SITE.py` | see [Extractors](#extractors) |
 | `sites` | `extractor/__init__.py` | loads all sites |
 | `downloader`, `postprocessor`, `job`, `actions`, `option`, `update` | the same | the same |

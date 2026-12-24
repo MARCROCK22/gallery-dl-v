@@ -1,0 +1,34 @@
+{
+ "files": ["booru.py"],
+ "responses": [],
+ "cases": [
+  {"url": "https://the-collection.booru.org/index.php?page=post&s=list&tags=some+tag%20x",
+   "options": {"tags": true, "notes": true},
+   "responses": [
+    {"url": "https://the-collection.booru.org/index.php?page=post&s=list&tags=some+tag%20x&pid=0", "text": "<span class=\"thumb\"><a id=\"p120\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p119\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p118\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p117\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p116\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p115\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p114\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p113\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p112\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p111\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p110\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p109\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p108\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p107\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p106\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p105\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p104\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p103\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p102\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p101\" href=\"#\"></a></span>"},
+    {"url": "https://the-collection.booru.org/index.php?page=post&s=list&tags=some+tag%20x&pid=20", "text": "<span class=\"thumb\"><a id=\"p7\" href=\"#\"></a></span>"},
+    {"url": "https://the-collection.booru.org/index.php?page=post&s=view&id=120", "text": "<div id=\"stats\">Id: 1<br />Posted: 2021-02-03 04:05:06 <br />By: some one <br />Size: 800x600 <br />Source: https://example.org/a <br />Rating: Safe<br />Score: 5 <br /></div><img alt=\"img\" src=\"https://img.booru.org/thecollection//images/1/0123abcd.png\" id=\"image\"/><textarea id=\"tags\" name=\"tags\" cols=\"40\" rows=\"5\">one two &amp; three </textarea>"},
+    {"url": "https://the-collection.booru.org/index.php?page=post&s=view&id=7", "text": "<div id=\"stats\">Id: 1<br />Posted: 2021-02-03 04:05:06 <br />By: some one <br />Size: 800x600 <br />Source: https://example.org/a <br />Score: 5 <br /></div><img alt=\"img\" src=\"https://img.booru.org/thecollection//images/1/7.tar.gz?7\" id=\"image\"/><textarea id=\"tags\" name=\"tags\" cols=\"40\" rows=\"5\">one two &amp; three </textarea>"},
+    {"url": "https://the-collection.booru.org/index.php?page=post&s=view&id=*", "text": "deleted"}
+   ]},
+  {"url": "https://drawfriends.booru.org/index.php?page=favorites&s=view&id=12",
+   "skip": {"files": 30},
+   "responses": [
+    {"url": "https://drawfriends.booru.org/index.php?page=favorites&s=view&id=12&pid=30", "text": "posts[5] = {}; posts[6] = {};"},
+    {"url": "https://drawfriends.booru.org/index.php?page=post&s=view&id=5", "text": "<div id=\"stats\">Id: 1<br />Posted: 2021-02-03 04:05:06 <br />By: some one <br />Size: 800x600 <br />Source: https://example.org/a <br />Rating: Évaluée<br />Score: 5 <br /></div><img alt=\"img\" src=\"/images/1/a%20b.JPEG\" id=\"image\"/><textarea id=\"tags\" name=\"tags\" cols=\"40\" rows=\"5\">one two &amp; three </textarea>"},
+    {"url": "https://drawfriends.booru.org/index.php?page=post&s=view&id=6", "text": "<div id=\"stats\">Id: 1<br />Posted: 2021-02-03 04:05:06 <br />By: some one <br />Size: 800x600 <br />Source: https://example.org/a <br />Rating: Safe<br />Score: 5 <br /></div><img alt=\"img\" src=\"//img.booru.org/6\" id=\"image\"/><textarea id=\"tags\" name=\"tags\" cols=\"40\" rows=\"5\">one two &amp; three </textarea>"}
+   ]},
+  {"url": "https://allgirl.booru.org/index.php?page=post&s=view&id=3",
+   "options": {"url": "source"},
+   "responses": [{"url": "https://allgirl.booru.org/index.php?page=post&s=view&id=3", "text": "<div id=\"stats\">Id: 1<br />Posted: 2021-02-03 04:05:06 <br />By: some one <br />Size: 800x600 <br />Source: https://example.org/a <br />Rating: Safe<br />Score: 5 <br /></div><img alt=\"img\" src=\"https://img.booru.org/3.png\" id=\"image\"/><textarea id=\"tags\" name=\"tags\" cols=\"40\" rows=\"5\">one two &amp; three </textarea>"}]},
+  {"url": "gelbooru_v01:https://booru.example.org/index.php?page=post&s=view&id=4",
+   "options": {"url": ["sample_url", "file_url", "preview_url", "source"]},
+   "responses": [{"url": "https://booru.example.org/index.php?page=post&s=view&id=4", "text": "<div id=\"stats\">Id: 1<br />Posted: 2021-02-03 04:05:06 <br />By: some one <br />Size: 800x600 <br />Source: https://example.org/a <br />Rating: Safe<br />Score: 5 <br /></div><img alt=\"img\" src=\"https://img.booru.org/4.png\" id=\"image\"/><textarea id=\"tags\" name=\"tags\" cols=\"40\" rows=\"5\">one two &amp; three </textarea>"}]},
+  {"url": "https://vidyart2.booru.org/index.php?page=post&s=view&id=5",
+   "options": {"url": ["sample_url", "preview_url"]},
+   "responses": [{"url": "https://vidyart2.booru.org/index.php?page=post&s=view&id=5", "text": "<div id=\"stats\">Id: 1<br />Posted: 2021-02-03 04:05:06 <br />By: some one <br />Size: 800x600 <br />Source: https://example.org/a <br />Rating: Safe<br />Score: 5 <br /></div><img alt=\"img\" src=\"https://img.booru.org/5.png\" id=\"image\"/><textarea id=\"tags\" name=\"tags\" cols=\"40\" rows=\"5\">one two &amp; three </textarea>"}]},
+  {"url": "https://illusioncards.booru.org/index.php?page=post&s=view&id=6",
+   "options": {"url": "sample_url"},
+   "responses": [{"url": "https://illusioncards.booru.org/index.php?page=post&s=view&id=6", "text": "<div id=\"stats\">Id: 1<br />Posted: 2021-02-03 04:05:06 <br />By: some one <br />Size: 800x600 <br />Source: https://example.org/a <br />Rating: Safe<br />Score: 5 <br /></div><img alt=\"img\" src=\"https://img.booru.org/6.png\" id=\"image\"/><textarea id=\"tags\" name=\"tags\" cols=\"40\" rows=\"5\">one two &amp; three </textarea>"}]}
+ ]
+}

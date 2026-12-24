@@ -1,0 +1,22 @@
+{
+ "files": ["booru.py"],
+ "responses": [],
+ "cases": [
+  {"url": "https://scatbooru.co.uk/?page=post&s=list&tags=some+tag%20x",
+   "responses": [
+    {"url": "https://scatbooru.co.uk/?page=post&s=list&tags=some+tag%20x&pid=0", "text": "<span class=\"thumb\"><a id=\"p120\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p119\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p118\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p117\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p116\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p115\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p114\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p113\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p112\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p111\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p110\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p109\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p108\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p107\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p106\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p105\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p104\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p103\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p102\" href=\"#\"></a></span><span class=\"thumb\"><a id=\"p101\" href=\"#\"></a></span>"},
+    {"url": "https://scatbooru.co.uk/?page=post&s=list&tags=some+tag%20x&pid=20", "text": "nothing"},
+    {"url": "https://scatbooru.co.uk/?page=post&s=view&id=120", "text": "<li>Size:&nbsp;617x1599 (2.3MB)</li><li>Rating:&nbsp;Safe</li><li>Source:&nbsp;<a href=\"https://example.org/s?a=1\">link</a></li><a href=\"/?page=post&s=list&tags=md5%3a049b1a97\">similar</a><span>Score <a id=\"psc1\">7</a></span><img alt=\"img\" src=\"https://scatbooru.co.uk/images/23/792c5f1e.png\" id=\"image\"/><li>Posted on 2026-03-17 18:16:16 by <a href=\"/?page=account_profile&uname=Some\">Some_One</a></li><textarea id=\"tags\" name=\"tags\" cols=\"40\" rows=\"5\">one two_(three) &lt;3</textarea>"},
+    {"url": "https://scatbooru.co.uk/?page=post&s=view&id=*", "text": "deleted"}
+   ]},
+  {"url": "www.scatbooru.co.uk/?page=favorites&s=view&id=12",
+   "skip": {"files": 5},
+   "responses": [
+    {"url": "https://scatbooru.co.uk/?page=favorites&s=view&id=12&pid=5", "text": "posts[5] = {}; posts[6] = {};"},
+    {"url": "https://scatbooru.co.uk/?page=post&s=view&id=5", "text": "<li>Size:&nbsp;617x1599 (2.3MB)</li><li>Rating:&nbsp;</li><li>Source:&nbsp;<a href=\"https://example.org/s?a=1\">link</a></li><a href=\"/?page=post&s=list&tags=md5%3a049b1a97\">similar</a><span>Score <a id=\"psc1\">7</a></span><img alt=\"img\" src=\"/images/23/5.JPG\" id=\"image\"/><li>Posted on yesterday by <a href=\"/?page=account_profile&uname=Some\">Some_One</a></li><textarea id=\"tags\" name=\"tags\" cols=\"40\" rows=\"5\">one two_(three) &lt;3</textarea>"},
+    {"url": "https://scatbooru.co.uk/?page=post&s=view&id=6", "text": "<li>Size:&nbsp;617x1599 (2.3MB)</li><li>Rating:&nbsp;Safe</li><li>Source:&nbsp;<a href=\"https://example.org/s?a=1\">link</a></li><a href=\"/?page=post&s=list&tags=md5%3a049b1a97\">similar</a><span>Score <a id=\"psc1\">7</a></span><img alt=\"img\" src=\"/images/23/6.webm\" id=\"image\"/><li>Posted on 2026-03-17 18:16:16 by <a href=\"/?page=account_profile&uname=Some\">Some_One</a></li><textarea id=\"tags\" name=\"tags\" cols=\"40\" rows=\"5\">one two_(three) &lt;3</textarea>"}
+   ]},
+  {"url": "https://scatbooru.co.uk/?page=post&s=view&id=8",
+   "responses": [{"url": "https://scatbooru.co.uk/?page=post&s=view&id=8", "text": "<li>Size:&nbsp;617x1599 (2.3MB)</li><li>Rating:&nbsp;Explicit</li><li>Source:&nbsp;<a href=\"https://example.org/s?a=1\">link</a></li><a href=\"/?page=post&s=list&tags=md5%3a049b1a97\">similar</a><span>Score <a id=\"psc1\">7</a></span><img alt=\"img\" src=\"https://scatbooru.co.uk/images/8.gif\" id=\"image\"/><li>Posted on 2026-03-17 by <a href=\"/?page=account_profile&uname=Some\">Some_One</a></li><textarea id=\"tags\" name=\"tags\" cols=\"40\" rows=\"5\">one two_(three) &lt;3</textarea>"}]}
+ ]
+}

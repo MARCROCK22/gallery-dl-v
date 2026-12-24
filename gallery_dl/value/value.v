@@ -923,6 +923,16 @@ pub fn (x Value) to_bytes() []u8 {
 	return x.s.bytes()
 }
 
+// as_str is the text of a str, to call the method `method` of it: an AttributeError when the value is
+// something else.
+pub fn (x Value) as_str(method string) !string {
+	if x.kind != .text {
+		return new_error('AttributeError',
+			"'${x.type_name()}' object has no attribute '${method}'")
+	}
+	return x.s
+}
+
 // as_object is the object of an object value.
 pub fn (x Value) as_object() ?Object {
 	if x.kind != .object {

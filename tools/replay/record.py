@@ -161,6 +161,9 @@ def plain(x, lazy=False):
             return {"$float": str(x)}
         return x if type(x) in (str, int, float, bool, type(None)) else str(x)
     if isinstance(x, dict):
+        if hasattr(x.get("_fallback"), "__next__"):
+            # the next message can have the same dict, and must not find an empty generator
+            x["_fallback"] = list(x["_fallback"])
         return {str(k): plain(v, k == "_fallback") for k, v in x.items()}
     if isinstance(x, (list, tuple)):
         return [plain(v) for v in x]

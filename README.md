@@ -4,9 +4,12 @@ A port of [gallery-dl](https://github.com/mikf/gallery-dl) to the [V programming
 the same command line, the same configuration file, the same extractors and the same output, as a single
 native program that needs no Python.
 
-It follows gallery-dl 1.32.23
-([856b729](https://github.com/mikf/gallery-dl/tree/856b72931b3a51fda276e557fd6ad1d266db9940)), with all of
-its extractors. What is different is in [docs/differences.md](docs/differences.md).
+It is a port of [gallery-dl's repository on GitHub](https://github.com/mikf/gallery-dl/tree/856b72931b3a51fda276e557fd6ad1d266db9940),
+with all of the extractors there. **That is the code of April 2026**, although its version is 1.32.23:
+gallery-dl is developed [on Codeberg](https://codeberg.org/mikf/gallery-dl) since then, and the changes of its
+releases from 1.32.0 on are not ported yet. The [issues with the label
+`upstream`](https://github.com/MARCROCK22/gallery-dl-v/issues?q=label%3Aupstream) list them. What else is different is in
+[docs/differences.md](docs/differences.md).
 
 ## Installation
 

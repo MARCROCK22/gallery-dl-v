@@ -43,7 +43,8 @@ stdenv.mkDerivation {
     runHook preBuild
     export HOME=$TMPDIR
     v -prod -cc $CC -d executable=false -o gallery-dl .
-    v -gc none -cc $CC -d executable=false -o generate tools/generate
+    # without the -O2 of "fortify", which takes minutes
+    NIX_HARDENING_ENABLE= v -gc none -cc $CC -d executable=false -o generate tools/generate
     ./generate . completion man
     runHook postBuild
   '';

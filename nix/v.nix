@@ -10,6 +10,8 @@ stdenv.mkDerivation {
   pname = "v";
   version = v-src.shortRev;
   src = v-src;
+  # it compiles with -O2, which takes minutes for each of the three
+  hardeningDisable = [ "fortify" ];
 
   buildPhase = ''
     runHook preBuild

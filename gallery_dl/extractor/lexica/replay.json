@@ -1,0 +1,22 @@
+{
+ "cases": [
+  {"url": "https://lexica.art/?q=tree+h%C3%A4user%2B&x=1",
+   "responses": [
+    {"url": "https://lexica.art/api/infinite-prompts", "method": "POST", "json": {"prompts": [{"id": "p1", "prompt": "a p1", "seed": "1", "initImage": null}, {"id": "p2", "prompt": "a p2", "seed": "1", "initImage": null}], "images": [{"id": "i-1", "promptid": "p1", "width": 512, "height": 768}, {"id": "i-2", "promptid": "p1", "width": 512, "height": 768}, {"id": "i-3", "promptid": "p2", "width": 512, "height": 768}], "nextCursor": 50}},
+    {"url": "https://lexica.art/api/infinite-prompts", "method": "POST", "json": {"prompts": [{"id": "p3", "prompt": "a p3", "seed": "1", "initImage": null}], "images": [{"id": "i-4", "promptid": "p3", "width": 512, "height": 768}], "nextCursor": 100}},
+    {"url": "https://lexica.art/api/infinite-prompts", "method": "POST", "json": {"prompts": [], "images": [], "nextCursor": null}}
+   ]},
+  {"url": "lexica.art?q=tree",
+   "responses": [
+    {"url": "https://lexica.art/api/infinite-prompts", "method": "POST", "json": {"prompts": [], "images": []}}
+   ]},
+  {"url": "https://lexica.art/?q=tree",
+   "responses": [
+    {"url": "https://lexica.art/api/infinite-prompts", "method": "POST", "json": {"prompts": [{"id": "p1", "prompt": "a p1", "seed": "1", "initImage": null}], "images": [{"id": "i-1", "promptid": "p1", "width": 512, "height": 768}, {"id": "i-2", "promptid": "p2", "width": 512, "height": 768}]}}
+   ]},
+  {"url": "https://lexica.art/?q=tree",
+   "responses": [
+    {"url": "https://lexica.art/api/infinite-prompts", "method": "POST", "json": {"images": []}}
+   ]}
+ ]
+}

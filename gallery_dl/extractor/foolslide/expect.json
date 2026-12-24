@@ -1,0 +1,207 @@
+[{
+ "archive": "{id}",
+ "basecategory": "foolslide",
+ "category": "read.example.org",
+ "class": "FoolslideChapterExtractor",
+ "directory": ["{category}", "{manga}", "{chapter_string}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 12, "chapter_id": 9, "chapter_minor": ".5", "chapter_string": "Chapter 12.5: The & Title ", "count": 2, "lang": "en", "language": "English", "manga": "Some & Manga", "title": "The & Title", "volume": 0}],
+  ["url", "https://read.example.org/content/a%20b.PNG", {"chapter": 12, "chapter_id": 9, "chapter_minor": ".5", "chapter_string": "Chapter 12.5: The & Title ", "count": 2, "extension": "png", "filename": "a b", "height": 20, "id": 71, "lang": "en", "language": "English", "manga": "Some & Manga", "page": 1, "size": 1234, "title": "The & Title", "volume": 0, "width": 10}],
+  ["url", "https://read.example.org/content/02.jpg", {"chapter": 12, "chapter_id": 9, "chapter_minor": ".5", "chapter_string": "Chapter 12.5: The & Title ", "count": 2, "extension": "jpg", "filename": "02", "height": 20, "id": 72, "lang": "en", "language": "English", "manga": "Some & Manga", "page": 2, "size": 1234, "title": "The & Title", "volume": 0, "width": 10}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "adult=true", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/x-www-form-urlencoded", "referer": "https://read.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://read.example.org/read/some/en/0/12/5"}
+ ],
+ "root": "https://read.example.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{id}",
+ "basecategory": "foolslide",
+ "category": "read.example.org",
+ "class": "FoolslideChapterExtractor",
+ "directory": ["{category}", "{manga}", "{chapter_string}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 12, "chapter_id": 9, "chapter_minor": "", "chapter_string": "Chapter 12.5: The & Title ", "count": 2, "lang": "en", "language": "English", "manga": "Some & Manga", "title": "The & Title", "volume": 1}],
+  ["url", "https://read.example.org/content/02.jpg", {"chapter": 12, "chapter_id": 9, "chapter_minor": "", "chapter_string": "Chapter 12.5: The & Title ", "count": 2, "extension": "jpg", "filename": "02", "height": 20, "id": 72, "lang": "en", "language": "English", "manga": "Some & Manga", "page": 2, "size": 1234, "title": "The & Title", "volume": 1, "width": 10}],
+  ["url", "https://read.example.org/content/01.png", {"chapter": 12, "chapter_id": 9, "chapter_minor": "", "chapter_string": "Chapter 12.5: The & Title ", "count": 2, "extension": "png", "filename": "01", "height": 20, "id": 71, "lang": "en", "language": "English", "manga": "Some & Manga", "page": 1, "size": 1234, "title": "The & Title", "volume": 1, "width": 10}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "adult=true", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/x-www-form-urlencoded", "referer": "https://read.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://read.example.org/read/some/en/1/12"}
+ ],
+ "root": "https://read.example.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{id}",
+ "basecategory": "foolslide",
+ "category": "read.example.org",
+ "class": "FoolslideChapterExtractor",
+ "directory": ["{category}", "{manga}", "{chapter_string}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 12, "chapter_id": 9, "chapter_minor": "", "chapter_string": "No title", "count": 2, "lang": "xx", "language": null, "manga": "Some & Manga", "title": "", "volume": 1}],
+  ["url", "https://read.example.org/content/01.png", {"chapter": 12, "chapter_id": 9, "chapter_minor": "", "chapter_string": "No title", "count": 2, "extension": "png", "filename": "01", "height": 20, "id": 71, "lang": "xx", "language": null, "manga": "Some & Manga", "page": 1, "size": 1234, "title": "", "volume": 1, "width": 10}],
+  ["url", "https://read.example.org/content/01.png", {"chapter": 12, "chapter_id": "9", "chapter_minor": "", "chapter_string": "No title", "count": 2, "extension": "png", "filename": "02", "height": 20, "id": 71, "lang": "xx", "language": null, "manga": "Some & Manga", "page": 2, "size": 1234, "thumb_url": "https://read.example.org/thumb/02.png", "title": "", "volume": 1, "width": 10}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "adult=true", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/x-www-form-urlencoded", "referer": "https://read.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://read.example.org/read/some/xx/1/12"}
+ ],
+ "root": "https://read.example.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{id}",
+ "basecategory": "foolslide",
+ "category": "read.example.org",
+ "class": "FoolslideChapterExtractor",
+ "directory": ["{category}", "{manga}", "{chapter_string}"],
+ "error": ["UnboundLocalError", "local variable 'url' referenced before assignment"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 13, "chapter_id": 9, "chapter_minor": "", "chapter_string": "Chapter 12.5: The & Title ", "count": 1, "lang": "en", "language": "English", "manga": "Some & Manga", "title": "The & Title", "volume": 1}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "adult=true", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/x-www-form-urlencoded", "referer": "https://read.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://read.example.org/read/some/en/1/13"}
+ ],
+ "root": "https://read.example.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{id}",
+ "basecategory": "foolslide",
+ "category": "read.example.org",
+ "class": "FoolslideChapterExtractor",
+ "directory": ["{category}", "{manga}", "{chapter_string}"],
+ "error": ["KeyError", "'width'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 14, "chapter_id": 9, "chapter_minor": "", "chapter_string": "Chapter 12.5: The & Title ", "count": 1, "lang": "en", "language": "English", "manga": "Some & Manga", "title": "The & Title", "volume": 1}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "adult=true", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/x-www-form-urlencoded", "referer": "https://read.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://read.example.org/read/some/en/1/14"}
+ ],
+ "root": "https://read.example.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{id}",
+ "basecategory": "foolslide",
+ "category": "read.example.org",
+ "class": "FoolslideChapterExtractor",
+ "directory": ["{category}", "{manga}", "{chapter_string}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "adult=true", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/x-www-form-urlencoded", "referer": "https://read.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://read.example.org/read/some/en/1/15"}
+ ],
+ "root": "https://read.example.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{id}",
+ "basecategory": "foolslide",
+ "category": "read.example.org",
+ "class": "FoolslideChapterExtractor",
+ "directory": ["{category}", "{manga}", "{chapter_string}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "adult=true", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/x-www-form-urlencoded", "referer": "https://read.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://read.example.org/read/some/en/1/16"}
+ ],
+ "root": "https://read.example.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "foolslide",
+ "category": "read.example.org",
+ "class": "FoolslideMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://read.example.org/read/some/en/0/1/", {"_extractor": "FoolslideChapterExtractor", "artist": "Two", "author": "Some One", "chapter": 1, "chapter_minor": "", "chapter_string": "Chapter 1", "group": "Two Scans", "lang": "en", "language": "English", "manga": "Some & Manga", "title": "", "volume": 0}],
+  ["queue", "https://read.example.org/read/some/pt-br/1/2/5/", {"_extractor": "FoolslideChapterExtractor", "artist": "Two", "author": "Some One", "chapter": 2, "chapter_minor": ".5", "chapter_string": "Chapter 2.5: Extra", "group": "Some Scans", "lang": "pt", "language": "Portuguese", "manga": "Some & Manga", "title": "Extra", "volume": 1}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "adult=true", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/x-www-form-urlencoded", "referer": "https://read.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://read.example.org/series/some"}
+ ],
+ "root": "https://read.example.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "foolslide",
+ "category": "read.example.org",
+ "class": "FoolslideMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://read.example.org/read/some/pt-br/1/2/5/", {"_extractor": "FoolslideChapterExtractor", "artist": "Two", "author": "Some One", "chapter": 2, "chapter_minor": ".5", "chapter_string": "Chapter 2.5: Extra", "group": "Some Scans", "lang": "pt", "language": "Portuguese", "manga": "Some & Manga", "title": "Extra", "volume": 1}],
+  ["queue", "https://read.example.org/read/some/en/0/1/", {"_extractor": "FoolslideChapterExtractor", "artist": "Two", "author": "Some One", "chapter": 1, "chapter_minor": "", "chapter_string": "Chapter 1", "group": "Two Scans", "lang": "en", "language": "English", "manga": "Some & Manga", "title": "", "volume": 0}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "adult=true", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/x-www-form-urlencoded", "referer": "https://read.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://read.example.org/series/some"}
+ ],
+ "root": "https://read.example.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "foolslide",
+ "category": "read.example.org",
+ "class": "FoolslideMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "adult=true", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/x-www-form-urlencoded", "referer": "https://read.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://read.example.org/series/bad"}
+ ],
+ "root": "https://read.example.org",
+ "status": 0,
+ "subcategory": "manga"
+}]

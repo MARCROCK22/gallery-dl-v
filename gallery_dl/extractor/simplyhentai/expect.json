@@ -1,0 +1,283 @@
+[{
+ "archive": "",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiSeriesExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.simply-hentai.com/some-series/one", {"_extractor": "SimplyhentaiGalleryExtractor", "series": {"slug": "some-series", "title": "S"}, "slug": "one", "title": "One"}],
+  ["queue", "https://www.simply-hentai.com/8-original-work/two", {"_extractor": "SimplyhentaiGalleryExtractor", "series": null, "slug": "two", "title": "Two"}],
+  ["queue", "https://www.simply-hentai.com/some-series/three", {"_extractor": "SimplyhentaiGalleryExtractor", "series": {"slug": "some-series", "title": "S"}, "slug": "three", "title": "Three"}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/series/some-series?filter%5Btags%5D%5B0%5D=a+b&tag_slug=some-tag&sort=newest&page=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/series/some-series?filter%5Btags%5D%5B0%5D=a+b&tag_slug=some-tag&sort=newest&page=3"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 0,
+ "subcategory": "series"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiSeriesExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/series/some-series?page=1"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 0,
+ "subcategory": "series"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.simply-hentai.com/some-series/one", {"_extractor": "SimplyhentaiGalleryExtractor", "series": {"slug": "some-series", "title": "S"}, "slug": "one", "title": "One"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/mangas?page=1"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.simply-hentai.com/some-series/one", {"_extractor": "SimplyhentaiGalleryExtractor", "series": {"slug": "some-series", "title": "S"}, "slug": "one", "title": "One"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/mangas?a=b&sort=most-viewed&page=7"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiTagExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.simply-hentai.com/some-series/one", {"_extractor": "SimplyhentaiGalleryExtractor", "series": {"slug": "some-series", "title": "S"}, "slug": "one", "title": "One"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/tag/some-parody?type=parody&page=1"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiTagExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.simply-hentai.com/some-series/one", {"_extractor": "SimplyhentaiGalleryExtractor", "series": {"slug": "some-series", "title": "S"}, "slug": "one", "title": "One"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/collection/some?type=x&tag_slug=t&sort=s&page=4"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiLanguageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.simply-hentai.com/some-series/one", {"_extractor": "SimplyhentaiGalleryExtractor", "series": {"slug": "some-series", "title": "S"}, "slug": "one", "title": "One"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/tag/german?type=language&sort=newest&page=12"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 0,
+ "subcategory": "language"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiLanguageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/tag/polish?type=language&page=1"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 0,
+ "subcategory": "language"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artists": ["One"], "characters": [], "count": 2, "cover": "https://images.example.org/c.jpg", "created_at": "2024-01-07T15:03:11.924+01:00", "date": {"$date": "2024-01-07T14:03:11"}, "gallery_id": 365, "image_count": 13, "lang": "en", "language": "English", "parodies": [], "series": "Some Series", "slug": "some-gallery", "tags": ["Tag", "Tag 2"], "title": "Some Gallery", "translators": []}],
+  ["url", "https://images.example.org/0/1/abc1.jpg", {"artists": ["One"], "characters": [], "count": 2, "cover": "https://images.example.org/c.jpg", "created_at": "2024-01-07T15:03:11.924+01:00", "date": {"$date": "2024-01-07T14:03:11"}, "extension": "jpg", "filename": "abc1", "gallery_id": 365, "id": 1, "image_count": 13, "lang": "en", "language": "English", "num": 1, "parodies": [], "series": "Some Series", "slug": "some-gallery", "tags": ["Tag", "Tag 2"], "title": "Some Gallery", "translators": []}],
+  ["url", "https://images.example.org/0/2/abc2.jpg", {"artists": ["One"], "characters": [], "count": 2, "cover": "https://images.example.org/c.jpg", "created_at": "2024-01-07T15:03:11.924+01:00", "date": {"$date": "2024-01-07T14:03:11"}, "extension": "jpg", "filename": "abc2", "gallery_id": 365, "id": 2, "image_count": 13, "lang": "en", "language": "English", "num": 2, "parodies": [], "series": "Some Series", "slug": "some-gallery", "tags": ["Tag", "Tag 2"], "title": "Some Gallery", "translators": []}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery/pages"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artists": [], "characters": [], "count": 1, "created_at": null, "date": {"$date": null}, "gallery_id": 365, "image_count": 1, "language": null, "parodies": [], "series": null, "slug": "some-gallery", "tags": ["Tag", "Tag 2"], "title": "Some Gallery", "translators": []}],
+  ["url", "https://images.example.org/0/1/abc1.jpg", {"artists": [], "characters": [], "count": 1, "created_at": null, "date": {"$date": null}, "extension": "jpg", "filename": "abc1", "gallery_id": 365, "id": 1, "image_count": 1, "language": null, "num": 1, "parodies": [], "series": null, "slug": "some-gallery", "tags": ["Tag", "Tag 2"], "title": "Some Gallery", "translators": []}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artists": ["One"], "characters": [], "count": 0, "created_at": "2024-01-07T15:03:11.924+01:00", "date": {"$date": "2024-01-07T14:03:11"}, "gallery_id": 365, "image_count": 12, "lang": null, "language": "Klingon", "parodies": [], "series": "Some Series", "slug": "some-gallery", "tags": ["Tag", "Tag 2"], "title": "Some Gallery", "translators": []}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artists": ["One"], "characters": [], "count": 1, "created_at": "2024-01-07T15:03:11.924+01:00", "date": {"$date": "2024-01-07T14:03:11"}, "gallery_id": 365, "lang": null, "language": null, "parodies": [], "series": {}, "slug": "some-gallery", "tags": ["Tag", "Tag 2"], "title": "Some Gallery", "translators": []}],
+  ["url", "https://images.example.org/0/3/abc3.jpg", {"artists": ["One"], "characters": [], "count": 1, "created_at": "2024-01-07T15:03:11.924+01:00", "date": {"$date": "2024-01-07T14:03:11"}, "extension": "jpg", "filename": "abc3", "gallery_id": 365, "id": 3, "lang": null, "language": null, "num": 1, "parodies": [], "series": {}, "slug": "some-gallery", "tags": ["Tag", "Tag 2"], "title": "Some Gallery", "translators": []}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery/pages"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["KeyError", "'id'"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "simplyhentai",
+ "class": "SimplyhentaiGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://api-v3.simply-hentai.com/v3/manga/some-gallery'"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.5", "connection": "keep-alive", "origin": "https://www.simply-hentai.com", "referer": "https://www.simply-hentai.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "te": "trailers", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery"}
+ ],
+ "root": "https://www.simply-hentai.com",
+ "status": 4,
+ "subcategory": "gallery"
+}]

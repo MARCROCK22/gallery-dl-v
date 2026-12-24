@@ -1,0 +1,583 @@
+[{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "archivedmoe",
+ "class": "FoolfuukaThreadExtractor",
+ "directory": ["{category}", "{board[shortname]}", "{thread_num} {title|comment[:50]}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "media": null, "num": "100", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "title": null}],
+  ["url", "https://thebarchive.com/b/full_image/170.web", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "extension": "jpg", "filename": "101", "filename_media": "pic.final", "media": {"media": "101.jpg", "media_filename": "pic.final.jpg", "media_link": null, "media_orig": "101.jpg", "remote_media_link": "https://archived.moe/a/redirect/101.jpg"}, "num": "101", "subnum": "0", "thread_num": "100", "timestamp": 1706000101, "timestamp_ms": 101, "title": null}],
+  ["url", "https://thebarchive.com/b/full_image/171.png", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "extension": "jpg", "filename": "102", "filename_media": "pic.final", "media": {"media": "102.jpg", "media_filename": "pic.final.jpg", "media_link": null, "media_orig": "102.jpg", "remote_media_link": "https://archived.moe/a/redirect/102.jpg"}, "num": "102", "subnum": "0", "thread_num": "100", "timestamp": 1706000102, "timestamp_ms": 102, "title": null}],
+  ["url", "https://archive.4plebs.org/tg/full_image/172.jpg", {"board": {"name": "Board", "shortname": "tg"}, "comment": "c", "extension": "jpg", "filename": "103", "filename_media": "pic.final", "media": {"media": "103.jpg", "media_filename": "pic.final.jpg", "media_link": null, "media_orig": "103.jpg", "remote_media_link": "https://archived.moe/tg/redirect/103.jpg"}, "num": "103", "subnum": "0", "thread_num": "100", "timestamp": 1706000103, "timestamp_ms": 103, "title": null}],
+  ["url", "https://warosu.org/lit/full_image/173.jpg", {"board": {"name": "Board", "shortname": "lit"}, "comment": "c", "extension": "jpg", "filename": "104", "filename_media": "pic.final", "media": {"media": "104.jpg", "media_filename": "pic.final.jpg", "media_link": null, "media_orig": "104.jpg", "remote_media_link": "https://archived.moe/lit/redirect/104.jpg"}, "num": "104", "subnum": "0", "thread_num": "100", "timestamp": 1706000104, "timestamp_ms": 104, "title": null}],
+  ["url", "https://arch.b4k.dev/media/a/image/1706/00/1706000000123.jpg", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "extension": "jpg", "filename": "105", "filename_media": "pic.final", "media": {"media": "105.jpg", "media_filename": "pic.final.jpg", "media_link": null, "media_orig": "105.jpg", "remote_media_link": "https://archived.moe/a/redirect/105.jpg"}, "num": "105", "subnum": "0", "thread_num": "100", "timestamp": 1706000105, "timestamp_ms": 105, "title": null}],
+  ["url", "https://desuarchive.org/a/image/1706000000123.jpg", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "extension": "jpg", "filename": "106", "filename_media": "pic.final", "media": {"media": "106.jpg", "media_filename": "pic.final.jpg", "media_link": null, "media_orig": "106.jpg", "remote_media_link": "https://archived.moe/a/redirect/106.jpg"}, "num": "106", "subnum": "0", "thread_num": "100", "timestamp": 1706000106, "timestamp_ms": 106, "title": null}],
+  ["url", "https://archive.palanq.win/a/image/1706000000123.png", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "extension": "jpg", "filename": "107", "filename_media": "pic.final", "media": {"media": "107.jpg", "media_filename": "pic.final.jpg", "media_link": null, "media_orig": "107.jpg", "remote_media_link": "https://archived.moe/a/redirect/107.jpg"}, "num": "107", "subnum": "0", "thread_num": "100", "timestamp": 1706000107, "timestamp_ms": 107, "title": null}],
+  ["url", "https://other.example.org/a/image/1706000000123456.png", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "extension": "jpg", "filename": "108", "filename_media": "pic.final", "media": {"media": "108.jpg", "media_filename": "pic.final.jpg", "media_link": null, "media_orig": "108.jpg", "remote_media_link": "https://archived.moe/a/redirect/108.jpg"}, "num": "108", "subnum": "0", "thread_num": "100", "timestamp": 1706000108, "timestamp_ms": 108, "title": null}]
+ ],
+ "order": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://archived.moe/_/api/chan/thread/?board=a&num=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/a/redirect/101.jpg"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/a/redirect/102.jpg"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/tg/redirect/103.jpg"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/lit/redirect/104.jpg"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/a/redirect/105.jpg"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/a/redirect/106.jpg"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/a/redirect/107.jpg"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/a/redirect/108.jpg"}
+ ],
+ "root": "https://archived.moe",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "archivedmoe",
+ "class": "FoolfuukaThreadExtractor",
+ "directory": ["{category}", "{board[shortname]}", "{thread_num} {title|comment[:50]}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "media": null, "num": "100", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "title": null}],
+  ["url", "", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "extension": "jpg", "filename": "1", "filename_media": "pic.final", "media": {"media": "1.jpg", "media_filename": "pic.final.jpg", "media_link": "", "media_orig": "1.jpg", "remote_media_link": "https://archived.moe/a/redirect/1.jpg"}, "num": "101", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 1, "title": null}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://archived.moe/_/api/chan/thread/?board=a&num=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/a/redirect/1.jpg"}
+ ],
+ "root": "https://archived.moe",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "archivedmoe",
+ "class": "FoolfuukaThreadExtractor",
+ "directory": ["{category}", "{board[shortname]}", "{thread_num} {title|comment[:50]}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"name": "Board", "shortname": "wsg"}, "comment": "c", "media": null, "num": "100", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "title": null}],
+  ["url", "https://i.4cdn.org/wsg/1706.webm", {"board": {"name": "Board", "shortname": "wsg"}, "comment": "c", "extension": "webm", "filename": "1706", "filename_media": "pic.final", "media": {"media": "1706.webm", "media_filename": "pic.final.jpg", "media_link": null, "media_orig": "1706.webm", "remote_media_link": "https://archived.moe/wsg/redirect/1.jpg"}, "num": "101", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 1706, "title": null}],
+  ["url", "https://i.4cdn.org/gif/1707.webm", {"board": {"name": "Board", "shortname": "gif"}, "comment": "c", "extension": "webm", "filename": "1707", "filename_media": "pic.final", "media": {"media": "1707.webm", "media_filename": "pic.final.jpg", "media_link": null, "media_orig": "1707.webm", "remote_media_link": "https://archived.moe/gif/redirect/1.jpg"}, "num": "102", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 1707, "title": null}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://archived.moe/_/api/chan/thread/?board=wsg&num=100"}
+ ],
+ "root": "https://archived.moe",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "4plebs",
+ "class": "FoolfuukaThreadExtractor",
+ "directory": ["{category}", "{board[shortname]}", "{thread_num} {title|comment[:50]}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"name": "Board", "shortname": "tg"}, "comment": "c", "media": {"media": "1706000000000.jpg", "media_filename": "pic.final.jpg", "media_link": "https://i.4pcdn.org/tg/0.jpg", "media_orig": "1706000000000.jpg"}, "num": "100", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "title": "Tom &amp; Jerry"}],
+  ["url", "https://i.4pcdn.org/tg/0.jpg", {"board": {"name": "Board", "shortname": "tg"}, "comment": "c", "extension": "jpg", "filename": "1706000000000", "filename_media": "pic.final", "media": {"media": "1706000000000.jpg", "media_filename": "pic.final.jpg", "media_link": "https://i.4pcdn.org/tg/0.jpg", "media_orig": "1706000000000.jpg"}, "num": "100", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 1706000000000, "title": "Tom &amp; Jerry"}],
+  ["url", "https://i.4pcdn.org/tg/2.png", {"board": {"name": "Board", "shortname": "tg"}, "comment": "c", "extension": "png", "filename": "x.y", "filename_media": "pic.final", "media": {"media": "x.y.png", "media_filename": "pic.final.jpg", "media_link": "https://i.4pcdn.org/tg/2.png", "media_orig": "1706000002000.png"}, "num": "102", "subnum": "0", "thread_num": "100", "timestamp": 1706000002, "timestamp_ms": 1706000002000, "title": null}],
+  ["url", "https://i.4pcdn.org/tg/4.png", {"board": {"name": "Board", "shortname": "tg"}, "comment": "c", "extension": "png", "filename": "1706000002001", "filename_media": "", "media": {"media": "1706000002001.png", "media_filename": "noext", "media_link": "https://i.4pcdn.org/tg/4.png", "media_orig": "1706000002001.png"}, "num": "104", "subnum": "0", "thread_num": "100", "timestamp": 1706000002, "timestamp_ms": 1706000002001, "title": null}],
+  ["url", "", {"board": {"name": "Board", "shortname": "tg"}, "comment": "c", "extension": "png", "filename": "bad", "filename_media": "pic.final", "media": {"media": "bad.png", "media_filename": "pic.final.jpg", "media_link": "", "media_orig": "bad.png"}, "num": "101", "subnum": "0", "thread_num": "100", "timestamp": 1706000002, "timestamp_ms": 0, "title": null}],
+  ["url", "https://archive.4plebs.org/tg/full/5.png", {"board": {"name": "Board", "shortname": "tg"}, "comment": "c", "extension": "png", "filename": "1706000005000", "filename_media": "pic.final", "media": {"media": "1706000005000.png", "media_filename": "pic.final.jpg", "media_link": "/tg/full/5.png", "media_orig": "1706000005000.png"}, "num": "105", "subnum": "0", "thread_num": "100", "timestamp": 1706000005, "timestamp_ms": 1706000005000, "title": null}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://archive.4plebs.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://archive.4plebs.org/_/api/chan/thread/?board=tg&num=100"}
+ ],
+ "root": "https://archive.4plebs.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "4plebs",
+ "class": "FoolfuukaThreadExtractor",
+ "directory": ["{category}", "{board[shortname]}", "{thread_num} {title|comment[:50]}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"name": "Board", "shortname": "tg"}, "comment": "c", "media": null, "num": "100", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "title": null}],
+  ["url", "https://desuarchive.org/tg/image/17060000001234567.jpg", {"board": {"name": "Board", "shortname": "tg"}, "comment": "c", "extension": "jpg", "filename": "1", "filename_media": "pic.final", "media": {"media": "1.jpg", "media_filename": "pic.final.jpg", "media_link": null, "media_orig": "1.jpg", "remote_media_link": "https://archive.4plebs.org/r/1"}, "num": "101", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 1, "title": null}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://archive.4plebs.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://archive.4plebs.org/_/api/chan/thread/?board=tg&num=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archive.4plebs.org/r/1"}
+ ],
+ "root": "https://archive.4plebs.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "b4k",
+ "class": "FoolfuukaThreadExtractor",
+ "directory": ["{category}", "{board[shortname]}", "{thread_num} {title|comment[:50]}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"name": "Board", "shortname": "v"}, "comment": "c", "media": null, "num": "100", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "title": null}],
+  ["url", "https://arch.b4k.dev/media/v/1706.jpg", {"board": {"name": "Board", "shortname": "v"}, "comment": "c", "extension": "jpg", "filename": "1706", "filename_media": "pic.final", "media": {"media": "1706.jpg", "media_filename": "pic.final.jpg", "media_link": null, "media_orig": "1706.jpg", "remote_media_link": "https://arch.b4k.dev/media/v/1706.jpg"}, "num": "101", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 1706, "title": null}],
+  ["url", "https://arch.b4k.dev/media/v/l.jpg", {"board": {"name": "Board", "shortname": "v"}, "comment": "c", "extension": "jpg", "filename": "1706", "filename_media": "pic.final", "media": {"media": "1706.jpg", "media_filename": "pic.final.jpg", "media_link": "https://arch.b4k.dev/media/v/l.jpg", "media_orig": "1706.jpg", "remote_media_link": "x"}, "num": "102", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 1706, "title": null}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://arch.b4k.dev/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://arch.b4k.dev/_/api/chan/thread/?board=v&num=100"}
+ ],
+ "root": "https://arch.b4k.dev",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "desuarchive",
+ "class": "FoolfuukaThreadExtractor",
+ "directory": ["{category}", "{board[shortname]}", "{thread_num} {title|comment[:50]}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "media": null, "num": "100", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "title": null}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desuarchive.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desuarchive.org/_/api/chan/thread/?board=a&num=100"}
+ ],
+ "root": "https://desuarchive.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "desuarchive",
+ "class": "FoolfuukaThreadExtractor",
+ "directory": ["{category}", "{board[shortname]}", "{thread_num} {title|comment[:50]}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "media": null, "num": "100", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "title": null}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desuarchive.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desuarchive.org/_/api/chan/thread/?board=a&num=100"}
+ ],
+ "root": "https://desuarchive.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "desuarchive",
+ "class": "FoolfuukaThreadExtractor",
+ "directory": ["{category}", "{board[shortname]}", "{thread_num} {title|comment[:50]}"],
+ "error": ["AttributeError", "'list' object has no attribute 'values'"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "media": null, "num": "100", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "title": null}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desuarchive.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desuarchive.org/_/api/chan/thread/?board=a&num=100"}
+ ],
+ "root": "https://desuarchive.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "desuarchive",
+ "class": "FoolfuukaThreadExtractor",
+ "directory": ["{category}", "{board[shortname]}", "{thread_num} {title|comment[:50]}"],
+ "error": ["KeyError", "'timestamp'"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "media": null, "num": "100", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "title": null}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desuarchive.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desuarchive.org/_/api/chan/thread/?board=a&num=100"}
+ ],
+ "root": "https://desuarchive.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "desuarchive",
+ "class": "FoolfuukaThreadExtractor",
+ "directory": ["{category}", "{board[shortname]}", "{thread_num} {title|comment[:50]}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'rpartition'"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "media": null, "num": "100", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "title": null}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desuarchive.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desuarchive.org/_/api/chan/thread/?board=a&num=100"}
+ ],
+ "root": "https://desuarchive.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "desuarchive",
+ "class": "FoolfuukaThreadExtractor",
+ "directory": ["{category}", "{board[shortname]}", "{thread_num} {title|comment[:50]}"],
+ "error": ["KeyError", "'100'"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desuarchive.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desuarchive.org/_/api/chan/thread/?board=a&num=100"}
+ ],
+ "root": "https://desuarchive.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "archive.example.org",
+ "class": "FoolfuukaThreadExtractor",
+ "directory": ["{category}", "{board[shortname]}", "{thread_num} {title|comment[:50]}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "media": {"media": "1.jpg", "media_filename": "pic.final.jpg", "media_link": "/a/1.jpg", "media_orig": "1.jpg"}, "num": "7", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "title": null}],
+  ["url", "https://archive.example.org/a/1.jpg", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "extension": "jpg", "filename": "1", "filename_media": "pic.final", "media": {"media": "1.jpg", "media_filename": "pic.final.jpg", "media_link": "/a/1.jpg", "media_orig": "1.jpg"}, "num": "7", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 1, "title": null}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://archive.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://archive.example.org/_/api/chan/thread/?board=a&num=7"}
+ ],
+ "root": "https://archive.example.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "archivedmoe",
+ "class": "FoolfuukaBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://archived.moe/a/thread/11", {"_extractor": "FoolfuukaThreadExtractor", "op": {"num": "11"}, "url": "https://archived.moe/a/thread/11"}],
+  ["queue", "https://archived.moe/a/thread/12", {"_extractor": "FoolfuukaThreadExtractor", "op": {"num": "12"}, "url": "https://archived.moe/a/thread/12"}],
+  ["queue", "https://archived.moe/a/thread/13", {"_extractor": "FoolfuukaThreadExtractor", "op": {"num": "13"}, "url": "https://archived.moe/a/thread/13"}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://archived.moe/_/api/chan/index/?board=a&page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/_/api/chan/index/?board=a&page=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/_/api/chan/index/?board=a&page=3"}
+ ],
+ "root": "https://archived.moe",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "thebarchive",
+ "class": "FoolfuukaBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://thebarchive.com/b/thread/14", {"_extractor": "FoolfuukaThreadExtractor", "op": {"num": "14"}, "url": "https://thebarchive.com/b/thread/14"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://thebarchive.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://thebarchive.com/_/api/chan/index/?board=b&page=3"}
+ ],
+ "root": "https://thebarchive.com",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "archiveofsins",
+ "class": "FoolfuukaBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://archiveofsins.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://archiveofsins.com/_/api/chan/index/?board=h&page=2"}
+ ],
+ "root": "https://archiveofsins.com",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "fireden",
+ "class": "FoolfuukaBoardExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'list' object has no attribute 'items'"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://boards.fireden.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.fireden.net/_/api/chan/index/?board=v&page=1"}
+ ],
+ "root": "https://boards.fireden.net",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "rbt",
+ "class": "FoolfuukaBoardExtractor",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://rbt.asia/_/api/chan/index/?board=g&page=1'"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rbt.asia/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rbt.asia/_/api/chan/index/?board=g&page=1"}
+ ],
+ "root": "https://rbt.asia",
+ "status": 4,
+ "subcategory": "board"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "archivedmoe",
+ "class": "FoolfuukaSearchExtractor",
+ "directory": ["{category}", "search", "{search}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"search": "some%20text%20&"}],
+  ["url", "https://x.example.org/1.jpg", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "extension": "jpg", "filename": "1", "filename_media": "pic.final", "media": {"media": "1.jpg", "media_filename": "pic.final.jpg", "media_link": "https://x.example.org/1.jpg", "media_orig": "1.jpg"}, "num": "1", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 1, "title": null}],
+  ["url", "https://x.example.org/2.jpg", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "extension": "jpg", "filename": "2", "filename_media": "pic.final", "media": {"media": "2.jpg", "media_filename": "pic.final.jpg", "media_link": "https://x.example.org/2.jpg", "media_orig": "2.jpg"}, "num": "2", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 2, "title": null}],
+  ["url", "https://archived.moe/a/5.jpg", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "extension": "jpg", "filename": "5", "filename_media": "pic.final", "media": {"media": "5.jpg", "media_filename": "pic.final.jpg", "media_link": "/a/5.jpg", "media_orig": "5.jpg"}, "num": "5", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 5, "title": null}]
+ ],
+ "order": [0, 1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://archived.moe/_/api/chan/search/?text=some%2520text%2520%26&page=1&filter=text"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/_/api/chan/search/?text=some%2520text%2520%26&page=2&filter=text"}
+ ],
+ "root": "https://archived.moe",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "desuarchive",
+ "class": "FoolfuukaSearchExtractor",
+ "directory": ["{category}", "search", "{search}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"search": ""}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desuarchive.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desuarchive.org/_/api/chan/search/?subject=tom&filter=image&page=3&boards=a"}
+ ],
+ "root": "https://desuarchive.org",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "desuarchive",
+ "class": "FoolfuukaSearchExtractor",
+ "directory": ["{category}", "search", "{search}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"search": ""}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desuarchive.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desuarchive.org/_/api/chan/search/?image=x%252Fy&boards=a&page=1&filter=text"}
+ ],
+ "root": "https://desuarchive.org",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "desuarchive",
+ "class": "FoolfuukaSearchExtractor",
+ "directory": ["{category}", "search", "{search}"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"search": "null"}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desuarchive.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desuarchive.org/_/api/chan/search/?text=null&boards=a&page=1&filter=text"}
+ ],
+ "root": "https://desuarchive.org",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "desuarchive",
+ "class": "FoolfuukaSearchExtractor",
+ "directory": ["{category}", "search", "{search}"],
+ "error": ["KeyError", "'0'"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"search": "x"}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desuarchive.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desuarchive.org/_/api/chan/search/?text=x&page=1&boards=a&filter=text"}
+ ],
+ "root": "https://desuarchive.org",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "desuarchive",
+ "class": "FoolfuukaSearchExtractor",
+ "directory": ["{category}", "search", "{search}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://desuarchive.org/_/api/chan/search/?text=y&boards=a&page=1&filter=text'"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"search": "y"}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://desuarchive.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://desuarchive.org/_/api/chan/search/?text=y&boards=a&page=1&filter=text"}
+ ],
+ "root": "https://desuarchive.org",
+ "status": 4,
+ "subcategory": "search"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "archivedmoe",
+ "class": "FoolfuukaGalleryExtractor",
+ "directory": ["{category}", "{board}", "gallery"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a"}],
+  ["url", "https://archived.moe/a/1.jpg", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "extension": "jpg", "filename": "1", "filename_media": "pic.final", "media": {"media": "1.jpg", "media_filename": "pic.final.jpg", "media_link": "/a/1.jpg", "media_orig": "1.jpg"}, "num": "1", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 1, "title": null}],
+  ["url", "https://archived.moe/a/3.jpg", {"board": {"name": "Board", "shortname": "a"}, "comment": "c", "extension": "jpg", "filename": "3", "filename_media": "pic.final", "media": {"media": "3.jpg", "media_filename": "pic.final.jpg", "media_link": "/a/3.jpg", "media_orig": "3.jpg"}, "num": "3", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 3, "title": null}]
+ ],
+ "order": [0, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://archived.moe/_/api/chan/gallery/?board=a&page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/_/api/chan/gallery/?board=a&page=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://archived.moe/_/api/chan/gallery/?board=a&page=3"}
+ ],
+ "root": "https://archived.moe",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "palanq",
+ "class": "FoolfuukaGalleryExtractor",
+ "directory": ["{category}", "{board}", "gallery"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "c"}],
+  ["url", "https://archive.palanq.win/c/1.jpg", {"board": {"name": "Board", "shortname": "c"}, "comment": "c", "extension": "jpg", "filename": "1", "filename_media": "pic.final", "media": {"media": "1.jpg", "media_filename": "pic.final.jpg", "media_link": "/c/1.jpg", "media_orig": "1.jpg"}, "num": "1", "subnum": "0", "thread_num": "100", "timestamp": 1706000000, "timestamp_ms": 1, "title": null}]
+ ],
+ "order": [0, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://archive.palanq.win/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://archive.palanq.win/_/api/chan/gallery/?board=c&page=5"}
+ ],
+ "root": "https://archive.palanq.win",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{board[shortname]}_{num}_{timestamp}",
+ "basecategory": "foolfuuka",
+ "category": "palanq",
+ "class": "FoolfuukaGalleryExtractor",
+ "directory": ["{category}", "{board}", "gallery"],
+ "filename": "{timestamp_ms} {filename_media}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "c"}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://archive.palanq.win/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://archive.palanq.win/_/api/chan/gallery/?board=c&page=6"}
+ ],
+ "root": "https://archive.palanq.win",
+ "status": 0,
+ "subcategory": "gallery"
+}]

@@ -12,7 +12,7 @@ import gallery_dl.extractor { Class, Instance, Site }
 import gallery_dl.extractor.danbooru { DanbooruExtractor }
 import gallery_dl.text
 import gallery_dl.util
-import gallery_dl.value { Emit, Value, collect, dict, v }
+import gallery_dl.value { Emit, Value, collect, dict, new_dict, v }
 
 const family = extractor.new_family('E621', [
 	Instance{
@@ -163,14 +163,37 @@ fn items(mut s danbooru.DanbooruSite, mut x DanbooruExtractor) ! {
 	} else if option.is_list() {
 		option.strings()
 	} else {
-		['notes', 'pools']
+		['notes', 'pools', 'comments', 'verified']
 	}
 
 	notes := 'notes' in includes
 	pools := 'pools' in includes
+	comments := 'comments' in includes
+	if 'verified' in includes {
+		x.get_verified = fn [mut x] (ids string) !Value {
+			return verified_posts(mut x, ids)!
+		}
+	}
+
+	mut tags_categories := false
+	if x.config('v1').truthy() {
+		// request API responses in the old 'v1' layout
+		x.params_extra = dict({
+			'v1': v('true')
+		})
+	} else if x.config('tags', v(true)).truthy() {
+		// request tags grouped by category
+		x.params_extra = dict({
+			'mode': v('extended')
+		})
+		tags_categories = true
+	}
 
 	data := s.metadata()!
-	s.posts(fn [mut x, notes, pools, data] (post Value) ! {
+	s.posts(fn [mut x, notes, pools, comments, tags_categories, data] (post Value) ! {
+		if post.has('files') {
+			transform_post_v2(post)!
+		}
 		file := post.at('file')!
 
 		if !file.at('url')!.truthy() {
@@ -195,18 +218,26 @@ fn items(mut s danbooru.DanbooruSite, mut x DanbooruExtractor) ! {
 			}
 		}
 
+		if comments && post.at('comment_count')!.truthy() {
+			post.set('comments', get_comments(mut x, post.at('id')!)!)
+		}
+
 		post.set('filename', file.at('md5')!)
 		post.set('extension', file.at('ext')!)
 		post.set('date', dt.parse_iso(post.at('created_at')!))
 
-		mut tags := []string{}
 		categories := post.at('tags')!
-		for category, tags_cat in categories.items() {
-			post.set('tags_' + category, tags_cat)
-			tags << tags_cat.iter()!.map(it.str())
+		if categories.is_dict() {
+			mut tags := []string{}
+			for category, tags_cat in categories.items() {
+				if tags_categories {
+					post.set('tags_' + category, tags_cat)
+				}
+				tags << tags_cat.iter()!.map(it.str())
+			}
+			tags.sort()
+			post.set('tags', tags)
 		}
-		tags.sort()
-		post.set('tags', tags)
 
 		post.update(data)
 		x.yield_directory(post)!
@@ -223,8 +254,70 @@ fn import_blacklist_(mut x DanbooruExtractor) !Value {
 	return v(text.splitlines(user.at('blacklisted_tags')!.as_str('splitlines')!))
 }
 
+// transform_post_v2 converts a post from the 'v2' API layout to the previous one.
+fn transform_post_v2(post Value) ! {
+	files := post.pop('files')
+	has := post.at('has')!
+	post.delete('has')
+	meta := files.at('meta')!
+
+	file := dict({
+		'md5':  meta.at('md5')!
+		'ext':  meta.at('ext')!
+		'size': meta.at('size')!
+	}).merge(files.at('original')!)
+	post.set('file', file)
+
+	preview := files.at('preview')!
+	post.set('preview', dict({
+		'url':    preview.at('jpg')!
+		'alt':    preview.at('webp')!
+		'width':  preview.at('width')!
+		'height': preview.at('height')!
+	}))
+
+	if has.get('sample').truthy() {
+		sample := files.at('sample')!
+		post.set('sample', dict({
+			'url':        sample.at('jpg')!
+			'alt':        sample.at('webp')!
+			'width':      sample.at('width')!
+			'height':     sample.at('height')!
+			'alternates': files.get('video').or_(new_dict())
+			'has':        v(true)
+		}))
+	} else {
+		post.set('sample', dict({
+			'url':        value.none_
+			'alt':        value.none_
+			'width':      file.at('width')!
+			'height':     file.at('height')!
+			'alternates': new_dict()
+			'has':        v(false)
+		}))
+	}
+
+	stats := post.at('stats')!
+	post.delete('stats')
+	for key in ['score', 'fav_count', 'comment_count', 'is_favorited', 'vote'] {
+		post.set(key, stats.at(key)!)
+	}
+
+	post.set('has_notes', has.get('notes'))
+	post.set('duration', meta.get('duration'))
+
+	relationships := post.at('relationships')!
+	relationships.set('has_children', has.get('children'))
+	relationships.set('has_active_children', has.get('active_children'))
+}
+
 fn get_notes(mut x DanbooruExtractor, id Value) !Value {
 	return x.request_json('${x.root}/notes.json?search[post_id]=${id}')!
+}
+
+fn get_comments(mut x DanbooruExtractor, id Value) !Value {
+	// https://e621.net/forum_topics/38448
+	return x.request_json('${x.root}/comments.json?group_by=comment&search[post_id]=${id}')!
 }
 
 fn get_pools(mut x DanbooruExtractor, ids string) !Value {
@@ -233,6 +326,20 @@ fn get_pools(mut x DanbooruExtractor, ids string) !Value {
 		pool.set('name', pool.at('name')!.as_str('replace')!.replace('_', ' '))
 	}
 	return pools
+}
+
+// verified_posts is _get_verified(): the set of those IDs whose posts are verified.
+fn verified_posts(mut x DanbooruExtractor, ids string) !Value {
+	url := x.root + '/posts.json'
+	params := dict({
+		'only': v('id')
+		'tags': v('id:${ids} artverified:true')
+	})
+	mut verified := []Value{}
+	for meta in x.request_json(url, params: params)!.iter()! {
+		verified << meta.at('id')!
+	}
+	return value.new_set(verified)!
 }
 
 // E621Tag extracts e621 posts from tag searches.
@@ -323,7 +430,14 @@ fn (mut x E621Post) posts(emit Emit) ! {
 		id.str()
 	}
 	url := '${x.root}/posts/${pid}.json'
-	emit(x.request_json(url)!.at('post')!)!
+	mut post := x.request_json(url, params: x.params_extra)!
+	if post.has('post') {
+		post = post.at('post')!
+	}
+	if get_verified := x.get_verified {
+		post.set('verified', get_verified(pid)!.contains(post.at('id')!))
+	}
+	emit(post)!
 }
 
 // E621Popular extracts popular images from e621.

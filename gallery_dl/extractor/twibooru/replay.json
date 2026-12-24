@@ -49,6 +49,20 @@
    "responses": [
     {"url": "https://twibooru.org/api/v3/galleries/9", "json": {"gallery": {"id": 9, "title": "Some Gallery"}}},
     {"url": "https://twibooru.org/api/v3/search/posts?sd=desc&sf=gallery_id%3A9&q=gallery_id%3A9&filter_id=2&page=1&per_page=50", "json": {"posts": [{"id": 3, "created_at": "2024-01-02T03:04:05.123Z", "format": "png", "name": "name.3.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/3.png", "representations": {"full": "https://cdn.example.org/img/view/3__full.png"}}]}}
+   ]},
+  {"url": "https://twibooru.org/20", "options": {"comments": true},
+   "responses": [
+    {"url": "https://twibooru.org/api/v3/posts/20", "json": {"post": {"id": 20, "created_at": "2012-06-29T16:07:57Z", "format": "png", "view_url": "https://cdn.example.org/20.png", "comment_count": 1}}},
+    {"url": "https://twibooru.org/api/v3/posts/20/comments", "json": {"comments": [{"id": 1, "body": "wub"}], "total": 1}}
+   ]},
+  {"url": "https://twibooru.org/21", "options": {"comments": true},
+   "responses": [
+    {"url": "https://twibooru.org/api/v3/posts/21", "json": {"post": {"id": 21, "created_at": "2012-06-29T16:07:57Z", "format": "png", "view_url": "https://cdn.example.org/21.png", "comment_count": 0}}}
+   ]},
+  {"url": "https://twibooru.org/22", "options": {"comments": true},
+   "responses": [
+    {"url": "https://twibooru.org/api/v3/posts/22", "json": {"post": {"id": 22, "created_at": "2012-06-29T16:07:57Z", "format": "png", "view_url": "https://cdn.example.org/22.png", "comment_count": 1}}},
+    {"url": "https://twibooru.org/api/v3/posts/22/comments", "status": 404, "reason": "Not Found", "json": {}}
    ]}
  ]
 }

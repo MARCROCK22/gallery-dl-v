@@ -1,4 +1,4 @@
-// Copyright 2014-2025 Mike Fährmann
+// Copyright 2014-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -100,8 +100,6 @@ fn get_image_url(page string) string {
 	return text.extr(page, 'property="og:image" content="', '"')
 }
 
-// Upstream's class is an AsynchronousMixin: it runs in a thread that is up to 5 messages ahead of the
-// downloads. The messages are the same without.
 struct ImgboxGallery {
 	Imgbox
 mut:

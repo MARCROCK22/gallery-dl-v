@@ -1,4 +1,4 @@
-// Copyright 2019-2025 Mike Fährmann
+// Copyright 2019-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -8,6 +8,7 @@
 module nozomi
 
 import gallery_dl.dt
+import gallery_dl.exception
 import gallery_dl.extractor { Class, Site }
 import gallery_dl.text
 import gallery_dl.value { Emit, Value, v }
@@ -84,6 +85,7 @@ fn decode_nozomi(n []u8, emit Emit) ! {
 interface NozomiSite {
 	Site
 mut:
+	common() &Nozomi
 	metadata() !Value
 	// posts emits the IDs of posts.
 	posts(emit Emit) !
@@ -95,6 +97,12 @@ struct Nozomi {
 mut:
 	nozomi string
 	pnum   string
+	// offset is how many posts to skip.
+	offset i64
+}
+
+fn (mut x Nozomi) common() &Nozomi {
+	return unsafe { &x }
 }
 
 fn (mut x Nozomi) init() ! {
@@ -102,10 +110,14 @@ fn (mut x Nozomi) init() ! {
 }
 
 fn items(mut s NozomiSite) ! {
-	mut x := s.base()
+	mut x := s.common()
 	data := s.metadata()!
 
 	s.posts(fn [mut x, data] (id Value) ! {
+		if x.offset > 0 {
+			x.offset--
+			return
+		}
 		post_id := id.str()
 		url := 'https://j.${domain}/post/${path_of(post_id)!}/${post_id}.json'
 		response := x.request(url, fatal: .no)!
@@ -183,22 +195,39 @@ fn (mut x Nozomi) metadata() !Value {
 }
 
 fn (mut x Nozomi) posts(emit Emit) ! {
-	url := 'https://n.nozomi.la' + x.nozomi
-	mut offset := (text.parse_int(x.pnum, 1) - 1) * 256
+	pnum := x.offset / 64 + text.parse_int(x.pnum, 1)
+	x.offset %= 64
+	x.pagination('https://n.nozomi.la' + x.nozomi, pnum, emit)!
+}
+
+fn (mut x Nozomi) pagination(url string, pnum i64, emit Emit) ! {
+	mut offset := (pnum - 1) * 256
 
 	for {
 		headers := {
 			'Range': 'bytes=${offset}-${offset + 255}'
 		}
-		response := x.request(url, headers: headers)!
+		response := x.request(url, headers: headers) or {
+			if exc := exception.get(err) {
+				if exc.kind.is_a(.http) && exc.status == 416 { // Requested Range Not Satisfiable
+					break
+				}
+			}
+			return err
+		}
 		decode_nozomi(response.content()!, emit)!
 
 		offset += 256
 		cr := response.headers.get_or('Content-Range', '').all_after_last('/')
 		if text.parse_int(cr, offset) <= offset {
-			return
+			break
 		}
 	}
+}
+
+fn (mut x Nozomi) skip_posts(num int) !int {
+	x.offset = num
+	return num
 }
 
 // NozomiPost is the extractor for individual posts on nozomi.la.
@@ -210,6 +239,11 @@ mut:
 
 fn (mut x NozomiPost) setup() ! {
 	x.post_id = x.group(0)
+}
+
+// upstream: skip_posts = None
+fn (mut x NozomiPost) skip_posts(num int) !int {
+	return 0
 }
 
 fn (mut x NozomiPost) items() ! {

@@ -170,6 +170,8 @@ fn post_items(mut s PostSite) ! {
 	dms := x.config('dms').truthy()
 	max_posts := x.max_posts()!
 	metadata := x.config('metadata', v(true)).truthy()
+	original := x.config('original', v(false)).truthy()
+	root_thmb := x.root_thumbnails()
 	creator_info := new_dict()
 	// the direct messages and announcements, which are requested once
 	once := new_dict()
@@ -190,7 +192,7 @@ fn post_items(mut s PostSite) ! {
 		'Accept-Encoding': v('identity')
 	})
 
-	yield_post := fn [mut x, generators, announcements, archives, archives_dict, comments, dms, metadata, creator_info, once, duplicates, headers] (item Value) ! {
+	yield_post := fn [mut x, generators, announcements, archives, archives_dict, comments, dms, metadata, original, root_thmb, creator_info, once, duplicates, headers] (item Value) ! {
 		post := if item.has('post') { item.at('post')! } else { item }
 		service := post.at('service')!.str()
 		creator_id := post.at('user')!.str()
@@ -287,6 +289,9 @@ fn post_items(mut s PostSite) ! {
 					ext = file.at('extension')!.str()
 				}
 
+				file.set('file_id', file.pop('id'))
+				file.set('thumbnail', ext in util.exts_image)
+
 				if ext in util.exts_archive
 					|| (ext == 'bin' && file.at('extension')!.str() in util.exts_archive) {
 					file.set('type', 'archive')
@@ -298,12 +303,21 @@ fn post_items(mut s PostSite) ! {
 		}
 
 		post.set('count', files.len)
+		post.set('original', original)
 		x.yield_directory(post)!
 		for i, file in files {
 			post.set('num', i + 1)
-			file.delete('id')
-			post.update(file)
-			x.yield_url(file.at('url')!.str(), post)!
+			path := file.at('path')!.str()
+			if original {
+				post.update(file)
+				x.yield_url(file.at('url')!.str(), post)!
+			} else if file.at('thumbnail')!.truthy() {
+				post.update(file)
+				post.set('extension', 'jpg')
+				x.yield_url(root_thmb + path, post)!
+			} else {
+				x.log.warning('${post_id}: Skipping ${value.slice(path, 7)}')
+			}
 		}
 	}
 
@@ -322,6 +336,11 @@ fn post_items(mut s PostSite) ! {
 			return value.stop_iteration()
 		}
 	}) or { value.stopped(err)! }
+}
+
+// root_thumbnails is the start of the URLs of thumbnails.
+fn (x &Kemono) root_thumbnails() string {
+	return x.root.replace('://', '://img.') + '/thumbnail/data'
 }
 
 // max_posts is the option 'max-posts', and 0 for all posts.
@@ -395,11 +414,9 @@ fn (mut x Kemono) login() ! {
 	username, password := x.get_auth_info()!
 	if username != '' {
 		key := value.tuple([v(username), v(x.cookies_domain)])
-		x.cache('kemono._login_impl-${key}', fn [mut x, username, password] () !Value {
+		x.cookies_update(x.cache('kemono._login_impl-${key}', fn [mut x, username, password] () !Value {
 			return x.login_impl(username, password.str())!
-		})!
-		// upstream gives _exp and _mem to cookies_update() instead of cache()
-		return value.new_error('TypeError', "Extractor.cookies_update() got an unexpected keyword argument '_exp'")
+		}, exp: 3650 * 86400, mem: false)!)
 	}
 }
 
@@ -611,6 +628,16 @@ fn (mut x Kemono) discord_server_info(server_id string) !(Value, Value) {
 	return info.idx(0)!, info.idx(1)!
 }
 
+// expand is `emit` for posts, or a function that gives it all of their data with a request for each of them.
+fn (mut x Kemono) expand(emit Emit) Emit {
+	if !x.config('expand').truthy() && x.config('endpoint').str() !in ['posts+', 'legacy+'] {
+		return emit
+	}
+	return fn [mut x, emit] (post Value) ! {
+		emit(x.api.creator_post(post.at('service')!.str(), post.at('user')!.str(), post.at('id')!.str())!)!
+	}
+}
+
 fn validate(response Value) !bool {
 	return response.at('headers', 'content-length')! != v('9')
 		|| response.at('content')! != value.bytes('not found'.bytes())
@@ -633,13 +660,8 @@ fn (mut x KemonoUser) posts(emit Emit) ! {
 	service, creator_id := x.group(2), x.group(3)
 	params := text.parse_query(x.group(4))
 
-	if x.config('endpoint').str() in ['posts+', 'legacy+'] {
-		x.api.creator_posts_expand(service, creator_id, params.get('o'), params.get('q'),
-			params.get('tag'), emit)!
-	} else {
-		x.api.creator_posts(service, creator_id, params.get('o'), params.get('q'),
-			params.get('tag'), emit)!
-	}
+	x.api.creator_posts(service, creator_id, params.get('o'), params.get('q'), params.get('tag'),
+		x.expand(emit))!
 }
 
 // KemonoPosts is for kemono.cr post listings.
@@ -653,7 +675,7 @@ fn (mut x KemonoPosts) items() ! {
 
 fn (mut x KemonoPosts) posts(emit Emit) ! {
 	params := text.parse_query(x.group(4))
-	x.api.posts(params.get('o'), params.get('q'), params.get('tag'), emit)!
+	x.api.posts(params.get('o'), params.get('q'), params.get('tag'), x.expand(emit))!
 }
 
 // KemonoPost is for a single kemono.cr post.
@@ -725,6 +747,8 @@ fn (mut x KemonoDiscord) items() ! {
 
 	archives := x.config('archives').truthy()
 	archives_dict := x.archives_dict()
+	original := x.config('original', v(false)).truthy()
+	root_thmb := x.root_thumbnails()
 
 	order := x.config('order-posts')
 	post_count := if order.truthy() && order.idx(0)!.str() in ['r', 'd'] {
@@ -735,7 +759,7 @@ fn (mut x KemonoDiscord) items() ! {
 	max_posts := x.max_posts()!
 
 	mut posts := i64(0)
-	x.api.discord_channel(channel_id, post_count, fn [mut x, metadata, archives, archives_dict, max_posts, mut posts] (post Value) ! {
+	x.api.discord_channel(channel_id, post_count, fn [mut x, metadata, archives, archives_dict, original, root_thmb, max_posts, mut posts] (post Value) ! {
 		mut files := []Value{}
 		for attachment in post.at('attachments')!.iter()! {
 			hash := if m := find_hash.match_(attachment.at('path')!.to_str()!) {
@@ -793,7 +817,14 @@ fn (mut x KemonoDiscord) items() ! {
 				add_archive(post_archives, hash, x.archive(post, file, hash, archives)!)
 			}
 
-			x.yield_url(x.data_url(url)!, post)!
+			if original {
+				x.yield_url(x.data_url(url)!, post)!
+			} else if ext in util.exts_image {
+				post.set('extension', 'jpg')
+				x.yield_url(root_thmb + url, post)!
+			} else {
+				x.log.warning('${post.at('id')!}: Skipping ${value.slice(url, 7)}')
+			}
 		}
 
 		posts++
@@ -959,12 +990,6 @@ fn (mut a KemonoAPI) creator_posts(service string, creator_id string, offset Val
 		'q':   query
 	})
 	a.pagination(endpoint, params, emit)!
-}
-
-fn (mut a KemonoAPI) creator_posts_expand(service string, creator_id string, offset Value, query Value, tags Value, emit Emit) ! {
-	a.creator_posts(service, creator_id, offset, query, tags, fn [mut a, service, creator_id, emit] (post Value) ! {
-		emit(a.creator_post(service, creator_id, post.at('id')!.str())!.at('post')!)!
-	})!
 }
 
 fn (mut a KemonoAPI) creator_announcements(service string, creator_id string) !Value {

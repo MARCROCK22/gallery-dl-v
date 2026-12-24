@@ -1222,4 +1222,177 @@
  "root": "https://www.iwara.ai",
  "status": 0,
  "subcategory": "tag"
+},
+{
+ "archive": "{type} {user[name]} {id} {file_id}",
+ "basecategory": "",
+ "category": "iwara",
+ "class": "IwaraVideoExtractor",
+ "directory": ["{category}", "{user[name]}"],
+ "filename": "{date} {id} {title[:200]} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_fallback": ["https://mikoto.iwara.tv/download?filename=a.b.mp4", "https://hime.iwara.tv/download?filename=a.b.mp4", "https://himeko.iwara.tv/download?filename=a.b.mp4", "https://yuko.iwara.tv/download?filename=a.b.mp4"], "comments": null, "count": 1, "date": {"$date": "2023-02-02T03:04:05"}, "date_updated": {"$date": "2023-02-03T03:04:05"}, "description": "b", "duration": 5, "extension": "mp4", "file_date": {"$date": "2023-01-02T03:04:05"}, "file_date_updated": {"$date": "2023-01-03T03:04:05"}, "file_id": "f-1", "filename": "file.1", "format": "Source", "height": 20, "id": "v20", "likes": null, "mime": "video/mp4", "num": 1, "rating": "general", "size": 100, "slug": "s", "tags": ["one"], "title": "video", "type": "video", "user": {"date": {"$date": "2020-01-02T03:04:05"}, "description": "b", "id": "u-1", "name": "user1", "nick": "Nick", "premium": false, "role": "user", "status": "active"}, "views": null, "width": 10}],
+  ["url", "https://hime.iwara.tv/download?filename=a.b.mp4", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.iwara.tv", "referer": "https://www.iwara.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-site": "www.iwara.tv"}, "method": "GET", "url": "https://apiq.iwara.tv/video/v20"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.iwara.tv", "referer": "https://www.iwara.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-site": "www.iwara.tv", "x-version": "98e4ccc74cc0059d3dc416a8bca4616978042580"}, "method": "GET", "url": "https://files.iwara.tv/file/ab-cd?expires=1700000000000&hash=xyz"}
+ ],
+ "root": "https://www.iwara.tv",
+ "status": 0,
+ "subcategory": "video"
+},
+{
+ "archive": "{type} {user[name]} {id} {file_id}",
+ "basecategory": "",
+ "category": "iwara",
+ "class": "IwaraPlaylistExtractor",
+ "directory": ["{category}", "{user[name]}"],
+ "filename": "{date} {id} {title[:200]} {filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "iwara", "e1: Skipping embed"]
+ ],
+ "messages": [
+  ["directory", {"_fallback": ["https://mikoto.iwara.tv/download?filename=a.b.mp4", "https://hime.iwara.tv/download?filename=a.b.mp4", "https://himeko.iwara.tv/download?filename=a.b.mp4", "https://yuko.iwara.tv/download?filename=a.b.mp4"], "comments": null, "count": 1, "date": {"$date": "2023-02-02T03:04:05"}, "date_updated": {"$date": "2023-02-03T03:04:05"}, "description": "b", "duration": 5, "extension": "mp4", "file_date": {"$date": "2023-01-02T03:04:05"}, "file_date_updated": {"$date": "2023-01-03T03:04:05"}, "file_id": "f-1", "filename": "file.1", "format": "Source", "height": 20, "id": "v21", "likes": null, "mime": "video/mp4", "num": 1, "rating": "general", "size": 100, "slug": "s", "tags": ["one"], "title": "video", "type": "video", "user": {"date": {"$date": "2020-01-02T03:04:05"}, "description": "b", "id": "u-1", "name": "user1", "nick": "Nick", "premium": false, "role": "user", "status": "active"}, "views": null, "width": 10}],
+  ["url", "https://other.iwara.tv/download?filename=a.b.mp4", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.iwara.tv", "referer": "https://www.iwara.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-site": "www.iwara.tv"}, "method": "GET", "url": "https://apiq.iwara.tv/playlist/pl3?page=0&limit=50"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.iwara.tv", "referer": "https://www.iwara.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-site": "www.iwara.tv", "x-version": "98e4ccc74cc0059d3dc416a8bca4616978042580"}, "method": "GET", "url": "https://files.iwara.tv/file/ab-cd?expires=1700000000000&hash=xyz"}
+ ],
+ "root": "https://www.iwara.tv",
+ "status": 0,
+ "subcategory": "playlist"
+},
+{
+ "archive": "{type} {user[name]} {id} {file_id}",
+ "basecategory": "",
+ "category": "iwara",
+ "class": "IwaraVideoExtractor",
+ "directory": ["{category}", "{user[name]}"],
+ "filename": "{date} {id} {title[:200]} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comments": null, "count": 1, "date": {"$date": "2023-02-02T03:04:05"}, "date_updated": {"$date": "2023-02-03T03:04:05"}, "description": "b", "duration": null, "extension": "", "file_date": {"$date": "2023-02-02T03:04:05"}, "file_date_updated": {"$date": "2023-02-03T03:04:05"}, "file_id": "e2", "filename": "", "format": "embed", "height": null, "id": "e2", "likes": null, "mime": null, "num": 1, "rating": "general", "size": null, "slug": "s", "tags": ["one"], "title": "video", "type": "video", "user": {"date": {"$date": "2020-01-02T03:04:05"}, "description": "b", "id": "u-1", "name": "user1", "nick": "Nick", "premium": false, "role": "user", "status": "active"}, "views": null, "width": null}],
+  ["url", "ytdl:https://youtu.be/abc", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.iwara.tv", "referer": "https://www.iwara.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-site": "www.iwara.tv"}, "method": "GET", "url": "https://apiq.iwara.tv/video/e2"}
+ ],
+ "root": "https://www.iwara.tv",
+ "status": 0,
+ "subcategory": "video"
+},
+{
+ "archive": "{type} {user[name]} {id} {file_id}",
+ "basecategory": "",
+ "category": "iwara",
+ "class": "IwaraVideoExtractor",
+ "directory": ["{category}", "{user[name]}"],
+ "filename": "{date} {id} {title[:200]} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_fallback": ["https://mikoto.iwara.tv/download?filename=a.b.mp4", "https://hime.iwara.tv/download?filename=a.b.mp4", "https://himeko.iwara.tv/download?filename=a.b.mp4", "https://yuko.iwara.tv/download?filename=a.b.mp4"], "comments": null, "count": 1, "date": {"$date": "2023-02-02T03:04:05"}, "date_updated": {"$date": "2023-02-03T03:04:05"}, "description": "b", "duration": 5, "extension": "mp4", "file_date": {"$date": "2023-01-02T03:04:05"}, "file_date_updated": {"$date": "2023-01-03T03:04:05"}, "file_id": "f-1", "filename": "file.1", "format": "Source", "height": 20, "id": "v22", "likes": null, "mime": "video/mp4", "num": 1, "rating": "general", "size": 100, "slug": "s", "tags": ["one"], "title": "video", "type": "video", "user": {"date": {"$date": "2020-01-02T03:04:05"}, "description": "b", "id": "u-1", "name": "user1", "nick": "Nick", "premium": false, "role": "user", "status": "active"}, "views": null, "width": 10}],
+  ["url", "https://yuko.iwara.tv/download?filename=a.b.mp4", "="]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.iwara.ai", "referer": "https://www.iwara.ai/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-site": "www.iwara.ai"}, "method": "GET", "url": "https://apiq.iwara.tv/video/v22"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.iwara.ai", "referer": "https://www.iwara.ai/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-site": "www.iwara.tv"}, "method": "GET", "url": "https://apiq.iwara.tv/video/v22"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.iwara.ai", "referer": "https://www.iwara.ai/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-site": "www.iwara.tv", "x-version": "98e4ccc74cc0059d3dc416a8bca4616978042580"}, "method": "GET", "url": "https://files.iwara.tv/file/ab-cd?expires=1700000000000&hash=xyz"}
+ ],
+ "root": "https://www.iwara.ai",
+ "status": 0,
+ "subcategory": "video"
+},
+{
+ "archive": "{type} {user[name]} {id} {file_id}",
+ "basecategory": "",
+ "category": "iwara",
+ "class": "IwaraImageExtractor",
+ "directory": ["{category}", "{user[name]}"],
+ "filename": "{date} {id} {title[:200]} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comments": null, "count": 1, "date": {"$date": "2023-02-02T03:04:05"}, "date_updated": {"$date": null}, "description": "", "id": "i9", "likes": null, "rating": null, "slug": null, "tags": [], "title": "", "type": "image", "user": {"date": {"$date": "2020-01-02T03:04:05"}, "description": null, "id": "u-1", "name": "user1", "nick": "Nick", "premium": false, "role": "user", "status": "active"}, "views": null}],
+  ["url", "https://i.iwara.tv/image/original/f-1/f-1.mp4", {"comments": null, "count": 1, "date": {"$date": "2023-02-02T03:04:05"}, "date_updated": {"$date": null}, "description": "", "duration": 5, "extension": "mp4", "file_date": {"$date": "2023-01-02T03:04:05"}, "file_date_updated": {"$date": "2023-01-03T03:04:05"}, "file_id": "f-1", "filename": "file.1", "height": 20, "id": "i9", "likes": null, "mime": "video/mp4", "num": 1, "rating": null, "size": 100, "slug": null, "tags": [], "title": "", "type": "image", "user": {"date": {"$date": "2020-01-02T03:04:05"}, "description": null, "id": "u-1", "name": "user1", "nick": "Nick", "premium": false, "role": "user", "status": "active"}, "views": null, "width": 10}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer X", "content-type": "application/json", "origin": "https://www.iwara.ai", "referer": "https://www.iwara.ai/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-site": "www.iwara.ai"}, "method": "GET", "url": "https://apiq.iwara.tv/image/i9"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer X", "content-type": "application/json", "origin": "https://www.iwara.ai", "referer": "https://www.iwara.ai/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-site": "www.iwara.tv"}, "method": "GET", "url": "https://apiq.iwara.tv/image/i9"}
+ ],
+ "root": "https://www.iwara.ai",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{type} {user[name]} {id} {file_id}",
+ "basecategory": "",
+ "category": "iwara",
+ "class": "IwaraImageExtractor",
+ "directory": ["{category}", "{user[name]}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{date} {id} {title[:200]} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.iwara.tv", "referer": "https://www.iwara.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-site": "www.iwara.tv"}, "method": "GET", "url": "https://apiq.iwara.tv/image/i10"}
+ ],
+ "root": "https://www.iwara.tv",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{type} {user[name]} {id} {file_id}",
+ "basecategory": "",
+ "category": "iwara",
+ "class": "IwaraImageExtractor",
+ "directory": ["{category}", "{user[name]}"],
+ "error": ["AuthenticationError", "errors.invalidLogin"],
+ "filename": "{date} {id} {title[:200]} {filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "iwara", "Logging in as u"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"email\":\"u\",\"password\":\"p\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "28", "content-type": "application/json", "origin": "https://www.iwara.tv", "referer": "https://www.iwara.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-site": "www.iwara.tv"}, "method": "POST", "url": "https://apiq.iwara.tv/user/login"}
+ ],
+ "root": "https://www.iwara.tv",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{type} {user[name]} {id} {file_id}",
+ "basecategory": "",
+ "category": "iwara",
+ "class": "IwaraImageExtractor",
+ "directory": ["{category}", "{user[name]}"],
+ "error": ["HttpError", "'403 Forbidden' for 'https://apiq.iwara.tv/user/login'"],
+ "filename": "{date} {id} {title[:200]} {filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "iwara", "Logging in as u"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"email\":\"u\",\"password\":\"p\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "28", "content-type": "application/json", "origin": "https://www.iwara.tv", "referer": "https://www.iwara.tv/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-site": "www.iwara.tv"}, "method": "POST", "url": "https://apiq.iwara.tv/user/login"}
+ ],
+ "root": "https://www.iwara.tv",
+ "status": 4,
+ "subcategory": "image"
 }]

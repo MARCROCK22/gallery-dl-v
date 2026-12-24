@@ -1,4 +1,4 @@
-// Copyright 2015-2023 Mike Fährmann
+// Copyright 2015-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -84,7 +84,7 @@ pub fn items(mut s BooruSite) ! {
 }
 
 fn file_url_of(mut s BooruSite, post Value, url_key Value) !string {
-	url := if !url_key.truthy() {
+	url := if !url_key.truthy() || url_key == v('file_url') {
 		s.file_url(post)!
 	} else if url_key.is_list() {
 		file_url_list(post, url_key.strings())!
@@ -114,6 +114,10 @@ pub fn (mut x BooruExtractor) skip_files(num int) !int {
 	pages := num / x.per_page
 	x.page_start += pages
 	return pages * x.per_page
+}
+
+pub fn (mut x BooruExtractor) skip_posts(num int) !int {
+	return x.skip_files(num)!
 }
 
 pub fn (mut x BooruExtractor) metadata() !Value {

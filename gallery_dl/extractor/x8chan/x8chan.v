@@ -55,11 +55,12 @@ fn (mut x X8chan) setup() ! {
 	x.root = 'https://8chan.' + x.group(0)
 }
 
-// cache_key is the key under which upstream's cache() has the value of a function: its name and its
-// first argument. The functions here have none, so that every extractor ends with this error.
-fn cache_key(func string, args ...string) !string {
-	arg := args[0] or { return value.new_error('IndexError', 'tuple index out of range') }
-	return '8chan.${func}-${arg}'
+// set_tos_cookie sets the cookie that accepts the terms of service.
+fn (mut x X8chan) set_tos_cookie() ! {
+	tos := x.cache('8chan.cookies_tos_name', fn [mut x] () !Value {
+		return v(x.cookies_tos_name()!)
+	})!
+	x.cookies.set(tos.str(), '1', x.root[8..])
 }
 
 fn (mut x X8chan) cookies_tos_name() !string {
@@ -119,19 +120,13 @@ fn (mut x X8chan) cookies_prepare() ! {
 
 struct X8chanThread {
 	X8chan
+mut:
+	prepared bool // the cached cookies are those of this extractor itself
 }
 
 fn (mut x X8chanThread) items() ! {
-	tos := x.cache(cache_key('cookies_tos_name')!, fn [mut x] () !Value {
-		return v(x.cookies_tos_name()!)
-	}, mem: false)!
-	x.thread_items(tos.str())!
-}
-
-// thread_items is items() with the name of the TOS cookie.
-fn (mut x X8chanThread) thread_items(tos string) ! {
 	board, thread_id := x.group(1), x.group(2)
-	x.cookies.set(tos, '1', x.root[8..])
+	x.set_tos_cookie()!
 
 	// fetch thread data
 	url := '${x.root}/${board}/res/${thread_id}.'
@@ -155,11 +150,19 @@ fn (mut x X8chanThread) thread_items(tos string) ! {
 	}
 }
 
+// cookies_captcha is `self.cookies = self.cache(self.cookies_prepare, _key=None)`. For all threads but
+// the first, these are the cookies of the first one. As upstream, this does not change those that the
+// session sends, but only what is written to a cookies.txt file at the end.
 fn (mut x X8chanThread) cookies_captcha() ! {
-	x.cookies_update(x.cache(cache_key('cookies_prepare')!, fn [mut x] () !Value {
+	cached := x.cache('8chan.cookies_prepare', fn [mut x] () !Value {
 		x.cookies_prepare()!
+		x.prepared = true
 		return extractor.cookie_jar(x.cookies)
-	})!)
+	})!
+	if !x.prepared {
+		x.cookies = http.new_cookie_jar()
+		x.cookies_update(cached)
+	}
 }
 
 // files sends the files of a post.
@@ -185,16 +188,8 @@ struct X8chanBoard {
 }
 
 fn (mut x X8chanBoard) items() ! {
-	tos := x.cache(cache_key('cookies_tos_name')!, fn [mut x] () !Value {
-		return v(x.cookies_tos_name()!)
-	})!
-	x.board_items(tos.str())!
-}
-
-// board_items is items() with the name of the TOS cookie.
-fn (mut x X8chanBoard) board_items(tos string) ! {
 	board := x.group(1)
-	x.cookies.set(tos, '1', x.root[8..])
+	x.set_tos_cookie()!
 
 	mut pnum := text.parse_int(x.group(2), 1)
 	data := x.request_json('${x.root}/${board}/${pnum}.json')!

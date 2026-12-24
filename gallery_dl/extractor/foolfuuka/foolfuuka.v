@@ -331,7 +331,7 @@ fn (mut x FoolfuukaSearch) setup() ! {
 	mut key := ''
 	for arg in x.group(-1).split('/') {
 		if key != '' {
-			x.params.set(key, text.unescape(arg))
+			x.params.set(key, text.unquote(arg))
 			key = ''
 		} else {
 			key = arg

@@ -1,4 +1,4 @@
-// Copyright 2019-2025 Mike Fährmann
+// Copyright 2019-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -117,7 +117,6 @@ fn (mut x X35photo) metadata() !Value {
 fn (mut x X35photo) pagination(params Value, extra_ids []string, emit Emit) ! {
 	url := 'https://35photo.pro/show_block.php'
 	headers := {
-		'Referer':          x.root
 		'X-Requested-With': 'XMLHttpRequest'
 	}
 	params.set('type', 'getNextPageData')
@@ -142,7 +141,31 @@ fn (mut x X35photo) photo_data(photo_id string, emit Emit) ! {
 		'method':  v('photo.getData')
 		'photoId': v(photo_id)
 	})
-	data := x.request_json('https://api.35photo.pro/', params: params)!.at('data', photo_id)!
+	response := x.request_json('https://api.35photo.pro/', params: params)!
+
+	data := response.at('data', photo_id) or {
+		if value.error_name(err) !in ['KeyError', 'TypeError'] {
+			return err
+		}
+		x.status |= 1
+		x.log.debug('Server response: ${response}')
+		if !response.is_dict() {
+			return value.new_error('AttributeError', "'${response.type_name()}' object has no attribute 'get'")
+		}
+		code := response.get('response')
+		data := response.get('data')
+		msg := if code == v(403) && !data.truthy() {
+			'"18+ Content. To view this photo, sign in and turn off the adult content filter ' +
+				'in your account settings."'
+		} else if code == v(400) && data == v('') {
+			'Photo not found'
+		} else {
+			'Failed to retrieve photo data'
+		}
+		x.log.warning('${photo_id}: ${msg}')
+		return
+	}
+
 	info := value.dict({
 		'url':         data.at('src')!
 		'id':          data.at('photo_id')!

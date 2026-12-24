@@ -1,4 +1,4 @@
-// Copyright 2024-2025 Mike Fährmann
+// Copyright 2024-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -137,6 +137,7 @@ fn (mut x Realbooru) prepare(post Value) ! {
 
 fn (mut x Realbooru) pagination(params Value, begin string, end string, emit Emit) ! {
 	url := x.root + '/index.php'
+	threshold := x.per_page - 10
 	mut pid := x.page_start
 
 	for {
@@ -149,10 +150,10 @@ fn (mut x Realbooru) pagination(params Value, begin string, end string, emit Emi
 			emit(x.parse_post(post_id)!)!
 		}
 
-		if cnt < x.per_page {
-			return
+		if cnt < threshold {
+			break
 		}
-		pid += x.per_page
+		pid += cnt
 	}
 }
 

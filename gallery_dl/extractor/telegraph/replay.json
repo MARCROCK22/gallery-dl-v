@@ -2,11 +2,11 @@
  "cases": [
   {"url": "https://telegra.ph/Some-Title-01-15",
    "responses": [
-    {"url": "https://telegra.ph/Some-Title-01-15", "text": "<meta property=\"og:title\" content=\"Some &amp; Title\"><meta property=\"og:description\" content=\"a &quot;test&quot;\"><meta property=\"article:published_time\" content=\"2025-01-15T10:20:30+0000\"><meta property=\"article:author\" content=\"A &lt;B&gt;\"><link rel=\"canonical\" href=\"https://telegra.ph/Some-Title-01-15\"><figure><img src=\"/file/a00.jpg\"><figcaption></figcaption></figure><figure><img src=\"/file/a01.jpg\"><figcaption>caption &amp; 1</figcaption></figure><figure><img src=\"/file/a02.jpg\"><figcaption></figcaption></figure><figure><img src=\"/file/a03.jpg\"><figcaption>caption &amp; 3</figcaption></figure><figure><img src=\"/file/a04.jpg\"><figcaption></figcaption></figure><figure><img src=\"/file/a05.jpg\"><figcaption>caption &amp; 5</figcaption></figure><figure><img src=\"/file/a06.jpg\"><figcaption></figcaption></figure><figure><img src=\"/file/a07.jpg\"><figcaption>caption &amp; 7</figcaption></figure><figure><img src=\"/file/a08.jpg\"><figcaption></figcaption></figure><figure><iframe src=\"/embed/youtube?url=x\"></iframe></figure><figure><img src=\"https://example.org/dir/b%20c.PNG?x=1\"></figure>"}
+    {"url": "https://telegra.ph/Some-Title-01-15", "text": "<meta property=\"og:title\" content=\"Some &amp; Title\"><meta property=\"og:description\" content=\"a &quot;test&quot;\"><meta property=\"article:published_time\" content=\"2025-01-15T10:20:30+0000\"><meta property=\"article:author\" content=\"A &lt;B&gt;\"><link rel=\"canonical\" href=\"https://telegra.ph/Some-Title-01-15\"><figure><img src=\"/file/outside.jpg\"></figure><article id=\"_tl_editor\" class=\"x\"><h1>T</h1><p>See <a href=\"https://example.org/a?b=1&amp;c\">this</a> and http://example.org/é</p><figure><img src=\"/file/a00.jpg\"><figcaption></figcaption></figure><figure><img src=\"/file/a01.jpg\"><figcaption>caption &amp; 1</figcaption></figure><figure><img src=\"/file/a02.jpg\"><figcaption></figcaption></figure><figure><img src=\"/file/a03.jpg\"><figcaption>caption &amp; 3</figcaption></figure><figure><img src=\"/file/a04.jpg\"><figcaption></figcaption></figure><figure><img src=\"/file/a05.jpg\"><figcaption>caption &amp; 5</figcaption></figure><figure><img src=\"/file/a06.jpg\"><figcaption></figcaption></figure><figure><img src=\"/file/a07.jpg\"><figcaption>caption &amp; 7</figcaption></figure><figure><img src=\"/file/a08.jpg\"><figcaption></figcaption></figure><figure><iframe src=\"/embed/youtube?url=x\"></iframe></figure><figure><img src=\"https://example.org/dir/b%20c.PNG?x=1\"></figure></article><figure><img src=\"/file/after.jpg\"></figure>"}
    ]},
   {"url": "https://www.telegra.ph/森-03-28#x", "options": {"page-reverse": true},
    "responses": [
-    {"url": "https://telegra.ph/%E6%A3%AE-03-28", "text": "<link rel=\"canonical\" href=\"https://telegra.ph/Some-Title-01-15\"><meta property=\"og:title\" content=\"Some &amp; Title\"><meta property=\"og:description\" content=\"a &quot;test&quot;\"><meta property=\"article:published_time\" content=\"2025-01-15T10:20:30+0000\"><meta property=\"article:author\" content=\"A &lt;B&gt;\"><img src=\"/file/one.png\"><p><img alt=\"\" src=\"https://example.org/two\"></p>"}
+    {"url": "https://telegra.ph/%E6%A3%AE-03-28", "text": "<link rel=\"canonical\" href=\"https://telegra.ph/Some-Title-01-15\"><meta property=\"og:title\" content=\"Some &amp; Title\"><meta property=\"og:description\" content=\"a &quot;test&quot;\"><meta property=\"article:published_time\" content=\"2025-01-15T10:20:30+0000\"><meta property=\"article:author\" content=\"A &lt;B&gt;\"><article>é<img src=\"/file/one.png\"><p><img alt=\"\" src=\"https://example.org/two\"></p>"}
    ]},
   {"url": "https://telegra.ph/Empty",
    "responses": [
@@ -14,15 +14,19 @@
    ]},
   {"url": "https://telegra.ph/No-Source",
    "responses": [
-    {"url": "https://telegra.ph/No-Source", "text": "<meta property=\"og:title\" content=\"Some &amp; Title\"><meta property=\"og:description\" content=\"a &quot;test&quot;\"><meta property=\"article:published_time\" content=\"2025-01-15T10:20:30+0000\"><meta property=\"article:author\" content=\"A &lt;B&gt;\"><link rel=\"canonical\" href=\"https://telegra.ph/Some-Title-01-15\"><figure>text</figure>"}
+    {"url": "https://telegra.ph/No-Source", "text": "<meta property=\"og:title\" content=\"Some &amp; Title\"><meta property=\"og:description\" content=\"a &quot;test&quot;\"><meta property=\"article:published_time\" content=\"2025-01-15T10:20:30+0000\"><meta property=\"article:author\" content=\"A &lt;B&gt;\"><link rel=\"canonical\" href=\"https://telegra.ph/Some-Title-01-15\"><article id=\"_tl_editor\" class=\"x\"><h1>T</h1><figure>text</figure></article>"}
    ]},
   {"url": "https://telegra.ph/Empty-Source",
    "responses": [
-    {"url": "https://telegra.ph/Empty-Source", "text": "<meta property=\"og:title\" content=\"Some &amp; Title\"><meta property=\"og:description\" content=\"a &quot;test&quot;\"><meta property=\"article:published_time\" content=\"2025-01-15T10:20:30+0000\"><meta property=\"article:author\" content=\"A &lt;B&gt;\"><link rel=\"canonical\" href=\"https://telegra.ph/Some-Title-01-15\"><img src=\"\">"}
+    {"url": "https://telegra.ph/Empty-Source", "text": "<meta property=\"og:title\" content=\"Some &amp; Title\"><meta property=\"og:description\" content=\"a &quot;test&quot;\"><meta property=\"article:published_time\" content=\"2025-01-15T10:20:30+0000\"><meta property=\"article:author\" content=\"A &lt;B&gt;\"><link rel=\"canonical\" href=\"https://telegra.ph/Some-Title-01-15\"><article id=\"_tl_editor\"><img src=\"\"></article>"}
    ]},
   {"url": "https://telegra.ph/Missing",
    "responses": [
     {"url": "https://telegra.ph/Missing", "text": "", "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://telegra.ph/Nothing",
+   "responses": [
+    {"url": "https://telegra.ph/Nothing", "text": "森森森>森森森森>x<img src=\"/file/1.jpg\">é"}
    ]}
  ]
 }

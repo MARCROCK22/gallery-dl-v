@@ -195,14 +195,39 @@
    "responses": [
     {"url": "https://danbooru.donmai.us/artists.json?search%5Bname%5D=b&page=1", "json": []}
    ]},
-  {"url": "https://danbooru.donmai.us/posts?tags=bl", "import_blacklist": true, "options": {"username": "u", "api-key": "k", "password": "p"},
+  {"url": "https://danbooru.donmai.us/posts?tags=bl", "import_blacklist": true,
+   "options": {"username": "u", "api-key": "k", "password": "p"},
    "responses": [
-    {"url": "https://danbooru.donmai.us/profile.json", "json": {"id": 1, "blacklisted_tags": "one two\r\n-three\n\nfour"}},
+    {"url": "https://danbooru.donmai.us/profile.json", "json": {"id": 1, "blacklisted_tags": "one two\r\n-three\n\nfour"}, "headers": {"Set-Cookie": ["_danbooru2_session=abc; Path=/; Domain=.donmai.us", "other=1; Path=/; Domain=.donmai.us"]}},
     {"url": "https://danbooru.donmai.us/posts.json?tags=bl&limit=200", "json": []}
    ]},
   {"url": "https://danbooru.donmai.us/posts?tags=bl", "import_blacklist": true,
    "responses": [
     {"url": "https://danbooru.donmai.us/profile.json", "json": {"id": null}}
+   ]},
+  {"url": "https://booru.allthefallen.moe/posts?tags=bl", "import_blacklist": true,
+   "options": {"username": "u", "password": "p"},
+   "responses": [
+    {"url": "https://booru.allthefallen.moe/profile.json", "headers": {"Set-Cookie": ["_danbooru2_session=abc; Path=/"]}, "json": {"blacklisted_tags": ""}},
+    {"url": "https://booru.allthefallen.moe/posts.json?tags=bl&limit=200", "json": []}
+   ]},
+  {"url": "https://booru.borvar.art/posts?tags=bl", "import_blacklist": true,
+   "options": {"username": "u", "password": "p"},
+   "responses": [
+    {"url": "https://booru.borvar.art/profile.json", "headers": {"Set-Cookie": ["_danbooru2_session=abc; Path=/; Domain=.borvar.art", "_booruvar_session=abc; Path=/; Domain=.borvar.art"]}, "json": {"blacklisted_tags": ""}},
+    {"url": "https://booru.borvar.art/posts.json?tags=bl&limit=200", "json": []}
+   ]},
+  {"url": "Danbooru:https://example.org/posts?tags=bl", "import_blacklist": true,
+   "options": {"username": "u", "password": "p"},
+   "responses": [
+    {"url": "https://example.org/profile.json", "headers": {"Set-Cookie": ["_danbooru2_session=abc; Path=/", "x=y; Path=/"]}, "json": {"blacklisted_tags": ""}},
+    {"url": "https://example.org/posts.json?tags=bl&limit=200", "json": []}
+   ]},
+  {"url": "https://danbooru.donmai.us/posts?tags=bl", "import_blacklist": true,
+   "options": {"username": "u", "password": "p"},
+   "responses": [
+    {"url": "https://danbooru.donmai.us/profile.json", "headers": {"Set-Cookie": ["_danbooru2_session=abc; Path=/"]}, "json": {"blacklisted_tags": ""}},
+    {"url": "https://danbooru.donmai.us/posts.json?tags=bl&limit=200", "json": []}
    ]}
  ]
 }

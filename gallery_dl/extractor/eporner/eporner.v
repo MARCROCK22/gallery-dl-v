@@ -5,6 +5,7 @@
 // Extractors for https://www.eporner.com/
 module eporner
 
+import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor { Class, Site }
 import gallery_dl.text
@@ -50,11 +51,12 @@ fn (mut x EpornerGallery) metadata(page string) !Value {
 		'slug':        v(text.extr(page, '/gallery/', '/"').all_after_last('/'))
 		'description': v(text.unescape(text.extr(page, 'name="description" content="', '"')))
 		'tags':        v(text.extr(page, 'EP.ads.keywords = "', '"').split(','))
+		'date':        v(dt.parse_iso(text.extr(page, '<time datetime="', '"')))
 	})
 }
 
 fn (mut x EpornerGallery) images(page string, emit Emit) ! {
-	album := text.extr(page, 'class="photosgrid gallerygrid"', "id='gallerySlideBox'")
+	album := text.extr(page, 'class="photosgrid gallerygrid"', 'id="relatedgalleries"')
 
 	for src in text.extract_iter(album, ' src="', '"') {
 		stem, _, ext := text.rpartition(src, '.')

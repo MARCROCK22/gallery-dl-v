@@ -13,23 +13,19 @@
    "responses": [
     {"url": "https://tapas.io/episode/14", "json": {"data": {"episode": {"id": 14, "title": "Episode 14", "free": false, "unlocked": false, "book": false, "publish_date": "2023-01-13T19:00:00Z"}, "html": "<div data-series-id=\"1\"></div><article data-series-id=\"251\"><img data-src=\"https://us-a.example.org/pc/a/one%20x.jpg?__token__=exp=1&amp;b=2\"><img data-src=\"https://us-a.example.org/pc/a/two.png\"></article>"}}}
    ]},
-  {"url": "https://tapas.io/episode/12", "options": {"username": "user", "password": "pass"},
+  {"url": "https://tapas.io/episode/12", "options": {"username": "user", "password": "pass"}, "show_cache": true,
    "responses": [
-    {"url": "https://tapas.io/account/authenticate", "text": "", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "https://tapas.io/", "Set-Cookie": ["_cpc_=abc; Path=/", "x=y; Path=/"]}},
-    {"url": "https://tapas.io/", "text": ""},
+    {"url": "https://tapas.io/account/authenticate", "text": "", "headers": {"Location": "https://tapas.io/", "Set-Cookie": ["_cpc_=abc; Path=/", "x=y; Path=/"]}, "method": "POST", "status": 302, "reason": "Found"},
     {"url": "https://tapas.io/episode/12", "json": {"data": {"episode": {"id": 12, "title": "Episode 12", "free": true, "unlocked": false, "book": false, "publish_date": "2023-01-13T19:00:00Z"}, "html": "<div data-series-id=\"1\"></div><article data-series-id=\"251\"><img data-src=\"https://us-a.example.org/pc/a/one%20x.jpg?__token__=exp=1&amp;b=2\"><img data-src=\"https://us-a.example.org/pc/a/two.png\"></article>"}}}
    ]},
   {"url": "https://tapas.io/episode/12", "options": {"username": "user", "password": "pass"},
    "responses": [
-    {"url": "https://tapas.io/account/authenticate", "text": "", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "https://tapas.io/"}},
-    {"url": "https://tapas.io/", "text": ""},
+    {"url": "https://tapas.io/account/authenticate", "text": "", "headers": {"Location": "https://tapas.io/"}, "method": "POST", "status": 302, "reason": "Found"},
     {"url": "https://tapas.io/episode/12", "json": {"data": {"episode": {"id": 12, "title": "Episode 12", "free": true, "unlocked": false, "book": false, "publish_date": "2023-01-13T19:00:00Z"}, "html": "<div data-series-id=\"1\"></div><article data-series-id=\"251\"><img data-src=\"https://us-a.example.org/pc/a/one%20x.jpg?__token__=exp=1&amp;b=2\"><img data-src=\"https://us-a.example.org/pc/a/two.png\"></article>"}}}
    ]},
   {"url": "https://tapas.io/episode/12", "options": {"username": "user", "password": "pass"},
    "responses": [
-    {"url": "https://tapas.io/account/authenticate", "text": "", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "https://tapas.io/account/signin_fail"}},
-    {"url": "https://tapas.io/account/signin_fail", "text": "", "status": 302, "reason": "Found", "headers": {"Location": "https://tapas.io/x"}},
-    {"url": "https://tapas.io/x", "text": ""}
+    {"url": "https://tapas.io/account/authenticate", "text": "", "headers": {"Location": "https://tapas.io/account/signin_fail"}, "method": "POST", "status": 302, "reason": "Found"}
    ]},
   {"url": "https://tapas.io/episode/12", "options": {"username": "user", "password": "pass"},
    "responses": [

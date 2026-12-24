@@ -93,12 +93,14 @@ fn test_b64() {
 	}
 	assert b64decode('SGVsbG8gV29ybG==')! == 'Hello Worl'
 	assert b64decode('SGVsbG8gV29ybG')! == 'Hello Worl'
-	b64rdecode('SGVsbG8gV29ybGQ') or {
-		assert value.error_name(err) == 'Error'
-		assert err.msg() == 'Incorrect padding'
-		return
+	for data, expected in {
+		'SGVsbG8gV29ybGQ': ['Error', 'Incorrect padding']
+		'SGVsbG8gV29ybGé': ['ValueError', 'string argument should contain only ASCII characters']
+	} {
+		mut raised := []string{}
+		b64rdecode(data) or { raised = [value.error_name(err), err.msg()] }
+		assert raised == expected
 	}
-	assert false
 }
 
 fn test_decrypt_xor() {
@@ -106,6 +108,7 @@ fn test_decrypt_xor() {
 	assert decrypt_xor('0a07', 'ab'.bytes(), base64: false, fromhex: true)! == 'ke'
 
 	assert xor_error('CQAVBwY') == 'Error: Incorrect padding'
+	assert xor_error('ä') == 'ValueError: string argument should contain only ASCII characters'
 	assert xor_error('nw==') == "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xfe in position 0: invalid start byte"
 	assert xor_error('eng=', fromhex: true).starts_with('ValueError: non-hexadecimal number found in fromhex() arg')
 	assert xor_error('MDA0', fromhex: true).starts_with('ValueError: ')

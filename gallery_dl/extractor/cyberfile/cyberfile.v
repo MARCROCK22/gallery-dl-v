@@ -1,4 +1,4 @@
-// Copyright 2025 Mike Fährmann
+// Copyright 2025-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -64,7 +64,6 @@ fn (mut x Cyberfile) request_api(endpoint string, data Value) !Value {
 	url := x.root + endpoint
 	headers := {
 		'X-Requested-With': 'XMLHttpRequest'
-		'Origin':           x.root
 	}
 	mut resp := x.request_json(url, method: 'POST', headers: headers, data: data)!
 

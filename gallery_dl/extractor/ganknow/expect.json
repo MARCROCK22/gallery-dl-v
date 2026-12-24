@@ -1,0 +1,210 @@
+[{
+ "archive": "{post_id}_{media_id}",
+ "basecategory": "",
+ "category": "ganknow",
+ "class": "GanknowPostExtractor",
+ "directory": ["{category}", "{user[nickname]}", "{post_id} {title}"],
+ "filename": "{num:>02}_{media_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"authorUser": {"id": "u1", "nickname": "someone"}, "content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 5, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "id": "01234567-89ab-cdef-0123-456789abcde1", "links": ["https://example.org/a", "https://example.org/b?c=d"], "postMedia": [{"id": "m1", "sort": 3, "thumbUrl": "https://lh3.googleusercontent.com/t", "type": "image", "url": "https://lh3.googleusercontent.com/abc"}, {"blurUrl": "https://cdn.example.org/b.jpg", "id": "m2", "previewUrl": "https://cdn.example.org/p.jpg", "sort": 1, "type": "video", "url": "https://cdn.example.org/v/2"}, {"id": "m3", "sort": null, "type": "image", "url": "https://cdn.example.org/i/three.png?x=1"}, {"id": "m4", "type": "image", "url": "https://cdn.example.org/i/four.webp"}, {"id": "m5", "sort": 1, "thumbUrl": "https://x.googleusercontent.com/five", "type": "video", "url": null}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde1", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde1", "tags": ["one", "two"], "title": "Post 1", "updatedAt": "2025-02-03T04:05:06Z", "user": {"id": "u1", "nickname": "someone"}}],
+  ["url", "https://cdn.example.org/i/three.png?x=1", {"authorUser": {"id": "u1", "nickname": "someone"}, "content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 5, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "png", "filename": "three", "id": "01234567-89ab-cdef-0123-456789abcde1", "links": ["https://example.org/a", "https://example.org/b?c=d"], "media": {"id": "m3", "sort": null, "type": "image", "url": "https://cdn.example.org/i/three.png?x=1"}, "media_blur": "", "media_id": "m3", "media_preview": "", "media_thumb": "", "media_url": "https://cdn.example.org/i/three.png?x=1", "num": 1, "postMedia": [{"id": "m1", "sort": 3, "thumbUrl": "https://lh3.googleusercontent.com/t", "type": "image", "url": "https://lh3.googleusercontent.com/abc"}, {"blurUrl": "https://cdn.example.org/b.jpg", "id": "m2", "previewUrl": "https://cdn.example.org/p.jpg", "sort": 1, "type": "video", "url": "https://cdn.example.org/v/2"}, {"id": "m3", "sort": null, "type": "image", "url": "https://cdn.example.org/i/three.png?x=1"}, {"id": "m4", "type": "image", "url": "https://cdn.example.org/i/four.webp"}, {"id": "m5", "sort": 1, "thumbUrl": "https://x.googleusercontent.com/five", "type": "video", "url": null}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde1", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde1", "preview": false, "tags": ["one", "two"], "title": "Post 1", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/i/three.png?x=1", "user": {"id": "u1", "nickname": "someone"}}],
+  ["url", "https://cdn.example.org/i/four.webp", {"authorUser": {"id": "u1", "nickname": "someone"}, "content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 5, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "webp", "filename": "four", "id": "01234567-89ab-cdef-0123-456789abcde1", "links": ["https://example.org/a", "https://example.org/b?c=d"], "media": {"id": "m4", "type": "image", "url": "https://cdn.example.org/i/four.webp"}, "media_blur": "", "media_id": "m4", "media_preview": "", "media_thumb": "", "media_url": "https://cdn.example.org/i/four.webp", "num": 2, "postMedia": [{"id": "m1", "sort": 3, "thumbUrl": "https://lh3.googleusercontent.com/t", "type": "image", "url": "https://lh3.googleusercontent.com/abc"}, {"blurUrl": "https://cdn.example.org/b.jpg", "id": "m2", "previewUrl": "https://cdn.example.org/p.jpg", "sort": 1, "type": "video", "url": "https://cdn.example.org/v/2"}, {"id": "m3", "sort": null, "type": "image", "url": "https://cdn.example.org/i/three.png?x=1"}, {"id": "m4", "type": "image", "url": "https://cdn.example.org/i/four.webp"}, {"id": "m5", "sort": 1, "thumbUrl": "https://x.googleusercontent.com/five", "type": "video", "url": null}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde1", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde1", "preview": false, "tags": ["one", "two"], "title": "Post 1", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/i/four.webp", "user": {"id": "u1", "nickname": "someone"}}],
+  ["url", "https://cdn.example.org/v/2", {"authorUser": {"id": "u1", "nickname": "someone"}, "content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 5, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "mp4", "filename": "m2", "id": "01234567-89ab-cdef-0123-456789abcde1", "links": ["https://example.org/a", "https://example.org/b?c=d"], "media": {"blurUrl": "https://cdn.example.org/b.jpg", "id": "m2", "previewUrl": "https://cdn.example.org/p.jpg", "sort": 1, "type": "video", "url": "https://cdn.example.org/v/2"}, "media_blur": "https://cdn.example.org/b.jpg", "media_id": "m2", "media_preview": "https://cdn.example.org/p.jpg", "media_thumb": "", "media_url": "https://cdn.example.org/v/2", "num": 3, "postMedia": [{"id": "m1", "sort": 3, "thumbUrl": "https://lh3.googleusercontent.com/t", "type": "image", "url": "https://lh3.googleusercontent.com/abc"}, {"blurUrl": "https://cdn.example.org/b.jpg", "id": "m2", "previewUrl": "https://cdn.example.org/p.jpg", "sort": 1, "type": "video", "url": "https://cdn.example.org/v/2"}, {"id": "m3", "sort": null, "type": "image", "url": "https://cdn.example.org/i/three.png?x=1"}, {"id": "m4", "type": "image", "url": "https://cdn.example.org/i/four.webp"}, {"id": "m5", "sort": 1, "thumbUrl": "https://x.googleusercontent.com/five", "type": "video", "url": null}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde1", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde1", "preview": false, "tags": ["one", "two"], "title": "Post 1", "type": "video", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/v/2", "user": {"id": "u1", "nickname": "someone"}}],
+  ["url", "https://x.googleusercontent.com/five", {"authorUser": {"id": "u1", "nickname": "someone"}, "content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 5, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "mp4", "filename": "m5", "id": "01234567-89ab-cdef-0123-456789abcde1", "links": ["https://example.org/a", "https://example.org/b?c=d"], "media": {"id": "m5", "sort": 1, "thumbUrl": "https://x.googleusercontent.com/five", "type": "video", "url": null}, "media_blur": "", "media_id": "m5", "media_preview": "", "media_thumb": "https://x.googleusercontent.com/five", "media_url": "", "num": 4, "postMedia": [{"id": "m1", "sort": 3, "thumbUrl": "https://lh3.googleusercontent.com/t", "type": "image", "url": "https://lh3.googleusercontent.com/abc"}, {"blurUrl": "https://cdn.example.org/b.jpg", "id": "m2", "previewUrl": "https://cdn.example.org/p.jpg", "sort": 1, "type": "video", "url": "https://cdn.example.org/v/2"}, {"id": "m3", "sort": null, "type": "image", "url": "https://cdn.example.org/i/three.png?x=1"}, {"id": "m4", "type": "image", "url": "https://cdn.example.org/i/four.webp"}, {"id": "m5", "sort": 1, "thumbUrl": "https://x.googleusercontent.com/five", "type": "video", "url": null}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde1", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde1", "preview": false, "tags": ["one", "two"], "title": "Post 1", "type": "video", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://x.googleusercontent.com/five", "user": {"id": "u1", "nickname": "someone"}}],
+  ["url", "https://lh3.googleusercontent.com/abc=s0", {"authorUser": {"id": "u1", "nickname": "someone"}, "content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 5, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "jpg", "filename": "m1", "id": "01234567-89ab-cdef-0123-456789abcde1", "links": ["https://example.org/a", "https://example.org/b?c=d"], "media": {"id": "m1", "sort": 3, "thumbUrl": "https://lh3.googleusercontent.com/t", "type": "image", "url": "https://lh3.googleusercontent.com/abc"}, "media_blur": "", "media_id": "m1", "media_preview": "", "media_thumb": "https://lh3.googleusercontent.com/t", "media_url": "https://lh3.googleusercontent.com/abc", "num": 5, "postMedia": [{"id": "m1", "sort": 3, "thumbUrl": "https://lh3.googleusercontent.com/t", "type": "image", "url": "https://lh3.googleusercontent.com/abc"}, {"blurUrl": "https://cdn.example.org/b.jpg", "id": "m2", "previewUrl": "https://cdn.example.org/p.jpg", "sort": 1, "type": "video", "url": "https://cdn.example.org/v/2"}, {"id": "m3", "sort": null, "type": "image", "url": "https://cdn.example.org/i/three.png?x=1"}, {"id": "m4", "type": "image", "url": "https://cdn.example.org/i/four.webp"}, {"id": "m5", "sort": 1, "thumbUrl": "https://x.googleusercontent.com/five", "type": "video", "url": null}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde1", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde1", "preview": false, "tags": ["one", "two"], "title": "Post 1", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://lh3.googleusercontent.com/abc=s0", "user": {"id": "u1", "nickname": "someone"}}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://ganknow.com", "referer": "https://ganknow.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.ganknow.com/v1/posts/01234567-89ab-cdef-0123-456789abcde1"}
+ ],
+ "root": "https://ganknow.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{media_id}",
+ "basecategory": "",
+ "category": "ganknow",
+ "class": "GanknowPostExtractor",
+ "directory": ["{category}", "{user[nickname]}", "{post_id} {title}"],
+ "filename": "{num:>02}_{media_id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "ganknow", "Downloading blurred previews. Use cookies or disable 'previews' to skip unavailable media."],
+  ["warning", "ganknow", "01234567-89ab-cdef-0123-456789abcde2: No URL for media m3"]
+ ],
+ "messages": [
+  ["directory", {"authorUser": null, "content": null, "count": 3, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "id": "01234567-89ab-cdef-0123-456789abcde2", "links": [], "postMedia": [{"id": "m1", "previewUrl": "https://cdn.example.org/p1.jpg", "type": "image", "url": ""}, {"blurUrl": "https://cdn.example.org/b2", "id": "m2", "type": "image"}, {"id": "m3", "type": "image"}, {"id": "m4", "type": "image", "url": "https://cdn.example.org/4.jpg"}], "postTags": null, "post_id": "01234567-89ab-cdef-0123-456789abcde2", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde2", "tags": [], "title": "Post 2", "updatedAt": "2025-02-03T04:05:06Z", "user": {}}],
+  ["url", "https://cdn.example.org/p1.jpg", {"authorUser": null, "content": null, "count": 3, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "jpg", "filename": "p1", "id": "01234567-89ab-cdef-0123-456789abcde2", "links": [], "media": {"id": "m1", "previewUrl": "https://cdn.example.org/p1.jpg", "type": "image", "url": ""}, "media_blur": "", "media_id": "m1", "media_preview": "https://cdn.example.org/p1.jpg", "media_thumb": "", "media_url": "", "num": 1, "postMedia": [{"id": "m1", "previewUrl": "https://cdn.example.org/p1.jpg", "type": "image", "url": ""}, {"blurUrl": "https://cdn.example.org/b2", "id": "m2", "type": "image"}, {"id": "m3", "type": "image"}, {"id": "m4", "type": "image", "url": "https://cdn.example.org/4.jpg"}], "postTags": null, "post_id": "01234567-89ab-cdef-0123-456789abcde2", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde2", "preview": true, "tags": [], "title": "Post 2", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/p1.jpg", "user": {}}],
+  ["url", "https://cdn.example.org/b2", {"authorUser": null, "content": null, "count": 3, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "jpg", "filename": "m2", "id": "01234567-89ab-cdef-0123-456789abcde2", "links": [], "media": {"blurUrl": "https://cdn.example.org/b2", "id": "m2", "type": "image"}, "media_blur": "https://cdn.example.org/b2", "media_id": "m2", "media_preview": "", "media_thumb": "", "media_url": "", "num": 2, "postMedia": [{"id": "m1", "previewUrl": "https://cdn.example.org/p1.jpg", "type": "image", "url": ""}, {"blurUrl": "https://cdn.example.org/b2", "id": "m2", "type": "image"}, {"id": "m3", "type": "image"}, {"id": "m4", "type": "image", "url": "https://cdn.example.org/4.jpg"}], "postTags": null, "post_id": "01234567-89ab-cdef-0123-456789abcde2", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde2", "preview": true, "tags": [], "title": "Post 2", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/b2", "user": {}}],
+  ["url", "https://cdn.example.org/4.jpg", {"authorUser": null, "content": null, "count": 3, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "jpg", "filename": "4", "id": "01234567-89ab-cdef-0123-456789abcde2", "links": [], "media": {"id": "m4", "type": "image", "url": "https://cdn.example.org/4.jpg"}, "media_blur": "", "media_id": "m4", "media_preview": "", "media_thumb": "", "media_url": "https://cdn.example.org/4.jpg", "num": 3, "postMedia": [{"id": "m1", "previewUrl": "https://cdn.example.org/p1.jpg", "type": "image", "url": ""}, {"blurUrl": "https://cdn.example.org/b2", "id": "m2", "type": "image"}, {"id": "m3", "type": "image"}, {"id": "m4", "type": "image", "url": "https://cdn.example.org/4.jpg"}], "postTags": null, "post_id": "01234567-89ab-cdef-0123-456789abcde2", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde2", "preview": false, "tags": [], "title": "Post 2", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/4.jpg", "user": {}}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://ganknow.com", "referer": "https://ganknow.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.ganknow.com/v1/posts/01234567-89ab-cdef-0123-456789abcde2"}
+ ],
+ "root": "https://ganknow.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{media_id}",
+ "basecategory": "",
+ "category": "ganknow",
+ "class": "GanknowPostExtractor",
+ "directory": ["{category}", "{user[nickname]}", "{post_id} {title}"],
+ "filename": "{num:>02}_{media_id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "ganknow", "01234567-89ab-cdef-0123-456789abcde2: No URL for media m1"],
+  ["warning", "ganknow", "01234567-89ab-cdef-0123-456789abcde2: No URL for media m2"],
+  ["warning", "ganknow", "01234567-89ab-cdef-0123-456789abcde2: No URL for media m3"]
+ ],
+ "messages": [
+  ["directory", {"authorUser": {"id": "u1", "nickname": "someone"}, "content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "id": "01234567-89ab-cdef-0123-456789abcde2", "links": ["https://example.org/a", "https://example.org/b?c=d"], "postMedia": [{"id": "m1", "previewUrl": "https://cdn.example.org/p1.jpg", "type": "image", "url": ""}, {"blurUrl": "https://cdn.example.org/b2", "id": "m2", "type": "image"}, {"id": "m3", "type": "image"}, {"id": "m4", "type": "image", "url": "https://cdn.example.org/4.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde2", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde2", "tags": ["one", "two"], "title": "Post 2", "updatedAt": "2025-02-03T04:05:06Z", "user": {"id": "u1", "nickname": "someone"}}],
+  ["url", "https://cdn.example.org/4.jpg", {"authorUser": {"id": "u1", "nickname": "someone"}, "content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "jpg", "filename": "4", "id": "01234567-89ab-cdef-0123-456789abcde2", "links": ["https://example.org/a", "https://example.org/b?c=d"], "media": {"id": "m4", "type": "image", "url": "https://cdn.example.org/4.jpg"}, "media_blur": "", "media_id": "m4", "media_preview": "", "media_thumb": "", "media_url": "https://cdn.example.org/4.jpg", "num": 1, "postMedia": [{"id": "m1", "previewUrl": "https://cdn.example.org/p1.jpg", "type": "image", "url": ""}, {"blurUrl": "https://cdn.example.org/b2", "id": "m2", "type": "image"}, {"id": "m3", "type": "image"}, {"id": "m4", "type": "image", "url": "https://cdn.example.org/4.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde2", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde2", "preview": false, "tags": ["one", "two"], "title": "Post 2", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/4.jpg", "user": {"id": "u1", "nickname": "someone"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://ganknow.com", "referer": "https://ganknow.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.ganknow.com/v1/posts/01234567-89ab-cdef-0123-456789abcde2"}
+ ],
+ "root": "https://ganknow.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{media_id}",
+ "basecategory": "",
+ "category": "ganknow",
+ "class": "GanknowPostExtractor",
+ "directory": ["{category}", "{user[nickname]}", "{post_id} {title}"],
+ "filename": "{num:>02}_{media_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "createdAt": null, "date": {"$date": null}, "date_updated": {"$date": null}, "id": "01234567-89ab-cdef-0123-456789abcde3", "links": [], "post_id": "01234567-89ab-cdef-0123-456789abcde3", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde3", "tags": [], "title": "", "updatedAt": "", "user": {}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://ganknow.com", "referer": "https://ganknow.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.ganknow.com/v1/posts/01234567-89ab-cdef-0123-456789abcde3"}
+ ],
+ "root": "https://ganknow.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{media_id}",
+ "basecategory": "",
+ "category": "ganknow",
+ "class": "GanknowPostExtractor",
+ "directory": ["{category}", "{user[nickname]}", "{post_id} {title}"],
+ "error": ["NotFoundError", "Requested post could not be found"],
+ "filename": "{num:>02}_{media_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://ganknow.com", "referer": "https://ganknow.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.ganknow.com/v1/posts/01234567-89ab-cdef-0123-456789abcde4"}
+ ],
+ "root": "https://ganknow.com",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_id}_{media_id}",
+ "basecategory": "",
+ "category": "ganknow",
+ "class": "GanknowUserExtractor",
+ "directory": ["{category}", "{user[nickname]}", "{post_id} {title}"],
+ "filename": "{num:>02}_{media_id}.{extension}",
+ "kwdict": {"user": {"id": "u1", "nickname": "someone"}},
+ "log": [],
+ "messages": [
+  ["directory", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "id": "01234567-89ab-cdef-0123-456789abcde1", "links": ["https://example.org/a", "https://example.org/b?c=d"], "postMedia": [{"id": "m1", "type": "image", "url": "https://cdn.example.org/1.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde1", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde1", "tags": ["one", "two"], "title": "Post 1", "updatedAt": "2025-02-03T04:05:06Z"}],
+  ["url", "https://cdn.example.org/1.jpg", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "jpg", "filename": "1", "id": "01234567-89ab-cdef-0123-456789abcde1", "links": ["https://example.org/a", "https://example.org/b?c=d"], "media": {"id": "m1", "type": "image", "url": "https://cdn.example.org/1.jpg"}, "media_blur": "", "media_id": "m1", "media_preview": "", "media_thumb": "", "media_url": "https://cdn.example.org/1.jpg", "num": 1, "postMedia": [{"id": "m1", "type": "image", "url": "https://cdn.example.org/1.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde1", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde1", "preview": false, "tags": ["one", "two"], "title": "Post 1", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/1.jpg"}],
+  ["directory", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "id": "01234567-89ab-cdef-0123-456789abcde2", "links": ["https://example.org/a", "https://example.org/b?c=d"], "postMedia": [{"id": "m2", "type": "image", "url": "https://cdn.example.org/2.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde2", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde2", "tags": ["one", "two"], "title": "Post 2", "updatedAt": "2025-02-03T04:05:06Z"}],
+  ["url", "https://cdn.example.org/2.jpg", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "jpg", "filename": "2", "id": "01234567-89ab-cdef-0123-456789abcde2", "links": ["https://example.org/a", "https://example.org/b?c=d"], "media": {"id": "m2", "type": "image", "url": "https://cdn.example.org/2.jpg"}, "media_blur": "", "media_id": "m2", "media_preview": "", "media_thumb": "", "media_url": "https://cdn.example.org/2.jpg", "num": 1, "postMedia": [{"id": "m2", "type": "image", "url": "https://cdn.example.org/2.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde2", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde2", "preview": false, "tags": ["one", "two"], "title": "Post 2", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/2.jpg"}]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer abc d", "origin": "https://ganknow.com", "referer": "https://ganknow.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.ganknow.com/v1/users/nickname/someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.ganknow.com/v1/posts?author=u1&limit=50&page=1"}
+ ],
+ "root": "https://ganknow.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{post_id}_{media_id}",
+ "basecategory": "",
+ "category": "ganknow",
+ "class": "GanknowUserExtractor",
+ "directory": ["{category}", "{user[nickname]}", "{post_id} {title}"],
+ "filename": "{num:>02}_{media_id}.{extension}",
+ "kwdict": {"user": {"id": "u1", "nickname": "someone"}},
+ "log": [],
+ "messages": [
+  ["directory", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "id": "01234567-89ab-cdef-0123-456789abcde1", "links": ["https://example.org/a", "https://example.org/b?c=d"], "postMedia": [{"id": "m1", "type": "image", "url": "https://cdn.example.org/1.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde1", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde1", "tags": ["one", "two"], "title": "Post 1", "updatedAt": "2025-02-03T04:05:06Z"}],
+  ["url", "https://cdn.example.org/1.jpg", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "jpg", "filename": "1", "id": "01234567-89ab-cdef-0123-456789abcde1", "links": ["https://example.org/a", "https://example.org/b?c=d"], "media": {"id": "m1", "type": "image", "url": "https://cdn.example.org/1.jpg"}, "media_blur": "", "media_id": "m1", "media_preview": "", "media_thumb": "", "media_url": "https://cdn.example.org/1.jpg", "num": 1, "postMedia": [{"id": "m1", "type": "image", "url": "https://cdn.example.org/1.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde1", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde1", "preview": false, "tags": ["one", "two"], "title": "Post 1", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/1.jpg"}],
+  ["directory", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "id": "01234567-89ab-cdef-0123-456789abcde2", "links": ["https://example.org/a", "https://example.org/b?c=d"], "postMedia": [{"id": "m2", "type": "image", "url": "https://cdn.example.org/2.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde2", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde2", "tags": ["one", "two"], "title": "Post 2", "updatedAt": "2025-02-03T04:05:06Z"}],
+  ["url", "https://cdn.example.org/2.jpg", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "jpg", "filename": "2", "id": "01234567-89ab-cdef-0123-456789abcde2", "links": ["https://example.org/a", "https://example.org/b?c=d"], "media": {"id": "m2", "type": "image", "url": "https://cdn.example.org/2.jpg"}, "media_blur": "", "media_id": "m2", "media_preview": "", "media_thumb": "", "media_url": "https://cdn.example.org/2.jpg", "num": 1, "postMedia": [{"id": "m2", "type": "image", "url": "https://cdn.example.org/2.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde2", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde2", "preview": false, "tags": ["one", "two"], "title": "Post 2", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/2.jpg"}],
+  ["directory", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "id": "01234567-89ab-cdef-0123-456789abcde3", "links": ["https://example.org/a", "https://example.org/b?c=d"], "postMedia": [{"id": "m3", "type": "image", "url": "https://cdn.example.org/3.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde3", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde3", "tags": ["one", "two"], "title": "Post 3", "updatedAt": "2025-02-03T04:05:06Z"}],
+  ["url", "https://cdn.example.org/3.jpg", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "jpg", "filename": "3", "id": "01234567-89ab-cdef-0123-456789abcde3", "links": ["https://example.org/a", "https://example.org/b?c=d"], "media": {"id": "m3", "type": "image", "url": "https://cdn.example.org/3.jpg"}, "media_blur": "", "media_id": "m3", "media_preview": "", "media_thumb": "", "media_url": "https://cdn.example.org/3.jpg", "num": 1, "postMedia": [{"id": "m3", "type": "image", "url": "https://cdn.example.org/3.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde3", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde3", "preview": false, "tags": ["one", "two"], "title": "Post 3", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/3.jpg"}],
+  ["directory", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "id": "01234567-89ab-cdef-0123-456789abcde4", "links": ["https://example.org/a", "https://example.org/b?c=d"], "postMedia": [{"id": "m4", "type": "image", "url": "https://cdn.example.org/4.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde4", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde4", "tags": ["one", "two"], "title": "Post 4", "updatedAt": "2025-02-03T04:05:06Z"}],
+  ["url", "https://cdn.example.org/4.jpg", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "jpg", "filename": "4", "id": "01234567-89ab-cdef-0123-456789abcde4", "links": ["https://example.org/a", "https://example.org/b?c=d"], "media": {"id": "m4", "type": "image", "url": "https://cdn.example.org/4.jpg"}, "media_blur": "", "media_id": "m4", "media_preview": "", "media_thumb": "", "media_url": "https://cdn.example.org/4.jpg", "num": 1, "postMedia": [{"id": "m4", "type": "image", "url": "https://cdn.example.org/4.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde4", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde4", "preview": false, "tags": ["one", "two"], "title": "Post 4", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/4.jpg"}]
+ ],
+ "order": [2, 2, 2, 2, 3, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer xyz", "cookie": "a=b; auth._token.local=Bearer%20xyz", "origin": "https://ganknow.com", "referer": "https://ganknow.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.ganknow.com/v1/users/nickname/some%20one"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.ganknow.com/v1/posts?limit=2&page=3&sort=new&author=u1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.ganknow.com/v1/posts?limit=2&page=4&sort=new&author=u1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.ganknow.com/v1/posts?limit=2&page=5&sort=new&author=u1"}
+ ],
+ "root": "https://ganknow.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{post_id}_{media_id}",
+ "basecategory": "",
+ "category": "ganknow",
+ "class": "GanknowUserExtractor",
+ "directory": ["{category}", "{user[nickname]}", "{post_id} {title}"],
+ "filename": "{num:>02}_{media_id}.{extension}",
+ "kwdict": {"user": {"id": "u1", "nickname": "someone"}},
+ "log": [],
+ "messages": [
+  ["directory", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "id": "01234567-89ab-cdef-0123-456789abcde1", "links": ["https://example.org/a", "https://example.org/b?c=d"], "postMedia": [{"id": "m1", "type": "image", "url": "https://cdn.example.org/1.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde1", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde1", "tags": ["one", "two"], "title": "Post 1", "updatedAt": "2025-02-03T04:05:06Z"}],
+  ["url", "https://cdn.example.org/1.jpg", {"content": "see https://example.org/a and\nhttps://example.org/b?c=d", "count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T04:05:06"}, "extension": "jpg", "filename": "1", "id": "01234567-89ab-cdef-0123-456789abcde1", "links": ["https://example.org/a", "https://example.org/b?c=d"], "media": {"id": "m1", "type": "image", "url": "https://cdn.example.org/1.jpg"}, "media_blur": "", "media_id": "m1", "media_preview": "", "media_thumb": "", "media_url": "https://cdn.example.org/1.jpg", "num": 1, "postMedia": [{"id": "m1", "type": "image", "url": "https://cdn.example.org/1.jpg"}], "postTags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "post_id": "01234567-89ab-cdef-0123-456789abcde1", "post_url": "https://ganknow.com/post/01234567-89ab-cdef-0123-456789abcde1", "preview": false, "tags": ["one", "two"], "title": "Post 1", "type": "image", "updatedAt": "2025-02-03T04:05:06Z", "url": "https://cdn.example.org/1.jpg"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "cookie": "a=b", "origin": "https://ganknow.com", "referer": "https://ganknow.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.ganknow.com/v1/users/nickname/someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.ganknow.com/v1/posts?limit=1&author=u1&page=1"}
+ ],
+ "root": "https://ganknow.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{post_id}_{media_id}",
+ "basecategory": "",
+ "category": "ganknow",
+ "class": "GanknowUserExtractor",
+ "directory": ["{category}", "{user[nickname]}", "{post_id} {title}"],
+ "error": ["NotFoundError", "Requested user could not be found"],
+ "filename": "{num:>02}_{media_id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "origin": "https://ganknow.com", "referer": "https://ganknow.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.ganknow.com/v1/users/nickname/nobody"}
+ ],
+ "root": "https://ganknow.com",
+ "status": 4,
+ "subcategory": "user"
+}]

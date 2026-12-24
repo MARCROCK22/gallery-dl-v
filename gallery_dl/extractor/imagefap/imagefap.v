@@ -166,18 +166,23 @@ fn (mut x ImagefapGallery) get_images(emit Emit) ! {
 	}
 
 	mut num := 0
+	mut seen := map[i64]bool{}
 	total := x.count
 	for {
 		page := x.request(url, params: params, headers: headers)!.text()
 
 		mut cnt := 0
 		for image_url in text.extract_iter(page, '<a href="', '"') {
-			num++
 			cnt++
 			data := text.nameext_from_url(image_url)
-			data.set('num', num)
-			data.set('image_id', text.parse_int(data.get('filename')))
-			emit(extractor.image(image_url, data))!
+			image_id := text.parse_int(data.get('filename'))
+			if image_id !in seen {
+				seen[image_id] = true
+				num++
+				data.set('num', num)
+				data.set('image_id', image_id)
+				emit(extractor.image(image_url, data))!
+			}
 		}
 
 		if cnt == 0 || (cnt < 24 && num >= total) {

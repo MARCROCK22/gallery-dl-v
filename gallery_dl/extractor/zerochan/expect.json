@@ -254,6 +254,28 @@
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],
+ "messages": [
+  ["directory", {"extension": "png", "file_url": "https://static.zerochan.net/a.full.1237.png", "filename": "a.full.1237", "height": 2, "id": 1237, "md5": "ab", "name": "a", "size": 3, "source": null, "tags": ["Hat"], "width": 1}],
+  ["url", "https://static.zerochan.net/a.full.1237.png", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.zerochan.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.zerochan.net/1237"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.zerochan.net/1237?json"}
+ ],
+ "root": "https://www.zerochan.net",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "zerochan",
+ "class": "ZerochanImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
  "messages": [],
  "order": [],
  "requests": [
@@ -432,15 +454,60 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"_fallback": [], "extension": "webp", "file_url": "https://static.zerochan.net/.full.5.webp", "filename": ".full.5", "id": 5, "search_tags": "Tag"}],
+  ["directory", {"_fallback": [], "extension": "webp", "file_url": "https://static.zerochan.net/.full.5.webp", "filename": ".full.5", "id": 5, "search_tags": "Tag/"}],
   ["url", "https://static.zerochan.net/.full.5.webp", "="]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.zerochan.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.zerochan.net/Tag?p=3&l=200&json=1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.zerochan.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.zerochan.net/Tag/?p=3&l=200&json=1"}
  ],
  "root": "https://www.zerochan.net",
  "skipped": {"files": 400},
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "zerochan",
+ "class": "ZerochanTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_fallback": ["https://static.zerochan.net/.full.5.png", "https://static.zerochan.net/.full.5.webp", "https://static.zerochan.net/.full.5.gif"], "extension": "jpg", "file_url": "https://static.zerochan.net/.full.5.jpg", "filename": ".full.5", "id": 5, "search_tags": "Tag/Some/Other"}],
+  ["url", "https://static.zerochan.net/.full.5.jpg", "="],
+  ["directory", {"_fallback": ["https://static.zerochan.net/.full.6.png", "https://static.zerochan.net/.full.6.webp", "https://static.zerochan.net/.full.6.gif"], "extension": "jpg", "file_url": "https://static.zerochan.net/.full.6.jpg", "filename": ".full.6", "id": 6, "search_tags": "Tag/Some/Other"}],
+  ["url", "https://static.zerochan.net/.full.6.jpg", "="],
+  ["directory", {"_fallback": ["https://static.zerochan.net/.full.7.png", "https://static.zerochan.net/.full.7.webp", "https://static.zerochan.net/.full.7.gif"], "extension": "jpg", "file_url": "https://static.zerochan.net/.full.7.jpg", "filename": ".full.7", "id": 7, "search_tags": "Tag/Some/Other"}],
+  ["url", "https://static.zerochan.net/.full.7.jpg", "="]
+ ],
+ "order": [1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.zerochan.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.zerochan.net/Tag/Some/Other?l=5&p=1&json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.zerochan.net/Tag/Some/Other?l=5&p=2&json=1"}
+ ],
+ "root": "https://www.zerochan.net",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "zerochan",
+ "class": "ZerochanTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["JSONDecodeError", "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.zerochan.net/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://www.zerochan.net/Tag?p=1&l=200&json=1"}
+ ],
+ "root": "https://www.zerochan.net",
  "status": 0,
  "subcategory": "tag"
 },
@@ -571,7 +638,7 @@
  "category": "zerochan",
  "class": "ZerochanTagExtractor",
  "directory": ["{category}", "{search_tags}"],
- "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "error": ["JSONDecodeError", "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"],
  "filename": "{id}.{extension}",
  "kwdict": {},
  "log": [],

@@ -1,4 +1,4 @@
-// Copyright 2021-2025 Mike Fährmann
+// Copyright 2021-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -76,8 +76,8 @@ fn (mut x Rule34us) parse_post(post_id string) !Value {
 		post.set('file_url', url.replace('//video-cdn1.', '//video.'))
 		post.set('_fallback', [url])
 	}
-	_, _, name := text.rpartition(url, '/')
-	post.set('md5', name.all_before('.'))
+	slash, dot := url.last_index('/') or { -1 }, url.last_index('.') or { -1 }
+	post.set('md5', value.slice(url, slash + 1, dot))
 
 	mut tags := map[string][]string{}
 	for tag in re.re(r'<li class="([^-"]+)-tag"[^>]*><a href="[^;"]+;q=([^"]+)').findall_groups(page) {
@@ -92,30 +92,23 @@ fn (mut x Rule34us) parse_post(post_id string) !Value {
 
 struct Rule34usTag {
 	Rule34us
-mut:
-	tags_ string
-}
-
-fn (mut x Rule34usTag) setup() ! {
-	x.tags_ = text.unquote(x.group(0).replace('+', ' '))
 }
 
 fn (mut x Rule34usTag) items() ! {
 	booru.items(mut x)!
 }
 
-fn (mut x Rule34usTag) metadata() !Value {
-	return value.dict({
-		'search_tags': v(x.tags_)
-	})
-}
-
 fn (mut x Rule34usTag) posts(emit Emit) ! {
+	tags := text.unquote(x.group(0).replace('+', ' '))
+	x.kwdict.set('search_tags', tags)
+	tags_or := tags.contains(' ~ ')
+
 	url := x.root + '/index.php'
+	mut pnum := x.page_start
 	params := value.dict({
 		'r':    v('posts/index')
-		'q':    v(x.tags_)
-		'page': v(x.page_start)
+		'q':    v(tags)
+		'page': v(pnum)
 	})
 
 	for {
@@ -127,13 +120,18 @@ fn (mut x Rule34usTag) posts(emit Emit) ! {
 		}
 
 		if ids.len < x.per_page {
-			return
+			break
 		}
 
-		if params.has('page') {
+		if tags_or {
+			// Workaround for OR searches
+			// https://codeberg.org/mikf/gallery-dl/pulls/658
+			pnum++
+			params.set('page', pnum)
+		} else {
+			params.set('q', '${tags} id:<${ids.last()}')
 			params.delete('page')
 		}
-		params.set('q', '${x.tags_} id:<${ids.last()}')
 	}
 }
 

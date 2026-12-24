@@ -49,9 +49,6 @@ fn (mut x KoofrShared) items() ! {
 		'Referer':         referer
 		'X-Client':        'newfrontend'
 		'X-Koofr-Version': '2.1'
-		'Sec-Fetch-Dest':  'empty'
-		'Sec-Fetch-Mode':  'cors'
-		'Sec-Fetch-Site':  'same-origin'
 	}
 	data := x.request_json(url, params: params, headers: headers)!
 
@@ -69,7 +66,7 @@ fn (mut x KoofrShared) items() ! {
 	http_headers := v({
 		'Referer': referer
 	})
-	mut query := if password != '' { '&password=' + text.escape(password) } else { '' }
+	mut query := if password != '' { '&password=' + text.quote(password) } else { '' }
 	if !recursive {
 		query += '&force'
 	}
@@ -101,7 +98,7 @@ fn (mut x KoofrShared) items() ! {
 				}
 			}
 
-			x.yield_url('${base}${text.escape(name)}?path=/${text.escape(path)}${query}',
+			x.yield_url('${base}${text.quote(name)}?path=/${text.quote(path)}${query}',
 				file)!
 		}
 	}

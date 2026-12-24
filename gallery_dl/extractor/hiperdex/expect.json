@@ -8,14 +8,17 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"artist": "Three", "author": "One , Two", "chapter": 12, "chapter_minor": ".5", "count": 2, "description": "One &amp; two", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.com/manga/some-manga/"}],
-  ["url", "https://img.example.org/a/1.jpg", {"artist": "Three", "author": "One , Two", "chapter": 12, "chapter_minor": ".5", "count": 2, "description": "One &amp; two", "extension": "jpg", "filename": "1", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "page": 1, "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.com/manga/some-manga/"}],
-  ["url", "https://img.example.org/a/2.jpg", {"artist": "Three", "author": "One , Two", "chapter": 12, "chapter_minor": ".5", "count": 2, "description": "One &amp; two", "extension": "jpg", "filename": "2", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "page": 2, "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.com/manga/some-manga/"}]
+  ["directory", {"artist": ["Three"], "author": ["One", "Two"], "chapter": 0, "chapter_minor": "", "count": 4, "description": "One & two", "manga": "Some & Manga", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "type": "manhwa"}],
+  ["url", "https://img.example.org/a/0.webp", {"artist": ["Three"], "author": ["One", "Two"], "chapter": 0, "chapter_minor": "", "count": 4, "description": "One & two", "extension": "jxl", "id": "p0", "manga": "Some & Manga", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "page": 1, "pageOrder": 0, "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "type": "manhwa", "webpUrl": "https://img.example.org/a/0.webp", "width": 800}],
+  ["url", "https://img.example.org/a/1.webp", {"artist": ["Three"], "author": ["One", "Two"], "chapter": 0, "chapter_minor": "", "count": 4, "description": "One & two", "extension": "webp", "filename": "1", "id": "p1", "manga": "Some & Manga", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "page": 2, "pageOrder": 1, "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "type": "manhwa", "webpUrl": "https://img.example.org/a/1.webp", "width": 800}],
+  ["url", "https://img.example.org/a/2.webp", {"artist": ["Three"], "author": ["One", "Two"], "chapter": 0, "chapter_minor": "", "count": 4, "description": "One & two", "extension": "webp", "filename": "2", "id": "p2", "manga": "Some & Manga", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "page": 3, "pageOrder": 2, "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "type": "manhwa", "webpUrl": "https://img.example.org/a/2.webp", "width": 800}],
+  ["url", "https://img.example.org/a/2b.jpg?x", {"artist": ["Three"], "author": ["One", "Two"], "chapter": 0, "chapter_minor": "", "count": 4, "description": "One & two", "extension": "jpg", "filename": "2b", "id": "p2", "manga": "Some & Manga", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "page": 4, "pageOrder": 2, "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "type": "manhwa", "webpUrl": "https://img.example.org/a/2b.jpg?x", "width": 800}]
  ],
- "order": [2, 2, 2],
+ "order": [3, 3, 3, 3, 3],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/chapter-12-5/"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/manga/some-manga/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/12.5"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/api/trpc/reader.chapterPages?input=%7B%22json%22%3A%7B%22seriesSlug%22%3A%22some-manga%22%2C%22chapterNumber%22%3A12.5%7D%7D"}
  ],
  "root": "https://hiperdex.com",
  "status": 0,
@@ -31,14 +34,15 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"artist": "Three", "author": "One , Two", "chapter": 3, "chapter_minor": "", "count": 2, "description": "One &amp; two", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.com/manga/some-manga/"}],
-  ["url", "https://img.example.org/a/2.jpg", {"artist": "Three", "author": "One , Two", "chapter": 3, "chapter_minor": "", "count": 2, "description": "One &amp; two", "extension": "jpg", "filename": "2", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "page": 2, "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.com/manga/some-manga/"}],
-  ["url", "https://img.example.org/a/1.jpg", {"artist": "Three", "author": "One , Two", "chapter": 3, "chapter_minor": "", "count": 2, "description": "One &amp; two", "extension": "jpg", "filename": "1", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "page": 1, "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.com/manga/some-manga/"}]
+  ["directory", {"artist": ["Three"], "author": ["One", "Two"], "chapter": 3, "chapter_minor": "", "count": 2, "description": "One & two", "manga": "Some & Manga", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "type": "manhwa"}],
+  ["url", "https://img.example.org/a/2.webp", {"artist": ["Three"], "author": ["One", "Two"], "chapter": 3, "chapter_minor": "", "count": 2, "description": "One & two", "extension": "webp", "filename": "2", "id": "p2", "manga": "Some & Manga", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "page": 2, "pageOrder": 2, "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "type": "manhwa", "webpUrl": "https://img.example.org/a/2.webp", "width": 800}],
+  ["url", "https://img.example.org/a/1.webp", {"artist": ["Three"], "author": ["One", "Two"], "chapter": 3, "chapter_minor": "", "count": 2, "description": "One & two", "extension": "webp", "filename": "1", "id": "p1", "manga": "Some & Manga", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "page": 1, "pageOrder": 1, "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "type": "manhwa", "webpUrl": "https://img.example.org/a/1.webp", "width": 800}]
  ],
- "order": [2, 2, 2],
+ "order": [3, 3, 3],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.1sthiperdex2.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.1sthiperdex2.com/mangas/Some-Manga/chapter-3-end/"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://www.1sthiperdex2.com/manga/some-manga/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.1sthiperdex2.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.1sthiperdex2.com/mangas/Some-Manga/3"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://www.1sthiperdex2.com", "referer": "https://www.1sthiperdex2.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/api/trpc/reader.chapterPages?input=%7B%22json%22%3A%7B%22seriesSlug%22%3A%22Some-Manga%22%2C%22chapterNumber%22%3A3.0%7D%7D"}
  ],
  "root": "https://www.1sthiperdex2.com",
  "status": 0,
@@ -50,18 +54,57 @@
  "category": "hiperdex",
  "class": "HiperdexChapterExtractor",
  "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["ValueError", "could not convert string to float: 'oneshot'"],
  "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
  "kwdict": {},
  "log": [],
- "messages": [
-  ["directory", {"artist": "", "author": "", "chapter": 0, "chapter_minor": "", "count": 0, "description": "", "genre": [], "lang": "en", "language": "English", "manga": "", "release": 0, "score": 0.0, "status": "", "type": "", "url": ""}]
- ],
- "order": [2],
+ "messages": [],
+ "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://hipertoon.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://hipertoon.com/manga/some-manga/oneshot/"},
-  {"body": "", "headers": "=", "method": "GET", "url": "http://hipertoon.com/manga/some-manga/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://hipertoon.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://hipertoon.com/manga/some-manga/oneshot"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "http://hipertoon.com", "referer": "http://hipertoon.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"}
  ],
  "root": "http://hipertoon.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "hiperdex",
+ "class": "HiperdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["ValueError", "could not convert string to float: 'chapter-12-5'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/chapter-12-5"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"}
+ ],
+ "root": "https://hiperdex.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "hiperdex",
+ "class": "HiperdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["ValueError", "could not convert string to float: 'chapter-3-end'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/chapter-3-end"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"}
+ ],
+ "root": "https://hiperdex.com",
  "status": 0,
  "subcategory": "chapter"
 },
@@ -78,7 +121,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/chapter-12-5/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/7"}
  ],
  "root": "https://hiperdex.com",
  "status": 4,
@@ -90,18 +133,105 @@
  "category": "hiperdex",
  "class": "HiperdexChapterExtractor",
  "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
- "error": ["HttpError", "'404 Not Found' for 'https://hiperdex.com/manga/some-manga/'"],
+ "error": ["HttpError", "'404 Not Found' for 'https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D'"],
  "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/chapter-12-5/"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/manga/some-manga/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/8"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"}
  ],
  "root": "https://hiperdex.com",
  "status": 4,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "hiperdex",
+ "class": "HiperdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": null, "author": null, "chapter": 9, "chapter_minor": "", "count": 0, "description": null, "manga": null, "manga_cover": null, "manga_date": {"$date": null}, "manga_date_updated": {"$date": null}, "manga_id": null, "manga_slug": null, "tags": null}]
+ ],
+ "order": [3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/9"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/api/trpc/reader.chapterPages?input=%7B%22json%22%3A%7B%22seriesSlug%22%3A%22some-manga%22%2C%22chapterNumber%22%3A9.0%7D%7D"}
+ ],
+ "root": "https://hiperdex.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "hiperdex",
+ "class": "HiperdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "'<' not supported between instances of 'NoneType' and 'int'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/10"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/api/trpc/reader.chapterPages?input=%7B%22json%22%3A%7B%22seriesSlug%22%3A%22some-manga%22%2C%22chapterNumber%22%3A10.0%7D%7D"}
+ ],
+ "root": "https://hiperdex.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "hiperdex",
+ "class": "HiperdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["Three"], "author": ["One", "Two"], "chapter": 11, "chapter_minor": "", "count": 1, "description": "One & two", "manga": "Some & Manga", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "type": "manhwa"}],
+  ["url", "https://img.example.org/a/x.webp", {"artist": ["Three"], "author": ["One", "Two"], "chapter": 11, "chapter_minor": "", "count": 1, "description": "One & two", "extension": "webp", "filename": "x", "manga": "Some & Manga", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "page": 1, "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "type": "manhwa", "webpUrl": "https://img.example.org/a/x.webp"}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/11"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/api/trpc/reader.chapterPages?input=%7B%22json%22%3A%7B%22seriesSlug%22%3A%22some-manga%22%2C%22chapterNumber%22%3A11.0%7D%7D"}
+ ],
+ "root": "https://hiperdex.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "hiperdex",
+ "class": "HiperdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'webpUrl'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/11"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/api/trpc/reader.chapterPages?input=%7B%22json%22%3A%7B%22seriesSlug%22%3A%22some-manga%22%2C%22chapterNumber%22%3A11.0%7D%7D"}
+ ],
+ "root": "https://hiperdex.com",
+ "status": 0,
  "subcategory": "chapter"
 },
 {
@@ -114,15 +244,15 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["queue", "https://hiperdex.com/manga/some-manga/oneshot/", {"_extractor": "HiperdexChapterExtractor", "artist": "Three", "author": "One , Two", "chapter": 0, "chapter_minor": "", "description": "One &amp; two", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.com/manga/some-manga/"}],
-  ["queue", "https://hiperdex.com/manga/some-manga/chapter-2", {"_extractor": "HiperdexChapterExtractor", "artist": "Three", "author": "One , Two", "chapter": 2, "chapter_minor": "", "description": "One &amp; two", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.com/manga/some-manga/"}],
-  ["queue", "https://hiperdex.com/manga/some-manga/chapter-3-end/", {"_extractor": "HiperdexChapterExtractor", "artist": "Three", "author": "One , Two", "chapter": 3, "chapter_minor": "", "description": "One &amp; two", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.com/manga/some-manga/"}],
-  ["queue", "https://hiperdex.com/manga/some-manga/chapter-12-5/", {"_extractor": "HiperdexChapterExtractor", "artist": "Three", "author": "One , Two", "chapter": 12, "chapter_minor": ".5", "description": "One &amp; two", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.com/manga/some-manga/"}]
+  ["queue", "https://hiperdex.com/manga/some-manga/3-end", {"_extractor": "HiperdexChapterExtractor", "artist": ["Three"], "author": ["One", "Two"], "chapter": 3, "chapter_minor": "", "date": {"$date": null}, "date_updated": {"$date": null}, "description": "One & two", "id": "c3", "manga": "Other", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "number": "3-end", "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "type": "manhwa"}],
+  ["queue", "https://hiperdex.com/manga/some-manga/12.5", {"_extractor": "HiperdexChapterExtractor", "artist": ["Three"], "author": ["One", "Two"], "chapter": "x", "chapter_minor": "", "date": {"$date": null}, "date_updated": {"$date": null}, "description": "One & two", "id": "c2", "manga": "Some & Manga", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "number": 12.5, "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "title": null, "type": "manhwa"}],
+  ["queue", "https://hiperdex.com/manga/some-manga/1", {"_extractor": "HiperdexChapterExtractor", "artist": ["Three"], "author": ["One", "Two"], "chapter": 1, "chapter_minor": "", "date": {"$date": "2024-03-03T04:05:06"}, "date_updated": {"$date": "2024-04-03T04:05:06"}, "description": "One & two", "id": "c1", "manga": "Some & Manga", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "number": 1, "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "title": "First", "type": "manhwa"}]
  ],
- "order": [2, 2, 2, 2],
+ "order": [3, 3, 3],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "0", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/manga/some-manga/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://hiperdex.com/manga/some-manga/ajax/chapters/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/api/trpc/series.chapters?input=%7B%22json%22%3A%7B%22seriesId%22%3A%22cm1%22%7D%7D"}
  ],
  "root": "https://hiperdex.com",
  "status": 0,
@@ -138,16 +268,16 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["queue", "https://hiperdex.top/manga/some-manga/chapter-12-5/", {"_extractor": "HiperdexChapterExtractor", "artist": "Three", "author": "One , Two", "chapter": 12, "chapter_minor": ".5", "description": "One &amp; two", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.top/y/"}],
-  ["queue", "https://hiperdex.top/manga/some-manga/chapter-3-end/", {"_extractor": "HiperdexChapterExtractor", "artist": "Three", "author": "One , Two", "chapter": 3, "chapter_minor": "", "description": "One &amp; two", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.top/y/"}],
-  ["queue", "https://hiperdex.top/manga/some-manga/chapter-2", {"_extractor": "HiperdexChapterExtractor", "artist": "Three", "author": "One , Two", "chapter": 2, "chapter_minor": "", "description": "One &amp; two", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.top/y/"}],
-  ["queue", "https://hiperdex.top/manga/some-manga/oneshot/", {"_extractor": "HiperdexChapterExtractor", "artist": "Three", "author": "One , Two", "chapter": 0, "chapter_minor": "", "description": "One &amp; two", "genre": ["Action", "Drama", "Boys & Girls"], "lang": "en", "language": "English", "manga": "Some & Manga", "release": 2019, "score": 4.5, "status": "OnGoing", "type": "Manhwa", "url": "https://hiperdex.top/y/"}]
+  ["queue", "https://hiperdex.top/manga/some-manga-2/1", {"_extractor": "HiperdexChapterExtractor", "artist": ["Three"], "author": ["One", "Two"], "chapter": 1, "chapter_minor": "", "date": {"$date": "2024-03-03T04:05:06"}, "date_updated": {"$date": "2024-04-03T04:05:06"}, "description": "One & two", "id": "c1", "manga": "Other", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "number": 1, "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "title": "First", "type": "manhwa"}],
+  ["queue", "https://hiperdex.top/manga/some-manga-2/12.5", {"_extractor": "HiperdexChapterExtractor", "artist": ["Three"], "author": ["One", "Two"], "chapter": "x", "chapter_minor": "", "date": {"$date": null}, "date_updated": {"$date": null}, "description": "One & two", "id": "c2", "manga": "Other", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "number": 12.5, "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "title": null, "type": "manhwa"}],
+  ["queue", "https://hiperdex.top/manga/some-manga-2/3-end", {"_extractor": "HiperdexChapterExtractor", "artist": ["Three"], "author": ["One", "Two"], "chapter": 3, "chapter_minor": "", "date": {"$date": null}, "date_updated": {"$date": null}, "description": "One & two", "id": "c3", "manga": "Other", "manga_cover": "https://img.example.org/cover.webp", "manga_date": {"$date": "2024-02-03T04:05:06"}, "manga_date_updated": {"$date": "2025-02-03T04:05:06"}, "manga_id": "cm1", "manga_slug": "some-manga", "number": "3-end", "rating": 4.5, "status": "ongoing", "tags": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "type": "manhwa"}]
  ],
- "order": [3, 3, 3, 3],
+ "order": [4, 4, 4],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.top/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.top/manga/Some-Manga/"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "0", "origin": "https://hiperdex.top", "referer": "https://hiperdex.top/manga/s%C3%B6m%C3%A9%20manga/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://hiperdex.top/manga/s%C3%B6m%C3%A9%20manga/ajax/chapters/"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.top/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.top/manga/some-manga/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.top/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.top/manga/Some-Manga"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.top", "referer": "https://hiperdex.top/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22Some-Manga%22%7D%7D"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/api/trpc/series.chapters?input=%7B%22json%22%3A%7B%22seriesId%22%3A%22cm1%22%7D%7D"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"}
  ],
  "root": "https://hiperdex.top",
  "status": 0,
@@ -165,9 +295,9 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/manga/some-manga/"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "0", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/manga/some-manga/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://hiperdex.com/manga/some-manga/ajax/chapters/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/api/trpc/series.chapters?input=%7B%22json%22%3A%7B%22seriesId%22%3A%22cm1%22%7D%7D"}
  ],
  "root": "https://hiperdex.com",
  "status": 0,
@@ -179,19 +309,56 @@
  "category": "hiperdex",
  "class": "HiperdexMangaExtractor",
  "directory": ["{category}"],
+ "error": ["KeyError", "'number'"],
  "filename": "{filename}.{extension}",
  "kwdict": {},
  "log": [],
- "messages": [
-  ["queue", "https://hiperdex.com/manga/some-manga/oneshot/", {"_extractor": "HiperdexChapterExtractor", "artist": "", "author": "", "chapter": 0, "chapter_minor": "", "description": "", "genre": [], "lang": "en", "language": "English", "manga": "", "release": 0, "score": 0.0, "status": "", "type": "", "url": "https://hiperdex.com/manga/some-manga/"}],
-  ["queue", "https://hiperdex.com/manga/some-manga/chapter-2", {"_extractor": "HiperdexChapterExtractor", "artist": "", "author": "", "chapter": 2, "chapter_minor": "", "description": "", "genre": [], "lang": "en", "language": "English", "manga": "", "release": 0, "score": 0.0, "status": "", "type": "", "url": "https://hiperdex.com/manga/some-manga/"}],
-  ["queue", "https://hiperdex.com/manga/some-manga/chapter-3-end/", {"_extractor": "HiperdexChapterExtractor", "artist": "", "author": "", "chapter": 3, "chapter_minor": "", "description": "", "genre": [], "lang": "en", "language": "English", "manga": "", "release": 0, "score": 0.0, "status": "", "type": "", "url": "https://hiperdex.com/manga/some-manga/"}],
-  ["queue", "https://hiperdex.com/manga/some-manga/chapter-12-5/", {"_extractor": "HiperdexChapterExtractor", "artist": "", "author": "", "chapter": 12, "chapter_minor": ".5", "description": "", "genre": [], "lang": "en", "language": "English", "manga": "", "release": 0, "score": 0.0, "status": "", "type": "", "url": "https://hiperdex.com/manga/some-manga/"}]
- ],
- "order": [2, 2, 2, 2],
+ "messages": [],
+ "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga/"},
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "0", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/manga/some-manga/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://hiperdex.com/manga/some-manga/ajax/chapters/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hiperdex.com/api/trpc/series.chapters?input=%7B%22json%22%3A%7B%22seriesId%22%3Anull%7D%7D"}
+ ],
+ "root": "https://hiperdex.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "hiperdex",
+ "class": "HiperdexMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'pop'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"}
+ ],
+ "root": "https://hiperdex.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "hiperdex",
+ "class": "HiperdexMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'data'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hiperdex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hiperdex.com/manga/some-manga"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hiperdex.com", "referer": "https://hiperdex.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-cfg-auth": "yceqt7qgu004"}, "method": "GET", "url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=%7B%22json%22%3A%7B%22slug%22%3A%22some-manga%22%7D%7D"}
  ],
  "root": "https://hiperdex.com",
  "status": 0,

@@ -1,4 +1,4 @@
-// Copyright 2021-2025 Mike Fährmann
+// Copyright 2021-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -88,6 +88,15 @@ mut:
 	metadata() !Value
 }
 
+fn (mut x Vk) initialize() ! {
+	mut domain := x.config('domain', v('auto')).str()
+	if domain == 'auto' {
+		domain = 'vk.' + x.group(0)
+	}
+	x.root = 'https://' + domain
+	x.cookies_domain = '.' + domain
+}
+
 fn (mut x Vk) init() ! {
 	x.offset = text.parse_int(x.config('offset'))
 }
@@ -155,18 +164,33 @@ fn photo_items(mut s PhotoSite) ! {
 	})!
 }
 
-fn (mut x Vk) pagination(photos_id string, emit Emit) ! {
+@[params]
+struct PaginationArgs {
+	asc bool // the default order is not 'desc', but 'asc'
+}
+
+fn (mut x Vk) pagination(photos_id string, emit Emit, a PaginationArgs) ! {
 	url := x.root + '/al_photos.php'
+
 	headers := {
 		'X-Requested-With': 'XMLHttpRequest'
 		'Origin':           x.root
-		'Referer':          x.root + '/' + photos_id
+		'Referer':          '${x.root}/${photos_id}'
 	}
+
+	order := x.config('order')
+	reverse := order.truthy() && match value.slice(order.str(), 0, 1) {
+		'a' { !a.asc }
+		'd' { a.asc }
+		'r' { true }
+		else { false }
+	}
+
 	data := value.dict({
 		'act':       v('show')
 		'al':        v('1')
 		'direction': v('1')
-		'list':      v(photos_id)
+		'list':      v(if reverse { photos_id + '/rev' } else { photos_id })
 		'offset':    v(x.offset)
 	})
 
@@ -226,7 +250,7 @@ mut:
 }
 
 fn (mut x VkPhotos) setup() ! {
-	x.user_id, x.user_name = x.group(0), x.group(1)
+	x.user_id, x.user_name = x.group(1), x.group(2)
 }
 
 fn (mut x VkPhotos) items() ! {
@@ -280,12 +304,12 @@ fn (mut x VkAlbum) items() ! {
 }
 
 fn (mut x VkAlbum) photos(emit Emit) ! {
-	user_id, album_id := x.group(0), x.group(1)
-	x.pagination('album${user_id}_${album_id}', emit)!
+	user_id, album_id := x.group(1), x.group(2)
+	x.pagination('album${user_id}_${album_id}', emit, asc: true)!
 }
 
 fn (mut x VkAlbum) metadata() !Value {
-	user_id, album_id := x.group(0), x.group(1)
+	user_id, album_id := x.group(1), x.group(2)
 
 	page := x.request('${x.root}/album${user_id}_${album_id}')!.text()
 	desc := text.extr(page, 'name="og:description" value="', '"')
@@ -330,6 +354,7 @@ mut:
 }
 
 fn (mut x VkTagged) setup() ! {
+	// upstream's match[1], which has been the end of the domain since vk.ru is supported
 	x.user_id = x.group(0)
 }
 
@@ -359,12 +384,12 @@ fn (mut x VkWallPost) items() ! {
 }
 
 fn (mut x VkWallPost) photos(emit Emit) ! {
-	user_id, wall_id := x.group(0), x.group(1)
+	user_id, wall_id := x.group(1), x.group(2)
 	x.pagination('wall${user_id}_${wall_id}', emit)!
 }
 
 fn (mut x VkWallPost) metadata() !Value {
-	user_id, wall_id := x.group(0), x.group(1)
+	user_id, wall_id := x.group(1), x.group(2)
 
 	page := x.request('${x.root}/wall${user_id}_${wall_id}')!.text()
 	mut desc := text.extr(page, 'data-testid="post_description">', '</div>')

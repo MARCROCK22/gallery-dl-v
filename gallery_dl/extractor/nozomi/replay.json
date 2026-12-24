@@ -92,6 +92,36 @@
    "responses": [
     {"url": "https://j.gold-usergeneratedcontent.net/nozomi/a.nozomi", "base64": "AAAAAQ=="},
     {"url": "https://j.gold-usergeneratedcontent.net/nozomi/b.nozomi", "base64": "AAAAAg=="}
+   ]},
+  {"url": "https://nozomi.la/index-4.html",
+   "responses": [
+    {"url": "https://n.nozomi.la/index.nozomi", "status": 416, "reason": "Requested Range Not Satisfiable", "text": ""}
+   ]},
+  {"url": "https://nozomi.la/index-1.html",
+   "responses": [
+    {"url": "https://n.nozomi.la/index.nozomi", "status": 206, "reason": "Partial Content", "base64": "AAAAAQ=="}
+   ]},
+  {"url": "https://nozomi.la/index-1.html", "skip": {"posts": 3},
+   "responses": [
+    {"url": "https://n.nozomi.la/index.nozomi", "status": 206, "reason": "Partial Content", "base64": "AAAAAQAAABY=", "headers": {"Content-Range": "bytes 0-255/520"}},
+    {"url": "https://n.nozomi.la/index.nozomi", "status": 206, "reason": "Partial Content", "base64": "AAARXAAAAU0=", "headers": {"Content-Range": "bytes 256-511/520"}},
+    {"url": "https://n.nozomi.la/index.nozomi", "status": 416, "reason": "Requested Range Not Satisfiable", "text": ""}
+   ]},
+  {"url": "https://nozomi.la/tag/tag-2.html", "skip": {"posts": 129},
+   "responses": [
+    {"url": "https://n.nozomi.la/nozomi/tag.nozomi", "status": 206, "reason": "Partial Content", "base64": "AAAAAQAAABY=", "headers": {"Content-Range": "bytes 768-775/776"}}
+   ]},
+  {"url": "https://nozomi.la/", "skip": {"posts": 64},
+   "responses": [
+    {"url": "https://n.nozomi.la/index.nozomi", "status": 206, "reason": "Partial Content", "base64": "AAAAAQ==", "headers": {"Content-Range": "bytes 256-259/260"}}
+   ]},
+  {"url": "https://nozomi.la/", "skip": {"posts": 5},
+   "responses": [
+    {"url": "https://n.nozomi.la/index.nozomi", "status": 206, "reason": "Partial Content", "base64": "AAAAAQ==", "headers": {"Content-Range": "bytes 0-3/4"}}
+   ]},
+  {"url": "https://nozomi.la/search.html?q=one", "skip": {"posts": 1},
+   "responses": [
+    {"url": "https://j.gold-usergeneratedcontent.net/nozomi/one.nozomi", "base64": "AAAAAQAAABYAAAFN"}
    ]}
  ]
 }

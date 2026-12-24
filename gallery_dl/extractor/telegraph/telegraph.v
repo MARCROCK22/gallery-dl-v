@@ -29,6 +29,8 @@ pub const classes = [
 
 struct TelegraphGallery {
 	extractor.GalleryExtractor
+mut:
+	html string
 }
 
 fn (mut x TelegraphGallery) items() ! {
@@ -44,14 +46,26 @@ fn (mut x TelegraphGallery) metadata(page string) !Value {
 		'author':      v(text.unescape(extr.get('property="article:author" content="', '"')))
 		'post_url':    v(text.unescape(extr.get('rel="canonical" href="', '"')))
 	})
+
+	// without an article, this is what comes after the first '>', but for the last character
+	pos := if i := page.index('<article') { i + 8 } else { value.slice(page, 0, 7).len }
+	start := (text.index(page, '>', pos) or { -1 }) + 1
+	x.html = if end := text.index(page, '</article>', pos) {
+		if start < end { page[start..end] } else { '' }
+	} else {
+		value.slice(page[start..], 0, -1)
+	}
+	data.set('html', x.html)
+	data.set('links', text.extract_urls(x.html))
 	data.set('slug', value.slice(data.get('post_url').str(), 19))
+
 	return data
 }
 
 fn (mut x TelegraphGallery) images(page string, emit Emit) ! {
-	mut figures := text.extract_iter(page, '<figure>', '</figure>')
+	mut figures := text.extract_iter(x.html, '<figure>', '</figure>')
 	if figures.len == 0 {
-		figures = text.extract_iter(page, '<img', '>')
+		figures = text.extract_iter(x.html, '<img', '>')
 	}
 	num_zeroes := figures.len.str().len
 	mut num := 0

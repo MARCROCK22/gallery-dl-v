@@ -247,7 +247,8 @@ fn run_case(case Value, shared Value) (Value, string) {
 	cache.clear_memory()
 	cache.clear('ALL')
 	for key, val in case.get('cache').items() {
-		cache.update('gallery_dl.extractor.' + key, cached(val))
+		// in memory only, like record.py
+		cache.update('gallery_dl.extractor.' + key, cached(val), mem: true)
 	}
 
 	mut server := &Server{

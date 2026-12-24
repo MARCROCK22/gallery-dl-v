@@ -291,8 +291,12 @@
  "filename": "{type}.{extension}",
  "kwdict": {"comic": "some-comic", "genre": "comedy", "lang": "en", "page": 3, "title_no": 919},
  "log": [],
- "messages": [],
- "order": [],
+ "messages": [
+  ["queue", "https://www.webtoons.com/en/comedy/some-comic/ep-14/viewer?title_no=919&episode_no=14", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2025-06-14T00:00:00"}, "episode_no": 14}],
+  ["queue", "https://www.webtoons.com/en/comedy/some-comic/ep-13/viewer?title_no=919&episode_no=13", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2025-06-13T00:00:00"}, "episode_no": 13}],
+  ["queue", "https://www.webtoons.com/en/comedy/some-comic/ep-12/viewer?title_no=919&episode_no=12", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2025-06-12T00:00:00"}, "episode_no": 12}]
+ ],
+ "order": [1, 1, 2],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/en/comedy/some-comic/list?title_no=919&page=1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.webtoons.com/en/comedy/some-comic/list?title_no=919&page=2"}
@@ -312,9 +316,10 @@
  "log": [],
  "messages": [
   ["directory", {"extension": "png", "filename": "banner_PC", "type": "banner", "url": "https://swebtoon-phinf.pstatic.net/2019/banner_PC.png?a=b"}],
-  ["url", "https://swebtoon-phinf.pstatic.net/2019/banner_PC.png?a=b", "="]
+  ["url", "https://swebtoon-phinf.pstatic.net/2019/banner_PC.png?a=b", "="],
+  ["queue", "https://www.webtoons.com/en/comedy/some-comic/ep-3/viewer?title_no=919&episode_no=3", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2025-06-03T00:00:00"}, "episode_no": 3}]
  ],
- "order": [2, 2],
+ "order": [2, 2, 2],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/en/comedy/some-comic/list?title_no=919&page=3"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.webtoons.com/en/canvas/new-name/list?title_no=919&page=3"},
@@ -376,6 +381,194 @@
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/en/comedy/some-comic/list?title_no=0&page=1"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.webtoons.com/ageGate"}
+ ],
+ "root": "https://www.webtoons.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{title_no}_{type}",
+ "basecategory": "",
+ "category": "webtoons",
+ "class": "WebtoonsComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{type}.{extension}",
+ "kwdict": {"comic": "c", "genre": "comedy", "lang": "en", "page": 2, "title_no": 5},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.webtoons.com/en/comedy/c/ep/viewer?title_no=5&episode_no=1", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2024-02-29T00:00:00"}, "episode_no": 1}],
+  ["queue", "https://www.webtoons.com/en/comedy/c/ep/viewer?title_no=5&episode_no=2", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 2}],
+  ["queue", "https://www.webtoons.com/en/comedy/c/ep/viewer?title_no=5&episode_no=3", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 3}],
+  ["queue", "https://www.webtoons.com/en/comedy/c/ep/viewer?title_no=5&episode_no=4", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 4}],
+  ["queue", "", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 0}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/en/comedy/c/list?title_no=5&page=1"}
+ ],
+ "root": "https://www.webtoons.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{title_no}_{type}",
+ "basecategory": "",
+ "category": "webtoons",
+ "class": "WebtoonsComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{type}.{extension}",
+ "kwdict": {"comic": "c", "genre": "comedy", "lang": "de", "page": 2, "title_no": 5},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.webtoons.com/de/comedy/c/ep/viewer?title_no=5&episode_no=1", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2024-12-03T00:00:00"}, "episode_no": 1}],
+  ["queue", "https://www.webtoons.com/de/comedy/c/ep/viewer?title_no=5&episode_no=2", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2024-01-03T00:00:00"}, "episode_no": 2}],
+  ["queue", "https://www.webtoons.com/de/comedy/c/ep/viewer?title_no=5&episode_no=3", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 3}],
+  ["queue", "", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 0}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/de/comedy/c/list?title_no=5&page=1"}
+ ],
+ "root": "https://www.webtoons.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{title_no}_{type}",
+ "basecategory": "",
+ "category": "webtoons",
+ "class": "WebtoonsComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{type}.{extension}",
+ "kwdict": {"comic": "c", "genre": "comedy", "lang": "id", "page": 2, "title_no": 5},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.webtoons.com/id/comedy/c/ep/viewer?title_no=5&episode_no=1", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2024-01-05T00:00:00"}, "episode_no": 1}],
+  ["queue", "https://www.webtoons.com/id/comedy/c/ep/viewer?title_no=5&episode_no=2", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 2}],
+  ["queue", "", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 0}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/id/comedy/c/list?title_no=5&page=1"}
+ ],
+ "root": "https://www.webtoons.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{title_no}_{type}",
+ "basecategory": "",
+ "category": "webtoons",
+ "class": "WebtoonsComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{type}.{extension}",
+ "kwdict": {"comic": "c", "genre": "comedy", "lang": "zh-hant", "page": 2, "title_no": 5},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.webtoons.com/zh-hant/comedy/c/ep/viewer?title_no=5&episode_no=1", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2024-01-02T00:00:00"}, "episode_no": 1}],
+  ["queue", "https://www.webtoons.com/zh-hant/comedy/c/ep/viewer?title_no=5&episode_no=2", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 2}],
+  ["queue", "https://www.webtoons.com/zh-hant/comedy/c/ep/viewer?title_no=5&episode_no=3", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 3}],
+  ["queue", "https://www.webtoons.com/zh-hant/comedy/c/ep/viewer?title_no=5&episode_no=4", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 4}],
+  ["queue", "https://www.webtoons.com/zh-hant/comedy/c/ep/viewer?title_no=5&episode_no=5", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2024-01-02T00:00:00"}, "episode_no": 5}],
+  ["queue", "", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 0}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/zh-hant/comedy/c/list?title_no=5&page=1"}
+ ],
+ "root": "https://www.webtoons.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{title_no}_{type}",
+ "basecategory": "",
+ "category": "webtoons",
+ "class": "WebtoonsComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{type}.{extension}",
+ "kwdict": {"comic": "c", "genre": "comedy", "lang": "fr", "page": 2, "title_no": 5},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.webtoons.com/fr/comedy/c/ep/viewer?title_no=5&episode_no=1", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2024-02-03T00:00:00"}, "episode_no": 1}],
+  ["queue", "https://www.webtoons.com/fr/comedy/c/ep/viewer?title_no=5&episode_no=2", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2024-08-31T00:00:00"}, "episode_no": 2}],
+  ["queue", "https://www.webtoons.com/fr/comedy/c/ep/viewer?title_no=5&episode_no=3", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2023-12-01T00:00:00"}, "episode_no": 3}],
+  ["queue", "https://www.webtoons.com/fr/comedy/c/ep/viewer?title_no=5&episode_no=4", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 4}],
+  ["queue", "https://www.webtoons.com/fr/comedy/c/ep/viewer?title_no=5&episode_no=5", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 5}],
+  ["queue", "https://www.webtoons.com/fr/comedy/c/ep/viewer?title_no=5&episode_no=6", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 6}],
+  ["queue", "", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 0}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/fr/comedy/c/list?title_no=5&page=1"}
+ ],
+ "root": "https://www.webtoons.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{title_no}_{type}",
+ "basecategory": "",
+ "category": "webtoons",
+ "class": "WebtoonsComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{type}.{extension}",
+ "kwdict": {"comic": "c", "genre": "comedy", "lang": "es", "page": 2, "title_no": 5},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.webtoons.com/es/comedy/c/ep/viewer?title_no=5&episode_no=1", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2024-01-03T00:00:00"}, "episode_no": 1}],
+  ["queue", "https://www.webtoons.com/es/comedy/c/ep/viewer?title_no=5&episode_no=2", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2024-09-03T00:00:00"}, "episode_no": 2}],
+  ["queue", "https://www.webtoons.com/es/comedy/c/ep/viewer?title_no=5&episode_no=3", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 3}],
+  ["queue", "https://www.webtoons.com/es/comedy/c/ep/viewer?title_no=5&episode_no=4", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 4}],
+  ["queue", "", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 0}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/es/comedy/c/list?title_no=5&page=1"}
+ ],
+ "root": "https://www.webtoons.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{title_no}_{type}",
+ "basecategory": "",
+ "category": "webtoons",
+ "class": "WebtoonsComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{type}.{extension}",
+ "kwdict": {"comic": "c", "genre": "comedy", "lang": "th", "page": 2, "title_no": 5},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.webtoons.com/th/comedy/c/ep/viewer?title_no=5&episode_no=1", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2567-01-03T00:00:00"}, "episode_no": 1}],
+  ["queue", "https://www.webtoons.com/th/comedy/c/ep/viewer?title_no=5&episode_no=2", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": "2024-12-09T00:00:00"}, "episode_no": 2}],
+  ["queue", "https://www.webtoons.com/th/comedy/c/ep/viewer?title_no=5&episode_no=3", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 3}],
+  ["queue", "", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 0}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/th/comedy/c/list?title_no=5&page=1"}
+ ],
+ "root": "https://www.webtoons.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{title_no}_{type}",
+ "basecategory": "",
+ "category": "webtoons",
+ "class": "WebtoonsComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{type}.{extension}",
+ "kwdict": {"comic": "c", "genre": "comedy", "lang": "xx", "page": 2, "title_no": 5},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.webtoons.com/xx/comedy/c/ep/viewer?title_no=5&episode_no=1", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 1}],
+  ["queue", "", {"_extractor": "WebtoonsEpisodeExtractor", "date": {"$date": null}, "episode_no": 0}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ageGatePass=true; atGDPR=AD_CONSENT; needCCPA=false; needCOPPA=false; needGDPR=false; pagGDPR=true", "referer": "https://www.webtoons.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.webtoons.com/xx/comedy/c/list?title_no=5&page=1"}
  ],
  "root": "https://www.webtoons.com",
  "status": 0,

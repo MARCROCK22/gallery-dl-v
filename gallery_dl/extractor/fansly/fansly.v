@@ -406,10 +406,7 @@ mut:
 }
 
 fn new_api(mut x Fansly) &FanslyAPI {
-	headers := dict({
-		'fansly-client-ts': value.none_
-		'Origin':           v(x.root)
-	})
+	headers := new_dict()
 
 	token := x.config('token')
 	if token.truthy() {
@@ -449,18 +446,12 @@ fn (mut a FanslyAPI) account_by_id(account_id string) !Value {
 
 fn (mut a FanslyAPI) accounts_by_id(account_ids []string) !Value {
 	endpoint := '/v1/account'
-	params := dict({
-		'ids': v(account_ids.join(','))
-	})
-	return a.call(endpoint, params)!
+	return a.batch_ids(endpoint, account_ids)!
 }
 
 fn (mut a FanslyAPI) account_media(media_ids Value) !Value {
 	endpoint := '/v1/account/media'
-	params := dict({
-		'ids': v(media_ids.join(','))
-	})
-	return a.call(endpoint, params)!
+	return a.batch_ids(endpoint, media_ids.strings())!
 }
 
 fn (mut a FanslyAPI) lists_account() !Value {
@@ -608,11 +599,9 @@ fn (mut a FanslyAPI) update_items(items Value) ![]Value {
 fn (mut a FanslyAPI) call(endpoint string, params Value) !Value {
 	url := '${api_root}/api${endpoint}'
 	params.set('ngsw-bypass', 'true')
-	headers := a.headers.copy()
-	headers.set('fansly-client-ts', i64(dt.time() * 1000).str())
+	a.headers.set('fansly-client-ts', i64(dt.time() * 1000).str())
 
-	data := a.extractor.request_json(url, params: params, headers: headers)!
-	return data.at('response')!
+	return a.extractor.request_json(url, params: params, headers: a.headers)!.at('response')!
 }
 
 fn (mut a FanslyAPI) pagination(endpoint string, params Value, emit Emit) ! {
@@ -664,4 +653,21 @@ fn (mut a FanslyAPI) pagination_media(endpoint string, params Value, emit Emit) 
 		}
 		params.set('before', data.idx(-1)!.at('id')!)
 	}
+}
+
+// batch_ids requests the objects with these IDs, 64 at a time.
+fn (mut a FanslyAPI) batch_ids(endpoint string, ids []string) !Value {
+	batch := 64
+	mut results := new_list()
+	for i := 0; i < ids.len; i += batch {
+		items := a.call(endpoint, dict({
+			'ids': v(ids#[i..i + batch].join(','))
+		}))!
+		if results.truthy() {
+			results.extend(items)
+		} else {
+			results = items
+		}
+	}
+	return results
 }

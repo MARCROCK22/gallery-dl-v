@@ -2,28 +2,58 @@
  "cases": [
   {"url": "http://blog.livedoor.jp/some_one/",
    "responses": [
-    {"url": "http://blog.livedoor.jp/some_one", "text": "<!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"http://blog.livedoor.jp/some_one/archives/102.html\"\ndc:title=\"A &quot;title&quot;\"\ndc:subject=\"One,Two,Three\"\ndc:description=\"A description\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><a><img src=\"http://livedoor.blogimg.jp/some_one/imgs/a/b/ab12cd-s.jpg\" alt=\"猫 1\"></a><img alt=\"nothing\"><img src=\"\"><img src=\"/img/icon.gif\" alt=\"\"><img src=\"http://example.org/a/noext\" width=\"1\"><img src=\"https://livedoor.blogimg.jp/some_one/imgs/c/d/http:-s.x.png\"><dl class=\"article-tags\"><dt>Tags</dt><dd><a>one &amp; 1</a></dd><dd><a>二</a></dd></dl><div class=\"article-footer\">x</div><!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"http://blog.livedoor.jp/some_one/archives/101.html\"\ndc:title=\"No images\"\ndc:subject=\"One\"\ndc:description=\"A description\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\">text<div class=\"article-footer\">x</div><!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"http://blog.livedoor.jp/some_one/archives/100.html\"\ndc:title=\"題\"\ndc:subject=\"\"\ndc:description=\"A description\"\ndc:date=\"?\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><img src=\"b.jpg\"><div class=\"article-footer\">x</div><a rel=\"next\" href=\"http://blog.livedoor.jp/some_one/?p=2\">"},
+    {"url": "http://blog.livedoor.jp/some_one/", "text": "<!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"http://blog.livedoor.jp/some_one/archives/102.html\"\ndc:title=\"A &quot;title&quot;\"\ndc:subject=\"One,Two,Three\"\ndc:description=\"A description\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><a><img src=\"http://livedoor.blogimg.jp/some_one/imgs/a/b/ab12cd-s.jpg\" alt=\"猫 1\"></a><img alt=\"nothing\"><img src=\"\"><img src=\"/img/icon.gif\" alt=\"\"><img src=\"http://example.org/a/noext\" width=\"1\"><img src=\"https://livedoor.blogimg.jp/some_one/imgs/c/d/http:-s.x.png\"><dl class=\"article-tags\"><dt>Tags</dt><dd><a>one &amp; 1</a></dd><dd><a>二</a></dd></dl><div class=\"article-footer\">x</div><!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"http://blog.livedoor.jp/some_one/archives/101.html\"\ndc:title=\"No images\"\ndc:subject=\"One\"\ndc:description=\"A description\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\">text<div class=\"article-footer\">x</div><!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"http://blog.livedoor.jp/some_one/archives/100.html\"\ndc:title=\"題\"\ndc:subject=\"\"\ndc:description=\"A description\"\ndc:date=\"?\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><img src=\"b.jpg\"><div class=\"article-footer\">x</div><a rel=\"next\" href=\"http://blog.livedoor.jp/some_one/?p=2\">"},
     {"url": "http://blog.livedoor.jp/some_one/?p=2", "text": "<!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"http://blog.livedoor.jp/some_one/archives/x.html\"\ndc:title=\"t\"\ndc:subject=\",b\"\ndc:description=\"A description\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><img src=\"/c.d/e\"><div class=\"article-footer\">x</div>"}
    ]},
   {"url": "blog.livedoor.jp/some_one?p=3",
    "responses": [
-    {"url": "http://blog.livedoor.jp/some_one", "text": "<html>"}
+    {"url": "http://blog.livedoor.jp/some_one/", "text": "<html>"}
    ]},
   {"url": "http://blog.livedoor.jp/some_one/archives/102.html",
    "responses": [
     {"url": "http://blog.livedoor.jp/some_one/archives/102.html", "text": "<!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"http://blog.livedoor.jp/some_one/archives/102.html\"\ndc:title=\"Post\"\ndc:subject=\"One,Two\"\ndc:description=\"A description\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><dl class=\"article-tags\"><dt>Tags</dt><dd><a>one &amp; 1</a></dd><dd><a>二</a></dd></dl><a><img src=\"http://livedoor.blogimg.jp/some_one/imgs/a/b/ab12cd-s.jpg\" alt=\"猫 1\"></a><img alt=\"nothing\"><img src=\"\"><img src=\"/img/icon.gif\" alt=\"\"><img src=\"http://example.org/a/noext\" width=\"1\"><img src=\"https://livedoor.blogimg.jp/some_one/imgs/c/d/http:-s.x.png\"><div class=\"article-footer\">x</div><!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"http://blog.livedoor.jp/some_one/archives/1.html\"\ndc:title=\"x\"\ndc:subject=\"y\"\ndc:description=\"A description\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><a><img src=\"http://livedoor.blogimg.jp/some_one/imgs/a/b/ab12cd-s.jpg\" alt=\"猫 1\"></a><img alt=\"nothing\"><img src=\"\"><img src=\"/img/icon.gif\" alt=\"\"><img src=\"http://example.org/a/noext\" width=\"1\"><img src=\"https://livedoor.blogimg.jp/some_one/imgs/c/d/http:-s.x.png\"><div class=\"article-footer\">x</div>"}
    ]},
-  {"url": "http://blog.livedoor.jp/some_one/archives/103",
+  {"url": "http://blog.livedoor.jp/some_one/archives/103.html",
    "responses": [
     {"url": "http://blog.livedoor.jp/some_one/archives/103.html", "text": "<div class=\"article-body-inner\"><img src=\"a.jpg\"><div class=\"article-footer\">x</div>"}
    ]},
-  {"url": "http://blog.livedoor.jp/some_one/archives/104",
+  {"url": "http://blog.livedoor.jp/some_one/archives/104.html",
    "responses": [
     {"url": "http://blog.livedoor.jp/some_one/archives/104.html", "text": ""}
    ]},
-  {"url": "http://blog.livedoor.jp/some_one/archives/105",
+  {"url": "http://blog.livedoor.jp/some_one/archives/105.html",
    "responses": [
     {"url": "http://blog.livedoor.jp/some_one/archives/105.html", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://other.livedoor.blog/",
+   "responses": [
+    {"url": "https://other.livedoor.blog/", "text": "<a href=\"https://other.livedoor.blog/archives/20.html\">x</a><a href=\"https://other.livedoor.blog/archives/20.html#comments\">x</a><a href=\"/archives/19.html\">x</a><a href=\"https://other.livedoor.blog/archives/18.html\">x</a><a href=\"https://other.livedoor.blog/archives/20.html\">x</a><a rel=\"next\" href=\"https://other.livedoor.blog/?p=2\">next</a><div id=\"sidebar\"><a href=\"https://other.livedoor.blog/archives/1.html\">x</a></div>"},
+    {"url": "https://other.livedoor.blog/archives/20.html", "text": "<!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"https://other.livedoor.blog/archives/20.html\"\ndc:title=\"Twenty\"\ndc:subject=\"One\"\ndc:description=\"D\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><img src=\"a.jpg\"><div class=\"article-footer\">x</div>"},
+    {"url": "https://other.livedoor.blog/archives/18.html", "text": "<!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"https://other.livedoor.blog/archives/18.html\"\ndc:title=\"Eighteen\"\ndc:subject=\"One\"\ndc:description=\"D\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><img src=\"https://livedoor.blogimg.jp/other/imgs/1/2/ab-s.png\"><div class=\"article-footer\">x</div>"},
+    {"url": "https://other.livedoor.blog/?p=2", "text": "<a href=\"https://other.livedoor.blog/archives/20.html\">x</a>"},
+    {"url": "https://other.livedoor.blog/archives/20.html", "text": "<!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"https://other.livedoor.blog/archives/20.html\"\ndc:title=\"Again\"\ndc:subject=\"One\"\ndc:description=\"D\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><img src=\"a.jpg\"><div class=\"article-footer\">x</div>"}
+   ]},
+  {"url": "http://another.livedoor.jp",
+   "responses": [
+    {"url": "https://another.livedoor.jp/", "text": "<a href=\"http://blog.livedoor.jp/another/archives/5.html\">x</a><a rel=\"next\" href=\"https://another.livedoor.jp/?p=2\">next</a>"},
+    {"url": "http://blog.livedoor.jp/another/archives/5.html", "text": "<!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"https://other.livedoor.blog/archives/5.html\"\ndc:title=\"Five\"\ndc:subject=\"One\"\ndc:description=\"D\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><img src=\"a.jpg\"><div class=\"article-footer\">x</div>"},
+    {"url": "https://another.livedoor.jp/?p=2", "text": "<a href=\"http://blog.livedoor.jp/another/archives/5.html\">x</a><a href=\"http://blog.livedoor.jp/another/archives/4.html\">x</a>"},
+    {"url": "http://blog.livedoor.jp/another/archives/4.html", "text": "<!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"https://other.livedoor.blog/archives/4.html\"\ndc:title=\"Four\"\ndc:subject=\"One\"\ndc:description=\"D\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><img src=\"../img/4.gif\"><div class=\"article-footer\">x</div>"}
+   ]},
+  {"url": "http://blog.livedoor.jp/moved/#x",
+   "responses": [
+    {"url": "http://blog.livedoor.jp/moved/", "status": 301, "reason": "Moved Permanently", "headers": {"Location": "http://moved.example.org/"}, "text": ""},
+    {"url": "http://moved.example.org/", "text": "<a href=\"http://blog.livedoor.jp/moved/archives/7.html\">x</a><!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"https://other.livedoor.blog/archives/9.html\"\ndc:title=\"Post\"\ndc:subject=\"One\"\ndc:description=\"D\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><img src=\"a.jpg\"><div class=\"article-footer\">x</div>"},
+    {"url": "http://blog.livedoor.jp/moved/archives/7.html", "text": "<!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"https://other.livedoor.blog/archives/7.html\"\ndc:title=\"Seven\"\ndc:subject=\"One\"\ndc:description=\"D\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><img src=\"a.jpg\"><div class=\"article-footer\">x</div>"},
+    {"url": "https://other.livedoor.blog/archives/9.html", "text": "<!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"https://other.livedoor.blog/archives/9.html\"\ndc:title=\"Nine\"\ndc:subject=\"One\"\ndc:description=\"D\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><img src=\"a.jpg\"><div class=\"article-footer\">x</div>"}
+   ]},
+  {"url": "other.livedoor.blog/archives/20.html?x",
+   "responses": [
+    {"url": "https://other.livedoor.blog/archives/20.html", "text": "<!--\n<rdf:RDF xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n<rdf:Description\nrdf:about=\"https://other.livedoor.blog/archives/20.html\"\ndc:title=\"Twenty\"\ndc:subject=\"One\"\ndc:description=\"D\"\ndc:date=\"2012-04-05T06:07:08+09:00\" />\n</rdf:RDF>\n--><div class=\"article-body-inner\"><img src=\"/i.png\"><div class=\"article-footer\">x</div>"}
+   ]},
+  {"url": "https://other.livedoor.blog/?p=1",
+   "responses": [
+    {"url": "https://other.livedoor.blog/", "text": "see other.livedoor.blog/archives/20.html"}
    ]}
  ]
 }

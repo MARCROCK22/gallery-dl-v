@@ -261,4 +261,89 @@
  "root": "https://www.girlswithmuscle.com",
  "status": 0,
  "subcategory": "search"
+},
+{
+ "archive": "{type}_{model}_{id}",
+ "basecategory": "",
+ "category": "girlswithmuscle",
+ "class": "GirlswithmusclePostExtractor",
+ "directory": ["{category}", "{model}"],
+ "error": ["ChallengeError", "Anubis challenge (200 OK) for 'https://www.girlswithmuscle.com/10/'"],
+ "filename": "{model}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "girlswithmuscle", "Visit 'https://www.girlswithmuscle.com/10/' in a browser and pass its extracted cookies to bypass the Anubis challenge"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.girlswithmuscle.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.girlswithmuscle.com/10/"}
+ ],
+ "root": "https://www.girlswithmuscle.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{type}_{model}_{id}",
+ "basecategory": "",
+ "category": "girlswithmuscle",
+ "class": "GirlswithmuscleSearchExtractor",
+ "directory": ["{category}", "{model}"],
+ "error": ["ChallengeError", "Anubis challenge (200 OK) for 'https://www.girlswithmuscle.com/login/'"],
+ "filename": "{model}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "girlswithmuscle", "Logging in as some user"],
+  ["info", "girlswithmuscle", "Visit 'https://www.girlswithmuscle.com/login/' in a browser and pass its extracted cookies to bypass the Anubis challenge"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.girlswithmuscle.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.girlswithmuscle.com/login/"}
+ ],
+ "root": "https://www.girlswithmuscle.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{type}_{model}_{id}",
+ "basecategory": "",
+ "category": "girlswithmuscle",
+ "class": "GirlswithmusclePostExtractor",
+ "directory": ["{category}", "{model}"],
+ "filename": "{model}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comments": [], "date": {"$date": null}, "extension": "jpg", "filename": "11", "id": "11", "is_favorite": null, "model": "Making sure you&#39;re not a bot!", "model_list": ["Making sure you&#39;re not a bot!"], "score": 0, "source_filename": "", "tags": [], "type": "picture", "uploader": ""}],
+  ["url", "https://www.girlswithmuscle.com/images/full/11.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.girlswithmuscle.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.girlswithmuscle.com/11/"}
+ ],
+ "root": "https://www.girlswithmuscle.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{type}_{model}_{id}",
+ "basecategory": "",
+ "category": "girlswithmuscle",
+ "class": "GirlswithmusclePostExtractor",
+ "directory": ["{category}", "{model}"],
+ "filename": "{model}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comments": [], "date": {"$date": null}, "extension": "jpg", "filename": "12", "id": "12", "is_favorite": null, "model": "Making sure you&#39;re not a bot!", "model_list": ["Making sure you&#39;re not a bot!"], "score": 0, "source_filename": "", "tags": [], "type": "picture", "uploader": ""}],
+  ["url", "https://www.girlswithmuscle.com/images/full/12.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.girlswithmuscle.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.girlswithmuscle.com/12/"}
+ ],
+ "root": "https://www.girlswithmuscle.com",
+ "status": 0,
+ "subcategory": "post"
 }]

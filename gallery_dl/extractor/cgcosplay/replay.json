@@ -1,0 +1,31 @@
+{
+ "cases": [
+  {"url": "https://cgcosplay.org/12345/some-title",
+   "responses": [
+    {"url": "https://cgcosplay.org/12345/", "text": "<html><meta name=\"description\" content=\"Some &quot;text&quot;\"><title>Page – CG Cosplay</title><h2 class=\"x\"> Some &amp; Title </h2><ul><li itemprop=\"about\"><a href=\"https://cgcosplay.org/category/some%20cat/\">x</a><a href=\"https://cgcosplay.org/category/two/\">x</a></li><li><time>January 2, 2025</time></li><li itemprop=\"about\"><a href=\"https://cgcosplay.org/tag/a%26b/\">x</a><a href=\"https://cgcosplay.org/tag/c/\">x</a></li><li><time>3:04 PM</time></li></ul><figure class='gallery-item'>\n<img width=\"800\" height=\"1200\" src=\"https://cgcosplay.org/wp-content/uploads/2025/01/name-1.jpg\">\n</figure><figure class='gallery-item'>\n<img src=\"https://cgcosplay.org/wp-content/uploads/2025/01/name-2.png\">\n</figure><figure class='gallery-item'>\n<img width=\"800\" height=\"1200\" src=\"https://cgcosplay.org/wp-content/uploads/2025/01/name-1.jpg\">\n</figure><iframe width=\"1\" src=\"https://player.example.org/embed?id=1&amp;t=2\" allow=\"x\"></iframe><iframe width=\"1\" src=\"https://player.example.org/embed?id=1&amp;t=2\" allow=\"x\"></iframe><iframe src=\"https://player.example.org/embed/2\"></iframe><iframe></iframe><figure class='gallery-item'>\n<img width=\"800\" height=\"1200\" src=\"https://cgcosplay.org/wp-content/uploads/2025/01/name-3.jpg\">\n</figure>"},
+    {"url": "https://player.example.org/embed?id=1&t=2", "text": "<script>var urlPlaylistUrl = 'https://cdn.example.org/v/master.m3u8?t=1';</script>"},
+    {"url": "https://player.example.org/embed/2", "text": "<html></html>"}
+   ]},
+  {"url": "https://www.cgcosplay.org/12345", "options": {"videos": false},
+   "responses": [
+    {"url": "https://cgcosplay.org/12345/", "text": "<html><meta name=\"description\" content=\"Some &quot;text&quot;\"><title>Page – CG Cosplay</title><h2 class=\"x\"> Some &amp; Title </h2><ul><li itemprop=\"about\"><a href=\"https://cgcosplay.org/category/some%20cat/\">x</a><a href=\"https://cgcosplay.org/category/two/\">x</a></li><li><time>January 2, 2025</time></li><li itemprop=\"about\"><a href=\"https://cgcosplay.org/tag/a%26b/\">x</a><a href=\"https://cgcosplay.org/tag/c/\">x</a></li><li><time>3:04 PM</time></li></ul><figure class='gallery-item'>\n<img width=\"800\" height=\"1200\" src=\"https://cgcosplay.org/wp-content/uploads/2025/01/name-1.jpg\">\n</figure><iframe width=\"1\" src=\"https://player.example.org/embed?id=1&amp;t=2\" allow=\"x\"></iframe>"}
+   ]},
+  {"url": "https://cgcosplay.org/12345/some-title",
+   "responses": [
+    {"url": "https://cgcosplay.org/12345/", "text": "<html><meta name=\"description\" content=\"Some &quot;text&quot;\"><title>Page – CG Cosplay</title><figure class='gallery-item'>\n<img width=\"800\" height=\"1200\" src=\"https://example.org/other.jpg\">\n</figure><figure class='gallery-item'>none</figure>"}
+   ]},
+  {"url": "https://cgcosplay.org/12345/some-title",
+   "responses": [
+    {"url": "https://cgcosplay.org/12345/", "text": "<html></html>"}
+   ]},
+  {"url": "https://cgcosplay.org/12345/some-title",
+   "responses": [
+    {"url": "https://cgcosplay.org/12345/", "text": "<html><meta name=\"description\" content=\"Some &quot;text&quot;\"><title>Page – CG Cosplay</title><h2 class=\"x\"> Some &amp; Title </h2><ul><li itemprop=\"about\"><a href=\"https://cgcosplay.org/category/some%20cat/\">x</a><a href=\"https://cgcosplay.org/category/two/\">x</a></li><li><time>January 2, 2025</time></li><li itemprop=\"about\"><a href=\"https://cgcosplay.org/tag/a%26b/\">x</a><a href=\"https://cgcosplay.org/tag/c/\">x</a></li><li><time>3:04 PM</time></li></ul><iframe width=\"1\" src=\"https://player.example.org/embed?id=1&amp;t=2\" allow=\"x\"></iframe><figure class='gallery-item'>\n<img width=\"800\" height=\"1200\" src=\"https://cgcosplay.org/wp-content/uploads/2025/01/name-1.jpg\">\n</figure>"},
+    {"url": "https://player.example.org/embed?id=1&t=2", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://cgcosplay.org/12345/",
+   "responses": [
+    {"url": "https://cgcosplay.org/12345/", "status": 404, "reason": "Not Found", "text": ""}
+   ]}
+ ]
+}

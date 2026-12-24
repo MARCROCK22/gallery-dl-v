@@ -109,6 +109,9 @@ struct Fanbox {
 mut:
 	headers       http.Headers
 	embeds        Value
+	fee_min       Value
+	fee_max       Value
+	fee_checked   bool // for upstream's `self._check_fee = util.false`
 	meta_user     bool
 	meta_plan     bool
 	meta_comments bool
@@ -116,15 +119,12 @@ mut:
 
 fn (mut x Fanbox) init() ! {
 	x.headers = http.new_headers({
-		'Accept':  'application/json, text/plain, */*'
-		'Origin':  'https://www.fanbox.cc'
-		'Referer': 'https://www.fanbox.cc/'
+		'Accept': 'application/json, text/plain, */*'
 	})
 	x.headers.set_none('Cookie')
-	x.headers.set('Sec-Fetch-Dest', 'empty')
-	x.headers.set('Sec-Fetch-Mode', 'cors')
-	x.headers.set('Sec-Fetch-Site', 'same-site')
 	x.embeds = x.config('embeds', v(true))
+	x.fee_min = x.config('fee-min')
+	x.fee_max = x.config('fee-max')
 
 	mut includes := x.config('metadata')
 	if includes.truthy() {
@@ -153,30 +153,15 @@ fn (mut x Fanbox) init() ! {
 
 // post_items is items() with the posts() of a class.
 fn (mut x Fanbox) post_items(posts fn (Emit) !) ! {
-	fee_max := x.config('fee-max')
-
-	posts(fn [mut x, fee_max] (post Value) ! {
+	posts(fn [mut x] (post Value) ! {
 		mut item := post
-		if !fee_max.is_none() && fee_max.compare(item.at('feeRequired')!)! < 0 {
-			x.log.warning('Skipping post ${item.at('id')!} (feeRequired of ${item.at('feeRequired')!} > ${fee_max})')
-		} else {
-			if info := x.post_info(item) {
-				item = info
-			} else {
-				failure := err
-				x.log.warning('Skipping post ${item.at('id')!} (${exception.name(failure)}: ${failure.msg()})')
-			}
+		if x.check_fee(item)! {
+			item = x.request_post(item)!
 		}
-
 		content_body := x.extract_post(item)!
 		x.yield_directory(item)!
 		x.get_urls_from_post(content_body, item)!
 	})!
-}
-
-fn (mut x Fanbox) post_info(item Value) !Value {
-	url := 'https://api.fanbox.cc/post.info?postId=' + item.at('id')!.to_str()!
-	return x.request_json(url, headers: x.headers)!.at('body')!
 }
 
 fn (mut x Fanbox) pagination(first string, emit Emit) ! {
@@ -191,6 +176,33 @@ fn (mut x Fanbox) pagination(first string, emit Emit) ! {
 
 		url = body.at('nextUrl')!.or_(v('')).str()
 	}
+}
+
+fn (mut x Fanbox) check_fee(item Value) !bool {
+	if x.fee_checked {
+		return false
+	}
+	if !x.fee_min.is_none() && x.fee_min.compare(item.at('feeRequired')!)! > 0 {
+		x.log.warning('Skipping post ${item.at('id')!} (feeRequired of ${item.at('feeRequired')!} < ${x.fee_min})')
+	} else if !x.fee_max.is_none() && x.fee_max.compare(item.at('feeRequired')!)! < 0 {
+		x.log.warning('Skipping post ${item.at('id')!} (feeRequired of ${item.at('feeRequired')!} > ${x.fee_max})')
+	} else {
+		return true
+	}
+	return false
+}
+
+fn (mut x Fanbox) request_post(item Value) !Value {
+	return x.post_info(item) or {
+		failure := err
+		x.log.warning('Skipping post ${item.at('id')!} (${exception.name(failure)}: ${failure.msg()})')
+		return item
+	}
+}
+
+fn (mut x Fanbox) post_info(item Value) !Value {
+	url := 'https://api.fanbox.cc/post.info?postId=' + item.at('id')!.to_str()!
+	return x.request_json(url, headers: x.headers)!.at('body', 'post')!
 }
 
 // extract_post fetches and processes post data. It returns the content of the post, which `post` does
@@ -354,7 +366,7 @@ fn (mut x Fanbox) get_plan_data(creator_id Value) !Value {
 		'hasAdultContent': value.none_
 		'paymentMethod':   value.none_
 	}))!
-	for plan in data.at('body')!.iter()! {
+	for plan in data.at('body', 'plans')!.iter()! {
 		plan.at('user')!
 		plan.delete('user')
 		plans.set_key(plan.at('fee')!, plan)!
@@ -565,6 +577,13 @@ fn (mut x Fanbox) process_embed(post Value, embed Value) !(Message, string, Valu
 // FanboxCreator extracts a pixivFANBOX creator's works.
 struct FanboxCreator {
 	Fanbox
+mut:
+	offset int
+}
+
+fn (mut x FanboxCreator) skip_posts(num int) !int {
+	x.offset += num
+	return num
 }
 
 fn (mut x FanboxCreator) items() ! {
@@ -574,19 +593,27 @@ fn (mut x FanboxCreator) items() ! {
 }
 
 fn (mut x FanboxCreator) posts(emit Emit) ! {
+	params := text.parse_query(x.group(2))
+	if params.has('page') {
+		x.offset += int(text.parse_int(params.get('page'))) * 10
+	} else {
+		offset := x.config('offset')
+		if offset.truthy() {
+			x.offset += int(offset.to_int()!.int())
+		}
+	}
+
 	url := 'https://api.fanbox.cc/post.paginateCreator?creatorId='
 	creator_id := if x.group(0) != '' { x.group(0) } else { x.group(1) }
 	x.pagination_creator(url + creator_id, emit)!
 }
 
 fn (mut x FanboxCreator) pagination_creator(first string, emit Emit) ! {
-	mut urls := x.request_json(first, headers: x.headers)!.at('body')!.iter()!
+	mut urls := x.request_json(first, headers: x.headers)!.at('body', 'pageUrls')!.iter()!
 	mut remainder := 0
-	offset := x.config('offset')
-	if offset.truthy() {
-		num := int(offset.to_int()!.int())
-		quotient := int(math.floor(f64(num) / 10))
-		remainder = num - quotient * 10
+	if x.offset != 0 {
+		quotient := int(math.floor(f64(x.offset) / 10))
+		remainder = x.offset - quotient * 10
 		if quotient != 0 {
 			urls = urls#[quotient..].clone()
 		}
@@ -594,7 +621,7 @@ fn (mut x FanboxCreator) pagination_creator(first string, emit Emit) ! {
 
 	for page in urls {
 		url := text.ensure_http_scheme(page.str())
-		mut posts := x.request_json(url, headers: x.headers)!.at('body')!.iter()!
+		mut posts := x.request_json(url, headers: x.headers)!.at('body', 'posts')!.iter()!
 		if remainder != 0 {
 			posts = posts#[remainder..].clone()
 			remainder = 0
@@ -631,11 +658,21 @@ struct FanboxPost {
 
 fn (mut x FanboxPost) items() ! {
 	x.post_items(fn [mut x] (emit Emit) ! {
-		emit(value.dict({
-			'id':          v(x.group(2))
-			'feeRequired': v(0)
-		}))!
+		x.posts(emit)!
 	})!
+}
+
+fn (mut x FanboxPost) posts(emit Emit) ! {
+	item := value.dict({
+		'id':          v(x.group(2))
+		'feeRequired': v(0)
+	})
+	mut post := x.request_post(item)!
+	if !x.check_fee(post)! {
+		post = item
+	}
+	x.fee_checked = true
+	emit(post)!
 }
 
 // FanboxHome extracts your pixivFANBOX home feed.

@@ -1,4 +1,4 @@
-// Copyright 2022-2025 Mike Fährmann
+// Copyright 2022-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -7,9 +7,7 @@
 // Extractors for Nitter instances
 module nitter
 
-import gallery_dl.aes
 import gallery_dl.dt
-import gallery_dl.expr
 import gallery_dl.extractor { Class, Instance, Site }
 import gallery_dl.text
 import gallery_dl.util
@@ -167,13 +165,11 @@ fn tweet_items(mut s TweetSite) ! {
 					continue
 				}
 
-				filename, _, extension := text.rpartition(media_name(href)!, '.')
-				files.push(dict({
+				name := media_name(href)!
+				files.push(text.nameext_from_url(name, dict({
 					'url':         v(x.absolute(href)!)
 					'_http_retry': value.func('_retry_on_404', retry_on_404)
-					'filename':    v(filename)
-					'extension':   v(extension)
-				}))
+				})))
 			}
 
 			if videos && files.len() == 0 {
@@ -224,18 +220,10 @@ fn (x &Nitter) absolute(url string) !string {
 // media_name is the name of the file that a URL of nitter's proxy is for.
 fn media_name(url string) !string {
 	return if url.contains('/enc/') {
-		decode(url)!.all_after_last('/')
+		util.b64decode(url.all_after_last('/'))!.all_after_last('/')
 	} else {
-		url.all_after_last('%2F')
+		text.unquote(url.all_after_last('%2F'))
 	}
-}
-
-// decode decodes the last part of a URL from base64.
-fn decode(url string) !string {
-	data := aes.a2b_base64(url.all_after_last('/')) or {
-		return value.new_error('Error', err.msg())
-	}
-	return expr.decode(data.bytestr(), 'utf-8', 'strict')!
 }
 
 fn (x &Nitter) tweet_from_html(html string) Value {
@@ -340,7 +328,7 @@ fn (x &Nitter) user_from_html(html string) !Value {
 
 fn user_id_from_banner(banner string) Value {
 	parts := if banner.contains('/enc/') {
-		(decode(banner) or { return v(0) }).split('/')
+		(util.b64decode(banner.all_after_last('/')) or { return v(0) }).split('/')
 	} else {
 		banner.split('%2F')
 	}
@@ -358,20 +346,29 @@ fn extract_quote(tweet_html string) (string, string) {
 }
 
 fn (mut x Nitter) pagination(path string, emit Emit) ! {
+	mut more := '' // only on the first page
+	mut tries := 0
+	retries := x.config('fallback-retries', v(2)).to_int()!.int() + 1
 	quoted := x.config('quoted', v(false)).truthy()
 
 	if x.user_id != '' {
-		response := x.request('${x.root}/i/user/${x.user_id}', allow_redirects: false)!
-		location := response.headers.get('location') or {
-			return value.new_error('KeyError', "'location'")
-		}
-		x.user = location.all_after_last('/')
+		x.user = x.request_location('${x.root}/i/user/${x.user_id}', method: 'GET')!.all_after_last('/')
 	}
 	base_url := '${x.root}/${x.user}${path}'
 	mut url := base_url
 
 	for {
 		tweets_html := x.request(url)!.text().split('<div class="timeline-item')
+
+		if (more == '' && tweets_html.len == 1) || (more != '' && tweets_html.len <= 2
+			&& tweets_html.last().contains('>No more items</h2>')) {
+			tries++
+			x.log.warning('Empty Tweet results (${tries}/${retries})')
+			if tries >= retries {
+				break
+			}
+			continue
+		}
 
 		if x.user_obj.is_none() {
 			x.user_obj = x.user_from_html(tweets_html[0])!
@@ -389,11 +386,15 @@ fn (mut x Nitter) pagination(path string, emit Emit) ! {
 			}
 		}
 
-		more := text.extr(tweets_html.last(), '<div class="show-more"><a href="?', '"')
-		if more == '' {
-			return
+		if tweets_html.len == 1 {
+			return value.new_error('IndexError', 'list index out of range')
 		}
-		url = base_url + '?' + text.unescape(more)
+		more = text.extr(tweets_html.last(), '<div class="show-more"><a href="?', '"')
+		if more == '' {
+			break
+		}
+		url = '${base_url}?${text.unescape(more)}'
+		tries = 0
 	}
 }
 

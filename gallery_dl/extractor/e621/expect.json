@@ -15,7 +15,7 @@
  ],
  "order": [1, 1, 1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=some+tag&limit=320"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=some+tag&mode=extended&limit=320"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -31,21 +31,25 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000009", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000009.png", "width": 1}, "filename": "00000000000000000000000000000009", "has_notes": true, "id": 9, "notes": [{"body": "x", "id": 1}], "pools": [{"id": 1, "name": "Pool One"}, {"id": 2, "name": "Two"}], "search_tags": "one two", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["directory", {"comment_count": 2, "comments": [{"body": "a", "id": 1, "post_id": 9}, {"body": "b", "id": 2, "post_id": 9}], "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000009", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000009.png", "width": 1}, "filename": "00000000000000000000000000000009", "has_notes": true, "id": 9, "notes": [{"body": "x", "id": 1}], "pools": [{"id": 1, "name": "Pool One"}, {"id": 2, "name": "Two"}], "search_tags": "one two", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": [], "verified": false}],
   ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000009.png", "="],
-  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000008", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000008.png", "width": 1}, "filename": "00000000000000000000000000000008", "has_notes": true, "id": 8, "notes": [], "pools": [], "search_tags": "one two", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["directory", {"comment_count": 0, "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000008", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000008.png", "width": 1}, "filename": "00000000000000000000000000000008", "has_notes": true, "id": 8, "notes": [], "pools": [], "search_tags": "one two", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": [], "verified": true}],
   ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000008.png", "="],
-  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000007", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000007.png", "width": 1}, "filename": "00000000000000000000000000000007", "has_notes": false, "id": 7, "pools": [{"id": 1, "name": "Pool One"}, {"id": 2, "name": "Two"}], "search_tags": "one two", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["directory", {"comment_count": 1, "comments": {"comments": []}, "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000007", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000007.png", "width": 1}, "filename": "00000000000000000000000000000007", "has_notes": false, "id": 7, "pools": [{"id": 1, "name": "Pool One"}, {"id": 2, "name": "Two"}], "search_tags": "one two", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": [], "verified": false}],
   ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000007.png", "="]
  ],
- "order": [3, 3, 5, 5, 6, 6],
+ "order": [5, 5, 7, 7, 10, 10],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTpr", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=one+two&limit=320"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTpr", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=one+two&mode=extended&limit=320"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?only=id&tags=id%3A9%2C8+artverified%3Atrue"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/notes.json?search%5Bpost_id%5D=9"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/pools.json?search%5Bid%5D=1,2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/comments.json?group_by=comment&search%5Bpost_id%5D=9"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/notes.json?search%5Bpost_id%5D=8"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/pools.json?search%5Bid%5D=3"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=one+two&limit=320&page=b8"}
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=one+two&mode=extended&limit=320&page=b8"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?only=id&tags=id%3A7+artverified%3Atrue"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/comments.json?group_by=comment&search%5Bpost_id%5D=7"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -66,7 +70,7 @@
  ],
  "order": [2, 2],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e926.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e926.net/posts.json?tags=n&limit=320"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e926.net", "referer": "https://e926.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e926.net/posts.json?tags=n&mode=extended&limit=320"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://e926.net/notes.json?search%5Bpost_id%5D=9"}
  ],
  "root": "https://e926.net",
@@ -76,7 +80,7 @@
 {
  "archive": "t_{search_tags}_{id}",
  "basecategory": "E621",
- "category": "e6ai",
+ "category": "blep",
  "class": "E621TagExtractor",
  "directory": ["{category}", "{search_tags}"],
  "error": ["KeyError", "'name'"],
@@ -86,10 +90,10 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e6ai.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e6ai.net/posts.json?tags=p&limit=320"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://e6ai.net/pools.json?search%5Bid%5D=1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://blep.art", "referer": "https://blep.art/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://blep.art/posts.json?tags=p&mode=extended&limit=320"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://blep.art/pools.json?search%5Bid%5D=1"}
  ],
- "root": "https://e6ai.net",
+ "root": "https://blep.art",
  "status": 0,
  "subcategory": "tag"
 },
@@ -106,7 +110,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=order%3Aid&limit=320&page=3"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=order%3Aid&mode=extended&limit=320&page=3"}
  ],
  "root": "https://e621.net",
  "skipped": {"files": 640},
@@ -128,7 +132,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=x&limit=320&page=750"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=x&mode=extended&limit=320&page=750"}
  ],
  "root": "https://e621.net",
  "skipped": {"posts": 239680},
@@ -148,7 +152,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=xx&limit=320"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=xx&mode=extended&limit=320"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -167,7 +171,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=xy&limit=320"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=xy&mode=extended&limit=320"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -195,9 +199,9 @@
  ],
  "order": [3, 3, 3, 3, 3, 3],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/pools/73.json"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=pool%3A73&limit=320"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=pool%3A73&limit=320&page=2"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/pools/73.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=pool%3A73&mode=extended&limit=320"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=pool%3A73&mode=extended&limit=320&page=2"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -217,8 +221,8 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/pools/74.json"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=pool%3A74&limit=320"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/pools/74.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=pool%3A74&mode=extended&limit=320"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -239,7 +243,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts/535.json"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts/535.json?mode=extended"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -251,14 +255,14 @@
  "category": "e621",
  "class": "E621PostExtractor",
  "directory": ["{category}"],
- "error": ["KeyError", "'post'"],
+ "error": ["KeyError", "'file'"],
  "filename": "{category}_{id}_{filename}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts/535.json"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts/535.json?mode=extended"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -279,7 +283,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts/535.json"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts/535.json?mode=extended"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -317,7 +321,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/popular.json?limit=320"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/popular.json?mode=extended&limit=320"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -338,8 +342,8 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/popular.json?date=2019-06-01&scale=month&limit=320"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/popular.json?date=2019-06-01&scale=month&limit=320&page=2"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/popular.json?date=2019-06-01&scale=month&mode=extended&limit=320"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/popular.json?date=2019-06-01&scale=month&mode=extended&limit=320&page=2"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -359,7 +363,7 @@
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/artists/50.json"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/artists/50.json"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -379,7 +383,7 @@
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/artists.json?search%5Bname%5D=a&page=1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/artists.json?search%5Bname%5D=a&page=1"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -400,7 +404,7 @@
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/favorites.json?limit=320"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/favorites.json?mode=extended&limit=320"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -418,7 +422,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/favorites.json?user_id=53275&limit=320"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/favorites.json?user_id=53275&mode=extended&limit=320"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -475,8 +479,8 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic c29tZSBvbmU6aw==", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/users/some%20one.json"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=bl&limit=320"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic c29tZSBvbmU6aw==", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/users/some%20one.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=bl&mode=extended&limit=320"}
  ],
  "root": "https://e621.net",
  "status": 0,
@@ -497,9 +501,167 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/users/None.json"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/users/None.json"}
  ],
  "root": "https://e621.net",
  "status": 4,
  "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comment_count": 1, "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "duration": null, "extension": "png", "fav_count": 4, "file": {"ext": "png", "height": 800, "md5": "00000000000000000000000000000015", "size": 155108, "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000015.png", "width": 900}, "filename": "00000000000000000000000000000015", "has_notes": false, "id": 21, "is_favorited": false, "pools": [], "preview": {"alt": "https://static1.e621.net/data/preview/00000000000000000000000000000015.webp", "height": 200, "url": "https://static1.e621.net/data/preview/00000000000000000000000000000015.jpg", "width": 256}, "rating": "s", "relationships": {"children": [5], "has_active_children": false, "has_children": true, "parent_id": null}, "sample": {"alt": "https://static1.e621.net/data/sample/00000000000000000000000000000015.webp", "alternates": {}, "has": true, "height": 750, "url": "https://static1.e621.net/data/sample/00000000000000000000000000000015.jpg", "width": 850}, "score": {"down": -1, "total": 2, "up": 3}, "search_tags": "v2", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": [], "updated_at": null, "vote": 0}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000015.png", "="],
+  ["directory", {"comment_count": 1, "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "duration": 1.5, "extension": "webm", "fav_count": 4, "file": {"ext": "webm", "height": 800, "md5": "00000000000000000000000000000016", "size": 155108, "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000016.webm", "width": 900}, "filename": "00000000000000000000000000000016", "has_notes": false, "id": 22, "is_favorited": false, "pools": [], "preview": {"alt": "https://static1.e621.net/data/preview/00000000000000000000000000000016.webp", "height": 200, "url": "https://static1.e621.net/data/preview/00000000000000000000000000000016.jpg", "width": 256}, "rating": "s", "relationships": {"children": [5], "has_active_children": false, "has_children": true, "parent_id": null}, "sample": {"alt": "https://static1.e621.net/data/sample/00000000000000000000000000000016.webp", "alternates": {"original": {"codec": "vp9"}, "samples": {}, "variants": {}}, "has": true, "height": 750, "url": "https://static1.e621.net/data/sample/00000000000000000000000000000016.jpg", "width": 850}, "score": {"down": -1, "total": 2, "up": 3}, "search_tags": "v2", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": [], "updated_at": null, "vote": 0}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000016.webm", "="],
+  ["directory", {"comment_count": 1, "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "duration": null, "extension": "png", "fav_count": 4, "file": {"ext": "png", "height": 800, "md5": "00000000000000000000000000000017", "size": 155108, "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000017.png", "width": 900}, "filename": "00000000000000000000000000000017", "has_notes": false, "id": 23, "is_favorited": false, "pools": [], "preview": {"alt": "https://static1.e621.net/data/preview/00000000000000000000000000000017.webp", "height": 200, "url": "https://static1.e621.net/data/preview/00000000000000000000000000000017.jpg", "width": 256}, "rating": "s", "relationships": {"children": [5], "has_active_children": false, "has_children": true, "parent_id": null}, "sample": {"alt": null, "alternates": {}, "has": false, "height": 800, "url": null, "width": 900}, "score": {"down": -1, "total": 2, "up": 3}, "search_tags": "v2", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": [], "updated_at": null, "vote": 0}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000017.png", "="],
+  ["directory", {"comment_count": 1, "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "duration": null, "extension": "png", "fav_count": 4, "file": {"ext": "png", "height": 800, "md5": "00000000000000000000000000000018", "size": 155108, "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000018.png", "width": 900}, "filename": "00000000000000000000000000000018", "has_notes": null, "id": 24, "is_favorited": false, "pools": [], "preview": {"alt": "https://static1.e621.net/data/preview/00000000000000000000000000000018.webp", "height": 200, "url": "https://static1.e621.net/data/preview/00000000000000000000000000000018.jpg", "width": 256}, "rating": "s", "relationships": {"children": [5], "has_active_children": null, "has_children": null, "parent_id": null}, "sample": {"alt": null, "alternates": {}, "has": false, "height": 800, "url": null, "width": 900}, "score": {"down": -1, "total": 2, "up": 3}, "search_tags": "v2", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": [], "updated_at": null, "vote": 0}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000018.png", "="]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=v2&mode=extended&limit=320"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comment_count": 1, "comments": [], "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "duration": null, "extension": "png", "fav_count": 4, "file": {"ext": "png", "height": 800, "md5": "00000000000000000000000000000019", "size": 155108, "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000019.png", "width": 900}, "filename": "00000000000000000000000000000019", "has_notes": false, "id": 25, "is_favorited": false, "pools": [], "preview": {"alt": "https://static1.e621.net/data/preview/00000000000000000000000000000019.webp", "height": 200, "url": "https://static1.e621.net/data/preview/00000000000000000000000000000019.jpg", "width": 256}, "rating": "s", "relationships": {"children": [5], "has_active_children": false, "has_children": true, "parent_id": null}, "sample": {"alt": "https://static1.e621.net/data/sample/00000000000000000000000000000019.webp", "alternates": {}, "has": true, "height": 750, "url": "https://static1.e621.net/data/sample/00000000000000000000000000000019.jpg", "width": 850}, "score": {"down": -1, "total": 2, "up": 3}, "search_tags": "v2 flat", "tags": ["b", "a"], "updated_at": null, "verified": true, "vote": 0}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000019.png", "="],
+  ["directory", {"comment_count": 1, "comments": [{"id": 3}], "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "duration": null, "extension": "png", "fav_count": 4, "file": {"ext": "png", "height": 800, "md5": "0000000000000000000000000000001a", "size": 155108, "url": "https://static1.e621.net/data/00/00/0000000000000000000000000000001a.png", "width": 900}, "filename": "0000000000000000000000000000001a", "has_notes": false, "id": 26, "is_favorited": false, "pools": [], "preview": {"alt": "https://static1.e621.net/data/preview/0000000000000000000000000000001a.webp", "height": 200, "url": "https://static1.e621.net/data/preview/0000000000000000000000000000001a.jpg", "width": 256}, "rating": "s", "relationships": {"children": [5], "has_active_children": false, "has_children": true, "parent_id": null}, "sample": {"alt": "https://static1.e621.net/data/sample/0000000000000000000000000000001a.webp", "alternates": {}, "has": true, "height": 750, "url": "https://static1.e621.net/data/sample/0000000000000000000000000000001a.jpg", "width": 850}, "score": {"down": -1, "total": 2, "up": 3}, "search_tags": "v2 flat", "tags": "b a c", "updated_at": null, "verified": true, "vote": 0}],
+  ["url", "https://static1.e621.net/data/00/00/0000000000000000000000000000001a.png", "="]
+ ],
+ "order": [3, 3, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=v2+flat&limit=320"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?only=id&tags=id%3A25%2C26+artverified%3Atrue"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/comments.json?group_by=comment&search%5Bpost_id%5D=25"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/comments.json?group_by=comment&search%5Bpost_id%5D=26"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "E621",
+ "category": "hmofa",
+ "class": "E621TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "0000000000000000000000000000001b", "url": "https://static1.e621.net/data/00/00/0000000000000000000000000000001b.png", "width": 1}, "filename": "0000000000000000000000000000001b", "has_notes": false, "id": 27, "pools": [], "search_tags": "v1", "tags": ["a", "b", "c"]}],
+  ["url", "https://static1.e621.net/data/00/00/0000000000000000000000000000001b.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://hmofa.gallery", "referer": "https://hmofa.gallery/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://hmofa.gallery/posts.json?tags=v1&v1=true&limit=320"}
+ ],
+ "root": "https://hmofa.gallery",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "E621",
+ "category": "floofgens",
+ "class": "E621PostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "0000000000000000000000000000001b", "url": "https://static1.e621.net/data/00/00/0000000000000000000000000000001b.png", "width": 1}, "filename": "0000000000000000000000000000001b", "has_notes": false, "id": 28, "pools": [], "tags": ["a", "b", "c"]}],
+  ["url", "https://static1.e621.net/data/00/00/0000000000000000000000000000001b.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://floofgens.net", "referer": "https://floofgens.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://floofgens.net/posts/28.json?v1=true"}
+ ],
+ "root": "https://floofgens.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621PostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comment_count": 1, "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "duration": null, "extension": "png", "fav_count": 4, "file": {"ext": "png", "height": 800, "md5": "00000000000000000000000000689566", "size": 155108, "url": "https://static1.e621.net/data/00/00/00000000000000000000000000689566.png", "width": 900}, "filename": "00000000000000000000000000689566", "has_notes": false, "id": 6853990, "is_favorited": false, "pools": [], "preview": {"alt": "https://static1.e621.net/data/preview/00000000000000000000000000689566.webp", "height": 200, "url": "https://static1.e621.net/data/preview/00000000000000000000000000689566.jpg", "width": 256}, "rating": "s", "relationships": {"children": [5], "has_active_children": false, "has_children": true, "parent_id": null}, "sample": {"alt": "https://static1.e621.net/data/sample/00000000000000000000000000689566.webp", "alternates": {}, "has": true, "height": 750, "url": "https://static1.e621.net/data/sample/00000000000000000000000000689566.jpg", "width": 850}, "score": {"down": -1, "total": 2, "up": 3}, "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": [], "updated_at": null, "verified": true, "vote": 0}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000689566.png", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts/6853990.json?mode=extended"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?only=id&tags=id%3A6853990+artverified%3Atrue"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621PostExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'has'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts/29.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?only=id&tags=id%3A29+artverified%3Atrue"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "P_{scale[0]}_{date}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621PopularExtractor",
+ "directory": ["{category}", "popular", "{scale}", "{date}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comment_count": 1, "created_at": "2024-01-02T03:04:05.678-05:00", "date": "2019-06-03", "duration": null, "extension": "png", "fav_count": 4, "file": {"ext": "png", "height": 800, "md5": "0000000000000000000000000000001e", "size": 155108, "url": "https://static1.e621.net/data/00/00/0000000000000000000000000000001e.png", "width": 900}, "filename": "0000000000000000000000000000001e", "has_notes": false, "id": 30, "is_favorited": false, "pools": [], "preview": {"alt": "https://static1.e621.net/data/preview/0000000000000000000000000000001e.webp", "height": 200, "url": "https://static1.e621.net/data/preview/0000000000000000000000000000001e.jpg", "width": 256}, "rating": "s", "relationships": {"children": [5], "has_active_children": false, "has_children": true, "parent_id": null}, "sample": {"alt": "https://static1.e621.net/data/sample/0000000000000000000000000000001e.webp", "alternates": {}, "has": true, "height": 750, "url": "https://static1.e621.net/data/sample/0000000000000000000000000000001e.jpg", "width": 850}, "scale": "week", "score": {"down": -1, "total": 2, "up": 3}, "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": [], "updated_at": null, "vote": 0}],
+  ["url", "https://static1.e621.net/data/00/00/0000000000000000000000000000001e.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://e621.net", "referer": "https://e621.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/popular.json?scale=week&date=2019-06-05&mode=extended&limit=320"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "popular"
 }]

@@ -405,6 +405,44 @@
  "category": "pinterest",
  "class": "PinterestPinExtractor",
  "directory": ["{category}"],
+ "error": ["AbortExtraction", "\"Your account has been \"suspended\"\""],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%224031%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "API request failed"],
+ "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*, q=0.01", "accept-language": "en-US,en;q=0.5", "alt-used": "www.pinterest.com", "connection": "keep-alive", "cookie": "csrftoken=00000000000000000000000000000000", "referer": "https://www.pinterest.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-app-version": "a89153f", "x-pinterest-appstate": "active", "x-pinterest-pws-handler": "www/[username].js", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A%7B%22id%22%3A%224032%22%2C%22field_set_key%22%3A%22detailed%22%7D%7D&source_url="}
+ ],
+ "root": "https://www.pinterest.com",
+ "status": 0,
+ "subcategory": "pin"
+},
+{
+ "archive": "{id}{media_id|page_id}",
+ "basecategory": "",
+ "category": "pinterest",
+ "class": "PinterestPinExtractor",
+ "directory": ["{category}"],
  "error": ["AbortExtraction", "API request failed"],
  "filename": "{category}_{id}{media_id|page_id:?_//}.{extension}",
  "kwdict": {},

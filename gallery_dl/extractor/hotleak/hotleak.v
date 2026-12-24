@@ -5,10 +5,10 @@
 // Extractors for https://hotleak.vip/
 module hotleak
 
-import gallery_dl.aes
 import gallery_dl.exception
 import gallery_dl.extractor { Class, Site }
 import gallery_dl.text
+import gallery_dl.util
 import gallery_dl.value { Emit, Value, v }
 
 const base_pattern = r'(?:https?://)?(?:www\.)?hotleak\.vip'
@@ -114,10 +114,7 @@ fn (mut x Hotleak) pagination(url string, query string, emit Emit) ! {
 
 fn decode_video_url(url string) !string {
 	// cut first and last 16 characters, reverse, base64 decode
-	data := aes.a2b_base64(value.slice(url, 16, -16).reverse()) or {
-		return value.new_error('Error', err.msg())
-	}
-	return text.decode_utf8(data)!
+	return util.b64decode(value.slice(url, 16, -16).reverse())!
 }
 
 struct HotleakPost {

@@ -154,7 +154,7 @@ fn cut(x Value, end int) !string {
 
 fn (mut x Zerochan) parse_entry_api(entry_id Value) !Value {
 	url := '${x.root}/${entry_id}?json'
-	txt := x.request(url)!.text()
+	txt := x.request(url, expected: [500])!.text()
 	item := util.json_loads(txt) or {
 		parsed := parse_json(txt)
 		parsed.set('id', text.parse_int(entry_id))
@@ -219,14 +219,8 @@ fn (mut x Zerochan) tags(post Value, _ string) ! {
 struct ZerochanTag {
 	Zerochan
 mut:
-	search_tag string
-	query      string
 	html_pages bool // whether posts() is posts_html(), or else posts_api()
 	exts       []string
-}
-
-fn (mut x ZerochanTag) setup() ! {
-	x.search_tag, x.query = x.group(0), x.group(1)
 }
 
 fn (mut x ZerochanTag) init() ! {
@@ -252,7 +246,7 @@ fn (mut x ZerochanTag) items() ! {
 
 fn (mut x ZerochanTag) metadata() !Value {
 	return value.dict({
-		'search_tags': v(text.unquote(x.search_tag.replace('+', ' ')))
+		'search_tags': v(text.unquote(x.group(0).replace('+', ' ')))
 	})
 }
 
@@ -265,10 +259,10 @@ fn (mut x ZerochanTag) posts(emit Emit) ! {
 }
 
 fn (mut x ZerochanTag) posts_html(emit Emit) ! {
-	url := x.root + '/' + x.search_tag
+	url := '${x.root}/${x.group(0)}'
 	metadata := x.config('metadata').truthy()
 
-	params := text.parse_query(x.query, true)
+	params := text.parse_query(x.group(1), true)
 	mut pnum := text.parse_int(params.get('p'), x.page_start)
 	params.set('p', pnum)
 
@@ -314,24 +308,24 @@ fn (mut x ZerochanTag) posts_html(emit Emit) ! {
 }
 
 fn (mut x ZerochanTag) posts_api(emit Emit) ! {
-	mut url := x.root + '/' + x.search_tag
+	mut url := '${x.root}/${x.group(0)}'
 	metadata := x.config('metadata').truthy()
 
-	params := text.parse_query(x.query, true)
+	params := text.parse_query(x.group(1), true)
 	mut pnum := text.parse_int(params.get('p'), x.page_start)
 	params.set('p', pnum)
 	params.setdefault('l', x.per_page)
 	params.set('json', '1')
 
 	for {
-		response := x.request(url, params: params, allow_redirects: false) or {
+		response := x.request(url, params: params, expected: [500], allow_redirects: false) or {
 			if status_of(err) == 404 {
 				return
 			}
 			return err
 		}
 
-		if response.status >= 300 {
+		if response.status >= 300 && response.status < 400 {
 			location := response.headers.get('location') or {
 				return value.new_error('KeyError', "'location'")
 			}
@@ -343,7 +337,14 @@ fn (mut x ZerochanTag) posts_api(emit Emit) ! {
 			return exception.abort()
 		}
 
-		data := response.json()!
+		data := response.json() or {
+			// strip HTML inserts in JSON data
+			page := response.text()
+			start := page.index('"items":') or { -1 }
+			end := page.last_index('}<') or { -1 }
+			util.json_loads('{' + page#[start..end + 1])!
+		}
+
 		posts := data.at('items') or {
 			x.log.debug('Server response: ${data}')
 			return

@@ -1,4 +1,4 @@
-// Copyright 2023-2025 Mike Fährmann
+// Copyright 2023-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -112,9 +112,8 @@ fn (mut x Pornpics) pagination_items(url string, query Value) ! {
 	mut offset := params.get('offset').int()
 
 	headers := {
-		'Accept':           'application/json, text/javascript, */*; q=0.01'
-		'Referer':          if offset != 0 { url } else { x.root + '/' }
-		'X-Requested-With': 'XMLHttpRequest'
+		'Referer':      if offset != 0 { url } else { x.root + '/' }
+		'Content-Type': 'application/json'
 	}
 
 	for {
@@ -124,9 +123,9 @@ fn (mut x Pornpics) pagination_items(url string, query Value) ! {
 		}
 
 		if galleries.len() < limit {
-			return
+			break
 		}
-		offset += limit
+		offset += galleries.len()
 		params.set('offset', offset)
 	}
 }
@@ -152,12 +151,18 @@ fn (mut x Gallery) metadata(page string) !Value {
 		'gallery_id': v(text.parse_int(x.group(1)))
 		'slug':       v(slug)
 		'title':      v(text.unescape(extr.get('<h1>', '<')))
-		'channel':    v(text.split_html(extr.get('>Channel:&nbsp;', '</div>')))
-		'models':     v(text.split_html(extr.get('>Models:', '<span class="suggest')))
-		'categories': v(text.split_html(extr.get('>Categories:', '<span class="suggest')))
-		'tags':       v(text.split_html(extr.get('>Tags List:', ' </div>')))
+		'channel':    v(sorted_html(extr.get('>Channel:&nbsp;', '</div>')))
+		'models':     v(sorted_html(extr.get('>Models:', '<span class="suggest')))
+		'categories': v(sorted_html(extr.get('>Categories:', '<span class="suggest')))
+		'tags':       v(sorted_html(extr.get('>Tags:', ' </div>')))
 		'views':      v(text.parse_int(extr.get('>Views:', '<').replace(',', '')))
 	})
+}
+
+fn sorted_html(txt string) []string {
+	mut parts := text.split_html(txt)
+	parts.sort()
+	return parts
 }
 
 fn (mut x Gallery) images(page string, emit Emit) ! {
@@ -181,8 +186,10 @@ struct Search {
 }
 
 fn (mut x Search) items() ! {
+	query := x.group(0).trim_string_right('-1')
+
 	x.pagination_items(x.root + '/search/srch.php', value.dict({
-		'q':      v(x.group(0).replace('-', ' '))
+		'q':      v(query.replace('-', ' '))
 		'lang':   v('en')
 		'offset': v(0)
 	}))!

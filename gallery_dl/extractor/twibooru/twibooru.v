@@ -12,7 +12,7 @@ import gallery_dl.exception
 import gallery_dl.extractor { Class, Site }
 import gallery_dl.extractor.booru
 import gallery_dl.text
-import gallery_dl.value { Emit, Value, dict, v }
+import gallery_dl.value { Emit, Value, dict, new_list, v }
 
 const base_pattern = r'(?:https?://)?(?:www\.)?twibooru\.org'
 
@@ -65,8 +65,9 @@ pub const classes = [
 struct TwibooruExtractor {
 	booru.BooruExtractor
 mut:
-	api &TwibooruAPI = unsafe { nil }
-	svg bool
+	api      &TwibooruAPI = unsafe { nil }
+	svg      bool
+	comments bool
 }
 
 fn (mut x TwibooruExtractor) init() ! {
@@ -75,6 +76,7 @@ fn (mut x TwibooruExtractor) init() ! {
 	x.api = &TwibooruAPI{
 		extractor: unsafe { &x }
 	}
+	x.comments = x.config('comments', v(false)).truthy()
 	x.svg = x.config('svg', v(true)).truthy()
 }
 
@@ -88,6 +90,14 @@ fn (mut x TwibooruExtractor) file_url(post Value) !Value {
 
 fn (mut x TwibooruExtractor) prepare(post Value) ! {
 	post.set('date', dt.parse_iso(post.at('created_at')!))
+
+	if x.comments {
+		post.set('comments', if post.get('comment_count').truthy() {
+			x.api.comments(post.at('id')!.str())!
+		} else {
+			new_list()
+		})
+	}
 
 	if post.has('name') {
 		name, sep, rest := text.rpartition(post.get('name').as_str('rpartition')!, '.')
@@ -183,6 +193,11 @@ struct TwibooruAPI {
 	root string = 'https://twibooru.org/api'
 mut:
 	extractor &TwibooruExtractor
+}
+
+fn (mut a TwibooruAPI) comments(post_id string) !Value {
+	endpoint := '/v3/posts/${post_id}/comments'
+	return a.call(endpoint, value.none_)!
 }
 
 fn (mut a TwibooruAPI) gallery(gallery_id string) !Value {

@@ -43,12 +43,12 @@
    ]},
   {"url": "https://vipergirls.to/threads/3", "options": {"username": "u", "password": "p"},
    "responses": [
-    {"url": "https://viper.click/login.php?do=login", "method": "POST", "text": "ok", "headers": {"Set-Cookie": ["vg_userid=12; Path=/; Domain=.viper.click", "vg_password=hash; Path=/; Domain=.viper.click", "vg_sessionhash=s; Path=/"]}},
+    {"url": "https://vipergirls.to/login.php?do=login", "method": "POST", "text": "ok", "headers": {"Set-Cookie": ["vg_userid=12; Path=/; Domain=.vipergirls.to", "vg_password=hash; Path=/; Domain=.vipergirls.to", "vg_sessionhash=s; Path=/"]}},
     {"url": "https://viper.click/vr.php?t=3", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><forum id=\"1\" title=\"Forum\"/><thread id=\"2\" title=\"Thread\"><post id=\"1\" number=\"1\" title=\"Post &amp; 1\" imagecount=\"1\"><image main_url=\"https://vipr.im/10\" thumb_url=\"x\" type=\"vipr\"/></post></thread></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}}
    ]},
   {"url": "https://vipergirls.to/threads/4", "options": {"username": "u", "password": "p"},
    "responses": [
-    {"url": "https://viper.click/login.php?do=login", "method": "POST", "text": "wrong", "headers": {"Set-Cookie": ["vg_userid=0; Path=/"]}}
+    {"url": "https://vipergirls.to/login.php?do=login", "method": "POST", "text": "wrong", "headers": {"Set-Cookie": ["vg_userid=0; Path=/"]}}
    ]},
   {"url": "https://vipergirls.to/threads/5", "options": {"username": "u", "password": "p"}, "cache": {"vipergirls._login_impl-u": {"vg_userid": "7", "vg_password": "c"}},
    "responses": [
@@ -69,6 +69,34 @@
   {"url": "https://vipergirls.to/threads/9",
    "responses": [
     {"url": "https://viper.click/vr.php?t=9", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><forum id=\"1\" title=\"Forum\"/><thread id=\"2\" title=\"Thread\"><post id=\"1\" number=\"1\" title=\"x\" imagecount=\"1\"><image/></post></thread></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}}
-   ]}
+   ]},
+  {"url": "https://viperbb.rocks/threads/10-Large/page1", "options": {"order-posts": "asc"}, "responses": [
+   {"url": "https://viper.click/vr.php?t=10", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><error type=\"x\" details=\"Thread too large. Use limit.\"/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}},
+   {"url": "https://viper.click/vr.php?t=10&limit=1000", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><forum id=\"1\" title=\"Forum\"/><thread id=\"10\" title=\"Large\"/><post id=\"1\" number=\"1\" title=\"Post 1\" imagecount=\"1\"><image main_url=\"https://vipr.im/1\"/></post><post id=\"2\" number=\"2\" title=\"Post 2\" imagecount=\"1\"><image main_url=\"https://vipr.im/2\"/></post><pager more=\"1\" next_after=\"2\"/><end/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}},
+   {"url": "https://viper.click/vr.php?t=10&limit=1000&since=2", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><forum id=\"1\" title=\"Forum\"/><thread id=\"10\"/><post id=\"3\" number=\"3\" title=\"Post 3\" imagecount=\"1\"><image main_url=\"https://vipr.im/3\"/></post><pager more=\"1\"/><end/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}},
+   {"url": "https://viper.click/vr.php?t=10&limit=1000", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><forum id=\"1\" title=\"Forum\"/><thread id=\"10\"/><post id=\"4\" number=\"4\" title=\"Post 4\" imagecount=\"1\"><image main_url=\"https://vipr.im/4\"/></post><pager more=\"0\" next_after=\"4\"/><end/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}}]},
+  {"url": "https://planetviper.club/threads/11", "responses": [
+   {"url": "https://viper.click/vr.php?t=11", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><error type=\"x\" details=\"Thread too large. Use limit.\"/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}},
+   {"url": "https://viper.click/vr.php?t=11&limit=1000", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><forum/><thread/><post id=\"1\" number=\"1\" title=\"Post 1\" imagecount=\"1\"><image main_url=\"https://vipr.im/1\"/></post></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}}]},
+  {"url": "https://viperkats.eu/threads/12", "responses": [
+   {"url": "https://viper.click/vr.php?t=12", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><error type=\"x\" details=\"Thread too large. Use limit.\"/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}},
+   {"url": "https://viper.click/vr.php?t=12&limit=1000", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><error type=\"x\" details=\"Thread too large. Use limit.\"/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}}]},
+  {"url": "https://viperohilia.art/threads/13", "responses": [
+   {"url": "https://viper.click/vr.php?t=13", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><error type=\"x\" details=\"Thread too large. Use limit.\"/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}},
+   {"url": "https://viper.click/vr.php?t=13&limit=1000", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><forum id=\"1\" title=\"Forum\"/><thread id=\"13\"/><pager more=\"1\" next_after=\"2\"/><end/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}},
+   {"url": "https://viper.click/vr.php?t=13&limit=1000&since=2", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><error type=\"x\" details=\"Thread too large. Use limit.\"/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}}]},
+  {"url": "https://viperproxy.org/threads/14", "responses": [
+   {"url": "https://viper.click/vr.php?t=14", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><error details=\"Thread 14: Access Denied!\"/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}}]},
+  {"url": "https://vipervault.link/threads/15", "responses": [
+   {"url": "https://viper.click/vr.php?t=15", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><error details=\"No such thread\"/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}}]},
+  {"url": "https://www.viper.to/threads/16", "responses": [
+   {"url": "https://viper.click/vr.php?t=16", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><error/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}}]},
+  {"url": "https://vipergirls.to/threads/17?p=678#post678", "options": {"domain": "https://vipergirls.to", "username": "u", "password": "p"}, "responses": [
+   {"url": "https://vipergirls.to/login.php?do=login", "method": "POST", "text": "ok", "headers": {"Set-Cookie": ["vg_userid=12; Path=/", "vg_password=hash; Path=/"]}},
+   {"url": "https://vipergirls.to/vr.php?p=678", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><error details=\"x\"/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}}]},
+  {"url": "https://vipergirls.to/threads/18", "responses": [
+   {"url": "https://viper.click/vr.php?t=18", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><threads><user hash=\"0123456789abcdef-hash\" name=\"x\"/><forum id=\"1\" title=\"Forum\"/></threads>", "headers": {"Content-Type": "text/xml; charset=utf-8"}}]},
+  {"url": "https://vipergirls.to/threads/19", "responses": [
+   {"url": "https://viper.click/vr.php?t=19", "text": "<threads><user/><error details=\"\"/></threads>", "headers": {"Content-Type": "text/xml"}}]}
  ]
 }

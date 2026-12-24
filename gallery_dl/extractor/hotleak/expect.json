@@ -396,4 +396,25 @@
  "root": "https://hotleak.vip",
  "status": 0,
  "subcategory": "search"
+},
+{
+ "archive": "{type}_{creator}_{id}",
+ "basecategory": "",
+ "category": "hotleak",
+ "class": "HotleakPostExtractor",
+ "directory": ["{category}", "{creator}"],
+ "filename": "{creator}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_expected_status": [404], "creator": "model", "extension": "mp4", "filename": "2", "id": 128, "type": "video", "url": "ytdl:https://video.example.org/1/2.m3u8"}],
+  ["url", "ytdl:https://video.example.org/1/2.m3u8", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hotleak.vip/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hotleak.vip/model/video/128"}
+ ],
+ "root": "https://hotleak.vip",
+ "status": 0,
+ "subcategory": "post"
 }]

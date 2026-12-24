@@ -14,6 +14,10 @@
    "responses": [
     {"url": "https://sankakuapi.com/v2/posts/keyset?tags=date%3A2023-07-08T00%3A00&lang=en&limit=100", "json": {"meta": {}, "data": []}}
    ]},
+  {"url": "https://sankaku.app/?tags=a%252Bb+c%2Bd%2520date:2023.07.08",
+   "responses": [
+    {"url": "https://sankakuapi.com/v2/posts/keyset?tags=a%252Bb+c%2Bd%2520date%3A2023-07-08T00%3A00&lang=en&limit=100", "json": {"meta": {}, "data": []}}
+   ]},
   {"url": "https://sankaku.app/?tags=parent:a0+x", "options": {"notes": true},
    "responses": [
     {"url": "https://sankakuapi.com/v2/posts/keyset?tags=id_range%3Aa0+x&lang=en&limit=100", "json": {"meta": {"next": null}, "data": [{"id": "a0", "md5": "0123456789abcdef0123456789abcdef", "status": "active", "created_at": {"json_class": "Time", "s": 1700000000, "n": 0}, "tag_names": ["one", "two_three"], "file_url": "https://v.example.org/data/a0.jpg?e=1768500000&m=x", "has_notes": true}]}},
@@ -116,7 +120,7 @@
   {"url": "https://sankaku.app/post/show/a5", "options": {"tags": "extended"},
    "responses": [
     {"url": "https://sankakuapi.com/v2/posts?lang=en&page=1&limit=1&tags=id_range%3Aa5", "json": [{"id": "a5", "md5": "0123456789abcdef0123456789abcdef", "status": "active", "created_at": {"json_class": "Time", "s": 1700000000, "n": 0}, "tag_names": ["one", "two_three"], "file_url": "https://v.example.org/data/a5.jpg?e=1768500000&m=x"}]},
-    {"url": "https://chan.sankakucomplex.com/posts/a5", "text": "<ul id=\"tag-sidebar\"><li class=\"tag-type-artist\"><a href=\"/?tags=some%5Fone&x\">some one</a></li>\n<li class='tag-type-fashion'><a href=\"/en?tags=a%26amp%3Bb\">x</a></li><li class=\"tag-type-fashion\"><a href=\"/?tags=c\">x</a></li></ul>"}
+    {"url": "https://chan.sankakucomplex.com/posts/a5", "text": "<ul id=\"tag-sidebar\"><li class=\"tag-type-artist\"><a href=\"/?tags=some%5Fone&x\">some one</a></li>\n<li class='tag-type-fashion'>\n <a href=\"/en?tags=a%26amp%3Bb\">x</a></li><li class=\"tag-type-fashion\"><a href=\"/?tags=c\">x</a></li></ul>"}
    ]},
   {"url": "https://sankaku.app/post/show/0123456789abcdef0123456789abcdef",
    "responses": [
@@ -151,10 +155,10 @@
     {"url": "https://sankakuapi.com/v2/posts?lang=en&page=1&limit=1&tags=id_range%3Ab1", "json": [{"id": "b1", "md5": "0123456789abcdef0123456789abcdef", "status": "active", "created_at": {"json_class": "Time", "s": 1700000000, "n": 0}, "tag_names": ["one", "two_three"], "file_url": "https://v.example.org/data/b1.jpg?e=1768500000&m=x"}, {"id": 2, "md5": "0123456789abcdef0123456789abcdef", "status": "active", "created_at": {"json_class": "Time", "s": 1700000000, "n": 0}, "tag_names": ["one", "two_three"], "file_url": "https://v.example.org/data/2.jpg?e=1768500000&m=x"}]},
     {"url": "https://chan.sankakucomplex.com/posts/b1", "text": "", "status": 404, "reason": "Not Found"}
    ]},
-  {"url": "https://sankaku.app/books?tags=some+book",
+  {"url": "https://sankaku.app/books?tags=some+book%252Bx",
    "responses": [
-    {"url": "https://sankakuapi.com/pools/keyset?tags=some+book&pool_type=0&lang=en&limit=100", "json": {"meta": {"next": "n1"}, "data": [{"id": "p1", "name_en": "x"}, {"id": "p2"}]}},
-    {"url": "https://sankakuapi.com/pools/keyset?tags=some+book&pool_type=0&lang=en&limit=100&next=n1", "json": {"meta": {"next": null}, "data": [{"id": "p3"}]}}
+    {"url": "https://sankakuapi.com/pools/keyset?tags=some+book%2Bx&pool_type=0&lang=en&limit=100", "json": {"meta": {"next": "n1"}, "data": [{"id": "p1", "name_en": "x"}, {"id": "p2"}]}},
+    {"url": "https://sankakuapi.com/pools/keyset?tags=some+book%2Bx&pool_type=0&lang=en&limit=100&next=n1", "json": {"meta": {"next": null}, "data": [{"id": "p3"}]}}
    ]}
  ]
 }

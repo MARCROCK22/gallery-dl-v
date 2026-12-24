@@ -37,6 +37,18 @@
    "responses": [{"url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=863&pid=0&limit=100", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<posts offset=\"0\"><post height=\"600\" score=\"5\" file_url=\"https://img.example.org//images/4615/863ab.jpeg\" sample_url=\"https://img.example.org//samples/4615/sample_863ab.jpg\" rating=\"s\" tags=\" one two_&amp;_two \" id=\"863\" width=\"800\" md5=\"863ab\" created_at=\"Sat Dec 19 10:33:34 +0100 2009\" source=\"\"/></posts>"}]},
   {"url": "https://rule34.xxx/index.php?page=post&s=view&id=864",
    "responses": [{"url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=864&pid=0&limit=100", "text": "<error>Missing authentication. Go to api.example.org</error>"}]},
+  {"url": "https://rule34.xxx/index.php?page=post&s=view&id=865",
+   "options": {"tags": true, "notes": true, "api-key": "&api_key=k&user_id=7", "url": "file_url"},
+   "responses": [
+    {"url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=865&pid=0&limit=100&api_key=k&user_id=7", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<posts count=\"1\" offset=\"0\"><post height=\"600\" score=\"5\" file_url=\"https://api-cdn.rule34.xxx/images/1/865ab.png\" rating=\"s\" tags=\" one two_&amp;_two \" id=\"865\" width=\"800\" md5=\"865ab\" created_at=\"Sat Dec 19 10:33:34 +0100 2009\" source=\"\"/></posts>"},
+    {"url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&json=1&fields=tag_info&id=865&api_key=k&user_id=7", "json": [{"id": 865, "tag_info": [{"tag": "one", "count": 12, "type": "tag"}, {"tag": "some_artist", "count": 3, "type": "artist"}, {"tag": "two_&_two", "count": 1, "type": "tag"}, {"tag": "x", "count": 1, "type": "metadata"}]}]}
+   ]},
+  {"url": "https://rule34.xxx/index.php?page=post&s=view&id=866", "options": {"tags": true, "user-id": "1"},
+   "responses": [
+    {"url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&id=866&pid=0&limit=100", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<posts count=\"1\" offset=\"0\"><post height=\"600\" score=\"5\" file_url=\"https://api-cdn.rule34.xxx/images/1/866ab.png\" rating=\"s\" tags=\" one two_&amp;_two \" id=\"866\" width=\"800\" md5=\"866ab\" created_at=\"Sat Dec 19 10:33:34 +0100 2009\" source=\"\"/></posts>"},
+    {"url": "https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&json=1&fields=tag_info&id=866", "json": []}
+   ]},
+  {"url": "https://rule34.xxx/index.php?page=post&s=view&id=867", "options": {"api-key": "api_key=k&user=7"}},
   {"url": "https://xbooru.com/index.php?page=post&s=view&id=7",
    "responses": [{"url": "https://xbooru.com/index.php?page=dapi&s=post&q=index&id=7&pid=0&limit=100", "text": "<error>Search error: too many</error>"}]},
   {"url": "https://xbooru.com/index.php?page=post&s=view&id=8",
@@ -74,14 +86,17 @@
    ]},
   {"url": "https://tbib.org/index.php?page=pool&s=show&id=12",
    "responses": [{"url": "https://tbib.org/index.php?page=pool&s=show&id=12", "text": "<h4>Pool: </h4>"}]},
-  {"url": "https://hypnohub.net/index.php?page=favorites&s=view&id=13",
-   "skip": {"files": 60},
+  {"url": "https://hypnohub.net/index.php?page=favorites&s=view&id=13", "skip": {"files": 60},
    "responses": [
     {"url": "https://hypnohub.net/index.php?page=favorites&s=view&id=13&pid=50", "text": "<span class=\"thumb\" id=\"s5\"><a id=\"p5\" href=\"#\"></a></span><span class=\"thumb\" id=\"s6\"><a id=\"p6\" href=\"#\"></a></span>"},
-    {"url": "https://hypnohub.net/index.php?page=dapi&s=post&q=index&id=5", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<posts count=\"1\" offset=\"0\"><post height=\"600\" score=\"5\" file_url=\"https://img.example.org//images/4615/5ab.jpeg\" sample_url=\"https://img.example.org//samples/4615/sample_5ab.jpg\" rating=\"s\" tags=\" one two_&amp;_two \" id=\"5\" width=\"800\" md5=\"5ab\" created_at=\"Sat Dec 19 10:33:34 +0100 2009\" source=\"\"/></posts>"},
+    {"url": "https://hypnohub.net/index.php?page=dapi&s=post&q=index&id=5", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<posts count=\"1\" offset=\"0\"><post height=\"600\" score=\"5\" file_url=\"https://hypnohub.netimages/4615/5ab.jpeg\" sample_url=\"https://img.example.org//samples/4615/sample_5ab.jpg\" rating=\"s\" tags=\" one two_&amp;_two \" id=\"5\" width=\"800\" md5=\"5ab\" created_at=\"Sat Dec 19 10:33:34 +0100 2009\" source=\"\"/></posts>"},
     {"url": "https://hypnohub.net/index.php?page=dapi&s=post&q=index&id=6", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<posts count=\"1\" offset=\"0\"><post height=\"600\" score=\"5\" file_url=\"https://img.example.org//images/4615/6ab.jpeg\" sample_url=\"https://img.example.org//samples/4615/sample_6ab.jpg\" rating=\"s\" tags=\" one two_&amp;_two \" id=\"6\" width=\"800\" md5=\"6ab\" created_at=\"Sat Dec 19 10:33:34 +0100 2009\" source=\"\"/></posts>"}
    ]},
   {"url": "gelbooru_v02:https://booru.example.org/index.php?page=post&s=view&id=14",
-   "responses": [{"url": "https://booru.example.org/index.php?page=dapi&s=post&q=index&id=14&pid=0&limit=100", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<posts count=\"1\" offset=\"0\"><post height=\"600\" score=\"5\" file_url=\"https://img.example.org//images/4615/14ab.jpeg\" sample_url=\"https://img.example.org//samples/4615/sample_14ab.jpg\" rating=\"s\" tags=\" one two_&amp;_two \" id=\"14\" width=\"800\" md5=\"14ab\" created_at=\"Sat Dec 19 10:33:34 +0100 2009\" source=\"\"/></posts>"}]}
+   "responses": [{"url": "https://booru.example.org/index.php?page=dapi&s=post&q=index&id=14&pid=0&limit=100", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<posts count=\"1\" offset=\"0\"><post height=\"600\" score=\"5\" file_url=\"https://img.example.org//images/4615/14ab.jpeg\" sample_url=\"https://img.example.org//samples/4615/sample_14ab.jpg\" rating=\"s\" tags=\" one two_&amp;_two \" id=\"14\" width=\"800\" md5=\"14ab\" created_at=\"Sat Dec 19 10:33:34 +0100 2009\" source=\"\"/></posts>"}]},
+  {"url": "https://xbooru.com/index.php?page=post&s=list&tags=y", "skip": {"posts": 150},
+   "responses": [
+    {"url": "https://xbooru.com/index.php?page=dapi&s=post&q=index&tags=y&pid=1&limit=100", "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<posts count=\"1\" offset=\"0\"><post height=\"600\" score=\"5\" file_url=\"/images/3ab.gif\" rating=\"s\" tags=\" one two_&amp;_two \" id=\"3\" width=\"800\" md5=\"3ab\" created_at=\"Sat Dec 19 10:33:34 +0100 2009\" source=\"\"/></posts>"}
+   ]}
  ]
 }

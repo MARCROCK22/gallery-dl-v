@@ -4,7 +4,7 @@
 // it under the terms of the GNU General Public License version 2 as
 // published by the Free Software Foundation.
 
-// Extractors for https://www.civitai.com/
+// Extractors for https://civitai.com/ and https://civitai.red/
 module civitai
 
 import gallery_dl.dt
@@ -240,17 +240,20 @@ fn generator_of(list Value) Generator {
 struct Civitai {
 	extractor.Extractor
 mut:
-	api             Api = &CivitaiTrpcAPI{}
-	params          Value
-	reactions       bool // whether images() is upstream's _image_reactions()
-	image_quality   string
-	image_ext       string
-	video_quality   string
-	video_ext       string
-	meta_generation bool
-	meta_version    bool
-	meta_post       bool
-	meta_tags       bool
+	api              Api = &CivitaiTrpcAPI{}
+	params           Value
+	reactions        bool // whether images() is upstream's _image_reactions()
+	cursor           Value
+	cursor_update    bool = true
+	image_quality    string
+	image_ext        string
+	video_quality    string
+	video_quality_fb string
+	video_ext        string
+	meta_generation  bool
+	meta_version     bool
+	meta_post        bool
+	meta_tags        bool
 }
 
 // ModelSite is a site whose items() is model_items().
@@ -312,8 +315,10 @@ fn (mut x Civitai) init() ! {
 	} else if !option_video.is_none() && quality != '' {
 		x.video_quality = x.image_quality
 	} else {
-		x.video_quality = 'original=true,quality=100'
+		x.video_quality = 'original'
 	}
+	x.video_quality_fb = x.config('quality-fallback',
+		v('transcode=true,original=true,quality=100')).str()
 	x.video_ext = 'webm'
 
 	metadata := x.config('metadata')
@@ -409,9 +414,18 @@ fn (mut x Civitai) image_items(mut s ImageSite) ! {
 		data.set('url', url)
 		text.nameext_from_url(url, data)
 		x.default_extension(data, file)!
+		if file.has('_fallback') {
+			data.set('_fallback', file.pop('_fallback'))
+		}
 		x.yield_directory(data)!
 		x.yield_url(url, data)!
 	})!
+}
+
+fn (mut x Civitai) finalize(status int) ! {
+	if status != 0 && x.cursor.truthy() {
+		x.log.info("Use '-o cursor=${x.cursor}' to continue downloading from the current position")
+	}
 }
 
 // default_extension sets the extension if the URL has none.
@@ -451,7 +465,13 @@ fn (x &Civitai) image_url(image Value) !string {
 		}
 		name = '${image.get('id')}.${ext}'
 	}
-	return 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/${url}/${quality}/${name}'
+
+	base := 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/${url}/'
+	if !video {
+		return '${base}${quality}/${name}'
+	}
+	image.set('_fallback', value.tuple([v('${base}${x.video_quality_fb}/${name}')]))
+	return 'https://image-b2.civitai.com/file/civitai-media-cache/${url}/${quality}'
 }
 
 fn (mut x Civitai) image_results(images Generator, emit Emit) ! {
@@ -465,11 +485,14 @@ fn (mut x Civitai) image_results(images Generator, emit Emit) ! {
 			'url':  v(x.image_url(file)!)
 		}))
 		x.default_extension(data, file)!
+		if file.has('_fallback') {
+			data.set('_fallback', file.pop('_fallback'))
+		}
 		filename := data.at('filename')!.str()
 		if !file.has('id') && filename != '' && filename.runes().all(unicodedata.is_decimal(it)) {
 			file.set('id', text.parse_int(filename))
 		}
-		if !file.has('date') {
+		if !file.has('date') && file.has('createdAt') {
 			file.set('date', dt.parse_iso(file.at('createdAt')!))
 		}
 		if x.meta_generation {
@@ -494,9 +517,28 @@ fn (mut x Civitai) image_reactions(emit Emit) ! {
 	x.api.images(params, emit)!
 }
 
+fn (mut x Civitai) init_cursor() Value {
+	cursor := x.config('cursor', v(true))
+	if !cursor.truthy() {
+		x.cursor_update = false
+	} else if cursor.is_str() {
+		return cursor
+	}
+	return value.none_
+}
+
+fn (mut x Civitai) update_cursor(cursor Value) Value {
+	if !x.cursor_update {
+		return cursor
+	}
+	x.log.debug('Cursor: ${cursor}')
+	x.cursor = cursor
+	return cursor
+}
+
 fn (mut x Civitai) require_auth() ! {
 	if !x.api.headers.has('Authorization')
-		&& x.cookies.get_or('__Secure-civitai-token', '', '.civitai.com') == '' {
+		&& x.cookies.get_or('__Secure-civitai-token', '', '.civitai.red') == '' {
 		// upstream wants to raise an AuthRequired error with 'api-key' and 'authenticated cookies',
 		// but looks for it in `self.extractor.exc`
 		return value.new_error('AttributeError', "'${x.name}' object has no attribute 'extractor'")
@@ -746,22 +788,38 @@ struct CivitaiCollection {
 }
 
 fn (mut x CivitaiCollection) items() ! {
-	x.image_items(mut x)!
-}
-
-fn (mut x CivitaiCollection) images(emit Emit) ! {
 	cid := v(x.group(0)).to_int()!
 	col := x.api.collection(cid)!
 	x.kwdict.set('collection', col)
 	x.kwdict.set('user_collection', col.pop('user'))
 
-	x.api.images_raw(dict({
+	x.params = dict({
 		'collectionId':  cid
 		'period':        x.api.param_period()!
 		'sort':          x.api.param_sort()!
 		'browsingLevel': x.api.nsfw
 		'include':       v(['cosmetics'])
-	}), emit)!
+	})
+
+	ctype := text.lower(col.get('type').or_(v('')).as_str('lower')!)
+	match ctype {
+		'image' { x.image_items(mut x)! }
+		'post' { x.post_items(mut x)! }
+		'model' { x.model_items(mut x)! }
+		else { x.log.warning("Unsupported collection type '${ctype}'") }
+	}
+}
+
+fn (mut x CivitaiCollection) images(emit Emit) ! {
+	x.api.images_raw(x.params, emit)!
+}
+
+fn (mut x CivitaiCollection) posts(emit Emit) ! {
+	x.api.posts_raw(x.params, emit)!
+}
+
+fn (mut x CivitaiCollection) models(emit Emit) ! {
+	x.api.models_raw(x.params, emit)!
 }
 
 struct CivitaiPost {

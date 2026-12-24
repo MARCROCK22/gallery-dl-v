@@ -1,42 +1,83 @@
 {
  "responses": [],
  "cases": [
-  {"url": "https://hiperdex.com/manga/some-manga/chapter-12-5/", "responses": [
-    {"url": "https://hiperdex.com/manga/some-manga/chapter-12-5/", "text": "<img id=\"image-0\" src=\"\n\thttps://img.example.org/a/1.jpg\" class=\"x\"><img id=\"image-1\"  data-src=\"https://img.example.org/a/2.jpg \"><img id=\"logo\" src=\"https://img.example.org/no.jpg\">"},
-    {"url": "https://hiperdex.com/manga/some-manga/", "text": "<meta property=\"og:url\" content=\"https://hiperdex.com/manga/some-manga/\"><span property=\"name\" title=\"Some &amp; Manga\"></span><span id=\"averagerate\"> 4.5</span><div class=\"author-content\"><a>One</a>, <a>Two</a></div><div class=\"artist-content\"><a>Three</a></div><div class=\"genres-content\"><a>Action</a>, <a>Drama</a>, <a>Boys &amp; Girls</a></div><div class=\"summary-content\"> Manhwa </div><div class=\"summary-content\"><a>2019</a></div><div class=\"summary-content\">\nOnGoing\n</div><div class=\"description-summary\"><p>One &lt;b&gt;&amp;amp; two</p></div>"}
+  {"url": "https://hiperdex.com/manga/some-manga/12.5/", "responses": [
+    {"url": "https://hiperdex.com/manga/some-manga/12.5", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {"id": "cm1", "slug": "some-manga", "title": "Some & Manga", "synopsis": "One & two", "coverUrl": "https://img.example.org/cover.webp", "status": "ongoing", "type": "manhwa", "rating": 4.5, "authors": ["One", "Two"], "artists": ["Three"], "genres": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "createdAt": "2024-02-03T04:05:06.789Z", "updatedAt": "2025-02-03T04:05:06.000Z"}}}}},
+    {"url": "https://hiperdex.com/api/trpc/reader.chapterPages?input=*", "json": {"result": {"data": {"json": [{"id": "p2", "pageOrder": 2, "webpUrl": "https://img.example.org/a/2.webp", "width": 800}, {"id": "p1", "pageOrder": 1, "webpUrl": "https://img.example.org/a/1.webp", "width": 800}, {"id": "p2", "pageOrder": 2, "webpUrl": "https://img.example.org/a/2b.jpg?x", "width": 800}, {"id": "p0", "pageOrder": 0, "webpUrl": "https://img.example.org/a/0.webp", "width": 800, "extension": "jxl"}]}}}}
   ]},
-  {"url": "www.1sthiperdex2.com/mangas/Some-Manga/chapter-3-end", "options": {"page-reverse": true}, "responses": [
-    {"url": "https://www.1sthiperdex2.com/mangas/Some-Manga/chapter-3-end/", "text": "<img id=\"image-0\" src=\"\n\thttps://img.example.org/a/1.jpg\" class=\"x\"><img id=\"image-1\"  data-src=\"https://img.example.org/a/2.jpg \"><img id=\"logo\" src=\"https://img.example.org/no.jpg\">"},
-    {"url": "https://www.1sthiperdex2.com/manga/some-manga/", "text": "<meta property=\"og:url\" content=\"https://hiperdex.com/manga/some-manga/\"><span property=\"name\" title=\"Some &amp; Manga\"></span><span id=\"averagerate\"> 4.5</span><div class=\"author-content\"><a>One</a>, <a>Two</a></div><div class=\"artist-content\"><a>Three</a></div><div class=\"genres-content\"><a>Action</a>, <a>Drama</a>, <a>Boys &amp; Girls</a></div><div class=\"summary-content\"> Manhwa </div><div class=\"summary-content\"><a>2019</a></div><div class=\"summary-content\">\nOnGoing\n</div><div class=\"description-summary\"><p>One &lt;b&gt;&amp;amp; two</p></div>"}
+  {"url": "www.1sthiperdex2.com/mangas/Some-Manga/3", "options": {"page-reverse": true}, "responses": [
+    {"url": "https://www.1sthiperdex2.com/mangas/Some-Manga/3", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {"id": "cm1", "slug": "some-manga", "title": "Some & Manga", "synopsis": "One & two", "coverUrl": "https://img.example.org/cover.webp", "status": "ongoing", "type": "manhwa", "rating": 4.5, "authors": ["One", "Two"], "artists": ["Three"], "genres": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "createdAt": "2024-02-03T04:05:06.789Z", "updatedAt": "2025-02-03T04:05:06.000Z"}}}}},
+    {"url": "https://hiperdex.com/api/trpc/reader.chapterPages?input=*", "json": {"result": {"data": {"json": [{"id": "p1", "pageOrder": 1, "webpUrl": "https://img.example.org/a/1.webp", "width": 800}, {"id": "p2", "pageOrder": 2, "webpUrl": "https://img.example.org/a/2.webp", "width": 800}]}}}}
   ]},
   {"url": "http://hipertoon.com/manga/some-manga/oneshot/", "responses": [
-    {"url": "http://hipertoon.com/manga/some-manga/oneshot/", "text": ""},
-    {"url": "http://hipertoon.com/manga/some-manga/", "text": ""}
+    {"url": "http://hipertoon.com/manga/some-manga/oneshot", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {"id": "cm1", "slug": "some-manga", "title": "Some & Manga", "synopsis": "One & two", "coverUrl": "https://img.example.org/cover.webp", "status": "ongoing", "type": "manhwa", "rating": 4.5, "authors": ["One", "Two"], "artists": ["Three"], "genres": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "createdAt": "2024-02-03T04:05:06.789Z", "updatedAt": "2025-02-03T04:05:06.000Z"}}}}}
   ]},
   {"url": "https://hiperdex.com/manga/some-manga/chapter-12-5/", "responses": [
-    {"url": "https://hiperdex.com/manga/some-manga/chapter-12-5/", "text": "", "status": 404, "reason": "Not Found"}
+    {"url": "https://hiperdex.com/manga/some-manga/chapter-12-5", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {"id": "cm1", "slug": "some-manga", "title": "Some & Manga", "synopsis": "One & two", "coverUrl": "https://img.example.org/cover.webp", "status": "ongoing", "type": "manhwa", "rating": 4.5, "authors": ["One", "Two"], "artists": ["Three"], "genres": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "createdAt": "2024-02-03T04:05:06.789Z", "updatedAt": "2025-02-03T04:05:06.000Z"}}}}}
   ]},
-  {"url": "https://hiperdex.com/manga/some-manga/chapter-12-5/", "responses": [
-    {"url": "https://hiperdex.com/manga/some-manga/chapter-12-5/", "text": "<img id=\"image-0\" src=\"\n\thttps://img.example.org/a/1.jpg\" class=\"x\"><img id=\"image-1\"  data-src=\"https://img.example.org/a/2.jpg \"><img id=\"logo\" src=\"https://img.example.org/no.jpg\">"},
-    {"url": "https://hiperdex.com/manga/some-manga/", "text": "", "status": 404, "reason": "Not Found"}
+  {"url": "https://hiperdex.com/manga/some-manga/chapter-3-end", "responses": [
+    {"url": "https://hiperdex.com/manga/some-manga/chapter-3-end", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {"id": "cm1", "slug": "some-manga", "title": "Some & Manga", "synopsis": "One & two", "coverUrl": "https://img.example.org/cover.webp", "status": "ongoing", "type": "manhwa", "rating": 4.5, "authors": ["One", "Two"], "artists": ["Three"], "genres": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "createdAt": "2024-02-03T04:05:06.789Z", "updatedAt": "2025-02-03T04:05:06.000Z"}}}}}
+  ]},
+  {"url": "https://hiperdex.com/manga/some-manga/7", "responses": [
+    {"url": "https://hiperdex.com/manga/some-manga/7", "text": "<html>", "status": 404, "reason": "Not Found"}
+  ]},
+  {"url": "https://hiperdex.com/manga/some-manga/8", "responses": [
+    {"url": "https://hiperdex.com/manga/some-manga/8", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "status": 404, "reason": "Not Found", "json": {"error": {"json": {"message": "x"}}}}
+  ]},
+  {"url": "https://hiperdex.com/manga/some-manga/9", "responses": [
+    {"url": "https://hiperdex.com/manga/some-manga/9", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {}}}}},
+    {"url": "https://hiperdex.com/api/trpc/reader.chapterPages?input=*", "json": {"result": {"data": {"json": []}}}}
+  ]},
+  {"url": "https://hiperdex.com/manga/some-manga/10", "responses": [
+    {"url": "https://hiperdex.com/manga/some-manga/10", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {"id": "cm1", "slug": "some-manga", "title": "Some & Manga", "synopsis": "One & two", "coverUrl": "https://img.example.org/cover.webp", "status": "ongoing", "type": "manhwa", "rating": 4.5, "authors": ["One", "Two"], "artists": ["Three"], "genres": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "createdAt": "2024-02-03T04:05:06.789Z", "updatedAt": "2025-02-03T04:05:06.000Z"}}}}},
+    {"url": "https://hiperdex.com/api/trpc/reader.chapterPages?input=*", "json": {"result": {"data": {"json": [{"id": "p1", "pageOrder": 1, "webpUrl": "https://img.example.org/a/1.webp", "width": 800}, {"id": "pNone", "pageOrder": null, "webpUrl": "https://img.example.org/a/None.webp", "width": 800}, {"id": "p2", "pageOrder": 2, "webpUrl": "https://img.example.org/a/2.webp", "width": 800}]}}}}
+  ]},
+  {"url": "https://hiperdex.com/manga/some-manga/11", "responses": [
+    {"url": "https://hiperdex.com/manga/some-manga/11", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {"id": "cm1", "slug": "some-manga", "title": "Some & Manga", "synopsis": "One & two", "coverUrl": "https://img.example.org/cover.webp", "status": "ongoing", "type": "manhwa", "rating": 4.5, "authors": ["One", "Two"], "artists": ["Three"], "genres": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "createdAt": "2024-02-03T04:05:06.789Z", "updatedAt": "2025-02-03T04:05:06.000Z"}}}}},
+    {"url": "https://hiperdex.com/api/trpc/reader.chapterPages?input=*", "json": {"result": {"data": {"json": [{"webpUrl": "https://img.example.org/a/x.webp"}]}}}}
+  ]},
+  {"url": "https://hiperdex.com/manga/some-manga/11", "responses": [
+    {"url": "https://hiperdex.com/manga/some-manga/11", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {"id": "cm1", "slug": "some-manga", "title": "Some & Manga", "synopsis": "One & two", "coverUrl": "https://img.example.org/cover.webp", "status": "ongoing", "type": "manhwa", "rating": 4.5, "authors": ["One", "Two"], "artists": ["Three"], "genres": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "createdAt": "2024-02-03T04:05:06.789Z", "updatedAt": "2025-02-03T04:05:06.000Z"}}}}},
+    {"url": "https://hiperdex.com/api/trpc/reader.chapterPages?input=*", "json": {"result": {"data": {"json": [{"url": "https://img.example.org/a/x.webp"}]}}}}
   ]},
   {"url": "https://hiperdex.com/manga/some-manga/", "responses": [
-    {"url": "https://hiperdex.com/manga/some-manga/", "text": "<meta property=\"og:url\" content=\"https://hiperdex.com/manga/some-manga/\"><span property=\"name\" title=\"Some &amp; Manga\"></span><span id=\"averagerate\"> 4.5</span><div class=\"author-content\"><a>One</a>, <a>Two</a></div><div class=\"artist-content\"><a>Three</a></div><div class=\"genres-content\"><a>Action</a>, <a>Drama</a>, <a>Boys &amp; Girls</a></div><div class=\"summary-content\"> Manhwa </div><div class=\"summary-content\"><a>2019</a></div><div class=\"summary-content\">\nOnGoing\n</div><div class=\"description-summary\"><p>One &lt;b&gt;&amp;amp; two</p></div>"},
-    {"url": "https://hiperdex.com/manga/some-manga/ajax/chapters/", "text": "<li class=\"wp-manga-chapter  \"><a href=\"https://hiperdex.com/manga/some-manga/chapter-12-5/\">x</a></li><li class=\"wp-manga-chapter  \"><a href=\"https://hiperdex.com/manga/some-manga/chapter-3-end/\">x</a></li><li class=\"wp-manga-chapter  \"><a href=\"https://hiperdex.com/manga/some-manga/chapter-2\">x</a></li><li class=\"wp-manga-chapter  \"><a href=\"https://hiperdex.com/manga/some-manga/oneshot/\">x</a></li>", "method": "POST"}
+    {"url": "https://hiperdex.com/manga/some-manga", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {"id": "cm1", "slug": "some-manga", "title": "Some & Manga", "synopsis": "One & two", "coverUrl": "https://img.example.org/cover.webp", "status": "ongoing", "type": "manhwa", "rating": 4.5, "authors": ["One", "Two"], "artists": ["Three"], "genres": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "createdAt": "2024-02-03T04:05:06.789Z", "updatedAt": "2025-02-03T04:05:06.000Z"}}}}},
+    {"url": "https://hiperdex.com/api/trpc/series.chapters?input=*", "json": {"result": {"data": {"json": [{"id": "c1", "number": 1, "title": "First", "createdAt": "2024-03-03T04:05:06.789Z", "updatedAt": "2024-04-03T04:05:06.789Z"}, {"id": "c2", "number": 12.5, "title": null, "chapter": "x", "createdAt": null}, {"id": "c3", "number": "3-end", "manga": "Other"}]}}}}
   ]},
   {"url": "hiperdex.top/manga/Some-Manga", "options": {"chapter-reverse": true}, "responses": [
-    {"url": "https://hiperdex.top/manga/Some-Manga/", "text": "<meta property=\"og:url\" content=\"https://hiperdex.top/manga/sömé manga/\"><span property=\"name\" title=\"Some &amp; Manga\"></span><span id=\"averagerate\"> 4.5</span><div class=\"author-content\"><a>One</a>, <a>Two</a></div><div class=\"artist-content\"><a>Three</a></div><div class=\"genres-content\"><a>Action</a>, <a>Drama</a>, <a>Boys &amp; Girls</a></div><div class=\"summary-content\"> Manhwa </div><div class=\"summary-content\"><a>2019</a></div><div class=\"summary-content\">\nOnGoing\n</div><div class=\"description-summary\"><p>One &lt;b&gt;&amp;amp; two</p></div>"},
-    {"url": "https://hiperdex.top/manga/s%C3%B6m%C3%A9%20manga/ajax/chapters/", "text": "<li class=\"wp-manga-chapter  \"><a href=\"https://hiperdex.top/manga/some-manga/chapter-12-5/\">x</a></li><li class=\"wp-manga-chapter  \"><a href=\"https://hiperdex.top/manga/some-manga/chapter-3-end/\">x</a></li><li class=\"wp-manga-chapter  \"><a href=\"https://hiperdex.top/manga/some-manga/chapter-2\">x</a></li><li class=\"wp-manga-chapter  \"><a href=\"https://hiperdex.top/manga/some-manga/oneshot/\">x</a></li>", "method": "POST"},
-    {"url": "https://hiperdex.top/manga/some-manga/", "text": "<meta property=\"og:url\" content=\"https://hiperdex.top/y/\"><span property=\"name\" title=\"Some &amp; Manga\"></span><span id=\"averagerate\"> 4.5</span><div class=\"author-content\"><a>One</a>, <a>Two</a></div><div class=\"artist-content\"><a>Three</a></div><div class=\"genres-content\"><a>Action</a>, <a>Drama</a>, <a>Boys &amp; Girls</a></div><div class=\"summary-content\"> Manhwa </div><div class=\"summary-content\"><a>2019</a></div><div class=\"summary-content\">\nOnGoing\n</div><div class=\"description-summary\"><p>One &lt;b&gt;&amp;amp; two</p></div>"}
+    {"url": "https://hiperdex.top/manga/Some-Manga", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {"id": "cm1", "slug": "some-manga-2", "title": "Some & Manga", "synopsis": "One & two", "coverUrl": "https://img.example.org/cover.webp", "status": "ongoing", "type": "manhwa", "rating": 4.5, "authors": ["One", "Two"], "artists": ["Three"], "genres": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "createdAt": "2024-02-03T04:05:06.789Z", "updatedAt": "2025-02-03T04:05:06.000Z"}}}}},
+    {"url": "https://hiperdex.com/api/trpc/series.chapters?input=*", "json": {"result": {"data": {"json": [{"id": "c1", "number": 1, "title": "First", "createdAt": "2024-03-03T04:05:06.789Z", "updatedAt": "2024-04-03T04:05:06.789Z"}, {"id": "c2", "number": 12.5, "title": null, "chapter": "x", "createdAt": null}, {"id": "c3", "number": "3-end", "manga": "Other"}]}}}},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {"id": "cm1", "slug": "some-manga", "title": "Other", "synopsis": "One & two", "coverUrl": "https://img.example.org/cover.webp", "status": "ongoing", "type": "manhwa", "rating": 4.5, "authors": ["One", "Two"], "artists": ["Three"], "genres": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "createdAt": "2024-02-03T04:05:06.789Z", "updatedAt": "2025-02-03T04:05:06.000Z"}}}}}
   ]},
-  {"url": "https://hiperdex.com/manga/some-manga/", "responses": [
-    {"url": "https://hiperdex.com/manga/some-manga/", "text": ""},
-    {"url": "https://hiperdex.com/manga/some-manga/", "text": "<meta property=\"og:url\" content=\"https://hiperdex.com/manga/some-manga/\"><span property=\"name\" title=\"Some &amp; Manga\"></span><span id=\"averagerate\"> 4.5</span><div class=\"author-content\"><a>One</a>, <a>Two</a></div><div class=\"artist-content\"><a>Three</a></div><div class=\"genres-content\"><a>Action</a>, <a>Drama</a>, <a>Boys &amp; Girls</a></div><div class=\"summary-content\"> Manhwa </div><div class=\"summary-content\"><a>2019</a></div><div class=\"summary-content\">\nOnGoing\n</div><div class=\"description-summary\"><p>One &lt;b&gt;&amp;amp; two</p></div>"},
-    {"url": "https://hiperdex.com/manga/some-manga/ajax/chapters/", "text": "", "method": "POST"}
+  {"url": "https://hiperdex.com/manga/some-manga", "responses": [
+    {"url": "https://hiperdex.com/manga/some-manga", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {"id": "cm1", "slug": "some-manga", "title": "Some & Manga", "synopsis": "One & two", "coverUrl": "https://img.example.org/cover.webp", "status": "ongoing", "type": "manhwa", "rating": 4.5, "authors": ["One", "Two"], "artists": ["Three"], "genres": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "createdAt": "2024-02-03T04:05:06.789Z", "updatedAt": "2025-02-03T04:05:06.000Z"}}}}},
+    {"url": "https://hiperdex.com/api/trpc/series.chapters?input=*", "json": {"result": {"data": {"json": []}}}}
   ]},
-  {"url": "https://hiperdex.com/manga/some-manga/", "responses": [
-    {"url": "https://hiperdex.com/manga/some-manga/", "text": "<meta property=\"og:url\" content=\"https://hiperdex.com/manga/some-manga/\">"},
-    {"url": "https://hiperdex.com/manga/some-manga/ajax/chapters/", "text": "<li class=\"wp-manga-chapter  \"><a href=\"https://hiperdex.com/manga/some-manga/chapter-12-5/\">x</a></li><li class=\"wp-manga-chapter  \"><a href=\"https://hiperdex.com/manga/some-manga/chapter-3-end/\">x</a></li><li class=\"wp-manga-chapter  \"><a href=\"https://hiperdex.com/manga/some-manga/chapter-2\">x</a></li><li class=\"wp-manga-chapter  \"><a href=\"https://hiperdex.com/manga/some-manga/oneshot/\">x</a></li>", "method": "POST"}
+  {"url": "https://hiperdex.com/manga/some-manga", "responses": [
+    {"url": "https://hiperdex.com/manga/some-manga", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": {"id": null, "slug": "some-manga", "title": "Some & Manga", "synopsis": "One & two", "coverUrl": "https://img.example.org/cover.webp", "status": "ongoing", "type": "manhwa", "rating": 4.5, "authors": ["One", "Two"], "artists": ["Three"], "genres": [{"id": 1, "name": "Action"}, {"id": 2, "name": "Drama"}], "createdAt": "2024-02-03T04:05:06.789Z", "updatedAt": "2025-02-03T04:05:06.000Z"}}}}},
+    {"url": "https://hiperdex.com/api/trpc/series.chapters?input=*", "json": {"result": {"data": {"json": [{"id": "c1"}]}}}}
+  ]},
+  {"url": "https://hiperdex.com/manga/some-manga", "responses": [
+    {"url": "https://hiperdex.com/manga/some-manga", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/series.bySlugWithGenres?input=*", "json": {"result": {"data": {"json": null}}}}
+  ]},
+  {"url": "https://hiperdex.com/manga/some-manga", "responses": [
+    {"url": "https://hiperdex.com/manga/some-manga", "text": "<html>"},
+    {"url": "https://hiperdex.com/api/trpc/*", "json": {"result": {}}}
   ]},
   {"url": "https://hiperdex.com/manga-artist/one/", "responses": [
     {"url": "https://hiperdex.com/manga-artist/one/", "text": "<div id=\"manga-item-1\"><a href=\"https://hiperdex.com/manga/some-manga/\"><img src=\"x\"></a></div><div id=\"manga-item-2\"><a href=\"https://hiperdex.com/manga/other/\"><img src=\"y\"></a></div>"}

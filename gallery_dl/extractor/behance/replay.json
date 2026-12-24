@@ -1,6 +1,5 @@
 {
  "files": ["utils/behance_graphql.py"],
- "responses": [],
  "cases": [
   {"url": "https://www.behance.net/gallery/123/Some-Name",
    "responses": [
@@ -21,6 +20,24 @@
   {"url": "https://www.behance.net/gallery/123",
    "responses": [
     {"url": "https://www.behance.net/gallery/123/a", "text": "<html><script type=\"application/json\" id=\"beconfig-store_state\">{\"project\": {\"project\": {\"id\": 123, \"name\": \"Some Name\", \"url\": \"https://www.behance.net/gallery/123/Some-Name\", \"modules\": [], \"publishedOn\": 1500000000, \"owners\": [{\"displayName\": \"Some One\"}, {\"display_name\": \"Other\", \"displayName\": \"x\"}], \"fields\": [{\"label\": \"Photo\"}, {\"name\": \"Art\", \"label\": \"x\"}], \"tags\": [{\"id\": 1, \"title\": \"one\"}, {\"id\": 2, \"title\": \"two\"}], \"creator\": {\"id\": 3, \"url\": \"https://www.behance.net/someone\"}, \"matureAccess\": \"logged-out\"}}}</script></html>"}
+   ]},
+  {"url": "https://www.behance.net/gallery/123",
+   "responses": [
+    {"url": "https://www.behance.net/gallery/123/a", "status": 403, "reason": "Forbidden", "text": "<script>document.cookie = \"js_challenge_value=abc123; path=/\";</script>"},
+    {"url": "https://www.behance.net/gallery/123/a", "text": "<html><script type=\"application/json\" id=\"beconfig-store_state\">{\"project\": {\"project\": {\"id\": 123, \"name\": \"Some Name\", \"url\": \"https://www.behance.net/gallery/123/Some-Name\", \"modules\": [], \"publishedOn\": 1500000000, \"owners\": [{\"displayName\": \"Some One\"}, {\"display_name\": \"Other\", \"displayName\": \"x\"}], \"fields\": [{\"label\": \"Photo\"}, {\"name\": \"Art\", \"label\": \"x\"}], \"tags\": [{\"id\": 1, \"title\": \"one\"}, {\"id\": 2, \"title\": \"two\"}], \"creator\": {\"id\": 3, \"url\": \"https://www.behance.net/someone\"}, \"matureAccess\": \"allowed\"}}}</script></html>"}
+   ]},
+  {"url": "https://www.behance.net/gallery/123",
+   "responses": [
+    {"url": "https://www.behance.net/gallery/123/a", "status": 403, "reason": "Forbidden", "text": "<script>document.cookie = \"js_challenge_value=abc123; path=/\";</script>"},
+    {"url": "https://www.behance.net/gallery/123/a", "status": 403, "reason": "Forbidden", "text": "<script>document.cookie = \"js_challenge_value=def; path=/\";</script>"}
+   ]},
+  {"url": "https://www.behance.net/gallery/123",
+   "responses": [
+    {"url": "https://www.behance.net/gallery/123/a", "status": 403, "reason": "Forbidden", "text": "<html>js_challenge_value=;</html>"}
+   ]},
+  {"url": "https://www.behance.net/gallery/123",
+   "responses": [
+    {"url": "https://www.behance.net/gallery/123/a", "status": 404, "reason": "Not Found", "text": "js_challenge_value=abc;"}
    ]},
   {"url": "https://www.behance.net/gallery/123",
    "responses": [
@@ -81,7 +98,7 @@
     {"url": "https://www.behance.net/v3/graphql", "json": {"data": {"moodboard": {"items": {"nodes": [{"id": 0, "entity": {"id": 1, "name": "Name 1", "url": "https://www.behance.net/gallery/1/Name", "owners": [{"displayName": "A"}, {"displayName": "B"}], "fields": [{"label": "F"}]}}], "pageInfo": {"hasNextPage": true, "endCursor": "NDA="}}}}}, "method": "POST"},
     {"url": "https://www.behance.net/v3/graphql", "json": {"data": {"moodboard": {"items": {"nodes": [{"id": 0, "entity": {"id": 2, "name": "Name 2", "url": "https://www.behance.net/gallery/2/Name", "owners": [{"displayName": "A"}, {"displayName": "B"}], "fields": [{"label": "F"}], "tags": [{"title": "t"}]}}, {"id": 1, "entity": {"id": 3, "name": "Name 3", "url": "https://www.behance.net/gallery/3/Name", "owners": [{"displayName": "A"}, {"displayName": "B"}], "fields": [{"label": "F"}], "tags": [{"title": "t"}]}}], "pageInfo": {"hasNextPage": false, "endCursor": null}}}}}, "method": "POST"}
    ]},
-  {"url": "https://www.behance.net/collection/456",
+  {"url": "behance.net/moodboard/456/Name",
    "responses": [
     {"url": "https://www.behance.net/v3/graphql", "json": {"data": {"moodboard": {"items": {"nodes": [{"id": 1, "entity": null}], "pageInfo": {"hasNextPage": false}}}}}, "method": "POST"}
    ]}

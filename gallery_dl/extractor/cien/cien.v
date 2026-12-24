@@ -9,6 +9,7 @@ module cien
 
 import gallery_dl.dt
 import gallery_dl.extractor { Class, Extractor, Site }
+import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.value { Value, new_list, v }
 
@@ -100,6 +101,9 @@ fn (mut x Cien) pagination_articles(url string, params Value) ! {
 	}
 }
 
+// article_files finds the files of an article in the order of its page.
+const article_files = re.re(r'(?s)(?:class="file-player-image(.+?)</figure>|<vue-file-player(.+?)</vue-file-player>|class="downloadBlock(.+?)</div>|<vue-image-gallery(.+?)</vue-image-gallery>)')
+
 struct CienArticle {
 	Cien
 }
@@ -140,15 +144,38 @@ fn (mut x CienArticle) extract_files(page string) !Value {
 	files := new_list()
 
 	mut filetypes := x.config('files')
-	if filetypes.is_none() {
+	if filetypes.is_str() {
+		filetypes = v(filetypes.s.split(','))
+	}
+	// docs/configuration.rst calls this option 'order', which upstream does not look at either
+	if x.config('order-files') == v('article') {
+		every := filetypes.is_none()
+		if !every && filetypes.contains('cover') {
+			extract_files_cover(page, files)
+		}
+		dl_image := every || filetypes.contains('image')
+		dl_video := every || filetypes.contains('video')
+		dl_gallery := every || filetypes.contains('gallery')
+		dl_download := every || filetypes.contains('download')
+
+		for groups in article_files.findall_groups(page) {
+			image, video, download, gallery := groups[0], groups[1], groups[2], groups[3]
+			if image != '' && dl_image {
+				files.push(extract_image(image))
+			} else if video != '' && dl_video {
+				files.push(extract_video(video))
+			} else if download != '' && dl_download {
+				files.push(extract_download(download))
+			} else if gallery != '' && dl_gallery {
+				files.extend(x.extract_gallery(gallery)!)
+			}
+		}
+	} else if filetypes.is_none() {
 		extract_files_image(page, files)
 		extract_files_video(page, files)
 		extract_files_download(page, files)
 		x.extract_files_gallery(page, files)!
 	} else {
-		if filetypes.is_str() {
-			filetypes = v(filetypes.s.split(','))
-		}
 		for ft in filetypes.iter()! {
 			name := ft.as_str('rstrip')!.trim_right('s')
 			match name {
@@ -166,71 +193,90 @@ fn (mut x CienArticle) extract_files(page string) !Value {
 }
 
 fn extract_files_cover(page string, files Value) {
-	files.push(value.dict({
-		'url':  v(text.extr(page, 'property="og:image"\n          content="', '"'))
-		'type': v('cover')
-	}))
+	url := text.extr(page, 'property="og:image"\n          content="', '"')
+	if url != '' {
+		files.push(value.dict({
+			'url':  v(url)
+			'type': v('cover')
+		}))
+	}
 }
 
 fn extract_files_image(page string, files Value) {
 	for image in text.extract_iter(page, 'class="file-player-image"', '</figure>') {
-		size := text.extr(image, ' data-size="', '"')
-		w, _, h := text.partition(size, 'x')
-
-		files.push(value.dict({
-			'url':    v(text.extr(image, ' data-raw="', '"'))
-			'width':  v(text.parse_int(w))
-			'height': v(text.parse_int(h))
-			'type':   v('image')
-		}))
+		files.push(extract_image(image))
 	}
 }
 
 fn extract_files_video(page string, files Value) {
 	for video in text.extract_iter(page, '<vue-file-player', '</vue-file-player>') {
-		path := text.extr(video, ' base-path="', '"')
-		name := text.extr(video, ' file-name="', '"')
-		auth := text.extr(video, ' auth-key="', '"')
-
-		file := text.nameext_from_url(name)
-		file.set('url', '${path}video-web.mp4?${auth}')
-		file.set('type', 'video')
-		files.push(file)
+		files.push(extract_video(video))
 	}
 }
 
 fn extract_files_download(page string, files Value) {
 	for download in text.extract_iter(page, 'class="downloadBlock', '</div>') {
-		name, _, _ := text.rpartition(text.extr(download, '<p>', '<'), ' ')
-
-		file := text.nameext_from_url(name)
-		file.set('url', text.extr(download, ' href="', '"'))
-		file.set('type', 'download')
-		files.push(file)
+		files.push(extract_download(download))
 	}
 }
 
+// extract_files_gallery ends with a TypeError in gallery-dl, which calls `files.extend(gallery, self)`.
 fn (mut x CienArticle) extract_files_gallery(page string, files Value) ! {
 	for gallery in text.extract_iter(page, '<vue-image-gallery', '</vue-image-gallery>') {
-		mut url := x.root + '/api/creator/gallery/images'
-		params := v({
-			'hash':       text.extr(gallery, ' hash="', '"')
-			'gallery_id': text.extr(gallery, ' gallery-id="', '"')
-			'time':       text.extr(gallery, ' time="', '"')
-		})
-		data := x.request_json(url, params: params)!
-		url = x.root + '/api/creator/gallery/imagePath'
-
-		for i, file_id in data.at('imgList')!.iter()! {
-			params.set('page', i)
-			params.set('file_id', file_id)
-			path := x.request_json(url, params: params)!.at('path')!
-
-			file := params.copy()
-			file.set('url', path)
-			files.push(file)
-		}
+		files.extend(x.extract_gallery(gallery)!)
 	}
+}
+
+fn extract_image(html string) Value {
+	size := text.extr(html, ' data-size="', '"')
+	w, _, h := text.partition(size, 'x')
+	return value.dict({
+		'url':    v(text.extr(html, ' data-raw="', '"'))
+		'width':  v(text.parse_int(w))
+		'height': v(text.parse_int(h))
+		'type':   v('image')
+	})
+}
+
+fn extract_video(html string) Value {
+	path := text.extr(html, ' base-path="', '"')
+	name := text.extr(html, ' file-name="', '"')
+	auth := text.extr(html, ' auth-key="', '"')
+
+	return text.nameext_from_name(name, value.dict({
+		'url':  v('${path}video-web.mp4?${auth}')
+		'type': v('video')
+	}))
+}
+
+fn extract_download(html string) Value {
+	name, _, _ := text.rpartition(text.extr(html, '<p>', '<'), ' ')
+
+	return text.nameext_from_url(name, value.dict({
+		'url':  v(text.extr(html, ' href="', '"'))
+		'type': v('download')
+	}))
+}
+
+fn (mut x CienArticle) extract_gallery(html string) !Value {
+	mut url := x.root + '/api/creator/gallery/images'
+	params := v({
+		'hash':       text.extr(html, ' hash="', '"')
+		'gallery_id': text.extr(html, ' gallery-id="', '"')
+		'time':       text.extr(html, ' time="', '"')
+	})
+	data := x.request_json(url, params: params)!
+
+	files := new_list()
+	url = x.root + '/api/creator/gallery/imagePath'
+	for i, file_id in data.at('imgList')!.iter()! {
+		params.set('page', i)
+		params.set('file_id', file_id)
+		file := params.copy()
+		file.set('url', x.request_json(url, params: params)!.at('path')!)
+		files.push(file)
+	}
+	return files
 }
 
 struct CienCreator {

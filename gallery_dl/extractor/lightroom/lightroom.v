@@ -73,7 +73,8 @@ fn (mut x LightroomGallery) images(album Value, emit Emit) ! {
 		}
 		data := util.json_loads(page[pos + 1..])!
 
-		base_url = data.at('base')!.str()
+		base_url = data.at('base')!.str().replace_once('//photos.adobe.io/v2/',
+			'//lightroom.adobe.com/v2c/')
 		for res in data.at('resources')!.iter()! {
 			mut img_url := value.none_
 			mut img_size := i64(0)

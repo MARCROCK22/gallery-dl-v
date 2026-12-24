@@ -1,4 +1,4 @@
-// Copyright 2023-2025 Mike Fährmann
+// Copyright 2023-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -181,6 +181,7 @@ fn (mut x Shimmie2Tag) posts(emit Emit) ! {
 	mut init := true
 	mut mime := ''
 	mut quote := ''
+	mut quote_alt := ''
 	mut has_mime, mut has_pid := false, false
 
 	for {
@@ -191,6 +192,7 @@ fn (mut x Shimmie2Tag) posts(emit Emit) ! {
 		if init {
 			init = false
 			quote = x.quote_type(page)
+			quote_alt = if quote == '"' { "'" } else { '"' }
 			has_mime = page.contains(' data-mime=')
 			has_pid = page.contains(' data-post-id=')
 		}
@@ -202,7 +204,7 @@ fn (mut x Shimmie2Tag) posts(emit Emit) ! {
 			pid := if has_pid {
 				extr.get(' data-post-id=' + quote, quote)
 			} else {
-				extr.get(" href='/post/view/", quote)
+				extr.get('/post/view/', quote)
 			}
 
 			if pid == '' {
@@ -210,14 +212,16 @@ fn (mut x Shimmie2Tag) posts(emit Emit) ! {
 			}
 
 			data := extr.get('title=' + quote, quote).split(' // ')
-			if data.len < 3 {
-				return value.new_error('IndexError', 'list index out of range')
-			}
 			tags := data[0]
-			dimensions := data[1]
-			size := data[2]
 
-			width, _, height := text.partition(dimensions, 'x')
+			mut width, mut height := v(0), v(0)
+			mut size := ''
+			if data.len > 2 {
+				w, _, h := text.partition(data[1], 'x')
+				width, height = v(w), v(h)
+				size = data[2]
+			}
+
 			md5 := extr.get('/_thumbs/', '/')
 
 			emit(dict({
@@ -231,14 +235,16 @@ fn (mut x Shimmie2Tag) posts(emit Emit) ! {
 				'id':       v(pid)
 				'md5':      v(md5)
 				'tags':     v(tags)
-				'width':    v(width)
-				'height':   v(height)
+				'width':    width
+				'height':   height
 				'size':     v(text.parse_bytes(value.slice(size, 0, -1)))
 			}))!
 		}
 
 		pnum++
-		if extr.get('/${pnum}${quote}>Next</', '>') == '' {
+		if extr.get('/${pnum}${quote}>Next</', '>') == ''
+			&& extr.get('/${pnum}${quote_alt}>Next</', '>') == ''
+			&& extr.get('/${pnum}${quote}>${pnum}</', '>') == '' {
 			return
 		}
 	}
@@ -265,25 +271,34 @@ fn (mut x Shimmie2Post) posts(emit Emit) ! {
 
 	tags, _, _ := text.partition(extr.get(': ', '<'), ' - ')
 	mut md5 := extr.get('/_thumbs/', '/')
-	mut file_url := extr.get('id=${qt}main_image${qt} src=${qt}', qt)
-	if file_url == '' {
-		file_url = extr.get('<source src=' + qt, qt)
+	mut file := extr.get('id=${qt}main_image${qt}', '>')
+	if file == '' {
+		file = extr.get('<source ', '>')
 	}
-	file_url = base + file_url.trim_left('.')
-	width := extr.get('data-width=', ' ').trim('"\'')
-	height := extr.get('data-height=', '>').all_before(' ').trim('"\'')
+	source := text.extr(extr.get('>Source Link<', '</tr>'), 'href=' + qt, qt)
+	parent_id := text.parse_int_opt(text.remove_html(extr.get('Parent</th>', '</tr>')))
+	rating := text.remove_html(extr.get('>Rating</th>', '</tr>'))
+	_, _, size := text.rpartition(extr.get('>Info</th>', 'B</'), ' // ')
+
+	mut file_url := text.extr(file, 'src=' + qt, qt).trim_left('.')
+	if !file_url.starts_with('http') {
+		file_url = base + file_url
+	}
 
 	if md5 == '' {
 		md5 = text.extr(file_url, '/_images/', '/')
 	}
 
 	emit(dict({
-		'id':       v(post_id)
-		'tags':     v(tags.trim_right(')'))
-		'md5':      v(md5)
-		'file_url': v(file_url)
-		'width':    v(width)
-		'height':   v(height)
-		'size':     v(0)
+		'id':        v(post_id)
+		'tags':      v(tags.trim_right(')'))
+		'md5':       v(md5)
+		'source':    v(source)
+		'parent_id': if id := parent_id { v(id) } else { value.none_ }
+		'rating':    v(rating)
+		'size':      v(text.parse_bytes(size))
+		'file_url':  v(file_url)
+		'width':     v(text.extr(file, 'data-width=' + qt, qt))
+		'height':    v(text.extr(file, 'data-height=' + qt, qt).all_before(' '))
 	}))!
 }

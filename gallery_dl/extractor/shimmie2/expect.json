@@ -51,15 +51,16 @@
  "category": "vidyapics",
  "class": "Shimmie2TagExtractor",
  "directory": ["{category}", "{search_tags}"],
- "error": ["IndexError", "list index out of range"],
  "filename": "{category}_{id}{md5:?_//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
   ["directory", {"extension": "jpg", "file_url": "https://vidya.pics/_images/0123456789abcdef0123456789abcdef/12%20-%20a%20b.jpg", "filename": "12 - a b", "height": 2, "id": 12, "md5": "0123456789abcdef0123456789abcdef", "search_tags": "tag", "size": 3072, "tags": "a b", "width": 1}],
-  ["url", "https://vidya.pics/_images/0123456789abcdef0123456789abcdef/12%20-%20a%20b.jpg", "="]
+  ["url", "https://vidya.pics/_images/0123456789abcdef0123456789abcdef/12%20-%20a%20b.jpg", "="],
+  ["directory", {"extension": "jpg", "file_url": "https://vidya.pics/_images/0123456789abcdef0123456789abcdef/13%20-%20c.jpg", "filename": "13 - c", "height": 0, "id": 13, "md5": "0123456789abcdef0123456789abcdef", "search_tags": "tag", "size": 0, "tags": "c", "width": 0}],
+  ["url", "https://vidya.pics/_images/0123456789abcdef0123456789abcdef/13%20-%20c.jpg", "="]
  ],
- "order": [1, 1],
+ "order": [1, 1, 1, 1],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vidya.pics/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vidya.pics/post/list/tag/3"}
  ],
@@ -110,63 +111,60 @@
 {
  "archive": "{id}",
  "basecategory": "shimmie2",
- "category": "soybooru",
+ "category": "prequelfanart",
  "class": "Shimmie2TagExtractor",
  "directory": ["{category}", "{search_tags}"],
- "filename": "{category}_{id}{md5:?_//}.{extension}",
- "kwdict": {},
- "log": [],
- "messages": [
-  ["directory", {"extension": "png", "file_url": "https://soybooru.com/_images/0123456789abcdef0123456789abcdef/15%20-%20a.png", "filename": "15 - a", "height": 4, "id": 15, "md5": "0123456789abcdef0123456789abcdef", "search_tags": "dark_room", "size": 5368709120, "tags": "a", "width": 3}],
-  ["url", "https://soybooru.com/_images/0123456789abcdef0123456789abcdef/15%20-%20a.png", "="]
- ],
- "order": [1, 1],
- "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://soybooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://soybooru.com/post/list/dark_room/1"}
- ],
- "root": "https://soybooru.com",
- "status": 0,
- "subcategory": "tag"
-},
-{
- "archive": "{id}",
- "basecategory": "shimmie2",
- "category": "cavemanon",
- "class": "Shimmie2TagExtractor",
- "directory": ["{category}", "{search_tags}"],
- "filename": "{category}_{id}{md5:?_//}.{extension}",
- "kwdict": {},
- "log": [],
- "messages": [
-  ["directory", {"extension": "png", "file_url": "https://booru.cavemanon.xyz/index.php?q=image/16.png", "filename": "16", "height": 4, "id": 16, "md5": "0123456789abcdef0123456789abcdef", "search_tags": "Some", "size": 5120, "tags": "a", "width": 3}],
-  ["url", "https://booru.cavemanon.xyz/index.php?q=image/16.png", "="],
-  ["directory", {"extension": "y", "file_url": "https://booru.cavemanon.xyz/index.php?q=image/17.x.y", "filename": "17.x", "height": 4, "id": 17, "md5": "0123456789abcdef0123456789abcdef", "search_tags": "Some", "size": 5120, "tags": "b", "width": 3}],
-  ["url", "https://booru.cavemanon.xyz/index.php?q=image/17.x.y", "="]
- ],
- "order": [1, 1, 1, 1],
- "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://booru.cavemanon.xyz/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booru.cavemanon.xyz/post/list/Some/1"}
- ],
- "root": "https://booru.cavemanon.xyz",
- "status": 0,
- "subcategory": "tag"
-},
-{
- "archive": "{id}",
- "basecategory": "shimmie2",
- "category": "cavemanon",
- "class": "Shimmie2TagExtractor",
- "directory": ["{category}", "{search_tags}"],
- "error": ["HttpError", "'404 Not Found' for 'https://booru.cavemanon.xyz/post/list/Some/1'"],
  "filename": "{category}_{id}{md5:?_//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://booru.cavemanon.xyz/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booru.cavemanon.xyz/post/list/Some/1"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.prequeladventure.com/fanartbooru/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.prequeladventure.com/fanartbooru/post/list/dark_room/1"}
  ],
- "root": "https://booru.cavemanon.xyz",
+ "root": "https://www.prequeladventure.com/fanartbooru",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "shimmie2",
+ "category": "candybooru",
+ "class": "Shimmie2TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}{md5:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "png", "file_url": "https://www.bittersweetcandybowl.com/candybooru/_images/0123456789abcdef0123456789abcdef/16%20-%20a.png", "filename": "16 - a", "height": 4, "id": 16, "md5": "0123456789abcdef0123456789abcdef", "search_tags": "Some", "size": 5120, "tags": "a", "width": 3}],
+  ["url", "https://www.bittersweetcandybowl.com/candybooru/_images/0123456789abcdef0123456789abcdef/16%20-%20a.png", "="],
+  ["directory", {"extension": "y", "file_url": "https://www.bittersweetcandybowl.com/candybooru/_images/0123456789abcdef0123456789abcdef/17%20-%20b.x.y", "filename": "17 - b.x", "height": 4, "id": 17, "md5": "0123456789abcdef0123456789abcdef", "search_tags": "Some", "size": 5120, "tags": "b", "width": 3}],
+  ["url", "https://www.bittersweetcandybowl.com/candybooru/_images/0123456789abcdef0123456789abcdef/17%20-%20b.x.y", "="]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bittersweetcandybowl.com/candybooru/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bittersweetcandybowl.com/candybooru/post/list/Some/1"}
+ ],
+ "root": "https://www.bittersweetcandybowl.com/candybooru",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "shimmie2",
+ "category": "candybooru",
+ "class": "Shimmie2TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://www.bittersweetcandybowl.com/candybooru/post/list/Some/1'"],
+ "filename": "{category}_{id}{md5:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bittersweetcandybowl.com/candybooru/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bittersweetcandybowl.com/candybooru/post/list/Some/1"}
+ ],
+ "root": "https://www.bittersweetcandybowl.com/candybooru",
  "status": 4,
  "subcategory": "tag"
 },
@@ -180,7 +178,7 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"extension": "jpg", "file_url": "https://rule34hentai.net/_images/0123456789abcdef0123456789abcdef/264%20-%20one%20two.jpg", "filename": "264 - one two", "height": 875, "id": 264, "md5": "0123456789abcdef0123456789abcdef", "size": 0, "tags": "one two x", "width": 657}],
+  ["directory", {"extension": "jpg", "file_url": "https://rule34hentai.net/_images/0123456789abcdef0123456789abcdef/264%20-%20one%20two.jpg", "filename": "264 - one two", "height": 875, "id": 264, "md5": "0123456789abcdef0123456789abcdef", "parent_id": 12, "rating": "Safe", "size": 123392, "source": "https://example.org/?a=1&amp;b=2", "tags": "one two x", "width": 657}],
   ["url", "https://rule34hentai.net/_images/0123456789abcdef0123456789abcdef/264%20-%20one%20two.jpg", "="]
  ],
  "order": [1, 1],
@@ -201,7 +199,7 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"extension": "webm", "file_url": "https://noz.rip/_images/fedcba/264.webm", "filename": "264", "height": 875, "id": 264, "md5": "fedcba", "size": 0, "tags": "one two x", "width": 657}],
+  ["directory", {"extension": "webm", "file_url": "https://noz.rip/_images/fedcba/264.webm", "filename": "264", "height": 875, "id": 264, "md5": "fedcba", "parent_id": null, "rating": "Safe", "size": 0, "source": "https://example.org/?a=1&amp;b=2", "tags": "one two x", "width": 657}],
   ["url", "https://noz.rip/_images/fedcba/264.webm", "="]
  ],
  "order": [1, 1],
@@ -215,63 +213,63 @@
 {
  "archive": "{id}",
  "basecategory": "shimmie2",
- "category": "cavemanon",
+ "category": "candybooru",
  "class": "Shimmie2PostExtractor",
  "directory": ["{category}"],
  "filename": "{category}_{id}{md5:?_//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"extension": "png", "file_url": "https://booru.cavemanon.xyz/index.php?q=image/264.png", "filename": "264", "height": 875, "id": 264, "md5": "", "size": 0, "tags": "(a b", "width": 657}],
-  ["url", "https://booru.cavemanon.xyz/index.php?q=image/264.png", "="]
+  ["directory", {"extension": "png", "file_url": "https://www.bittersweetcandybowl.com/index.php?q=image/264.png", "filename": "264", "height": 875, "id": 264, "md5": "", "parent_id": null, "rating": "", "size": 0, "source": "", "tags": "(a b", "width": 657}],
+  ["url", "https://www.bittersweetcandybowl.com/index.php?q=image/264.png", "="]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://booru.cavemanon.xyz/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booru.cavemanon.xyz/post/view/264"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bittersweetcandybowl.com/candybooru/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bittersweetcandybowl.com/candybooru/post/view/264"}
  ],
- "root": "https://booru.cavemanon.xyz",
+ "root": "https://www.bittersweetcandybowl.com/candybooru",
  "status": 0,
  "subcategory": "post"
 },
 {
  "archive": "{id}",
  "basecategory": "shimmie2",
- "category": "soybooru",
+ "category": "prequelfanart",
  "class": "Shimmie2PostExtractor",
  "directory": ["{category}"],
  "filename": "{category}_{id}{md5:?_//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"extension": "com", "file_url": "https://soybooru.com", "filename": "soybooru", "height": 875, "id": 264, "md5": "0123456789abcdef0123456789abcdef", "size": 0, "tags": "one two x", "width": 657}],
-  ["url", "https://soybooru.com", "="]
+  ["directory", {"extension": "jpg", "file_url": "https://www.prequeladventure.com/_images/0123456789abcdef0123456789abcdef/264%20-%20one%20two.jpg", "filename": "264 - one two", "height": 875, "id": 264, "md5": "0123456789abcdef0123456789abcdef", "parent_id": null, "rating": "", "size": 0, "source": "", "tags": "one two x", "width": 657}],
+  ["url", "https://www.prequeladventure.com/_images/0123456789abcdef0123456789abcdef/264%20-%20one%20two.jpg", "="]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://soybooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://soybooru.com/post/view/264"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.prequeladventure.com/fanartbooru/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.prequeladventure.com/fanartbooru/post/view/264"}
  ],
- "root": "https://soybooru.com",
+ "root": "https://www.prequeladventure.com/fanartbooru",
  "status": 0,
  "subcategory": "post"
 },
 {
  "archive": "{id}",
  "basecategory": "shimmie2",
- "category": "soybooru",
+ "category": "prequelfanart",
  "class": "Shimmie2PostExtractor",
  "directory": ["{category}"],
  "filename": "{category}_{id}{md5:?_//}.{extension}",
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"extension": "jpg", "file_url": "https://soybooru.com/_images/0123456789abcdef0123456789abcdef/264%20-%20one%20two.jpg", "filename": "264 - one two", "height": 0, "id": 265, "md5": "0123456789abcdef0123456789abcdef", "size": 0, "tags": "nothing", "width": 0}],
-  ["url", "https://soybooru.com/_images/0123456789abcdef0123456789abcdef/264%20-%20one%20two.jpg", "="]
+  ["directory", {"extension": "jpg", "file_url": "https://www.prequeladventure.com/_images/0123456789abcdef0123456789abcdef/264%20-%20one%20two.jpg", "filename": "264 - one two", "height": 0, "id": 265, "md5": "0123456789abcdef0123456789abcdef", "parent_id": null, "rating": "", "size": 0, "source": "", "tags": "nothing", "width": 0}],
+  ["url", "https://www.prequeladventure.com/_images/0123456789abcdef0123456789abcdef/264%20-%20one%20two.jpg", "="]
  ],
  "order": [1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://soybooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://soybooru.com/post/view/265"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.prequeladventure.com/fanartbooru/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.prequeladventure.com/fanartbooru/post/view/265"}
  ],
- "root": "https://soybooru.com",
+ "root": "https://www.prequeladventure.com/fanartbooru",
  "status": 0,
  "subcategory": "post"
 },
@@ -312,6 +310,76 @@
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://booru.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://booru.example.org/post/list/tag/1"}
  ],
  "root": "https://booru.example.org",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "shimmie2",
+ "category": "prequelfanart",
+ "class": "Shimmie2TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}{md5:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "file_url": "https://www.prequeladventure.com/fanartbooru/_images/0123456789abcdef0123456789abcdef/1%20-%20a.jpg", "filename": "1 - a", "height": 4, "id": 1, "md5": "0123456789abcdef0123456789abcdef", "search_tags": "some", "size": 5120, "tags": "a", "width": 3}],
+  ["url", "https://www.prequeladventure.com/fanartbooru/_images/0123456789abcdef0123456789abcdef/1%20-%20a.jpg", "="],
+  ["directory", {"extension": "jpg", "file_url": "https://www.prequeladventure.com/fanartbooru/_images/0123456789abcdef0123456789abcdef/2%20-%20b.jpg", "filename": "2 - b", "height": 0, "id": 2, "md5": "0123456789abcdef0123456789abcdef", "search_tags": "some", "size": 0, "tags": "b", "width": 0}],
+  ["url", "https://www.prequeladventure.com/fanartbooru/_images/0123456789abcdef0123456789abcdef/2%20-%20b.jpg", "="],
+  ["directory", {"extension": "jpg", "file_url": "https://www.prequeladventure.com/fanartbooru/_images/0123456789abcdef0123456789abcdef/3%20-%20c.jpg", "filename": "3 - c", "height": 0, "id": 3, "md5": "0123456789abcdef0123456789abcdef", "search_tags": "some", "size": 0, "tags": "c", "width": 0}],
+  ["url", "https://www.prequeladventure.com/fanartbooru/_images/0123456789abcdef0123456789abcdef/3%20-%20c.jpg", "="],
+  ["directory", {"extension": "jpg", "file_url": "https://www.prequeladventure.com/fanartbooru/_images/0123456789abcdef0123456789abcdef/4%20-%20a.jpg", "filename": "4 - a", "height": 4, "id": 4, "md5": "0123456789abcdef0123456789abcdef", "search_tags": "some", "size": 5120, "tags": "a", "width": 3}],
+  ["url", "https://www.prequeladventure.com/fanartbooru/_images/0123456789abcdef0123456789abcdef/4%20-%20a.jpg", "="],
+  ["directory", {"extension": "jpg", "file_url": "https://www.prequeladventure.com/fanartbooru/_images/0123456789abcdef0123456789abcdef/5%20-%20a.jpg", "filename": "5 - a", "height": 4, "id": 5, "md5": "0123456789abcdef0123456789abcdef", "search_tags": "some", "size": 5120, "tags": "a", "width": 3}],
+  ["url", "https://www.prequeladventure.com/fanartbooru/_images/0123456789abcdef0123456789abcdef/5%20-%20a.jpg", "="]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.prequeladventure.com/fanartbooru/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.prequeladventure.com/fanartbooru/post/list/some/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.prequeladventure.com/fanartbooru/post/list/some/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.prequeladventure.com/fanartbooru/post/list/some/3"}
+ ],
+ "root": "https://www.prequeladventure.com/fanartbooru",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "shimmie2",
+ "category": "prequelfanart",
+ "class": "Shimmie2PostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}{md5:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "png", "file_url": "http://cdn.example.org/_images/0123456789abcdef0123456789abcdef/7.png", "filename": "7", "height": 7, "id": 7, "md5": "0123456789abcdef0123456789abcdef", "parent_id": null, "rating": "", "size": 0, "source": "", "tags": "x", "width": 6}],
+  ["url", "http://cdn.example.org/_images/0123456789abcdef0123456789abcdef/7.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.prequeladventure.com/fanartbooru/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.prequeladventure.com/fanartbooru/post/view/7"}
+ ],
+ "root": "https://www.prequeladventure.com/fanartbooru",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "shimmie2",
+ "category": "vidyapics",
+ "class": "Shimmie2TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}{md5:?_//}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vidya.pics/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vidya.pics/post/list/none/1"}
+ ],
+ "root": "https://vidya.pics",
  "status": 0,
  "subcategory": "tag"
 }]

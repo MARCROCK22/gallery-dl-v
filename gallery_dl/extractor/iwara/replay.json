@@ -252,6 +252,43 @@
   {"url": "https://iwara.ai/images",
    "responses": [
     {"url": "https://apiq.iwara.tv/images?rating=all&page=0&limit=50", "json": {"results": null}}
+   ]},
+  {"url": "https://ecchi.iwara.tv/video/v20/slug",
+   "responses": [
+    {"url": "https://apiq.iwara.tv/video/v20", "json": {"id": "v20", "slug": "s", "title": "video", "body": "b", "rating": "general", "tags": [{"id": "one"}], "file": {"id": "f-1", "type": "video", "name": "file.1.mp4", "mime": "video/mp4", "size": 100, "width": 10, "height": 20, "duration": 5, "createdAt": "2023-01-02T03:04:05.000Z", "updatedAt": "2023-01-03T03:04:05.000Z"}, "user": {"id": "u-1", "name": " Nick ", "username": "user1", "status": "active", "role": "user", "premium": false, "createdAt": "2020-01-02T03:04:05.000Z"}, "createdAt": "2023-02-02T03:04:05.000Z", "updatedAt": "2023-02-03T03:04:05.000Z", "fileUrl": "https://files.iwara.tv/file/ab-cd?expires=1700000000000&hash=xyz"}},
+    {"url": "https://files.iwara.tv/file/ab-cd?expires=1700000000000&hash=xyz", "json": [{"id": "x", "name": "Source", "src": {"view": "//hime.iwara.tv/view?a=1", "download": "//hime.iwara.tv/download?filename=a.b.mp4"}, "type": "video/mp4"}]}
+   ]},
+  {"url": "https://www.iwara.tv/playlist/pl3",
+   "responses": [
+    {"url": "https://apiq.iwara.tv/playlist/pl3?page=0&limit=50", "json": {"count": 2, "results": [{"id": "e1", "slug": "s", "title": "video", "body": "b", "rating": "general", "tags": [{"id": "one"}], "file": null, "user": {"id": "u-1", "name": " Nick ", "username": "user1", "status": "active", "role": "user", "premium": false, "createdAt": "2020-01-02T03:04:05.000Z"}, "createdAt": "2023-02-02T03:04:05.000Z", "updatedAt": "2023-02-03T03:04:05.000Z", "fileUrl": null, "embedUrl": "https://youtu.be/abc"}, {"id": "v21", "slug": "s", "title": "video", "body": "b", "rating": "general", "tags": [{"id": "one"}], "file": {"id": "f-1", "type": "video", "name": "file.1.mp4", "mime": "video/mp4", "size": 100, "width": 10, "height": 20, "duration": 5, "createdAt": "2023-01-02T03:04:05.000Z", "updatedAt": "2023-01-03T03:04:05.000Z"}, "user": {"id": "u-1", "name": " Nick ", "username": "user1", "status": "active", "role": "user", "premium": false, "createdAt": "2020-01-02T03:04:05.000Z"}, "createdAt": "2023-02-02T03:04:05.000Z", "updatedAt": "2023-02-03T03:04:05.000Z", "fileUrl": "https://files.iwara.tv/file/ab-cd?expires=1700000000000&hash=xyz"}]}},
+    {"url": "https://files.iwara.tv/file/ab-cd?expires=1700000000000&hash=xyz", "json": [{"id": "x", "name": "Source", "src": {"view": "//other.iwara.tv/view?a=1", "download": "//other.iwara.tv/download?filename=a.b.mp4"}, "type": "video/mp4"}]}
+   ]},
+  {"url": "https://www.iwara.tv/video/e2", "options": {"embeds": true},
+   "responses": [
+    {"url": "https://apiq.iwara.tv/video/e2", "json": {"id": "e2", "slug": "s", "title": "video", "body": "b", "rating": "general", "tags": [{"id": "one"}], "file": null, "user": {"id": "u-1", "name": " Nick ", "username": "user1", "status": "active", "role": "user", "premium": false, "createdAt": "2020-01-02T03:04:05.000Z"}, "createdAt": "2023-02-02T03:04:05.000Z", "updatedAt": "2023-02-03T03:04:05.000Z", "fileUrl": null, "embedUrl": "https://youtu.be/abc", "type": "video"}}
+   ]},
+  {"url": "https://www.iwara.ai/video/v22/slug",
+   "responses": [
+    {"url": "https://apiq.iwara.tv/video/v22", "json": {"message": "errors.differentSite", "siteId": "iwara_tv"}},
+    {"url": "https://apiq.iwara.tv/video/v22", "json": {"id": "v22", "slug": "s", "title": "video", "body": "b", "rating": "general", "tags": [{"id": "one"}], "file": {"id": "f-1", "type": "video", "name": "file.1.mp4", "mime": "video/mp4", "size": 100, "width": 10, "height": 20, "duration": 5, "createdAt": "2023-01-02T03:04:05.000Z", "updatedAt": "2023-01-03T03:04:05.000Z"}, "user": {"id": "u-1", "name": " Nick ", "username": "user1", "status": "active", "role": "user", "premium": false, "createdAt": "2020-01-02T03:04:05.000Z"}, "createdAt": "2023-02-02T03:04:05.000Z", "updatedAt": "2023-02-03T03:04:05.000Z", "fileUrl": "https://files.iwara.tv/file/ab-cd?expires=1700000000000&hash=xyz"}},
+    {"url": "https://files.iwara.tv/file/ab-cd?expires=1700000000000&hash=xyz", "json": [{"id": "x", "name": "Source", "src": {"view": "//yuko.iwara.tv/view?a=1", "download": "//yuko.iwara.tv/download?filename=a.b.mp4"}, "type": "video/mp4"}]}
+   ]},
+  {"url": "https://www.iwara.ai/image/i9", "options": {"username": "u", "password": "p"}, "cache": {"iwara._authenticate_impl-u": "Bearer X"},
+   "responses": [
+    {"url": "https://apiq.iwara.tv/image/i9", "json": {"message": "errors.differentSite", "siteId": "iwara_tv"}},
+    {"url": "https://apiq.iwara.tv/image/i9", "json": {"id": "i9", "createdAt": "2023-02-02T03:04:05.000Z", "updatedAt": null, "files": [{"id": "f-1", "type": "video", "name": "file.1.mp4", "mime": "video/mp4", "size": 100, "width": 10, "height": 20, "duration": 5, "createdAt": "2023-01-02T03:04:05.000Z", "updatedAt": "2023-01-03T03:04:05.000Z"}], "user": {"id": "u-1", "name": " Nick ", "username": "user1", "status": "active", "role": "user", "premium": false, "createdAt": "2020-01-02T03:04:05.000Z"}}}
+   ]},
+  {"url": "https://www.iwara.tv/image/i10",
+   "responses": [
+    {"url": "https://apiq.iwara.tv/image/i10", "json": null}
+   ]},
+  {"url": "https://www.iwara.tv/image/i1", "options": {"username": "u", "password": "p"},
+   "responses": [
+    {"url": "https://apiq.iwara.tv/user/login", "method": "POST", "status": 400, "reason": "Bad Request", "json": {"message": "errors.invalidLogin"}}
+   ]},
+  {"url": "https://www.iwara.tv/image/i1", "options": {"username": "u", "password": "p"},
+   "responses": [
+    {"url": "https://apiq.iwara.tv/user/login", "method": "POST", "status": 403, "reason": "Forbidden", "json": {"message": "no"}}
    ]}
  ]
 }

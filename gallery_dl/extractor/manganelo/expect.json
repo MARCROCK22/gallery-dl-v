@@ -329,4 +329,67 @@
  "root": "https://www.natomanga.com",
  "status": 0,
  "subcategory": "bookmark"
+},
+{
+ "archive": "",
+ "basecategory": "manganelo",
+ "category": "natomanga",
+ "class": "ManganeloGenreExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.natomanga.com/manga/m-1", {"_extractor": "ManganeloMangaExtractor"}],
+  ["queue", "https://www.natomanga.com/manga/m-2", "="],
+  ["queue", "https://www.natomanga.com/manga/m-3", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.natomanga.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.natomanga.com/genre/some-genre?page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.natomanga.com/genre/some-genre?page=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.natomanga.com/genre/some-genre?page=3"}
+ ],
+ "root": "https://www.natomanga.com",
+ "status": 0,
+ "subcategory": "genre"
+},
+{
+ "archive": "",
+ "basecategory": "manganelo",
+ "category": "nelomanga",
+ "class": "ManganeloGenreExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "", {"_extractor": "ManganeloMangaExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.nelomanga.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.nelomanga.net/genre/other?page=1"}
+ ],
+ "root": "https://www.nelomanga.net",
+ "status": 0,
+ "subcategory": "genre"
+},
+{
+ "archive": "",
+ "basecategory": "manganelo",
+ "category": "natomanga",
+ "class": "ManganeloGenreExtractor",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://www.natomanga.com/genre/gone?page=1'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.natomanga.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.natomanga.com/genre/gone?page=1"}
+ ],
+ "root": "https://www.natomanga.com",
+ "status": 4,
+ "subcategory": "genre"
 }]

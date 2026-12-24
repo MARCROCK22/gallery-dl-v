@@ -104,3 +104,88 @@ fn test_log_actions() {
 	assert run_site('last') == Result{'init items request wait last', 1, stop}
 	interrupt.check()!
 }
+
+// JsonSite sends JSON to a port where nothing listens.
+struct JsonSite {
+	Extractor
+	headers Value
+}
+
+// HeaderSite keeps the headers of its request.
+struct HeaderSite {
+	Extractor
+	headers Value
+}
+
+fn (mut s HeaderSite) items() ! {
+	s.request_json('https://example.org/', headers: s.headers)!
+}
+
+fn (mut s JsonSite) items() ! {
+	s.request_json('http://127.0.0.1:1/',
+		method:  'POST'
+		headers: s.headers
+		json:    v({
+			'id': '1'
+		})
+		retries: 0
+	)!
+}
+
+// The headers of a request end up in the dict of an extractor, which can use it again.
+fn test_request_json_changes_headers() {
+	config.clear()
+	headers := v({
+		'Referer': 'https://example.org/'
+	})
+	mut s := &JsonSite{
+		headers: headers
+	}
+	cls := &Class{
+		name:     'TestExtractor'
+		category: 'test'
+		root:     'https://test.example.org'
+		pattern:  'test'
+	}
+	s.bind(cls, re.re('test').match_('test') or { panic('no match') })
+	mut failed := false
+	run(mut s, fn (msg Message, url string, data Value) ! {}) or { failed = true }
+	assert failed
+	assert headers == v({
+		'Referer':        'https://example.org/'
+		'Origin':         'https://test.example.org'
+		'Sec-Fetch-Dest': 'empty'
+		'Sec-Fetch-Mode': 'cors'
+		'Sec-Fetch-Site': 'same-site'
+		'Content-Type':   'application/json'
+	})
+}
+
+// None is as good as no headers, and an empty dict means none at all.
+fn test_request_json_default_headers() {
+	config.clear()
+	for headers, expected in {
+		'null': 'Referer Origin Sec-Fetch-Dest Sec-Fetch-Mode Sec-Fetch-Site'
+		'{}':   ''
+	} {
+		mut s := &HeaderSite{
+			headers: value.json_loads(headers)!
+		}
+		cls := &Class{
+			name:     'TestExtractor'
+			category: 'test'
+			root:     'https://test.example.org'
+			pattern:  'test'
+		}
+		s.bind(cls, re.re('test').match_('test') or { panic('no match') })
+		sent := new_list()
+		s.on_request = fn [sent] (url string, a RequestArgs) !&http.Response {
+			for name in a.headers.headers().keys() {
+				sent.push(name)
+			}
+			return http.null_response(url, '')
+		}
+		run(mut s, fn (msg Message, url string, data Value) ! {}) or {}
+		assert sent.strings().join(' ') == expected
+	}
+}

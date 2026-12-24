@@ -403,7 +403,15 @@ fn test_manifests() ! {
 						mpd.replace('SERVER', f.server.address)
 					})
 				}
-				assert f.download(target, kwdict)!, '${name} ${typ} ${with_data}: ${f.log}'
+				success := f.download(target, kwdict)!
+				if name == 'youtube_dl' && typ == 'hls' && with_data {
+					// as upstream: this version has no headers for the segments
+					assert !success
+					assert f.errors()[0].ends_with("got an unexpected keyword argument 'headers'")
+					f.close()
+					continue
+				}
+				assert success, '${name} ${typ} ${with_data}: ${f.log}'
 				assert f.errors() == []
 				assert f.job.pathfmt.temppath == '${f.dir}/test/file.mp4'
 				assert f.content()! == expected, '${name} ${typ} ${with_data}'

@@ -18,7 +18,7 @@ import gallery_dl.python
 import gallery_dl.text
 import gallery_dl.util
 import gallery_dl.value { Value, new_dict, v }
-import gallery_dl.ytdl
+import gallery_dl.ytdl as youtube_dl
 
 const source = $embed_file('ytdl.py').to_string()
 
@@ -43,7 +43,7 @@ const state = &State{}
 fn call(name string, args ...Value) !Value {
 	mut s := unsafe { state }
 	script := s.script or {
-		ytdl.script()! // which it imports
+		youtube_dl.script()! // which it imports
 		module_ := python.load('_gallery_dl_downloader_ytdl', source)!
 		s.script = module_
 		module_
@@ -63,7 +63,7 @@ pub mut:
 mut:
 	// unavailable is set when there is no youtube-dl.
 	unavailable   bool
-	ytdl_instance &ytdl.YoutubeDL = unsafe { nil }
+	ytdl_instance &youtube_dl.YoutubeDL = unsafe { nil }
 	ytdl_pp       Value
 	rate_dyn      ?util.Selection
 	error_        ?string
@@ -121,10 +121,10 @@ pub fn (mut d YoutubeDLDownloader) download(url string, mut pathfmt path.PathFor
 	}
 	kwdict := pathfmt.kwdict
 	mut tries := 0
-	mut info := &ytdl.InfoDict(unsafe { nil })
+	mut info := &youtube_dl.InfoDict(unsafe { nil })
 
 	kwdict.set('_mtime_http', value.none_)
-	mut instance := ytdl_object[ytdl.YoutubeDL](kwdict.pop('_ytdl_instance'))
+	mut instance := ytdl_object[youtube_dl.YoutubeDL](kwdict.pop('_ytdl_instance'))
 	from_extractor := !isnil(instance)
 	defer {
 		if !from_extractor && !isnil(info) {
@@ -134,7 +134,7 @@ pub fn (mut d YoutubeDLDownloader) download(url string, mut pathfmt path.PathFor
 	if from_extractor {
 		// 'ytdl' extractor
 		d.prepare(mut instance)!
-		info = ytdl_object[ytdl.InfoDict](kwdict.pop('_ytdl_info_dict'))
+		info = ytdl_object[youtube_dl.InfoDict](kwdict.pop('_ytdl_info_dict'))
 	} else {
 		// other extractors
 		instance = d.ytdl_instance
@@ -168,7 +168,7 @@ pub fn (mut d YoutubeDLDownloader) download(url string, mut pathfmt path.PathFor
 			}
 			match d.outcome(raised, !info_dict.is_none(), "Empty 'info_dict' data", tries)! {
 				.success {
-					info = ytdl.new_info_dict(info_dict)!
+					info = youtube_dl.new_info_dict(info_dict)!
 					break
 				}
 				.again {}
@@ -266,7 +266,7 @@ fn is_builtin(err IError) bool {
 }
 
 // construct makes the instance for the files of other extractors.
-fn (mut d YoutubeDLDownloader) construct(params Value) !&ytdl.YoutubeDL {
+fn (mut d YoutubeDLDownloader) construct(params Value) !&youtube_dl.YoutubeDL {
 	log := d.log
 	mut reported := false
 	mut reported_ref := &reported
@@ -281,14 +281,11 @@ fn (mut d YoutubeDLDownloader) construct(params Value) !&ytdl.YoutubeDL {
 		return err
 	}}
 
-	mut version := value.none_
-	if x := module_.get('version') {
-		version = x.get('__version__')
-	}
-	d.log.debug('Using ${module_.object} version ${version.or_none('')}')
+	version := version_of(module_) or { v('') }
+	d.log.debug('Using ${module_.object} version ${version}')
 
 	base := d.DownloaderBase
-	mut instance := ytdl.construct(module_,
+	mut instance := youtube_dl.construct(module_,
 		config:      fn [base] (key string) ?Value {
 			return base.config_opt(key)
 		}
@@ -305,7 +302,11 @@ fn (mut d YoutubeDLDownloader) construct(params Value) !&ytdl.YoutubeDL {
 	return instance
 }
 
-fn (mut d YoutubeDLDownloader) prepare(mut instance ytdl.YoutubeDL) ! {
+fn version_of(module_ python.Module) !Value {
+	return python.Module{module_.get('version')!}.get('__version__')!
+}
+
+fn (mut d YoutubeDLDownloader) prepare(mut instance youtube_dl.YoutubeDL) ! {
 	if !instance.initialize {
 		return
 	}
@@ -318,7 +319,7 @@ fn (mut d YoutubeDLDownloader) prepare(mut instance ytdl.YoutubeDL) ! {
 }
 
 // extract gets the information about a URL, or about what the metadata has of a manifest.
-fn (d &YoutubeDLDownloader) extract(instance &ytdl.YoutubeDL, url string, kwdict Value) !Value {
+fn (d &YoutubeDLDownloader) extract(instance &youtube_dl.YoutubeDL, url string, kwdict Value) !Value {
 	if kwdict.get('_ytdl_manifest').is_none() {
 		return call('extract_url', instance.object, v(url))!
 	}
@@ -331,7 +332,7 @@ fn (d &YoutubeDLDownloader) extract(instance &ytdl.YoutubeDL, url string, kwdict
 	return call('extract_manifest', instance.object, v(url), manifest, d.ytdl_pp)!
 }
 
-fn (mut d YoutubeDLDownloader) download_info(instance &ytdl.YoutubeDL, mut pathfmt path.PathFormat, mut info ytdl.InfoDict) !bool {
+fn (mut d YoutubeDLDownloader) download_info(instance &youtube_dl.YoutubeDL, mut pathfmt path.PathFormat, mut info youtube_dl.InfoDict) !bool {
 	return if info.data.has('entries') {
 		d.download_playlist(instance, mut pathfmt, mut info)!
 	} else {
@@ -339,7 +340,7 @@ fn (mut d YoutubeDLDownloader) download_info(instance &ytdl.YoutubeDL, mut pathf
 	}
 }
 
-fn (mut d YoutubeDLDownloader) download_video(instance &ytdl.YoutubeDL, mut pathfmt path.PathFormat, mut info ytdl.InfoDict) !bool {
+fn (mut d YoutubeDLDownloader) download_video(instance &youtube_dl.YoutubeDL, mut pathfmt path.PathFormat, mut info youtube_dl.InfoDict) !bool {
 	info_dict := info.data
 	kwdict := pathfmt.kwdict
 	if info_dict.has('url') {
@@ -382,7 +383,7 @@ fn (mut d YoutubeDLDownloader) download_video(instance &ytdl.YoutubeDL, mut path
 		return true
 	}
 
-	// static ratelimits are set in ytdl.construct
+	// static ratelimits are set in youtube_dl.construct
 	d.set_ratelimit(instance)!
 
 	d.out.start(pathfmt.path)!
@@ -418,10 +419,14 @@ fn first_ext(info_dict Value) !Value {
 	return info_dict.at('formats')!.idx(0)!.at('ext')!
 }
 
-fn (mut d YoutubeDLDownloader) download_playlist(instance &ytdl.YoutubeDL, mut pathfmt path.PathFormat, mut info ytdl.InfoDict) !bool {
+fn (mut d YoutubeDLDownloader) download_playlist(instance &youtube_dl.YoutubeDL, mut pathfmt path.PathFormat, mut info youtube_dl.InfoDict) !bool {
 	pathfmt.kwdict.set('extension', pathfmt.prefix)
 	filename := pathfmt.build_filename(pathfmt.kwdict)!
-	pathfmt.kwdict.set('extension', pathfmt.extension)
+	pathfmt.kwdict.set('extension', if pathfmt.extension == '' {
+		value.none_
+	} else {
+		v(pathfmt.extension)
+	})
 	full := pathfmt.realdirectory + filename
 	call('set_outtmpl', instance.object, v(full.replace('%', '%%') +
 		'%(playlist_index)s.%(ext)s'))!
@@ -453,14 +458,14 @@ fn (mut d YoutubeDLDownloader) download_playlist(instance &ytdl.YoutubeDL, mut p
 	return status
 }
 
-fn (d &YoutubeDLDownloader) set_ratelimit(instance &ytdl.YoutubeDL) ! {
+fn (d &YoutubeDLDownloader) set_ratelimit(instance &youtube_dl.YoutubeDL) ! {
 	if rate := d.rate_dyn {
 		call('set_ratelimit', instance.object, v(i64(rate.get())))!
 	}
 }
 
 // with_info calls a function that changes the dict of youtube-dl.
-fn with_info(name string, instance &ytdl.YoutubeDL, mut info ytdl.InfoDict) !Value {
+fn with_info(name string, instance &youtube_dl.YoutubeDL, mut info youtube_dl.InfoDict) !Value {
 	info.push()!
 	result := call(name, instance.object, info.object) or {
 		failure := err

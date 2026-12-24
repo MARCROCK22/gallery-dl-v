@@ -33,6 +33,7 @@ Python module becomes a V module, and its functions keep their names, so `text.e
 | `dt`, `text` | `dt.py`, `text.py` | dates; strings and HTML |
 | `http` | `requests`, `http.cookiejar` | sessions, responses, cookies |
 | `aes` | `aes.py` | AES |
+| `argparse` | `argparse` | the parser of command line arguments, for `option` |
 | `expr` | `eval` | Python expressions, for filters and `\fE` |
 | `util` | `util.py` | everything else that is shared |
 | `config`, `formatter`, `output`, `cache`, `path`, `archive`, `cookies`, `oauth`, `ytdl` | the same | the same |

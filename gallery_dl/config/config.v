@@ -439,11 +439,16 @@ fn interpolate_in(from Value, path []string, key string) ?Value {
 // interpolate_common interpolates the value of 'key' using multiple 'paths' along a 'common'
 // ancestor.
 pub fn interpolate_common(common []string, paths [][]string, key string, default ...Value) Value {
+	return interpolate_common_opt(common, paths, key) or { default[0] or { value.none_ } }
+}
+
+// interpolate_common_opt is interpolate_common(); none if the option is not set.
+pub fn interpolate_common_opt(common []string, paths [][]string, key string) ?Value {
 	mut conf := root
 	if conf.has(key) {
 		return conf.get(key)
 	}
-	mut res := default[0] or { value.none_ }
+	mut res := ?Value(none)
 
 	// follow the common path
 	for p in common {
@@ -480,8 +485,13 @@ pub fn interpolate_common(common []string, paths [][]string, key string, default
 
 // accumulate are the values of 'key' along 'path', those of the last part first.
 pub fn accumulate(path []string, key string) []Value {
+	return accumulate_in(root, path, key)
+}
+
+// accumulate_in is accumulate() in another dict than the root.
+pub fn accumulate_in(from Value, path []string, key string) []Value {
 	mut res := []Value{}
-	mut conf := root
+	mut conf := from
 	for i := -1; i < path.len; i++ {
 		if i >= 0 {
 			if !conf.has(path[i]) {

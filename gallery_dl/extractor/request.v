@@ -5,6 +5,7 @@ import gallery_dl.dt
 import gallery_dl.cache
 import gallery_dl.exception
 import gallery_dl.http
+import gallery_dl.interrupt
 import gallery_dl.re
 import gallery_dl.util
 import gallery_dl.value { Value, new_dict, v }
@@ -129,6 +130,7 @@ pub fn (mut x Extractor) base_request(url string, a RequestArgs) !&http.Response
 	}
 
 	for {
+		interrupt.check()!
 		mut code := 0
 		mut final := false
 		mut failure := IError(none)
@@ -138,6 +140,7 @@ pub fn (mut x Extractor) base_request(url string, a RequestArgs) !&http.Response
 			failure = err
 			response = unsafe { nil }
 		}
+		interrupt.check()!
 		if interval {
 			shared.request_timestamp = dt.time()
 		}

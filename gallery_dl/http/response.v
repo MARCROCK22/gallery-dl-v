@@ -290,12 +290,22 @@ pub fn (r &Response) json() !value.Value {
 		if name := guess_json_utf(data) {
 			if text, valid := decode_text(data, name) {
 				if valid {
-					return value.json_loads(text)
+					return parse_json(text)
 				}
 			}
 		}
 	}
-	return value.json_loads(r.text())
+	return parse_json(r.text())
+}
+
+// parse_json parses JSON. Its error is requests' JSONDecodeError, which is also a RequestException.
+fn parse_json(text string) !value.Value {
+	return value.json_loads(text) or {
+		return &HttpError{
+			name:    'JSONDecodeError'
+			message: err.msg()
+		}
+	}
 }
 
 fn guess_json_utf(data []u8) ?string {

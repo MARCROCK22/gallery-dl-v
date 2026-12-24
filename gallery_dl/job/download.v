@@ -243,11 +243,11 @@ fn fallback_urls(x Value) !fn () !string {
 		}
 	}
 	urls := source.iter()!
-	pos := value.v([0])
-	return fn [urls, pos] () !string {
-		i := int(pos.idx(0)!.int())
-		pos.set_idx(0, i + 1)!
-		return urls[i] or { return value.stop_iteration() }.str()
+	mut pos := 0
+	return fn [urls, mut pos] () !string {
+		url := urls[pos] or { return value.stop_iteration() }
+		pos++
+		return url.str()
 	}
 }
 

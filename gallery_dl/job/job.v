@@ -15,6 +15,7 @@ import gallery_dl.exception
 import gallery_dl.extractor
 import gallery_dl.formatter
 import gallery_dl.http
+import gallery_dl.interrupt
 import gallery_dl.logging
 import gallery_dl.path
 import gallery_dl.text
@@ -224,6 +225,7 @@ pub fn run_job(mut r Runner) !int {
 	sleep := util.build_duration_func(extr.config('sleep-extractor'))!
 	if sleep.set {
 		extr.sleep(sleep.get(), 'extractor')
+		interrupt.check()!
 	}
 
 	mut raised := ?IError(none)
@@ -296,8 +298,8 @@ fn (mut j Job) failed(err IError, log &logging.Logger) ?IError {
 @[heap]
 struct Dispatcher {
 mut:
-	job           &Job   = unsafe { nil }
-	runner        Runner = &Job{}
+	job           &Job = unsafe { nil }
+	runner        Runner
 	found         bool
 	process       bool                 = true
 	follow        &formatter.Formatter = unsafe { nil }
@@ -328,6 +330,7 @@ fn (mut d Dispatcher) handle(msg extractor.Message, url_ string, kwdict Value) !
 	mut j := d.job
 	mut flags := util.flags()
 	d.found = true
+	interrupt.check()!
 
 	if msg == .directory {
 		d.follow_all()!
@@ -516,8 +519,8 @@ fn (mut j Job) prepare_predicates(target string, alt string, skip fn (num int) !
 
 fn (mut j Job) import_blacklist(tags Value) Value {
 	log := j.extractor.log
+	// those that can do it log 'Importing account blacklist' themselves
 	imported := j.site.import_blacklist() or {
-		log.info('Importing account blacklist')
 		log.error('${exception.name(err)}: ${err.msg()}')
 		return value.new_list()
 	}
@@ -525,7 +528,6 @@ fn (mut j Job) import_blacklist(tags Value) Value {
 		log.warning('Blacklist import unsupported')
 		return tags
 	}
-	log.info('Importing account blacklist')
 	return imported
 }
 

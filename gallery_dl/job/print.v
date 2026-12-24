@@ -3,6 +3,7 @@ module job
 import gallery_dl.config
 import gallery_dl.exception
 import gallery_dl.extractor
+import gallery_dl.interrupt
 import gallery_dl.output
 import gallery_dl.util
 import gallery_dl.value { Value, v }
@@ -83,7 +84,7 @@ fn (j &KeywordJob) print_kwdict(kwdict Value, prefix string, outer []Value) ! {
 
 	if outer.any(it.same(kwdict)) {
 		// ignore circular reference
-		write('${prefix#[..-2]}\n  <circular reference>\n')!
+		write('${prefix.trim_string_right("['")}\n  <circular reference>\n')!
 		return
 	}
 	mut markers := outer.clone()
@@ -252,18 +253,22 @@ pub struct DataArgs {
 pub:
 	file         ?fn (s string) ! = output.stdout_write // none to only collect the data
 	ensure_ascii bool             = true
-	resolve      int // how many levels of URLs for other extractors to follow
+	// resolve is how many levels of URLs for other extractors to follow. At the end of them, it starts
+	// again with `resolve_again`.
+	resolve       int
+	resolve_again int
 }
 
 // DataJob collects extractor results and dumps them.
 @[heap]
 pub struct DataJob {
 	Job
-	file    ?fn (s string) ! = none
-	ascii   bool
-	jsonl   bool
-	private bool
-	resolve int
+	file          ?fn (s string) ! = none
+	ascii         bool
+	jsonl         bool
+	private       bool
+	resolve       int
+	resolve_again int
 pub mut:
 	data      Value = value.new_list()
 	data_urls Value = value.new_list()
@@ -278,11 +283,12 @@ pub fn new_data_job(url string, a DataArgs) !&DataJob {
 
 pub fn data_job(site extractor.Site, parent &Job, a DataArgs) !&DataJob {
 	mut j := &DataJob{
-		file:    a.file
-		ascii:   config.get(['output'], 'ascii', v(a.ensure_ascii)).truthy()
-		jsonl:   config.get(['output'], 'jsonl', v(false)).truthy()
-		private: config.get(['output'], 'private').truthy()
-		resolve: a.resolve
+		file:          a.file
+		ascii:         config.get(['output'], 'ascii', v(a.ensure_ascii)).truthy()
+		jsonl:         config.get(['output'], 'jsonl', v(false)).truthy()
+		private:       config.get(['output'], 'private').truthy()
+		resolve:       if a.resolve == 0 { a.resolve_again } else { a.resolve }
+		resolve_again: a.resolve_again
 	}
 	j.setup(site, parent)!
 	return j
@@ -298,7 +304,9 @@ pub fn (mut j DataJob) run() !int {
 
 	// collect data
 	dispatch(mut j) or {
-		if !exception.is_a(err, .stop) && !is_exit(err) {
+		if is_exit(err) {
+			interrupt.take()
+		} else if !exception.is_a(err, .stop) {
 			j.exception = err
 			j.data.push(value.tuple([
 				v(-1),
@@ -373,7 +381,12 @@ pub fn (mut j DataJob) handle_queue(url string, kwdict Value) ! {
 		j.collect(.queue, url, kwdict)!
 		return
 	}
-	mut child := data_job(site, &j.Job, file: none, ensure_ascii: j.ascii, resolve: j.resolve - 1)!
+	mut child := data_job(site, &j.Job,
+		file:          none
+		ensure_ascii:  j.ascii
+		resolve:       j.resolve - 1
+		resolve_again: j.resolve_again
+	)!
 	child.data = j.data
 	child.data_urls = j.data_urls
 	child.data_post = j.data_post

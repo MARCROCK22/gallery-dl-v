@@ -35,6 +35,11 @@ pub fn set() {
 	s.pending = true
 }
 
+// is_set tells whether the user has pressed Ctrl+C.
+pub fn is_set() bool {
+	return state.pending
+}
+
 // check is an error when the user has pressed Ctrl+C.
 pub fn check() ! {
 	if state.pending {

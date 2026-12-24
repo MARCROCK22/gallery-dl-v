@@ -1,4 +1,4 @@
-// Copyright 2025 Mike Fährmann
+// Copyright 2025-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -101,9 +101,6 @@ fn (mut x BoothItem) items() ! {
 		'Content-Type': 'application/json'
 	})
 	headers.set_none('X-CSRF-Token')
-	headers.set('Sec-Fetch-Dest', 'empty')
-	headers.set('Sec-Fetch-Mode', 'cors')
-	headers.set('Sec-Fetch-Site', 'same-origin')
 	headers.set('Priority', 'u=4')
 
 	fallback := x.config('strategy') == v('fallback')

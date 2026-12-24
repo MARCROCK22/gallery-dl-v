@@ -1,0 +1,35 @@
+{
+ "files": ["booru.py"],
+ "responses": [],
+ "cases": [
+  {"url": "https://lefty.pictures/post/view/100",
+   "responses": [
+    {"url": "https://lefty.pictures/post/view/100", "text": "<html><head><meta name='keywords' content='100, hat &amp; coat, x:y'><meta property='og:image' content='https://lefty.pictures/_images/0123456789abcdef0123456789abcdef/100%20-%20hat.png'><meta property='og:image:width' content='1375'><meta property='og:image:height' content='1892'></head><img src='/_images/0123456789abcdef0123456789abcdef/100%20-%20hat.png'><tr><th>Uploader</th><td>>Uploader: <a href='/user/some-user'>some-user</a>, <time datetime='2015-10-21T17:18:09+00:00'>x</time></td><b>Size: 801KB<b>Type: image/png<b>Rating: <a href='/post/list/rating%3Ds/1'>Safe</a><b>Post Score: 3</div><tr><th>Source</a></th><td><span class='view'><div>Unknown</div><tr><th>Parent</th><td><span class='view'>None</span>"}
+   ]},
+  {"url": "https://lefty.pictures/post/view/101?search=x",
+   "responses": [
+    {"url": "https://lefty.pictures/post/view/101", "text": "<html><head><meta name='keywords' content='100, hat &amp; coat, x:y'><meta property='og:image' content='https://lefty.pictures/_images/0123456789abcdef0123456789abcdef/101%20-%20hat.png'><meta property='og:image:width' content='1375'><meta property='og:image:height' content='1892'></head><img src='/_images/0123456789abcdef0123456789abcdef/101%20-%20hat.png'><tr><th>Uploader</th><td>>Uploader: <a href='/user/some-user'>some-user</a>, <time datetime='2015-10-21T17:18:09+00:00'>x</time></td><br>Size: 801KB<br>Type: image/png<br>Length: 16s<br>Rating: <a href='/post/list/rating%3Ds/1'>Explicit</a><br>Post Score: 3</div><tr><th>Source</a></th><td><span class='view'><div><a href='https://example.org'>Some (1998)</a></div><tr><th>Parent</th><td><span class='view'>99</span>"}
+   ]},
+  {"url": "https://lefty.pictures/post/view/102",
+   "responses": [
+    {"url": "https://lefty.pictures/post/view/102", "text": "<html>"}
+   ]},
+  {"url": "https://lefty.pictures/post/view/103",
+   "responses": [
+    {"url": "https://lefty.pictures/post/view/103", "status": 404, "reason": "Not Found", "text": "<html>"}
+   ]},
+  {"url": "https://lefty.pictures/post/list/some%20tag/1",
+   "responses": [
+    {"url": "https://lefty.pictures/post/list/some%20tag/1", "text": "<html><a href='/post/view/5' class='thumb' data-tags='hat &amp; coat' data-height='2' data-mime='image/png' data-post-id='5' data-rating='s'><img title='x // 1375x1892 // 801.2KB // y' src='/_thumbs/0123456789abcdef0123456789abcdef/thumb.jpg'></a><a href='/post/view/6' class='thumb' data-tags='' data-height='2' data-mime='video/mp4' data-post-id='6' data-rating='s'><img title='x // 1x2 // 5B // y' src='/_thumbs/0123456789abcdef0123456789abcdef/thumb.jpg'></a><a id='nextlink' href='/post/list/some%20tag/2'>Next</a>"},
+    {"url": "https://lefty.pictures/post/list/some%20tag/2", "text": "<html><a href='/post/view/7' class='thumb' data-tags='x' data-height='2' data-mime='' data-post-id='7' data-rating='s'><img title='x // 1375x1892 // 801.2KB // y' src='/_thumbs/0123456789abcdef0123456789abcdef/thumb.jpg'></a></html>"}
+   ]},
+  {"url": "https://lefty.pictures/post/list/3",
+   "responses": [
+    {"url": "https://lefty.pictures/post/list//3", "text": "<html><a href='/post/view/8' class='thumb' data-tags='x/y' data-height='2' data-mime='image/jpeg' data-post-id='8' data-rating='s'><img title='x // 1375x1892 // 801.2KB // y' src='/_thumbs/0123456789abcdef0123456789abcdef/thumb.jpg'></a>"}
+   ]},
+  {"url": "https://lefty.pictures/post/list/none/1",
+   "responses": [
+    {"url": "https://lefty.pictures/post/list/none/1", "text": "<html>No Images Found</html>"}
+   ]}
+ ]
+}

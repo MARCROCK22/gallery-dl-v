@@ -186,14 +186,10 @@ fn (mut x ForiioUser) items() ! {
 		'page':     v(page)
 		'per_page': v('20')
 	})
-	headers := {
-		'Referer': x.root + '/'
-		'Origin':  x.root
-	}
 
 	base := x.root + '/works/'
 	for {
-		data := x.request_json(url, params: params, headers: headers)!
+		data := x.request_json(url, params: params)!
 
 		for work in data.at('works')!.iter()! {
 			if posts.truthy() && !posts.contains(work.get('type')) {

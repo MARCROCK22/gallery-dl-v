@@ -1,0 +1,52 @@
+{
+ "responses": [],
+ "cases": [
+  {"url": "https://whitekitten.art/posts/1042",
+   "responses": [
+    {"url": "https://whitekitten.art/api/posts/1042?maxRating=explicit", "json": {"data": {"post": {"id": 1042, "rating": "safe", "createdAt": "2020-12-17T00:28:59.513Z", "updatedAt": "2026-04-25T19:25:43.297Z", "tags": [{"id": 1, "name": "oc:species:mouse", "category": "species"}, {"id": 2, "name": "color", "category": null}, {"id": 3, "name": "bird", "category": "species"}, {"id": 4, "name": null, "category": ""}, {"id": 5, "name": "artist:Some One", "category": "artist"}], "files": [{"id": 1, "fileOrder": 1, "mediaUrl": "https://m.example.org/media/00000001.avif", "pngUrl": "https://m.example.org/media/1.png", "tags": [{"id": 3, "name": "bird", "category": "species"}, {"id": 1, "name": "a:mouse", "category": "species"}], "inheritedTags": [{"id": 2, "name": "color", "category": null}, {"id": 1, "name": "again", "category": null}], "impliedTags": [{"id": 7, "name": "animal", "category": "species"}]}, {"id": 2, "fileOrder": 2, "mediaUrl": "https://m.example.org/media/00000002.avif", "pngUrl": null, "tags": null, "inheritedTags": [], "impliedTags": [{"id": null, "name": "x", "category": null}, {"name": "y"}]}, {"id": 3, "fileOrder": 3, "mediaUrl": "https://m.example.org/media/00000003.avif"}]}}}}
+   ]},
+  {"url": "https://www.whitekitten.art/posts/7", "options": {"max-rating": "safe"},
+   "responses": [
+    {"url": "https://whitekitten.art/api/posts/7?maxRating=safe", "json": {"data": {"post": {"id": 7, "rating": "safe", "createdAt": "2020-12-17T00:28:59.513Z", "updatedAt": "2026-04-25T19:25:43.297Z"}}}}
+   ]},
+  {"url": "https://whitekitten.art/posts/8",
+   "responses": [
+    {"url": "https://whitekitten.art/api/posts/8?maxRating=explicit", "json": {"data": {"post": {"id": 8, "rating": "safe", "createdAt": "2020-12-17T00:28:59.513Z", "updatedAt": "2026-04-25T19:25:43.297Z", "files": []}}}}
+   ]},
+  {"url": "https://whitekitten.art/posts/9",
+   "responses": [
+    {"url": "https://whitekitten.art/api/posts/9?maxRating=explicit", "json": {"data": {"post": {"id": 9, "rating": "safe", "createdAt": "2020-12-17T00:28:59.513Z", "updatedAt": "2026-04-25T19:25:43.297Z", "files": null}}}}
+   ]},
+  {"url": "https://whitekitten.art/posts/10",
+   "responses": [
+    {"url": "https://whitekitten.art/api/posts/10?maxRating=explicit", "json": {"error": "x"}}
+   ]},
+  {"url": "https://whitekitten.art/posts/11",
+   "responses": [
+    {"url": "https://whitekitten.art/api/posts/11?maxRating=explicit", "json": {"data": {"post": {"id": 11, "rating": "safe", "createdAt": "2020-12-17T00:28:59.513Z", "updatedAt": "2026-04-25T19:25:43.297Z", "files": [{"id": 1}]}}}}
+   ]},
+  {"url": "https://whitekitten.art/posts/12",
+   "responses": [
+    {"url": "https://whitekitten.art/api/posts/12?maxRating=explicit", "status": 404, "reason": "Not Found", "json": {}}
+   ]},
+  {"url": "https://whitekitten.art/?q=copyright%3Asome_thing",
+   "responses": [
+    {"url": "https://whitekitten.art/api/posts?filterMode=hidden&maxRating=explicit&q=copyright%3Asome_thing", "json": {"data": {"posts": [{"id": 1}, {"id": 2, "rating": "safe", "createdAt": "2020-12-17T00:28:59.513Z", "updatedAt": "2026-04-25T19:25:43.297Z", "files": [{"id": 1, "fileOrder": 1, "mediaUrl": "https://m.example.org/media/00000001.avif"}], "tags": []}], "cursor": "abc"}}},
+    {"url": "https://whitekitten.art/api/posts/1?maxRating=explicit", "json": {"data": {"post": {"id": 1, "rating": "safe", "createdAt": "2020-12-17T00:28:59.513Z", "updatedAt": "2026-04-25T19:25:43.297Z", "files": [{"id": 1, "fileOrder": 1, "mediaUrl": "https://m.example.org/media/00000001.avif"}], "tags": [{"id": 1, "name": "x", "category": null}]}}}},
+    {"url": "https://whitekitten.art/api/posts?filterMode=hidden&maxRating=explicit&q=copyright%3Asome_thing&cursor=abc", "json": {"data": {"posts": null, "cursor": "def"}}},
+    {"url": "https://whitekitten.art/api/posts?filterMode=hidden&maxRating=explicit&q=copyright%3Asome_thing&cursor=def", "json": {"data": {"posts": [], "cursor": null}}}
+   ]},
+  {"url": "https://whitekitten.art/",
+   "responses": [
+    {"url": "https://whitekitten.art/api/posts?filterMode=hidden&maxRating=explicit", "json": {"data": {}}}
+   ]},
+  {"url": "https://whitekitten.art", "options": {"max-rating": "questionable"},
+   "responses": [
+    {"url": "https://whitekitten.art/api/posts?filterMode=hidden&maxRating=questionable", "json": {"data": {"posts": []}}}
+   ]},
+  {"url": "https://whitekitten.art/?maxRating=safe&filterMode=show&cursor=x",
+   "responses": [
+    {"url": "https://whitekitten.art/api/posts?filterMode=show&maxRating=safe&cursor=x", "json": {"data": {}}}
+   ]}
+ ]
+}

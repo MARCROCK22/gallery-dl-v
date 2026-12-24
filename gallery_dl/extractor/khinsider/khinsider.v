@@ -1,4 +1,4 @@
-// Copyright 2016-2025 Mike Fährmann
+// Copyright 2016-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -37,7 +37,7 @@ struct KhinsiderSoundtrack {
 }
 
 fn (mut x KhinsiderSoundtrack) items() ! {
-	url := x.root + '/game-soundtracks/album/' + x.group(0)
+	url := '${x.root}/game-soundtracks/album/${x.group(0)}'
 	page := x.request(url, encoding: 'utf-8')!.text()
 	if !page.contains('Download all songs at once:') {
 		return exception.not_found('soundtrack')
@@ -102,12 +102,12 @@ fn (mut x KhinsiderSoundtrack) extract_tracks(album_page string, emit Emit) ! {
 	}
 
 	songlist := text.extr(album_page, '<table id="songlist">', '</table>')
-	for i, path in text.extract_iter(songlist, '<td class="clickable-row"><a href="', '"') {
+	for i, path in text.extract_iter(songlist, '="clickable-row album-track-title"><a href="', '"') {
 		page := x.request(text.urljoin(x.root, path), encoding: 'utf-8')!.text()
 		mut first := value.none_
 		mut found := false
 
-		for url in text.extract_iter(page, '<p><a href="', '"') {
+		for url in text.extract_iter(page, '<p class="song-format"><a href="', '"') {
 			track := text.nameext_from_url(url, value.dict({
 				'num': v(i + 1)
 				'url': v(url)

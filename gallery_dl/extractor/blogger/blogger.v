@@ -75,7 +75,8 @@ pub const classes = [
 
 const size_pattern = r'(/|=)(?:[sw]\d+|w\d+-h\d+)(?=/|$)'
 
-fn original(url string) string {
+// original is the URL of an image in its original size.
+pub fn original(url string) string {
 	return re.re(size_pattern).sub(r'\1s0', url).replace_once('http:', 'https:')
 }
 

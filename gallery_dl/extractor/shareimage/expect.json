@@ -1,0 +1,81 @@
+[{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "shareimage",
+ "class": "ShareimageGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "gallery_id": 22836, "gallery_url": "https://www.share-image.com/22836-some-title", "title": "Some Title"}],
+  ["url", "https://www.share-image.com/pictures/big/2026/22836/1780.jpg", {"count": 3, "extension": "jpg", "filename": "1780", "gallery_id": 22836, "gallery_url": "https://www.share-image.com/22836-some-title", "num": 1, "title": "Some Title"}],
+  ["url", "https://www.share-image.com/pictures/big/2026/22836/1781.jpg", {"count": 3, "extension": "jpg", "filename": "1781", "gallery_id": 22836, "gallery_url": "https://www.share-image.com/22836-some-title", "num": 2, "title": "Some Title"}],
+  ["url", "https://www.share-image.com/pictures/big/2026/22836/1782.jpg", {"count": 3, "extension": "jpg", "filename": "1782", "gallery_id": 22836, "gallery_url": "https://www.share-image.com/22836-some-title", "num": 3, "title": "Some Title"}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.share-image.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.share-image.com/22836-some-title"}
+ ],
+ "root": "https://www.share-image.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "shareimage",
+ "class": "ShareimageGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "gallery_id": 5, "gallery_url": null, "title": null}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.share-image.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.share-image.com/5"}
+ ],
+ "root": "https://www.share-image.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "shareimage",
+ "class": "ShareimageGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["KeyError", "'image'"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.share-image.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.share-image.com/6-x"}
+ ],
+ "root": "https://www.share-image.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "shareimage",
+ "class": "ShareimageGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.share-image.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.share-image.com/7-x"}
+ ],
+ "root": "https://www.share-image.com",
+ "status": 0,
+ "subcategory": "gallery"
+}]

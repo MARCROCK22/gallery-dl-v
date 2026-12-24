@@ -477,6 +477,71 @@
  "kwdict": {},
  "log": [],
  "messages": [
+  ["directory", {"author": {"id": "7", "uniqueId": "user"}, "createTime": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "desc": "A video", "id": "12", "post_type": "video", "user": "user", "video": {"bitrateInfo": [{"Format": "DASH", "PlayAddr": {"Height": 200, "UrlList": ["https://v1.example/dash.mp4"], "Width": 200}}, {"Format": "mp4", "PlayAddr": {"Height": 200, "UrlList": ["https://v2.example/b.mp4"], "Width": 100}}]}}],
+  ["url", "https://v2.example/b.mp4", {"_fallback": [], "author": {"id": "7", "uniqueId": "user"}, "createTime": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "desc": "A video", "duration": null, "extension": "mp4", "file_id": "", "filename": "b", "height": null, "id": "12", "image": null, "num": 0, "post_type": "video", "title": "A video", "type": "video", "user": "user", "video": {"bitrateInfo": [{"Format": "DASH", "PlayAddr": {"Height": 200, "UrlList": ["https://v1.example/dash.mp4"], "Width": 200}}, {"Format": "mp4", "PlayAddr": {"Height": 200, "UrlList": ["https://v2.example/b.mp4"], "Width": 100}}]}, "width": null}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "bbbbbbbb": "bbbbbbbbbbbbbbbb", "referer": "https://www.tiktok.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.tiktok.com/@user/video/12"}
+ ],
+ "root": "https://www.tiktok.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}_{file_id}",
+ "basecategory": "",
+ "category": "tiktok",
+ "class": "TiktokPostExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{id}{num:?_//>02} {title[b:150]}{file_id:? [/]/}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "tiktok", "https://www.tiktok.com/@user/video/12: Failed to extract post (ExtractionError: 12: Failed to extract video URLs. You may need cookies to continue.)"]
+ ],
+ "messages": [
+  ["directory", {"author": {"id": "7", "uniqueId": "user"}, "createTime": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "desc": "A video", "id": "12", "post_type": "video", "user": "user", "video": {"bitrateInfo": {"Format": "dash"}}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "bbbbbbbb": "bbbbbbbbbbbbbbbb", "referer": "https://www.tiktok.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.tiktok.com/@user/video/12"}
+ ],
+ "root": "https://www.tiktok.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}_{file_id}",
+ "basecategory": "",
+ "category": "tiktok",
+ "class": "TiktokPostExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{id}{num:?_//>02} {title[b:150]}{file_id:? [/]/}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "tiktok", "https://www.tiktok.com/@user/video/12: Failed to extract post (AttributeError: 'NoneType' object has no attribute 'lower')"]
+ ],
+ "messages": [
+  ["directory", {"author": {"id": "7", "uniqueId": "user"}, "createTime": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "desc": "A video", "id": "12", "post_type": "video", "user": "user", "video": {"bitrateInfo": {"Format": null}}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "bbbbbbbb": "bbbbbbbbbbbbbbbb", "referer": "https://www.tiktok.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.tiktok.com/@user/video/12"}
+ ],
+ "root": "https://www.tiktok.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}_{file_id}",
+ "basecategory": "",
+ "category": "tiktok",
+ "class": "TiktokPostExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{id}{num:?_//>02} {title[b:150]}{file_id:? [/]/}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
   ["directory", {"author": {"uniqueId": null}, "createTime": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "desc": "", "id": "12", "post_type": "video", "user": "", "video": {"format": "mov", "playAddr": "https://v1.example/play/"}}],
   ["url", "https://v1.example/play/", {"_fallback": [], "author": {"uniqueId": null}, "createTime": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "desc": "", "duration": null, "extension": "mov", "file_id": "", "filename": "", "height": null, "id": "12", "image": null, "num": 0, "post_type": "video", "title": "TikTok video #12", "type": "video", "user": "", "video": {"format": "mov", "playAddr": "https://v1.example/play/"}, "width": null}]
  ],
@@ -2114,6 +2179,59 @@
  "category": "tiktok",
  "class": "TiktokPostsExtractor",
  "directory": ["{category}", "{user}"],
+ "filename": "{id}{num:?_//>02} {title[b:150]}{file_id:? [/]/}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "tiktok", "https://www.tiktok.com/@posts1: retrieving creator/item_list page 1 (0 items)"],
+  ["info", "tiktok", "https://www.tiktok.com/@posts1: retrieving creator/item_list page 2 (1 item)"],
+  ["info", "tiktok", "https://www.tiktok.com/@posts1: retrieving creator/item_list page 3 (1 item)"],
+  ["info", "tiktok", "https://www.tiktok.com/@user/video/1: Skipping post"],
+  ["info", "tiktok", "https://www.tiktok.com/@user/video/2: Skipping post"]
+ ],
+ "messages": [
+  ["directory", {"author": {"id": "7", "uniqueId": "user"}, "createTime": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "desc": "A video", "id": "1", "post_type": "video", "user": "user"}],
+  ["directory", {"author": {"id": "7", "uniqueId": "user"}, "createTime": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "desc": "A video", "id": "2", "post_type": "video", "user": "user"}]
+ ],
+ "order": [4, 5],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "bbbbbbbb": "bbbbbbbbbbbbbbbb", "referer": "https://www.tiktok.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.tiktok.com/api/creator/item_list/?aid=1988&app_language=en&app_name=tiktok_web&browser_language=en-US&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%29&channel=tiktok_web&cookie_enabled=true&device_id=7250000000000000000&device_platform=web_pc&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&language=en&os=windows&priority_region=&referer=&region=US&screen_height=1080&screen_width=1920&tz_name=UTC&verifyFp=verify_0000000&webcast_language=en&cursor=1768478400000&secUid=MS4wLjABAAAAa-_1a-_1a-_1a-_1a-_1a-_1a-_1a-_1a-_1a-_1&type=1&count=15"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.tiktok.com/api/creator/item_list/?aid=1988&app_language=en&app_name=tiktok_web&browser_language=en-US&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%29&channel=tiktok_web&cookie_enabled=true&device_id=7250000000000000000&device_platform=web_pc&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&language=en&os=windows&priority_region=&referer=&region=US&screen_height=1080&screen_width=1920&tz_name=UTC&verifyFp=verify_0000000&webcast_language=en&cursor=1767998000000&secUid=MS4wLjABAAAAa-_1a-_1a-_1a-_1a-_1a-_1a-_1a-_1a-_1a-_1&type=1&count=15"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.tiktok.com/api/creator/item_list/?aid=1988&app_language=en&app_name=tiktok_web&browser_language=en-US&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%29&channel=tiktok_web&cookie_enabled=true&device_id=7250000000000000000&device_platform=web_pc&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&language=en&os=windows&priority_region=&referer=&region=US&screen_height=1080&screen_width=1920&tz_name=UTC&verifyFp=verify_0000000&webcast_language=en&cursor=1767393200000&secUid=MS4wLjABAAAAa-_1a-_1a-_1a-_1a-_1a-_1a-_1a-_1a-_1a-_1&type=1&count=15"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.tiktok.com/@user/video/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.tiktok.com/@user/video/2"}
+ ],
+ "root": "https://www.tiktok.com",
+ "status": 0,
+ "subcategory": "posts"
+},
+{
+ "archive": "{id}_{num}_{file_id}",
+ "basecategory": "",
+ "category": "tiktok",
+ "class": "TiktokPostsExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{id}{num:?_//>02} {title[b:150]}{file_id:? [/]/}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "tiktok", "https://www.tiktok.com/@posts1: retrieving creator/item_list page 1 (0 items)"],
+  ["warning", "tiktok", "https://www.tiktok.com/@posts1: could not extract any posts for this user"],
+  ["warning", "tiktok", "Could not extract any posts from TikTok user posts1, try extracting post information using yt-dlp with the -o ytdl=true argument"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "bbbbbbbb": "bbbbbbbbbbbbbbbb", "referer": "https://www.tiktok.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.tiktok.com/api/creator/item_list/?aid=1988&app_language=en&app_name=tiktok_web&browser_language=en-US&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%29&channel=tiktok_web&cookie_enabled=true&device_id=7250000000000000000&device_platform=web_pc&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&language=en&os=windows&priority_region=&referer=&region=US&screen_height=1080&screen_width=1920&tz_name=UTC&verifyFp=verify_0000000&webcast_language=en&cursor=1768478400000&secUid=MS4wLjABAAAAa-_1a-_1a-_1a-_1a-_1a-_1a-_1a-_1a-_1a-_1&type=1&count=15"}
+ ],
+ "root": "https://www.tiktok.com",
+ "status": 0,
+ "subcategory": "posts"
+},
+{
+ "archive": "{id}_{num}_{file_id}",
+ "basecategory": "",
+ "category": "tiktok",
+ "class": "TiktokPostsExtractor",
+ "directory": ["{category}", "{user}"],
  "error": ["AbortExtraction", "posts2: unable to extract secondary user ID"],
  "filename": "{id}{num:?_//>02} {title[b:150]}{file_id:? [/]/}.{extension}",
  "kwdict": {},
@@ -3033,6 +3151,34 @@
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "bbbbbbbb": "bbbbbbbbbbbbbbbb", "referer": "https://www.tiktok.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.tiktok.com/api/story/user_list/?aid=1988&app_language=en&app_name=tiktok_web&browser_language=en-US&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%29&channel=tiktok_web&cookie_enabled=true&device_id=7250000000000000000&device_platform=web_pc&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&language=en&os=windows&priority_region=&referer=&region=US&screen_height=1080&screen_width=1920&tz_name=UTC&verifyFp=verify_0000000&webcast_language=en&cursor=0&storyFeedScene=3&count=15"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.tiktok.com/"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.tiktok.com/api/story/batch/item_list/?aid=1988&app_language=en&app_name=tiktok_web&browser_language=en-US&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%29&channel=tiktok_web&cookie_enabled=true&device_id=7250000000000000000&device_platform=web_pc&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&language=en&os=windows&priority_region=&referer=&region=US&screen_height=1080&screen_width=1920&tz_name=UTC&verifyFp=verify_0000000&webcast_language=en&authorIds=7001&storyCallScene=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.tiktok.com/@user/video/1"}
+ ],
+ "root": "https://www.tiktok.com",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "{id}_{num}_{file_id}",
+ "basecategory": "",
+ "category": "tiktok",
+ "class": "TiktokFollowingExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{id}{num:?_//>02} {title[b:150]}{file_id:? [/]/}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "tiktok", "https://www.tiktok.com/following: retrieving story/user_list page 1 (0 items)"],
+  ["info", "tiktok", "TikTok user stories, batch 1: https://www.tiktok.com/@name1, https://www.tiktok.com/@name2"],
+  ["info", "tiktok", "Batch 1: retrieving story/batch/item_list page 1 (0 items)"],
+  ["info", "tiktok", "https://www.tiktok.com/@user/video/1: Skipping post"]
+ ],
+ "messages": [
+  ["directory", {"author": {"id": "7", "uniqueId": "user"}, "createTime": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "desc": "A video", "id": "1", "post_type": "video", "user": "user"}]
+ ],
+ "order": [4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "bbbbbbbb": "bbbbbbbbbbbbbbbb", "referer": "https://www.tiktok.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.tiktok.com/api/story/user_list/?aid=1988&app_language=en&app_name=tiktok_web&browser_language=en-US&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%29&channel=tiktok_web&cookie_enabled=true&device_id=7250000000000000000&device_platform=web_pc&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&language=en&os=windows&priority_region=&referer=&region=US&screen_height=1080&screen_width=1920&tz_name=UTC&verifyFp=verify_0000000&webcast_language=en&cursor=0&storyFeedScene=3&count=15"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.tiktok.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.tiktok.com/api/story/batch/item_list/?aid=1988&app_language=en&app_name=tiktok_web&browser_language=en-US&browser_name=Mozilla&browser_online=true&browser_platform=Win32&browser_version=5.0%20%28Windows%29&channel=tiktok_web&cookie_enabled=true&device_id=7250000000000000000&device_platform=web_pc&focus_state=true&from_page=user&history_len=2&is_fullscreen=false&is_page_visible=true&language=en&os=windows&priority_region=&referer=&region=US&screen_height=1080&screen_width=1920&tz_name=UTC&verifyFp=verify_0000000&webcast_language=en&authorIds=1%2C2&storyCallScene=2"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.tiktok.com/@user/video/1"}
  ],
  "root": "https://www.tiktok.com",

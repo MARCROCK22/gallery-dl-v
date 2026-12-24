@@ -1,0 +1,121 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "uploadir",
+ "class": "UploadirFileExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "png", "filename": "söme name", "id": "abc"}],
+  ["url", "https://uploadir.com/u/abc", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://uploadir.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://uploadir.com/u/abc"}
+ ],
+ "root": "https://uploadir.com",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "uploadir",
+ "class": "UploadirFileExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "", "filename": "some name", "id": "def"}],
+  ["url", "https://uploadir.com/u/def", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://uploadir.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://uploadir.com/u/def"}
+ ],
+ "root": "https://uploadir.com",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "uploadir",
+ "class": "UploadirFileExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_data": {"authenticity_token": "TOKEN+/=", "upload_id": "ghi"}, "_http_method": "POST", "extension": "zip", "filename": "Some & File", "id": "ghi"}],
+  ["url", "https://uploadir.com/uploads/ghi/get", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://uploadir.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://uploadir.com/u/ghi"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://uploadir.com/user/uploads/ghi/download"}
+ ],
+ "root": "https://uploadir.com",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "uploadir",
+ "class": "UploadirFileExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'partition'"],
+ "filename": "{filename} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://uploadir.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://uploadir.com/u/none"}
+ ],
+ "root": "https://uploadir.com",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "uploadir",
+ "class": "UploadirFileExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'location'"],
+ "filename": "{filename} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://uploadir.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://uploadir.com/u/noloc"}
+ ],
+ "root": "https://uploadir.com",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "uploadir",
+ "class": "UploadirFileExtractor",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://uploadir.com/u/missing'"],
+ "filename": "{filename} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://uploadir.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://uploadir.com/u/missing"}
+ ],
+ "root": "https://uploadir.com",
+ "status": 4,
+ "subcategory": "file"
+}]

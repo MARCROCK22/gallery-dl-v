@@ -43,9 +43,11 @@ pub mut:
 	session &http.Session   = unsafe { nil }
 	cookies &http.CookieJar = unsafe { nil }
 	// status has the exit codes of the errors.
-	status        int
-	cookies_file  string
-	cfgpath       []string
+	status       int
+	cookies_file string
+	cfgpath      []string
+	// cfgpaths are several paths instead of cfgpath, those of a child of other categories first.
+	cfgpaths      [][]string
 	parentdir     string
 	instance_info Value // of the instance of a family
 	// on_request replaces request(), and calls base_request().
@@ -54,20 +56,20 @@ pub mut:
 	handle_429 ?fn (mut response http.Response) !bool
 	// sink receives the messages.
 	sink Sink = no_sink
+	// options, which are also the defaults of the downloaders
+	retry_codes []int
+	retries     i64 // how often a request is tried again, max_i64 for no limit
+	timeout     Value
+	verify      Value
+	proxies     map[string]string
 	// interval_429 is how long to wait after a '429 Too Many Requests'.
 	interval_429 util.Backoff
-	// retries is how often a request is tried again.
-	retries i64
 mut:
 	initialized bool
 	fault       IError = none // of the sink
 	broken      bool
 
 	write_pages      Value
-	retry_codes      []int
-	timeout          Value
-	verify           Value
-	proxies          map[string]string
 	interval_request util.Selection
 	interval_retry   util.Backoff
 }
@@ -322,7 +324,8 @@ fn (mut x Extractor) init_options() {
 	}
 }
 
-fn proxies_of(m Value) map[string]string {
+// proxies_of makes the proxies of a request out of build_proxy_map().
+pub fn proxies_of(m Value) map[string]string {
 	mut res := map[string]string{}
 	for scheme, proxy in m.items() {
 		res[scheme] = proxy.str()

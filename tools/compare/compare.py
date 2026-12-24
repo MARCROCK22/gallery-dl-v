@@ -93,10 +93,10 @@ def tree(root, start):
     for directory, names, filenames in os.walk(root):
         for name in names + filenames:
             path = os.path.join(directory, name)
-            files[os.path.relpath(path, root)] = describe(path, start)
+            files[os.path.relpath(path, root).replace(os.sep, "/")] = describe(path, start)
     # the cache has another format
     return {name: content for name, content in sorted(files.items())
-            if not name.startswith("home/.cache")}
+            if not name.startswith(("home/.cache", "home/AppData/Roaming/gallery-dl/cache"))}
 
 
 def run(command, case, directory, server):
@@ -123,8 +123,14 @@ def run(command, case, directory, server):
         "TZ": "UTC",
         "PYTHONUSERBASE": site.getuserbase(),
         "NO_COLOR": "" if case.get("colors") else "1",
-        **{k: fill(v) for k, v in case.get("env", {}).items()},
     }
+    if os.name == "nt":
+        env.update({name: os.environ[name] for name in (
+            "COMSPEC", "PATHEXT", "SYSTEMDRIVE", "SYSTEMROOT", "TEMP", "TMP", "WINDIR")
+            if name in os.environ})
+        env.update(USERPROFILE=env["HOME"], APPDATA=env["HOME"] + "/AppData/Roaming",
+                   PYTHONIOENCODING="utf-8")
+    env.update({k: fill(v) for k, v in case.get("env", {}).items()})
     outputs = []
     status = []
     start = time.time()
@@ -175,7 +181,7 @@ def main():
     args = parser.parse_args()
 
     names = args.cases or list(CASES)
-    base = tempfile.mkdtemp(prefix="compare-")
+    base = tempfile.mkdtemp(prefix="compare-").replace(os.sep, "/")
     upstream = os.path.abspath(args.upstream)
     program = os.path.abspath(args.program)
     commands = (

@@ -10,8 +10,8 @@ import os
 import rand
 import gallery_dl.value { Value }
 
-// What db.sqlite does not have: it cannot open a URI, and returns BLOBs as strings.
-fn C.sqlite3_open_v2(&char, &&C.sqlite3, i32, &char) i32
+// What db.sqlite does not declare. The rows of its own functions are strings, where a NULL is an empty
+// one and a BLOB ends at its first zero.
 fn C.sqlite3_errcode(&C.sqlite3) i32
 fn C.sqlite3_column_blob(&C.sqlite3_stmt, i32) &u8
 

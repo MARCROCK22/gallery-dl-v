@@ -3,8 +3,10 @@
 module python
 
 import os
+import time
 import gallery_dl.exception
 import gallery_dl.expr
+import gallery_dl.interrupt
 import gallery_dl.logging
 import gallery_dl.util
 import gallery_dl.value { Value, dict, new_dict, new_list, v }
@@ -721,6 +723,128 @@ def inner(cls):
 		}
 	}
 	assert false
+}
+
+// test_interrupt: Ctrl+C ends what Python does, and Python goes on with the next request.
+fn test_interrupt() {
+	m := write_module('interrupts', '
+import os
+import signal
+import threading
+import time
+
+LOG = []
+
+def wait(func):
+    try:
+        func()
+        time.sleep(30)
+    except BaseException as exc:
+        LOG.append(type(exc).__name__)
+        raise
+    finally:
+        LOG.append("finally")
+
+def press(name, seconds):
+    number = getattr(signal, name)
+    threading.Timer(seconds, os.kill, (os.getppid(), number)).start()
+    time.sleep(30)
+
+def ignore(func):
+    try:
+        func()
+        time.sleep(30)
+    except BaseException as exc:
+        return type(exc).__name__
+
+def own_signal():
+    os.kill(os.getpid(), signal.SIGINT)
+    time.sleep(0.1)
+    return "not interrupted"
+
+def log():
+    res = LOG[:]
+    LOG.clear()
+    return res
+')
+	interrupt.install()
+	stop := value.func('stop', fn (_ []Value) !Value {
+		interrupt.set()
+		return value.none_
+	})
+	nested := value.func('nested', fn [m, stop] (_ []Value) !Value {
+		return m.call('wait', [stop])!
+	})
+	failing := value.func('failing', fn (_ []Value) !Value {
+		interrupt.set()
+		interrupt.check()!
+		return value.none_
+	})
+	nothing := value.func('nothing', fn (_ []Value) !Value {
+		return value.none_
+	})
+	watch := time.new_stopwatch()
+	for i, func in [stop, failing, nested] {
+		m.call('wait', [func]) or { assert message(err) == 'KeyboardInterrupt: ', i.str() }
+		assert interrupt.take(), i.str()
+		assert m.call('log', [])!.strings() == ['KeyboardInterrupt', 'finally'].repeat(if i == 2 {
+			2
+		} else {
+			1
+		}), i.str()
+	}
+	for seconds in [0.0, 0.3] {
+		m.call('press', [v('SIGINT'), v(seconds)]) or {
+			assert message(err) == 'KeyboardInterrupt: '
+		}
+		assert interrupt.take()
+	}
+	// one that is still there is for the next request, too
+	interrupt.set()
+	for _ in 0 .. 2 {
+		m.call('wait', [nothing]) or { assert message(err) == 'KeyboardInterrupt: ' }
+		assert interrupt.is_set()
+	}
+	assert interrupt.take()
+	assert m.call('ignore', [stop])! == v('KeyboardInterrupt')
+	assert interrupt.take()
+	assert watch.elapsed() < 20 * time.second
+	assert m.call('own_signal', [])! == v('not interrupted')
+	m.call('log', [])!
+
+	// what a log message has raised is an exception of the function that logs it
+	abort := value.func('abort', fn (_ []Value) !Value {
+		interrupt.raise(exception.abort('enough'))
+		return value.none_
+	})
+	for i in 0 .. 2 {
+		m.call('wait', [abort]) or { assert message(err) == 'AbortExtraction: enough', i.str() }
+		assert !interrupt.is_set()
+		assert m.call('log', [])!.strings() == ['AbortExtraction', 'finally']
+	}
+	assert m.call('ignore', [abort])! == v('AbortExtraction')
+	assert !interrupt.is_set()
+
+	// what the handler of a signal has raised comes again if someone ignores it
+	$if !windows {
+		interrupt.handle(int(os.Signal.usr1), fn () ! {
+			return exception.terminate('signal')
+		})!
+		m.call('press', [v('SIGUSR1'), v(0.3)]) or {
+			assert message(err) == 'TerminateExtraction: signal'
+		}
+		assert !interrupt.is_set()
+		usr1 := value.func('usr1', fn (_ []Value) !Value {
+			C.kill(i32(os.getpid()), i32(os.Signal.usr1))
+			return value.none_
+		})
+		assert m.call('ignore', [usr1])! == v('TerminateExtraction')
+		mut res := ''
+		interrupt.check() or { res = message(err) }
+		assert res == 'TerminateExtraction: signal'
+		assert !interrupt.is_set()
+	}
+	assert watch.elapsed() < 25 * time.second
 }
 
 fn test_load() {

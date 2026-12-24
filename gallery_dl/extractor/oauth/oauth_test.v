@@ -2,9 +2,11 @@ module oauth
 
 import net
 import os
+import time
 import gallery_dl.config
 import gallery_dl.exception
 import gallery_dl.extractor
+import gallery_dl.interrupt
 import gallery_dl.logging
 import gallery_dl.output
 import gallery_dl.value { v }
@@ -192,6 +194,42 @@ fn test_port_in_use() {
 		return
 	}
 	assert false
+}
+
+// Ctrl+C ends the wait for a connection, and for what comes over it.
+fn test_cancel() {
+	setup_config()
+	mut server := net.listen_tcp(.ip, '127.0.0.1:0')!
+	port := server.addr()!.port()!
+	server.close()!
+	config.set(['extractor', 'oauth'], 'host', v('127.0.0.1'))
+	config.set(['extractor', 'oauth'], 'port', v(int(port)))
+	for connect in [false, true] {
+		mut x := new_oauth()!
+		if !connect {
+			interrupt.set()
+		}
+		done := chan bool{cap: 1}
+		client := spawn fn [connect, port, done] () {
+			for _ in 0 .. if connect { 200 } else { 0 } {
+				mut conn := net.dial_tcp('127.0.0.1:${port}') or {
+					time.sleep(20 * time.millisecond)
+					continue
+				}
+				interrupt.set()
+				_ := <-done
+				conn.close() or {}
+				break
+			}
+		}()
+		mut res := ''
+		x.recv() or { res = exception.name(err) }
+		done <- true
+		client.wait()
+		assert res == 'KeyboardInterrupt', connect.str()
+		assert interrupt.take()
+		assert isnil(x.client) != connect
+	}
 }
 
 fn test_unknown_host() {

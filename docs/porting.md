@@ -107,7 +107,8 @@ In Python, `log.warning()` can raise an exception: the option `actions` can end 
 program at a log message, and a Ctrl+C can come at any time. `log.warning()` of V cannot fail. It calls
 `interrupt.raise(err)`, and the next `interrupt.check()!` returns the error. These call it: every
 request, message and `x.wait()` of an extractor, `extractor.run()`, `job.run(event)` of the hooks, and
-the downloaders before each try and at every piece of a file. `dt.sleep()` ends early. So the code of a
+the downloaders before each try and at every piece of a file. `dt.sleep()` ends early, and what the
+`python` module runs gets the error as an exception. So the code of a
 site has nothing to do; what else logs a message and goes on with something that Python would not have
 done needs an `interrupt.check()!` after it.
 

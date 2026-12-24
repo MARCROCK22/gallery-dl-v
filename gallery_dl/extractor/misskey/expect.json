@@ -1,0 +1,588 @@
+[{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyUserExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://misskey.io/@someone/notes", {"_extractor": "MisskeyNotesExtractor"}]
+ ],
+ "order": [0],
+ "requests": [],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyUserExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://misskey.io/@someone/info", {"_extractor": "MisskeyInfoExtractor"}],
+  ["queue", "https://misskey.io/@someone/avatar", {"_extractor": "MisskeyAvatarExtractor"}],
+  ["queue", "https://misskey.io/@someone/banner", {"_extractor": "MisskeyBackgroundExtractor"}],
+  ["queue", "https://misskey.io/@someone/notes", {"_extractor": "MisskeyNotesExtractor"}]
+ ],
+ "order": [0, 0, 0, 0],
+ "requests": [],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.design",
+ "class": "MisskeyUserExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "misskey.design", "Invalid include 'nothing'"]
+ ],
+ "messages": [
+  ["queue", "https://misskey.design/@someone@example.org/avatar", {"_extractor": "MisskeyAvatarExtractor"}]
+ ],
+ "order": [0],
+ "requests": [],
+ "root": "https://misskey.design",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNotesExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "n9", "instance": "misskey.io", "instance_remote": null, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%201.JPG?sensitive=true", {"count": 2, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "jpg", "file": {"createdAt": "2025-01-01T01:02:03.000Z", "date": {"$date": "2025-01-01T01:02:03"}, "id": "f1", "url": "https://media.example.org/io/file%201.JPG?sensitive=true"}, "filename": "file 1", "id": "n9", "instance": "misskey.io", "instance_remote": null, "num": 1, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%202.JPG?sensitive=true", {"count": 2, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "jpg", "file": {"createdAt": "2025-01-02T01:02:03.000Z", "date": {"$date": "2025-01-02T01:02:03"}, "id": "f2", "url": "https://media.example.org/io/file%202.JPG?sensitive=true"}, "filename": "file 2", "id": "n9", "instance": "misskey.io", "instance_remote": null, "num": 2, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["directory", {"count": 0, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "n8", "instance": "misskey.io", "instance_remote": null, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["directory", {"count": 0, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "n7", "instance": "misskey.io", "instance_remote": null, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["directory", {"count": 2, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "n5", "instance": "misskey.io", "instance_remote": null, "reply": {"createdAt": "2025-01-02T03:04:05.678Z", "files": [{"createdAt": "2025-01-05T01:02:03.000Z", "id": "f5", "url": "https://media.example.org/io/file%205.JPG?sensitive=true"}], "id": "n2", "text": "a é", "user": {"host": "example.org", "id": "u1", "username": "other"}}, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%203.JPG?sensitive=true", {"count": 2, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "jpg", "file": {"createdAt": "2025-01-03T01:02:03.000Z", "date": {"$date": "2025-01-03T01:02:03"}, "id": "f3", "url": "https://media.example.org/io/file%203.JPG?sensitive=true"}, "filename": "file 3", "id": "n5", "instance": "misskey.io", "instance_remote": null, "num": 1, "reply": {"createdAt": "2025-01-02T03:04:05.678Z", "files": [{"createdAt": "2025-01-05T01:02:03.000Z", "id": "f5", "url": "https://media.example.org/io/file%205.JPG?sensitive=true"}], "id": "n2", "text": "a é", "user": {"host": "example.org", "id": "u1", "username": "other"}}, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%205.JPG?sensitive=true", {"count": 2, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "jpg", "file": {"createdAt": "2025-01-05T01:02:03.000Z", "date": {"$date": "2025-01-05T01:02:03"}, "id": "f5", "url": "https://media.example.org/io/file%205.JPG?sensitive=true"}, "filename": "file 5", "id": "n5", "instance": "misskey.io", "instance_remote": null, "num": 2, "reply": {"createdAt": "2025-01-02T03:04:05.678Z", "files": [{"createdAt": "2025-01-05T01:02:03.000Z", "date": {"$date": "2025-01-05T01:02:03"}, "id": "f5", "url": "https://media.example.org/io/file%205.JPG?sensitive=true"}], "id": "n2", "text": "a é", "user": {"host": "example.org", "id": "u1", "username": "other"}}, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["directory", {"count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "n4", "instance": "misskey.io", "instance_remote": "example.org", "renote": null, "reply": null, "text": "a é", "user": {"host": "example.org", "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%206.JPG?sensitive=true", {"count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "jpg", "file": {"createdAt": "2025-01-06T01:02:03.000Z", "date": {"$date": "2025-01-06T01:02:03"}, "id": "f6", "url": "https://media.example.org/io/file%206.JPG?sensitive=true"}, "filename": "file 6", "id": "n4", "instance": "misskey.io", "instance_remote": "example.org", "num": 1, "renote": null, "reply": null, "text": "a é", "user": {"host": "example.org", "id": "u1", "username": "someone"}}]
+ ],
+ "order": [2, 2, 2, 2, 2, 2, 2, 2, 3, 3],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"n5\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "79", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"n4\"}", "headers": "=", "method": "POST", "url": "https://misskey.io/api/users/notes"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "notes"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNotesExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "n6", "instance": "misskey.io", "instance_remote": null, "renote": {"createdAt": "2025-01-02T03:04:05.678Z", "files": [{"createdAt": "2025-01-04T01:02:03.000Z", "id": "f4", "url": "https://media.example.org/io/file%204.JPG?sensitive=true"}], "id": "n1", "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%203.JPG?sensitive=true", {"count": 2, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "jpg", "file": {"createdAt": "2025-01-03T01:02:03.000Z", "date": {"$date": "2025-01-03T01:02:03"}, "id": "f3", "url": "https://media.example.org/io/file%203.JPG?sensitive=true"}, "filename": "file 3", "id": "n6", "instance": "misskey.io", "instance_remote": null, "num": 1, "renote": {"createdAt": "2025-01-02T03:04:05.678Z", "files": [{"createdAt": "2025-01-04T01:02:03.000Z", "id": "f4", "url": "https://media.example.org/io/file%204.JPG?sensitive=true"}], "id": "n1", "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%204.JPG?sensitive=true", {"count": 2, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "jpg", "file": {"createdAt": "2025-01-04T01:02:03.000Z", "date": {"$date": "2025-01-04T01:02:03"}, "id": "f4", "url": "https://media.example.org/io/file%204.JPG?sensitive=true"}, "filename": "file 4", "id": "n6", "instance": "misskey.io", "instance_remote": null, "num": 2, "renote": {"createdAt": "2025-01-02T03:04:05.678Z", "files": [{"createdAt": "2025-01-04T01:02:03.000Z", "date": {"$date": "2025-01-04T01:02:03"}, "id": "f4", "url": "https://media.example.org/io/file%204.JPG?sensitive=true"}], "id": "n1", "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["directory", {"count": 0, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "n5", "instance": "misskey.io", "instance_remote": null, "renote": {"createdAt": "2025-01-02T03:04:05.678Z", "files": null, "id": "n1", "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":\"example.org\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "43", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":true,\"withFiles\":false}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":true,\"withFiles\":false,\"untilId\":\"n3\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "79", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "notes"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNotesExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "n6", "instance": "misskey.io", "instance_remote": null, "renote": {"createdAt": "2025-01-02T03:04:05.678Z", "files": [{"createdAt": "2025-01-04T01:02:03.000Z", "id": "f4", "url": "https://media.example.org/io/file%204.JPG?sensitive=true"}], "id": "n1", "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}, "reply": {"createdAt": "2025-01-02T03:04:05.678Z", "files": null, "id": "n2", "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%204.JPG?sensitive=true", {"count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "jpg", "file": {"createdAt": "2025-01-04T01:02:03.000Z", "date": {"$date": "2025-01-04T01:02:03"}, "id": "f4", "url": "https://media.example.org/io/file%204.JPG?sensitive=true"}, "filename": "file 4", "id": "n6", "instance": "misskey.io", "instance_remote": null, "num": 1, "renote": {"createdAt": "2025-01-02T03:04:05.678Z", "files": [{"createdAt": "2025-01-04T01:02:03.000Z", "date": {"$date": "2025-01-04T01:02:03"}, "id": "f4", "url": "https://media.example.org/io/file%204.JPG?sensitive=true"}], "id": "n1", "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}, "reply": {"createdAt": "2025-01-02T03:04:05.678Z", "files": null, "id": "n2", "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":true,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "63", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":true,\"withFiles\":true,\"untilId\":\"n6\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "78", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "notes"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNotesExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1735689600000,\"untilDate\":1738411200000}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "116", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "notes"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNotesExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1735689600000,\"untilDate\":1768479400000}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "116", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "notes"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNotesExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilDate\":1735689600500.0}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "92", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "notes"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNotesExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "misskey.io", "Unable to parse 'date-min': Invalid ISO 8601 date/time value 'yesterday'"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "notes"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNotesExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createdAt": "2025-01-01T00:00:00.000Z", "date": {"$date": "2025-01-01T00:00:00"}, "id": "n1", "instance": "misskey.io", "instance_remote": null, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%201.JPG?sensitive=true", {"count": 1, "createdAt": "2025-01-01T00:00:00.000Z", "date": {"$date": "2025-01-01T00:00:00"}, "extension": "jpg", "file": {"createdAt": "2025-01-01T01:02:03.000Z", "date": {"$date": "2025-01-01T01:02:03"}, "id": "f1", "url": "https://media.example.org/io/file%201.JPG?sensitive=true"}, "filename": "file 1", "id": "n1", "instance": "misskey.io", "instance_remote": null, "num": 1, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["directory", {"count": 1, "createdAt": "2025-01-05T00:00:00.000Z", "date": {"$date": "2025-01-05T00:00:00"}, "id": "n2", "instance": "misskey.io", "instance_remote": null, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%202.JPG?sensitive=true", {"count": 1, "createdAt": "2025-01-05T00:00:00.000Z", "date": {"$date": "2025-01-05T00:00:00"}, "extension": "jpg", "file": {"createdAt": "2025-01-02T01:02:03.000Z", "date": {"$date": "2025-01-02T01:02:03"}, "id": "f2", "url": "https://media.example.org/io/file%202.JPG?sensitive=true"}, "filename": "file 2", "id": "n2", "instance": "misskey.io", "instance_remote": null, "num": 1, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["directory", {"count": 1, "createdAt": "2025-01-05T00:00:00.999Z", "date": {"$date": "2025-01-05T00:00:00"}, "id": "n3", "instance": "misskey.io", "instance_remote": null, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%203.JPG?sensitive=true", {"count": 1, "createdAt": "2025-01-05T00:00:00.999Z", "date": {"$date": "2025-01-05T00:00:00"}, "extension": "jpg", "file": {"createdAt": "2025-01-03T01:02:03.000Z", "date": {"$date": "2025-01-03T01:02:03"}, "id": "f3", "url": "https://media.example.org/io/file%203.JPG?sensitive=true"}, "filename": "file 3", "id": "n3", "instance": "misskey.io", "instance_remote": null, "num": 1, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}]
+ ],
+ "order": [2, 2, 2, 2, 3, 3],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "78", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1,\"sinceId\":\"n2\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "93", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "notes"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNotesExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1735689600000}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "90", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "notes"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNotesExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "n1", "instance": "misskey.io", "instance_remote": null, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%201.JPG?sensitive=true", {"count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "jpg", "file": {"createdAt": "2025-01-01T01:02:03.000Z", "date": {"$date": "2025-01-01T01:02:03"}, "id": "f1", "url": "https://media.example.org/io/file%201.JPG?sensitive=true"}, "filename": "file 1", "id": "n1", "instance": "misskey.io", "instance_remote": null, "num": 1, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"n1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "79", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "notes"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNotesExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"sinceDate\":1500.0}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "83", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/notes"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "notes"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyInfoExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"avatarUrl": null, "description": "a", "host": null, "id": "u1", "username": "someone"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "info"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyAvatarExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createdAt": "", "date": {"$date": null}, "id": "avatar", "instance": "misskey.io", "instance_remote": null, "user": {"avatarUrl": "https://proxy.example.org/avatar.webp?url=https%3A%2F%2Fmedia.example.org%2Fio%2Fabc-1.def.gif&avatar=1", "host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/abc-1.def.gif", {"count": 1, "createdAt": "", "date": {"$date": null}, "extension": "gif", "file": {"createdAt": "", "date": {"$date": null}, "id": "abc-1", "url": "https://media.example.org/io/abc-1.def.gif"}, "filename": "abc-1.def", "id": "avatar", "instance": "misskey.io", "instance_remote": null, "num": 1, "user": {"avatarUrl": "https://proxy.example.org/avatar.webp?url=https%3A%2F%2Fmedia.example.org%2Fio%2Fabc-1.def.gif&avatar=1", "host": null, "id": "u1", "username": "someone"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "avatar"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyAvatarExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createdAt": "", "date": {"$date": null}, "id": "avatar", "instance": "misskey.io", "instance_remote": null, "user": {"avatarUrl": "https://media.example.org/io/abc.png?avatar=1", "host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/abc.png", {"count": 1, "createdAt": "", "date": {"$date": null}, "extension": "png", "file": {"createdAt": "", "date": {"$date": null}, "id": "abc", "url": "https://media.example.org/io/abc.png"}, "filename": "abc", "id": "avatar", "instance": "misskey.io", "instance_remote": null, "num": 1, "user": {"avatarUrl": "https://media.example.org/io/abc.png?avatar=1", "host": null, "id": "u1", "username": "someone"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "avatar"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyAvatarExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "avatar"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyBackgroundExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createdAt": "", "date": {"$date": null}, "id": "background", "instance": "misskey.io", "instance_remote": null, "user": {"bannerUrl": "https://media.example.org/io/def.png", "host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/def.png", {"count": 1, "createdAt": "", "date": {"$date": null}, "extension": "png", "file": {"createdAt": "", "date": {"$date": null}, "id": "def", "url": "https://media.example.org/io/def.png"}, "filename": "def", "id": "background", "instance": "misskey.io", "instance_remote": null, "num": 1, "user": {"bannerUrl": "https://media.example.org/io/def.png", "host": null, "id": "u1", "username": "someone"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "background"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyBackgroundExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "background"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyFollowingExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://misskey.io/@one", {"_extractor": "MisskeyUserExtractor", "host": null, "id": "u1", "username": "one"}],
+  ["queue", "https://misskey.io/@two@example.org", {"_extractor": "MisskeyUserExtractor", "host": "example.org", "id": "u1", "username": "two"}],
+  ["queue", "https://misskey.io/@three@", {"_extractor": "MisskeyUserExtractor", "host": "", "id": "u1", "username": "three"}]
+ ],
+ "order": [2, 2, 3],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/following"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"b\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "78", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/following"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"c\"}", "headers": "=", "method": "POST", "url": "https://misskey.io/api/users/following"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyFollowingExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "error": ["KeyError", "'host'"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"username\":\"someone\",\"host\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "34", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/show"},
+  {"body": "{\"userId\":\"u1\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "64", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/users/following"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNoteExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "n9", "instance": "misskey.io", "instance_remote": null, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/noext", {"count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "", "file": {"createdAt": "2025-01-01T01:02:03.000Z", "date": {"$date": "2025-01-01T01:02:03"}, "id": "f1", "url": "https://media.example.org/io/noext"}, "filename": "noext", "id": "n9", "instance": "misskey.io", "instance_remote": null, "num": 1, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "{\"noteId\":\"n9\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "15", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/notes/show"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "note"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNoteExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "error": ["KeyError", "'files'"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"noteId\":\"n9\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "15", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/notes/show"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "note"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyNoteExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "error": ["HttpError", "'400 Bad Request' for 'https://misskey.io/api/notes/show'"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"noteId\":\"n9\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "15", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/notes/show"}
+ ],
+ "root": "https://misskey.io",
+ "status": 4,
+ "subcategory": "note"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyFavoriteExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "error": ["AuthenticationError", "Invalid login credentials"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "misskey.io",
+ "class": "MisskeyFavoriteExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "n1", "instance": "misskey.io", "instance_remote": null, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%201.JPG?sensitive=true", {"count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "jpg", "file": {"createdAt": "2025-01-01T01:02:03.000Z", "date": {"$date": "2025-01-01T01:02:03"}, "id": "f1", "url": "https://media.example.org/io/file%201.JPG?sensitive=true"}, "filename": "file 1", "id": "n1", "instance": "misskey.io", "instance_remote": null, "num": 1, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "{\"i\":\"secret\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "63", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/i/favorites"},
+  {"body": "{\"i\":\"secret\",\"limit\":100,\"withRenotes\":false,\"withFiles\":true,\"untilId\":\"fav1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "80", "content-type": "application/json", "referer": "https://misskey.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://misskey.io/api/i/favorites"}
+ ],
+ "root": "https://misskey.io",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "misskey",
+ "category": "example.org",
+ "class": "MisskeyNoteExtractor",
+ "directory": ["misskey", "{instance}", "{user[username]}"],
+ "filename": "{category}_{id}_{file[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "n1", "instance": "example.org", "instance_remote": null, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}],
+  ["url", "https://media.example.org/io/file%201.JPG?sensitive=true", {"count": 1, "createdAt": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "jpg", "file": {"createdAt": "2025-01-01T01:02:03.000Z", "date": {"$date": "2025-01-01T01:02:03"}, "id": "f1", "url": "https://media.example.org/io/file%201.JPG?sensitive=true"}, "filename": "file 1", "id": "n1", "instance": "example.org", "instance_remote": null, "num": 1, "text": "a é", "user": {"host": null, "id": "u1", "username": "someone"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "{\"noteId\":\"n1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "15", "content-type": "application/json", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://example.org/api/notes/show"}
+ ],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "note"
+}]

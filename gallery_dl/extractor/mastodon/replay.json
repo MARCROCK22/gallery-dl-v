@@ -1,0 +1,221 @@
+{
+ "cases": [
+  {
+   "url": "https://mastodon.social/@someone",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone", "json": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}},
+    {"url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=true&exclude_replies=false", "json": [{"id": "9", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}, {"id": "m2", "type": "image", "url": "https://files.example.org/original/file%202.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}, {"id": "8", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": {"id": "1", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m4", "type": "image", "url": "https://files.example.org/original/file%204.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m3", "type": "image", "url": "https://files.example.org/original/file%203.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}, {"id": "7", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": "6", "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}], "headers": {"Link": "<https://mastodon.social/api/v1/accounts/100/statuses?max_id=7>; rel=\"next\", <https://mastodon.social/prev>; rel=\"prev\""}},
+    {"url": "https://mastodon.social/api/v1/accounts/100/statuses?max_id=7", "json": [{"id": "6", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "other", "acct": "other@example.org", "url": "https://mastodon.social/@other@example.org"}, "media_attachments": [{"id": "m5", "type": "image", "url": "https://files.example.org/noext", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}], "headers": {"Link": "<https://mastodon.social/prev>; rel=\"prev\""}}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/web/users/someone/media/",
+   "options": {"reblogs": true, "replies": false, "access-token": "mine"},
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone", "json": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}},
+    {"url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=false&exclude_replies=true", "json": [{"id": "8", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": {"id": "1", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m4", "type": "image", "url": "https://files.example.org/original/file%204.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m3", "type": "image", "url": "https://files.example.org/original/file%203.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}, {"id": "7", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": "6", "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}, {"id": "6", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m2", "type": "image", "url": "https://files.example.org/original/file%202.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}]}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone",
+   "options": {"text-posts": true},
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone", "json": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}},
+    {"url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=false&exclude_replies=false", "json": [{"id": "8", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}, {"id": "7", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": {"url": "https://example.org/page", "title": "t", "image": "https://files.example.org/cache/preview_cards/images/000/012/345/original/card.jpg"}}]}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone",
+   "options": {"cards": true},
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone", "json": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}},
+    {"url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=false&exclude_replies=false", "json": [{"id": "8", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": {"url": "https://example.org/page", "title": "t", "image": "https://files.example.org/cache/preview_cards/images/000/012/345/original/card.jpg"}}, {"id": "7", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": {"url": "https://example.org/page", "title": "t", "image": null}}, {"id": "6", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}, {"id": "5", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": {"url": null, "title": "t", "image": "https://example.org/a.jpg"}}, {"id": "4", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>"}]}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone", "json": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}},
+    {"url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=true&exclude_replies=false", "json": [{"id": "8", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone", "moved": {"id": "100", "username": "someone", "acct": "someone@example.org", "url": "https://mastodon.social/@someone@example.org"}}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}, {"id": "7", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone", "moved": {"id": "100", "username": "again", "acct": "again", "url": "https://mastodon.social/@again"}}, "media_attachments": [], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}]}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone", "json": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}},
+    {"url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=true&exclude_replies=false", "json": [{"id": "8", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone", "moved": null}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}, {"id": "7", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone", "moved": {"id": "100", "username": "again", "acct": "again", "url": "https://mastodon.social/@again"}}, "media_attachments": [], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}]}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@id:100",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=true&exclude_replies=false", "json": []}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/accounts/lookup*", "status": 404, "reason": "Not Found", "json": {"error": "Record not found"}},
+    {"url": "https://mastodon.social/api/v1/accounts/search?q=%40someone%40mastodon.social&limit=1", "json": [{"id": "100", "username": "someone2", "acct": "someone2", "url": "https://mastodon.social/@someone2"}, {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone", "moved": {"id": "100", "username": "new", "acct": "new", "url": "https://mastodon.social/@new"}}]},
+    {"url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=true&exclude_replies=false", "json": [{"id": "1", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone", "moved": {"id": "100", "username": "new", "acct": "new", "url": "https://mastodon.social/@new"}}, "media_attachments": [], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}]}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone@example.org",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/accounts/lookup*", "status": 200, "reason": "OK", "json": {}},
+    {"url": "https://mastodon.social/api/v1/accounts/search?q=%40someone%40example.org&limit=1", "json": [{"id": "100", "username": "someone", "acct": "someone@example.org", "url": "https://mastodon.social/@someone@example.org"}]},
+    {"url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=true&exclude_replies=false", "json": []}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/accounts/lookup*", "text": "no JSON"},
+    {"url": "https://mastodon.social/api/v1/accounts/search*", "json": [{"id": "100", "username": "someone2", "acct": "someone2", "url": "https://mastodon.social/@someone2"}]}
+   ]
+  },
+  {
+   "url": "https://pawoo.net/@id:1",
+   "responses": [
+    {"url": "https://pawoo.net/api/v1/accounts/1/statuses*", "json": []}
+   ]
+  },
+  {
+   "url": "https://baraag.net/@id:1",
+   "options": {"access-token": ""},
+   "responses": [
+    {"url": "https://baraag.net/api/v1/accounts/1/statuses*", "json": []}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@id:1",
+   "options": {"access-token": "cache"},
+   "cache": {"mastodon._access_token_cache-mastodon.social": "cached"},
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/accounts/1/statuses*", "json": []}
+   ]
+  },
+  {
+   "url": "mastodon:https://example.org/@id:1",
+   "responses": [
+    {"url": "https://example.org/api/v1/accounts/1/statuses*", "json": [{"id": "1", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}]}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/bookmarks",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/bookmarks", "json": [{"id": "1", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}]}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/web/favourites",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/favourites", "json": [{"id": "1", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}], "headers": {"Link": "<https://mastodon.social/api/v1/favourites?max_id=1>; rel=\"next\", <https://mastodon.social/prev>; rel=\"prev\""}},
+    {"url": "https://mastodon.social/api/v1/favourites?max_id=1", "json": []}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/lists/123",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/timelines/list/123", "json": [{"id": "1", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}]}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/tags/mastodon",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/timelines/tag/mastodon", "json": [{"id": "1", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}]}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone/following",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone", "json": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}},
+    {"url": "https://mastodon.social/api/v1/accounts/100/following", "json": [{"id": "100", "username": "one", "acct": "one", "url": "https://mastodon.social/@one"}, {"id": "100", "username": "two", "acct": "two@example.org", "url": "https://mastodon.social/@two@example.org"}], "headers": {"Link": "<https://mastodon.social/api/v1/accounts/100/following?max_id=5>; rel=\"next\", <https://mastodon.social/prev>; rel=\"prev\""}},
+    {"url": "https://mastodon.social/api/v1/accounts/100/following?max_id=5", "json": [{"id": "100", "username": "three", "acct": "three", "url": "https://mastodon.social/@three"}]}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone/9",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/statuses/9", "json": {"id": "9", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/users/someone/statuses/9",
+   "options": {"replies": false},
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/statuses/9", "json": {"id": "9", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": "1", "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}}
+   ]
+  },
+  {
+   "url": "mastodon:https://example.org/objects/ab-cd",
+   "responses": [
+    {"url": "https://example.org/objects/ab-cd", "method": "HEAD", "status": 302, "reason": "Found", "headers": {"Location": "https://example.org/notice/Axyz"}, "text": ""},
+    {"url": "https://example.org/api/v1/statuses/Axyz", "json": {"id": "9", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}}
+   ]
+  },
+  {
+   "url": "mastodon:https://example.org/notice/Axyz",
+   "responses": [
+    {"url": "https://example.org/api/v1/statuses/Axyz", "json": {"id": "1", "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}}}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone/9",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/statuses/9", "status": 401, "reason": "Unauthorized", "json": {"error": "x"}}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone/9",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/statuses/9", "status": 404, "reason": "Not Found", "json": {"error": "x"}}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone/9",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/statuses/9", "status": 403, "reason": "Forbidden", "json": {"error": "This action is not allowed"}}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone/9",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/statuses/9", "status": 403, "reason": "Forbidden", "json": {}}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone/9",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/statuses/9", "status": 403, "reason": "Forbidden", "text": "<html>"}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone/9",
+   "options": {"retries": 1},
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/statuses/9", "status": 503, "reason": "Service Unavailable", "text": ""}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone/9",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/statuses/9", "status": 429, "reason": "Too Many Requests", "json": {}, "headers": {"X-RateLimit-Reset": "2026-01-15T12:05:00.123456Z"}},
+    {"url": "https://mastodon.social/api/v1/statuses/9", "json": {"id": "9", "created_at": "2025-01-02T03:04:05.678Z", "in_reply_to_id": null, "reblog": null, "account": {"id": "100", "username": "someone", "acct": "someone", "url": "https://mastodon.social/@someone"}, "media_attachments": [{"id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG", "description": null}], "tags": [{"name": "one", "url": "x"}, {"name": "Two"}], "content": "<p>a é</p>", "card": null}}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone/9",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/statuses/9", "status": 429, "reason": "Too Many Requests", "json": {}}
+   ]
+  },
+  {
+   "url": "https://mastodon.social/@someone/9",
+   "responses": [
+    {"url": "https://mastodon.social/api/v1/statuses/9", "status": 429, "reason": "Too Many Requests", "json": {}, "headers": {"X-RateLimit-Reset": "soon"}}
+   ]
+  }
+ ]
+}

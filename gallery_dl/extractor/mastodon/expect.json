@@ -1,0 +1,675 @@
+[{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 2, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "9", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%201.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 2, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 1", "id": "9", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%202.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 2, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 2", "id": "9", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m2", "type": "image", "url": "https://files.example.org/original/file%202.PNG"}, "num": 2, "reblog": null, "tags": ["one", "Two"]}],
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 0, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "7", "in_reply_to_id": "6", "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["directory", {"account": {"acct": "other@example.org", "id": "100", "url": "https://mastodon.social/@other@example.org", "username": "other"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "6", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": "example.org", "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/noext", {"account": {"acct": "other@example.org", "id": "100", "url": "https://mastodon.social/@other@example.org", "username": "other"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "", "filename": "noext", "id": "6", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": "example.org", "media": {"description": null, "id": "m5", "type": "image", "url": "https://files.example.org/noext"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [2, 2, 2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=true&exclude_replies=false"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/100/statuses?max_id=7"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 2, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "8", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "created_at": "2025-01-02T03:04:05.678Z", "id": "1", "in_reply_to_id": null, "media_attachments": [{"description": null, "id": "m4", "type": "image", "url": "https://files.example.org/original/file%204.PNG"}], "reblog": null, "tags": [{"name": "one", "url": "x"}, {"name": "Two"}]}, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%203.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 2, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 3", "id": "8", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m3", "type": "image", "url": "https://files.example.org/original/file%203.PNG"}, "num": 1, "reblog": {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "created_at": "2025-01-02T03:04:05.678Z", "id": "1", "in_reply_to_id": null, "media_attachments": [{"description": null, "id": "m4", "type": "image", "url": "https://files.example.org/original/file%204.PNG"}], "reblog": null, "tags": [{"name": "one", "url": "x"}, {"name": "Two"}]}, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%204.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 2, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 4", "id": "8", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m4", "type": "image", "url": "https://files.example.org/original/file%204.PNG"}, "num": 2, "reblog": {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "created_at": "2025-01-02T03:04:05.678Z", "id": "1", "in_reply_to_id": null, "media_attachments": [{"description": null, "id": "m4", "type": "image", "url": "https://files.example.org/original/file%204.PNG"}], "reblog": null, "tags": [{"name": "one", "url": "x"}, {"name": "Two"}]}, "tags": ["one", "Two"]}],
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "6", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%202.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 2", "id": "6", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m2", "type": "image", "url": "https://files.example.org/original/file%202.PNG"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [2, 2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer mine", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=false&exclude_replies=true"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 0, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "8", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": {"image": "https://files.example.org/cache/preview_cards/images/000/012/345/original/card.jpg", "title": "t", "url": "https://example.org/page"}, "content": "<p>a é</p>", "count": 0, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "7", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=false&exclude_replies=false"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": {"id": "card12345", "image": "https://files.example.org/cache/preview_cards/images/000/012/345/original/card.jpg", "title": "t", "url": "https://files.example.org/cache/preview_cards/images/000/012/345/original/card.jpg", "weburl": "https://example.org/page"}, "content": "<p>a é</p>", "count": 2, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "8", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%201.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": {"id": "card12345", "image": "https://files.example.org/cache/preview_cards/images/000/012/345/original/card.jpg", "title": "t", "url": "https://files.example.org/cache/preview_cards/images/000/012/345/original/card.jpg", "weburl": "https://example.org/page"}, "content": "<p>a é</p>", "count": 2, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 1", "id": "8", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/cache/preview_cards/images/000/012/345/original/card.jpg", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": {"id": "card12345", "image": "https://files.example.org/cache/preview_cards/images/000/012/345/original/card.jpg", "title": "t", "url": "https://files.example.org/cache/preview_cards/images/000/012/345/original/card.jpg", "weburl": "https://example.org/page"}, "content": "<p>a é</p>", "count": 2, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "jpg", "filename": "card", "id": "8", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"id": "card12345", "image": "https://files.example.org/cache/preview_cards/images/000/012/345/original/card.jpg", "title": "t", "url": "https://files.example.org/cache/preview_cards/images/000/012/345/original/card.jpg", "weburl": "https://example.org/page"}, "num": 2, "reblog": null, "tags": ["one", "Two"]}],
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": {"image": null, "title": "t", "url": "https://example.org/page"}, "content": "<p>a é</p>", "count": 0, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "7", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 0, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "6", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": {"id": "card", "image": "https://example.org/a.jpg", "title": "t", "url": "https://example.org/a.jpg", "weburl": null}, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "5", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://example.org/a.jpg", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": {"id": "card", "image": "https://example.org/a.jpg", "title": "t", "url": "https://example.org/a.jpg", "weburl": null}, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "jpg", "filename": "a", "id": "5", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"id": "card", "image": "https://example.org/a.jpg", "title": "t", "url": "https://example.org/a.jpg", "weburl": null}, "num": 1, "reblog": null, "tags": ["one", "Two"]}],
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "content": "<p>a é</p>", "count": 0, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "4", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [2, 2, 2, 2, 2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=false&exclude_replies=false"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "mastodon.social", "Account 'someone' moved to 'someone@example.org'"]
+ ],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "moved": {"acct": "someone@example.org", "id": "100", "url": "https://mastodon.social/@someone@example.org", "username": "someone"}, "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "8", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%201.PNG", {"account": {"acct": "someone", "id": "100", "moved": {"acct": "someone@example.org", "id": "100", "url": "https://mastodon.social/@someone@example.org", "username": "someone"}, "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 1", "id": "8", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}],
+  ["directory", {"account": {"acct": "someone", "id": "100", "moved": {"acct": "again", "id": "100", "url": "https://mastodon.social/@again", "username": "again"}, "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 0, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "7", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=true&exclude_replies=false"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "moved": null, "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "8", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%201.PNG", {"account": {"acct": "someone", "id": "100", "moved": null, "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 1", "id": "8", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}],
+  ["directory", {"account": {"acct": "someone", "id": "100", "moved": {"acct": "again", "id": "100", "url": "https://mastodon.social/@again", "username": "again"}, "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 0, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "7", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=true&exclude_replies=false"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=true&exclude_replies=false"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "mastodon.social", "Account 'someone' moved to 'new'"]
+ ],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "moved": {"acct": "new", "id": "100", "url": "https://mastodon.social/@new", "username": "new"}, "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 0, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "1", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/search?q=%40someone%40mastodon.social&limit=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=true&exclude_replies=false"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone%40example.org"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/search?q=%40someone%40example.org&limit=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/100/statuses?only_media=true&exclude_replies=false"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "error": ["NotFoundError", "Requested account could not be found"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/search?q=%40someone%40mastodon.social&limit=1"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "pawoo",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer c12c9d275050bce0dc92169a28db09d70d62d0a75a8525953098c167eacd3668", "referer": "https://pawoo.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://pawoo.net/api/v1/accounts/1/statuses?only_media=true&exclude_replies=false"}
+ ],
+ "root": "https://pawoo.net",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "baraag",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer 53P1Mdigf4EJMH-RmeFOOSM9gdSDztmrAYFgabOKKE0", "referer": "https://baraag.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://baraag.net/api/v1/accounts/1/statuses?only_media=true&exclude_replies=false"}
+ ],
+ "root": "https://baraag.net",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer cached", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/accounts/1/statuses?only_media=true&exclude_replies=false"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "example.org",
+ "class": "MastodonUserExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "1", "in_reply_to_id": null, "instance": "example.org", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%201.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 1", "id": "1", "in_reply_to_id": null, "instance": "example.org", "instance_remote": null, "media": {"description": null, "id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/api/v1/accounts/1/statuses?only_media=true&exclude_replies=false"}
+ ],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonBookmarkExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "1", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%201.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 1", "id": "1", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/bookmarks"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "bookmark"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonFavoriteExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "1", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%201.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 1", "id": "1", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/favourites"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/favourites?max_id=1"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonListExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "1", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%201.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 1", "id": "1", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/timelines/list/123"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "list"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonHashtagExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "1", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%201.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 1", "id": "1", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/timelines/tag/mastodon"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "hashtag"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonFollowingExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mastodon.social/@one", {"_extractor": "MastodonUserExtractor", "acct": "one", "id": "100", "url": "https://mastodon.social/@one", "username": "one"}],
+  ["queue", "https://mastodon.social/@two@example.org", {"_extractor": "MastodonUserExtractor", "acct": "two@example.org", "id": "100", "url": "https://mastodon.social/@two@example.org", "username": "two"}],
+  ["queue", "https://mastodon.social/@three", {"_extractor": "MastodonUserExtractor", "acct": "three", "id": "100", "url": "https://mastodon.social/@three", "username": "three"}]
+ ],
+ "order": [2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/accounts/lookup?acct=someone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/100/following"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/accounts/100/following?max_id=5"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonStatusExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "9", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%201.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 1", "id": "9", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/statuses/9"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonStatusExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/statuses/9"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "example.org",
+ "class": "MastodonStatusExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "9", "in_reply_to_id": null, "instance": "example.org", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%201.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 1", "id": "9", "in_reply_to_id": null, "instance": "example.org", "instance_remote": null, "media": {"description": null, "id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://example.org/objects/ab-cd"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://example.org/api/v1/statuses/Axyz"}
+ ],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "example.org",
+ "class": "MastodonStatusExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "error": ["KeyError", "'reblog'"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/api/v1/statuses/Axyz"}
+ ],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonStatusExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "error": ["AbortExtraction", "Invalid or missing access token.\nRun 'gallery-dl oauth:mastodon:mastodon.social' to obtain one."],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/statuses/9"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonStatusExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "error": ["NotFoundError", "Requested resource (gallery/image) could not be found"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/statuses/9"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonStatusExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "error": ["AbortExtraction", "This action is not allowed"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/statuses/9"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonStatusExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "error": ["AbortExtraction", "None"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/statuses/9"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonStatusExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/statuses/9"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonStatusExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "error": ["AbortExtraction", "None"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "mastodon.social", "'503 Service Unavailable' for 'https://mastodon.social/api/v1/statuses/9'"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/statuses/9"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/statuses/9"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonStatusExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "mastodon.social", "Waiting for 5 minutes until 12:05:00 (rate limit)"]
+ ],
+ "messages": [
+  ["directory", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "id": "9", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "reblog": null, "tags": ["one", "Two"]}],
+  ["url", "https://files.example.org/original/file%201.PNG", {"account": {"acct": "someone", "id": "100", "url": "https://mastodon.social/@someone", "username": "someone"}, "card": null, "content": "<p>a é</p>", "count": 1, "created_at": "2025-01-02T03:04:05.678Z", "date": {"$date": "2025-01-02T03:04:05"}, "extension": "png", "filename": "file 1", "id": "9", "in_reply_to_id": null, "instance": "mastodon.social", "instance_remote": null, "media": {"description": null, "id": "m1", "type": "image", "url": "https://files.example.org/original/file%201.PNG"}, "num": 1, "reblog": null, "tags": ["one", "Two"]}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/statuses/9"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mastodon.social/api/v1/statuses/9"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonStatusExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "error": ["KeyError", "'x-ratelimit-reset'"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/statuses/9"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{media[id]}",
+ "basecategory": "mastodon",
+ "category": "mastodon.social",
+ "class": "MastodonStatusExtractor",
+ "directory": ["mastodon", "{instance}", "{account[username]}"],
+ "error": ["ValueError", "Either 'seconds' or 'until' is required"],
+ "filename": "{category}_{id}_{media[id]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer Y06R36SMvuXXN5_wiPKFAEFiQaMSQg0o_hGgc86Jj48", "referer": "https://mastodon.social/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mastodon.social/api/v1/statuses/9"}
+ ],
+ "root": "https://mastodon.social",
+ "status": 0,
+ "subcategory": "status"
+}]

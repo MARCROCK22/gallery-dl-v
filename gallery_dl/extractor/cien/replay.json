@@ -1,0 +1,109 @@
+{
+ "cases": [
+  {"url": "https://ci-en.net/creator/123/article/456",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"datePublished\": \"2024-07-22T00:36:00+09:00\", \"author\": {\"@type\": \"Person\", \"name\": \"Some One\", \"sameAs\": [\"a\"]}, \"publisher\": {\"name\": \"Ci-en\"}, \"sameAs\": []}]</script><meta property=\"og:image\"\n          content=\"https://m.example.org/cover/image-1280-c.jpg\"><figure><div class=\"file-player-image\" data-raw=\"https://m.example.org/1/image.png?px-time=1\" data-size=\"800x600\"></div></figure><figure><div class=\"file-player-image\" data-raw=\"https://m.example.org/2/image.png?px-time=1\" ></div></figure><vue-file-player base-path=\"https://m.example.org/v/\" file-name=\"My%20clip.MP4\" auth-key=\"px-time=1&amp;x=2\"></vue-file-player><div class=\"downloadBlock x\"><p>The files v1.2.zip (5MB)</p><a href=\"https://m.example.org/d/upload/x.zip?px-time=1\">y</a></div><div class=\"downloadBlock\"><p>noext</p></div><vue-image-gallery hash=\"H1\" gallery-id=\"77\" time=\"1700000000\"></vue-image-gallery>"},
+    {"url": "https://ci-en.net/api/creator/gallery/images?hash=H1&gallery_id=77&time=1700000000", "json": {"imgList": ["a1", 22]}},
+    {"url": "https://ci-en.net/api/creator/gallery/imagePath?hash=H1&gallery_id=77&time=1700000000&page=0&file_id=a1", "json": {"path": "https://m.example.org/g/a1.webp?x=1"}},
+    {"url": "https://ci-en.net/api/creator/gallery/imagePath?hash=H1&gallery_id=77&time=1700000000&page=1&file_id=22", "json": {"path": "https://m.example.org/g/22.webp?x=1"}}
+   ]},
+  {"url": "https://ci-en.dlsite.com/creator/123/article/456?x=1", "options": {"files": "cover,images,videos,downloads"},
+   "responses": [
+    {"url": "https://ci-en.dlsite.com/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"datePublished\": \"2024-07-22T00:36:00+09:00\", \"author\": {\"@type\": \"Person\", \"name\": \"Some One\", \"sameAs\": [\"a\"]}, \"publisher\": {\"name\": \"Ci-en\"}, \"sameAs\": []}]</script><meta property=\"og:image\"\n          content=\"https://m.example.org/cover/image-1280-c.jpg\"><figure><div class=\"file-player-image\" data-raw=\"https://m.example.org/1/image.png?px-time=1\" data-size=\"800x600\"></div></figure><figure><div class=\"file-player-image\" data-raw=\"https://m.example.org/2/image.png?px-time=1\" ></div></figure><vue-file-player base-path=\"https://m.example.org/v/\" file-name=\"My%20clip.MP4\" auth-key=\"px-time=1&amp;x=2\"></vue-file-player><div class=\"downloadBlock x\"><p>The files v1.2.zip (5MB)</p><a href=\"https://m.example.org/d/upload/x.zip?px-time=1\">y</a></div><div class=\"downloadBlock\"><p>noext</p></div><vue-image-gallery hash=\"H1\" gallery-id=\"77\" time=\"1700000000\"></vue-image-gallery>"}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456", "options": {"files": ["galleries", "gallery", "gallerie"]},
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"datePublished\": \"2024-07-22T00:36:00+09:00\", \"author\": {\"@type\": \"Person\", \"name\": \"Some One\", \"sameAs\": [\"a\"]}, \"publisher\": {\"name\": \"Ci-en\"}, \"sameAs\": []}]</script><meta property=\"og:image\"\n          content=\"https://m.example.org/cover/image-1280-c.jpg\"><figure><div class=\"file-player-image\" data-raw=\"https://m.example.org/1/image.png?px-time=1\" data-size=\"800x600\"></div></figure><figure><div class=\"file-player-image\" data-raw=\"https://m.example.org/2/image.png?px-time=1\" ></div></figure><vue-file-player base-path=\"https://m.example.org/v/\" file-name=\"My%20clip.MP4\" auth-key=\"px-time=1&amp;x=2\"></vue-file-player><div class=\"downloadBlock x\"><p>The files v1.2.zip (5MB)</p><a href=\"https://m.example.org/d/upload/x.zip?px-time=1\">y</a></div><div class=\"downloadBlock\"><p>noext</p></div><vue-image-gallery hash=\"H1\" gallery-id=\"77\" time=\"1700000000\"></vue-image-gallery>"},
+    {"url": "https://ci-en.net/api/creator/gallery/images?hash=H1&gallery_id=77&time=1700000000", "json": {"imgList": ["a1"]}},
+    {"url": "https://ci-en.net/api/creator/gallery/imagePath?hash=H1&gallery_id=77&time=1700000000&page=0&file_id=a1", "json": {"path": "https://m.example.org/g/a1.webp?x=1"}}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456", "options": {"files": ["gallery", "covers", "text"]},
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"datePublished\": \"2024-07-22T00:36:00+09:00\", \"author\": {\"@type\": \"Person\", \"name\": \"Some One\", \"sameAs\": [\"a\"]}, \"publisher\": {\"name\": \"Ci-en\"}, \"sameAs\": []}]</script><meta property=\"og:image\"\n          content=\"https://m.example.org/cover/image-1280-c.jpg\"><figure><div class=\"file-player-image\" data-raw=\"https://m.example.org/1/image.png?px-time=1\" data-size=\"800x600\"></div></figure><figure><div class=\"file-player-image\" data-raw=\"https://m.example.org/2/image.png?px-time=1\" ></div></figure><vue-file-player base-path=\"https://m.example.org/v/\" file-name=\"My%20clip.MP4\" auth-key=\"px-time=1&amp;x=2\"></vue-file-player><div class=\"downloadBlock x\"><p>The files v1.2.zip (5MB)</p><a href=\"https://m.example.org/d/upload/x.zip?px-time=1\">y</a></div><div class=\"downloadBlock\"><p>noext</p></div><vue-image-gallery hash=\"H1\" gallery-id=\"77\" time=\"1700000000\"></vue-image-gallery>"},
+    {"url": "https://ci-en.net/api/creator/gallery/images?hash=H1&gallery_id=77&time=1700000000", "json": {"imgList": ["a1"]}},
+    {"url": "https://ci-en.net/api/creator/gallery/imagePath?hash=H1&gallery_id=77&time=1700000000&page=0&file_id=a1", "json": {"path": "https://m.example.org/g/a1.webp?x=1"}}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456", "options": {"files": []},
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"datePublished\": \"2024-07-22T00:36:00+09:00\", \"author\": {\"@type\": \"Person\", \"name\": \"Some One\", \"sameAs\": [\"a\"]}, \"publisher\": {\"name\": \"Ci-en\"}, \"sameAs\": []}]</script><meta property=\"og:image\"\n          content=\"https://m.example.org/cover/image-1280-c.jpg\"><figure><div class=\"file-player-image\" data-raw=\"https://m.example.org/1/image.png?px-time=1\" data-size=\"800x600\"></div></figure><figure><div class=\"file-player-image\" data-raw=\"https://m.example.org/2/image.png?px-time=1\" ></div></figure><vue-file-player base-path=\"https://m.example.org/v/\" file-name=\"My%20clip.MP4\" auth-key=\"px-time=1&amp;x=2\"></vue-file-player><div class=\"downloadBlock x\"><p>The files v1.2.zip (5MB)</p><a href=\"https://m.example.org/d/upload/x.zip?px-time=1\">y</a></div><div class=\"downloadBlock\"><p>noext</p></div><vue-image-gallery hash=\"H1\" gallery-id=\"77\" time=\"1700000000\"></vue-image-gallery>"}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456", "options": {"files": [5]},
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"datePublished\": \"2024-07-22T00:36:00+09:00\", \"author\": {\"@type\": \"Person\", \"name\": \"Some One\", \"sameAs\": [\"a\"]}, \"publisher\": {\"name\": \"Ci-en\"}, \"sameAs\": []}]</script><meta property=\"og:image\"\n          content=\"https://m.example.org/cover/image-1280-c.jpg\"><figure><div class=\"file-player-image\" data-raw=\"https://m.example.org/1/image.png?px-time=1\" data-size=\"800x600\"></div></figure><figure><div class=\"file-player-image\" data-raw=\"https://m.example.org/2/image.png?px-time=1\" ></div></figure><vue-file-player base-path=\"https://m.example.org/v/\" file-name=\"My%20clip.MP4\" auth-key=\"px-time=1&amp;x=2\"></vue-file-player><div class=\"downloadBlock x\"><p>The files v1.2.zip (5MB)</p><a href=\"https://m.example.org/d/upload/x.zip?px-time=1\">y</a></div><div class=\"downloadBlock\"><p>noext</p></div><vue-image-gallery hash=\"H1\" gallery-id=\"77\" time=\"1700000000\"></vue-image-gallery>"}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"datePublished\": \"2024-07-22T00:36:00+09:00\", \"author\": {\"@type\": \"Person\", \"name\": \"Some One\", \"sameAs\": [\"a\"]}, \"sameAs\": []}]</script>"}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"datePublished\": \"2024-07-22T00:36:00+09:00\", \"author\": {\"@type\": \"Person\", \"name\": \"Some One\", \"sameAs\": [\"a\"]}, \"publisher\": {\"name\": \"Ci-en\"}}]</script>"}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"datePublished\": \"2024-07-22T00:36:00+09:00\", \"publisher\": {\"name\": \"Ci-en\"}, \"sameAs\": []}]</script>"}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"datePublished\": \"2024-07-22T00:36:00+09:00\", \"author\": [\"x\"], \"publisher\": {\"name\": \"Ci-en\"}, \"sameAs\": []}]</script>"}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"datePublished\": \"never\", \"author\": {\"@type\": \"Person\", \"name\": \"Some One\", \"sameAs\": [\"a\"]}, \"publisher\": {\"name\": \"Ci-en\"}, \"sameAs\": []}]</script>"}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"author\": {\"@type\": \"Person\", \"name\": \"Some One\", \"sameAs\": [\"a\"]}, \"publisher\": {\"name\": \"Ci-en\"}, \"sameAs\": []}]</script>"}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<html></html>"}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[]</script>"}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"datePublished\": \"2024-07-22T00:36:00+09:00\", \"author\": {\"@type\": \"Person\", \"name\": \"Some One\", \"sameAs\": [\"a\"]}, \"publisher\": {\"name\": \"Ci-en\"}, \"sameAs\": []}]</script><vue-image-gallery hash=\"H1\" gallery-id=\"77\" time=\"1700000000\"></vue-image-gallery>"},
+    {"url": "https://ci-en.net/api/creator/gallery/images?hash=H1&gallery_id=77&time=1700000000", "json": {"error": 1}}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "text": "<script type=\"application/ld+json\">[{\"@type\": \"Article\", \"name\": \"The name\", \"headline\": \"x\", \"datePublished\": \"2024-07-22T00:36:00+09:00\", \"author\": {\"@type\": \"Person\", \"name\": \"Some One\", \"sameAs\": [\"a\"]}, \"publisher\": {\"name\": \"Ci-en\"}, \"sameAs\": []}]</script><vue-image-gallery hash=\"H1\" gallery-id=\"77\" time=\"1700000000\"></vue-image-gallery>"},
+    {"url": "https://ci-en.net/api/creator/gallery/images?hash=H1&gallery_id=77&time=1700000000", "status": 403, "reason": "Forbidden", "json": {}}
+   ]},
+  {"url": "https://ci-en.net/creator/123/article/456",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article/456", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://ci-en.net/creator/123",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article?mode=list&page=1", "text": "<div class=\"c-cardCase-item x\"><figure><a href=\"https://ci-en.net/creator/1/article/1\">x</a></figure></div><div class=\"c-cardCase-item x\"><figure><a href=\"https://ci-en.net/creator/1/article/10\">x</a></figure></div><a rel=\"next\">"},
+    {"url": "https://ci-en.net/creator/123/article?mode=list&page=2", "text": "<div class=\"c-cardCase-item x\"><figure><a href=\"https://ci-en.net/creator/1/article/2\">x</a></figure></div><div class=\"c-cardCase-item x\"><figure><a href=\"https://ci-en.net/creator/1/article/20\">x</a></figure></div>"}
+   ]},
+  {"url": "ci-en.net/creator/123/article?mode=x&page=3&tag=a+b",
+   "responses": [
+    {"url": "https://ci-en.net/creator/123/article?mode=list&page=3&tag=a+b", "text": "<div class=\"c-cardCase-item x\"><figure><a href=\"/x\">x</a></figure></div><a rel=\"next\">"},
+    {"url": "https://ci-en.net/creator/123/article?mode=list&page=4&tag=a+b", "text": ""}
+   ]},
+  {"url": "https://ci-en.net/mypage/recent", "limit": 3,
+   "responses": [
+    {"url": "https://ci-en.net/mypage/recent?page=1", "text": "<div class=\"c-cardCase-item x\"><figure><a href=\"https://ci-en.net/creator/1/article/1\">x</a></figure></div><div class=\"c-cardCase-item x\"><figure><a href=\"https://ci-en.net/creator/1/article/10\">x</a></figure></div><a rel=\"next\">"},
+    {"url": "https://ci-en.net/mypage/recent?page=2", "text": "<div class=\"c-cardCase-item x\"><figure><a href=\"https://ci-en.net/creator/1/article/2\">x</a></figure></div><div class=\"c-cardCase-item x\"><figure><a href=\"https://ci-en.net/creator/1/article/20\">x</a></figure></div><a rel=\"next\">"},
+    {"url": "https://ci-en.net/mypage/recent?page=3", "text": "<div class=\"c-cardCase-item x\"><figure><a href=\"https://ci-en.net/creator/1/article/3\">x</a></figure></div><div class=\"c-cardCase-item x\"><figure><a href=\"https://ci-en.net/creator/1/article/30\">x</a></figure></div>"}
+   ]},
+  {"url": "https://ci-en.dlsite.com/mypage/recent?page=x&a=1",
+   "responses": [
+    {"url": "https://ci-en.dlsite.com/mypage/recent?page=1&a=1", "text": "<div class=\"c-cardCase-item x\"><figure><a href=\"/x\">x</a></figure></div>"}
+   ]},
+  {"url": "https://ci-en.net/mypage/subscription",
+   "responses": [
+    {"url": "https://ci-en.net/mypage/subscription", "text": "<div class=\"c-grid-subscriptionInfo\"><figure><a href=\"https://ci-en.net/creator/1\">x</a></figure></div><div class=\"c-grid-subscriptionInfo\"><figure><a href=\"https://ci-en.net/creator/2\">x</a></figure></div>"}
+   ]},
+  {"url": "https://ci-en.net/mypage/subscription/following",
+   "responses": [
+    {"url": "https://ci-en.net/mypage/subscription/following", "text": "<div class=\"c-grid-subscriptionInfo\"><figure><a href=\"https://ci-en.net/creator/1\">x</a></figure></div><div class=\"c-grid-subscriptionInfo\"><figure><a href=\"https://ci-en.net/creator/2\">x</a></figure></div>"}
+   ]}
+ ]
+}

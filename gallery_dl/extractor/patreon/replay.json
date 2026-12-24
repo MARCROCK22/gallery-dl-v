@@ -1,0 +1,335 @@
+{
+ "files": ["utils/patreon_tiptap.py"],
+ "cases": [
+  {"url": "https://www.patreon.com/id:50?sort=-like_count&filters[tag]=big%20cats%26co&filters[month]=2020-3&x=1",
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "101", "type": "post", "attributes": {"content": "<p>Hello</p><div data-image-container=\"true\"><figure><img src=\"https://c10.example.org/4/0000000002468acf121579bde2468ace/1.png?a=1&amp;b=2\" data-x=\"1\" media_id=\"77\"/></figure></div><div class=\"y\"><figure><img src=\"https://c10.example.org/4/0000000001234567890abcdef1234567/again.png\"/></figure></div><div class=\"z\"><figure><img src=\"https://c10.example.org/4/no-hash>", "content_json_string": "not used", "current_user_can_view": true, "image": {"large_url": "https://c10.example.org/4/000000000369d0369b20369cd369d035/large.jpg", "file_name": null, "width": 5}, "post_file": {"name": "clip%20one.MP4", "url": "https://c10.example.org/4/00000000048d159e242af37bc48d159c/2.mp4"}, "title": "Post 101", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}, "user_defined_tags": {"data": [{"id": "user_defined;big cats", "type": "post_tag"}, {"id": "9", "type": "other"}, {"id": "user_defined;b;user_defined;c", "type": "post_tag"}]}, "images": {"data": [{"id": "1", "type": "media"}, {"id": "2", "type": "media"}, {"id": "3", "type": "media"}, {"id": "4", "type": "media"}]}, "attachments": {"data": [{"id": "1", "type": "attachment"}, {"id": "2", "type": "attachment"}]}, "attachments_media": {"data": [{"id": "5", "type": "media"}, {"id": "6", "type": "media"}]}}}, {"id": "102", "type": "post", "attributes": {"current_user_can_view": false, "title": "Post 102", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}, {"type": "media", "id": "1", "attributes": {"file_name": "first.PNG", "download_url": "https://c10.example.org/4/0000000001234567890abcdef1234567/1.png?token=1", "image_urls": {"thumbnail": "https://c10.example.org/4/0000000001234567890abcdef1234567/thumb.png", "original": null}}}, {"type": "media", "id": "2", "attributes": {"file_name": null, "download_url": "https://c10.example.org/4/0000000005b05b05ad35b05ab5b05b03/2.jpg", "image_urls": null}}, {"type": "media", "id": "3", "attributes": {"file_name": "gone.png", "download_url": null}}, {"type": "media", "id": "4", "attributes": {"download_url": "https://example.org/no-hash"}}, {"type": "attachment", "id": "1", "attributes": {"name": "notes.pdf", "url": "https://www.patreon.com/file?h=1&i=1"}}, {"type": "attachment", "id": "2", "attributes": {"name": "missing.pdf", "url": "https://www.patreon.com/file?h=1&i=2"}}, {"type": "media", "id": "5", "attributes": {"file_name": "archive.tar.gz", "download_url": "https://example.org/no-hash?again=1"}}, {"type": "media", "id": "6", "attributes": {"file_name": "none.zip", "download_url": ""}}], "links": {"next": "www.patreon.com/api/posts?page%5Bcursor%5D=CUR%3D2&x=1"}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}},
+    {"url": "https://c10.example.org/4/0000000005b05b05ad35b05ab5b05b03/2.jpg", "method": "HEAD", "headers": {"Content-Disposition": "attachment; filename=\"from header.jpg\""}, "text": ""},
+    {"url": "https://example.org/no-hash", "method": "HEAD", "headers": {"Content-Disposition": "attachment; filename*=UTF-8''f%C3%BCnf%205.webp"}, "text": ""},
+    {"url": "https://c10.example.org/4/000000000369d0369b20369cd369d035/large.jpg", "method": "HEAD", "headers": {}, "text": ""},
+    {"url": "https://www.patreon.com/file?h=1&i=1", "method": "HEAD", "headers": {"Location": "https://c10.example.org/4/0000000006d3a06d36406d39a6d3a06a/notes.pdf?x=1"}, "status": 302, "reason": "Found", "text": ""},
+    {"url": "https://www.patreon.com/file?h=1&i=2", "method": "HEAD", "headers": {}, "status": 404, "reason": "Not Found", "text": ""},
+    {"url": "https://c10.example.org/4/0000000002468acf121579bde2468ace/1.png?a=1&b=2", "method": "HEAD", "headers": {"Content-Disposition": "inline; filename=plain.png; size=5"}, "text": ""},
+    {"url": "https://c10.example.org/4/0000000001234567890abcdef1234567/again.png", "method": "HEAD", "headers": {}, "text": ""},
+    {"url": "https://c10.example.org/4/no-has", "method": "HEAD", "headers": {}, "text": ""},
+    {"url": "https://www.patreon.com/api/posts?page%5Bcursor%5D=CUR%3D2&x=1", "json": {"data": [{"id": "103", "type": "post", "attributes": {"content": "", "content_json_string": "{\"type\": \"doc\", \"content\": [{\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"a < b & \\\"c\\\"\"}]}, {\"type\": \"paragraph\"}, {\"type\": \"paragraph\", \"content\": []}, {\"type\": \"heading\", \"attrs\": {\"level\": 2}, \"content\": [{\"type\": \"text\", \"text\": \"Head\"}]}, {\"type\": \"heading\", \"attrs\": {\"level\": null}, \"content\": [{\"type\": \"text\", \"text\": \"Three\"}]}, {\"type\": \"heading\"}, {\"type\": \"bulletList\", \"content\": [{\"type\": \"listItem\", \"content\": [{\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"one\"}]}]}, {\"type\": \"listItem\"}]}, {\"type\": \"orderedList\", \"attrs\": {\"start\": 1}, \"content\": [{\"type\": \"listItem\", \"content\": [{\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"two\"}]}]}]}, {\"type\": \"blockquote\", \"content\": [{\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"quote\", \"marks\": [{\"type\": \"italic\"}]}]}]}, {\"type\": \"image\", \"attrs\": {\"src\": \"https://c10.example.org/4/0000000007f6e5d4bf4b2a1897f6e5d1/1.png?token=a&time=1\", \"alignment\": \"cen\\\"ter\", \"media_id\": \"633\"}}, {\"type\": \"image\", \"attrs\": {\"src\": \"https://c10.example.org/4/00000000091a2b3c4855e6f7891a2b38/2.png\"}}, {\"type\": \"image\", \"attrs\": {\"src\": null}}, {\"type\": \"image\"}, {\"type\": \"link\", \"attrs\": {\"href\": \"https://example.org/?a=1&b=2\"}, \"content\": [{\"type\": \"text\", \"text\": \"link\"}]}, {\"type\": \"link\", \"attrs\": {}}, {\"type\": \"link\"}, {\"type\": \"horizontalRule\"}, {\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"x\", \"marks\": [{\"type\": \"bold\"}, {\"type\": \"italic\"}, {\"type\": \"underline\"}, {\"type\": \"strike\"}, {\"type\": \"textStyle\"}]}, {\"type\": \"hardBreak\"}, {\"type\": \"text\", \"text\": \"l\", \"marks\": [{\"type\": \"link\", \"attrs\": {\"href\": \"https://example.org/?q=\\\"\", \"target\": \"_blank\", \"rel\": \"nofollow\"}}]}, {\"type\": \"text\", \"text\": \"m\", \"marks\": [{\"type\": \"link\", \"attrs\": {\"href\": null, \"target\": null}}]}, {\"type\": \"text\", \"text\": \"n\", \"marks\": [{\"type\": \"link\"}]}, {\"type\": \"text\", \"text\": \"o\", \"marks\": [{\"type\": \"textStyle\", \"attrs\": {\"color\": \"red\"}}, {\"type\": \"sub<\"}]}, {\"type\": \"text\", \"text\": \"é✨\", \"marks\": []}]}, {\"type\": \"video <x>\"}]}", "post_file": {"url": "https://stream.mux.com/abc.m3u8?token=ey"}, "images": [], "title": "Post 103", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "8", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/8"}}, "user_defined_tags": {"data": []}, "images": {"data": null}}}, {"id": "104", "type": "post", "attributes": {"content": null, "post_file": {"url": "https://example.org/000000000a3d70a3d160a3d67a3d709f/x.bin"}, "title": "Post 104", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "8", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/8"}}, "campaign": {"data": {"id": "51", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}, {"type": "user", "id": "8", "attributes": {"full_name": "Eight"}}]}},
+    {"url": "https://www.patreon.com/api/user/8", "status": 404, "reason": "Not Found", "json": {"data": {"id": "8", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}},
+    {"url": "https://c10.example.org/4/0000000007f6e5d4bf4b2a1897f6e5d1/1.png?token=a&time=1", "method": "HEAD", "headers": {}, "text": ""},
+    {"url": "https://c10.example.org/4/00000000091a2b3c4855e6f7891a2b38/2.png", "method": "HEAD", "headers": {"Content-Disposition": "attachment"}, "text": ""},
+    {"url": "https://example.org/000000000a3d70a3d160a3d67a3d709f/x.bin", "method": "HEAD", "headers": {}, "text": ""}
+   ]},
+  {"url": "https://www.patreon.com/id:50", "limit": 2, "status": 1,
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "900", "type": "post", "attributes": {"content": "<p>text</p>", "title": "Post 900", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {"next": "https://www.patreon.com/api/posts?page%5Bcursor%5D=CUR2"}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}},
+    {"url": "https://www.patreon.com/api/posts?page%5Bcursor%5D=CUR2", "json": {"data": [{"id": "900", "type": "post", "attributes": {"content": "<p>text</p>", "title": "Post 900", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50", "limit": 1, "status": 1, "options": {"cursor": "START:x="},
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "900", "type": "post", "attributes": {"content": "<p>text</p>", "title": "Post 900", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50", "limit": 1, "status": 1, "options": {"cursor": false},
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "900", "type": "post", "attributes": {"content": "<p>text</p>", "title": "Post 900", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50", "status": 1, "options": {"cursor": true},
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50",
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "900", "type": "post", "attributes": {"content": "<p>text</p>", "title": "Post 900", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "links": {"next": "https://www.patreon.com/api/posts?p=2"}}},
+    {"url": "https://www.patreon.com/api/posts?p=2", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50", "options": {"format-images": "thumbnail", "files": "images", "cookies": {"session_id": "abc"}},
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "101", "type": "post", "attributes": {"content": "<p>Hello</p><div data-image-container=\"true\"><figure><img src=\"https://c10.example.org/4/0000000002468acf121579bde2468ace/1.png?a=1&amp;b=2\" data-x=\"1\" media_id=\"77\"/></figure></div><div class=\"y\"><figure><img src=\"https://c10.example.org/4/0000000001234567890abcdef1234567/again.png\"/></figure></div><div class=\"z\"><figure><img src=\"https://c10.example.org/4/no-hash>", "content_json_string": "not used", "current_user_can_view": true, "image": {"large_url": "https://c10.example.org/4/000000000369d0369b20369cd369d035/large.jpg", "file_name": null, "width": 5}, "post_file": {"name": "clip%20one.MP4", "url": "https://c10.example.org/4/00000000048d159e242af37bc48d159c/2.mp4"}, "title": "Post 101", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}, "user_defined_tags": {"data": [{"id": "user_defined;big cats", "type": "post_tag"}, {"id": "9", "type": "other"}, {"id": "user_defined;b;user_defined;c", "type": "post_tag"}]}, "images": {"data": [{"id": "1", "type": "media"}, {"id": "2", "type": "media"}, {"id": "3", "type": "media"}, {"id": "4", "type": "media"}]}, "attachments": {"data": [{"id": "1", "type": "attachment"}, {"id": "2", "type": "attachment"}]}, "attachments_media": {"data": [{"id": "5", "type": "media"}, {"id": "6", "type": "media"}]}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}, {"type": "media", "id": "1", "attributes": {"file_name": "first.PNG", "download_url": "https://c10.example.org/4/0000000001234567890abcdef1234567/1.png?token=1", "image_urls": {"thumbnail": "https://c10.example.org/4/0000000001234567890abcdef1234567/thumb.png", "original": null}}}, {"type": "media", "id": "2", "attributes": {"file_name": null, "download_url": "https://c10.example.org/4/0000000005b05b05ad35b05ab5b05b03/2.jpg", "image_urls": null}}, {"type": "media", "id": "3", "attributes": {"file_name": "gone.png", "download_url": null}}, {"type": "media", "id": "4", "attributes": {"download_url": "https://example.org/no-hash"}}, {"type": "attachment", "id": "1", "attributes": {"name": "notes.pdf", "url": "https://www.patreon.com/file?h=1&i=1"}}, {"type": "attachment", "id": "2", "attributes": {"name": "missing.pdf", "url": "https://www.patreon.com/file?h=1&i=2"}}, {"type": "media", "id": "5", "attributes": {"file_name": "archive.tar.gz", "download_url": "https://example.org/no-hash?again=1"}}, {"type": "media", "id": "6", "attributes": {"file_name": "none.zip", "download_url": ""}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}},
+    {"url": "https://c10.example.org/4/0000000005b05b05ad35b05ab5b05b03/2.jpg", "method": "HEAD", "headers": {"Content-Disposition": "attachment; filename=\"from header.jpg\""}, "text": ""},
+    {"url": "https://example.org/no-hash", "method": "HEAD", "headers": {"Content-Disposition": "attachment; filename*=UTF-8''f%C3%BCnf%205.webp"}, "text": ""}
+   ]},
+  {"url": "https://www.patreon.com/id:50", "options": {"format-images": "original", "files": "images", "cookies": {"session_id": "abc"}},
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "101", "type": "post", "attributes": {"content": "<p>Hello</p><div data-image-container=\"true\"><figure><img src=\"https://c10.example.org/4/0000000002468acf121579bde2468ace/1.png?a=1&amp;b=2\" data-x=\"1\" media_id=\"77\"/></figure></div><div class=\"y\"><figure><img src=\"https://c10.example.org/4/0000000001234567890abcdef1234567/again.png\"/></figure></div><div class=\"z\"><figure><img src=\"https://c10.example.org/4/no-hash>", "content_json_string": "not used", "current_user_can_view": true, "image": {"large_url": "https://c10.example.org/4/000000000369d0369b20369cd369d035/large.jpg", "file_name": null, "width": 5}, "post_file": {"name": "clip%20one.MP4", "url": "https://c10.example.org/4/00000000048d159e242af37bc48d159c/2.mp4"}, "title": "Post 101", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}, "user_defined_tags": {"data": [{"id": "user_defined;big cats", "type": "post_tag"}, {"id": "9", "type": "other"}, {"id": "user_defined;b;user_defined;c", "type": "post_tag"}]}, "images": {"data": [{"id": "1", "type": "media"}, {"id": "2", "type": "media"}, {"id": "3", "type": "media"}, {"id": "4", "type": "media"}]}, "attachments": {"data": [{"id": "1", "type": "attachment"}, {"id": "2", "type": "attachment"}]}, "attachments_media": {"data": [{"id": "5", "type": "media"}, {"id": "6", "type": "media"}]}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}, {"type": "media", "id": "1", "attributes": {"file_name": "first.PNG", "download_url": "https://c10.example.org/4/0000000001234567890abcdef1234567/1.png?token=1", "image_urls": {"thumbnail": "https://c10.example.org/4/0000000001234567890abcdef1234567/thumb.png", "original": null}}}, {"type": "media", "id": "2", "attributes": {"file_name": null, "download_url": "https://c10.example.org/4/0000000005b05b05ad35b05ab5b05b03/2.jpg", "image_urls": null}}, {"type": "media", "id": "3", "attributes": {"file_name": "gone.png", "download_url": null}}, {"type": "media", "id": "4", "attributes": {"download_url": "https://example.org/no-hash"}}, {"type": "attachment", "id": "1", "attributes": {"name": "notes.pdf", "url": "https://www.patreon.com/file?h=1&i=1"}}, {"type": "attachment", "id": "2", "attributes": {"name": "missing.pdf", "url": "https://www.patreon.com/file?h=1&i=2"}}, {"type": "media", "id": "5", "attributes": {"file_name": "archive.tar.gz", "download_url": "https://example.org/no-hash?again=1"}}, {"type": "media", "id": "6", "attributes": {"file_name": "none.zip", "download_url": ""}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}},
+    {"url": "https://c10.example.org/4/0000000005b05b05ad35b05ab5b05b03/2.jpg", "method": "HEAD", "headers": {"Content-Disposition": "attachment; filename=\"from header.jpg\""}, "text": ""},
+    {"url": "https://example.org/no-hash", "method": "HEAD", "headers": {"Content-Disposition": "attachment; filename*=UTF-8''f%C3%BCnf%205.webp"}, "text": ""}
+   ]},
+  {"url": "https://www.patreon.com/id:50", "options": {"files": ["postfile", "content"]},
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "101", "type": "post", "attributes": {"content": "<p>Hello</p><div data-image-container=\"true\"><figure><img src=\"https://c10.example.org/4/0000000002468acf121579bde2468ace/1.png?a=1&amp;b=2\" data-x=\"1\" media_id=\"77\"/></figure></div><div class=\"y\"><figure><img src=\"https://c10.example.org/4/0000000001234567890abcdef1234567/again.png\"/></figure></div><div class=\"z\"><figure><img src=\"https://c10.example.org/4/no-hash>", "content_json_string": "not used", "current_user_can_view": true, "image": {"large_url": "https://c10.example.org/4/000000000369d0369b20369cd369d035/large.jpg", "file_name": null, "width": 5}, "post_file": {"name": "clip%20one.MP4", "url": "https://c10.example.org/4/00000000048d159e242af37bc48d159c/2.mp4"}, "title": "Post 101", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}, "user_defined_tags": {"data": [{"id": "user_defined;big cats", "type": "post_tag"}, {"id": "9", "type": "other"}, {"id": "user_defined;b;user_defined;c", "type": "post_tag"}]}, "images": {"data": [{"id": "1", "type": "media"}, {"id": "2", "type": "media"}, {"id": "3", "type": "media"}, {"id": "4", "type": "media"}]}, "attachments": {"data": [{"id": "1", "type": "attachment"}, {"id": "2", "type": "attachment"}]}, "attachments_media": {"data": [{"id": "5", "type": "media"}, {"id": "6", "type": "media"}]}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}, {"type": "media", "id": "1", "attributes": {"file_name": "first.PNG", "download_url": "https://c10.example.org/4/0000000001234567890abcdef1234567/1.png?token=1", "image_urls": {"thumbnail": "https://c10.example.org/4/0000000001234567890abcdef1234567/thumb.png", "original": null}}}, {"type": "media", "id": "2", "attributes": {"file_name": null, "download_url": "https://c10.example.org/4/0000000005b05b05ad35b05ab5b05b03/2.jpg", "image_urls": null}}, {"type": "media", "id": "3", "attributes": {"file_name": "gone.png", "download_url": null}}, {"type": "media", "id": "4", "attributes": {"download_url": "https://example.org/no-hash"}}, {"type": "attachment", "id": "1", "attributes": {"name": "notes.pdf", "url": "https://www.patreon.com/file?h=1&i=1"}}, {"type": "attachment", "id": "2", "attributes": {"name": "missing.pdf", "url": "https://www.patreon.com/file?h=1&i=2"}}, {"type": "media", "id": "5", "attributes": {"file_name": "archive.tar.gz", "download_url": "https://example.org/no-hash?again=1"}}, {"type": "media", "id": "6", "attributes": {"file_name": "none.zip", "download_url": ""}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}},
+    {"url": "https://c10.example.org/4/0000000002468acf121579bde2468ace/1.png?a=1&b=2", "method": "HEAD", "headers": {"Content-Disposition": "inline; filename=plain.png; size=5"}, "text": ""},
+    {"url": "https://c10.example.org/4/0000000001234567890abcdef1234567/again.png", "method": "HEAD", "headers": {}, "text": ""},
+    {"url": "https://c10.example.org/4/no-has", "method": "HEAD", "headers": {}, "text": ""}
+   ]},
+  {"url": "https://www.patreon.com/id:50", "options": {"files": "images,videos"},
+   "responses": []},
+  {"url": "https://www.patreon.com/id:50",
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "5", "type": "post", "attributes": {"post_file": {"name": "x", "url": null}, "title": "Post 5", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50",
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "5", "type": "post", "attributes": {"post_file": {"url": null}, "title": "Post 5", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50",
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "5", "type": "post", "attributes": {"post_file": {"name": "x.png"}, "title": "Post 5", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50",
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "5", "type": "post", "attributes": {"title": "Post 5", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}, "attachments_media": {"data": [{"id": "1", "type": "media"}]}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}, {"type": "media", "id": "1", "attributes": {"download_url": "https://example.org/000000000b60b60b5a6b60b56b60b606/a.gif", "file_name": null}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50", "options": {"retries": 1},
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "5", "type": "post", "attributes": {"title": "Post 5", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}, "attachments": {"data": [{"id": "1", "type": "attachment"}]}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}, {"type": "attachment", "id": "1", "attributes": {"url": "https://www.patreon.com/file?i=3", "name": "x"}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}},
+    {"url": "https://www.patreon.com/file?i=3", "method": "HEAD", "headers": {}, "status": 500, "reason": "Server Error", "text": ""}
+   ]},
+  {"url": "https://www.patreon.com/id:50",
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "5", "type": "post", "attributes": {"title": "Post 5", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}, "images": {"data": [{"id": "404", "type": "media"}]}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50",
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "5", "type": "post", "attributes": {"title": "Post 5", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "9", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/9"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/9", "status": 403, "reason": "Forbidden", "json": {"data": {"id": "9", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50",
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "status": 400, "reason": "Bad Request", "json": {"errors": [{"status": "400"}]}}
+   ]},
+  {"url": "https://www.patreon.com/id:50", "options": {"order-posts": "desc"},
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50", "options": {"order-posts": "a"},
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50", "options": {"order-posts": "reverse"},
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50", "options": {"order-posts": "-like_count"},
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/id:50?sort=",
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/user?c=51&campaign_id=52",
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/user/posts/?campaign_id=52",
+   "responses": [
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/user?u=5",
+   "responses": [
+    {"url": "https://www.patreon.com/user?u=5", "text": "<script>window.patreon = {\"bootstrap\": {\"campaign\": {\"data\": {\"id\": \"53\"}}},\"apiServer\": 1}</script>"},
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/profile/creators",
+   "responses": [
+    {"url": "https://www.patreon.com/None", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"campaign\": {\"data\": {\"id\": \"50\"}}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/c/somebody",
+   "responses": [
+    {"url": "https://www.patreon.com/somebody", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"pageBootstrap\": {\"campaign\": {\"data\": {\"id\": \"50\"}}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/cw/somebody/posts",
+   "responses": [
+    {"url": "https://www.patreon.com/somebody", "text": "window.patreon = wrapInProxy({\"bootstrap\":{\"campaign\": {\"data\": {\"id\": \"54\"}}},\"apiServer\": 1})"},
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/somebody",
+   "responses": [
+    {"url": "https://www.patreon.com/somebody", "text": "Object.assign(window.patreon.bootstrap,{\"campaign\": {\"data\": {\"id\": \"55\"}}});"},
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/somebody",
+   "responses": [
+    {"url": "https://www.patreon.com/somebody", "text": "window.patreon = {\"a\": 1, \"bootstrap\": {\"campaign\": {\"data\": {\"id\": \"56\"}}}};\n"},
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/somebody",
+   "responses": [
+    {"url": "https://www.patreon.com/somebody", "text": "window.patreon = {a: 1};\n {\\\"value\\\":{\\\"campaign\\\":{\\\"data\\\":{\\\"id\\\":\\\"57\\\"}}}}"},
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/somebody",
+   "responses": [
+    {"url": "https://www.patreon.com/somebody", "text": "window.patreon = {\"a\": 1};\n"}
+   ]},
+  {"url": "https://www.patreon.com/somebody",
+   "responses": [
+    {"url": "https://www.patreon.com/somebody", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"campaign\": {\"data\": {}}}}}}}</script></html>"}
+   ]},
+  {"url": "https://www.patreon.com/somebody",
+   "responses": [
+    {"url": "https://www.patreon.com/somebody", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"campaign\": null}}}}}</script></html>"}
+   ]},
+  {"url": "https://www.patreon.com/somebody",
+   "responses": [
+    {"url": "https://www.patreon.com/somebody", "text": "window.patreon = {\"bootstrap\":{\"campaign\": x},\"apiServer\": 1}"}
+   ]},
+  {"url": "https://www.patreon.com/somebody",
+   "responses": [
+    {"url": "https://www.patreon.com/somebody", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://www.patreon.com/collection/15764", "options": {},
+   "responses": [
+    {"url": "https://www.patreon.com/api/collection/15764", "json": {"data": {"id": "15764", "attributes": {"title": "A collection", "created_at": "2023-08-31T14:10:41.000+00:00", "thumbnail": {"url": "https://c10.example.org/p/campaign/50/abc/1.jpg"}}}}},
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "900", "type": "post", "attributes": {"content": "<p>text</p>", "title": "Post 900", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/collection/15764", "options": {"order-posts": "asc"},
+   "responses": [
+    {"url": "https://www.patreon.com/api/collection/15764", "json": {"data": {"id": "15764", "attributes": {"title": "A collection", "created_at": "2023-08-31T14:10:41.000+00:00", "thumbnail": {"url": "https://c10.example.org/p/campaign/50/abc/1.jpg"}}}}},
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "900", "type": "post", "attributes": {"content": "<p>text</p>", "title": "Post 900", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/collection/15764", "options": {"order-posts": "reverse"},
+   "responses": [
+    {"url": "https://www.patreon.com/api/collection/15764", "json": {"data": {"id": "15764", "attributes": {"title": "A collection", "created_at": "2023-08-31T14:10:41.000+00:00", "thumbnail": {"url": "https://c10.example.org/p/campaign/50/abc/1.jpg"}}}}},
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "900", "type": "post", "attributes": {"content": "<p>text</p>", "title": "Post 900", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/collection/15764", "options": {"order-posts": "custom"},
+   "responses": [
+    {"url": "https://www.patreon.com/api/collection/15764", "json": {"data": {"id": "15764", "attributes": {"title": "A collection", "created_at": "2023-08-31T14:10:41.000+00:00", "thumbnail": {"url": "https://c10.example.org/p/campaign/50/abc/1.jpg"}}}}},
+    {"url": "https://www.patreon.com/api/posts?include=*", "json": {"data": [{"id": "900", "type": "post", "attributes": {"content": "<p>text</p>", "title": "Post 900", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/collection/1",
+   "responses": [
+    {"url": "https://www.patreon.com/api/collection/1", "json": {"data": {"id": "1", "attributes": {"created_at": null, "thumbnail": null}}}}
+   ]},
+  {"url": "https://www.patreon.com/home",
+   "responses": [
+    {"url": "https://www.patreon.com/api/stream?include=*", "json": {"data": [{"id": "900", "type": "post", "attributes": {"content": "<p>text</p>", "title": "Post 900", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/home", "limit": 1, "status": 1, "options": {"patreon": {"user": {"date-max": "2024-05-06T07:08:09", "cursor": false}}},
+   "responses": [
+    {"url": "https://www.patreon.com/api/stream?include=*", "json": {"data": [{"id": "900", "type": "post", "attributes": {"content": "<p>text</p>", "title": "Post 900", "published_at": "2024-03-05T06:07:08.000+00:00"}, "relationships": {"user": {"data": {"id": "7", "type": "user"}, "links": {"related": "https://www.patreon.com/api/user/7"}}, "campaign": {"data": {"id": "50", "type": "campaign"}}}}], "included": [{"type": "campaign", "id": "50", "attributes": {"name": "Things", "currency": "USD"}}, {"type": "user", "id": "7", "attributes": {"full_name": "Included One"}}], "links": {}}},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/home", "options": {"date-max": 1700000000, "order-posts": "asc"},
+   "responses": [
+    {"url": "https://www.patreon.com/api/stream?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/home", "options": {"date-max": "yesterday", "cursor": "ABC"},
+   "responses": [
+    {"url": "https://www.patreon.com/api/stream?include=*", "json": {"data": [], "included": [], "links": {}}}
+   ]},
+  {"url": "https://www.patreon.com/home", "skip": {"date": 1700000000},
+   "responses": []},
+  {"url": "https://www.patreon.com/posts/a-title-101",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/a-title-101", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"post\": {\"data\": {\"id\": \"101\", \"type\": \"post\", \"attributes\": {\"content\": \"<p>Hello</p><div data-image-container=\\\"true\\\"><figure><img src=\\\"https://c10.example.org/4/0000000002468acf121579bde2468ace/1.png?a=1&amp;b=2\\\" data-x=\\\"1\\\" media_id=\\\"77\\\"/></figure></div><div class=\\\"y\\\"><figure><img src=\\\"https://c10.example.org/4/0000000001234567890abcdef1234567/again.png\\\"/></figure></div><div class=\\\"z\\\"><figure><img src=\\\"https://c10.example.org/4/no-hash>\", \"content_json_string\": \"not used\", \"current_user_can_view\": true, \"image\": {\"large_url\": \"https://c10.example.org/4/000000000369d0369b20369cd369d035/large.jpg\", \"file_name\": null, \"width\": 5}, \"post_file\": {\"name\": \"clip%20one.MP4\", \"url\": \"https://c10.example.org/4/00000000048d159e242af37bc48d159c/2.mp4\"}, \"title\": \"Post 101\", \"published_at\": \"2024-03-05T06:07:08.000+00:00\"}, \"relationships\": {\"user\": {\"data\": {\"id\": \"7\", \"type\": \"user\"}, \"links\": {\"related\": \"https://www.patreon.com/api/user/7\"}}, \"campaign\": {\"data\": {\"id\": \"50\", \"type\": \"campaign\"}}, \"user_defined_tags\": {\"data\": [{\"id\": \"user_defined;big cats\", \"type\": \"post_tag\"}, {\"id\": \"9\", \"type\": \"other\"}, {\"id\": \"user_defined;b;user_defined;c\", \"type\": \"post_tag\"}]}, \"images\": {\"data\": [{\"id\": \"1\", \"type\": \"media\"}, {\"id\": \"2\", \"type\": \"media\"}, {\"id\": \"3\", \"type\": \"media\"}, {\"id\": \"4\", \"type\": \"media\"}]}, \"attachments\": {\"data\": [{\"id\": \"1\", \"type\": \"attachment\"}, {\"id\": \"2\", \"type\": \"attachment\"}]}, \"attachments_media\": {\"data\": [{\"id\": \"5\", \"type\": \"media\"}, {\"id\": \"6\", \"type\": \"media\"}]}}}, \"included\": [{\"type\": \"campaign\", \"id\": \"50\", \"attributes\": {\"name\": \"Things\", \"currency\": \"USD\"}}, {\"type\": \"user\", \"id\": \"7\", \"attributes\": {\"full_name\": \"Included One\"}}, {\"type\": \"media\", \"id\": \"1\", \"attributes\": {\"file_name\": \"first.PNG\", \"download_url\": \"https://c10.example.org/4/0000000001234567890abcdef1234567/1.png?token=1\", \"image_urls\": {\"thumbnail\": \"https://c10.example.org/4/0000000001234567890abcdef1234567/thumb.png\", \"original\": null}}}, {\"type\": \"media\", \"id\": \"2\", \"attributes\": {\"file_name\": null, \"download_url\": \"https://c10.example.org/4/0000000005b05b05ad35b05ab5b05b03/2.jpg\", \"image_urls\": null}}, {\"type\": \"media\", \"id\": \"3\", \"attributes\": {\"file_name\": \"gone.png\", \"download_url\": null}}, {\"type\": \"media\", \"id\": \"4\", \"attributes\": {\"download_url\": \"https://example.org/no-hash\"}}, {\"type\": \"attachment\", \"id\": \"1\", \"attributes\": {\"name\": \"notes.pdf\", \"url\": \"https://www.patreon.com/file?h=1&i=1\"}}, {\"type\": \"attachment\", \"id\": \"2\", \"attributes\": {\"name\": \"missing.pdf\", \"url\": \"https://www.patreon.com/file?h=1&i=2\"}}, {\"type\": \"media\", \"id\": \"5\", \"attributes\": {\"file_name\": \"archive.tar.gz\", \"download_url\": \"https://example.org/no-hash?again=1\"}}, {\"type\": \"media\", \"id\": \"6\", \"attributes\": {\"file_name\": \"none.zip\", \"download_url\": \"\"}}]}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}},
+    {"url": "https://c10.example.org/4/0000000005b05b05ad35b05ab5b05b03/2.jpg", "method": "HEAD", "headers": {"Content-Disposition": "attachment; filename=\"from header.jpg\""}, "text": ""},
+    {"url": "https://example.org/no-hash", "method": "HEAD", "headers": {"Content-Disposition": "attachment; filename*=UTF-8''f%C3%BCnf%205.webp"}, "text": ""},
+    {"url": "https://c10.example.org/4/000000000369d0369b20369cd369d035/large.jpg", "method": "HEAD", "headers": {}, "text": ""},
+    {"url": "https://www.patreon.com/file?h=1&i=1", "method": "HEAD", "headers": {"Location": "https://c10.example.org/4/0000000006d3a06d36406d39a6d3a06a/notes.pdf?x=1"}, "status": 302, "reason": "Found", "text": ""},
+    {"url": "https://www.patreon.com/file?h=1&i=2", "method": "HEAD", "headers": {}, "status": 404, "reason": "Not Found", "text": ""},
+    {"url": "https://c10.example.org/4/0000000002468acf121579bde2468ace/1.png?a=1&b=2", "method": "HEAD", "headers": {"Content-Disposition": "inline; filename=plain.png; size=5"}, "text": ""},
+    {"url": "https://c10.example.org/4/0000000001234567890abcdef1234567/again.png", "method": "HEAD", "headers": {}, "text": ""},
+    {"url": "https://c10.example.org/4/no-has", "method": "HEAD", "headers": {}, "text": ""}
+   ]},
+  {"url": "https://www.patreon.com/posts/101", "options": {"cookies": {"session_id": "abc"}},
+   "responses": [
+    {"url": "https://www.patreon.com/posts/101", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"post\": {\"data\": {\"id\": \"900\", \"type\": \"post\", \"attributes\": {\"content\": \"<p>text</p>\", \"title\": \"Post 900\", \"published_at\": \"2024-03-05T06:07:08.000+00:00\"}, \"relationships\": {\"user\": {\"data\": {\"id\": \"7\", \"type\": \"user\"}, \"links\": {\"related\": \"https://www.patreon.com/api/user/7\"}}, \"campaign\": {\"data\": {\"id\": \"50\", \"type\": \"campaign\"}}}}, \"included\": [{\"type\": \"campaign\", \"id\": \"50\", \"attributes\": {\"name\": \"Things\", \"currency\": \"USD\"}}, {\"type\": \"user\", \"id\": \"7\", \"attributes\": {\"full_name\": \"Included One\"}}]}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/posts/101", "options": {"user-agent": "Custom/1.0"},
+   "responses": [
+    {"url": "https://www.patreon.com/posts/101", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"post\": {\"data\": {\"id\": \"900\", \"type\": \"post\", \"attributes\": {\"content\": \"<p>text</p>\", \"title\": \"Post 900\", \"published_at\": \"2024-03-05T06:07:08.000+00:00\"}, \"relationships\": {\"user\": {\"data\": {\"id\": \"7\", \"type\": \"user\"}, \"links\": {\"related\": \"https://www.patreon.com/api/user/7\"}}, \"campaign\": {\"data\": {\"id\": \"50\", \"type\": \"campaign\"}}}}, \"included\": [{\"type\": \"campaign\", \"id\": \"50\", \"attributes\": {\"name\": \"Things\", \"currency\": \"USD\"}}, {\"type\": \"user\", \"id\": \"7\", \"attributes\": {\"full_name\": \"Included One\"}}]}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/posts/101",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/101", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"campaignDisciplinaryStatus\": \"suspended\"}}}}}</script></html>"}
+   ]},
+  {"url": "https://www.patreon.com/posts/101",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/101", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"campaignDisciplinaryStatus\": null}}}}}</script></html>"}
+   ]},
+  {"url": "https://www.patreon.com/posts/101",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/101", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": null}}}}</script></html>"}
+   ]},
+  {"url": "https://www.patreon.com/posts/101",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/101", "text": "<html></html>"}
+   ]},
+  {"url": "https://www.patreon.com/posts/101",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/101", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://www.patreon.com/posts/5",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/5", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"post\": {\"data\": {\"id\": \"5\", \"type\": \"post\", \"attributes\": {\"content_json_string\": \"{\", \"title\": \"Post 5\", \"published_at\": \"2024-03-05T06:07:08.000+00:00\"}, \"relationships\": {\"user\": {\"data\": {\"id\": \"7\", \"type\": \"user\"}, \"links\": {\"related\": \"https://www.patreon.com/api/user/7\"}}, \"campaign\": {\"data\": {\"id\": \"50\", \"type\": \"campaign\"}}}}, \"included\": [{\"type\": \"campaign\", \"id\": \"50\", \"attributes\": {\"name\": \"Things\", \"currency\": \"USD\"}}, {\"type\": \"user\", \"id\": \"7\", \"attributes\": {\"full_name\": \"Included One\"}}]}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/posts/5",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/5", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"post\": {\"data\": {\"id\": \"5\", \"type\": \"post\", \"attributes\": {\"content_json_string\": \"{}\", \"title\": \"Post 5\", \"published_at\": \"2024-03-05T06:07:08.000+00:00\"}, \"relationships\": {\"user\": {\"data\": {\"id\": \"7\", \"type\": \"user\"}, \"links\": {\"related\": \"https://www.patreon.com/api/user/7\"}}, \"campaign\": {\"data\": {\"id\": \"50\", \"type\": \"campaign\"}}}}, \"included\": [{\"type\": \"campaign\", \"id\": \"50\", \"attributes\": {\"name\": \"Things\", \"currency\": \"USD\"}}, {\"type\": \"user\", \"id\": \"7\", \"attributes\": {\"full_name\": \"Included One\"}}]}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/posts/5",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/5", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"post\": {\"data\": {\"id\": \"5\", \"type\": \"post\", \"attributes\": {\"content_json_string\": \"{\\\"content\\\": null}\", \"title\": \"Post 5\", \"published_at\": \"2024-03-05T06:07:08.000+00:00\"}, \"relationships\": {\"user\": {\"data\": {\"id\": \"7\", \"type\": \"user\"}, \"links\": {\"related\": \"https://www.patreon.com/api/user/7\"}}, \"campaign\": {\"data\": {\"id\": \"50\", \"type\": \"campaign\"}}}}, \"included\": [{\"type\": \"campaign\", \"id\": \"50\", \"attributes\": {\"name\": \"Things\", \"currency\": \"USD\"}}, {\"type\": \"user\", \"id\": \"7\", \"attributes\": {\"full_name\": \"Included One\"}}]}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/posts/5",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/5", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"post\": {\"data\": {\"id\": \"5\", \"type\": \"post\", \"attributes\": {\"content_json_string\": \"{\\\"content\\\": [{}]}\", \"title\": \"Post 5\", \"published_at\": \"2024-03-05T06:07:08.000+00:00\"}, \"relationships\": {\"user\": {\"data\": {\"id\": \"7\", \"type\": \"user\"}, \"links\": {\"related\": \"https://www.patreon.com/api/user/7\"}}, \"campaign\": {\"data\": {\"id\": \"50\", \"type\": \"campaign\"}}}}, \"included\": [{\"type\": \"campaign\", \"id\": \"50\", \"attributes\": {\"name\": \"Things\", \"currency\": \"USD\"}}, {\"type\": \"user\", \"id\": \"7\", \"attributes\": {\"full_name\": \"Included One\"}}]}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/posts/5",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/5", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"post\": {\"data\": {\"id\": \"5\", \"type\": \"post\", \"attributes\": {\"content_json_string\": \"{\\\"content\\\": [{\\\"type\\\": \\\"text\\\", \\\"text\\\": 5}]}\", \"title\": \"Post 5\", \"published_at\": \"2024-03-05T06:07:08.000+00:00\"}, \"relationships\": {\"user\": {\"data\": {\"id\": \"7\", \"type\": \"user\"}, \"links\": {\"related\": \"https://www.patreon.com/api/user/7\"}}, \"campaign\": {\"data\": {\"id\": \"50\", \"type\": \"campaign\"}}}}, \"included\": [{\"type\": \"campaign\", \"id\": \"50\", \"attributes\": {\"name\": \"Things\", \"currency\": \"USD\"}}, {\"type\": \"user\", \"id\": \"7\", \"attributes\": {\"full_name\": \"Included One\"}}]}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/posts/5",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/5", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"post\": {\"data\": {\"id\": \"5\", \"type\": \"post\", \"attributes\": {\"content_json_string\": \"{\\\"content\\\": [{\\\"type\\\": \\\"text\\\", \\\"text\\\": null, \\\"marks\\\": [{\\\"type\\\": \\\"bold\\\"}]}]}\", \"title\": \"Post 5\", \"published_at\": \"2024-03-05T06:07:08.000+00:00\"}, \"relationships\": {\"user\": {\"data\": {\"id\": \"7\", \"type\": \"user\"}, \"links\": {\"related\": \"https://www.patreon.com/api/user/7\"}}, \"campaign\": {\"data\": {\"id\": \"50\", \"type\": \"campaign\"}}}}, \"included\": [{\"type\": \"campaign\", \"id\": \"50\", \"attributes\": {\"name\": \"Things\", \"currency\": \"USD\"}}, {\"type\": \"user\", \"id\": \"7\", \"attributes\": {\"full_name\": \"Included One\"}}]}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/posts/5",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/5", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"post\": {\"data\": {\"id\": \"5\", \"type\": \"post\", \"attributes\": {\"content_json_string\": \"{\\\"content\\\": [{\\\"type\\\": \\\"text\\\"}]}\", \"title\": \"Post 5\", \"published_at\": \"2024-03-05T06:07:08.000+00:00\"}, \"relationships\": {\"user\": {\"data\": {\"id\": \"7\", \"type\": \"user\"}, \"links\": {\"related\": \"https://www.patreon.com/api/user/7\"}}, \"campaign\": {\"data\": {\"id\": \"50\", \"type\": \"campaign\"}}}}, \"included\": [{\"type\": \"campaign\", \"id\": \"50\", \"attributes\": {\"name\": \"Things\", \"currency\": \"USD\"}}, {\"type\": \"user\", \"id\": \"7\", \"attributes\": {\"full_name\": \"Included One\"}}]}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/posts/5",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/5", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"post\": {\"data\": {\"id\": \"5\", \"type\": \"post\", \"attributes\": {\"content_json_string\": \"{\\\"content\\\": [{\\\"type\\\": \\\"image\\\", \\\"attrs\\\": {\\\"src\\\": \\\"https://example.org/a.png\\\", \\\"media_id\\\": 633}}]}\", \"title\": \"Post 5\", \"published_at\": \"2024-03-05T06:07:08.000+00:00\"}, \"relationships\": {\"user\": {\"data\": {\"id\": \"7\", \"type\": \"user\"}, \"links\": {\"related\": \"https://www.patreon.com/api/user/7\"}}, \"campaign\": {\"data\": {\"id\": \"50\", \"type\": \"campaign\"}}}}, \"included\": [{\"type\": \"campaign\", \"id\": \"50\", \"attributes\": {\"name\": \"Things\", \"currency\": \"USD\"}}, {\"type\": \"user\", \"id\": \"7\", \"attributes\": {\"full_name\": \"Included One\"}}]}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/posts/5",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/5", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"post\": {\"data\": {\"id\": \"5\", \"type\": \"post\", \"attributes\": {\"content_json_string\": {\"content\": []}, \"title\": \"Post 5\", \"published_at\": \"2024-03-05T06:07:08.000+00:00\"}, \"relationships\": {\"user\": {\"data\": {\"id\": \"7\", \"type\": \"user\"}, \"links\": {\"related\": \"https://www.patreon.com/api/user/7\"}}, \"campaign\": {\"data\": {\"id\": \"50\", \"type\": \"campaign\"}}}}, \"included\": [{\"type\": \"campaign\", \"id\": \"50\", \"attributes\": {\"name\": \"Things\", \"currency\": \"USD\"}}, {\"type\": \"user\", \"id\": \"7\", \"attributes\": {\"full_name\": \"Included One\"}}]}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]},
+  {"url": "https://www.patreon.com/posts/5",
+   "responses": [
+    {"url": "https://www.patreon.com/posts/5", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"bootstrapEnvelope\": {\"bootstrap\": {\"post\": {\"data\": {\"id\": \"5\", \"type\": \"post\", \"attributes\": {\"content_json_string\": null, \"title\": \"Post 5\", \"published_at\": \"2024-03-05T06:07:08.000+00:00\"}, \"relationships\": {\"user\": {\"data\": {\"id\": \"7\", \"type\": \"user\"}, \"links\": {\"related\": \"https://www.patreon.com/api/user/7\"}}, \"campaign\": {\"data\": {\"id\": \"50\", \"type\": \"campaign\"}}}}, \"included\": [{\"type\": \"campaign\", \"id\": \"50\", \"attributes\": {\"name\": \"Things\", \"currency\": \"USD\"}}, {\"type\": \"user\", \"id\": \"7\", \"attributes\": {\"full_name\": \"Included One\"}}]}}}}}}</script></html>"},
+    {"url": "https://www.patreon.com/api/user/7", "json": {"data": {"id": "7", "type": "user", "attributes": {"full_name": "Some One", "created": "2018-10-17T05:45:19.000+00:00"}}}}
+   ]}
+ ]
+}

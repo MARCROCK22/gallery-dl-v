@@ -1,0 +1,159 @@
+[{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "hentaihere",
+ "class": "HentaihereChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "Some One", "chapter": 2, "chapter_id": 456, "chapter_minor": ".5", "count": 2, "lang": "en", "language": "English", "manga": "Some Manga", "manga_id": 123, "title": "Second Half", "type": "Original"}],
+  ["url", "https://hentaicdn.com/hentai/123/1/a001.jpg", {"author": "Some One", "chapter": 2, "chapter_id": 456, "chapter_minor": ".5", "count": 2, "extension": "jpg", "filename": "a001", "lang": "en", "language": "English", "manga": "Some Manga", "manga_id": 123, "page": 1, "title": "Second Half", "type": "Original"}],
+  ["url", "https://hentaicdn.com/hentai/123/1/a002.png", {"author": "Some One", "chapter": 2, "chapter_id": 456, "chapter_minor": ".5", "count": 2, "extension": "png", "filename": "a002", "lang": "en", "language": "English", "manga": "Some Manga", "manga_id": 123, "page": 2, "title": "Second Half", "type": "Original"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hentaihere.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hentaihere.com/m/S123/2.5/1"}
+ ],
+ "root": "https://hentaihere.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "hentaihere",
+ "class": "HentaihereChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hentaihere.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hentaihere.com/m/S123/1/1"}
+ ],
+ "root": "https://hentaihere.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "hentaihere",
+ "class": "HentaihereChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hentaihere.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hentaihere.com/m/S123/1/1"}
+ ],
+ "root": "https://hentaihere.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "hentaihere",
+ "class": "HentaihereMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://hentaihere.com/m/S123/1/1/", {"_extractor": "HentaihereChapterExtractor", "chapter": 1, "chapter_id": 456, "chapter_minor": "", "lang": "en", "language": "English", "manga": "Some Manga", "manga_id": 123, "title": "", "type": "Original"}],
+  ["queue", "https://hentaihere.com/m/S123/2.5/1/", {"_extractor": "HentaihereChapterExtractor", "chapter": 2, "chapter_id": 457, "chapter_minor": ".5", "lang": "en", "language": "English", "manga": "Some Manga", "manga_id": 123, "title": "Second & Half", "type": "Original"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hentaihere.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hentaihere.com/m/S123"}
+ ],
+ "root": "https://hentaihere.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "hentaihere",
+ "class": "HentaihereMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://hentaihere.com/m/S123/2.5/1/", {"_extractor": "HentaihereChapterExtractor", "chapter": 2, "chapter_id": 457, "chapter_minor": ".5", "lang": "en", "language": "English", "manga": "Some Manga", "manga_id": 123, "title": "Second & Half", "type": "Original"}],
+  ["queue", "https://hentaihere.com/m/S123/1/1/", {"_extractor": "HentaihereChapterExtractor", "chapter": 1, "chapter_id": 456, "chapter_minor": "", "lang": "en", "language": "English", "manga": "Some Manga", "manga_id": 123, "title": "", "type": "Original"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hentaihere.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hentaihere.com/m/S123"}
+ ],
+ "root": "https://hentaihere.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "hentaihere",
+ "class": "HentaihereMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://hentaihere.com/m/S124/1/1/", {"_extractor": "HentaihereChapterExtractor", "chapter": 1, "chapter_id": 0, "chapter_minor": "", "lang": "en", "language": "English", "manga": null, "manga_id": 124, "title": "", "type": null}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hentaihere.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hentaihere.com/m/S124"}
+ ],
+ "root": "https://hentaihere.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "hentaihere",
+ "class": "HentaihereMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hentaihere.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hentaihere.com/m/S125"}
+ ],
+ "root": "https://hentaihere.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "hentaihere",
+ "class": "HentaihereMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hentaihere.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hentaihere.com/m/S126"}
+ ],
+ "root": "https://hentaihere.com",
+ "status": 0,
+ "subcategory": "manga"
+}]

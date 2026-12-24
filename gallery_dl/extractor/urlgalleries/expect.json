@@ -1,0 +1,64 @@
+[{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "urlgalleries",
+ "class": "UrlgalleriesGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"blog": "Other Blog", "count": 2, "date": {"$date": "2025-01-15T10:20:30"}, "gallery_id": "12345", "tags": ["one", "two & three"], "title": "Some \"Title\""}],
+  ["queue", "https://example.org/view/1", {"blog": "Other Blog", "count": 2, "date": {"$date": "2025-01-15T10:20:30"}, "gallery_id": "12345", "num": 1, "tags": ["one", "two & three"], "title": "Some \"Title\""}],
+  ["queue", "", {"blog": "Other Blog", "count": 2, "date": {"$date": "2025-01-15T10:20:30"}, "gallery_id": "12345", "num": 2, "tags": ["one", "two & three"], "title": "Some \"Title\""}]
+ ],
+ "order": [1, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://urlgalleries.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://urlgalleries.com/some_blog/12345/some-title/?a=10000"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://urlgalleries.com/some_blog/1/a"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://urlgalleries.com/some_blog/2/b"}
+ ],
+ "root": "https://urlgalleries.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "urlgalleries",
+ "class": "UrlgalleriesGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"blog": "Some & Blog", "count": 0, "date": {"$date": "2025-01-15T10:20:30"}, "gallery_id": "12345", "tags": ["one", "two & three"], "title": "Some \"Title\""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://urlgalleries.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://urlgalleries.com/some_blog/12345/?a=10000"}
+ ],
+ "root": "https://urlgalleries.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "urlgalleries",
+ "class": "UrlgalleriesGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"blog": "", "count": 0, "date": {"$date": null}, "gallery_id": "1", "tags": [], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://urlgalleries.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://urlgalleries.com/b/1/?a=10000"}
+ ],
+ "root": "https://urlgalleries.com",
+ "status": 0,
+ "subcategory": "gallery"
+}]

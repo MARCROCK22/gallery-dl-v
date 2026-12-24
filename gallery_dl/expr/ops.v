@@ -434,7 +434,7 @@ fn is_subset(a Value, b Value) bool {
 }
 
 // contains is `e in x`.
-fn contains(x Value, e Value) !bool {
+pub fn contains(x Value, e Value) !bool {
 	match x.kind {
 		.text {
 			if e.kind != .text {

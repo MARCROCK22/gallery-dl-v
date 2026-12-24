@@ -8,7 +8,7 @@ fn test_error() {
 	lines := value.new_list()
 	mut root := logging.root()
 	root.add_handler(&logging.Handler{
-		write: fn [lines] (line string) {
+		write: fn [lines] (line string) ! {
 			lines.push(line)
 		}
 	})

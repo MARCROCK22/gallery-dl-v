@@ -465,7 +465,8 @@ class Handler(logging.Handler):
         if record.exc_info:
             exc = record.exc_info
             exc = exc if isinstance(exc, BaseException) else exc[1]
-            message = error(exc)
+            # a traceback ends without a colon if there is no message
+            message = error(exc) if str(exc) else exc.__class__.__name__
         Case.log.append(f"{record.levelname}:{record.name}:{message}")
 
 

@@ -123,7 +123,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send(b"", "image/jpeg")
         if path == "/cookie.jpg":
             return self.send(JPEG, "image/jpeg", headers=[
-                ("Set-Cookie", "seen=yes; Path=/; Max-Age=1000000000")])
+                ("Set-Cookie", "seen=yes; Path=/; Expires=Fri, 01 Jan 2055 00:00:00 GMT")])
         if path == "/disposition.jpg":
             return self.send(JPEG, "image/jpeg", headers=[
                 ("Content-Disposition", 'attachment; filename="other name.jpg"')])

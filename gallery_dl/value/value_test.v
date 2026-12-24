@@ -647,6 +647,7 @@ fn test_custom_none() {
 	assert x.str() == 'None'
 	assert x.repr() == 'None'
 	assert x.idx(5)!.same(x)
+	assert x.get_or('key', 1).same(x)
 	assert x.call(v(1))!.same(x)
 	assert !x.same(none_)
 	assert json_dumps(x) == 'null'

@@ -60,6 +60,9 @@ pub fn (x Value) get_or[T](key string, default T) Value {
 	if x.kind == .dict {
 		return x.dict_ref().m[key] or { v(default) }
 	}
+	if x.kind == .custom_none {
+		return x
+	}
 	return v(default)
 }
 

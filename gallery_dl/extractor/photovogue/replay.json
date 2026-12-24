@@ -1,0 +1,17 @@
+{
+ "cases": [
+  {"url": "https://www.vogue.com/photovogue/photographers/77",
+   "responses": [
+    {"url": "https://api.vogue.com/production/photos?count=50&order_by=DESC&page=0&photographer_id=77", "json": {"items": [{"id": 1, "title": " A title ", "date": "2021-02-03T04:05:06.789Z", "gallery_image": "https://images.example.net/a/1.JPG?w=1", "photographer": {"id": 77, "name": "some one"}}, {"id": 2, "title": "x", "date": "2021-02-03T04:05:06.789Z", "gallery_image": "https://images.example.net/a/2.JPG?w=1", "photographer": {"id": 77, "name": "some one"}}], "has_next": true}},
+    {"url": "https://api.vogue.com/production/photos?count=50&order_by=DESC&page=1&photographer_id=77", "json": {"items": [{"id": 3, "title": " A title ", "date": "2021-02-03T04:05:06.789Z", "gallery_image": "https://images.example.net/a/3.JPG?w=1", "photographer": {"id": 77, "name": "some one"}}], "has_next": false}}
+   ]},
+  {"url": "vogue.com/photovogue/photographers/78",
+   "responses": [
+    {"url": "https://api.vogue.com/production/photos?count=50&order_by=DESC&page=0&photographer_id=78", "json": {"items": [{"id": 4, "title": null, "date": "2021-02-03T04:05:06.789Z", "gallery_image": "https://images.example.net/a/4.JPG?w=1", "photographer": {"id": 77, "name": "some one"}}], "has_next": true}}
+   ]},
+  {"url": "vogue.com/photovogue/photographers/79",
+   "responses": [
+    {"url": "https://api.vogue.com/production/photos?count=50&order_by=DESC&page=0&photographer_id=79", "json": {"items": []}}
+   ]}
+ ]
+}

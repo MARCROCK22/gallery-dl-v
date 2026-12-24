@@ -57,7 +57,7 @@ pub mut:
 	sink Sink = no_sink
 	// options, which are also the defaults of the downloaders
 	retry_codes []int
-	retries     i64 // max_i64 for no limit
+	retries     i64 // how often a request is tried again, max_i64 for no limit
 	timeout     Value
 	verify      Value
 	proxies     map[string]string

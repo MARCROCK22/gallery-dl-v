@@ -1,0 +1,25 @@
+{
+ "cases": [
+  {"url": "https://comic.naver.com/webtoon/detail?titleId=26458&no=1&weekday=tue",
+   "responses": [
+    {"url": "https://comic.naver.com/webtoon/detail?titleId=26458&no=1&weekday=tue", "text": "<script>titleName: \"N의 등대\", tagList: [{\"id\":1,\"tagName\":\" 스릴러 \"},{\"id\":2,\"tagName\":\"완결\"}],\n\"subtitle\":\"n의 등대 1화\", \"writers\":[{\"id\":1,\"name\":\"김 \"},{\"name\":\"B\"}], \"painters\":[{\"name\":\"C\"}]</script><div id=\"comic_view_area\"><img src=\"https://image.example.org/webtoon/1/a_1.jpg\"><img src=\"https://ssl.example.org/static/x.png\"><img src=\"https://image.example.org/webtoon/1/a_2.jpeg\"></div><img src=\"https://image.example.org/no.jpg\">"}
+   ]},
+  {"url": "https://comic.naver.com/bestChallenge/detail.nhn?x=1",
+   "responses": [
+    {"url": "https://comic.naver.com/bestChallenge/detail?x=1", "text": "<html></html>"}
+   ]},
+  {"url": "https://comic.naver.com/webtoon/list?titleId=765124",
+   "responses": [
+    {"url": "https://comic.naver.com/api/article/list?titleId=765124&page=1&sort=ASC", "json": {"webtoonLevelCode": "CHALLENGE", "titleId": 765124, "pageInfo": {"nextPage": 2}, "articleList": [{"no": 1, "subtitle": "E1"}, {"no": 2, "subtitle": "E2"}]}},
+    {"url": "https://comic.naver.com/api/article/list?titleId=765124&page=2&sort=ASC", "json": {"webtoonLevelCode": "CHALLENGE", "titleId": 765124, "pageInfo": {"nextPage": 0}, "articleList": [{"no": 3, "subtitle": "E3"}]}}
+   ]},
+  {"url": "https://comic.naver.com/bestChallenge/list.nhn?titleId=5&page=4&sort=DESC",
+   "responses": [
+    {"url": "https://comic.naver.com/api/article/list?titleId=5&page=4&sort=DESC", "json": {"webtoonLevelCode": "BEST_CHALLENGE", "titleId": 5, "pageInfo": {"nextPage": null}, "articleList": [{"no": 9, "subtitle": "E9"}]}}
+   ]},
+  {"url": "https://comic.naver.com/challenge/list?page=x",
+   "responses": [
+    {"url": "https://comic.naver.com/api/article/list?page=1&sort=ASC", "json": {"error": 1}}
+   ]}
+ ]
+}

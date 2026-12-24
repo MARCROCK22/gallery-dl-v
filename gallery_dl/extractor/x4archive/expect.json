@@ -1,0 +1,124 @@
+[{
+ "archive": "{board}_{thread}_{no}",
+ "basecategory": "",
+ "category": "4archive",
+ "class": "_4archiveThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{no} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a", "com": "first line >_<", "date": {"$date": "2024-01-23T10:20:30"}, "name": "Anon", "no": 12345, "thread": 12345, "time": 1706005230, "title": "Tom & Jerry"}],
+  ["directory", {"board": "a", "com": "second", "date": {"$date": "2024-01-23T10:20:30"}, "filename": "some%20name.JPG", "height": 480, "name": "Tom", "no": 12346, "size": 1572864, "thread": 12345, "time": 1706005230, "title": "Tom & Jerry", "url": "https://i.example.org/a/1.jpg", "width": 640}],
+  ["url", "https://i.example.org/a/1.jpg", {"board": "a", "com": "second", "date": {"$date": "2024-01-23T10:20:30"}, "extension": "jpg", "filename": "some name", "height": 480, "name": "Tom", "no": 12346, "size": 1572864, "thread": 12345, "time": 1706005230, "title": "Tom & Jerry", "url": "https://i.example.org/a/1.jpg", "width": 640}],
+  ["directory", {"board": "a", "com": "", "date": {"$date": null}, "filename": "noextension", "height": 480, "name": "Tom", "no": 12347, "size": 12, "thread": 12345, "time": -62135596800, "title": "Tom & Jerry", "url": "https://i.example.org/a/2.png", "width": 0}],
+  ["url", "https://i.example.org/a/2.png", {"board": "a", "com": "", "date": {"$date": null}, "extension": "", "filename": "noextension", "height": 480, "name": "Tom", "no": 12347, "size": 12, "thread": 12345, "time": -62135596800, "title": "Tom & Jerry", "url": "https://i.example.org/a/2.png", "width": 0}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://4archive.org/board/a/thread/12345"}
+ ],
+ "root": "https://4archive.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{no}",
+ "basecategory": "",
+ "category": "4archive",
+ "class": "_4archiveThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{no} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a", "com": "one two three four five six seven eight nine ten eleven twelve", "date": {"$date": "2024-01-23T10:20:30"}, "name": "Anon", "no": 12346, "thread": 12346, "time": 1706005230, "title": "one two three four five six seven eight nine ten e"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://4archive.org/board/a/thread/12346"}
+ ],
+ "root": "https://4archive.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{no}",
+ "basecategory": "",
+ "category": "4archive",
+ "class": "_4archiveThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{no} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://4archive.org/board/a/thread/12347"}
+ ],
+ "root": "https://4archive.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{no}",
+ "basecategory": "",
+ "category": "4archive",
+ "class": "_4archiveThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://4archive.org/board/a/thread/404'"],
+ "filename": "{no} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://4archive.org/board/a/thread/404"}
+ ],
+ "root": "https://4archive.org",
+ "status": 4,
+ "subcategory": "thread"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "4archive",
+ "class": "_4archiveBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://4archive.org/board/a/thread/11", {"_extractor": "_4archiveThreadExtractor"}],
+  ["queue", "https://4archive.org/board/a/thread/12", "="],
+  ["queue", "https://4archive.org/board/a/thread/13", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://4archive.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://4archive.org/board/a/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://4archive.org/board/a/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://4archive.org/board/a/3"}
+ ],
+ "root": "https://4archive.org",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "4archive",
+ "class": "_4archiveBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://4archive.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://4archive.org/board/a/7"}
+ ],
+ "root": "https://4archive.org",
+ "status": 0,
+ "subcategory": "board"
+}]

@@ -1,0 +1,112 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "nsfwalbum",
+ "class": "NsfwalbumAlbumExtractor",
+ "directory": ["{category}", "{album_id} {title}"],
+ "filename": "{album_id}_{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "nsfwalbum", "Unable to fetch image 103"]
+ ],
+ "messages": [
+  ["directory", {"album_id": 55, "models": ["One", ",", "Two & 3"], "studio": "The Studio", "title": "An & Album"}],
+  ["url", "https://img.example.net/a/101.jpg", {"_fallback": ["https://nsfwalbum.com/imageProxy.php?photoId=101&spirit=abc-1"], "_http_validate": {"$func": true}, "album_id": 55, "extension": "jpg", "filename": "101", "height": 480, "id": 101, "models": ["One", ",", "Two & 3"], "num": 1, "studio": "The Studio", "title": "An & Album", "width": 640}],
+  ["url", "https://img.example.net/a/102.jpg?x=1", {"_fallback": ["https://nsfwalbum.com/imageProxy.php?photoId=102&spirit=xyé"], "_http_validate": {"$func": true}, "album_id": 55, "extension": "jpg", "filename": "102", "height": 0, "id": 102, "models": ["One", ",", "Two & 3"], "num": 2, "studio": "The Studio", "title": "An & Album", "width": 0}],
+  ["url", "https://img.example.net/a/104", {"_fallback": ["https://nsfwalbum.com/imageProxy.php?photoId=104&spirit=ok"], "_http_validate": {"$func": true}, "album_id": 55, "extension": "", "filename": "104", "height": 2, "id": 104, "models": ["One", ",", "Two & 3"], "num": 3, "studio": "The Studio", "title": "An & Album", "width": 1}]
+ ],
+ "order": [1, 3, 6, 12],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nsfwalbum.com/album/55"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=101"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/backend.php?spirit=abc-1&photo=101"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=102"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=102"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/backend.php?spirit=xy%C3%A9&photo=102"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=103"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/backend.php?spirit=bad&photo=103"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/backend.php?spirit=bad&photo=103"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=104"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/backend.php?spirit=ok&photo=104"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/backend.php?spirit=ok&photo=104"}
+ ],
+ "root": "https://nsfwalbum.com",
+ "status": 4,
+ "subcategory": "album"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "nsfwalbum",
+ "class": "NsfwalbumAlbumExtractor",
+ "directory": ["{category}", "{album_id} {title}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{album_id}_{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "nsfwalbum", "Unable to fetch image 201"]
+ ],
+ "messages": [
+  ["directory", {"album_id": 55, "models": ["One", ",", "Two & 3"], "studio": "The Studio", "title": "An & Album"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nsfwalbum.com/album/55"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=201"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=202"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/backend.php?spirit=s&photo=202"}
+ ],
+ "root": "https://nsfwalbum.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "nsfwalbum",
+ "class": "NsfwalbumAlbumExtractor",
+ "directory": ["{category}", "{album_id} {title}"],
+ "filename": "{album_id}_{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": 55, "models": ["One", ",", "Two & 3"], "studio": "The Studio", "title": "An & Album"}],
+  ["url", "https://img.example.net/a/301.png", {"_fallback": ["https://nsfwalbum.com/imageProxy.php?photoId=301&spirit=t"], "_http_validate": {"$func": true}, "album_id": 55, "extension": "png", "filename": "301", "height": 4, "id": 301, "models": ["One", ",", "Two & 3"], "num": 1, "studio": "The Studio", "title": "An & Album", "width": 3}]
+ ],
+ "order": [1, 10],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nsfwalbum.com/album/55"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=301"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/backend.php?spirit=&photo=301"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=301"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=301"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=301"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=301"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=301"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/iframe_image.php?id=301"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nsfwalbum.com/backend.php?spirit=t&photo=301"}
+ ],
+ "root": "https://nsfwalbum.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "nsfwalbum",
+ "class": "NsfwalbumAlbumExtractor",
+ "directory": ["{category}", "{album_id} {title}"],
+ "filename": "{album_id}_{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": 56, "models": [], "studio": "", "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nsfwalbum.com/album/56"}
+ ],
+ "root": "https://nsfwalbum.com",
+ "status": 0,
+ "subcategory": "album"
+}]

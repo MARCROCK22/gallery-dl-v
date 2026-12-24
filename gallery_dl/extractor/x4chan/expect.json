@@ -1,0 +1,141 @@
+[{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "",
+ "category": "4chan",
+ "class": "_4chanThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{tim} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a", "thread": "12345", "title": "Tom & Jerry"}],
+  ["url", "https://i.4cdn.org/a/1706000000123456.png", {"_http_signature": {"$func": true}, "board": "a", "com": "text", "ext": ".png", "extension": "png", "filename": "a > b", "h": 2, "md5": "x==", "no": 12345, "sub": "Tom &amp; Jerry", "thread": "12345", "tim": 1706000000123456, "title": "Tom & Jerry", "w": 1}],
+  ["url", "https://i.4cdn.org/a/1706000000123457", {"_http_signature": {"$func": true}, "board": "a", "ext": "", "extension": "", "filename": "c", "no": 12347, "thread": "12345", "tim": 1706000000123457, "title": "Tom & Jerry"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://a.4cdn.org/a/thread/12345.json"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "",
+ "category": "4chan",
+ "class": "_4chanThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{tim} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a", "thread": "12346", "title": "A bold title & more words 'until' the 50th charact"}],
+  ["url", "https://i.4cdn.org/a/1.webm", {"_http_signature": {"$func": true}, "board": "a", "com": "A <b>bold</b> title &amp; <br>more words &#39;until&#39; the 50th character — ends it", "ext": ".webm", "extension": "webm", "filename": "", "no": 12346, "thread": "12346", "tim": 1, "title": "A bold title & more words 'until' the 50th charact"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://a.4cdn.org/a/thread/12346.json"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "",
+ "category": "4chan",
+ "class": "_4chanThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["KeyError", "'com'"],
+ "filename": "{tim} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://a.4cdn.org/a/thread/12347.json"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "",
+ "category": "4chan",
+ "class": "_4chanThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{tim} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://a.4cdn.org/a/thread/12348.json"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "",
+ "category": "4chan",
+ "class": "_4chanThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://a.4cdn.org/a/thread/404.json'"],
+ "filename": "{tim} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://a.4cdn.org/a/thread/404.json"}
+ ],
+ "root": "",
+ "status": 4,
+ "subcategory": "thread"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "4chan",
+ "class": "_4chanBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://boards.4chan.org/a/thread/1/", {"_extractor": "_4chanThreadExtractor", "last_modified": 5, "no": 1, "page": 1, "replies": 3}],
+  ["queue", "https://boards.4chan.org/a/thread/2/", {"_extractor": "_4chanThreadExtractor", "no": 2, "page": 1}],
+  ["queue", "https://boards.4chan.org/a/thread/3/", {"_extractor": "_4chanThreadExtractor", "no": 3, "page": 2}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://a.4cdn.org/a/threads.json"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "4chan",
+ "class": "_4chanBoardExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'page'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://a.4cdn.org/b/threads.json"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "board"
+}]

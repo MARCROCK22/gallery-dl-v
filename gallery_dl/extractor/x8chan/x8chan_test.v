@@ -1,20 +1,19 @@
 module x8chan
 
+import gallery_dl.cache
 import gallery_dl.config
 import gallery_dl.dt
 import gallery_dl.extractor { Site }
 import gallery_dl.http
-import gallery_dl.value { Value, dict, new_list, v }
+import gallery_dl.value { Value, v }
 
-// Upstream's extractors end with an error before they send a request, which is all that the replay tests
-// can see. What is expected here is what upstream does with `_key=None` in its calls of cache().
+// What the replay tests cannot see: a cookie that is there from the start, and the cookies at the end.
 
 const root = 'https://8chan.moe'
 
 @[heap]
 struct Server {
-	cookies   []string // that every response sets
-	responses map[string]string
+	cookies []string // that every response sets
 mut:
 	requests []string
 }
@@ -31,7 +30,7 @@ fn (mut s Server) send(req &http.Prepared) !&http.Response {
 			val:  cookie
 		}
 	}
-	return http.new_response(req, 200, 'OK', headers, s.responses[req.url].bytes())
+	return http.new_response(req, 200, 'OK', headers, [])
 }
 
 fn prepared(cls int, url string, server &Server) !Site {
@@ -41,21 +40,6 @@ fn prepared(cls int, url string, server &Server) !Site {
 	mut extr := classes[cls].from_url(url)!
 	extractor.prepare(mut extr)!
 	return extr
-}
-
-fn collect_into(messages Value) extractor.Sink {
-	return fn [messages] (msg extractor.Message, url string, data Value) ! {
-		messages.push(v([v(msg.str()), v(url), data.copy()]))
-	}
-}
-
-fn test_cache_key() {
-	assert cache_key('f', 'a')! == '8chan.f-a'
-	cache_key('f') or {
-		assert value.error_name(err) == 'IndexError'
-		return
-	}
-	assert false
 }
 
 fn test_cookies_tos_name() {
@@ -73,17 +57,6 @@ fn test_cookies_tos_name() {
 	assert server.requests == [
 		'${root}/.static/pages/confirmed.html ${root}/.static/pages/disclaimer.html ',
 	]
-}
-
-fn test_cookies_tos_name_default() {
-	mut server := &Server{}
-	mut extr := prepared(1, '${root}/vhs/', server)!
-	if mut extr is X8chanBoard {
-		assert extr.cookies_tos_name()! == 'TOS20250418'
-	} else {
-		assert false
-	}
-	assert server.requests.len == 1
 }
 
 fn test_cookies_prepare() {
@@ -112,90 +85,30 @@ fn test_cookies_prepare() {
 	]
 }
 
-fn test_thread() {
+fn test_cookies_captcha() {
+	cache.clear_memory()
 	mut server := &Server{
-		responses: {
-			'${root}/vhs/res/4.json': '{"threadId": 4, "boardUri": "vhs", "subject": "s", "files": [
-				{"path": "/.media/a.png", "originalName": "one.PNG"}, {"path": "/.media/b", "originalName": "b"}],
-				"posts": [{"postId": 5, "files": []}, {"postId": 6, "message": "m", "files": [
-				{"path": "/.media/c.webm", "originalName": "c d.webm"}]}, {"postId": 7}]}'
-		}
+		cookies: ['captchaid=abc; Path=/']
 	}
-	mut extr := prepared(0, '${root}/vhs/last/4.html', server)!
-	messages := new_list()
-	if mut extr is X8chanThread {
-		extr.sink = collect_into(messages)
-		extr.thread_items('TOS20260101')!
+	mut first := prepared(0, '${root}/vhs/res/4.html', server)!
+	if mut first is X8chanThread {
+		first.cookies_captcha()!
+		assert voidptr(first.cookies) == voidptr(first.session.cookies)
 	} else {
 		assert false
 	}
-	// request_json() has a 'Referer' of its own
-	assert server.requests == ['${root}/vhs/res/4.json ${root}/ TOS20260101=1']
 
-	list := messages.arr()
-	assert list.map(it.idx(0)!.str()) == ['directory', 'url', 'url', 'url']
-	assert list.map(it.idx(1)!.str()) == ['', '${root}/.media/a.png', '${root}/.media/b',
-		'${root}/.media/c.webm']
-	assert !list[0].idx(2)!.has('posts')
-	assert list[0].idx(2)!.at('postId')! == v(4)
-	first, last := list[1].idx(2)!, list[3].idx(2)!
-	assert first.pop('_http_validate').is_func()
-	assert last.pop('_http_validate').is_func()
-	headers := v({
-		'Referer': '${root}/vhs/res/4.html'
-	})
-	assert first == dict({
-		'path':          v('/.media/a.png')
-		'originalName':  v('one.PNG')
-		'threadId':      v(4)
-		'boardUri':      v('vhs')
-		'subject':       v('s')
-		'postId':        v(4)
-		'_http_headers': headers
-		'num':           v(0)
-		'filename':      v('one')
-		'extension':     v('png')
-	})
-	assert list[2].idx(2)!.at('num')! == v(1)
-	assert last == dict({
-		'path':          v('/.media/c.webm')
-		'originalName':  v('c d.webm')
-		'threadId':      v(4)
-		'boardUri':      v('vhs')
-		'subject':       v('s')
-		'postId':        v(6)
-		'_http_headers': headers
-		'message':       v('m')
-		'num':           v(0)
-		'filename':      v('c d')
-		'extension':     v('webm')
-	})
-}
-
-fn test_board() {
-	mut server := &Server{
-		responses: {
-			'${root}/vhs/2.json': '{"pageCount": 3, "threads": [{"threadId": 1}, {"threadId": 2, "x": 1}]}'
-			'${root}/vhs/3.json': '{"threads": [{"threadId": 3}]}'
-		}
-	}
-	mut extr := prepared(1, '${root}/vhs/2.html', server)!
-	messages := new_list()
-	if mut extr is X8chanBoard {
-		extr.sink = collect_into(messages)
-		extr.board_items('TOS20250418')!
+	// the next one has the cookies of the first, but does not send them
+	mut second := prepared(0, '${root}/vhs/res/5.html', server)!
+	if mut second is X8chanThread {
+		second.cookies.set('x', '1', '8chan.moe')
+		second.cookies_captcha()!
+		assert second.cookies.all().map(it.name) == ['captchaid']
+		assert second.session.cookies.all().map(it.name) == ['x']
 	} else {
 		assert false
 	}
-	assert server.requests == ['${root}/vhs/2.json ${root}/ TOS20250418=1',
-		'${root}/vhs/3.json ${root}/ TOS20250418=1']
-	assert messages.arr().map(it.idx(1)!.str()) == ['${root}/vhs/res/1.html', '${root}/vhs/res/2.html',
-		'${root}/vhs/res/3.html']
-	assert messages.idx(1)!.idx(2)! == dict({
-		'threadId':   v(2)
-		'x':          v(1)
-		'_extractor': v('_8chanThreadExtractor')
-	})
+	assert server.requests.len == 1
 }
 
 fn test_validate() {

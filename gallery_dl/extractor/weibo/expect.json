@@ -1252,4 +1252,257 @@
  "root": "https://weibo.com",
  "status": 0,
  "subcategory": "feed"
+},
+{
+ "archive": "{status[id]}_{num}",
+ "basecategory": "",
+ "category": "weibo",
+ "class": "WeiboStatusExtractor",
+ "directory": ["{category}", "{user[screen_name]}"],
+ "filename": "{status[id]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 300, "idstr": "300", "like": null, "mid": "300", "ok": 1, "pic_ids": ["a", "b", "c", "d"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2F000yf.mov&Expires=1"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2Fnoext&Expires=1"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/play"}, "d": {"largest": {"height": 20, "url": "https://wx1.example.org/large/d.jpg", "width": 10}, "pic_id": "d", "type": "livephoto", "video": "https://video.example.org/play?label=x"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2F000yf.mov&Expires=1", {"extension": "mov", "filename": "000yf", "num": 1, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 300, "idstr": "300", "like": null, "mid": "300", "ok": 1, "pic_ids": ["a", "b", "c", "d"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2F000yf.mov&Expires=1"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2Fnoext&Expires=1"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/play"}, "d": {"largest": {"height": 20, "url": "https://wx1.example.org/large/d.jpg", "width": 10}, "pic_id": "d", "type": "livephoto", "video": "https://video.example.org/play?label=x"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "livephoto", "url": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2F000yf.mov&Expires=1"}],
+  ["url", "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2Fnoext&Expires=1", {"extension": "", "filename": "noext", "num": 2, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 300, "idstr": "300", "like": null, "mid": "300", "ok": 1, "pic_ids": ["a", "b", "c", "d"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2F000yf.mov&Expires=1"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2Fnoext&Expires=1"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/play"}, "d": {"largest": {"height": 20, "url": "https://wx1.example.org/large/d.jpg", "width": 10}, "pic_id": "d", "type": "livephoto", "video": "https://video.example.org/play?label=x"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "livephoto", "url": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2Fnoext&Expires=1"}],
+  ["url", "https://video.example.org/play", {"extension": "mp4", "filename": "play", "num": 3, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 300, "idstr": "300", "like": null, "mid": "300", "ok": 1, "pic_ids": ["a", "b", "c", "d"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2F000yf.mov&Expires=1"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2Fnoext&Expires=1"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/play"}, "d": {"largest": {"height": 20, "url": "https://wx1.example.org/large/d.jpg", "width": 10}, "pic_id": "d", "type": "livephoto", "video": "https://video.example.org/play?label=x"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "livephoto", "url": "https://video.example.org/play"}],
+  ["url", "https://video.example.org/play?label=x", {"extension": "mp4", "filename": "play", "num": 4, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 300, "idstr": "300", "like": null, "mid": "300", "ok": 1, "pic_ids": ["a", "b", "c", "d"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2F000yf.mov&Expires=1"}, "b": {"largest": {"height": 20, "url": "https://wx1.example.org/large/b.jpg", "width": 10}, "pic_id": "b", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2Fnoext&Expires=1"}, "c": {"largest": {"height": 20, "url": "https://wx1.example.org/large/c.jpg", "width": 10}, "pic_id": "c", "type": "livephoto", "video": "https://video.example.org/play"}, "d": {"largest": {"height": 20, "url": "https://wx1.example.org/large/d.jpg", "width": 10}, "pic_id": "d", "type": "livephoto", "video": "https://video.example.org/play?label=x"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "livephoto", "url": "https://video.example.org/play?label=x"}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=300&isGetLongText=true"}
+ ],
+ "root": "https://weibo.com",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{status[id]}_{num}",
+ "basecategory": "",
+ "category": "weibo",
+ "class": "WeiboStatusExtractor",
+ "directory": ["{category}", "{user[screen_name]}"],
+ "filename": "{status[id]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 301, "idstr": "301", "like": null, "mid": "301", "ok": 1, "pic_ids": ["a", "b"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2F000yf.mov&Expires=1"}, "b": {"largest": {"type": "other", "url": "https://wx1.example.org/large/b.jpg"}, "pic_id": "b"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 3, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 301, "idstr": "301", "like": null, "mid": "301", "ok": 1, "pic_ids": ["a", "b"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2F000yf.mov&Expires=1"}, "b": {"largest": {"type": "other", "url": "https://wx1.example.org/large/b.jpg"}, "pic_id": "b"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "livephoto", "url": "https://wx1.example.org/large/a.jpg", "width": 10}],
+  ["url", "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2F000yf.mov&Expires=1", {"extension": "mov", "filename": "000yf", "num": 2, "status": {"count": 3, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 301, "idstr": "301", "like": null, "mid": "301", "ok": 1, "pic_ids": ["a", "b"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2F000yf.mov&Expires=1"}, "b": {"largest": {"type": "other", "url": "https://wx1.example.org/large/b.jpg"}, "pic_id": "b"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "livephoto", "url": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2F000yf.mov&Expires=1"}],
+  ["url", "https://wx1.example.org/large/b.jpg", {"extension": "jpg", "filename": "b", "num": 3, "status": {"count": 3, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 301, "idstr": "301", "like": null, "mid": "301", "ok": 1, "pic_ids": ["a", "b"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "livephoto", "video": "https://video.example.org/media/play?livephoto=https%3A%2F%2Fus.example.org%2F000yf.mov&Expires=1"}, "b": {"largest": {"type": "other", "url": "https://wx1.example.org/large/b.jpg"}, "pic_id": "b"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": null, "url": "https://wx1.example.org/large/b.jpg"}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=301&isGetLongText=true"}
+ ],
+ "root": "https://weibo.com",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{status[id]}_{num}",
+ "basecategory": "",
+ "category": "weibo",
+ "class": "WeiboStatusExtractor",
+ "directory": ["{category}", "{user[screen_name]}"],
+ "filename": "{status[id]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=302&isGetLongText=true"}
+ ],
+ "root": "https://weibo.com",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{status[id]}_{num}",
+ "basecategory": "",
+ "category": "weibo",
+ "class": "WeiboStatusExtractor",
+ "directory": ["{category}", "{user[screen_name]}"],
+ "filename": "{status[id]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 303, "idstr": "303", "like": true, "mid": "303", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "title": {"text": "2025-1-2赞过"}, "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 303, "idstr": "303", "like": true, "mid": "303", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "title": {"text": "2025-1-2赞过"}, "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/a.jpg", "width": 10}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=303&isGetLongText=true"}
+ ],
+ "root": "https://weibo.com",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{status[id]}_{num}",
+ "basecategory": "",
+ "category": "weibo",
+ "class": "WeiboStatusExtractor",
+ "directory": ["{category}", "{user[screen_name]}"],
+ "filename": "{status[id]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 304, "idstr": "304", "like": false, "mid": "304", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "title": {"base_color": 1, "text": "赞过"}, "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/a.jpg", {"extension": "jpg", "filename": "a", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 304, "idstr": "304", "like": false, "mid": "304", "ok": 1, "pic_ids": ["a"], "pic_infos": {"a": {"largest": {"height": 20, "url": "https://wx1.example.org/large/a.jpg", "width": 10}, "pic_id": "a", "type": "pic"}}, "text": "t", "title": {"base_color": 1, "text": "赞过"}, "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/a.jpg", "width": 10}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=304&isGetLongText=true"}
+ ],
+ "root": "https://weibo.com",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{status[id]}_{num}",
+ "basecategory": "",
+ "category": "weibo",
+ "class": "WeiboStatusExtractor",
+ "directory": ["{category}", "{user[screen_name]}"],
+ "filename": "{status[id]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 305, "idstr": "305", "like": false, "mid": "305", "ok": 1, "text": "t", "title": {"text": null}, "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=305&isGetLongText=true"}
+ ],
+ "root": "https://weibo.com",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{status[id]}_{num}",
+ "basecategory": "",
+ "category": "weibo",
+ "class": "WeiboStatusExtractor",
+ "directory": ["{category}", "{user[screen_name]}"],
+ "filename": "{status[id]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 306, "idstr": "306", "like": null, "mid": "306", "ok": 1, "text": "t", "title": {}, "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=306&isGetLongText=true"}
+ ],
+ "root": "https://weibo.com",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{status[id]}_{num}",
+ "basecategory": "",
+ "category": "weibo",
+ "class": "WeiboStatusExtractor",
+ "directory": ["{category}", "{user[screen_name]}"],
+ "filename": "{status[id]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "like": null, "mid": "1", "ok": 1, "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/o.jpg", {"extension": "jpg", "filename": "o", "height": 20, "num": 1, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "like": null, "mid": "1", "ok": 1, "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/o.jpg", "width": 10}],
+  ["url", "https://wx1.example.org/large/l.jpg", {"extension": "jpg", "filename": "l", "num": 2, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "like": null, "mid": "1", "ok": 1, "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/l.jpg"}],
+  ["url", "https://wx1.example.org/large/m.jpg", {"extension": "jpg", "filename": "m", "num": 3, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "like": null, "mid": "1", "ok": 1, "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/m.jpg"}],
+  ["url", "https://wx1.example.org/large/r.jpg", {"extension": "jpg", "filename": "r", "height": 20, "num": 4, "status": {"count": 4, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 1, "idstr": "1", "like": null, "mid": "1", "ok": 1, "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/r.jpg", "width": 10}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=307&isGetLongText=true"}
+ ],
+ "root": "https://weibo.com",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{status[id]}_{num}",
+ "basecategory": "",
+ "category": "weibo",
+ "class": "WeiboStatusExtractor",
+ "directory": ["{category}", "{user[screen_name]}"],
+ "filename": "{status[id]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 308, "idstr": "308", "like": null, "mid": "308", "ok": 1, "retweeted_status": {"created_at": "Sat Dec 30 13:56:36 +0800 2023", "id": 1, "idstr": "1", "mid": "1", "ok": 1, "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "text": "t", "url_struct": [{"short_url": "x"}, {"pic_infos": {}}], "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://wx1.example.org/large/r.jpg", {"extension": "jpg", "filename": "r", "height": 20, "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 308, "idstr": "308", "like": null, "mid": "308", "ok": 1, "retweeted_status": {"created_at": "Sat Dec 30 13:56:36 +0800 2023", "id": 1, "idstr": "1", "mid": "1", "ok": 1, "pic_ids": ["r"], "pic_infos": {"r": {"largest": {"height": 20, "url": "https://wx1.example.org/large/r.jpg", "width": 10}, "pic_id": "r", "type": "pic"}}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "text": "t", "url_struct": [{"short_url": "x"}, {"pic_infos": {}}], "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "pic", "url": "https://wx1.example.org/large/r.jpg", "width": 10}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=308&isGetLongText=true"}
+ ],
+ "root": "https://weibo.com",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{status[id]}_{num}",
+ "basecategory": "",
+ "category": "weibo",
+ "class": "WeiboStatusExtractor",
+ "directory": ["{category}", "{user[screen_name]}"],
+ "error": ["KeyError", "'large'"],
+ "filename": "{status[id]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=309&isGetLongText=true"}
+ ],
+ "root": "https://weibo.com",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{status[id]}_{num}",
+ "basecategory": "",
+ "category": "weibo",
+ "class": "WeiboStatusExtractor",
+ "directory": ["{category}", "{user[screen_name]}"],
+ "filename": "{status[id]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 310, "idstr": "310", "like": null, "mid": "310", "ok": 1, "page_info": {"media_info": {"playback_list": [{"meta": {}, "play_info": {"url": "https://f.example.org/none.mp4"}}, {"meta": {"quality_index": 720}, "play_info": {"url": "https://f.example.org/720.mp4"}}, {"meta": {"label": "x"}, "play_info": {"url": "https://f.example.org/last.mp4"}}]}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://f.example.org/720.mp4", {"extension": "mp4", "filename": "720", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 310, "idstr": "310", "like": null, "mid": "310", "ok": 1, "page_info": {"media_info": {"playback_list": [{"meta": {}, "play_info": {"url": "https://f.example.org/none.mp4"}}, {"meta": {"quality_index": 720}, "play_info": {"url": "https://f.example.org/720.mp4"}}, {"meta": {"label": "x"}, "play_info": {"url": "https://f.example.org/last.mp4"}}]}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "video", "url": "https://f.example.org/720.mp4"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=310&isGetLongText=true"}
+ ],
+ "root": "https://weibo.com",
+ "status": 0,
+ "subcategory": "status"
+},
+{
+ "archive": "{status[id]}_{num}",
+ "basecategory": "",
+ "category": "weibo",
+ "class": "WeiboStatusExtractor",
+ "directory": ["{category}", "{user[screen_name]}"],
+ "filename": "{status[id]}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 311, "idstr": "311", "like": null, "mid": "311", "ok": 1, "page_info": {"media_info": {"playback_list": [{"meta": null}], "stream_url": "https://f.example.org/stream.mp4"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}],
+  ["url", "https://f.example.org/stream.mp4", {"extension": "mp4", "filename": "stream", "num": 1, "status": {"count": 1, "created_at": "Sat Dec 30 13:56:36 +0800 2023", "date": {"$date": "2023-12-30T05:56:36"}, "id": 311, "idstr": "311", "like": null, "mid": "311", "ok": 1, "page_info": {"media_info": {"playback_list": [{"meta": null}], "stream_url": "https://f.example.org/stream.mp4"}, "type": "11"}, "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, "type": "video", "url": "https://f.example.org/stream.mp4"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weibo.com", "referer": "https://weibo.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://weibo.com/ajax/statuses/show?id=311&isGetLongText=true"}
+ ],
+ "root": "https://weibo.com",
+ "status": 0,
+ "subcategory": "status"
 }]

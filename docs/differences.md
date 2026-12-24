@@ -79,6 +79,8 @@ All of these are about data that sites do not send, or options with a value of t
 - **flickr:** IDs in `flic.kr` links have to fit into 64 bits.
 - **gelbooru:** a single favorite in reversed order works; gallery-dl fails with an `AttributeError`.
 - **leakgallery:** an error of the job itself is not logged as one of the page.
+- **weibo:** the metadata of the pictures in the text of a retweet can be written as JSON; gallery-dl ends with a
+  `RecursionError`, because it contains itself.
 
 Where gallery-dl has a bug, the port has it too, with a comment in the code: `chapter-reverse` has no effect on
 `manganelo`, and so on.

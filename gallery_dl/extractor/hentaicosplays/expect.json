@@ -1,0 +1,84 @@
+[{
+ "archive": "{title}_{filename}",
+ "basecategory": "hentaicosplays",
+ "category": "hentaicosplay",
+ "class": "HentaicosplaysGalleryExtractor",
+ "directory": ["{site}", "{title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "site": "hentai-cosplay-xxx", "slug": "some-title--1", "title": "Some & title"}],
+  ["url", "https://static1.example.org/upload/20200101/1/2/1.jpg", {"count": 3, "extension": "jpg", "filename": "1", "num": 1, "site": "hentai-cosplay-xxx", "slug": "some-title--1", "title": "Some & title"}],
+  ["url", "https://static1.example.org/upload/20200101/1/2/2.jpg", {"count": 3, "extension": "jpg", "filename": "2", "num": 2, "site": "hentai-cosplay-xxx", "slug": "some-title--1", "title": "Some & title"}],
+  ["url", "https://static1.example.org/upload/20200101/1/2/3?http://x.jpg", {"count": 3, "extension": "", "filename": "3", "num": 3, "site": "hentai-cosplay-xxx", "slug": "some-title--1", "title": "Some & title"}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hentai-cosplay-xxx.com/story/some-title--1/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hentai-cosplay-xxx.com/story/some-title--1/"}
+ ],
+ "root": "https://hentai-cosplay-xxx.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{title}_{filename}",
+ "basecategory": "hentaicosplays",
+ "category": "pornimage",
+ "class": "HentaicosplaysGalleryExtractor",
+ "directory": ["{site}", "{title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "site": "porn-image", "slug": "other", "title": ""}],
+  ["url", "https://static1.example.org/upload/20200101/1/2/2.jpg", {"count": 2, "extension": "jpg", "filename": "2", "num": 2, "site": "porn-image", "slug": "other", "title": ""}],
+  ["url", "https://static1.example.org/upload/20200101/1/2/1.jpg", {"count": 2, "extension": "jpg", "filename": "1", "num": 1, "site": "porn-image", "slug": "other", "title": ""}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://porn-image.com/story/other/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://porn-image.com/story/other/"}
+ ],
+ "root": "https://porn-image.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{title}_{filename}",
+ "basecategory": "hentaicosplays",
+ "category": "hentaiimg",
+ "class": "HentaicosplaysGalleryExtractor",
+ "directory": ["{site}", "{title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "site": "hentai-img-xxx", "slug": "none", "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hentai-img-xxx.com/story/none/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hentai-img-xxx.com/story/none/"}
+ ],
+ "root": "https://hentai-img-xxx.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{title}_{filename}",
+ "basecategory": "hentaicosplays",
+ "category": "www.example.org",
+ "class": "HentaicosplaysGalleryExtractor",
+ "directory": ["{site}", "{title}"],
+ "error": ["NotFoundError", "Requested gallery could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.example.org/story/a-b/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.example.org/story/a-b/"}
+ ],
+ "root": "https://www.example.org",
+ "status": 4,
+ "subcategory": "gallery"
+}]

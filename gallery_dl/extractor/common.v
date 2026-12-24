@@ -18,6 +18,7 @@ import gallery_dl.value { DateTime, Value, new_dict, v }
 
 // Message is what an extractor sends to its job.
 pub enum Message {
+	noop      = -1 // nothing: that there are no other messages is what the extractor wants
 	directory = 2 // sets the target directory for all following files, with a dict of general metadata
 	url       = 3 // a file's URL and a dict of its metadata
 	queue     = 6 // a URL for another extractor, and a dict of metadata for it
@@ -43,9 +44,11 @@ pub mut:
 	session &http.Session   = unsafe { nil }
 	cookies &http.CookieJar = unsafe { nil }
 	// status has the exit codes of the errors.
-	status        int
-	cookies_file  string
-	cfgpath       []string
+	status       int
+	cookies_file string
+	cfgpath      []string
+	// cfgpaths are several paths instead of cfgpath, those of a child of other categories first.
+	cfgpaths      [][]string
 	parentdir     string
 	instance_info Value // of the instance of a family
 	// on_request replaces request(), and calls base_request().
@@ -54,6 +57,12 @@ pub mut:
 	handle_429 ?fn (mut response http.Response) !bool
 	// sink receives the messages.
 	sink Sink = no_sink
+	// options, which are also the defaults of the downloaders
+	retry_codes []int
+	retries     i64 // how often a request is tried again, max_i64 for no limit
+	timeout     Value
+	verify      Value
+	proxies     map[string]string
 	// interval_429 is how long to wait after a '429 Too Many Requests'.
 	interval_429 util.Backoff
 mut:
@@ -62,11 +71,6 @@ mut:
 	broken      bool
 
 	write_pages      Value
-	retry_codes      []int
-	retries          i64
-	timeout          Value
-	verify           Value
-	proxies          map[string]string
 	interval_request util.Selection
 	interval_retry   util.Backoff
 }
@@ -272,6 +276,11 @@ pub fn (mut x Extractor) yield_queue(url string, data Value) ! {
 	x.send(.queue, url, data)!
 }
 
+// yield_noop is `yield -1, "", None`.
+pub fn (mut x Extractor) yield_noop() ! {
+	x.send(.noop, '', value.none_)!
+}
+
 // --------------------------------------------------------------------
 // options
 
@@ -332,7 +341,8 @@ fn (mut x Extractor) init_options() {
 	}
 }
 
-fn proxies_of(m Value) map[string]string {
+// proxies_of makes the proxies of a request out of build_proxy_map().
+pub fn proxies_of(m Value) map[string]string {
 	mut res := map[string]string{}
 	for scheme, proxy in m.items() {
 		res[scheme] = proxy.str()
@@ -570,10 +580,16 @@ pub fn (mut x Extractor) sleep(seconds f64, reason string) {
 // --------------------------------------------------------------------
 // login
 
-// input asks the user for a line of text; none at the end of the input.
+// input asks the user for a line of text; '' at the end of the input.
 pub fn (mut x Extractor) input(prompt string) !string {
+	return x.input_value(prompt)!.s
+}
+
+// input_value is input() where it matters that upstream returns None at the end of the input.
+pub fn (mut x Extractor) input_value(prompt string) !Value {
 	x.check_input_allowed(prompt)!
-	return os.input_opt(prompt) or { '' }
+	line := os.input_opt(prompt) or { return value.none_ }
+	return v(line)
 }
 
 // input_password asks the user for a line without showing it.

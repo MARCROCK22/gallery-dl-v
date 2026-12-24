@@ -4,9 +4,11 @@
 // replay [SITE...]
 module main
 
+import net
 import os
 import encoding.base64
 import runtime
+import time
 import gallery_dl.cache
 import gallery_dl.config
 import gallery_dl.dt
@@ -14,6 +16,7 @@ import gallery_dl.exception
 import gallery_dl.extractor
 import gallery_dl.http
 import gallery_dl.logging
+import gallery_dl.output
 import gallery_dl.random
 import gallery_dl.re
 import gallery_dl.sites
@@ -25,8 +28,10 @@ const base = 'gallery_dl/extractor'
 
 fn main() {
 	mut args := os.args[1..].clone()
-	if args.len == 2 && args[0] == '--site' {
-		exit(if replay_site(args[1])! { 0 } else { 1 })
+	if args.len >= 2 && args[0] == '--site' {
+		// with the number of a case: only that one
+		only := if args.len > 2 { args[2].int() } else { -1 }
+		exit(if replay_site(args[1], only)! { 0 } else { 1 })
 	}
 	if args.len == 0 {
 		args = os.ls(base)!.filter(os.exists('${base}/${it}/replay.json'))
@@ -176,7 +181,7 @@ fn is_text(s string) bool {
 // --------------------------------------------------------------------
 // a case
 
-fn replay_site(site string) !bool {
+fn replay_site(site string, only int) !bool {
 	sites.load()
 	dt.freeze(now)
 	random.freeze(true)
@@ -189,6 +194,17 @@ fn replay_site(site string) !bool {
 		return false
 	}
 	for i, case in cases.arr() {
+		if only >= 0 && i != only {
+			continue
+		}
+		if only < 0 && case.get('fresh').truthy() {
+			res := os.exec([os.executable(), '--site', site, i.str()])
+			if res.exit_code != 0 {
+				ok = false
+				println(res.output)
+			}
+			continue
+		}
 		expect := expects.idx(i)!
 		mut differences := []string{}
 		got, missing := run_case(case, replay.get('responses'))
@@ -220,7 +236,8 @@ fn run_case(case Value, shared Value) (Value, string) {
 	cache.clear_memory()
 	cache.clear('ALL')
 	for key, val in case.get('cache').items() {
-		cache.update('gallery_dl.extractor.' + key, val)
+		// an extractor.cookie_jar() is the text of a cookies.txt file
+		cache.update('gallery_dl.extractor.' + key, val.get('\$cookies').or_none(val))
 	}
 
 	mut server := &Server{
@@ -229,6 +246,20 @@ fn run_case(case Value, shared Value) (Value, string) {
 	server.responses << shared.arr()
 	server.used = []bool{len: server.responses.len}
 	extractor.set_transport(server)
+
+	stdout := new_list()
+	mut streams := output.streams()
+	streams.stdout = fn [stdout] (s string) ! {
+		stdout.push(s)
+	}
+	if case.has('input') {
+		set_input(case.get('input').str())
+	}
+	received := chan string{cap: 1}
+	if case.has('callback') {
+		port := int(case.get('options').get('oauth').get_or('port', 6414).int())
+		spawn browse(port, case.get('callback').str(), received)
+	}
 
 	log := new_list()
 	mut root := logging.root()
@@ -256,7 +287,55 @@ fn run_case(case Value, shared Value) (Value, string) {
 	} else {
 		got.delete('log')
 	}
+	if stdout.len() > 0 {
+		got.set('stdout', stdout.join(''))
+	}
+	if case.has('callback') {
+		got.set('callback', <-received)
+	}
+	if case.get('show_cache').truthy() {
+		rows := new_list()
+		for entry in (cache.get('ALL') or { [] }).sorted(a.key < b.key) {
+			rows.push([v(entry.key), value.json_loads(entry.value) or { value.none_ }])
+		}
+		got.set('cache', rows)
+	}
 	return got, server.missing
+}
+
+// browse sends the 'callback' of a case to the server that the extractor opens.
+fn browse(port int, data string, received chan string) {
+	mut conn := &net.TcpConn(unsafe { nil })
+	for {
+		conn = net.dial_tcp('127.0.0.1:${port}') or {
+			time.sleep(10 * time.millisecond)
+			continue
+		}
+		break
+	}
+	conn.set_read_timeout(1 * time.second)
+	if data != '' {
+		conn.write(data.runes().map(u8(it))) or {}
+	} else {
+		C.shutdown(conn.handle, C.SHUT_WR)
+	}
+	mut out := []u8{}
+	mut buf := []u8{len: 4096}
+	for {
+		n := conn.read(mut buf) or { break }
+		out << buf[..n]
+	}
+	conn.close() or {}
+	received <- out.bytestr()
+}
+
+// set_input makes a text the standard input.
+fn set_input(s string) {
+	path := os.join_path(os.vtmp_dir(), 'replay_${os.getpid()}')
+	os.write_file(path, s + '\n') or { panic(err) }
+	file := os.open(path) or { panic(err) }
+	C.dup2(file.fd, 0)
+	os.rm(path) or {}
 }
 
 fn set_error(got Value, err IError) {
@@ -316,6 +395,7 @@ fn extract(case Value, got Value, messages Value, order Value, server &Server, l
 			.directory { v([v('directory'), plain(data, false)]) }
 			.url { v([v('url'), v(url), plain(data, false)]) }
 			.queue { v([v('queue'), v(url), plain(data, false)]) }
+			.noop { v([v('noop'), v(url), plain(data, false)]) }
 		})
 		if messages.len() >= limit {
 			return value.stop_iteration()
@@ -360,6 +440,11 @@ fn plain(x Value, lazy bool) Value {
 				res.push(plain(val, false))
 			}
 			return res
+		}
+		.iterator {
+			// a generator, which record.py's plain() reads to its end
+			vals := x.iter() or { [v('error: ${err.msg()}')] }
+			return plain(v(vals), false)
 		}
 		.custom_none {
 			// record.py's plain() finds an iterator without anything in it

@@ -1,0 +1,207 @@
+[{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "vichan",
+ "category": "8kun",
+ "class": "VichanThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{time}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "test", "num": 0, "thread": "65248", "title": "Tom & Jerry"}],
+  ["url", "https://media.128ducks.com/file_store/abababababababababababababababababababababababababababababababab.png", {"board": "test", "com": "x", "ext": ".png", "extension": "png", "filename": "file65248", "no": 65248, "num": 0, "sub": "Tom &amp; Jerry", "thread": "65248", "tim": "abababababababababababababababababababababababababababababababab", "title": "Tom & Jerry", "url": "https://media.128ducks.com/file_store/abababababababababababababababababababababababababababababababab.png"}],
+  ["url", "https://media.128ducks.com/test/src/1706000000123.jpg", {"board": "test", "ext": ".jpg", "extension": "jpg", "extra_files": [{"ext": ".gif", "filename": "e1", "tim": "1706000000124"}, {"ext": ".webm", "filename": "e2", "tim": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"}], "filename": "file65250", "no": 65250, "num": 0, "thread": "65248", "tim": "1706000000123", "title": "Tom & Jerry", "url": "https://media.128ducks.com/test/src/1706000000123.jpg"}],
+  ["url", "https://media.128ducks.com/test/src/1706000000124.gif", {"board": "test", "ext": ".gif", "extension": "gif", "extra_files": [{"ext": ".gif", "filename": "e1", "tim": "1706000000124"}, {"ext": ".webm", "filename": "e2", "tim": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"}], "filename": "e1", "no": 65250, "num": 1, "thread": "65248", "tim": "1706000000124", "title": "Tom & Jerry", "url": "https://media.128ducks.com/test/src/1706000000124.gif"}],
+  ["url", "https://media.128ducks.com/file_store/cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd.webm", {"board": "test", "ext": ".webm", "extension": "webm", "extra_files": [{"ext": ".gif", "filename": "e1", "tim": "1706000000124"}, {"ext": ".webm", "filename": "e2", "tim": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"}], "filename": "e2", "no": 65250, "num": 2, "thread": "65248", "tim": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd", "title": "Tom & Jerry", "url": "https://media.128ducks.com/file_store/cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd.webm"}],
+  ["url", "https://media.128ducks.com/test/src/0123456789abcdef.png", {"board": "test", "ext": ".png", "extension": "png", "filename": "file65251", "no": 65251, "num": 0, "thread": "65248", "tim": "0123456789abcdef", "title": "Tom & Jerry", "url": "https://media.128ducks.com/test/src/0123456789abcdef.png"}],
+  ["url", "https://media.128ducks.com/file_store/0123456789abcdef0.png", {"board": "test", "ext": ".png", "extension": "png", "extra_files": [], "filename": "file65252", "no": 65252, "num": 0, "thread": "65248", "tim": "0123456789abcdef0", "title": "Tom & Jerry", "url": "https://media.128ducks.com/file_store/0123456789abcdef0.png"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://8kun.top/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8kun.top/test/res/65248.json"}
+ ],
+ "root": "https://8kun.top",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "vichan",
+ "category": "smugloli",
+ "class": "VichanThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{time}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a", "num": 0, "thread": "1143245", "title": "A bold title & more words 'until' the 50th charact"}],
+  ["url", "https://smuglo.li/a/src/1706000000123-0.png", {"board": "a", "com": "A <b>bold</b> title &amp; <br>more words &#39;until&#39; the 50th character — ends it", "ext": ".png", "extension": "png", "extra_files": [{"ext": ".jpg", "filename": "e1", "num": 7, "tim": "1706000000123-1"}], "filename": "file1143245", "no": 1143245, "num": 0, "thread": "1143245", "tim": "1706000000123-0", "title": "A bold title & more words 'until' the 50th charact", "url": "https://smuglo.li/a/src/1706000000123-0.png"}],
+  ["url", "https://smuglo.li/a/src/1706000000123-1.jpg", {"board": "a", "com": "A <b>bold</b> title &amp; <br>more words &#39;until&#39; the 50th character — ends it", "ext": ".jpg", "extension": "jpg", "extra_files": [{"ext": ".jpg", "filename": "e1", "num": 7, "tim": "1706000000123-1"}], "filename": "e1", "no": 1143245, "num": 7, "thread": "1143245", "tim": "1706000000123-1", "title": "A bold title & more words 'until' the 50th charact", "url": "https://smuglo.li/a/src/1706000000123-1.jpg"}],
+  ["url", "https://smuglo.li/a/src/1706", {"board": "a", "ext": "", "extension": "", "filename": "file1143246", "no": 1143246, "num": 0, "thread": "1143245", "tim": 1706, "title": "A bold title & more words 'until' the 50th charact", "url": "https://smuglo.li/a/src/1706"}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://smuglo.li/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://smuglo.li/a/res/1143245.json"}
+ ],
+ "root": "https://smuglo.li",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "vichan",
+ "category": "smugloli",
+ "class": "VichanThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["KeyError", "'com'"],
+ "filename": "{time}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://smugloli.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://smugloli.net/a/res/12.json"}
+ ],
+ "root": "https://smugloli.net",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "vichan",
+ "category": "gurochan",
+ "class": "VichanThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["KeyError", "'ext'"],
+ "filename": "{time}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "art", "num": 0, "thread": "13", "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://boards.guro.cx/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.cx/art/res/13.json"}
+ ],
+ "root": "https://boards.guro.cx",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "vichan",
+ "category": "8kun",
+ "class": "VichanThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["TypeError", "object of type 'int' has no len()"],
+ "filename": "{time}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a", "num": 0, "thread": "14", "title": "number"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://8kun.top/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8kun.top/a/res/14.json"}
+ ],
+ "root": "https://8kun.top",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "vichan",
+ "category": "8kun",
+ "class": "VichanThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{time}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://8kun.top/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8kun.top/a/res/15.json"}
+ ],
+ "root": "https://8kun.top",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "vichan",
+ "category": "chan.example.org",
+ "class": "VichanThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://chan.example.org/a/res/404.json'"],
+ "filename": "{time}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://chan.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://chan.example.org/a/res/404.json"}
+ ],
+ "root": "https://chan.example.org",
+ "status": 4,
+ "subcategory": "thread"
+},
+{
+ "archive": "",
+ "basecategory": "vichan",
+ "category": "8kun",
+ "class": "VichanBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://8kun.top/v/res/1.html", {"_extractor": "VichanThreadExtractor", "last_modified": 5, "no": 1, "page": 0}],
+  ["queue", "https://8kun.top/v/res/2.html", {"_extractor": "VichanThreadExtractor", "no": 2, "page": 0}],
+  ["queue", "https://8kun.top/v/res/3.html", {"_extractor": "VichanThreadExtractor", "no": 3, "page": 1}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://8kun.top/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://8kun.top/v/threads.json"}
+ ],
+ "root": "https://8kun.top",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "vichan",
+ "category": "smugloli",
+ "class": "VichanBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://smugloli.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://smugloli.net/cute/threads.json"}
+ ],
+ "root": "https://smugloli.net",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "vichan",
+ "category": "gurochan",
+ "class": "VichanBoardExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'page'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://boards.guro.cx/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.cx/art/threads.json"}
+ ],
+ "root": "https://boards.guro.cx",
+ "status": 0,
+ "subcategory": "board"
+}]

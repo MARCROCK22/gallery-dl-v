@@ -1,0 +1,106 @@
+{
+ "responses": [
+  {"url": "https://itaku.ee/api/galleries/images/1/", "json": {"id": 1, "title": "Title 1", "owner_username": "user", "date_added": "2022-05-05T19:21:17.674148Z", "image": "https://itaku.ee/api/media/gallery_imgs/img_1.png", "video": null, "tags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "categorized_tags": {"General": [{"name": "one"}], "CHARACTER": [{"name": "two"}], "Empty": []}, "sections": [{"title": "Miku", "group": {"title": "Fanart"}}, {"title": "Single", "group": null}]}},
+  {"url": "https://itaku.ee/api/galleries/images/2/", "json": {"id": 2, "title": "Title 2", "owner_username": "user", "date_added": "2022-05-05T19:21:17.674148Z", "image": "https://itaku.ee/api/media/gallery_imgs/img_2.png", "video": {"video": "https://itaku.ee/api/media/gallery_vids/vid.mp4"}, "tags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "categorized_tags": {"General": [{"name": "one"}], "CHARACTER": [{"name": "two"}], "Empty": []}, "sections": [{"title": "Miku", "group": {"title": "Fanart"}}, {"title": "Single", "group": null}]}},
+  {"url": "https://itaku.ee/api/galleries/images/3/", "json": {"id": 3, "title": "Title 3", "owner_username": "user", "date_added": "2022-05-05T19:21:17.674148Z", "image": "https://itaku.ee/api/media/gallery_imgs/img_3.png", "video": null, "tags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "categorized_tags": {"General": [{"name": "one"}], "CHARACTER": [{"name": "two"}], "Empty": []}, "sections": [{"title": "Miku", "group": {"title": "Fanart"}}, {"title": "Single", "group": null}]}},
+  {"url": "https://itaku.ee/api/user_profiles/user/", "json": {"owner": 16775, "owner_username": "user"}}
+ ],
+ "cases": [
+  {"url": "https://itaku.ee/profile/user"},
+  {"url": "https://itaku.ee/profile/user/", "options": {"include": "all"}},
+  {"url": "https://itaku.ee/profile/user/gallery",
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-date_added&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&owner=16775", "json": {"results": [{"id": 1}, {"id": 2}], "links": {"next": "https://itaku.ee/api/galleries/images/?cursor=abc&page_size=30"}}},
+    {"url": "https://itaku.ee/api/galleries/images/?cursor=abc&page_size=30", "json": {"results": [{"id": 3}], "links": {"next": null}}}
+   ]},
+  {"url": "https://itaku.ee/profile/id:123/gallery/7391", "options": {"order": "reverse", "videos": false},
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=date_added&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&owner=123&sections=7391", "json": {"results": [{"id": 2}], "links": {"next": null}}}
+   ]},
+  {"url": "https://itaku.ee/profile/id:abc/gallery"},
+  {"url": "https://itaku.ee/profile/user/gallery", "options": {"order": "desc"},
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-date_added&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&owner=16775", "json": {"results": [], "links": {"next": null}}}
+   ]},
+  {"url": "https://itaku.ee/profile/user/posts", "options": {"order": "-num_likes"},
+   "responses": [
+    {"url": "https://itaku.ee/api/posts/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-num_likes&page=1&page_size=30&owner=16775", "json": {"results": [{"id": 1, "title": "Post 1", "owner_username": "user", "date_added": "2022-04-26T16:06:30.352389Z", "tags": [{"name": "t"}], "gallery_images": [{"id": 1, "title": "File 1", "date_added": "2022-04-26T16:06:28.272442Z", "image": "https://itaku.ee/api/media/gallery_imgs/file_1.jpg"}, {"id": 2, "title": "File 2", "date_added": "2022-04-26T16:06:28.272442Z", "image": "https://itaku.ee/api/media/gallery_imgs/file_2.jpg"}]}, {"id": 2, "title": "Post 2", "owner_username": "user", "date_added": "2022-04-26T16:06:30.352389Z", "tags": [{"name": "t"}], "gallery_images": null}], "links": {"next": "https://itaku.ee/api/posts/?cursor=x"}}},
+    {"url": "https://itaku.ee/api/posts/?cursor=x", "json": {"results": [{"id": 3, "title": "Post 3", "owner_username": "user", "date_added": "2022-04-26T16:06:30.352389Z", "tags": [{"name": "t"}], "gallery_images": [{"id": 3, "title": "File 3", "date_added": "2022-04-26T16:06:28.272442Z", "image": "https://itaku.ee/api/media/gallery_imgs/file_3.jpg"}]}], "links": {"next": null}}}
+   ]},
+  {"url": "https://itaku.ee/profile/user/posts/2008",
+   "responses": [
+    {"url": "https://itaku.ee/api/posts/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-date_added&page=1&page_size=30&owner=16775&folders=2008", "json": {"results": [], "links": null}}
+   ]},
+  {"url": "https://itaku.ee/profile/user/stars", "options": {"order": "a"},
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/user_starred_imgs/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-like_date&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&stars_of=16775", "json": {"results": [{"id": 1}], "links": {"next": null}}}
+   ]},
+  {"url": "https://itaku.ee/profile/user/stars/12",
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/user_starred_imgs/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-like_date&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&stars_of=16775&sections=12", "json": {"results": [], "links": {"next": null}}}
+   ]},
+  {"url": "https://itaku.ee/profile/user/following",
+   "responses": [
+    {"url": "https://itaku.ee/api/user_profiles/?ordering=-date_added&page=1&page_size=50&sfw_only=false&followed_by=16775", "json": {"results": [{"owner_username": "a", "displayname": "A"}, {"owner_username": "b", "displayname": "B"}], "links": {"next": "https://itaku.ee/api/user_profiles/?cursor=x"}}},
+    {"url": "https://itaku.ee/api/user_profiles/?cursor=x", "json": {"results": [{"owner_username": "c", "displayname": "C"}], "links": {"next": null}}}
+   ]},
+  {"url": "https://itaku.ee/profile/user/followers",
+   "responses": [
+    {"url": "https://itaku.ee/api/user_profiles/?ordering=-date_added&page=1&page_size=50&sfw_only=false&followers_of=16775", "json": {"results": [{"owner_username": "a", "displayname": "A"}, {"owner_username": null}], "links": {"next": null}}}
+   ]},
+  {"url": "https://itaku.ee/profile/user/bookmarks/image/13712",
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-date_added&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&bookmark_folder=13712", "json": {"results": [{"id": 1}, {"id": 2}], "links": {"next": null}}}
+   ]},
+  {"url": "https://itaku.ee/profile/user/bookmarks/user/11069",
+   "responses": [
+    {"url": "https://itaku.ee/api/user_profiles/?ordering=-date_added&page=1&page_size=50&sfw_only=false&bookmark_folder=11069", "json": {"results": [{"owner_username": "a", "displayname": "A"}], "links": {"next": null}}}
+   ]},
+  {"url": "https://itaku.ee/images/1"},
+  {"url": "https://itaku.ee/images/2"},
+  {"url": "https://itaku.ee/images/7",
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/7/", "json": {"id": 7, "title": "Title 7", "owner_username": "user", "date_added": "2022-05-05T19:21:17.674148Z", "image": "https://itaku.ee/api/media/gallery_imgs/img_7.png", "video": null, "tags": [], "categorized_tags": {}, "sections": []}}
+   ]},
+  {"url": "https://itaku.ee/images/7",
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/7/", "json": {"id": 7, "title": "Title 7", "owner_username": "user", "date_added": "2022-05-05T19:21:17.674148Z", "image": "https://itaku.ee/api/media/gallery_imgs/img_7.png", "video": null, "tags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "sections": [{"title": "Miku", "group": {"title": "Fanart"}}, {"title": "Single", "group": null}]}}
+   ]},
+  {"url": "https://itaku.ee/images/7",
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/7/", "json": {"id": 7, "title": "Title 7", "owner_username": "user", "date_added": "2022-05-05T19:21:17.674148Z", "image": "https://itaku.ee/api/media/gallery_imgs/img_7.png", "tags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "categorized_tags": {"General": [{"name": "one"}], "CHARACTER": [{"name": "two"}], "Empty": []}, "sections": [{"title": "Miku", "group": {"title": "Fanart"}}, {"title": "Single", "group": null}]}}
+   ]},
+  {"url": "https://itaku.ee/images/7", "options": {"videos": false},
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/7/", "json": {"id": 7, "title": "Title 7", "owner_username": "user", "date_added": "2022-05-05T19:21:17.674148Z", "image": "https://itaku.ee/api/media/gallery_imgs/img_7.png", "tags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "categorized_tags": {"General": [{"name": "one"}], "CHARACTER": [{"name": "two"}], "Empty": []}, "sections": [{"title": "Miku", "group": {"title": "Fanart"}}, {"title": "Single", "group": null}]}}
+   ]},
+  {"url": "https://itaku.ee/images/7",
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/7/", "json": {"id": 7, "title": "Title 7", "owner_username": "user", "date_added": "2022-05-05T19:21:17.674148Z", "image": "https://itaku.ee/api/media/gallery_imgs/img_7.png", "video": null, "tags": [{"id": 1, "name": "one"}, {"id": 2, "name": "two"}], "categorized_tags": null, "sections": [{"title": "Miku", "group": {"title": "Fanart"}}, {"title": "Single", "group": null}]}}
+   ]},
+  {"url": "https://itaku.ee/images/7",
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/7/", "json": {"id": 7, "title": "Title 7", "owner_username": "user", "date_added": "2022-05-05T19:21:17.674148Z", "image": "https://itaku.ee/api/media/gallery_imgs/img_7.png", "video": null, "tags": null, "categorized_tags": {"General": [{"name": "one"}], "CHARACTER": [{"name": "two"}], "Empty": []}, "sections": [{"title": "Miku", "group": {"title": "Fanart"}}, {"title": "Single", "group": null}]}}
+   ]},
+  {"url": "https://itaku.ee/posts/5",
+   "responses": [
+    {"url": "https://itaku.ee/api/posts/5/", "json": {"id": 5, "title": "Post 5", "owner_username": "user", "date_added": "2022-04-26T16:06:30.352389Z", "tags": [{"name": "t"}], "gallery_images": [{"id": 1, "title": "File 1", "date_added": "2022-04-26T16:06:28.272442Z", "image": "https://itaku.ee/api/media/gallery_imgs/file_1.jpg"}, {"id": 2, "title": "File 2", "date_added": "2022-04-26T16:06:28.272442Z", "image": "https://itaku.ee/api/media/gallery_imgs/file_2.jpg"}]}}
+   ]},
+  {"url": "https://itaku.ee/posts/5",
+   "responses": [
+    {"url": "https://itaku.ee/api/posts/5/", "json": {"id": 5}}
+   ]},
+  {"url": "https://itaku.ee/posts/5",
+   "responses": [
+    {"url": "https://itaku.ee/api/posts/5/", "status": 404, "reason": "Not Found", "json": {}}
+   ]},
+  {"url": "https://itaku.ee/home/images?tags=cute&tags=-bad&tags=~maybe%20so&tags=&maturity_rating=SFW&ordering=-date_added&text=hello",
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-date_added&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&required_tags=cute&negative_tags=bad&optional_tags=maybe+so", "json": {"results": [{"id": 1}], "links": {"next": null}}}
+   ]},
+  {"url": "https://itaku.ee/home/images/?text=x",
+   "responses": [
+    {"url": "https://itaku.ee/api/galleries/images/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-date_added&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY", "json": {"results": [{"id": 1}], "links": {"next": null}}}
+   ]}
+ ]
+}

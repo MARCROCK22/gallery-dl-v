@@ -1,0 +1,50 @@
+{
+ "cases": [
+  {"url": "https://2ch.hk/a/res/123.html",
+   "responses": [
+    {"url": "https://2ch.org/a/res/123.json", "json": {"threads": [{"posts": [{"num": 123, "name": "Anon", "subject": "Tom &amp; Jerry", "comment": "first", "timestamp": 1706000000, "op": 0, "files": [{"name": "17060000001.png", "fullname": "a.b.png", "path": "/a/src/123/17060000001.png", "md5": "00000000000000000000000000000001", "size": 10, "type": 1}, {"name": "17060000002.webm", "fullname": "clip", "path": "/a/src/123/17060000002.webm", "md5": "00000000000000000000000000000002", "size": 20, "type": 1}]}, {"num": 124, "name": "Anon", "subject": "", "comment": "no files", "timestamp": 1706000001, "files": null}, {"num": 125, "name": "", "subject": "", "comment": "x", "timestamp": "bad", "files": [{"name": "noext", "fullname": ".hidden", "path": "/a/src/123/noext", "md5": "00000000000000000000000000000003", "size": 30, "type": 1, "num": 9}]}, {"num": 126, "comment": "neither"}]}]}}
+   ]},
+  {"url": "https://2ch.su/a/res/123.html",
+   "responses": [
+    {"url": "https://2ch.su/a/res/123.json", "json": {"threads": [{"posts": [{"num": 123, "name": "Anon", "comment": "A <b>bold</b> title &amp; <br>more words &#39;until&#39; the 50th character — ends it", "timestamp": 1706000000, "files": []}]}]}}
+   ]},
+  {"url": "2ch.life/a/res/123",
+   "responses": [
+    {"url": "https://2ch.life/a/res/123.json", "json": {"threads": [{"posts": [{"num": 123, "name": "Anon", "subject": null, "comment": null, "timestamp": 1706000000}]}]}}
+   ]},
+  {"url": "https://2ch.org/a/res/123.html",
+   "responses": [
+    {"url": "https://2ch.org/a/res/123.json", "json": {"threads": [{"posts": [{"num": 123}]}]}}
+   ]},
+  {"url": "https://2ch.org/a/res/124.html",
+   "responses": [
+    {"url": "https://2ch.org/a/res/124.json", "json": {"threads": []}}
+   ]},
+  {"url": "https://2ch.org/a/res/125.html",
+   "responses": [
+    {"url": "https://2ch.org/a/res/125.json", "json": {"threads": [{"posts": [{"subject": "no name", "timestamp": 1, "files": [{"name": "1.png", "fullname": "1.png", "path": "/a/src/123/1.png", "md5": "00000000000000000000000000000001", "size": 10, "type": 1}]}]}]}}
+   ]},
+  {"url": "https://2ch.org/a/res/126.html",
+   "responses": [
+    {"url": "https://2ch.org/a/res/126.json", "json": {"threads": [{"posts": [{"subject": "no full name", "name": "n", "timestamp": 1, "files": [{"name": "1.png", "fullname": null, "path": "/1"}]}]}]}}
+   ]},
+  {"url": "https://2ch.org/a/res/404.html",
+   "responses": [
+    {"url": "https://2ch.org/a/res/404.json", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://2ch.hk/a/",
+   "responses": [
+    {"url": "https://2ch.org/a/index.json", "json": {"pages": [0, 1, 2], "board": {"id": "a"}, "threads": [{"thread_num": 11}, {"thread_num": 12}]}},
+    {"url": "https://2ch.org/a/1.json", "json": {"pages": [0, 1, 2], "threads": [{"thread_num": 13}]}},
+    {"url": "https://2ch.org/a/2.json", "json": {"pages": [0, 1, 2], "threads": []}}
+   ]},
+  {"url": "https://2ch.life/b",
+   "responses": [
+    {"url": "https://2ch.life/b/index.json", "json": {"pages": [0], "threads": [{"thread_num": "14"}]}}
+   ]},
+  {"url": "https://2ch.org/c",
+   "responses": [
+    {"url": "https://2ch.org/c/index.json", "json": {"threads": [{"thread_num": 15}]}}
+   ]}
+ ]
+}

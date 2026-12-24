@@ -1,0 +1,96 @@
+{
+ "cases": [
+  {"url": "smugmug:album:abc",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/album/abc?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Album", "Album": {"Name": "alb", "AlbumKey": "abc", "Uris": {"User": "/api/v2/user/nick", "Node": "z"}}}, "Code": 200, "Message": "m", "Expansions": {"/api/v2/user/nick": {"Locator": "User", "User": {"Name": "N", "NickName": "nick", "Uris": {"x": "y"}}}}}},
+    {"url": "https://api.smugmug.com/api/v2/album/abc!images?_expand=ImageSizeDetails&start=1&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "AlbumImage", "AlbumImage": [{"ImageKey": "one", "UploadKey": "9", "FileName": "one.jpg", "IsVideo": false, "Title": "", "Url": "https://photos.example.org/th.jpg", "Uris": {"ImageSizeDetails": "/api/v2/image/one!sizedetails", "Other": "/o"}}, {"ImageKey": "two", "UploadKey": "9", "FileName": "two.jpg", "IsVideo": true, "Title": "", "Url": "https://photos.example.org/th.jpg", "Uris": {"ImageSizeDetails": "/api/v2/image/two!sizedetails", "Other": "/o"}}], "Pages": {"NextPage": "x"}}, "Code": 200, "Message": "m", "Expansions": {"/api/v2/image/one!sizedetails": {"Uri": "x", "Locator": "ImageSizeDetails", "ImageSizeDetails": {"Uri": "x", "UsableSizes": [], "ImageSizeTiny": {"Url": "https://photos.example.org/tiny/file.jpg", "Width": 100, "Height": 50}, "ImageSizeOriginal": {"Url": "https://photos.example.org/orig/file.jpg", "Width": 4000, "Height": 2000, "MD5": "abc", "Size": 5, "Watermarked": false}}}, "/api/v2/image/two!sizedetails": {"Uri": "x", "Locator": "ImageSizeDetails", "ImageSizeDetails": {"Uri": "x", "UsableSizes": [], "ImageSizeLarge": {"Url": "https://photos.example.org/large/file.jpg", "Width": 800, "Height": 400}, "VideoSize1280": {"Url": "https://photos.example.org/1280/file.mp4", "Width": 1280, "Height": 640, "Bitrate": 5, "Duration": 6}, "VideoSize1920": {"Url": "https://photos.example.org/1920/file.mp4", "Width": 1920, "Height": 960, "Bitrate": 7, "Duration": 6}, "VideoSize1921": {"Url": "https://photos.example.org/same/file.mp4", "Width": 1920, "Height": 960}}}}}},
+    {"url": "https://api.smugmug.com/api/v2/album/abc!images?_expand=ImageSizeDetails&start=101&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "AlbumImage", "AlbumImage": {"ImageKey": "three", "UploadKey": "9", "FileName": "three.jpg", "IsVideo": false, "Title": "", "Url": "https://photos.example.org/th.jpg", "Uris": {"ImageSizeDetails": "/api/v2/image/three!sizedetails", "Other": "/o"}}, "Pages": {}}, "Code": 200, "Message": "m", "Expansions": {"/api/v2/image/three!sizedetails": {"Uri": "x", "Locator": "ImageSizeDetails", "ImageSizeDetails": {"Uri": "x", "UsableSizes": [], "ImageSizeTiny": {"Url": "https://photos.example.org/tiny/file.jpg", "Width": 100, "Height": 50}, "ImageSizeLarge": {"Url": "https://photos.example.org/large/file.jpg", "Width": 800, "Height": 400}, "ImageSizeSmall": {"Url": "https://photos.example.org/small/file.jpg", "Width": 400, "Height": 200}}}}}}
+   ]},
+  {"url": "smugmug:album:nouser",
+   "options": {"videos": false, "api-key": "custom"},
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/album/nouser?_expand=User&APIKey=custom&_verbosity=1", "json": {"Response": {"Locator": "Album", "Album": {"Name": "alb", "AlbumKey": "nouser", "Uris": {"Node": "z"}}}, "Code": 200, "Message": "m", "Expansions": {}}},
+    {"url": "https://api.smugmug.com/api/v2/album/nouser!images?_expand=ImageSizeDetails&start=1&count=100&APIKey=custom&_verbosity=1", "json": {"Response": {"Locator": "AlbumImage", "AlbumImage": [{"ImageKey": "two", "UploadKey": "9", "FileName": "two.jpg", "IsVideo": true, "Title": "", "Url": "https://photos.example.org/th.jpg", "Uris": {"ImageSizeDetails": "/api/v2/image/two!sizedetails", "Other": "/o"}}], "Pages": {}}, "Code": 200, "Message": "m", "Expansions": {"/api/v2/image/two!sizedetails": {"Uri": "x", "Locator": "ImageSizeDetails", "ImageSizeDetails": {"Uri": "x", "UsableSizes": [], "ImageSizeLarge": {"Url": "https://photos.example.org/large/file.jpg", "Width": 800, "Height": 400}, "VideoSize1280": {"Url": "https://photos.example.org/1280/file.mp4", "Width": 1280, "Height": 640, "Bitrate": 5, "Duration": 6}, "VideoSize1920": {"Url": "https://photos.example.org/1920/file.mp4", "Width": 1920, "Height": 960, "Bitrate": 7, "Duration": 6}, "VideoSize1921": {"Url": "https://photos.example.org/same/file.mp4", "Width": 1920, "Height": 960}}}}}}
+   ]},
+  {"url": "smugmug:album:empty",
+   "options": {"access-token": "at", "access-token-secret": "ats"},
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/album/empty?_expand=User&_verbosity=1", "json": {"Code": 200, "Response": {"Locator": "Album", "Album": {"AlbumKey": "empty", "Uris": {"User": "/u"}}}, "Expansions": {"/u": {"Locator": "User", "User": {"Name": "N", "NickName": "nick", "Uris": {"x": "y"}}}}}},
+    {"url": "https://api.smugmug.com/api/v2/album/empty!images?_expand=ImageSizeDetails&start=1&count=100&_verbosity=1", "json": {"Code": 200, "Response": {"Locator": "AlbumImage", "Pages": {}}}}
+   ]},
+  {"url": "smugmug:album:str",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/album/str?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Album", "Album": {"Uris": {"User": "/u"}}}, "Code": 200, "Message": "m"}}
+   ]},
+  {"url": "smugmug:album:none",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/album/none?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Album"}, "Code": 200, "Message": "m"}}
+   ]},
+  {"url": "smugmug:album:e404",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/album/e404?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": null, "Code": 404, "Message": "m"}}
+   ]},
+  {"url": "smugmug:album:e429",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/album/e429?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": null, "Code": 429, "Message": "m"}, "status": 429, "reason": "Too Many Requests"}
+   ]},
+  {"url": "smugmug:album:e500",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/album/e500?_expand=User&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": null, "Code": 500, "Message": "m"}}
+   ]},
+  {"url": "smugmug:album:text",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/album/text?*", "text": "<html>"}
+   ]},
+  {"url": "smugmug:album:null",
+   "options": {"retries": 0},
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/album/null?*", "status": 500, "reason": "Error", "text": ""}
+   ]},
+  {"url": "https://nick.smugmug.com/A/B/i-one/A",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/image/one?_expand=ImageSizeDetails&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Image", "Image": {"ImageKey": "one", "UploadKey": "9", "FileName": "one.jpg", "IsVideo": false, "Title": "", "Url": "https://photos.example.org/th.jpg", "Uris": {"ImageSizeDetails": "/api/v2/image/one!sizedetails", "Other": "/o"}}}, "Code": 200, "Message": "m", "Expansions": {"/api/v2/image/one!sizedetails": {"Uri": "x", "Locator": "ImageSizeDetails", "ImageSizeDetails": {"Uri": "x", "UsableSizes": [], "ImageSizeTiny": {"Url": "https://photos.example.org/tiny/file.jpg", "Width": 100, "Height": 50}, "ImageSizeOriginal": {"Url": "https://photos.example.org/orig/file.jpg", "Width": 4000, "Height": 2000, "MD5": "abc", "Size": 5, "Watermarked": false}}}}}}
+   ]},
+  {"url": "https://nick.smugmug.com/A/B/i-two/A",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/image/two?_expand=ImageSizeDetails&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Image", "Image": {"ImageKey": "two", "UploadKey": "9", "FileName": "two.jpg", "IsVideo": false, "Title": "", "Url": "https://photos.example.org/th.jpg", "Uris": {"ImageSizeDetails": "/api/v2/image/two!sizedetails", "Other": "/o"}}}, "Code": 200, "Message": "m", "Expansions": {"/api/v2/image/two!sizedetails": {"Uri": "x", "Locator": "ImageSizeDetails", "ImageSizeDetails": {"Uri": "x", "UsableSizes": [], "ImageSizeOriginal": {}}}}}}
+   ]},
+  {"url": "https://nick.smugmug.com/A/B/i-three/A",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/image/three?_expand=ImageSizeDetails&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Image", "Image": {"ImageKey": "three", "UploadKey": "9", "FileName": "three.jpg", "IsVideo": false, "Title": "", "Url": "https://photos.example.org/th.jpg", "Uris": {"ImageSizeDetails": "/api/v2/image/three!sizedetails", "Other": "/o"}}}, "Code": 200, "Message": "m", "Expansions": {"/api/v2/image/three!sizedetails": {"Uri": "x", "Locator": "ImageSizeDetails", "ImageSizeDetails": {"Uri": "x", "UsableSizes": []}}}}}
+   ]},
+  {"url": "https://nick.smugmug.com/",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/user/nick!albums?start=1&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Album", "Album": [{"AlbumKey": "k1", "Uris": {}}, {"AlbumKey": "k2"}], "Pages": {"NextPage": "n"}}, "Code": 200, "Message": "m"}},
+    {"url": "https://api.smugmug.com/api/v2/user/nick!albums?start=101&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Album", "Album": [{"AlbumKey": "k3"}], "Pages": {}}, "Code": 200, "Message": "m"}}
+   ]},
+  {"url": "smugmug:www.example.org",
+   "responses": [
+    {"url": "https://www.example.org/api/v2/!siteuser?APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Code": 200, "Response": {"User": {"Name": "N", "NickName": "nick", "Uris": {"x": "y"}}}}},
+    {"url": "https://api.smugmug.com/api/v2/user/nick!albums?start=1&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Album", "Pages": {}}, "Code": 200, "Message": "m"}}
+   ]},
+  {"url": "https://nick.smugmug.com/Nature/Dove",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/user/nick!urlpathlookup?_expand=Node&urlpath=%2FNature%2FDove&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Folder", "Folder": {"Uris": {"Node": "/api/v2/node/x"}}}, "Code": 200, "Message": "m", "Expansions": {"/api/v2/node/x": {"Locator": "Node", "Node": {"NodeID": "d", "Type": "Album", "Name": "d", "Uris": {"Album": "/api/v2/album/kd"}}}}}}
+   ]},
+  {"url": "https://nick.smugmug.com/Nature/",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/user/nick!urlpathlookup?_expand=Node&urlpath=%2FNature&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Folder", "Folder": {"Uris": {"Node": "/api/v2/node/x"}}}, "Code": 200, "Message": "m", "Expansions": {"/api/v2/node/x": {"Locator": "Node", "Node": {"NodeID": "f", "Type": "Folder", "Name": "f", "Uris": {}}}}}},
+    {"url": "https://api.smugmug.com/api/v2/node/f!children?start=1&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Node", "Node": [{"NodeID": "a", "Type": "Album", "Name": "a", "Uris": {"Album": "/api/v2/album/ka"}}, {"NodeID": "sub", "Type": "Folder", "Name": "sub", "Uris": {}}, {"NodeID": "p", "Type": "Page", "Name": "p", "Uris": {}}], "Pages": {"Total": 1, "NextPage": "n"}}, "Code": 200, "Message": "m"}},
+    {"url": "https://api.smugmug.com/api/v2/node/sub!children?start=1&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Node", "Node": [{"NodeID": "b", "Type": "Album", "Name": "b", "Uris": {"Album": "/api/v2/album/kb"}}], "Pages": {"Total": 1}}, "Code": 200, "Message": "m"}},
+    {"url": "https://api.smugmug.com/api/v2/node/f!children?start=101&count=100&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Node", "Node": [{"NodeID": "c", "Type": "Album", "Name": "c", "Uris": {"Album": "/api/v2/album/kc"}}], "Pages": {"Total": 1}}, "Code": 200, "Message": "m"}}
+   ]},
+  {"url": "https://nick.smugmug.com/Page",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/user/nick!urlpathlookup?_expand=Node&urlpath=%2FPage&APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Folder", "Folder": {"Uris": {"Node": "/api/v2/node/x"}}}, "Code": 200, "Message": "m", "Expansions": {"/api/v2/node/x": {"Locator": "Node", "Node": {"NodeID": "p", "Type": "Page", "Name": "p", "Uris": {}}}}}}
+   ]},
+  {"url": "https://nick.smugmug.com/gallery/n-XyZ/",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/node/XyZ?APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Node", "Node": {"NodeID": "XyZ", "Type": "Album", "Name": "XyZ", "Uris": {"Album": "/api/v2/album/kXyZ"}}}, "Code": 200, "Message": "m"}}
+   ]},
+  {"url": "https://nick.smugmug.com/gallery/n-exp",
+   "responses": [
+    {"url": "https://api.smugmug.com/api/v2/node/exp?APIKey=RCVHDGjcbc4Fhzq4qzqLdZmvwmwB6LM2&_verbosity=1", "json": {"Response": {"Locator": "Node", "Node": {"NodeID": "exp", "Type": "Album", "Name": "exp", "Uris": {"Album": "/api/v2/album/kexp"}}}, "Code": 200, "Message": "m", "Expansions": {}}}
+   ]}
+ ]
+}

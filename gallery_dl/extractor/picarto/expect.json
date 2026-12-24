@@ -1,0 +1,51 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "picarto",
+ "class": "PicartoGalleryExtractor",
+ "directory": ["{category}", "{channel[name]}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"channel": {"name": "someone"}, "created_at": "2020-01-02 03:04:05", "date": {"$date": "2020-01-02T03:04:05"}, "default_image": {"id": 5, "name": "a/one.JPG"}, "id": 1, "title": "t1"}],
+  ["url", "https://images.picarto.tv/gallery/a/one.JPG", {"channel": {"name": "someone"}, "created_at": "2020-01-02 03:04:05", "date": {"$date": "2020-01-02T03:04:05"}, "default_image": {"id": 5, "name": "a/one.JPG"}, "extension": "jpg", "filename": "one", "id": 1, "title": "t1"}],
+  ["url", "https://images.picarto.tv/gallery/a/two.png", {"channel": {"name": "someone"}, "created_at": "2020-01-02 03:04:05", "date": {"$date": "2020-01-02T03:04:05"}, "default_image": {"name": "a/two.png"}, "extension": "png", "filename": "two", "id": 11, "title": "t1"}],
+  ["url", "https://images.picarto.tv/gallery/three", {"channel": {"name": "someone"}, "created_at": "2020-01-02 03:04:05", "date": {"$date": "2020-01-02T03:04:05"}, "default_image": {"name": "three"}, "extension": "", "filename": "three", "id": 12, "title": "t1"}],
+  ["directory", {"channel": {"name": "someone"}, "created_at": "2020-01-02 03:04:05", "date": {"$date": "2020-01-02T03:04:05"}, "default_image": null, "id": 2, "title": "t2"}],
+  ["directory", {"channel": {"name": "someone"}, "created_at": "2020-01-02 03:04:05", "date": {"$date": "2020-01-02T03:04:05"}, "default_image": {"name": "b.jpg"}, "id": 3, "title": "t3"}],
+  ["url", "https://images.picarto.tv/gallery/b.jpg", {"channel": {"name": "someone"}, "created_at": "2020-01-02 03:04:05", "date": {"$date": "2020-01-02T03:04:05"}, "default_image": {"name": "b.jpg"}, "extension": "jpg", "filename": "b", "id": 3, "title": "t3"}],
+  ["directory", {"channel": {"name": "someone"}, "created_at": "2020-01-02 03:04:05", "date": {"$date": "2020-01-02T03:04:05"}, "default_image": {"name": "c.jpg"}, "id": 4, "title": "t4"}],
+  ["url", "https://images.picarto.tv/gallery/c.jpg", {"channel": {"name": "someone"}, "created_at": "2020-01-02 03:04:05", "date": {"$date": "2020-01-02T03:04:05"}, "default_image": {"name": "c.jpg"}, "extension": "jpg", "filename": "c", "id": 4, "title": "t4"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://picarto.tv/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ptvintern.picarto.tv/api/channel-gallery?first=30&page=1&filter_params%5Balbum_id%5D=&filter_params%5Bchannel_name%5D=someone&filter_params%5Bq%5D=&filter_params%5Bvisibility%5D=&order_by%5Bfield%5D=published_at&order_by%5Border%5D=DESC"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ptvintern.picarto.tv/api/channel-gallery?first=30&page=2&filter_params%5Balbum_id%5D=&filter_params%5Bchannel_name%5D=someone&filter_params%5Bq%5D=&filter_params%5Bvisibility%5D=&order_by%5Bfield%5D=published_at&order_by%5Border%5D=DESC"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ptvintern.picarto.tv/api/channel-gallery?first=30&page=3&filter_params%5Balbum_id%5D=&filter_params%5Bchannel_name%5D=someone&filter_params%5Bq%5D=&filter_params%5Bvisibility%5D=&order_by%5Bfield%5D=published_at&order_by%5Border%5D=DESC"}
+ ],
+ "root": "https://picarto.tv",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "picarto",
+ "class": "PicartoGalleryExtractor",
+ "directory": ["{category}", "{channel[name]}"],
+ "error": ["TypeError", "can only concatenate str (not \"NoneType\") to str"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"channel": {"name": "someone"}, "created_at": "2020-01-02 03:04:05", "date": {"$date": "2020-01-02T03:04:05"}, "default_image": {"name": null}, "id": 5, "title": "t5"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://picarto.tv/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ptvintern.picarto.tv/api/channel-gallery?first=30&page=1&filter_params%5Balbum_id%5D=&filter_params%5Bchannel_name%5D=someone&filter_params%5Bq%5D=&filter_params%5Bvisibility%5D=&order_by%5Bfield%5D=published_at&order_by%5Border%5D=DESC"}
+ ],
+ "root": "https://picarto.tv",
+ "status": 0,
+ "subcategory": "gallery"
+}]

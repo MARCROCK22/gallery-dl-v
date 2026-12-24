@@ -1,0 +1,173 @@
+[{
+ "archive": "{model_id}_{filename}",
+ "basecategory": "",
+ "category": "thefap",
+ "class": "ThefapPostExtractor",
+ "directory": ["{category}", "{model_name} ({model_id})"],
+ "filename": "{model}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": null}, "kind": "kind-0", "model": "some.one", "model_id": 123, "model_name": "Some & One", "post_id": 45}],
+  ["url", "https://i0.example.org/a.b/one.jpg?x=1", {"_http_headers": {"Referer": null}, "extension": "jpg", "filename": "one", "kind": "kind-0", "model": "some.one", "model_id": 123, "model_name": "Some & One", "num": 1, "post_id": 45}],
+  ["url", "https://cdn.example.org/two.jpg:orig", {"_http_headers": {"Referer": null}, "extension": "jpg:orig", "filename": "two", "kind": "kind-0", "model": "some.one", "model_id": 123, "model_name": "Some & One", "num": 2, "post_id": 45}],
+  ["url", "https://thefap.net/dir/three.PNG", {"_http_headers": {"Referer": null}, "extension": "png", "filename": "three", "kind": "kind-0", "model": "some.one", "model_id": 123, "model_name": "Some & One", "num": 3, "post_id": 45}],
+  ["url", "https://example.org/four", {"_http_headers": {"Referer": null}, "extension": "", "filename": "four", "kind": "kind-0", "model": "some.one", "model_id": 123, "model_name": "Some & One", "num": 4, "post_id": 45}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://thefap.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://thefap.net/some.one-123/kind-0/i45"}
+ ],
+ "root": "https://thefap.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{model_id}_{filename}",
+ "basecategory": "",
+ "category": "thefap",
+ "class": "ThefapPostExtractor",
+ "directory": ["{category}", "{model_name} ({model_id})"],
+ "filename": "{model}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": null}, "kind": "kind", "model": "a%20b.c", "model_id": 123, "model_name": "a b c", "post_id": 1}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://thefap.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://thefap.net/a%20b.c-123/kind/i1"}
+ ],
+ "root": "https://thefap.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{model_id}_{filename}",
+ "basecategory": "",
+ "category": "thefap",
+ "class": "ThefapPostExtractor",
+ "directory": ["{category}", "{model_name} ({model_id})"],
+ "error": ["NotFoundError", "Requested post could not be found"],
+ "filename": "{model}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://thefap.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://thefap.net/one-1/kind/i2"}
+ ],
+ "root": "https://thefap.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{model_id}_{filename}",
+ "basecategory": "",
+ "category": "thefap",
+ "class": "ThefapPostExtractor",
+ "directory": ["{category}", "{model_name} ({model_id})"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{model}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": null}, "kind": "kind", "model": "one", "model_id": 1, "model_name": "A", "post_id": 3}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://thefap.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://thefap.net/one-1/kind/i3"}
+ ],
+ "root": "https://thefap.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{model_id}_{filename}",
+ "basecategory": "",
+ "category": "thefap",
+ "class": "ThefapPostExtractor",
+ "directory": ["{category}", "{model_name} ({model_id})"],
+ "filename": "{model}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": null}, "kind": "kind", "model": "one", "model_id": 1, "model_name": "A", "post_id": 4}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://thefap.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://thefap.net/one-1/kind/i4"}
+ ],
+ "root": "https://thefap.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{model_id}_{filename}",
+ "basecategory": "",
+ "category": "thefap",
+ "class": "ThefapModelExtractor",
+ "directory": ["{category}", "{model_name} ({model_id})"],
+ "filename": "{model}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": null}, "model": "some.one", "model_id": 123, "model_name": "Some \"One\""}],
+  ["url", "https://i0.example.org/a.b/one.jpg?x=1", {"_http_headers": {"Referer": null}, "extension": "jpg", "filename": "one", "model": "some.one", "model_id": 123, "model_name": "Some \"One\"", "num": 1}],
+  ["url", "https://cdn.example.org/two.jpg:orig", {"_http_headers": {"Referer": null}, "extension": "jpg:orig", "filename": "two", "model": "some.one", "model_id": 123, "model_name": "Some \"One\"", "num": 2}],
+  ["url", "https://thefap.net/dir/three.PNG", {"_http_headers": {"Referer": null}, "extension": "png", "filename": "three", "model": "some.one", "model_id": 123, "model_name": "Some \"One\"", "num": 3}],
+  ["url", "https://example.org/four", {"_http_headers": {"Referer": null}, "extension": "", "filename": "four", "model": "some.one", "model_id": 123, "model_name": "Some \"One\"", "num": 4}],
+  ["url", "https://thefap.net/p2/1.jpg", {"_http_headers": {"Referer": null}, "extension": "jpg", "filename": "1", "model": "some.one", "model_id": 123, "model_name": "Some \"One\"", "num": 5}],
+  ["url", "https://thefap.net/p2/2.jpg", {"_http_headers": {"Referer": null}, "extension": "jpg", "filename": "2", "model": "some.one", "model_id": 123, "model_name": "Some \"One\"", "num": 6}]
+ ],
+ "order": [1, 1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://thefap.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://thefap.net/some.one-123/"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://thefap.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://thefap.net/ajax/model/123/page-2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://thefap.net/ajax/model/123/page-3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://thefap.net/ajax/model/123/page-4"}
+ ],
+ "root": "https://thefap.net",
+ "status": 0,
+ "subcategory": "model"
+},
+{
+ "archive": "{model_id}_{filename}",
+ "basecategory": "",
+ "category": "thefap",
+ "class": "ThefapModelExtractor",
+ "directory": ["{category}", "{model_name} ({model_id})"],
+ "filename": "{model}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": null}, "model": "a%2Eb.c-d", "model_id": 9, "model_name": "a b c-d"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://thefap.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://thefap.net/a.b.c-d-9/"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://thefap.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://thefap.net/ajax/model/9/page-2"}
+ ],
+ "root": "https://thefap.net",
+ "status": 0,
+ "subcategory": "model"
+},
+{
+ "archive": "{model_id}_{filename}",
+ "basecategory": "",
+ "category": "thefap",
+ "class": "ThefapModelExtractor",
+ "directory": ["{category}", "{model_name} ({model_id})"],
+ "error": ["NotFoundError", "Requested model could not be found"],
+ "filename": "{model}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://thefap.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://thefap.net/one-1/"}
+ ],
+ "root": "https://thefap.net",
+ "status": 0,
+ "subcategory": "model"
+}]

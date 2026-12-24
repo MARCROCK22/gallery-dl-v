@@ -1,0 +1,77 @@
+{
+ "cases": [
+  {"url": "https://arca.live/b/breaking/101",
+   "responses": [
+    {"url": "https://arca.live/api/app/view/article/breaking/101", "json": {"id": 101, "title": "A Title", "boardSlug": "board", "boardName": "Board", "createdAt": "2022-12-25T05:16:55.000Z", "content": "<p>text<img src=\"//ac-p.namu.la/20240101sac/a.png?expires=1&amp;key=k\" width=\"320\" height=\"200\"></p><img src=\"//ac-p.namu.la/20240101sac/thumb.webp\" data-originalurl=\"//ac-p.namu.la/20240101sac/orig.jpg?key=o\"><img class=\"arca-emoticon\" src=\"//ac.namu.la/e/emo.png\"><img alt=\"no source\"><img src=\"/static/x.png?v=1&amp;w=2\"><img src=\"https://example.org/dir/y.jpg\"><img src=\"//ac-p.namu.la/20240101sac/b.webp?key=b\" data-orig=\"gif\"><img src=\"//ac-p.namu.la/20240101sac/c.gif\" data-orig=\"gif\"><video src=\"//ac-p.namu.la/20240101sac/v.mp4?key=v\" width=\"10\" height=\"20\" data-orig=\"mp4\"></video><video src=\"//ac-p.namu.la/20240101sac/w.mp4?key=w\" width=\"x\"></video><video src=\"//ac-p.namu.la/20240101sac/z.mp4\"></video>"}}
+   ]},
+  {"url": "https://arca.live/b/breaking/101", "options": {"emoticons": true, "gifs": false},
+   "responses": [
+    {"url": "https://arca.live/api/app/view/article/breaking/101", "json": {"id": 101, "title": "A Title", "boardSlug": "board", "boardName": "Board", "createdAt": "2022-12-25T05:16:55.000Z", "content": "<p>text<img src=\"//ac-p.namu.la/20240101sac/a.png?expires=1&amp;key=k\" width=\"320\" height=\"200\"></p><img src=\"//ac-p.namu.la/20240101sac/thumb.webp\" data-originalurl=\"//ac-p.namu.la/20240101sac/orig.jpg?key=o\"><img class=\"arca-emoticon\" src=\"//ac.namu.la/e/emo.png\"><img alt=\"no source\"><img src=\"/static/x.png?v=1&amp;w=2\"><img src=\"https://example.org/dir/y.jpg\"><img src=\"//ac-p.namu.la/20240101sac/b.webp?key=b\" data-orig=\"gif\"><img src=\"//ac-p.namu.la/20240101sac/c.gif\" data-orig=\"gif\"><video src=\"//ac-p.namu.la/20240101sac/v.mp4?key=v\" width=\"10\" height=\"20\" data-orig=\"mp4\"></video><video src=\"//ac-p.namu.la/20240101sac/w.mp4?key=w\" width=\"x\"></video><video src=\"//ac-p.namu.la/20240101sac/z.mp4\"></video>"}}
+   ]},
+  {"url": "https://www.arca.live/b/board/101?p=1", "options": {"gifs": "check"},
+   "responses": [
+    {"url": "https://arca.live/api/app/view/article/breaking/101", "json": {"id": 101, "title": "A Title", "boardSlug": "board", "boardName": "Board", "createdAt": "2022-12-25T05:16:55.000Z", "content": "<video src=\"//ac-p.namu.la/20240101sac/v.mp4?key=v\" width=\"10\" height=\"20\" data-orig=\"mp4\"></video><video src=\"//ac-p.namu.la/20240101sac/w.mp4?key=w\" width=\"x\"></video><video src=\"//ac-p.namu.la/20240101sac/z.mp4\"></video>"}},
+    {"url": "https://ac-o.namu.la/20240101sac/w.gif?type=orig&key=w", "method": "HEAD", "headers": {"Content-Type": "image/gif"}, "text": ""},
+    {"url": "https://ac-o.namu.la/20240101sac/z.gif?type=orig&", "method": "HEAD", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://arca.live/b/breaking/101",
+   "responses": [
+    {"url": "https://arca.live/api/app/view/article/breaking/101", "json": {"id": 101, "title": "A Title", "boardSlug": "board", "boardName": "Board", "createdAt": "2022-12-25T05:16:55.000Z", "content": "no files"}}
+   ]},
+  {"url": "https://arca.live/b/breaking/101",
+   "responses": [
+    {"url": "https://arca.live/api/app/view/article/breaking/101", "json": {"id": 101, "title": "A Title", "boardSlug": "board", "boardName": "Board", "createdAt": "2022-12-25T05:16:55.000Z", "content": "<img src=\"?a=b\">"}}
+   ]},
+  {"url": "https://arca.live/b/breaking/101",
+   "responses": [
+    {"url": "https://arca.live/api/app/view/article/breaking/101", "json": {"id": 101, "title": "A Title", "boardSlug": "board", "boardName": "Board", "createdAt": "2022-12-25T05:16:55.000Z", "content": "<img src=\"/?a=b\">"}}
+   ]},
+  {"url": "https://arca.live/b/breaking/101",
+   "responses": [
+    {"url": "https://arca.live/api/app/view/article/breaking/101", "json": {"id": 101, "title": "A Title", "boardSlug": "board", "boardName": "Board", "createdAt": "2022-12-25T05:16:55.000Z", "content": null}}
+   ]},
+  {"url": "https://arca.live/b/breaking/101",
+   "responses": [
+    {"url": "https://arca.live/api/app/view/article/breaking/101", "json": {"id": 101, "title": "A Title", "boardSlug": "board", "boardName": "Board", "createdAt": null, "content": ""}}
+   ]},
+  {"url": "https://arca.live/b/breaking/101",
+   "responses": [
+    {"url": "https://arca.live/api/app/view/article/breaking/101", "json": {"content": ""}}
+   ]},
+  {"url": "https://arca.live/b/breaking/101",
+   "responses": [
+    {"url": "https://arca.live/api/app/view/article/breaking/101", "status": 404, "reason": "Not Found", "json": {"message": "gone"}}
+   ]},
+  {"url": "https://arca.live/b/breaking/101",
+   "responses": [
+    {"url": "https://arca.live/api/app/view/article/breaking/101", "status": 202, "reason": "Accepted", "json": {"message": "wait"}}
+   ]},
+  {"url": "https://arca.live/b/breaking/101",
+   "responses": [
+    {"url": "https://arca.live/api/app/view/article/breaking/101", "status": 202, "reason": "Accepted", "json": {}}
+   ]},
+  {"url": "https://arca.live/b/board?category=x%20y&mode=best",
+   "responses": [
+    {"url": "https://arca.live/api/app/list/channel/board?category=x+y&mode=best", "json": {"articles": [{"id": 3, "title": "t3"}, {"id": 2, "title": "t2", "boardSlug": "other"}], "next": {"before": "2024", "offset": 2}}},
+    {"url": "https://arca.live/api/app/list/channel/board?category=x+y&mode=best&before=2024&offset=2", "json": {"articles": [{"id": 1, "title": "t1"}], "next": {"before": "2023"}}},
+    {"url": "https://arca.live/api/app/list/channel/board?category=x+y&mode=best&before=2023&offset=2", "json": {"articles": [], "next": {}}}
+   ]},
+  {"url": "https://arca.live/b/board/",
+   "responses": [
+    {"url": "https://arca.live/api/app/list/channel/board", "json": {"articles": [{"id": 3, "title": "t3"}]}}
+   ]},
+  {"url": "https://arca.live/b/board",
+   "responses": [
+    {"url": "https://arca.live/api/app/list/channel/board", "json": {"articles": [{"id": 3, "title": "t3"}], "next": null}}
+   ]},
+  {"url": "https://arca.live/b/board",
+   "responses": [
+    {"url": "https://arca.live/api/app/list/channel/board", "json": {"articles": [{"title": "without id"}], "next": {}}}
+   ]},
+  {"url": "https://arca.live/u/@Us%C3%A9r%20x?foo=1",
+   "responses": [
+    {"url": "https://arca.live/api/app/list/channel/breaking?foo=1&target=nickname&keyword=Us%C3%A9r+x", "json": {"articles": [{"id": 3, "title": "t3", "boardSlug": "other"}, {"id": 2, "title": "t2", "boardSlug": null}], "next": {"before": "b"}}},
+    {"url": "https://arca.live/api/app/list/channel/breaking?foo=1&target=nickname&keyword=Us%C3%A9r+x&before=b", "json": {"next": {}}}
+   ]}
+ ]
+}

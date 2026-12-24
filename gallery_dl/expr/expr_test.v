@@ -352,3 +352,13 @@ fn test_is_subclass() {
 	assert !is_subclass('KeyboardInterrupt', 'Exception')
 	assert !is_subclass('OSError', 'FileNotFoundError')
 }
+
+fn test_invalid_date() ! {
+	date := v(value.invalid_datetime)
+	assert format_value(date, '')! == '[Invalid DateTime]'
+	assert format_value(date, '%Y-%m-%d')! == '[Invalid DateTime]'
+	locals := {
+		'd': date
+	}
+	assert eval_with("d.strftime('%Y-%m-%d')", locals, new_globals())!.str() == '1-01-01'
+}

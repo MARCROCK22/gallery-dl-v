@@ -1,0 +1,50 @@
+{
+ "cases": [
+  {"url": "https://some-one.myportfolio.com/a-project",
+   "responses": [
+    {"url": "https://some-one.myportfolio.com/a-project", "text": "<meta property=\"og:title\" content=\"Some - One &amp; Co - Tïtle - 1\"><meta property=\"og:description\" content=\"A &lt;text&gt;\"><h1 class=\"x\">Tïtle - 1</h1><img data-src=\"no.jpg\"><div class=\"js-lightbox\" data-src=\"https://cdn.myportfolio.com/a/one.jpg?h=1\"></div><div class=\"js-lightbox\" data-src=\"https://cdn.myportfolio.com/a/two.PNG?h=1\"></div>"}
+   ]},
+  {"url": "some-one.myportfolio.com/a-project",
+   "responses": [
+    {"url": "https://some-one.myportfolio.com/a-project", "text": "<meta property=og:title content=\"Some One - A - B\"><meta property=og:description content=\"text\"><img data-src=\"https://cdn.myportfolio.com/a/b.jpg\"><img data-src=\"c\">"}
+   ]},
+  {"url": "https://some-one.myportfolio.com/a-project",
+   "responses": [
+    {"url": "https://some-one.myportfolio.com/a-project", "text": "<meta property=\"og:title\" content=\"Some One\"><h1 ></h1>"}
+   ]},
+  {"url": "https://some-one.myportfolio.com/a-project",
+   "responses": [
+    {"url": "https://some-one.myportfolio.com/a-project", "text": "<meta property=\"og:title\" content=\"Some One\">"}
+   ]},
+  {"url": "https://some-one.myportfolio.com/a-project",
+   "responses": [
+    {"url": "https://some-one.myportfolio.com/a-project", "text": "<meta property=\"og:title\" content=\"ab\"><h1 >long title</h1>"}
+   ]},
+  {"url": "https://some-one.myportfolio.com/a-project",
+   "responses": [
+    {"url": "https://some-one.myportfolio.com/a-project", "text": "<meta property=\"og:description\" content=\"x\">"}
+   ]},
+  {"url": "https://some-one.myportfolio.com/society",
+   "responses": [
+    {"url": "https://some-one.myportfolio.com/society", "status": 302, "reason": "Found", "headers": {"Location": "https://portfolio.adobe.com/missing"}, "text": ""},
+    {"url": "https://portfolio.adobe.com/missing", "text": "missing"}
+   ]},
+  {"url": "https://some-one.myportfolio.com/moved",
+   "responses": [
+    {"url": "https://some-one.myportfolio.com/moved", "status": 302, "reason": "Found", "headers": {"Location": "/new"}, "text": ""},
+    {"url": "https://some-one.myportfolio.com/new", "text": "<meta property=\"og:title\" content=\"Some One - T\">"}
+   ]},
+  {"url": "https://some-one.myportfolio.com",
+   "responses": [
+    {"url": "https://some-one.myportfolio.com/", "text": "<section class=\"project-covers x\"><a class=\"c\" href=\"/one\"></a><a class=\"c\" href=\"/two\"></a></section><a href=\"/three\">"}
+   ]},
+  {"url": "myportfolio:https://example.org/",
+   "responses": [
+    {"url": "https://example.org/", "text": "<section class=\"project-covers\"><a class=\"c\" href=\"/one\"></a></section>"}
+   ]},
+  {"url": "myportfolio:example.org/one",
+   "responses": [
+    {"url": "https://example.org/one", "text": "<meta property=\"og:title\" content=\"U - T\"><div class=\"js-lightbox\" data-src=\"https://cdn.myportfolio.com/a/one.jpg?h=1\"></div>"}
+   ]}
+ ]
+}

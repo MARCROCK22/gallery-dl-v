@@ -1,0 +1,18 @@
+{
+ "cases": [
+  {"url": "https://www.soundgasm.net/user/some%20one/A-Title",
+   "responses": [
+    {"url": "https://soundgasm.net/u/some%20one/A-Title", "text": "<div aria-label=\"title\">Title 1 &amp;lt; x</div><div class=\"jp-description\"><p>Some <b>text</b> &amp;amp;<br/>\n here</p></div><script>$(\"x\").jPlayer(\"setMedia\", {\n m4a: \"https://media.example.org/sounds/1.M4A\"\n});</script>"}
+   ]},
+  {"url": "https://soundgasm.net/u/someone/none",
+   "responses": [
+    {"url": "https://soundgasm.net/u/someone/none", "text": ""}
+   ]},
+  {"url": "https://soundgasm.net/u/someone",
+   "responses": [
+    {"url": "https://soundgasm.net/user/someone", "text": "<div class=\"sound-details\"><a href=\"https://soundgasm.net/u/someone/One\">x</a></div><div class=\"sound-details\"><a href=\"https://soundgasm.net/u/other/Two/\">x</a></div>"},
+    {"url": "https://soundgasm.net/u/someone/One", "text": "<div aria-label=\"title\">Title 1 &amp;lt; x</div><div class=\"jp-description\"><p>Some <b>text</b> &amp;amp;<br/>\n here</p></div><script>$(\"x\").jPlayer(\"setMedia\", {\n m4a: \"https://media.example.org/sounds/1.M4A\"\n});</script>"},
+    {"url": "https://soundgasm.net/u/other/Two/", "text": "<div aria-label=\"title\">Title 2 &amp;lt; x</div><div class=\"jp-description\"><p>Some <b>text</b> &amp;amp;<br/>\n here</p></div><script>$(\"x\").jPlayer(\"setMedia\", {\n m4a: \"https://media.example.org/sounds/2.M4A\"\n});</script>"}
+   ]}
+ ]
+}

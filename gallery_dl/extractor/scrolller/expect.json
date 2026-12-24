@@ -1,0 +1,404 @@
+[{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerPostExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "id": 1, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/1-d.jpg", "width": 200}], "subredditTitle": "pics", "title": "T1"}],
+  ["url", "https://images.scrolller.com/x/1-c.jpg", {"count": 1, "extension": "jpg", "filename": "1-c", "height": 10, "id": 1, "isOptimized": false, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/1-d.jpg", "width": 200}], "num": 0, "subredditTitle": "pics", "title": "T1", "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "{\"query\":\"query SubredditPostQuery(\\n    $url: String!\\n) {\\n    getPost(\\n        data: { url: $url }\\n    ) {\\n        __typename id url title subredditId subredditTitle subredditUrl\\n        redditPath isNsfw hasAudio fullLengthSource gfycatSource redgifsSource\\n        ownerAvatar username displayName favoriteCount isPaid tags\\n        commentsCount commentsRepliesCount isFavorite\\n        albumContent { mediaSources { url width height isOptimized } }\\n        mediaSources { url width height isOptimized }\\n        blurredMediaSources { url width height isOptimized }\\n    }\\n}\\n\",\"variables\":{\"url\":\"/some-title-a1b2\"},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "650", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerPostExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "scrolller", "2/2: Missing media file"],
+  ["warning", "scrolller", "2/3: Missing media file"]
+ ],
+ "messages": [
+  ["directory", {"count": 2, "id": 2, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/2-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/2-d.jpg", "width": 200}], "subredditTitle": "pics", "title": "T2"}],
+  ["url", "https://images.scrolller.com/x/m1.jpg", {"count": 2, "extension": "jpg", "filename": "m1", "height": 10, "id": 2, "isOptimized": false, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/2-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/2-d.jpg", "width": 200}], "num": 1, "subredditTitle": "pics", "title": "T2", "url": "https://images.scrolller.com/x/m1.jpg", "width": 5}],
+  ["url", "https://images.scrolller.com/x/m4b.jpg", {"count": 2, "extension": "jpg", "filename": "m4b", "height": 10, "id": 2, "isOptimized": true, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/2-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/2-d.jpg", "width": 200}], "num": 4, "subredditTitle": "pics", "title": "T2", "url": "https://images.scrolller.com/x/m4b.jpg", "width": 6}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "{\"query\":\"query SubredditPostQuery(\\n    $url: String!\\n) {\\n    getPost(\\n        data: { url: $url }\\n    ) {\\n        __typename id url title subredditId subredditTitle subredditUrl\\n        redditPath isNsfw hasAudio fullLengthSource gfycatSource redgifsSource\\n        ownerAvatar username displayName favoriteCount isPaid tags\\n        commentsCount commentsRepliesCount isFavorite\\n        albumContent { mediaSources { url width height isOptimized } }\\n        mediaSources { url width height isOptimized }\\n        blurredMediaSources { url width height isOptimized }\\n    }\\n}\\n\",\"variables\":{\"url\":\"/album-a1b2\"},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "645", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerPostExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "scrolller", "3: No media files"]
+ ],
+ "messages": [
+  ["directory", {"count": 0, "id": 3, "mediaSources": null, "subredditTitle": "pics", "title": "T3"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "{\"query\":\"query SubredditPostQuery(\\n    $url: String!\\n) {\\n    getPost(\\n        data: { url: $url }\\n    ) {\\n        __typename id url title subredditId subredditTitle subredditUrl\\n        redditPath isNsfw hasAudio fullLengthSource gfycatSource redgifsSource\\n        ownerAvatar username displayName favoriteCount isPaid tags\\n        commentsCount commentsRepliesCount isFavorite\\n        albumContent { mediaSources { url width height isOptimized } }\\n        mediaSources { url width height isOptimized }\\n        blurredMediaSources { url width height isOptimized }\\n    }\\n}\\n\",\"variables\":{\"url\":\"/nothing-a1b2\"},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "647", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerPostExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'pop'"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"query SubredditPostQuery(\\n    $url: String!\\n) {\\n    getPost(\\n        data: { url: $url }\\n    ) {\\n        __typename id url title subredditId subredditTitle subredditUrl\\n        redditPath isNsfw hasAudio fullLengthSource gfycatSource redgifsSource\\n        ownerAvatar username displayName favoriteCount isPaid tags\\n        commentsCount commentsRepliesCount isFavorite\\n        albumContent { mediaSources { url width height isOptimized } }\\n        mediaSources { url width height isOptimized }\\n        blurredMediaSources { url width height isOptimized }\\n    }\\n}\\n\",\"variables\":{\"url\":\"/null-a1b2\"},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "644", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerPostExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "error": ["KeyError", "'isOptimized'"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"query SubredditPostQuery(\\n    $url: String!\\n) {\\n    getPost(\\n        data: { url: $url }\\n    ) {\\n        __typename id url title subredditId subredditTitle subredditUrl\\n        redditPath isNsfw hasAudio fullLengthSource gfycatSource redgifsSource\\n        ownerAvatar username displayName favoriteCount isPaid tags\\n        commentsCount commentsRepliesCount isFavorite\\n        albumContent { mediaSources { url width height isOptimized } }\\n        mediaSources { url width height isOptimized }\\n        blurredMediaSources { url width height isOptimized }\\n    }\\n}\\n\",\"variables\":{\"url\":\"/keys-a1b2\"},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "644", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerSubredditExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "id": 1, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/1-d.jpg", "width": 200}], "subredditTitle": "pics", "title": "T1"}],
+  ["url", "https://images.scrolller.com/x/1-c.jpg", {"count": 1, "extension": "jpg", "filename": "1-c", "height": 10, "id": 1, "isOptimized": false, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/1-d.jpg", "width": 200}], "num": 0, "subredditTitle": "pics", "title": "T1", "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}],
+  ["directory", {"count": 1, "id": 2, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/2-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/2-d.jpg", "width": 200}], "subredditTitle": "pics", "title": "T2"}],
+  ["url", "https://images.scrolller.com/x/2-c.jpg", {"count": 1, "extension": "jpg", "filename": "2-c", "height": 10, "id": 2, "isOptimized": false, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/2-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/2-d.jpg", "width": 200}], "num": 0, "subredditTitle": "pics", "title": "T2", "url": "https://images.scrolller.com/x/2-c.jpg", "width": 200}]
+ ],
+ "order": [1, 1, 2, 2],
+ "requests": [
+  {"body": "{\"query\":\"query SubredditQuery(\\n    $url: String!\\n    $iterator: String\\n    $sortBy: GallerySortBy\\n    $filter: GalleryFilter\\n    $limit: Int!\\n) {\\n    getSubreddit(\\n        data: {\\n            url: $url,\\n            iterator: $iterator,\\n            filter: $filter,\\n            limit: $limit,\\n            sortBy: $sortBy\\n        }\\n    ) {\\n        __typename id url title secondaryTitle description createdAt isNsfw\\n        subscribers isComplete itemCount videoCount pictureCount albumCount\\n        isPaid username tags isFollowing\\n        banner { url width height isOptimized }\\n        children {\\n            iterator items {\\n                __typename id url title subredditId subredditTitle subredditUrl\\n                redditPath isNsfw hasAudio fullLengthSource gfycatSource\\n                redgifsSource ownerAvatar username displayName favoriteCount\\n                isPaid tags commentsCount commentsRepliesCount isFavorite\\n                albumContent { mediaSources { url width height isOptimized } }\\n                mediaSources { url width height isOptimized }\\n                blurredMediaSources { url width height isOptimized }\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"url\":\"/r/pics\",\"filter\":\"PICTURE\",\"sortBy\":\"RANDOM\",\"limit\":50},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1308", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"},
+  {"body": "{\"query\":\"query SubredditChildrenQuery(\\n    $subredditId: Int!\\n    $iterator: String\\n    $filter: GalleryFilter\\n    $sortBy: GallerySortBy\\n    $limit: Int!\\n    $isNsfw: Boolean\\n) {\\n    getSubredditChildren(\\n        data: {\\n            subredditId: $subredditId,\\n            iterator: $iterator,\\n            filter: $filter,\\n            sortBy: $sortBy,\\n            limit: $limit,\\n            isNsfw: $isNsfw\\n        },\\n    ) {\\n        iterator items {\\n            __typename id url title subredditId subredditTitle subredditUrl\\n            redditPath isNsfw hasAudio fullLengthSource gfycatSource\\n            redgifsSource ownerAvatar username displayName favoriteCount isPaid\\n            tags commentsCount commentsRepliesCount isFavorite\\n            albumContent { mediaSources { url width height isOptimized } }\\n            mediaSources { url width height isOptimized }\\n            blurredMediaSources { url width height isOptimized }\\n        }\\n    }\\n}\\n\",\"variables\":{\"subredditId\":5,\"iterator\":\"it1\",\"filter\":\"PICTURE\",\"sortBy\":\"RANDOM\",\"limit\":50,\"isNsfw\":true},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1117", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"},
+  {"body": "{\"query\":\"query SubredditChildrenQuery(\\n    $subredditId: Int!\\n    $iterator: String\\n    $filter: GalleryFilter\\n    $sortBy: GallerySortBy\\n    $limit: Int!\\n    $isNsfw: Boolean\\n) {\\n    getSubredditChildren(\\n        data: {\\n            subredditId: $subredditId,\\n            iterator: $iterator,\\n            filter: $filter,\\n            sortBy: $sortBy,\\n            limit: $limit,\\n            isNsfw: $isNsfw\\n        },\\n    ) {\\n        iterator items {\\n            __typename id url title subredditId subredditTitle subredditUrl\\n            redditPath isNsfw hasAudio fullLengthSource gfycatSource\\n            redgifsSource ownerAvatar username displayName favoriteCount isPaid\\n            tags commentsCount commentsRepliesCount isFavorite\\n            albumContent { mediaSources { url width height isOptimized } }\\n            mediaSources { url width height isOptimized }\\n            blurredMediaSources { url width height isOptimized }\\n        }\\n    }\\n}\\n\",\"variables\":{\"subredditId\":5,\"iterator\":\"it2\",\"filter\":\"PICTURE\",\"sortBy\":\"RANDOM\",\"limit\":50,\"isNsfw\":true},\"authorization\":null}", "headers": "=", "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerSubredditExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "id": 1, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/1-d.jpg", "width": 200}], "subredditTitle": "pics", "title": "T1"}],
+  ["url", "https://images.scrolller.com/x/1-c.jpg", {"count": 1, "extension": "jpg", "filename": "1-c", "height": 10, "id": 1, "isOptimized": false, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/1-d.jpg", "width": 200}], "num": 0, "subredditTitle": "pics", "title": "T1", "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "{\"query\":\"query SubredditQuery(\\n    $url: String!\\n    $iterator: String\\n    $sortBy: GallerySortBy\\n    $filter: GalleryFilter\\n    $limit: Int!\\n) {\\n    getSubreddit(\\n        data: {\\n            url: $url,\\n            iterator: $iterator,\\n            filter: $filter,\\n            limit: $limit,\\n            sortBy: $sortBy\\n        }\\n    ) {\\n        __typename id url title secondaryTitle description createdAt isNsfw\\n        subscribers isComplete itemCount videoCount pictureCount albumCount\\n        isPaid username tags isFollowing\\n        banner { url width height isOptimized }\\n        children {\\n            iterator items {\\n                __typename id url title subredditId subredditTitle subredditUrl\\n                redditPath isNsfw hasAudio fullLengthSource gfycatSource\\n                redgifsSource ownerAvatar username displayName favoriteCount\\n                isPaid tags commentsCount commentsRepliesCount isFavorite\\n                albumContent { mediaSources { url width height isOptimized } }\\n                mediaSources { url width height isOptimized }\\n                blurredMediaSources { url width height isOptimized }\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"url\":\"/r/pics\",\"filter\":null,\"sortBy\":\"RANDOM\",\"limit\":50},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1303", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"},
+  {"body": "{\"query\":\"query SubredditChildrenQuery(\\n    $subredditId: Int!\\n    $iterator: String\\n    $filter: GalleryFilter\\n    $sortBy: GallerySortBy\\n    $limit: Int!\\n    $isNsfw: Boolean\\n) {\\n    getSubredditChildren(\\n        data: {\\n            subredditId: $subredditId,\\n            iterator: $iterator,\\n            filter: $filter,\\n            sortBy: $sortBy,\\n            limit: $limit,\\n            isNsfw: $isNsfw\\n        },\\n    ) {\\n        iterator items {\\n            __typename id url title subredditId subredditTitle subredditUrl\\n            redditPath isNsfw hasAudio fullLengthSource gfycatSource\\n            redgifsSource ownerAvatar username displayName favoriteCount isPaid\\n            tags commentsCount commentsRepliesCount isFavorite\\n            albumContent { mediaSources { url width height isOptimized } }\\n            mediaSources { url width height isOptimized }\\n            blurredMediaSources { url width height isOptimized }\\n        }\\n    }\\n}\\n\",\"variables\":{\"subredditId\":5,\"iterator\":null,\"filter\":null,\"sortBy\":\"RANDOM\",\"limit\":50,\"isNsfw\":false},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1112", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerSubredditExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "error": ["KeyError", "'popitem(): dictionary is empty'"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"query SubredditQuery(\\n    $url: String!\\n    $iterator: String\\n    $sortBy: GallerySortBy\\n    $filter: GalleryFilter\\n    $limit: Int!\\n) {\\n    getSubreddit(\\n        data: {\\n            url: $url,\\n            iterator: $iterator,\\n            filter: $filter,\\n            limit: $limit,\\n            sortBy: $sortBy\\n        }\\n    ) {\\n        __typename id url title secondaryTitle description createdAt isNsfw\\n        subscribers isComplete itemCount videoCount pictureCount albumCount\\n        isPaid username tags isFollowing\\n        banner { url width height isOptimized }\\n        children {\\n            iterator items {\\n                __typename id url title subredditId subredditTitle subredditUrl\\n                redditPath isNsfw hasAudio fullLengthSource gfycatSource\\n                redgifsSource ownerAvatar username displayName favoriteCount\\n                isPaid tags commentsCount commentsRepliesCount isFavorite\\n                albumContent { mediaSources { url width height isOptimized } }\\n                mediaSources { url width height isOptimized }\\n                blurredMediaSources { url width height isOptimized }\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"url\":\"/r/pics\",\"filter\":null,\"sortBy\":\"RANDOM\",\"limit\":50},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1303", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"},
+  {"body": "{\"query\":\"query SubredditChildrenQuery(\\n    $subredditId: Int!\\n    $iterator: String\\n    $filter: GalleryFilter\\n    $sortBy: GallerySortBy\\n    $limit: Int!\\n    $isNsfw: Boolean\\n) {\\n    getSubredditChildren(\\n        data: {\\n            subredditId: $subredditId,\\n            iterator: $iterator,\\n            filter: $filter,\\n            sortBy: $sortBy,\\n            limit: $limit,\\n            isNsfw: $isNsfw\\n        },\\n    ) {\\n        iterator items {\\n            __typename id url title subredditId subredditTitle subredditUrl\\n            redditPath isNsfw hasAudio fullLengthSource gfycatSource\\n            redgifsSource ownerAvatar username displayName favoriteCount isPaid\\n            tags commentsCount commentsRepliesCount isFavorite\\n            albumContent { mediaSources { url width height isOptimized } }\\n            mediaSources { url width height isOptimized }\\n            blurredMediaSources { url width height isOptimized }\\n        }\\n    }\\n}\\n\",\"variables\":{\"subredditId\":5,\"iterator\":null,\"filter\":null,\"sortBy\":\"RANDOM\",\"limit\":50,\"isNsfw\":false},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1112", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerSubredditExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"query SubredditQuery(\\n    $url: String!\\n    $iterator: String\\n    $sortBy: GallerySortBy\\n    $filter: GalleryFilter\\n    $limit: Int!\\n) {\\n    getSubreddit(\\n        data: {\\n            url: $url,\\n            iterator: $iterator,\\n            filter: $filter,\\n            limit: $limit,\\n            sortBy: $sortBy\\n        }\\n    ) {\\n        __typename id url title secondaryTitle description createdAt isNsfw\\n        subscribers isComplete itemCount videoCount pictureCount albumCount\\n        isPaid username tags isFollowing\\n        banner { url width height isOptimized }\\n        children {\\n            iterator items {\\n                __typename id url title subredditId subredditTitle subredditUrl\\n                redditPath isNsfw hasAudio fullLengthSource gfycatSource\\n                redgifsSource ownerAvatar username displayName favoriteCount\\n                isPaid tags commentsCount commentsRepliesCount isFavorite\\n                albumContent { mediaSources { url width height isOptimized } }\\n                mediaSources { url width height isOptimized }\\n                blurredMediaSources { url width height isOptimized }\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"url\":\"/r/none\",\"filter\":null,\"sortBy\":\"RANDOM\",\"limit\":50},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1303", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerUserExtractor",
+ "directory": ["{category}", "User", "{posted_by}"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "id": 1, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/1-d.jpg", "width": 200}], "posted_by": "x", "subredditTitle": "pics", "title": "T1"}],
+  ["url", "https://images.scrolller.com/x/1-c.jpg", {"count": 1, "extension": "jpg", "filename": "1-c", "height": 10, "id": 1, "isOptimized": false, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/1-d.jpg", "width": 200}], "num": 0, "posted_by": "x", "subredditTitle": "pics", "title": "T1", "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}],
+  ["directory", {"count": 1, "id": 2, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/2-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/2-d.jpg", "width": 200}], "posted_by": "x", "subredditTitle": "pics", "title": "T2"}],
+  ["url", "https://images.scrolller.com/x/2-c.jpg", {"count": 1, "extension": "jpg", "filename": "2-c", "height": 10, "id": 2, "isOptimized": false, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/2-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/2-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/2-d.jpg", "width": 200}], "num": 0, "posted_by": "x", "subredditTitle": "pics", "title": "T2", "url": "https://images.scrolller.com/x/2-c.jpg", "width": 200}]
+ ],
+ "order": [1, 1, 2, 2],
+ "requests": [
+  {"body": "{\"query\":\"query UserPostsQuery(\\n    $username: String!\\n    $iterator: String\\n    $limit: Int!\\n    $filter: GalleryFilter\\n    $sortBy: GallerySortBy\\n    $isNsfw: Boolean\\n) {\\n    getUserPosts(\\n        data: {\\n            username: $username\\n            iterator: $iterator\\n            limit: $limit\\n            filter: $filter\\n            sortBy: $sortBy\\n            isNsfw: $isNsfw\\n        }\\n    ) {\\n        iterator items {\\n            __typename id url title posted_by reddit_posted_by subredditId\\n            subredditTitle subredditUrl subredditIsFollowing redditPath isNsfw\\n            hasAudio fullLengthSource gfycatSource redgifsSource ownerAvatar\\n            username displayName favoriteCount isPaid tags commentsCount\\n            commentsRepliesCount duration createdAt isFavorite\\n            albumContent { mediaSources { url width height isOptimized } }\\n            mediaSources { url width height isOptimized }\\n            blurredMediaSources { url width height isOptimized type }\\n        }\\n    }\\n}\\n\",\"variables\":{\"username\":\"some one\",\"iterator\":null,\"limit\":40,\"filter\":null,\"sortBy\":\"RANDOM\",\"isNsfw\":true},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1174", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"},
+  {"body": "{\"query\":\"query UserPostsQuery(\\n    $username: String!\\n    $iterator: String\\n    $limit: Int!\\n    $filter: GalleryFilter\\n    $sortBy: GallerySortBy\\n    $isNsfw: Boolean\\n) {\\n    getUserPosts(\\n        data: {\\n            username: $username\\n            iterator: $iterator\\n            limit: $limit\\n            filter: $filter\\n            sortBy: $sortBy\\n            isNsfw: $isNsfw\\n        }\\n    ) {\\n        iterator items {\\n            __typename id url title posted_by reddit_posted_by subredditId\\n            subredditTitle subredditUrl subredditIsFollowing redditPath isNsfw\\n            hasAudio fullLengthSource gfycatSource redgifsSource ownerAvatar\\n            username displayName favoriteCount isPaid tags commentsCount\\n            commentsRepliesCount duration createdAt isFavorite\\n            albumContent { mediaSources { url width height isOptimized } }\\n            mediaSources { url width height isOptimized }\\n            blurredMediaSources { url width height isOptimized type }\\n        }\\n    }\\n}\\n\",\"variables\":{\"username\":\"some one\",\"iterator\":\"it1\",\"limit\":40,\"filter\":null,\"sortBy\":\"RANDOM\",\"isNsfw\":true},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1175", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerUserExtractor",
+ "directory": ["{category}", "User", "{posted_by}"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "id": 1, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/1-d.jpg", "width": 200}], "posted_by": "x", "subredditTitle": "pics", "title": "T1"}],
+  ["url", "https://images.scrolller.com/x/1-c.jpg", {"count": 1, "extension": "jpg", "filename": "1-c", "height": 10, "id": 1, "isOptimized": false, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/1-d.jpg", "width": 200}], "num": 0, "posted_by": "x", "subredditTitle": "pics", "title": "T1", "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "{\"query\":\"query UserPostsQuery(\\n    $username: String!\\n    $iterator: String\\n    $limit: Int!\\n    $filter: GalleryFilter\\n    $sortBy: GallerySortBy\\n    $isNsfw: Boolean\\n) {\\n    getUserPosts(\\n        data: {\\n            username: $username\\n            iterator: $iterator\\n            limit: $limit\\n            filter: $filter\\n            sortBy: $sortBy\\n            isNsfw: $isNsfw\\n        }\\n    ) {\\n        iterator items {\\n            __typename id url title posted_by reddit_posted_by subredditId\\n            subredditTitle subredditUrl subredditIsFollowing redditPath isNsfw\\n            hasAudio fullLengthSource gfycatSource redgifsSource ownerAvatar\\n            username displayName favoriteCount isPaid tags commentsCount\\n            commentsRepliesCount duration createdAt isFavorite\\n            albumContent { mediaSources { url width height isOptimized } }\\n            mediaSources { url width height isOptimized }\\n            blurredMediaSources { url width height isOptimized type }\\n        }\\n    }\\n}\\n\",\"variables\":{\"username\":\"someone\",\"iterator\":null,\"limit\":40,\"filter\":null,\"sortBy\":\"RANDOM\",\"isNsfw\":true},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1173", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"},
+  {"body": "{\"query\":\"query UserPostsQuery(\\n    $username: String!\\n    $iterator: String\\n    $limit: Int!\\n    $filter: GalleryFilter\\n    $sortBy: GallerySortBy\\n    $isNsfw: Boolean\\n) {\\n    getUserPosts(\\n        data: {\\n            username: $username\\n            iterator: $iterator\\n            limit: $limit\\n            filter: $filter\\n            sortBy: $sortBy\\n            isNsfw: $isNsfw\\n        }\\n    ) {\\n        iterator items {\\n            __typename id url title posted_by reddit_posted_by subredditId\\n            subredditTitle subredditUrl subredditIsFollowing redditPath isNsfw\\n            hasAudio fullLengthSource gfycatSource redgifsSource ownerAvatar\\n            username displayName favoriteCount isPaid tags commentsCount\\n            commentsRepliesCount duration createdAt isFavorite\\n            albumContent { mediaSources { url width height isOptimized } }\\n            mediaSources { url width height isOptimized }\\n            blurredMediaSources { url width height isOptimized type }\\n        }\\n    }\\n}\\n\",\"variables\":{\"username\":\"someone\",\"iterator\":null,\"limit\":40,\"filter\":null,\"sortBy\":\"RANDOM\",\"isNsfw\":false},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1174", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerUserExtractor",
+ "directory": ["{category}", "User", "{posted_by}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'get'"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"query UserPostsQuery(\\n    $username: String!\\n    $iterator: String\\n    $limit: Int!\\n    $filter: GalleryFilter\\n    $sortBy: GallerySortBy\\n    $isNsfw: Boolean\\n) {\\n    getUserPosts(\\n        data: {\\n            username: $username\\n            iterator: $iterator\\n            limit: $limit\\n            filter: $filter\\n            sortBy: $sortBy\\n            isNsfw: $isNsfw\\n        }\\n    ) {\\n        iterator items {\\n            __typename id url title posted_by reddit_posted_by subredditId\\n            subredditTitle subredditUrl subredditIsFollowing redditPath isNsfw\\n            hasAudio fullLengthSource gfycatSource redgifsSource ownerAvatar\\n            username displayName favoriteCount isPaid tags commentsCount\\n            commentsRepliesCount duration createdAt isFavorite\\n            albumContent { mediaSources { url width height isOptimized } }\\n            mediaSources { url width height isOptimized }\\n            blurredMediaSources { url width height isOptimized type }\\n        }\\n    }\\n}\\n\",\"variables\":{\"username\":\"none\",\"iterator\":null,\"limit\":40,\"filter\":null,\"sortBy\":\"RANDOM\",\"isNsfw\":true},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1170", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerUserExtractor",
+ "directory": ["{category}", "User", "{posted_by}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"query UserPostsQuery(\\n    $username: String!\\n    $iterator: String\\n    $limit: Int!\\n    $filter: GalleryFilter\\n    $sortBy: GallerySortBy\\n    $isNsfw: Boolean\\n) {\\n    getUserPosts(\\n        data: {\\n            username: $username\\n            iterator: $iterator\\n            limit: $limit\\n            filter: $filter\\n            sortBy: $sortBy\\n            isNsfw: $isNsfw\\n        }\\n    ) {\\n        iterator items {\\n            __typename id url title posted_by reddit_posted_by subredditId\\n            subredditTitle subredditUrl subredditIsFollowing redditPath isNsfw\\n            hasAudio fullLengthSource gfycatSource redgifsSource ownerAvatar\\n            username displayName favoriteCount isPaid tags commentsCount\\n            commentsRepliesCount duration createdAt isFavorite\\n            albumContent { mediaSources { url width height isOptimized } }\\n            mediaSources { url width height isOptimized }\\n            blurredMediaSources { url width height isOptimized type }\\n        }\\n    }\\n}\\n\",\"variables\":{\"username\":\"later\",\"iterator\":null,\"limit\":40,\"filter\":null,\"sortBy\":\"RANDOM\",\"isNsfw\":true},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1171", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"},
+  {"body": "{\"query\":\"query UserPostsQuery(\\n    $username: String!\\n    $iterator: String\\n    $limit: Int!\\n    $filter: GalleryFilter\\n    $sortBy: GallerySortBy\\n    $isNsfw: Boolean\\n) {\\n    getUserPosts(\\n        data: {\\n            username: $username\\n            iterator: $iterator\\n            limit: $limit\\n            filter: $filter\\n            sortBy: $sortBy\\n            isNsfw: $isNsfw\\n        }\\n    ) {\\n        iterator items {\\n            __typename id url title posted_by reddit_posted_by subredditId\\n            subredditTitle subredditUrl subredditIsFollowing redditPath isNsfw\\n            hasAudio fullLengthSource gfycatSource redgifsSource ownerAvatar\\n            username displayName favoriteCount isPaid tags commentsCount\\n            commentsRepliesCount duration createdAt isFavorite\\n            albumContent { mediaSources { url width height isOptimized } }\\n            mediaSources { url width height isOptimized }\\n            blurredMediaSources { url width height isOptimized type }\\n        }\\n    }\\n}\\n\",\"variables\":{\"username\":\"later\",\"iterator\":null,\"limit\":40,\"filter\":null,\"sortBy\":\"RANDOM\",\"isNsfw\":false},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1172", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerFollowingExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "error": ["AuthorizationError", "Login required"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerFollowingExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "scrolller", "Logging in as u"]
+ ],
+ "messages": [
+  ["queue", "https://scrolller.com/r/one", {"_extractor": "ScrolllerSubredditExtractor", "id": 1, "url": "/r/one"}],
+  ["queue", "https://scrolller.com/r/two", {"_extractor": "ScrolllerSubredditExtractor", "id": 2, "url": "/r/two"}],
+  ["queue", "https://scrolller.com/r/three", {"_extractor": "ScrolllerSubredditExtractor", "id": 3, "url": "/r/three"}]
+ ],
+ "order": [2, 2, 3],
+ "requests": [
+  {"body": "{\"query\":\"query LoginQuery(\\n    $username: String!,\\n    $password: String!\\n) {\\n    login(\\n        username: $username,\\n        password: $password\\n    ) {\\n        username token expiresAt isAdmin status isPremium\\n    }\\n}\\n\",\"variables\":{\"username\":\"u\",\"password\":\"p\\\"\\u00e4\"},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "307", "content-type": "text/plain;charset=UTF-8", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/api/v2/graphql"},
+  {"body": "{\"query\":\"query GetFollowingSubreddits(\\n    $iterator: String,\\n    $limit: Int!,\\n    $filter: GalleryFilter,\\n    $isNsfw: Boolean,\\n    $sortBy: GallerySortBy\\n) {\\n    getFollowingSubreddits(\\n        data: {\\n            isNsfw: $isNsfw\\n            limit: $limit\\n            filter: $filter\\n            iterator: $iterator\\n            sortBy: $sortBy\\n        }\\n    ) {\\n        iterator items {\\n            __typename id url title secondaryTitle description createdAt isNsfw\\n            subscribers isComplete itemCount videoCount pictureCount albumCount\\n            isFollowing\\n        }\\n    }\\n}\\n\",\"variables\":{\"iterator\":null,\"filter\":null,\"limit\":10,\"isNsfw\":false,\"sortBy\":\"RANDOM\"},\"authorization\":\"tok\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "728", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"},
+  {"body": "{\"query\":\"query GetFollowingSubreddits(\\n    $iterator: String,\\n    $limit: Int!,\\n    $filter: GalleryFilter,\\n    $isNsfw: Boolean,\\n    $sortBy: GallerySortBy\\n) {\\n    getFollowingSubreddits(\\n        data: {\\n            isNsfw: $isNsfw\\n            limit: $limit\\n            filter: $filter\\n            iterator: $iterator\\n            sortBy: $sortBy\\n        }\\n    ) {\\n        iterator items {\\n            __typename id url title secondaryTitle description createdAt isNsfw\\n            subscribers isComplete itemCount videoCount pictureCount albumCount\\n            isFollowing\\n        }\\n    }\\n}\\n\",\"variables\":{\"iterator\":\"i\",\"filter\":null,\"limit\":10,\"isNsfw\":false,\"sortBy\":\"RANDOM\"},\"authorization\":\"tok\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "727", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerPostExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "id": 1, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/1-d.jpg", "width": 200}], "subredditTitle": "pics", "title": "T1"}],
+  ["url", "https://images.scrolller.com/x/1-c.jpg", {"count": 1, "extension": "jpg", "filename": "1-c", "height": 10, "id": 1, "isOptimized": false, "mediaSources": [{"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-a.jpg", "width": 100}, {"height": 10, "isOptimized": true, "url": "https://images.scrolller.com/x/1-b.jpg", "width": 200}, {"height": 10, "isOptimized": false, "num": 0, "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}, {"height": 10, "isOptimized": false, "url": "https://images.scrolller.com/x/1-d.jpg", "width": 200}], "num": 0, "subredditTitle": "pics", "title": "T1", "url": "https://images.scrolller.com/x/1-c.jpg", "width": 200}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "{\"query\":\"query SubredditPostQuery(\\n    $url: String!\\n) {\\n    getPost(\\n        data: { url: $url }\\n    ) {\\n        __typename id url title subredditId subredditTitle subredditUrl\\n        redditPath isNsfw hasAudio fullLengthSource gfycatSource redgifsSource\\n        ownerAvatar username displayName favoriteCount isPaid tags\\n        commentsCount commentsRepliesCount isFavorite\\n        albumContent { mediaSources { url width height isOptimized } }\\n        mediaSources { url width height isOptimized }\\n        blurredMediaSources { url width height isOptimized }\\n    }\\n}\\n\",\"variables\":{\"url\":\"/some-title-a1b2\"},\"authorization\":\"cached\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "654", "content-type": "application/json", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/admin"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerFollowingExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "error": ["AuthenticationError", "Invalid login credentials"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "scrolller", "Logging in as u"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"query LoginQuery(\\n    $username: String!,\\n    $password: String!\\n) {\\n    login(\\n        username: $username,\\n        password: $password\\n    ) {\\n        username token expiresAt isAdmin status isPremium\\n    }\\n}\\n\",\"variables\":{\"username\":\"u\",\"password\":\"p\"},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "299", "content-type": "text/plain;charset=UTF-8", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/api/v2/graphql"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 4,
+ "subcategory": "following"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerFollowingExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "error": ["HttpError", "'400 Bad Request' for 'https://api.scrolller.com/api/v2/graphql'"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "scrolller", "Logging in as u"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"query LoginQuery(\\n    $username: String!,\\n    $password: String!\\n) {\\n    login(\\n        username: $username,\\n        password: $password\\n    ) {\\n        username token expiresAt isAdmin status isPremium\\n    }\\n}\\n\",\"variables\":{\"username\":\"u\",\"password\":\"p\"},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "299", "content-type": "text/plain;charset=UTF-8", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/api/v2/graphql"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 4,
+ "subcategory": "following"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "scrolller",
+ "class": "ScrolllerFollowingExtractor",
+ "directory": ["{category}", "{subredditTitle}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{id}{num:?_//>03}{title:? //[:230]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "scrolller", "Logging in as u"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"query LoginQuery(\\n    $username: String!,\\n    $password: String!\\n) {\\n    login(\\n        username: $username,\\n        password: $password\\n    ) {\\n        username token expiresAt isAdmin status isPremium\\n    }\\n}\\n\",\"variables\":{\"username\":\"u\",\"password\":\"p\"},\"authorization\":null}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "299", "content-type": "text/plain;charset=UTF-8", "origin": "https://scrolller.com", "referer": "https://scrolller.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.scrolller.com/api/v2/graphql"}
+ ],
+ "root": "https://scrolller.com",
+ "status": 0,
+ "subcategory": "following"
+}]

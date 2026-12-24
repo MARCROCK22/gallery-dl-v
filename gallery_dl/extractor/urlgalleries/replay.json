@@ -1,0 +1,18 @@
+{
+ "cases": [
+  {"url": "https://blog.urlgalleries.com/some_blog/12345/some-title",
+   "responses": [
+    {"url": "https://urlgalleries.com/some_blog/12345/some-title/?a=10000", "text": "<meta property=\"og:description\" content=\"Text. Published by Other Blog. More\">{\"datePublished\":\"2025-01-15T10:20:30Z\"}{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Some &amp; Blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\" Some &quot;Title&quot; \"}<div class=\"badgeCatsInner\"><a>one</a> <a>two &amp; three</a></div><a href=\"/no\"></a><section class=\"x\"><a href=\"/some_blog/1/a\"></a><a href=\"/some_blog/2/b\"></a></section><a href=\"/no\"></a>"},
+    {"url": "https://urlgalleries.com/some_blog/1/a", "text": "<script>var IMAGE_URL = \"https://example.org/view/1\";</script>"},
+    {"url": "https://urlgalleries.com/some_blog/2/b", "text": "x"}
+   ]},
+  {"url": "https://urlgalleries.com/some_blog/12345",
+   "responses": [
+    {"url": "https://urlgalleries.com/some_blog/12345/?a=10000", "text": "<meta property=\"og:description\" content=\"Text\">{\"datePublished\":\"2025-01-15T10:20:30Z\"}{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Some &amp; Blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\" Some &quot;Title&quot; \"}<div class=\"badgeCatsInner\"><a>one</a> <a>two &amp; three</a></div><a href=\"/no\"></a><section class=\"x\"></section><a href=\"/no\"></a>"}
+   ]},
+  {"url": "urlgalleries.com/b/1",
+   "responses": [
+    {"url": "https://urlgalleries.com/b/1/?a=10000", "text": ""}
+   ]}
+ ]
+}

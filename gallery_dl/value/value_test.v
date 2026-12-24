@@ -269,6 +269,7 @@ fn test_datetime() {
 	assert d.yearday() == 60
 	assert d.ordinal() == 738945
 	assert d.strftime('%Y-%m-%dT%H:%M:%S %a %A %b %B %j %I%p %y %f %% %U %W %V') == '2024-02-29T13:05:09 Thu Thursday Feb February 060 01PM 24 000120 % 08 09 09'
+	assert invalid_datetime.strftime('%Y-%m-%dT%H:%M:%S') == '1-01-01T00:00:00'
 	assert d.repr() == 'datetime.datetime(2024, 2, 29, 13, 5, 9, 120)'
 	assert DateTime{
 		...d
@@ -295,6 +296,12 @@ fn test_timedelta() {
 	assert TimeDelta{1_500_000}.total_seconds() == 1.5
 	a := new_datetime(2020, 1, 1, 0, 0, 0, 0)!
 	assert a.add(TimeDelta{86400 * 1_000_000})!.str() == '2020-01-02 00:00:00'
+	if _ := invalid_datetime.add(TimeDelta{-1}) {
+		assert false
+	} else {
+		assert error_name(err) == 'OverflowError'
+		assert err.msg() == 'date value out of range'
+	}
 }
 
 fn count_to(n int, emit Emit) ! {
@@ -647,6 +654,7 @@ fn test_custom_none() {
 	assert x.str() == 'None'
 	assert x.repr() == 'None'
 	assert x.idx(5)!.same(x)
+	assert x.get_or('key', 1).same(x)
 	assert x.call(v(1))!.same(x)
 	assert !x.same(none_)
 	assert json_dumps(x) == 'null'
@@ -690,4 +698,13 @@ fn test_json_dumps_exact() {
 fn test_json_dumps_delete() {
 	assert json_dumps(v('a\x7f')) == '"a\\u007f"'
 	assert json_dumps(v('a\x7f'), ensure_ascii: false) == '"a\x7f"'
+}
+
+fn test_os_error() {
+	missing := os_error(2, "it's")
+	assert missing.msg() == '[Errno 2] No such file or directory: "it\'s"'
+	assert (missing as PyError).name == 'FileNotFoundError'
+	full := os_error(28)
+	assert full.msg() == '[Errno 28] No space left on device'
+	assert (full as PyError).name == 'OSError'
 }

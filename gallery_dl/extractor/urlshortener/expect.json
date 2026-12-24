@@ -1,0 +1,98 @@
+[{
+ "archive": "",
+ "basecategory": "urlshortener",
+ "category": "bitly",
+ "class": "UrlshortenerLinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://example.org/page?x=1", {}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bit.ly/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://bit.ly/abcde"}
+ ],
+ "root": "https://bit.ly",
+ "status": 0,
+ "subcategory": "link"
+},
+{
+ "archive": "",
+ "basecategory": "urlshortener",
+ "category": "tco",
+ "class": "UrlshortenerLinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://example.org/other", {}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://t.co/"}, "method": "HEAD", "url": "https://t.co/AbCdE"}
+ ],
+ "root": "https://t.co",
+ "status": 0,
+ "subcategory": "link"
+},
+{
+ "archive": "",
+ "basecategory": "urlshortener",
+ "category": "tco",
+ "class": "UrlshortenerLinkExtractor",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "Unable to resolve short URL"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://t.co/"}, "method": "HEAD", "url": "https://t.co/none"}
+ ],
+ "root": "https://t.co",
+ "status": 0,
+ "subcategory": "link"
+},
+{
+ "archive": "",
+ "basecategory": "urlshortener",
+ "category": "bitly",
+ "class": "UrlshortenerLinkExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested URL could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bit.ly/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://bit.ly/missing"}
+ ],
+ "root": "https://bit.ly",
+ "status": 4,
+ "subcategory": "link"
+},
+{
+ "archive": "",
+ "basecategory": "urlshortener",
+ "category": "short.example.org",
+ "class": "UrlshortenerLinkExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "/relative", {}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://short.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://short.example.org/abc"}
+ ],
+ "root": "https://short.example.org",
+ "status": 0,
+ "subcategory": "link"
+}]

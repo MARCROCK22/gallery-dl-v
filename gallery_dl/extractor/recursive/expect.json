@@ -1,0 +1,131 @@
+[{
+ "archive": "",
+ "basecategory": "",
+ "category": "recursive",
+ "class": "RecursiveExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://example.org/1", {}],
+  ["queue", "http://example.org/2", "="],
+  ["queue", "https://example.org/3", "="],
+  ["queue", "https://example.org/1", "="]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/list"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": ""
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "recursive",
+ "class": "RecursiveExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/list"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": ""
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "recursive",
+ "class": "RecursiveExtractor",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://example.org/missing'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/missing"}
+ ],
+ "root": "",
+ "status": 4,
+ "subcategory": ""
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "recursive",
+ "class": "RecursiveExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://example.org/a.jpg", {}],
+  ["queue", "http://example.org/b?c=d", "="],
+  ["queue", "https://räksmörgås.example.org/é", "="]
+ ],
+ "order": [0, 0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": ""
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "recursive",
+ "class": "RecursiveExtractor",
+ "directory": ["{category}"],
+ "error": ["UnicodeDecodeError", "'utf-8' codec can't decode byte 0xff in position 20: invalid start byte"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": ""
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "recursive",
+ "class": "RecursiveExtractor",
+ "directory": ["{category}"],
+ "error": ["FileNotFoundError", "[Errno 2] No such file or directory: 'gallery_dl/extractor/recursive/testdata/missing.txt'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": ""
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "recursive",
+ "class": "RecursiveExtractor",
+ "directory": ["{category}"],
+ "error": ["IsADirectoryError", "[Errno 21] Is a directory: 'gallery_dl/extractor/recursive/testdata'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": ""
+}]

@@ -1,0 +1,63 @@
+{
+ "cases": [
+  {"url": "https://en.wikipedia.org/wiki/Some%20Title",
+   "responses": [
+    {"url": "https://en.wikipedia.org/w/api.php?generator=images&gimlimit=50&titles=Some+Title&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1", "json": {"batchcomplete": "", "query": {"pages": {"1": {"pageid": 1, "ns": 6, "title": "File:1 x.png", "imageinfo": [{"timestamp": "2020-01-02T03:04:05Z", "canonicaltitle": "File:A b.Png", "url": "https://upload.wikimedia.org/a/A b.Png", "sha1": "0123456789abcdef", "metadata": [{"name": "w", "value": 1}, {"name": "m", "value": [{"name": 0, "value": "x"}]}], "commonmetadata": [{"name": "Software", "value": "x"}], "extmetadata": {}}]}, "-2": {"pageid": -2, "ns": 6, "title": "File:-2 x.png", "imageinfo": [{"timestamp": "2020-01-02T03:04:05Z", "canonicaltitle": "File:C.svg", "url": "https://upload.wikimedia.org/a/C.svg", "sha1": "0123456789abcdef", "metadata": [{"name": "w", "value": 1}, {"name": "m", "value": [{"name": 0, "value": "x"}]}], "commonmetadata": [{"name": "Software", "value": "x"}], "extmetadata": {}}, {"timestamp": "2020-01-02T03:04:05Z", "canonicaltitle": "File:D:e.jpg", "url": "https://upload.wikimedia.org/a/D:e.jpg", "sha1": "0123456789abcdef", "metadata": [], "commonmetadata": null, "extmetadata": {}}]}}}, "continue": {"gimcontinue": "1|x", "continue": "gimcontinue||"}}},
+    {"url": "https://en.wikipedia.org/w/api.php?generator=images&gimlimit=50&titles=Some+Title&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1&gimcontinue=1%7Cx&continue=gimcontinue%7C%7C", "json": {"batchcomplete": "", "query": {"pages": {"9": {"pageid": 9, "ns": 6, "title": "File:9 x.png"}, "3": {"pageid": 3, "ns": 6, "title": "File:3 x.png", "imageinfo": [{"filemissing": "", "canonicaltitle": "File:Gone.png"}, {"timestamp": "2020-01-02T03:04:05Z", "canonicaltitle": "File:F", "url": "https://upload.wikimedia.org/a/F", "sha1": "0123456789abcdef", "metadata": [{"name": "w", "value": 1}, {"name": "m", "value": [{"name": 0, "value": "x"}]}], "commonmetadata": [{"name": "Software", "value": "x"}], "extmetadata": {}}]}}}, "warnings": {"main": {"*": "w"}}}}
+   ]},
+  {"url": "de.wiktionary.org/index.php/File:X%C3%A4.png?x=1", "options": {"image-revisions": 3, "format": "webp"},
+   "responses": [
+    {"url": "https://de.wiktionary.org/w/api.php?titles=File%3AX%C3%A4.png&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=3", "json": {"batchcomplete": "", "query": {"pages": {"1": {"pageid": 1, "ns": 6, "title": "File:1 x.png", "imageinfo": [{"timestamp": "2020-01-02T03:04:05Z", "canonicaltitle": "File:Xä.png", "url": "https://upload.wikimedia.org/a/Xä.png", "sha1": "0123456789abcdef", "metadata": [{"name": "w", "value": 1}, {"name": "m", "value": [{"name": 0, "value": "x"}]}], "commonmetadata": [{"name": "Software", "value": "x"}], "extmetadata": {}}, {"timestamp": "2020-01-02T03:04:05Z", "canonicaltitle": "File:Xä.png", "url": "https://u/x.png?a=1", "sha1": "0123456789abcdef", "metadata": [{"name": "w", "value": 1}, {"name": "m", "value": [{"name": 0, "value": "x"}]}], "commonmetadata": [{"name": "Software", "value": "x"}], "extmetadata": {}}]}}}}}
+   ]},
+  {"url": "https://commons.wikimedia.org/wiki/Category:Cats_1", "options": {"limit": 10},
+   "responses": [
+    {"url": "https://commons.wikimedia.org/w/api.php?generator=categorymembers&gcmtitle=Category%3ACats_1&gcmtype=file&gcmlimit=10&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1", "json": {"batchcomplete": "", "query": {"pages": {"1": {"pageid": 1, "ns": 6, "title": "File:1 x.png", "imageinfo": [{"timestamp": "2020-01-02T03:04:05Z", "canonicaltitle": "File:A.png", "url": "https://upload.wikimedia.org/a/A.png", "sha1": "0123456789abcdef", "metadata": [{"name": "w", "value": 1}, {"name": "m", "value": [{"name": 0, "value": "x"}]}], "commonmetadata": [{"name": "Software", "value": "x"}], "extmetadata": {}}]}}}, "continue": {"gcmcontinue": "f"}}},
+    {"url": "https://commons.wikimedia.org/w/api.php?generator=categorymembers&gcmtitle=Category%3ACats_1&gcmtype=file&gcmlimit=10&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1&gcmcontinue=f", "json": {"batchcomplete": ""}},
+    {"url": "https://commons.wikimedia.org/w/api.php?generator=categorymembers&gcmtitle=Category%3ACats_1&gcmtype=subcat&gcmlimit=10&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1&gcmcontinue=f", "json": {"batchcomplete": "", "query": {"pages": {"5": {"pageid": 5, "ns": 14, "title": "Category:Big Cats"}}}}}
+   ]},
+  {"url": "https://species.wikimedia.org/wiki/category:X", "options": {"wikispecies": {"subcategories": false}},
+   "responses": [
+    {"url": "https://species.wikimedia.org/w/api.php?generator=categorymembers&gcmtitle=category%3AX&gcmtype=file&gcmlimit=50&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1", "json": {"error": {"code": "bad", "info": "Some info"}}}
+   ]},
+  {"url": "https://some-wiki.fandom.com/fr/wiki/Page",
+   "responses": [
+    {"url": "https://some-wiki.fandom.com/fr/api.php?generator=images&gimlimit=50&titles=Page&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1", "json": {"batchcomplete": "", "query": {"pages": {"1": {"pageid": 1, "ns": 6, "title": "File:1 x.png", "imageinfo": [{"timestamp": "2020-01-02T03:04:05Z", "canonicaltitle": "File:A.png", "url": "https://static.wikia.nocookie.net/a/A.png/revision/latest?cb=1", "sha1": "0123456789abcdef", "metadata": [{"name": "w", "value": 1}, {"name": "m", "value": [{"name": 0, "value": "x"}]}], "commonmetadata": [{"name": "Software", "value": "x"}], "extmetadata": {}}]}}}}}
+   ]},
+  {"url": "https://some-wiki.fandom.com/",
+   "responses": [
+    {"url": "https://some-wiki.fandom.com/api.php?generator=allpages&gapnamespace=6&gaplimit=50&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1", "json": {"batchcomplete": "", "query": {"pages": {}}}}
+   ]},
+  {"url": "https://game.wiki.gg/wiki/:Odd", "options": {"wikigg-game": {"format": ""}},
+   "responses": [
+    {"url": "https://game.wiki.gg/api.php?generator=images&gimlimit=50&titles=%3AOdd&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1", "json": {"batchcomplete": "", "query": {"pages": {"1": {"pageid": 1, "ns": 6, "title": "File:1 x.png", "imageinfo": [{"timestamp": "2020-01-02T03:04:05Z", "canonicaltitle": "File:x.png", "url": "https://upload.wikimedia.org/a/x.png", "sha1": "0123456789abcdef", "metadata": [{"name": "w", "value": 1}, {"name": "m", "value": [{"name": 0, "value": "x"}]}], "extmetadata": {}}]}}}}}
+   ]},
+  {"url": "https://azurlane.koumakan.jp/wiki/X",
+   "responses": [
+    {"url": "https://azurlane.koumakan.jp/w/api.php?generator=images&gimlimit=50&titles=X&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1", "json": {"batchcomplete": "", "query": {"pages": {}}}}
+   ]},
+  {"url": "https://www.pidgi.net", "options": {"retries": 0},
+   "responses": [
+    {"url": "https://www.pidgi.net/wiki/api.php?generator=allpages&gapnamespace=6&gaplimit=50&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1", "status": 500, "reason": "Error", "text": ""}
+   ]},
+  {"url": "https://en.wikipedia.org/ab",
+   "responses": [
+    
+   ]},
+  {"url": "wikimedia:https://wiki.example.org/wiki/P",
+   "responses": [
+    {"url": "https://wiki.example.org/api.php", "method": "HEAD", "status": 404, "reason": "Not Found", "text": ""},
+    {"url": "https://wiki.example.org/w/api.php", "method": "HEAD", "text": ""},
+    {"url": "https://wiki.example.org/w/api.php?generator=images&gimlimit=50&titles=P&action=query&format=json&prop=imageinfo&iiprop=timestamp%7Cuser%7Cuserid%7Ccomment%7Ccanonicaltitle%7Curl%7Csize%7Csha1%7Cmime%7Cmetadata%7Ccommonmetadata%7Cextmetadata%7Cbitdepth&iilimit=1", "json": {"batchcomplete": "", "query": {"pages": {}}}}
+   ]},
+  {"url": "wikimedia:https://wiki2.example.org/w",
+   "responses": [
+    
+   ]},
+  {"url": "wikimedia:https://wiki2.example.org/wiki/P",
+   "responses": [
+    {"url": "https://wiki2.example.org/api.php", "method": "HEAD", "status": 404, "reason": "Not Found", "text": ""},
+    {"url": "https://wiki2.example.org/w/api.php", "method": "HEAD", "status": 404, "reason": "Not Found", "text": ""},
+    {"url": "https://wiki2.example.org/wiki/api.php", "method": "HEAD", "status": 404, "reason": "Not Found", "text": ""}
+   ]}
+ ]
+}

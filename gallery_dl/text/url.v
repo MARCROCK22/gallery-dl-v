@@ -32,7 +32,8 @@ pub fn quote_plus(s string, safe ...string) string {
 	return quote(s, (safe[0] or { '' }) + ' ').replace(' ', '+')
 }
 
-fn unquote_bytes(s string) []u8 {
+// unquote_bytes is urllib.parse.unquote_to_bytes(s).
+pub fn unquote_bytes(s string) []u8 {
 	mut out := []u8{cap: s.len}
 	mut i := 0
 	for i < s.len {

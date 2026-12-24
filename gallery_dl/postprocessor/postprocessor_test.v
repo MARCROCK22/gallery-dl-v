@@ -204,7 +204,7 @@ fn test_log_actions() {
 	interrupt.check()!
 
 	res = ''
-	m.create('exec', '{"command": "a", "archive": "${basedir}/missing/x.sqlite3"}') or {
+	m.create('exec', '{"command": "a", "archive": "${basedir}"}') or {
 		res = message(err)
 	}
 	assert res == stop

@@ -150,7 +150,9 @@ pub fn datetime_from_micros(micros i64) !DateTime {
 
 // add is the date plus a timedelta.
 pub fn (d DateTime) add(t TimeDelta) !DateTime {
-	r := datetime_from_micros(d.micros() + t.micros)!
+	r := datetime_from_micros(d.micros() + t.micros) or {
+		return new_error('OverflowError', 'date value out of range')
+	}
 	return DateTime{
 		...r
 		offset:  d.offset

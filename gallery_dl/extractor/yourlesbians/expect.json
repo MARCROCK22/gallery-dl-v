@@ -1,0 +1,102 @@
+[{
+ "archive": "{title}/{num}",
+ "basecategory": "",
+ "category": "yourlesbians",
+ "class": "YourlesbiansAlbumExtractor",
+ "directory": ["{category}", "{title}"],
+ "filename": "{num:>03} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_thumbnail": "https://yourlesbians.com/t.jpg", "album_url": "https://yourlesbians.com/album/a-b/", "count": 2, "description": "Text", "tags": ["Tags:", "one", ",", "two & 3"], "title": "A & B"}],
+  ["url", "https://yourlesbians.com/get_image/1/h/a.b.JPG/", {"album_thumbnail": "https://yourlesbians.com/t.jpg", "album_url": "https://yourlesbians.com/album/a-b/", "count": 2, "description": "Text", "extension": "JPG", "filename": "a.b", "num": 1, "tags": ["Tags:", "one", ",", "two & 3"], "title": "A & B"}],
+  ["url", "https://yourlesbians.com/get_image/1/h/noext/", {"album_thumbnail": "https://yourlesbians.com/t.jpg", "album_url": "https://yourlesbians.com/album/a-b/", "count": 2, "description": "Text", "extension": "noext", "filename": "", "num": 2, "tags": ["Tags:", "one", ",", "two & 3"], "title": "A & B"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://yourlesbians.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://yourlesbians.com/album/a-b/"}
+ ],
+ "root": "https://yourlesbians.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{title}/{num}",
+ "basecategory": "",
+ "category": "yourlesbians",
+ "class": "YourlesbiansAlbumExtractor",
+ "directory": ["{category}", "{title}"],
+ "filename": "{num:>03} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_thumbnail": "https://yourlesbians.com/t.jpg", "album_url": "https://yourlesbians.com/album/a-b/", "count": 0, "description": "", "tags": ["Tags:", "one", ",", "two & 3"], "title": "A & B"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://yourlesbians.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://yourlesbians.com/album/c"}
+ ],
+ "root": "https://yourlesbians.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{title}/{num}",
+ "basecategory": "",
+ "category": "yourlesbians",
+ "class": "YourlesbiansAlbumExtractor",
+ "directory": ["{category}", "{title}"],
+ "filename": "{num:>03} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_thumbnail": "", "album_url": "", "count": 2, "description": "", "tags": [], "title": ""}],
+  ["url", "https://yourlesbians.com/x/2.png/", {"album_thumbnail": "", "album_url": "", "count": 2, "description": "", "extension": "png", "filename": "2", "num": 2, "tags": [], "title": ""}],
+  ["url", "https://yourlesbians.com/x/1.jpg/", {"album_thumbnail": "", "album_url": "", "count": 2, "description": "", "extension": "jpg", "filename": "1", "num": 1, "tags": [], "title": ""}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://yourlesbians.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://yourlesbians.com/album/d/"}
+ ],
+ "root": "https://yourlesbians.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{title}/{num}",
+ "basecategory": "",
+ "category": "yourlesbians",
+ "class": "YourlesbiansAlbumExtractor",
+ "directory": ["{category}", "{title}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{num:>03} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://yourlesbians.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://yourlesbians.com/album/e/"}
+ ],
+ "root": "https://yourlesbians.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{title}/{num}",
+ "basecategory": "",
+ "category": "yourlesbians",
+ "class": "YourlesbiansAlbumExtractor",
+ "directory": ["{category}", "{title}"],
+ "error": ["NotFoundError", "Requested album could not be found"],
+ "filename": "{num:>03} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://yourlesbians.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://yourlesbians.com/album/f/"}
+ ],
+ "root": "https://yourlesbians.com",
+ "status": 4,
+ "subcategory": "album"
+}]

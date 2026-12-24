@@ -1,0 +1,161 @@
+[{
+ "archive": "{boardUri}_{postId}_{num}",
+ "basecategory": "lynxchan",
+ "category": "bbw-chan",
+ "class": "LynxchanThreadExtractor",
+ "directory": ["{category}", "{boardUri}", "{threadId} {subject|message[:50]}"],
+ "filename": "{postId}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"boardUri": "bbwdraw", "files": [{"mime": "image/png", "originalName": "one.two.PNG", "path": "/.media/aa.png", "size": 5}, {"mime": "image/png", "originalName": "noext", "path": "/.media/bb", "size": 5}], "message": "x", "postId": 499, "subject": null, "threadId": 499}],
+  ["url", "https://bbw-chan.link/.media/aa.png", {"boardUri": "bbwdraw", "extension": "png", "filename": "one.two", "message": "x", "mime": "image/png", "num": 0, "originalName": "one.two.PNG", "path": "/.media/aa.png", "postId": 499, "size": 5, "subject": null, "threadId": 499}],
+  ["url", "https://bbw-chan.link/.media/bb", {"boardUri": "bbwdraw", "extension": "", "filename": "noext", "message": "x", "mime": "image/png", "num": 1, "originalName": "noext", "path": "/.media/bb", "postId": 499, "size": 5, "subject": null, "threadId": 499}],
+  ["url", "https://bbw-chan.link/.media/cc.webm", {"boardUri": "bbwdraw", "extension": "webm", "filename": "clip 1", "message": "z", "mime": "image/png", "num": 0, "originalName": "clip%201.webm", "path": "/.media/cc.webm", "postId": 501, "size": 5, "subject": null, "threadId": 499}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bbw-chan.link/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bbw-chan.link/bbwdraw/res/499.json"}
+ ],
+ "root": "https://bbw-chan.link",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{boardUri}_{postId}_{num}",
+ "basecategory": "lynxchan",
+ "category": "endchan",
+ "class": "LynxchanThreadExtractor",
+ "directory": ["{category}", "{boardUri}", "{threadId} {subject|message[:50]}"],
+ "filename": "{postId}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"files": [{"mime": "image/png", "originalName": null, "path": "/a.png", "size": 5}], "postId": 193, "threadId": 193}],
+  ["url", "https://endchan.gg/a.png", {"extension": "", "filename": "", "mime": "image/png", "num": 0, "originalName": null, "path": "/a.png", "postId": 193, "size": 5, "threadId": 193}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://endchan.gg/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://endchan.gg/yuri/res/193.json"}
+ ],
+ "root": "https://endchan.gg",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{boardUri}_{postId}_{num}",
+ "basecategory": "lynxchan",
+ "category": "kohlchan",
+ "class": "LynxchanThreadExtractor",
+ "directory": ["{category}", "{boardUri}", "{threadId} {subject|message[:50]}"],
+ "error": ["KeyError", "'path'"],
+ "filename": "{postId}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"files": [{"originalName": "x"}], "postId": 12, "threadId": 12}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://kohlchan.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://kohlchan.net/a/res/12.json"}
+ ],
+ "root": "https://kohlchan.net",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{boardUri}_{postId}_{num}",
+ "basecategory": "lynxchan",
+ "category": "kohlchan",
+ "class": "LynxchanThreadExtractor",
+ "directory": ["{category}", "{boardUri}", "{threadId} {subject|message[:50]}"],
+ "error": ["KeyError", "'threadId'"],
+ "filename": "{postId}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://kohlchan.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://kohlchan.net/a/res/13.json"}
+ ],
+ "root": "https://kohlchan.net",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{boardUri}_{postId}_{num}",
+ "basecategory": "lynxchan",
+ "category": "chan.example.org",
+ "class": "LynxchanThreadExtractor",
+ "directory": ["{category}", "{boardUri}", "{threadId} {subject|message[:50]}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://chan.example.org/a/res/404.json'"],
+ "filename": "{postId}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://chan.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://chan.example.org/a/res/404.json"}
+ ],
+ "root": "https://chan.example.org",
+ "status": 4,
+ "subcategory": "thread"
+},
+{
+ "archive": "",
+ "basecategory": "lynxchan",
+ "category": "endchan",
+ "class": "LynxchanBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://endchan.org/yuri/res/1.html", {"_extractor": "LynxchanThreadExtractor", "subject": "a", "threadId": 1}],
+  ["queue", "https://endchan.org/yuri/res/2.html", {"_extractor": "LynxchanThreadExtractor", "threadId": 2}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://endchan.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://endchan.org/yuri/catalog.json"}
+ ],
+ "root": "https://endchan.org",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "lynxchan",
+ "category": "bbw-chan",
+ "class": "LynxchanBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bbw-chan.link/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bbw-chan.link/bbwdraw/catalog.json"}
+ ],
+ "root": "https://bbw-chan.link",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "lynxchan",
+ "category": "kohlchan",
+ "class": "LynxchanBoardExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'threadId'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://kohlchan.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://kohlchan.net/a/catalog.json"}
+ ],
+ "root": "https://kohlchan.net",
+ "status": 0,
+ "subcategory": "board"
+}]

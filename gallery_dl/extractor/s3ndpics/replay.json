@@ -1,0 +1,50 @@
+{
+ "cases": [
+  {"url": "https://s3nd.pics/post/01ab?context=search",
+   "responses": [
+    {"url": "https://s3nd.pics/api/posts/01ab", "json": {"post": {"_id": "000000000000000000000001", "userId": {"_id": "u1", "username": "name"}, "createdAt": "2025-10-01T08:36:25.123Z", "updatedAt": "2025-10-02T08:36:25.000Z", "title": "T", "files": [{"type": "image", "url": "uploads/u1/1-0.JPeG"}, {"type": "image", "url": "uploads/u1/1-1.JPeG"}]}}}
+   ]},
+  {"url": "https://s3nd.pics/post/02",
+   "responses": [
+    {"url": "https://s3nd.pics/api/posts/02", "json": {"post": {"createdAt": "2025-10-01T08:36:25.123Z", "updatedAt": null, "title": "T"}}}
+   ]},
+  {"url": "https://s3nd.pics/post/03",
+   "responses": [
+    {"url": "https://s3nd.pics/api/posts/03", "json": {"post": {"_id": "000000000000000000000003", "userId": {"_id": "u1", "username": "name"}, "updatedAt": "2025-10-02T08:36:25.000Z", "title": "T", "files": [{"type": "image", "url": "uploads/u1/3-0.JPeG"}, {"type": "image", "url": "uploads/u1/3-1.JPeG"}]}}}
+   ]},
+  {"url": "https://s3nd.pics/post/04",
+   "responses": [
+    {"url": "https://s3nd.pics/api/posts/04", "json": {"post": {"_id": "000000000000000000000004", "userId": {"_id": "u1", "username": "name"}, "createdAt": "2025-10-01T08:36:25.123Z", "updatedAt": "2025-10-02T08:36:25.000Z", "title": "T", "files": null}}}
+   ]},
+  {"url": "https://s3nd.pics/post/05",
+   "responses": [
+    {"url": "https://s3nd.pics/api/posts/05", "json": {"post": {"_id": "000000000000000000000005", "userId": {"_id": "u1", "username": "name"}, "createdAt": "2025-10-01T08:36:25.123Z", "updatedAt": "2025-10-02T08:36:25.000Z", "title": "T", "files": [{"type": "video", "url": "uploads/u1/v.mp4"}, {"url": "x"}]}}}
+   ]},
+  {"url": "https://www.s3nd.pics/user/name",
+   "responses": [
+    {"url": "https://s3nd.pics/api/users/username/name", "json": {"user": {"_id": "u1", "username": "name"}}},
+    {"url": "https://s3nd.pics/api/posts?userId=u1&limit=12&sortBy=newest&page=1", "json": {"posts": [{"_id": "000000000000000000000001", "userId": {"_id": "u1", "username": "name"}, "createdAt": "2025-10-01T08:36:25.123Z", "updatedAt": "2025-10-02T08:36:25.000Z", "title": "T", "files": [{"type": "image", "url": "uploads/u1/1-0.JPeG"}, {"type": "image", "url": "uploads/u1/1-1.JPeG"}]}, {"_id": "000000000000000000000002", "userId": {"_id": "u1", "username": "name"}, "createdAt": "2025-10-01T08:36:25.123Z", "updatedAt": "2025-10-02T08:36:25.000Z", "title": "T", "files": [{"type": "image", "url": "uploads/u1/2-0.JPeG"}]}], "pagination": {"total": 3, "pages": 2}}},
+    {"url": "https://s3nd.pics/api/posts?userId=u1&limit=12&sortBy=newest&page=2", "json": {"posts": [{"_id": "000000000000000000000003", "userId": {"_id": "u1", "username": "name"}, "createdAt": "2025-10-01T08:36:25.123Z", "updatedAt": "2025-10-02T08:36:25.000Z", "title": "T", "files": []}], "pagination": {"total": 4, "pages": 2}}}
+   ]},
+  {"url": "https://s3nd.pics/user/none",
+   "responses": [
+    {"url": "https://s3nd.pics/api/users/username/none", "status": 404, "reason": "Not Found", "json": {}}
+   ]},
+  {"url": "https://s3nd.pics/search?tag=%23me+me&tags=x&page=5",
+   "responses": [
+    {"url": "https://s3nd.pics/api/posts?tag=%23me+me&tags=x&page=1&limit=20", "json": {"posts": [{"_id": "000000000000000000000001", "userId": {"_id": "u1", "username": "name"}, "createdAt": "2025-10-01T08:36:25.123Z", "updatedAt": "2025-10-02T08:36:25.000Z", "title": "T", "files": [{"type": "image", "url": "uploads/u1/1-0.JPeG"}]}], "pagination": {"total": 1, "pages": 1}}}
+   ]},
+  {"url": "https://s3nd.pics/search/?tags=a&limit=2",
+   "responses": [
+    {"url": "https://s3nd.pics/api/posts?tags=a&limit=2&page=1", "json": {"posts": [], "pagination": {"total": 0, "pages": 0}}}
+   ]},
+  {"url": "https://s3nd.pics/search?q=b",
+   "responses": [
+    {"url": "https://s3nd.pics/api/posts?q=b&limit=20&page=1", "json": {"posts": [], "pagination": {"total": 0}}}
+   ]},
+  {"url": "https://s3nd.pics/search?sortBy=newest",
+   "responses": [
+    {"url": "https://s3nd.pics/api/posts?sortBy=newest&limit=20&page=1", "json": {"posts": [], "pagination": {"total": 0, "pages": 1}}}
+   ]}
+ ]
+}

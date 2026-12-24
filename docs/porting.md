@@ -146,7 +146,7 @@ A method cannot be stored in a variable: use a closure, `fn [mut x] (emit Emit) 
 | `yield Message.Url, url, data` | `x.yield_url(url, data)!` |
 | `data["_extractor"] = X`, `yield Message.Queue, url, data` | `data.set('_extractor', 'X')`, `x.yield_queue(url, data)!` |
 | `self._dispatch_extractors(((A, url), ...), ("posts",))` | `x.dispatch_extractors([['A', url], ...], default: ['posts'])!` |
-| `data["_fallback"] = (url,)`; a generator | `data.set('_fallback', [url])`; `value.func('fallback', fn (args []Value) !Value { return v(list) })` if it makes requests, else the list |
+| `data["_fallback"] = (url,)`; a generator | `data.set('_fallback', [url])`; `value.func('fallback', fn (args []Value) !Value { return v(list) })` if it makes requests, or `value.iterator('generator', next)` if it makes one for each URL, else the list |
 | `self._get_auth_info()` | `username, password := x.get_auth_info()!`; `password.str()` asks for it |
 | `self.cache(self._login_impl, username, password, _exp=N, _mem=False)` | `x.cache('site._login_impl-${username}', fn [mut x] () !Value {...}, exp: N, mem: false)!` |
 | `self.cookies_check(("a",))`, `cookies_update(d)`, `self.cookies.set(...)` | `x.cookies_check(['a'])`, `x.cookies_update(d)`, `x.cookies.set(...)` |
@@ -196,10 +196,16 @@ a response or an option can reach: a line that is not reached is a line whose po
 - `options` is the `extractor` object of the configuration; it can have a `{"SITE": {...}}` object.
 - A response has `json`, `text` or `base64`. It is used once, in the order of the list; the last one for
   a URL is used again when all are used up. A `*` at the end of `url` stands for anything.
-- `cache` sets cached values: `{"site._login_impl-u": ...}`. `skip` calls `skip_files` and the like
+- `cache` sets cached values: `{"site._login_impl-u": ...}`; `{"$cookies": "..."}` is a cached cookie jar
+  with the cookies of that text of a cookies.txt file. `skip` calls `skip_files` and the like
   after the initialization: `{"files": 100}`, and `"import_blacklist": true` calls that method.
   `limit` ends a case after so many messages. `class` names the extractor class where the URL alone
-  does not choose it.
+  does not choose it. `"fresh": true` gives a case a process of its own, for an extractor that does
+  something only the first time.
+- An extractor that asks the user or waits for a browser gets `input`, the text of its standard input,
+  and `callback`, what is sent to the local server that it listens on; `expect.json` then has the
+  answer. `show_cache` adds what is in the cache at the end of the case. What an extractor writes to
+  its standard output is always compared.
 - The responses are made up, short, and have only what the extractor looks at. No copies of real pages,
   no real people.
 

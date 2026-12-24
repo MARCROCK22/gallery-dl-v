@@ -1,0 +1,123 @@
+[{
+ "archive": "{presentation}_{num}",
+ "basecategory": "",
+ "category": "slideshare",
+ "class": "SlidesharePresentationExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{presentation}-{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "date": {"$date": "2015-05-20T17:38:21"}, "description": "text", "likes": 3, "presentation": "some-title", "title": "A title", "user": "Someone", "views": 12}],
+  ["url", "https://image.example.org/some-1/2/95/Some-Title-1-1024.jpg", {"count": 3, "date": {"$date": "2015-05-20T17:38:21"}, "description": "text", "extension": "jpg", "filename": "Some-Title-1-1024", "likes": 3, "num": 1, "presentation": "some-title", "title": "A title", "user": "Someone", "views": 12}],
+  ["url", "https://image.example.org/some-1/2/95/Some-Title-2-1024.jpg", {"count": 3, "date": {"$date": "2015-05-20T17:38:21"}, "description": "text", "extension": "jpg", "filename": "Some-Title-2-1024", "likes": 3, "num": 2, "presentation": "some-title", "title": "A title", "user": "Someone", "views": 12}],
+  ["url", "https://image.example.org/some-1/2/95/Some-Title-3-1024.jpg", {"count": 3, "date": {"$date": "2015-05-20T17:38:21"}, "description": "text", "extension": "jpg", "filename": "Some-Title-3-1024", "likes": 3, "num": 3, "presentation": "some-title", "title": "A title", "user": "Someone", "views": 12}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.slideshare.net/Some%20One/some-title"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "presentation"
+},
+{
+ "archive": "{presentation}_{num}",
+ "basecategory": "",
+ "category": "slideshare",
+ "class": "SlidesharePresentationExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{presentation}-{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "date": {"$date": null}, "description": "text", "likes": 3, "presentation": "some-title", "title": "A title", "user": "Someone", "views": null}],
+  ["url", "https://image.example.org/some-1/2/95/Some-Title-3-1024.jpg", {"count": 3, "date": {"$date": null}, "description": "text", "extension": "jpg", "filename": "Some-Title-3-1024", "likes": 3, "num": 3, "presentation": "some-title", "title": "A title", "user": "Someone", "views": null}],
+  ["url", "https://image.example.org/some-1/2/95/Some-Title-2-1024.jpg", {"count": 3, "date": {"$date": null}, "description": "text", "extension": "jpg", "filename": "Some-Title-2-1024", "likes": 3, "num": 2, "presentation": "some-title", "title": "A title", "user": "Someone", "views": null}],
+  ["url", "https://image.example.org/some-1/2/95/Some-Title-1-1024.jpg", {"count": 3, "date": {"$date": null}, "description": "text", "extension": "jpg", "filename": "Some-Title-1-1024", "likes": 3, "num": 1, "presentation": "some-title", "title": "A title", "user": "Someone", "views": null}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.slideshare.net/someone/some-title"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "presentation"
+},
+{
+ "archive": "{presentation}_{num}",
+ "basecategory": "",
+ "category": "slideshare",
+ "class": "SlidesharePresentationExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'strip'"],
+ "filename": "{presentation}-{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.slideshare.net/someone/null"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "presentation"
+},
+{
+ "archive": "{presentation}_{num}",
+ "basecategory": "",
+ "category": "slideshare",
+ "class": "SlidesharePresentationExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{presentation}-{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "date": {"$date": "2015-05-20T17:38:21"}, "description": "text", "likes": 3, "presentation": "empty", "title": "A title", "user": "Someone", "views": 12}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.slideshare.net/someone/empty"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "presentation"
+},
+{
+ "archive": "{presentation}_{num}",
+ "basecategory": "",
+ "category": "slideshare",
+ "class": "SlidesharePresentationExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["NotFoundError", "Requested presentation could not be found"],
+ "filename": "{presentation}-{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.slideshare.net/someone/gone"}
+ ],
+ "root": "",
+ "status": 4,
+ "subcategory": "presentation"
+},
+{
+ "archive": "{presentation}_{num}",
+ "basecategory": "",
+ "category": "slideshare",
+ "class": "SlidesharePresentationExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{presentation}-{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.slideshare.net/someone/other"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "presentation"
+}]

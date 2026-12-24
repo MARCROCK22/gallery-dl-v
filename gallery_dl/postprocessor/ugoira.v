@@ -676,8 +676,7 @@ fn delay_is_uniform(frames Value) !bool {
 
 // utime_error is an OSError without the path, which Python does not have there.
 fn utime_error(errno int) IError {
-	err := value.os_error(errno, '')
-	return new_error(value.error_name(err), err.msg().all_before_last(': '))
+	return value.os_error(errno)
 }
 
 // temporary_directory is tempfile.mkdtemp().

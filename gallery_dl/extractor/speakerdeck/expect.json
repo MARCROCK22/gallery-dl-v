@@ -1,0 +1,82 @@
+[{
+ "archive": "{presentation}_{num}",
+ "basecategory": "",
+ "category": "speakerdeck",
+ "class": "SpeakerdeckPresentationExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{presentation}-{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "Some One", "count": 2, "presentation": "a-title", "presentation_id": "0a1b", "title": "A title", "user": "some-one"}],
+  ["url", "https://files.example.org/0a1b/slide_0.jpg", {"author": "Some One", "count": 2, "extension": "jpg", "filename": "slide_0", "num": 1, "presentation": "a-title", "presentation_id": "0a1b", "title": "A title", "user": "some-one"}],
+  ["url", "https://files.example.org/0a1b/slide_1.JPG?1", {"author": "Some One", "count": 2, "extension": "jpg", "filename": "slide_1", "num": 2, "presentation": "a-title", "presentation_id": "0a1b", "title": "A title", "user": "some-one"}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://speakerdeck.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://speakerdeck.com/oembed.json?url=https%3A%2F%2Fspeakerdeck.com%2Fsome-one%2Fa-title"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://speakerdeck.com/player/0a1b"}
+ ],
+ "root": "https://speakerdeck.com",
+ "status": 0,
+ "subcategory": "presentation"
+},
+{
+ "archive": "{presentation}_{num}",
+ "basecategory": "",
+ "category": "speakerdeck",
+ "class": "SpeakerdeckPresentationExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{presentation}-{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": null, "count": 0, "presentation": "null", "presentation_id": "", "title": null, "user": "some-one"}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://speakerdeck.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://speakerdeck.com/oembed.json?url=https%3A%2F%2Fspeakerdeck.com%2Fsome-one%2Fnull"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://speakerdeck.com/player/"}
+ ],
+ "root": "https://speakerdeck.com",
+ "status": 0,
+ "subcategory": "presentation"
+},
+{
+ "archive": "{presentation}_{num}",
+ "basecategory": "",
+ "category": "speakerdeck",
+ "class": "SpeakerdeckPresentationExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["KeyError", "'title'"],
+ "filename": "{presentation}-{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://speakerdeck.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://speakerdeck.com/oembed.json?url=https%3A%2F%2Fspeakerdeck.com%2Fsome-one%2Fkeys"}
+ ],
+ "root": "https://speakerdeck.com",
+ "status": 0,
+ "subcategory": "presentation"
+},
+{
+ "archive": "{presentation}_{num}",
+ "basecategory": "",
+ "category": "speakerdeck",
+ "class": "SpeakerdeckPresentationExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://speakerdeck.com/oembed.json?url=https%3A%2F%2Fspeakerdeck.com%2Fsome-one%2Fgone'"],
+ "filename": "{presentation}-{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://speakerdeck.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://speakerdeck.com/oembed.json?url=https%3A%2F%2Fspeakerdeck.com%2Fsome-one%2Fgone"}
+ ],
+ "root": "https://speakerdeck.com",
+ "status": 4,
+ "subcategory": "presentation"
+}]

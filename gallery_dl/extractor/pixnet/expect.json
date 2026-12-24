@@ -1,0 +1,244 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixnet",
+ "class": "PixnetImageExtractor",
+ "directory": ["{category}", "{blog}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"blog": "nick", "extension": "jpg", "filename": "a.photo", "id": 456, "title": "a.photo.jpg", "url": "https://pic.example.net/nick/album/456-x_y.jpg", "user": "nick name", "width": 1}],
+  ["url", "https://pic.example.net/nick/album/456-x_y.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nick.pixnet.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.pixnet.cc/oembed?url=https%3A%2F%2Fnick.pixnet.net%2Falbum%2Fphoto%2F123&format=json"}
+ ],
+ "root": "https://nick.pixnet.net",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixnet",
+ "class": "PixnetImageExtractor",
+ "directory": ["{category}", "{blog}"],
+ "error": ["KeyError", "'author_name'"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nick.pixnet.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.pixnet.cc/oembed?url=https%3A%2F%2Fnick.pixnet.net%2Falbum%2Fphoto%2F124&format=json"}
+ ],
+ "root": "https://nick.pixnet.net",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixnet",
+ "class": "PixnetImageExtractor",
+ "directory": ["{category}", "{blog}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'rpartition'"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nick.pixnet.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.pixnet.cc/oembed?url=https%3A%2F%2Fnick.pixnet.net%2Falbum%2Fphoto%2F125&format=json"}
+ ],
+ "root": "https://nick.pixnet.net",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixnet",
+ "class": "PixnetSetExtractor",
+ "directory": ["{category}", "{blog}", "{folder_id} {folder_title}", "{set_id} {set_title}"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"blog": "nick", "folder_id": 77, "folder_title": "Folder & name", "set_id": 88, "set_title": "Set <name>", "user": "nick (a)"}],
+  ["url", "https://pic.example.net/nick/album/1.jpg", {"blog": "nick", "extension": "jpg", "filename": "A &amp; B", "folder_id": 77, "folder_title": "Folder & name", "id": 1, "num": 1, "set_id": 88, "set_title": "Set <name>", "url": "https://pic.example.net/nick/album/1.jpg", "user": "nick (a)"}],
+  ["url", "https://pic.example.net/nick/album/1.png", {"blog": "nick", "extension": "png", "filename": null, "folder_id": 77, "folder_title": "Folder & name", "id": 2, "num": 2, "set_id": 88, "set_title": "Set <name>", "url": "https://pic.example.net/nick/album/1.png", "user": "nick (a)"}],
+  ["url", "https://pic.example.net/nick/album/1.jpg", {"blog": "nick", "extension": "jpg", "filename": "A &amp; B", "folder_id": 77, "folder_title": "Folder & name", "id": 3, "num": 3, "set_id": 88, "set_title": "Set <name>", "url": "https://pic.example.net/nick/album/1.jpg", "user": "nick (a)"}]
+ ],
+ "order": [1, 1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nick.pixnet.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nick.pixnet.net/album/set/88"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nick.pixnet.net/album/set/88?page=2"}
+ ],
+ "root": "https://nick.pixnet.net",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixnet",
+ "class": "PixnetSetExtractor",
+ "directory": ["{category}", "{blog}", "{folder_id} {folder_title}", "{set_id} {set_title}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'replace'"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"blog": "nick", "folder_id": "", "folder_title": "x", "set_id": 0, "set_title": "y", "user": "nick (a)"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nick.pixnet.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nick.pixnet.net/album/set/89"}
+ ],
+ "root": "https://nick.pixnet.net",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixnet",
+ "class": "PixnetSetExtractor",
+ "directory": ["{category}", "{blog}", "{folder_id} {folder_title}", "{set_id} {set_title}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'rpartition'"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nick.pixnet.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nick.pixnet.net/album/set/90"}
+ ],
+ "root": "https://nick.pixnet.net",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixnet",
+ "class": "PixnetSetExtractor",
+ "directory": ["{category}", "{blog}", "{folder_id} {folder_title}", "{set_id} {set_title}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nick.pixnet.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nick.pixnet.net/album/set/91"}
+ ],
+ "root": "https://nick.pixnet.net",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixnet",
+ "class": "PixnetSetExtractor",
+ "directory": ["{category}", "{blog}", "{folder_id} {folder_title}", "{set_id} {set_title}"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"blog": "nick", "folder_id": "", "folder_title": "", "set_id": 88, "set_title": "Set", "user": "nick (a)"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nick.pixnet.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nick.pixnet.net/album/set/92"}
+ ],
+ "root": "https://nick.pixnet.net",
+ "status": 0,
+ "subcategory": "set"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixnet",
+ "class": "PixnetFolderExtractor",
+ "directory": ["{category}"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://nick.pixnet.net/album/set/1", {"_extractor": "PixnetSetExtractor", "blog": "nick", "id": 1, "title": "A & B", "user": "nick (a)"}],
+  ["queue", "https://nick.pixnet.net/album/folder/2", {"_extractor": "PixnetFolderExtractor", "blog": "nick", "id": 2, "title": "A & B", "user": "nick (a)"}],
+  ["queue", "https://nick.pixnet.net/album/set/x", {"_extractor": "PixnetSetExtractor", "blog": "nick", "id": 0, "title": "A & B", "user": "nick (a)"}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nick.pixnet.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nick.pixnet.net/album/folder/77"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nick.pixnet.net/album/folder/77?page=2"}
+ ],
+ "root": "https://nick.pixnet.net",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixnet",
+ "class": "PixnetUserExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'rpartition'"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nick.pixnet.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nick.pixnet.net/album/list"}
+ ],
+ "root": "https://nick.pixnet.net",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixnet",
+ "class": "PixnetUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://nick.pixnet.net/album/folder/6", {"_extractor": "PixnetFolderExtractor", "blog": "nick", "id": 6, "title": "A & B", "user": "nick (a)"}],
+  ["queue", "https://nick.pixnet.net/album/set/7", {"_extractor": "PixnetSetExtractor", "blog": "nick", "id": 7, "title": "A & B", "user": "nick (a)"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nick.pixnet.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nick.pixnet.net/album/list"}
+ ],
+ "root": "https://nick.pixnet.net",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pixnet",
+ "class": "PixnetUserExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{num:>03}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nick.pixnet.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nick.pixnet.net/album/list"}
+ ],
+ "root": "https://nick.pixnet.net",
+ "status": 0,
+ "subcategory": "user"
+}]

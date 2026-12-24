@@ -3,9 +3,6 @@ module value
 // strftime formats the date as Python's strftime does in the C locale, with the flags and the width
 // of glibc: %-d, %_m, %^b, %10Y.
 pub fn (d DateTime) strftime(format string) string {
-	if d.invalid {
-		return '[Invalid DateTime]'
-	}
 	mut out := []u8{cap: format.len * 2}
 	mut i := 0
 	for i < format.len {

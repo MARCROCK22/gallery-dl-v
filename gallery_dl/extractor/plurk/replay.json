@@ -1,0 +1,65 @@
+{
+ "cases": [
+  {"url": "https://www.plurk.com/someone",
+   "responses": [
+    {"url": "https://www.plurk.com/someone", "text": "<script>var x = {\"page_user\": {\"id\": 42, \"nick\": \"u\"}};\nvar _PLURKS = [{\"id\": 1, \"content\": \"<a href=\\\"https://example.org/1\\\">x</a> <a href=\\\"https://example.org/2\\\">x</a> \", \"posted\": new Date(\"Fri, 01 May 2020 10:11:12 GMT\")}, {\"id\": 2, \"content\": \"none\", \"posted\": new Date(\"Fri, 01 May 2020 10:11:12 GMT\")}];\n</script>"},
+    {"url": "https://www.plurk.com/TimeLine/getPlurks", "method": "POST", "json": {"plurks": [{"id": 3, "content": "<a href=\"https://example.org/3\">x</a> ", "posted": "Fri, 02 May 2020 10:11:12 GMT"}, {"id": 4, "content": null, "posted": "Fri, 03 May 2020 10:11:12 GMT"}]}},
+    {"url": "https://www.plurk.com/TimeLine/getPlurks", "method": "POST", "json": {"plurks": []}}
+   ]},
+  {"url": "plurk.com/someone/?x=1",
+   "options": {"comments": true},
+   "responses": [
+    {"url": "https://www.plurk.com/someone", "text": "<script>var x = {\"page_user\": {\"id\": 42, \"nick\": \"u\"}};\nvar _PLURKS = [{\"id\": 1, \"content\": \"<a href=\\\"https://example.org/1\\\">x</a> <a href=\\\"https://example.org/2\\\">x</a> \", \"posted\": new Date(\"Fri, 01 May 2020 10:11:12 GMT\")}, {\"id\": 2, \"content\": \"none\", \"posted\": new Date(\"Fri, 01 May 2020 10:11:12 GMT\")}];\n</script>"},
+    {"url": "https://www.plurk.com/Responses/get", "method": "POST", "json": {"responses": [{"id": 11, "content": "<a href=\"https://example.org/c1\">x</a> <a href=\"https://example.org/c2\">x</a> "}, {"id": 12, "content": ""}], "has_newer": 300}},
+    {"url": "https://www.plurk.com/Responses/get", "method": "POST", "json": {"responses": [{"id": 13, "content": "<a href=\"https://example.org/c3\">x</a> "}], "has_newer": 5}},
+    {"url": "https://www.plurk.com/Responses/get", "method": "POST", "json": {"responses": [{"id": 14, "content": "<a href=\"https://example.org/c4\">x</a> "}], "has_newer": 0}},
+    {"url": "https://www.plurk.com/Responses/get", "method": "POST", "json": {"responses": [], "has_newer": false}},
+    {"url": "https://www.plurk.com/TimeLine/getPlurks", "method": "POST", "json": {"plurks": [{"id": 5, "content": "", "posted": "x"}]}},
+    {"url": "https://www.plurk.com/Responses/get", "method": "POST", "json": {"responses": [], "has_newer": false}},
+    {"url": "https://www.plurk.com/TimeLine/getPlurks", "method": "POST", "json": {"plurks": null}}
+   ]},
+  {"url": "https://www.plurk.com/someone",
+   "options": {"comments": true},
+   "responses": [
+    {"url": "https://www.plurk.com/someone", "text": "<script>var x = {\"page_user\": {\"id\": 42, \"nick\": \"u\"}};\nvar _PLURKS = [{\"id\": 1, \"content\": \"<a href=\\\"https://example.org/1\\\">x</a> <a href=\\\"https://example.org/2\\\">x</a> \", \"posted\": new Date(\"Fri, 01 May 2020 10:11:12 GMT\")}, {\"id\": 2, \"content\": \"none\", \"posted\": new Date(\"Fri, 01 May 2020 10:11:12 GMT\")}];\n</script>"},
+    {"url": "https://www.plurk.com/Responses/get", "method": "POST", "json": {"responses": [{"id": 11, "content": ""}], "has_newer": 7}},
+    {"url": "https://www.plurk.com/Responses/get", "method": "POST", "json": {"responses": [{"id": 12, "content": "<a href=\"https://example.org/d\">x</a> "}], "has_newer": 6}}
+   ]},
+  {"url": "https://www.plurk.com/someone",
+   "options": {"comments": true},
+   "responses": [
+    {"url": "https://www.plurk.com/someone", "text": "<script>var x = {\"page_user\": {\"id\": 42, \"nick\": \"u\"}};\nvar _PLURKS = [{\"id\": 1, \"content\": \"<a href=\\\"https://example.org/1\\\">x</a> <a href=\\\"https://example.org/2\\\">x</a> \", \"posted\": new Date(\"Fri, 01 May 2020 10:11:12 GMT\")}, {\"id\": 2, \"content\": \"none\", \"posted\": new Date(\"Fri, 01 May 2020 10:11:12 GMT\")}];\n</script>"},
+    {"url": "https://www.plurk.com/Responses/get", "method": "POST", "json": {"responses": [], "has_newer": 7}}
+   ]},
+  {"url": "https://www.plurk.com/nobody",
+   "responses": [
+    {"url": "https://www.plurk.com/nobody", "text": "<html></html>"}
+   ]},
+  {"url": "https://www.plurk.com/noid",
+   "responses": [
+    {"url": "https://www.plurk.com/noid", "text": "_PLURKS = [];\n"}
+   ]},
+  {"url": "https://www.plurk.com/empty",
+   "responses": [
+    {"url": "https://www.plurk.com/empty", "text": "\"page_user\": {\"id\": 7, \"x\": 1}; _PLURKS = [];\n"}
+   ]},
+  {"url": "https://www.plurk.com/p/abc12",
+   "options": {"comments": true},
+   "responses": [
+    {"url": "https://www.plurk.com/p/abc12", "text": "var GLOBAL={\"page_user\": {\"id\": 42, \"since\": new Date(\"Fri, 01 May 2020 10:11:12 GMT\")}}\nplurk ={\"id\": 9, \"content\": \"<a href=\\\"https://example.org/p\\\">x</a> \", \"posted\": new Date(\"Fri, 01 May 2020 10:11:12 GMT\")};\n"},
+    {"url": "https://www.plurk.com/Responses/get", "method": "POST", "json": {"responses": [{"id": 1, "content": "<a href=\"https://example.org/q\">x</a> "}], "has_newer": null}}
+   ]},
+  {"url": "https://www.plurk.com/p/abc13",
+   "responses": [
+    {"url": "https://www.plurk.com/p/abc13", "text": "plurk ={\"id\": 9, \"content\": \"<a href=\\\"https://example.org/p\\\">x</a> \", \"posted\": new Date(\"Fri, 01 May 2020 10:11:12 GMT\")};\n"}
+   ]},
+  {"url": "https://www.plurk.com/p/abc14",
+   "responses": [
+    {"url": "https://www.plurk.com/p/abc14", "text": " GLOBAL={\"x\": 1}\nplurk ={\"id\": 1};\n"}
+   ]},
+  {"url": "https://www.plurk.com/p/abc15",
+   "responses": [
+    {"url": "https://www.plurk.com/p/abc15", "text": "gone"}
+   ]}
+ ]
+}

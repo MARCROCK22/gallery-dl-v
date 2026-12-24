@@ -34,10 +34,17 @@ fn testsuite_end() {
 	os.rmdir_all(dir)!
 }
 
-fn write_module(name string, source string) Module {
-	path := os.join_path(dir, name + '.py')
+// write_file writes a Python file into a directory of its own: Python does not see a new file in a
+// directory that it has looked at a moment ago.
+fn write_file(name string, source string) string {
+	path := os.join_path(dir, name, name + '.py')
+	os.mkdir_all(os.dir(path)) or { panic(err) }
 	os.write_file(path, source) or { panic(err) }
-	return import_file(path) or { panic('${name}: ${err}') }
+	return path
+}
+
+fn write_module(name string, source string) Module {
+	return import_file(write_file(name, source)) or { panic('${name}: ${err}') }
 }
 
 fn message(err IError) string {
@@ -69,9 +76,7 @@ value = 123
 }
 
 fn test_syntax_error() {
-	path := os.join_path(dir, 'bad.py')
-	os.write_file(path, 'x = = 1\n')!
-	import_file(path) or {
+	import_file(write_file('bad', 'x = = 1\n')) or {
 		assert message(err) == 'SyntaxError: invalid syntax (bad.py, line 1)'
 		return
 	}
@@ -129,6 +134,8 @@ fn test_formatter() {
 	} else {
 		assert message(err) == 'TypeError: noarg() takes 0 positional arguments but 1 was given'
 	}
+	assert m.has('noarg')
+	assert !m.has('missing')
 	m.get('missing') or {
 		assert message(err) == "AttributeError: module 'testmod' has no attribute 'missing'"
 		return
@@ -236,7 +243,7 @@ def same(d):
 	assert res.repr() == "{'a': [1, 2]}"
 	assert kwdict.get('new').same(res)
 	assert kwdict.get('new2').idx(1)!.same(res)
-	assert seen.repr() == "{'x', 'y'}"
+	assert seen == value.new_set([v('x'), v('y')])!
 
 	order := dict({
 		'a': v(1)
@@ -468,7 +475,8 @@ const metadata = dict({
 
 fn rendered(source string, config Value) string {
 	template := jinja(source, config) or { return message(err) }
-	return template.render(metadata) or { message(err) }
+	res := template.render(metadata) or { return message(err) }
+	return res.s
 }
 
 // has_jinja tells whether jinja2 is installed, which it is in CI.
@@ -499,8 +507,7 @@ fn test_jinja_opts() {
 	if !has_jinja() {
 		return
 	}
-	filters := os.join_path(dir, 'jinja_filters.py')
-	os.write_file(filters, '
+	filters := write_file('jinja_filters', '
 import re
 
 def datetime_format(value, format="%H:%M %d-%m-%y"):
@@ -513,12 +520,11 @@ __filters__ = {
     "dt_fmt": datetime_format,
     "sanitize_whitespace": sanitize,
 }
-')!
-	tests := os.join_path(dir, 'jinja_tests.py')
-	os.write_file(tests, '
+')
+	tests := write_file('jinja_tests', '
 def loud(value):
     return value.isupper()
-')!
+')
 
 	config := dict({
 		'environment': dict({

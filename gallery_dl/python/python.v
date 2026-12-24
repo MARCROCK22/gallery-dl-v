@@ -27,6 +27,12 @@ pub fn (m Module) get(name string) !Value {
 	return ask('getattr', m.object, v(name))!
 }
 
+// has tells whether the module has an attribute.
+pub fn (m Module) has(name string) bool {
+	m.get(name) or { return false }
+	return true
+}
+
 // call calls a function of the module. The lists, dicts and sets in `args` have what the function
 // leaves in them.
 pub fn (m Module) call(name string, args []Value) !Value {
@@ -50,8 +56,8 @@ pub fn jinja(source string, config Value) !Template {
 	return Template{ask('getattr', template, v('render'))!}
 }
 
-pub fn (t Template) render(kwdict Value) !string {
-	return t.render.call(kwdict)!.str()
+pub fn (t Template) render(kwdict Value) !Value {
+	return t.render.call(kwdict)!
 }
 
 // Remote is an object of Python's that has no kind of its own here.

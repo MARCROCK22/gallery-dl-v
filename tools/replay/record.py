@@ -245,6 +245,8 @@ def run(case, shared):
                 from gallery_dl import dt
                 num = dt.convert(num)
             expect.setdefault("skipped", {})[what] = plain(func(num))
+        if case.get("import_blacklist"):
+            expect["blacklist"] = plain(extr.import_blacklist())
         for msg, url, data in extr:
             order.append(len(adapter.requests))
             if msg == common.Message.Directory:

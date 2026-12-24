@@ -1,0 +1,40 @@
+{
+ "files": ["booru.py"],
+ "responses": [],
+ "cases": [
+  {"url": "https://agn.ph/gallery/post/?search=some+tag&page=2",
+   "responses": [
+    {"url": "https://agn.ph/gallery/post/?search=some+tag&page=2&api=xml", "text": "<?xml version=\"1.0\"?><posts offset=\"45\" count=\"48\"><post><id>9</id><md5>9ab</md5><tags>one two</tags><status> approved\n</status><has_children>false</has_children><created_at>1722041591</created_at><description/><parent_id/><file_url>http://agn.ph/gallery/data/7d/a5/9ab.png</file_url></post><post><id>8</id><md5>8ab</md5><tags>one two</tags><status> approved\n</status><has_children>true</has_children><created_at></created_at><description/><parent_id/><file_url>http://agn.ph/gallery/data/7d/a5/8ab.png</file_url></post></posts>"},
+    {"url": "https://agn.ph/gallery/post/?search=some+tag&page=3&api=xml", "text": "<?xml version=\"1.0\"?><posts offset=\"47\" count=\"48\"><post><id>7</id><md5>7ab</md5><tags>one two</tags><status> approved\n</status><has_children>false</has_children><created_at>1722041591</created_at><description/><parent_id/><file_url/></post></posts>"}
+   ]},
+  {"url": "https://agn.ph/gallery/post/",
+   "skip": {"files": 100},
+   "responses": [{"url": "https://agn.ph/gallery/post/?api=xml&page=3", "text": "<?xml version=\"1.0\"?><posts offset=\"90\" count=\"0\"></posts>"}]},
+  {"url": "https://agn.ph/gallery/post/?page=x&order=id&search=",
+   "responses": [{"url": "https://agn.ph/gallery/post/?page=0&order=id&search=&api=xml", "text": "<?xml version=\"1.0\"?><posts count=\"1\"><post><id>1</id><md5>1ab</md5><tags>one two</tags><status> approved\n</status><has_children>false</has_children><created_at>1722041591</created_at><description/><parent_id/><file_url>http://agn.ph/gallery/data/7d/a5/1ab.png</file_url></post></posts>"}]},
+  {"url": "https://agn.ph/gallery/post/show/501604/",
+   "options": {"tags": true, "notes": true},
+   "responses": [
+    {"url": "https://agn.ph/gallery/post/show/501604/?api=xml", "text": "<post><id>501604</id><md5>501604ab</md5><tags>one two</tags><status> approved\n</status><has_children>false</has_children><created_at>1722041591</created_at><description/><parent_id/><file_url>http://agn.ph/gallery/data/7d/a5/501604ab.png</file_url></post>"},
+    {"url": "https://agn.ph/gallery/post/show/501604/", "text": "<ul class=\"taglist\"><li><a class=\"atypetag\">some%20one</a></li><li><a class=\"mtypetag\">two &amp; two</a></li><li><a class=\"mtypetag\">three</a></li></ul><h3>Statistics</h3>"}
+   ]},
+  {"url": "https://agn.ph/gallery/post/show/5",
+   "options": {"tags": true},
+   "responses": [
+    {"url": "https://agn.ph/gallery/post/show/5/?api=xml", "text": "<post><id>5</id><md5>5ab</md5><tags>one two</tags><status> approved\n</status><has_children>false</has_children><created_at>1722041591</created_at><description/><parent_id/><file_url>http://agn.ph/gallery/data/7d/a5/5ab.png</file_url></post>"},
+    {"url": "https://agn.ph/gallery/post/show/5/", "text": "nothing"}
+   ]},
+  {"url": "https://agn.ph/gallery/post/show/6",
+   "options": {"tags": true},
+   "responses": [
+    {"url": "https://agn.ph/gallery/post/show/6/?api=xml", "text": "<post><id>6</id><md5>6ab</md5><tags>one two</tags><status> approved\n</status><has_children>false</has_children><created_at>1722041591</created_at><description/><parent_id/><file_url>http://agn.ph/gallery/data/7d/a5/6ab.png</file_url></post>"},
+    {"url": "https://agn.ph/gallery/post/show/6/", "text": "<ul class=\"taglist\"><li><a class=\"atypetag\">some%20one</a></li><li><a class=\"mtypetag\">two &amp; two</a></li><li><a class=\"xtypetag\">three</a></li></ul><h3>Statistics</h3>"}
+   ]},
+  {"url": "https://agn.ph/gallery/post/show/7",
+   "responses": [{"url": "https://agn.ph/gallery/post/show/7/?api=xml", "text": "<post><id>7</id><md5>7ab</md5><tags>one two</tags><status/><has_children>false</has_children><created_at>1722041591</created_at><description/><parent_id/><file_url>http://agn.ph/gallery/data/7d/a5/7ab.png</file_url></post>"}]},
+  {"url": "https://agn.ph/gallery/post/show/8",
+   "responses": [{"url": "https://agn.ph/gallery/post/show/8/?api=xml", "text": "<post><id>8</id><md5>8ab</md5><tags>one two</tags><status> approved\n</status><has_children/><created_at>1722041591</created_at><description/><parent_id/><file_url>http://agn.ph/gallery/data/7d/a5/8ab.png</file_url></post>"}]},
+  {"url": "https://agn.ph/gallery/post/show/9",
+   "responses": [{"url": "https://agn.ph/gallery/post/show/9/?api=xml", "text": "<post><id>9</id>"}]}
+ ]
+}

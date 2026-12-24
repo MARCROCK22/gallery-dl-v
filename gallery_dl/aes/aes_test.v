@@ -3,6 +3,7 @@
 module aes
 
 import encoding.hex
+import gallery_dl.value
 
 fn h(s string) []u8 {
 	return hex.decode(s.replace(' ', '')) or { panic(err) }
@@ -353,6 +354,15 @@ fn test_a2b_base64() {
 		assert error_of(fn [data] () ![]u8 {
 			return a2b_base64(data)
 		}) == want
+	}
+	for data, want in {
+		'SGk':    'Error'
+		'S':      'Error'
+		'\u00e9': 'ValueError'
+	} {
+		mut name := ''
+		a2b_base64(data) or { name = value.error_name(err) }
+		assert name == want
 	}
 }
 

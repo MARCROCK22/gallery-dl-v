@@ -1,0 +1,210 @@
+[{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "dcinside",
+ "class": "DcinsideGalleryExtractor",
+ "directory": ["{category}", "{username}"],
+ "filename": "{id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 5, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "id": 12345, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}],
+  ["url", "https://image.dcinside.com/viewimage.php?no=key1", {"_fallback": ["https://dcimg.example.org/viewimage.php?id=fid1&no=k1"], "_http_headers": {"Accept-Encoding": "identity"}, "alt": "alt1", "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 5, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "extension": "png", "fid": "fid1", "filename": "some file 호", "id": 12345, "no": "key1", "num": 1, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}],
+  ["url", "https://image.dcinside.com/viewimage.php?no=key2", {"_fallback": ["https://dcimg.example.org/viewimage.php?id=fid2&no=k2"], "_http_headers": {"Accept-Encoding": "identity"}, "alt": "", "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 5, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "extension": "jpg", "fid": "fid2", "filename": "some file 호", "id": 12345, "no": "key2", "num": 2, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}],
+  ["url", "https://cdn.example.org/single/3.jpg?x&y", {"_fallback": ["https://dcimg.example.org/viewimage.php?id=fid2&no=k2"], "_http_headers": {"Accept-Encoding": "identity"}, "alt": "", "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 5, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "extension": "jpg", "fid": "", "filename": "some file 호", "id": 12345, "no": "key2", "num": 3, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}],
+  ["url", "https://image.dcinside.com/viewimage.php?no=key4", {"_fallback": ["https://cdn.example.org/4.jpg"], "_http_headers": {"Accept-Encoding": "identity"}, "alt": "4", "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 5, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "extension": "", "fid": "", "filename": "a&b", "id": 12345, "no": "key4", "num": 4, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}],
+  ["url", "", {"_fallback": ["https://cdn.example.org/4.jpg"], "_http_headers": {"Accept-Encoding": "identity"}, "alt": "empty", "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 5, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "extension": "jpg", "fid": "", "filename": "a&b", "id": 12345, "no": "key4", "num": 5, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://gall.dcinside.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://gall.dcinside.com/mgallery/board/view?id=board1&no=12345"}
+ ],
+ "root": "https://gall.dcinside.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "dcinside",
+ "class": "DcinsideGalleryExtractor",
+ "directory": ["{category}", "{username}"],
+ "filename": "{id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 5, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "id": 12345, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}],
+  ["url", "", {"_http_headers": {"Accept-Encoding": "identity"}, "alt": "empty", "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 5, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "extension": "jpg", "fid": "", "id": 12345, "num": 5, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}],
+  ["url", "https://image.dcinside.com/viewimage.php?no=key4", {"_fallback": ["https://cdn.example.org/4.jpg"], "_http_headers": {"Accept-Encoding": "identity"}, "alt": "4", "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 5, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "extension": "jpg", "fid": "", "id": 12345, "no": "key4", "num": 4, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}],
+  ["url", "https://cdn.example.org/single/3.jpg?x&y", {"_fallback": ["https://cdn.example.org/4.jpg"], "_http_headers": {"Accept-Encoding": "identity"}, "alt": "", "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 5, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "extension": "jpg", "fid": "", "id": 12345, "no": "key4", "num": 3, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}],
+  ["url", "https://image.dcinside.com/viewimage.php?no=key2", {"_fallback": ["https://dcimg.example.org/viewimage.php?id=fid2&no=k2"], "_http_headers": {"Accept-Encoding": "identity"}, "alt": "", "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 5, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "extension": "jpg", "fid": "fid2", "id": 12345, "no": "key2", "num": 2, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}],
+  ["url", "https://image.dcinside.com/viewimage.php?no=key1", {"_fallback": ["https://dcimg.example.org/viewimage.php?id=fid1&no=k1"], "_http_headers": {"Accept-Encoding": "identity"}, "alt": "alt1", "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 5, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "extension": "jpg", "fid": "fid1", "id": 12345, "no": "key1", "num": 1, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://gall.dcinside.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://gall.dcinside.com/board/view/?id=board1&no=12345&page=2"}
+ ],
+ "root": "https://gall.dcinside.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "dcinside",
+ "class": "DcinsideGalleryExtractor",
+ "directory": ["{category}", "{username}"],
+ "filename": "{id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "board": null, "comments": 25, "content": "Some \"text\" 호시노", "count": 0, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "id": 0, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://gall.dcinside.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://gall.dcinside.com/board/view/?no=x"}
+ ],
+ "root": "https://gall.dcinside.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "dcinside",
+ "class": "DcinsideGalleryExtractor",
+ "directory": ["{category}", "{username}"],
+ "filename": "{id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Accept-Encoding": "identity"}, "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 1, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "id": 6, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}],
+  ["url", "https://example.org/first.png?a=1", {"_http_headers": {"Accept-Encoding": "identity"}, "board": "board1", "comments": 25, "content": "Some \"text\" 호시노", "count": 1, "date": {"$date": "2026-07-11T05:40:41"}, "display_name": "유람", "extension": "jpg", "id": 6, "num": 1, "title": "A \"quoted\" title - 갤러리", "username": "user1", "views": 3500}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://gall.dcinside.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://gall.dcinside.com/board/view?id=board1&no=6"}
+ ],
+ "root": "https://gall.dcinside.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "dcinside",
+ "class": "DcinsideGalleryExtractor",
+ "directory": ["{category}", "{username}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://gall.dcinside.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://gall.dcinside.com/board/view?id=board1&no=7"}
+ ],
+ "root": "https://gall.dcinside.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "dcinside",
+ "class": "DcinsideGalleryExtractor",
+ "directory": ["{category}", "{username}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://gall.dcinside.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://gall.dcinside.com/board/view?id=board1&no=8"}
+ ],
+ "root": "https://gall.dcinside.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "dcinside",
+ "class": "DcinsideGalleryExtractor",
+ "directory": ["{category}", "{username}"],
+ "error": ["NotFoundError", "Requested gallery could not be found"],
+ "filename": "{id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://gall.dcinside.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://gall.dcinside.com/board/view?id=board1&no=9"}
+ ],
+ "root": "https://gall.dcinside.com",
+ "status": 4,
+ "subcategory": "gallery"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "dcinside",
+ "class": "DcinsideUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://gall.dcinside.com/mgallery/board/view?id=b&no=1", {"_extractor": "DcinsideGalleryExtractor"}],
+  ["queue", "https://gall.dcinside.com/mgallery/board/view?id=b&no=2", "="],
+  ["queue", "https://gall.dcinside.com/mgallery/board/view?id=b&no=3", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://gallog.dcinside.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://gallog.dcinside.com/user1/posting?p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://gallog.dcinside.com/user1/posting?p=2"}
+ ],
+ "root": "https://gallog.dcinside.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "dcinside",
+ "class": "DcinsideUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://gallog.dcinside.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://gallog.dcinside.com/user1/posting?p=4"}
+ ],
+ "root": "https://gallog.dcinside.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "dcinside",
+ "class": "DcinsideUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://gall.dcinside.com/mgallery/board/view?id=b&no=1", {"_extractor": "DcinsideGalleryExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://gallog.dcinside.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://gallog.dcinside.com/user1/posting/index?cno=5&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://gallog.dcinside.com/user1/posting/index?cno=5&p=2"}
+ ],
+ "root": "https://gallog.dcinside.com",
+ "status": 0,
+ "subcategory": "user"
+}]

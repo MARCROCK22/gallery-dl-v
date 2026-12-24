@@ -79,6 +79,8 @@ All of these are about data that sites do not send, or options with a value of t
 - **deviantart:** the types of files are those that Python 3.10 knows. Replies to several comments are
   fetched in the order of the comments, not in that of a Python set.
 - **flickr:** IDs in `flic.kr` links have to fit into 64 bits.
+- **furaffinity:** journals can be downloaded with `external`; gallery-dl ends with a `KeyError` at the first one,
+  because it has no description.
 - **gelbooru:** a single favorite in reversed order works; gallery-dl fails with an `AttributeError`.
 - **leakgallery:** an error of the job itself is not logged as one of the page.
 - **onlyhaven:** posts of a creator that is not found are downloaded; gallery-dl ends with a `TypeError` after

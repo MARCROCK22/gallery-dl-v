@@ -1,0 +1,45 @@
+{
+ "cases": [
+  {"url": "https://boards.guro.st/art/koko.php?res=12345",
+   "responses": [
+    {"url": "https://boards.guro.st/art/koko.php?res=12345&page=1", "text": "<div id=\"p_12345\" data-thread-uid=\"abc1\"></div><i id=\"p_12345\" data-thread-uid=\"no\">"},
+    {"url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=thread&thread_uid=abc1&page=0", "json": {"post_count": 501, "posts": [{"no": 1, "timestamp": "2026-01-02T03:04:05", "comment": "comment 1", "subject": "A Title", "html": "<a href=\"https://boards.guro.st/art/src/1001.png\">x</a><a href=\"https://boards.guro.st/art/src/1002.jpg\">y</a>", "attachments": [{"file_id": 10, "file_name": "pic", "file_ext": ".png", "width": 10}], "parent_post_number": 1}, {"no": 2, "timestamp": "2026-01-02T03:04:05", "comment": "comment 2", "subject": "", "html": "<a href=\"https://boards.guro.st/art/src/2001.png\">x</a><a href=\"https://boards.guro.st/art/src/2002.jpg\">y</a>", "attachments": [{"file_id": 20, "file_name": "pic", "file_ext": ".png", "width": 10}, {"file_id": 21, "file_name": "pic", "file_ext": ".png", "width": 10}]}, {"no": 3, "timestamp": "2026-01-02T03:04:05", "comment": "comment 3", "subject": "", "html": "<a href=\"https://boards.guro.st/art/src/3001.png\">x</a><a href=\"https://boards.guro.st/art/src/3002.jpg\">y</a>", "attachments": []}, {"no": 4, "comment": "comment 4", "subject": "", "html": "<a href=\"https://boards.guro.st/art/src/4001.png\">x</a><a href=\"https://boards.guro.st/art/src/4002.jpg\">y</a>"}]}},
+    {"url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=thread&thread_uid=abc1&page=1", "json": {"post_count": 500, "posts": [{"no": 1, "timestamp": "2026-01-02T03:04:05", "comment": "comment 1", "subject": "", "html": "<a href=\"https://boards.guro.st/art/src/1001.png\">x</a><a href=\"https://boards.guro.st/art/src/1002.jpg\">y</a>", "attachments": [{"file_id": 10, "file_name": "pic", "file_ext": ".png", "width": 10}]}, {"no": 5, "timestamp": "2026-01-02T03:04:05", "comment": "comment 5", "subject": "", "html": "<a href=\"/elsewhere/5.png\">", "attachments": [{"file_id": 50, "file_name": "pic", "file_ext": ".png", "width": 10}]}, {"no": 6, "timestamp": "2026-01-02T03:04:05", "comment": "comment 6", "subject": "", "html": "<a href=\"https://boards.guro.st/art/src/noext\">", "attachments": [{"file_id": 60, "comment": "c"}]}]}}
+   ]},
+  {"url": "boards.guro.cx/art/koko.php?res=12345&page=3",
+   "responses": [
+    {"url": "https://boards.guro.cx/art/koko.php?res=12345&page=3", "text": "<div id=\"p_12345\" data-thread-uid=\"abc1\">"},
+    {"url": "https://boards.guro.cx/art/koko.php?mode=module&load=postApi&pageName=thread&thread_uid=abc1&page=2", "json": {"post_count": 0, "posts": [{"no": 1, "timestamp": "2026-01-02T03:04:05", "comment": "cccccccccccccccccccccccccccccccccccccccccccccccccéüd", "subject": "", "html": "<a href=\"https://boards.guro.st/art/src/1001.png\">x</a><a href=\"https://boards.guro.st/art/src/1002.jpg\">y</a>"}]}}
+   ]},
+  {"url": "https://boards.guro.st/art/uid:abc1",
+   "responses": [
+    {"url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=thread&thread_uid=abc1&page=0", "json": {"post_count": 2, "posts": [{"no": 1, "timestamp": "2026-01-02T03:04:05", "html": "<a href=\"https://boards.guro.st/art/src/1001.png\">x</a><a href=\"https://boards.guro.st/art/src/1002.jpg\">y</a>", "attachments": [{"file_id": 10, "file_name": "pic", "file_ext": ".png", "width": 10}], "parent_post_number": 77}, {"no": 2, "timestamp": "2026-01-02T03:04:05", "comment": "comment 2", "subject": "", "html": "<a href=\"https://boards.guro.st/art/src/2001.png\">x</a><a href=\"https://boards.guro.st/art/src/2002.jpg\">y</a>", "attachments": [{"file_id": 20, "file_name": "pic", "file_ext": ".png", "width": 10}]}]}}
+   ]},
+  {"url": "https://boards.guro.st/art/uid:abc1",
+   "responses": [
+    {"url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=thread&thread_uid=abc1&page=0", "json": {"post_count": 0, "posts": []}}
+   ]},
+  {"url": "https://boards.guro.st/art/koko.php?res=9",
+   "responses": [
+    {"url": "https://boards.guro.st/art/koko.php?res=9&page=1", "text": ""},
+    {"url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=thread&thread_uid=&page=0", "json": {"error": "not found"}}
+   ]},
+  {"url": "https://boards.guro.st/art/koko.php?res=8",
+   "responses": [
+    {"url": "https://boards.guro.st/art/koko.php?res=8&page=1", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://boards.guro.st/art/",
+   "responses": [
+    {"url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=threads&page=0", "json": {"thread_count": 2, "threads_per_page": 2, "threads": [{"thread_uid": "abc1", "title": "x"}, {"thread_uid": "abc2"}]}},
+    {"url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=threads&page=1", "json": {"thread_count": 1, "threads_per_page": 2, "threads": [{"thread_uid": "abc3"}]}}
+   ]},
+  {"url": "https://boards.guro.st/art/koko.php?page=3",
+   "responses": [
+    {"url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=threads&page=2", "json": {"thread_count": 0, "threads_per_page": 2, "threads": []}}
+   ]},
+  {"url": "https://boards.guro.cx/art/2",
+   "responses": [
+    {"url": "https://boards.guro.cx/art/koko.php?mode=module&load=postApi&pageName=threads&page=1", "json": {"thread_count": 0, "threads_per_page": 2, "threads": [{"title": "no uid"}]}}
+   ]}
+ ]
+}

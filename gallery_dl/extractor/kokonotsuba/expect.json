@@ -1,0 +1,193 @@
+[{
+ "archive": "{board}_{thread}_{file_id}",
+ "basecategory": "kokonotsuba",
+ "category": "gurochan",
+ "class": "KokonotsubaThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{date} {file_name}.{extension}",
+ "kwdict": {"board": "art", "thread": "12345", "thread_uid": "abc1", "title": "A Title"},
+ "log": [],
+ "messages": [
+  ["directory", {"comment": "comment 1", "count": 1, "date": {"$date": "2026-01-02T03:04:05"}, "html": "<a href=\"https://boards.guro.st/art/src/1001.png\">x</a><a href=\"https://boards.guro.st/art/src/1002.jpg\">y</a>", "no": 1, "parent_post_number": 1, "subject": "A Title", "timestamp": "2026-01-02T03:04:05"}],
+  ["url", "https://boards.guro.st/art/src/1001.png", {"comment": "comment 1", "count": 1, "date": {"$date": "2026-01-02T03:04:05"}, "extension": "png", "file_ext": ".png", "file_id": 10, "file_name": "pic", "filename": "1001", "html": "<a href=\"https://boards.guro.st/art/src/1001.png\">x</a><a href=\"https://boards.guro.st/art/src/1002.jpg\">y</a>", "no": 1, "parent_post_number": 1, "subject": "A Title", "timestamp": "2026-01-02T03:04:05", "width": 10}],
+  ["directory", {"comment": "comment 2", "count": 2, "date": {"$date": "2026-01-02T03:04:05"}, "html": "<a href=\"https://boards.guro.st/art/src/2001.png\">x</a><a href=\"https://boards.guro.st/art/src/2002.jpg\">y</a>", "no": 2, "subject": "", "timestamp": "2026-01-02T03:04:05"}],
+  ["url", "https://boards.guro.st/art/src/2001.png", {"comment": "comment 2", "count": 2, "date": {"$date": "2026-01-02T03:04:05"}, "extension": "png", "file_ext": ".png", "file_id": 20, "file_name": "pic", "filename": "2001", "html": "<a href=\"https://boards.guro.st/art/src/2001.png\">x</a><a href=\"https://boards.guro.st/art/src/2002.jpg\">y</a>", "no": 2, "subject": "", "timestamp": "2026-01-02T03:04:05", "width": 10}],
+  ["directory", {"comment": "comment 3", "count": 0, "date": {"$date": "2026-01-02T03:04:05"}, "html": "<a href=\"https://boards.guro.st/art/src/3001.png\">x</a><a href=\"https://boards.guro.st/art/src/3002.jpg\">y</a>", "no": 3, "subject": "", "timestamp": "2026-01-02T03:04:05"}],
+  ["directory", {"comment": "comment 4", "count": 0, "date": {"$date": null}, "html": "<a href=\"https://boards.guro.st/art/src/4001.png\">x</a><a href=\"https://boards.guro.st/art/src/4002.jpg\">y</a>", "no": 4, "subject": ""}],
+  ["directory", {"comment": "comment 5", "count": 1, "date": {"$date": "2026-01-02T03:04:05"}, "html": "<a href=\"/elsewhere/5.png\">", "no": 5, "subject": "", "timestamp": "2026-01-02T03:04:05"}],
+  ["url", "https://boards.guro.st/art/src/", {"comment": "comment 5", "count": 1, "date": {"$date": "2026-01-02T03:04:05"}, "extension": "", "file_ext": ".png", "file_id": 50, "file_name": "pic", "filename": "", "html": "<a href=\"/elsewhere/5.png\">", "no": 5, "subject": "", "timestamp": "2026-01-02T03:04:05", "width": 10}],
+  ["directory", {"comment": "comment 6", "count": 1, "date": {"$date": "2026-01-02T03:04:05"}, "html": "<a href=\"https://boards.guro.st/art/src/noext\">", "no": 6, "subject": "", "timestamp": "2026-01-02T03:04:05"}],
+  ["url", "https://boards.guro.st/art/src/noext", {"comment": "c", "count": 1, "date": {"$date": "2026-01-02T03:04:05"}, "extension": "", "file_id": 60, "filename": "noext", "html": "<a href=\"https://boards.guro.st/art/src/noext\">", "no": 6, "subject": "", "timestamp": "2026-01-02T03:04:05"}]
+ ],
+ "order": [2, 2, 2, 2, 2, 2, 3, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://boards.guro.st/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.st/art/koko.php?res=12345&page=1"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://boards.guro.st", "referer": "https://boards.guro.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=thread&thread_uid=abc1&page=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=thread&thread_uid=abc1&page=1"}
+ ],
+ "root": "https://boards.guro.st",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{file_id}",
+ "basecategory": "kokonotsuba",
+ "category": "gurochan",
+ "class": "KokonotsubaThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{date} {file_name}.{extension}",
+ "kwdict": {"board": "art", "thread": "12345", "thread_uid": "abc1", "title": "cccccccccccccccccccccccccccccccccccccccccccccccccé"},
+ "log": [],
+ "messages": [
+  ["directory", {"comment": "cccccccccccccccccccccccccccccccccccccccccccccccccéüd", "count": 0, "date": {"$date": "2026-01-02T03:04:05"}, "html": "<a href=\"https://boards.guro.st/art/src/1001.png\">x</a><a href=\"https://boards.guro.st/art/src/1002.jpg\">y</a>", "no": 1, "subject": "", "timestamp": "2026-01-02T03:04:05"}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://boards.guro.cx/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.cx/art/koko.php?res=12345&page=3"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://boards.guro.cx", "referer": "https://boards.guro.cx/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.cx/art/koko.php?mode=module&load=postApi&pageName=thread&thread_uid=abc1&page=2"}
+ ],
+ "root": "https://boards.guro.cx",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{file_id}",
+ "basecategory": "kokonotsuba",
+ "category": "gurochan",
+ "class": "KokonotsubaThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{date} {file_name}.{extension}",
+ "kwdict": {"board": "art", "thread": 77, "thread_uid": "abc1", "title": ""},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "date": {"$date": "2026-01-02T03:04:05"}, "html": "<a href=\"https://boards.guro.st/art/src/1001.png\">x</a><a href=\"https://boards.guro.st/art/src/1002.jpg\">y</a>", "no": 1, "parent_post_number": 77, "timestamp": "2026-01-02T03:04:05"}],
+  ["url", "https://boards.guro.st/art/src/1001.png", {"count": 1, "date": {"$date": "2026-01-02T03:04:05"}, "extension": "png", "file_ext": ".png", "file_id": 10, "file_name": "pic", "filename": "1001", "html": "<a href=\"https://boards.guro.st/art/src/1001.png\">x</a><a href=\"https://boards.guro.st/art/src/1002.jpg\">y</a>", "no": 1, "parent_post_number": 77, "timestamp": "2026-01-02T03:04:05", "width": 10}],
+  ["directory", {"comment": "comment 2", "count": 1, "date": {"$date": "2026-01-02T03:04:05"}, "html": "<a href=\"https://boards.guro.st/art/src/2001.png\">x</a><a href=\"https://boards.guro.st/art/src/2002.jpg\">y</a>", "no": 2, "subject": "", "timestamp": "2026-01-02T03:04:05"}],
+  ["url", "https://boards.guro.st/art/src/2001.png", {"comment": "comment 2", "count": 1, "date": {"$date": "2026-01-02T03:04:05"}, "extension": "png", "file_ext": ".png", "file_id": 20, "file_name": "pic", "filename": "2001", "html": "<a href=\"https://boards.guro.st/art/src/2001.png\">x</a><a href=\"https://boards.guro.st/art/src/2002.jpg\">y</a>", "no": 2, "subject": "", "timestamp": "2026-01-02T03:04:05", "width": 10}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://boards.guro.st", "referer": "https://boards.guro.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=thread&thread_uid=abc1&page=0"}
+ ],
+ "root": "https://boards.guro.st",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{file_id}",
+ "basecategory": "kokonotsuba",
+ "category": "gurochan",
+ "class": "KokonotsubaThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{date} {file_name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://boards.guro.st", "referer": "https://boards.guro.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=thread&thread_uid=abc1&page=0"}
+ ],
+ "root": "https://boards.guro.st",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{file_id}",
+ "basecategory": "kokonotsuba",
+ "category": "gurochan",
+ "class": "KokonotsubaThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["KeyError", "'posts'"],
+ "filename": "{date} {file_name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://boards.guro.st/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.st/art/koko.php?res=9&page=1"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://boards.guro.st", "referer": "https://boards.guro.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=thread&thread_uid=&page=0"}
+ ],
+ "root": "https://boards.guro.st",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{file_id}",
+ "basecategory": "kokonotsuba",
+ "category": "gurochan",
+ "class": "KokonotsubaThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://boards.guro.st/art/koko.php?res=8&page=1'"],
+ "filename": "{date} {file_name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://boards.guro.st/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.st/art/koko.php?res=8&page=1"}
+ ],
+ "root": "https://boards.guro.st",
+ "status": 4,
+ "subcategory": "thread"
+},
+{
+ "archive": "",
+ "basecategory": "kokonotsuba",
+ "category": "gurochan",
+ "class": "KokonotsubaBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://boards.guro.st/art/uid:abc1", {"_extractor": "KokonotsubaThreadExtractor", "thread_uid": "abc1", "title": "x"}],
+  ["queue", "https://boards.guro.st/art/uid:abc2", {"_extractor": "KokonotsubaThreadExtractor", "thread_uid": "abc2"}],
+  ["queue", "https://boards.guro.st/art/uid:abc3", {"_extractor": "KokonotsubaThreadExtractor", "thread_uid": "abc3"}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://boards.guro.st", "referer": "https://boards.guro.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=threads&page=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=threads&page=1"}
+ ],
+ "root": "https://boards.guro.st",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "kokonotsuba",
+ "category": "gurochan",
+ "class": "KokonotsubaBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://boards.guro.st", "referer": "https://boards.guro.st/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.st/art/koko.php?mode=module&load=postApi&pageName=threads&page=2"}
+ ],
+ "root": "https://boards.guro.st",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "kokonotsuba",
+ "category": "gurochan",
+ "class": "KokonotsubaBoardExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'thread_uid'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://boards.guro.cx", "referer": "https://boards.guro.cx/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://boards.guro.cx/art/koko.php?mode=module&load=postApi&pageName=threads&page=1"}
+ ],
+ "root": "https://boards.guro.cx",
+ "status": 0,
+ "subcategory": "board"
+}]

@@ -1,4 +1,4 @@
-// Copyright 2020-2025 Mike Fährmann
+// Copyright 2020-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -9,6 +9,7 @@ module furaffinity
 
 import gallery_dl.dt
 import gallery_dl.extractor { Class, Site }
+import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.value { Emit, Value, v }
 
@@ -77,7 +78,9 @@ pub const classes = [
 		archive_fmt:   'j_{id}'
 		pattern:       base_pattern + r'/journals/([^/?#]+)(/\d+)?'
 		example:       'https://www.furaffinity.net/journals/USER/'
-		new:           extractor.unported
+		new:           fn () Site {
+			return &FuraffinityJournals{}
+		}
 	},
 	Class{
 		...site
@@ -108,7 +111,9 @@ pub const classes = [
 		archive_fmt:   'j_{id}'
 		pattern:       base_pattern + r'/journal/(\d+)'
 		example:       'https://www.furaffinity.net/journal/12345/'
-		new:           extractor.unported
+		new:           fn () Site {
+			return &FuraffinityJournal{}
+		}
 	},
 	Class{
 		...site
@@ -170,12 +175,13 @@ enum Layout {
 struct Furaffinity {
 	extractor.Extractor
 mut:
-	user        string
-	offset      int
-	external    bool
-	html        bool // whether descriptions keep their HTML
-	layout      Layout
-	favorite_id i64
+	user          string
+	offset        int
+	external      bool
+	html          bool // whether descriptions keep their HTML
+	html_comments bool // whether comments keep their HTML
+	layout        Layout
+	favorite_id   i64
 }
 
 // FuraffinitySite is a site whose items() is post_items().
@@ -202,6 +208,7 @@ fn (mut x Furaffinity) setup() ! {
 fn (mut x Furaffinity) init() ! {
 	x.external = x.config('external', v(false)).truthy()
 	x.html = x.config('descriptions') == v('html')
+	x.html_comments = x.config('comments') == v('html')
 
 	layout := x.config('layout')
 	x.layout = if layout.truthy() && layout != v('auto') {
@@ -235,12 +242,14 @@ fn post_items(mut s FuraffinitySite) ! {
 		if metadata.truthy() {
 			post.update(metadata)
 		}
+		url := post.pop('url').str()
 		x.yield_directory(post)!
-		x.yield_url(post.at('url')!.str(), post)!
+		x.yield_url(url, post)!
 
-		if x.external {
-			for url in text.extract_iter(post.at('_description')!.str(), 'href="http', '"') {
-				x.yield_queue('http' + url, post)!
+		// journals have no description, which ends gallery-dl with a KeyError
+		if x.external && post.has('_description') {
+			for link in text.extract_iter(post.get('_description').str(), 'href="http', '"') {
+				x.yield_queue('http' + link, post)!
 			}
 		}
 	})!
@@ -257,6 +266,97 @@ fn (mut x Furaffinity) skip_files(num int) !int {
 
 fn (mut x Furaffinity) parse_post(post_id string) !Value {
 	url := '${x.root}/view/${post_id}/'
+	page := x.request(url)!.text()
+	mut extr := text.extract_from(page)
+
+	if x.layout == .auto {
+		x.layout = if extr.get('<meta ', '>').contains('http-equiv=') {
+			Layout.old
+		} else {
+			Layout.new
+		}
+	}
+
+	pos := page.index('>Download<') or {
+		mut msg := extr.get('System Message', '</section>')
+		if msg == '' {
+			msg = extr.get('System Message', '</table>')
+		}
+		msg, _, _ = text.partition(text.remove_html(msg), ' . Continue ')
+		x.log.warning('Unable to download post ${post_id} ("${msg}")')
+		return value.none_
+	}
+
+	path := text.rextr(page, 'href="', '"', pos: pos)
+	data := text.nameext_from_url(path, value.dict({
+		'id':  v(text.parse_int(post_id))
+		'url': v('https:' + path)
+	}))
+
+	if x.layout == .new {
+		data.set('scraps', extr.get('class="minigallery-title', '</a>').contains('/scraps/'))
+		data.set('artist_url', text.strip(extr.get('displayName" title=" ', ' "')))
+		data.set('artist', extr.get('>', '<'))
+		data.set('_description', extr.get('user-submitted-links">', '</section>'))
+		data.set('views', text.parse_int(text.remove_html(extr.get('title="Views">', '</div>'))))
+		data.set('favorites', text.parse_int(text.remove_html(extr.get('title="Favorites">',
+			'</div>'))))
+		data.set('rating', extr.get('inline c-contentRating--', '"'))
+		// the names come first, then the values
+		entries := text.split_html(extr.get('<span class="highlight">', '</div>'))
+		size := entries.len / 2
+		mut info := map[string]string{}
+		for i in 0 .. size {
+			info[text.lower(entries[i])] = entries[i + size]
+		}
+		width, _, height := text.partition(info['resolution'], 'x')
+		data.set('fa_category', info['category'])
+		data.set('fa_subcategory', info['theme'])
+		data.set('species', info['species'])
+		data.set('width', text.parse_int(width))
+		data.set('height', text.parse_int(height))
+		data.set('size', text.parse_bytes(value.slice(info['file size'], 0, -1)))
+		data.set('tags', text.split_html(extr.get('>Keywords</div>', '</div>')))
+		data.set('folders', extr.get('>Folders</div>', '<div class="comments-list">').split('</a>').map(text.remove_html(it)).filter(it != ''))
+		data.set('comments', x.extract_comments(extr.get('id="comments-submission"',
+			'<script type="text/javascript">')))
+		data.set('title', text.unescape(extr.get('data-artwork-title="', '"')))
+	} else {
+		// old site layout
+		data.set('scraps', extr.get('<!-- actions bar -->', '<table').contains('href="/scraps/'))
+		data.set('title', text.unescape(extr.get('<h2>', '</h2>')))
+		data.set('artist_url', text.strip(extr.get('title="', '"')))
+		data.set('artist', extr.get('>', '<'))
+		data.set('fa_category', text.strip(extr.get('<b>Category:</b>', '<')))
+		data.set('theme', text.strip(extr.get('<b>Theme:</b>', '<')))
+		data.set('species', text.strip(extr.get('<b>Species:</b>', '<')))
+		data.set('gender', text.strip(extr.get('<b>Gender:</b>', '<')))
+		data.set('favorites', text.parse_int(extr.get('<b>Favorites:</b>', '<')))
+		data.set('views', text.parse_int(extr.get('<b>Views:</b>', '<')))
+		data.set('width', text.parse_int(extr.get('<b>Resolution:</b>', 'x')))
+		data.set('height', text.parse_int(extr.get('', '<')))
+		data.set('tags', text.split_html(extr.get('id="keywords">', '</div>')).filter(it != ''))
+		data.set('rating', extr.get('<img alt="', ' '))
+		data.set('_description', extr.get('<td valign="top" align="left" width="70%" class="alt1" style="padding:8px">',
+			'                               </td>'))
+		data.set('comments', x.extract_comments(extr.get('<b>User comments</b>',
+			'<script type="text/javascript">')))
+		data.set('folders', []string{}) // folders not present in old layout
+	}
+
+	data.set('user', if x.user != '' { v(x.user) } else { data.get('artist_url') })
+	timestamp, _, _ := text.partition(data.get('filename').str(), '.')
+	data.set('date', dt.parse_ts(timestamp))
+	data.set('description', process_description(data.get('_description').str(), x.html))
+	thumbnail := text.rsplit(path, '/', 2)[1] or {
+		return value.new_error('IndexError', 'list index out of range')
+	}
+	data.set('thumbnail', 'https://t.furaffinity.net/${post_id}@600-${thumbnail}.jpg')
+	return data
+}
+
+fn (mut x Furaffinity) parse_journal(post_id string) !Value {
+	url := '${x.root}/journal/${post_id}/'
 	mut extr := text.extract_from(x.request(url)!.text())
 
 	if x.layout == .auto {
@@ -267,87 +367,88 @@ fn (mut x Furaffinity) parse_post(post_id string) !Value {
 		}
 	}
 
-	path := extr.get('href="//d', '"')
-	if path == '' {
-		mut msg := extr.get('System Message', '</section>')
-		if msg == '' {
-			msg = extr.get('System Message', '</table>')
-		}
+	mut msg := extr.get('>System Message', '</section>')
+	if msg == '' {
+		msg = extr.get('System Message', '</table>')
+	}
+	if msg != '' {
 		msg, _, _ = text.partition(text.remove_html(msg), ' . Continue ')
-		x.log.warning('Unable to download post ${post_id} ("${msg}")')
+		x.log.warning('Unable to download journal ${post_id} ("${msg}")')
 		return value.none_
 	}
 
-	data := text.nameext_from_url(path, value.dict({
-		'id':  v(text.parse_int(post_id))
-		'url': v('https://d' + path)
-	}))
+	data := value.dict({
+		'id':        v(text.parse_int(post_id))
+		'extension': v('htm')
+	})
 
 	if x.layout == .new {
-		data.set('tags', text.split_html(extr.get('<h3>Keywords</h3>', '</section>')))
-		data.set('scraps', extr.get(' submissions">', '<') == 'Scraps')
-		data.set('title', text.unescape(extr.get('<h2><p>', '</p></h2>')))
-		data.set('artist_url', text.strip(extr.get('title="', '"')))
-		data.set('artist', extr.get('>', '<'))
-		data.set('_description', extr.get('class="submission-description user-submitted-links">',
-			'                                    </div>'))
-		data.set('views', text.parse_int(text.remove_html(extr.get('class="views">', '</span>'))))
-		data.set('favorites', text.parse_int(text.remove_html(extr.get('class="favorites">',
-			'</span>'))))
-		data.set('comments', text.parse_int(text.remove_html(extr.get('class="comments">',
-			'</span>'))))
-		data.set('rating', text.remove_html(extr.get('class="rating">', '</span>')))
-		data.set('fa_category', text.remove_html(extr.get('>Category</strong>', '</span>')))
-		data.set('theme', text.remove_html(extr.get('>', '<')))
-		data.set('species', text.remove_html(extr.get('>Species</strong>', '</div>')))
-		data.set('gender', text.remove_html(extr.get('>Gender</strong>', '</div>')))
-		data.set('width', text.parse_int(extr.get('<span>', 'x')))
-		data.set('height', text.parse_int(extr.get('', 'p')))
-		data.set('folders', extr.get('<h3>Listed in Folders</h3>', '</section>').split('</a>').map(text.remove_html(it)).filter(it != ''))
+		data.set('artist_url', extr.get('-displayName-block" href="/user/', '/"'))
+		data.set('artist', extr.get('-displayName">', '<'))
+		data.set('title', text.unescape(extr.get('id="c-journalTitleTop__subject"><h3>', '<')))
+		data.set('date', dt.parse_ts(extr.get('data-time="', '"')))
+		data.set('rating', extr.get('alt="', ' '))
+		data.set('url', 'text:' + extr.get('user-submitted-links">',
+			'</div>\n                    </div>'))
+		data.set('comments', x.extract_comments(extr.get('id="comments-journal"',
+			'<script type="text/javascript">')))
 	} else {
-		// old site layout
-		data.set('scraps', extr.get('class="minigallery-title', '</a>').contains('/scraps/'))
-		data.set('title', text.unescape(extr.get('<h2>', '</h2>')))
-		data.set('artist_url', text.strip(extr.get('title="', '"')))
-		data.set('artist', extr.get('>', '<'))
-		data.set('fa_category', text.strip(extr.get('<b>Category:</b>', '<')))
-		data.set('theme', text.strip(extr.get('<b>Theme:</b>', '<')))
-		data.set('species', text.strip(extr.get('<b>Species:</b>', '<')))
-		data.set('gender', text.strip(extr.get('<b>Gender:</b>', '<')))
-		data.set('favorites', text.parse_int(extr.get('<b>Favorites:</b>', '<')))
-		data.set('comments', text.parse_int(extr.get('<b>Comments:</b>', '<')))
-		data.set('views', text.parse_int(extr.get('<b>Views:</b>', '<')))
-		data.set('width', text.parse_int(extr.get('<b>Resolution:</b>', 'x')))
-		data.set('height', text.parse_int(extr.get('', '<')))
-		mut tags := []string{}
-		for i, tag in text.split_html(extr.get('id="keywords">', '</div>')) {
-			if i % 2 == 0 {
-				tags << tag
-			}
-		}
-		data.set('tags', tags)
-		data.set('rating', extr.get('<img alt="', ' '))
-		data.set('_description', extr.get('<td valign="top" align="left" width="70%" class="alt1" style="padding:8px">',
-			'                               </td>'))
-		data.set('folders', []string{}) // folders not present in old layout
+		data.set('title', text.unescape(extr.get('<div class="no_overflow">', '<')))
+		data.set('artist_url', extr.get('-userName-block" href="/user/', '/"'))
+		data.set('artist', extr.get('</span>', '<'))
+		data.set('date', dt.parse_ts(extr.get('data-time="', '"')))
+		data.set('rating', value.none_)
+		data.set('url', 'text:' + text.strip(extr.get('<div class="journal-body">',
+			'</div>\n                    </td>')))
+		data.set('comments', x.extract_comments(extr.get('id="page-comments"',
+			'id="add_comment_form"')))
 	}
 
 	data.set('user', if x.user != '' { v(x.user) } else { data.get('artist_url') })
-	timestamp, _, _ := text.partition(data.get('filename').str(), '.')
-	data.set('date', dt.parse_ts(timestamp))
-	data.set('description', x.process_description(data.get('_description').str()))
-	thumbnail := text.rsplit(path, '/', 2)[1] or {
-		return value.new_error('IndexError', 'list index out of range')
-	}
-	data.set('thumbnail', 'https://t.furaffinity.net/${post_id}@600-${thumbnail}.jpg')
 	return data
 }
 
-fn (x &Furaffinity) process_description(description string) string {
-	if x.html {
+fn process_description(description string, html bool) string {
+	if html {
 		return text.strip(description)
 	}
 	return text.unescape(text.remove_html(description, repl: '', sep: ''))
+}
+
+fn (x &Furaffinity) extract_comments(html string) Value {
+	mut extr := text.extract_from(html)
+
+	results := value.new_list()
+	if x.layout == .new {
+		for {
+			ts := extr.get('data-timestamp="', '"')
+			if ts == '' {
+				break
+			}
+			results.push(value.dict({
+				'date': v(dt.parse_ts(ts))
+				'id':   v(extr.get('id="cid:', '"'))
+				'user': v(extr.get('href="/user/', '/'))
+				'text': v(process_description(extr.get('<div class="user-submitted-links">',
+					'</div>\n            </comment-user-text>'), x.html_comments))
+			}))
+		}
+	} else {
+		for {
+			cid := extr.get('id="cid:', '"')
+			if cid == '' {
+				break
+			}
+			results.push(value.dict({
+				'id':   v(cid)
+				'date': v(dt.parse_ts(extr.get('data-timestamp="', '"')))
+				'user': v(extr.get('href="/user/', '/'))
+				'text': v(process_description(extr.get('class="message-text">',
+					'</div>\n        </td>\n    </tr>'), x.html_comments))
+			}))
+		}
+	}
+	return results
 }
 
 fn (mut x Furaffinity) pagination(path string, folder_ string, emit Emit) ! {
@@ -394,6 +495,29 @@ fn (mut x Furaffinity) pagination_favorites(start string, emit Emit) ! {
 			continue
 		}
 		path = text.extr(page, 'right" href="', '"')
+	}
+}
+
+fn (mut x Furaffinity) pagination_journals(start string, emit Emit) ! {
+	// as in gallery-dl, the number after the name of the user has no effect: it starts with a '/'
+	mut pnum := text.parse_int(start, 1)
+	mut path := '/journals/${x.user}/${pnum}'
+	for {
+		page := x.request(x.root + path)!.text()
+		mut extr := text.extract_from(page)
+		for {
+			post_id := extr.get('<a href="#jid:', '"')
+			if post_id == '' {
+				break
+			}
+			emit(v(post_id))!
+		}
+
+		pnum++
+		path = '/journals/${x.user}/${pnum}/'
+		if !page.contains(path) {
+			break
+		}
 	}
 }
 
@@ -508,6 +632,23 @@ fn (mut x FuraffinityFavorite) parse_post(post_id string) !Value {
 	return post
 }
 
+// FuraffinityJournals is for a furaffinity user's journal entries.
+struct FuraffinityJournals {
+	Furaffinity
+}
+
+fn (mut x FuraffinityJournals) items() ! {
+	post_items(mut x)!
+}
+
+fn (mut x FuraffinityJournals) posts(emit Emit) ! {
+	x.pagination_journals(x.group(1), emit)!
+}
+
+fn (mut x FuraffinityJournals) parse_post(post_id string) !Value {
+	return x.parse_journal(post_id)!
+}
+
 // FuraffinitySearch is for furaffinity search results.
 struct FuraffinitySearch {
 	Furaffinity
@@ -552,6 +693,25 @@ fn (mut x FuraffinityPost) posts(emit Emit) ! {
 	emit(v(post_id))!
 }
 
+// FuraffinityJournal is for a single furaffinity journal.
+struct FuraffinityJournal {
+	Furaffinity
+}
+
+fn (mut x FuraffinityJournal) items() ! {
+	post_items(mut x)!
+}
+
+fn (mut x FuraffinityJournal) posts(emit Emit) ! {
+	post_id := x.user
+	x.user = ''
+	emit(v(post_id))!
+}
+
+fn (mut x FuraffinityJournal) parse_post(post_id string) !Value {
+	return x.parse_journal(post_id)!
+}
+
 // FuraffinityUser is for furaffinity user profiles.
 struct FuraffinityUser {
 	Furaffinity
@@ -564,6 +724,7 @@ fn (mut x FuraffinityUser) items() ! {
 		['FuraffinityGalleryExtractor', '${base}/gallery/${user}'],
 		['FuraffinityScrapsExtractor', '${base}/scraps/${user}'],
 		['FuraffinityFavoriteExtractor', '${base}/favorites/${user}'],
+		['FuraffinityJournalsExtractor', '${base}/journals/${user}'],
 	], default: ['gallery'])!
 }
 
@@ -609,6 +770,9 @@ fn (mut x FuraffinitySubmissions) posts(emit Emit) ! {
 
 fn (mut x FuraffinitySubmissions) pagination_submissions(url_ string, emit Emit) ! {
 	mut url := url_
+	next_new := re.re(r'>Next \d+</a>')
+	next_old := re.re(r'>&gt;&gt;&gt; Next \d+ &gt;&gt;')
+
 	for {
 		page := x.request(url)!.text()
 
@@ -616,11 +780,8 @@ fn (mut x FuraffinitySubmissions) pagination_submissions(url_ string, emit Emit)
 			emit(v(post_id))!
 		}
 
-		pos := page.index('>Next 48</a>') or {
-			page.index('>&gt;&gt;&gt; Next 48 &gt;&gt;') or { return }
-		}
-
-		path := text.rextr(page, 'href="', '"', pos: pos)
+		m := next_new.search(page) or { next_old.search(page) or { break } }
+		path := text.rextr(page, 'href="', '"', pos: m.start())
 		url = x.root + text.unescape(path)
 	}
 }

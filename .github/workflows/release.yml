@@ -30,6 +30,7 @@ jobs:
       - name: SQLite
         if: runner.os != 'macOS'
         run: v run vendor/v/vlib/db/sqlite/install_thirdparty_sqlite.vsh
+      # not a relative path. V bug: https://github.com/vlang/v/issues/35923
       - name: Build
         env:
           PKG_CONFIG_LIBDIR: /nonexistent

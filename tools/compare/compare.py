@@ -44,6 +44,10 @@ def normalize(text, case):
     text = text.replace("/MARCROCK22/gallery-dl-v/issues", "/mikf/gallery-dl/issues")
     # how fast a download is
     text = re.sub(r"[ \d.]{6,7}[kMG]?B/s", "   N B/s", text)
+    return replace(text, case)
+
+
+def replace(text, case):
     for pattern, repl in case.get("normalize", ()):
         text = re.sub(pattern, repl, text)
     return text
@@ -72,6 +76,9 @@ def describe(path, start):
                                 for i in zf.infolist())
     else:
         try:
+            if path.endswith(".pyc"):
+                # it has the time of its source
+                data = b""
             content = data.decode()
             if "\0" in content:
                 raise ValueError()
@@ -132,7 +139,7 @@ def run(command, case, directory, server):
         time.sleep(case.get("pause", 0))
 
     requests = [
-        [method, path, [f"{k}: {v}" for k, v in headers], body]
+        [method, path, [replace(f"{k}: {v}", case) for k, v in headers], body]
         for method, path, headers, body in server.requests
     ]
     return {

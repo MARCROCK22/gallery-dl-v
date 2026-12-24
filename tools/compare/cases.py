@@ -7,7 +7,8 @@
     stdin      the standard input
     colors     True to not set NO_COLOR
     pause      seconds to wait after each run
-    normalize  regular expressions and replacements for the output, where it cannot be the same
+    normalize  regular expressions and replacements for the output and the requests, where they cannot be
+               the same
 
 Every program starts without configuration files, except those of the case. The option
 extractor.moebooru.test.root makes the web site a Moebooru board.
@@ -109,7 +110,9 @@ case("directory-format-error", "-o", "directory=[\"{id\"]", ALL)
 case("redirect", "$URL/redirect.png")
 case("retry", "--sleep-retries", "0.1", "$URL/flaky.png")
 case("retry-verbose", "-v", "--sleep-retries", "0.1", "$URL/flaky.png")
-case("incomplete", "-v", "--sleep-retries", "0.1", "$URL/cut.jpg")
+# urllib3 loses what has arrived of the last chunk
+case("incomplete", "-v", "--sleep-retries", "0.1", "$URL/cut.jpg",
+     normalize=[("98320", "100000"), ("201684", "200004")])
 case("chunked", "$URL/chunked.jpg")
 case("html-page", "$URL/page.jpg")
 case("html-page-allowed", "-o", "downloader.validate=false", "$URL/page.jpg")
@@ -265,7 +268,7 @@ case("output-custom", "-o", "output.mode={\"start\": \"> {}\", \"success\": [3, 
      "\"skip\": \"# {}\\n\"}", ALL)
 case("output-no-skip", runs=[BOARD + ["-o", "output.skip=false", SKY]] * 2)
 case("log-format", "-v", "-o", "output.log={levelname} {extractor.category} {name}: {message}",
-     IMAGE, normalize=[(r"DEBUG.*(Version|Python|requests|V) .*\n", "")])
+     IMAGE, normalize=[(r"debug None gallery-dl: (Version|Python|requests|V) .*\n", "")])
 case("log-format-levels", files=config({"output": {"log": {
     "level": "info", "format": {"info": "I {message}", "error": "E {job.status} {message}"}}}}),
     args=CONF + [IMAGE, "$URL/404.jpg"])

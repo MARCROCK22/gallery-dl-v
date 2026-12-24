@@ -249,9 +249,9 @@ fn (mut b Body) finish() {
 		b.done = true
 		if b.will_close {
 			b.conn.stream.close()
-		} else {
-			b.pool.put(b.conn)
 		}
+		// a closed one, too: it is connected again
+		b.pool.put(b.conn)
 	}
 }
 

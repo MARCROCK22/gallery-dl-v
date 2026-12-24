@@ -54,6 +54,12 @@ pub mut:
 	handle_429 ?fn (mut response http.Response) !bool
 	// sink receives the messages.
 	sink Sink = no_sink
+	// options, which are also the defaults of the downloaders
+	retry_codes []int
+	retries     i64 // max_i64 for no limit
+	timeout     Value
+	verify      Value
+	proxies     map[string]string
 	// interval_429 is how long to wait after a '429 Too Many Requests'.
 	interval_429 util.Backoff
 mut:
@@ -62,11 +68,6 @@ mut:
 	broken      bool
 
 	write_pages      Value
-	retry_codes      []int
-	retries          i64
-	timeout          Value
-	verify           Value
-	proxies          map[string]string
 	interval_request util.Selection
 	interval_retry   util.Backoff
 }

@@ -1,0 +1,37 @@
+{
+ "cases": [
+  {"url": "https://lightroom.adobe.com/shares/0123abc",
+   "responses": [
+    {"url": "https://lightroom.adobe.com/shares/0123abc", "text": "<script>\n  albumAttributes: {\"base\": \"https://photos.adobe.io/v2/spaces/1/\", \"payload\": {\"name\": \"Name\", \"story\": {\"author\": \"Some One\", \"title\": \"A Title\"}}, \"links\": {\"/rels/space_album_images_videos\": {\"href\": \"albums/2/assets?limit=2\"}}}\n  x: 1\n</script>"},
+    {"url": "https://photos.adobe.io/v2/spaces/1/albums/2/assets?limit=2", "text": "while (1) {}\n{\n \"base\": \"https://photos.adobe.io/v2/spaces/1/\",\n \"resources\": [\n  {\n   \"id\": \"r\",\n   \"asset\": {\n    \"id\": \"asset-1\",\n    \"links\": {\n     \"self\": {\n      \"href\": \"assets/1\"\n     },\n     \"/rels/rendition_type/640\": {\n      \"href\": \"renditions/1/640.jpg\"\n     },\n     \"/rels/rendition_type/2048\": {\n      \"href\": \"renditions/1/2048.JPG\"\n     },\n     \"/rels/rendition_type/1280\": {\n      \"href\": \"renditions/1/1280\"\n     },\n     \"/rels/rendition_type/fullsize\": {\n      \"href\": \"renditions/1/full\"\n     }\n    }\n   }\n  },\n  {\n   \"id\": \"r\",\n   \"asset\": {\n    \"id\": \"asset-2\",\n    \"links\": {\n     \"self\": {\n      \"href\": \"assets/2\"\n     },\n     \"/rels/rendition_type/fullsize\": {\n      \"href\": \"renditions/2/full\"\n     }\n    }\n   }\n  }\n ],\n \"links\": {\n  \"next\": {\n   \"href\": \"albums/2/assets?after=2\"\n  }\n }\n}"},
+    {"url": "https://photos.adobe.io/v2/spaces/1/albums/2/assets?after=2", "text": "while (1) {}\n{\n \"base\": \"https://photos.adobe.io/v3/\",\n \"resources\": [\n  {\n   \"id\": \"r\",\n   \"asset\": {\n    \"id\": \"asset-3\",\n    \"links\": {\n     \"/rels/rendition_type/100\": {\n      \"href\": \"\"\n     },\n     \"/rels/rendition_type/200\": {\n      \"href\": \"renditions/3/200?x=.png\"\n     }\n    }\n   }\n  },\n  {\n   \"id\": \"r\",\n   \"asset\": {\n    \"id\": \"asset-4\",\n    \"links\": {\n     \"/rels/rendition_type/100\": {\n      \"href\": \"\"\n     }\n    }\n   }\n  }\n ],\n \"links\": {}\n}"}
+   ]},
+  {"url": "lightroom.adobe.com/shares/0123abc",
+   "responses": [
+    {"url": "https://lightroom.adobe.com/shares/0123abc", "text": "<script>\n  albumAttributes: {\"base\": \"https://photos.adobe.io/v2/spaces/1/\", \"payload\": {\"name\": \"Name\", \"story\": {\"subtitle\": \"x\"}}, \"links\": {\"/rels/space_album_images_videos\": {\"href\": \"albums/2/assets?limit=2\"}}}\n  x: 1\n</script>"},
+    {"url": "https://photos.adobe.io/v2/spaces/1/albums/2/assets?limit=2", "text": "while (1) {}\n{\n \"base\": \"https://photos.adobe.io/v2/spaces/1/\",\n \"resources\": [\n  {\n   \"id\": \"r\",\n   \"asset\": {\n    \"id\": \"asset-1\",\n    \"links\": {\n     \"/rels/rendition_type/1\": {\n      \"href\": \"a.jpg\"\n     }\n    }\n   }\n  }\n ]\n}"}
+   ]},
+  {"url": "https://lightroom.adobe.com/shares/0123abc",
+   "responses": [
+    {"url": "https://lightroom.adobe.com/shares/0123abc", "text": "<script>\n  albumAttributes: {\"base\": \"https://photos.adobe.io/v2/spaces/1/\", \"payload\": {\"name\": \"Name\", \"story\": null}, \"links\": {\"/rels/space_album_images_videos\": {\"href\": \"albums/2/assets?limit=2\"}}}\n  x: 1\n</script>"},
+    {"url": "https://photos.adobe.io/v2/spaces/1/albums/2/assets?limit=2", "text": "while (1) {}\n{\n \"base\": \"https://photos.adobe.io/v2/spaces/1/\",\n \"resources\": [\n  {\n   \"id\": \"r\",\n   \"asset\": {\n    \"id\": \"asset-1\",\n    \"links\": {\n     \"/rels/rendition_type/1\": {\n      \"href\": \"a.jpg\"\n     }\n    }\n   }\n  }\n ],\n \"links\": {\n  \"next\": null\n }\n}"}
+   ]},
+  {"url": "https://lightroom.adobe.com/shares/0123abc",
+   "responses": [
+    {"url": "https://lightroom.adobe.com/shares/0123abc", "text": "<script>\n  albumAttributes: {\"base\": \"https://photos.adobe.io/v2/spaces/1/\", \"payload\": {\"name\": \"Name\"}, \"links\": {\"/rels/space_album_images_videos\": {\"href\": \"albums/2/assets?limit=2\"}}}\n  x: 1\n</script>"},
+    {"url": "https://photos.adobe.io/v2/spaces/1/albums/2/assets?limit=2", "text": "{}"}
+   ]},
+  {"url": "https://lightroom.adobe.com/shares/0123abc",
+   "responses": [
+    {"url": "https://lightroom.adobe.com/shares/0123abc", "text": "<script>\n  albumAttributes: {\"base\": \"https://photos.adobe.io/v2/spaces/1/\", \"payload\": {\"name\": \"Name\"}, \"links\": {\"/rels/space_album_images_videos\": {\"href\": \"\"}}}\n  x: 1\n</script>"}
+   ]},
+  {"url": "https://lightroom.adobe.com/shares/0123abc",
+   "responses": [
+    {"url": "https://lightroom.adobe.com/shares/0123abc", "text": "<script>\n  albumAttributes: {\"base\": \"https://photos.adobe.io/v2/spaces/1/\", \"payload\": {\"story\": {\"title\": \"x\"}}, \"links\": {\"/rels/space_album_images_videos\": {\"href\": \"albums/2/assets?limit=2\"}}}\n  x: 1\n</script>"}
+   ]},
+  {"url": "https://lightroom.adobe.com/shares/0123abc",
+   "responses": [
+    {"url": "https://lightroom.adobe.com/shares/0123abc", "text": "<html>"}
+   ]}
+ ]
+}

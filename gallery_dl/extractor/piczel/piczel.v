@@ -1,4 +1,4 @@
-// Copyright 2018-2023 Mike Fährmann
+// Copyright 2018-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -58,7 +58,7 @@ pub const classes = [
 	},
 ]
 
-const root_api = 'https://piczel.tv'
+const root_api = 'https://api.piczel.tv'
 
 // Piczel is the base of the piczel extractors.
 struct Piczel {
@@ -103,21 +103,15 @@ fn (mut x Piczel) image(post Value) ! {
 
 // pagination_items is items() for the posts of upstream's _pagination().
 fn (mut x Piczel) pagination_items(url string) ! {
-	params := value.dict({
-		'page': v(1)
-	})
-
-	for {
-		data := x.request_json(url, params: params)!
+	mut pnum := v(1)
+	for pnum.truthy() {
+		data := x.request_json(url + pnum.str())!
 
 		for post in data.at('data')!.iter()! {
 			x.post_items(post)!
 		}
 
-		params.set('page', data.at('meta', 'next_page')!)
-		if !params.get('page').truthy() {
-			return
-		}
+		pnum = data.at('meta', 'next_page') or { break }
 	}
 }
 
@@ -127,7 +121,7 @@ struct User {
 }
 
 fn (mut x User) items() ! {
-	x.pagination_items('${root_api}/api/users/${x.group(0)}/gallery')!
+	x.pagination_items('${root_api}/users/${x.group(0)}/gallery/')!
 }
 
 // Folder is for images inside a user's folder
@@ -136,7 +130,7 @@ struct Folder {
 }
 
 fn (mut x Folder) items() ! {
-	x.pagination_items('${root_api}/api/gallery/folder/${x.group(0)}')!
+	x.pagination_items('${root_api}/gallery/folder/${x.group(0)}/page/')!
 }
 
 // Image is for individual images
@@ -145,5 +139,5 @@ struct Image {
 }
 
 fn (mut x Image) items() ! {
-	x.post_items(x.request_json('${root_api}/api/gallery/${x.group(0)}')!)!
+	x.post_items(x.request_json('${root_api}/gallery/${x.group(0)}')!)!
 }

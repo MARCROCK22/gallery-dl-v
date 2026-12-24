@@ -1,44 +1,51 @@
 {
  "files": ["lolisafe.py"],
+ "responses": [
+  {"url": "https://glb-apisign.cdn.cr/sign?*", "json": {"token": "abc", "ex": 1768478460}}
+ ],
  "cases": [
   {"url": "https://bunkr.si/a/album1",
    "responses": [
-    {"url": "https://bunkr.si/a/album1?advanced=1", "text": "<head><meta property=\"og:title\" content=\"An &amp;amp; album\"/></head><span class=\"font-semibold\">(3.5 MB)</span><script>window.albumFiles = [\n{\n id: 1,\n name: \"0123-45.jpg\",\n original: \"one\\'s.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 2,\n name: \"two.png\",\n original: \"two\",\n slug: \"two\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 3,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 4,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 5,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 6,\n name: \"0123-45.jpg\",\n original: x,\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 7,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: ,\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n}\n];</script>"},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"url": "https://cdn.example.org/one-AbCd1234.jpg"}},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"encrypted": true, "timestamp": 1768478400, "url": "OzE3IjZucGQmPTEaXElTWUQ/IG09NzNwPzI2cveQH0JaUw=="}},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"encrypted": true, "timestamp": 1768478400, "url": "AAAAA"}},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"encrypted": true, "timestamp": 1768478400, "url": "////"}},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"message": "no"}},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"url": "https://cdn.example.org/six"}},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"url": "https://cdn.example.org/seven"}}
+    {"url": "https://bunkr.si/a/album1?advanced=1", "text": "<head><meta property=\"og:title\" content=\"An &amp;amp; album\"/></head><span class=\"font-semibold\">(3.5 MB)</span><script>window.albumFiles = [\n{\n id: 1,\n name: \"0123-45.jpg\",\n original: \"one\\'s.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\",\n thumbnail: \"https://i.example.org/thumbs/it\\'s.png\",\n},\n{\n id: 2,\n name: \"two.png\",\n original: \"two\",\n slug: \"two\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\",\n thumbnail: null,\n},\n{\n id: 3,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 4,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 5,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 6,\n name: \"0123-45.jpg\",\n original: x,\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 7,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: ,\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n}\n];</script>"},
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/storage/one-AbCd1234.jpg", "original": "one's é&.jpg", "size": 1}},
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org/x", "path": "/two é.png", "original": null}},
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/three"}},
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"path": "/four"}},
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"message": "no"}},
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/six"}},
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/seven"}},
+    {"url": "https://glb-apisign.cdn.cr/sign?*", "json": {"token": "a/b+c=", "ex": 1768478460}},
+    {"url": "https://glb-apisign.cdn.cr/sign?*", "json": {"token": "t", "n": "x"}},
+    {"url": "https://glb-apisign.cdn.cr/sign?*", "status": 404, "reason": "Not Found", "text": ""},
+    {"url": "https://glb-apisign.cdn.cr/sign?*", "json": {}}
    ]},
   {"url": "https://bunkr.is/a/album2", "options": {"domain": "auto", "endpoint": "/api/v3"}, "skip": {"files": 1},
    "responses": [
     {"url": "https://bunkr.is/a/album2?advanced=1", "text": "<head><meta property=\"og:title\" content=\"An &amp;amp; album\"/></head><span class=\"font-semibold\">(3.5 MB)</span><script>window.albumFiles = [\n{\n id: 1,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 2,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n}\n];</script>"},
-    {"url": "https://apidl.bunkr.ru/api/v3", "method": "POST", "json": {"url": "https://cdn.example.org/two.jpg"}}
+    {"url": "https://dl.bunkr.cr/api/v3", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/two.jpg"}}
    ]},
   {"url": "app.bunkr.ru/a/album3", "options": {"bunkr": {"endpoint": "https://api.example.org/dl"}},
    "responses": [
-    {"url": "https://bunkr.si/a/album3?advanced=1", "text": "<head><meta property=\"og:title\" content=\"An &amp;amp; album\"/></head><span class=\"font-semibold\">(3.5 MB)</span><script>window.albumFiles = [\n{\n id: 1,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 2,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n}\n];</script>"},
+    {"url": "https://bunkr.cr/a/album3?advanced=1", "text": "<head><meta property=\"og:title\" content=\"An &amp;amp; album\"/></head><span class=\"font-semibold\">(3.5 MB)</span><script>window.albumFiles = [\n{\n id: 1,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 2,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n}\n];</script>"},
     {"url": "https://api.example.org/dl", "method": "POST", "status": 400, "reason": "Bad Request", "text": ""},
-    {"url": "https://api.example.org/dl", "method": "POST", "json": {"url": "https://cdn.example.org/two.jpg"}}
+    {"url": "https://api.example.org/dl", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/two.jpg"}}
    ]},
   {"url": "bunkr:https://example.org/a/album4",
    "responses": [
     {"url": "https://example.org/a/album4?advanced=1", "text": "<head><meta property=\"og:title\" content=\"An &amp;amp; album\"/></head><span class=\"font-semibold\">(3.5 MB)</span><script>window.albumFiles = [\n{\n id: 1,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 2,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n}\n];</script>"},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "status": 400, "reason": "Bad Request", "text": ""}
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "status": 400, "reason": "Bad Request", "text": ""}
    ]},
   {"url": "https://bunkr.ph/a/empty", "options": {"domain": "bunkr.ws"},
    "responses": [
     {"url": "https://bunkr.ws/a/empty?advanced=1", "text": "<html></html>"},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "status": 404, "reason": "Not Found", "text": ""}
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "status": 404, "reason": "Not Found", "text": ""}
    ]},
   {"url": "https://bunkr.cr/a/moved",
    "responses": [
     {"url": "https://bunkr.cr/a/moved?advanced=1", "status": 302, "reason": "Found", "headers": {"Location": "/a/other"}, "text": ""},
     {"url": "https://bunkr.cr/a/other", "status": 302, "reason": "Found", "headers": {"Location": "https://bunkr.fi/a/third"}, "text": ""},
     {"url": "https://bunkr.fi/a/third", "text": "<head><meta property=\"og:title\" content=\"An &amp;amp; album\"/></head><span class=\"font-semibold\">(3.5 MB)</span><script>window.albumFiles = [\n{\n id: 1,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n}\n];</script>"},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"encrypted": false, "url": "https://cdn.example.org/file-AbCd1234.jpg"}}
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/file-AbCd1234.jpg"}}
    ]},
   {"url": "https://bunkr.cr/a/nowhere",
    "responses": [
@@ -56,35 +63,35 @@
    "responses": [
     {"url": "https://bunkr.si/a/cf?advanced=1", "status": 403, "reason": "Forbidden", "headers": {"server": "cloudflare"}, "text": "<script>window._cf_chl_opt = 1</script>"},
     {"url": "https://bunkr.ac/a/cf?advanced=1", "text": "<head><meta property=\"og:title\" content=\"An &amp;amp; album\"/></head><span class=\"font-semibold\">(3.5 MB)</span><script>window.albumFiles = [\n{\n id: 1,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n}\n];</script>"},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"encrypted": false, "url": "https://cdn.example.org/file-AbCd1234.jpg"}}
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/file-AbCd1234.jpg"}}
    ]},
   {"url": "https://bunkr.cr/a/cf2",
    "responses": [
     {"url": "https://bunkr.cr/a/cf2?advanced=1", "status": 302, "reason": "Found", "headers": {"Location": "https://bunkr.si/a/cf2"}, "text": ""},
     {"url": "https://bunkr.ac/a/cf2", "text": "<head><meta property=\"og:title\" content=\"An &amp;amp; album\"/></head><span class=\"font-semibold\">(3.5 MB)</span><script>window.albumFiles = [\n{\n id: 1,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n}\n];</script>"},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"encrypted": false, "url": "https://cdn.example.org/file-AbCd1234.jpg"}}
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/file-AbCd1234.jpg"}}
    ]},
   {"url": "bunkr:example.org/a/cf3",
    "responses": [
     {"url": "https://example.org/a/cf3?advanced=1", "status": 403, "reason": "Forbidden", "text": ""},
     {"url": "https://bunkr.ac/a/cf3?advanced=1", "text": "<head><meta property=\"og:title\" content=\"An &amp;amp; album\"/></head><span class=\"font-semibold\">(3.5 MB)</span><script>window.albumFiles = [\n{\n id: 1,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n}\n];</script>"},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"encrypted": false, "url": "https://cdn.example.org/file-AbCd1234.jpg"}}
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/file-AbCd1234.jpg"}}
    ]},
   {"url": "https://bunkr.cr/f/one-AbCd1234.jpg",
    "responses": [
-    {"url": "https://bunkr.cr/f/one-AbCd1234.jpg", "text": "<img src=\"https://i.example.org/thumbs/0123-45.png\"><h1 class=\"x\">one &amp;%20two.jpg</h1><a data-file-id=\"77\"></a><a href=\"../a/album1\">x</a>"},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"encrypted": false, "url": "https://cdn.example.org/file-AbCd1234.jpg"}},
+    {"url": "https://bunkr.cr/f/one-AbCd1234.jpg", "text": "<meta property=\"og:image\" content=\"https://i.example.org/thumbs/0123-45.png?a&amp;b\"/><img src=\"https://i.example.org/thumbs/0123-45.png\"><h1 class=\"x\">one &amp;%20two.jpg</h1><a data-file-id=\"77\"></a><a href=\"../a/album1\">x</a>"},
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/file-AbCd1234.jpg"}},
     {"url": "https://bunkr.cr/a/album1", "text": "<head><meta property=\"og:title\" content=\"An &amp;amp; album\"/></head><span class=\"font-semibold\">(3.5 MB)</span><script>window.albumFiles = [\n\n}\n];</script>"}
    ]},
   {"url": "https://bunkr.cr/v/two",
    "responses": [
     {"url": "https://bunkr.cr/v/two", "text": "<h1>two</h1><a data-file-id=\"78\"></a>"},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"encrypted": false, "url": "https://cdn.example.org/file-AbCd1234.jpg"}}
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/file-AbCd1234.jpg"}}
    ]},
   {"url": "https://bunkr.cr/i/three",
    "responses": [
     {"url": "https://bunkr.cr/i/three", "text": "<h1>three</h1><a data-file-id=\"79\"></a><a href=\"../a/gone\">x</a>"},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "json": {"encrypted": false, "url": "https://cdn.example.org/file-AbCd1234.jpg"}},
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/file-AbCd1234.jpg"}},
     {"url": "https://bunkr.cr/a/gone", "status": 404, "reason": "Not Found", "text": ""}
    ]},
   {"url": "https://bunkr.cr/d/four",
@@ -94,12 +101,29 @@
   {"url": "https://bunkr.cr/f/five",
    "responses": [
     {"url": "https://bunkr.cr/f/five", "text": "<a data-file-id=\"80\"></a>"},
-    {"url": "https://apidl.bunkr.ru/api/_001_v2", "method": "POST", "text": "error"}
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "text": "error"}
+   ]},
+  {"url": "https://bunkr.sx/f/unsigned",
+   "responses": [
+    {"url": "https://bunkr.sx/f/unsigned", "text": "<h1>x</h1><a data-file-id=\"81\"></a>"},
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/x.mp4"}},
+    {"url": "https://glb-apisign.cdn.cr/sign?*", "status": 403, "reason": "Forbidden", "text": ""},
+    {"url": "https://bunkr*", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://cdn12.bunkr.ru/some-file-AbCd1234.mp4",
+   "responses": [
+    {"url": "https://bunkr.cr/f/some-file-AbCd1234.mp4", "text": "<h1>some file.mp4</h1><a data-file-id=\"82\"></a><a href=\"../a/album1\">x</a>"},
+    {"url": "https://dl.bunkr.cr/api/_001_v2", "method": "POST", "json": {"mediafiles": "https://cdn.example.org", "path": "/some-file-AbCd1234.mp4", "original": "some file.mp4"}},
+    {"url": "https://bunkr.cr/a/album1", "text": "<meta property=\"og:title\" content=\"Album\"/><span class=\"font-semibold\">(1 MB)</span>"}
+   ]},
+  {"url": "https://cdn.bunkr.ru/dir/gone.jpg?x=1",
+   "responses": [
+    {"url": "https://bunkr.cr/f/dir/gone.jpg?x=1", "status": 404, "reason": "Not Found", "text": ""}
    ]},
   {"url": "https://bunkr.cr/a/six",
    "responses": [
     {"url": "https://bunkr.cr/a/six?advanced=1", "text": "<head><meta property=\"og:title\" content=\"An &amp;amp; album\"/></head><span class=\"font-semibold\">(3.5 MB)</span><script>window.albumFiles = [\n{\n id: 1,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n},\n{\n id: 2,\n name: \"0123-45.jpg\",\n original: \"one.jpg\",\n slug: \"one-AbCd1234.jpg\",\n type: \"image/jpeg\",\n extension: \".jpg\",\n size:  1024 ,\n timestamp: \"01:02:03 04/05/2024\"\n}\n];</script>"},
-    {"url": "https://apidl.bunkr.ru/*", "status": 403, "reason": "Forbidden", "text": ""},
+    {"url": "https://dl.bunkr.cr/*", "status": 403, "reason": "Forbidden", "text": ""},
     {"url": "https://bunkr*", "status": 403, "reason": "Forbidden", "text": ""}
    ]}
  ]

@@ -1,4 +1,4 @@
-// Copyright 2019-2025 Mike Fährmann
+// Copyright 2019-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -9,6 +9,7 @@ module livedoor
 
 import gallery_dl.dt
 import gallery_dl.extractor { Class, Site }
+import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.value { Emit, Value, new_dict, v }
 
@@ -52,7 +53,13 @@ mut:
 }
 
 fn (mut x Livedoor) setup() ! {
-	x.user = x.group(0)
+	if x.has_group(2) {
+		x.root = 'https://' + x.group(0)
+		x.user = x.group(2)
+	} else {
+		x.root = 'http://' + x.group(0)
+		x.user = x.group(1)
+	}
 }
 
 // LivedoorSite is a site whose items() is post_items().
@@ -77,6 +84,13 @@ fn post_items(mut s LivedoorSite) ! {
 			}
 		}
 	})!
+}
+
+fn (mut x Livedoor) extract_post(url string) !Value {
+	mut extr := text.extract_from(x.request(url)!.text())
+	data := extr.get('<rdf:RDF', '</rdf:RDF>')
+	body := extr.get('class="article-body-inner">', 'class="article-footer">')
+	return x.load(data, body)
 }
 
 fn (x &Livedoor) load(data string, body string) Value {
@@ -139,9 +153,20 @@ fn (mut x LivedoorBlog) items() ! {
 }
 
 fn (mut x LivedoorBlog) posts(emit Emit) ! {
-	mut url := '${x.root}/${x.user}'
-	for url != '' {
-		mut extr := text.extract_from(x.request(url)!.text())
+	response := x.request(x.root + '/')!
+	page := response.text()
+
+	if response.history.len > 0 || x.has_group(2) {
+		x.posts_custom(page, emit)!
+	} else {
+		x.posts_default(page, emit)!
+	}
+}
+
+fn (mut x LivedoorBlog) posts_default(first string, emit Emit) ! {
+	mut page := first
+	for {
+		mut extr := text.extract_from(page)
 		for {
 			data := extr.get('<rdf:RDF', '</rdf:RDF>')
 			if data == '' {
@@ -150,20 +175,39 @@ fn (mut x LivedoorBlog) posts(emit Emit) ! {
 			body := extr.get('class="article-body-inner">', 'class="article-footer">')
 			emit(x.load(data, body))!
 		}
-		url = extr.get('<a rel="next" href="', '"')
+		url := extr.get('<a rel="next" href="', '"')
+		if url == '' {
+			break
+		}
+		page = x.request(url)!.text()
+	}
+}
+
+fn (mut x LivedoorBlog) posts_custom(first string, emit Emit) ! {
+	pattern := re.re(classes[1].pattern)
+	mut page := first
+	mut last := ''
+	for {
+		if pos := page.index('id="side') {
+			page = page[..pos]
+		}
+		for m in pattern.finditer(page) {
+			if last != m.group(0) {
+				last = m.group(0)
+				emit(x.extract_post(last)!)!
+			}
+		}
+		url := text.extr(page, '<a rel="next" href="', '"')
+		if url == '' {
+			break
+		}
+		page = x.request(url)!.text()
 	}
 }
 
 // LivedoorPost is for images from a blog post on blog.livedoor.jp
 struct LivedoorPost {
 	Livedoor
-mut:
-	post_id string
-}
-
-fn (mut x LivedoorPost) setup() ! {
-	x.Livedoor.setup()!
-	x.post_id = x.group(1)
 }
 
 fn (mut x LivedoorPost) items() ! {
@@ -171,9 +215,6 @@ fn (mut x LivedoorPost) items() ! {
 }
 
 fn (mut x LivedoorPost) posts(emit Emit) ! {
-	url := '${x.root}/${x.user}/archives/${x.post_id}.html'
-	mut extr := text.extract_from(x.request(url)!.text())
-	data := extr.get('<rdf:RDF', '</rdf:RDF>')
-	body := extr.get('class="article-body-inner">', 'class="article-footer">')
-	emit(x.load(data, body))!
+	url := '${x.root}/archives/${x.group(3)}.html'
+	emit(x.extract_post(url)!)!
 }

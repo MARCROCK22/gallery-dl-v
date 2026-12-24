@@ -1,0 +1,57 @@
+{
+ "cases": [
+  {"url": "https://tenor.com/view/some-name-gif-11",
+   "responses": [
+    {"url": "https://tenor.com/view/11", "text": "<html><script id=\"store-cache\" type=\"text/x-cache\">{\"gifs\": {\"byId\": {\"5\": {\"results\": [{\"id\": \"5\", \"media_formats\": {\"gif\": {\"url\": \"https://media.example.org/m/5gifID/some-name.gif\", \"duration\": 1.5, \"dims\": [105, 200], \"size\": 1005}}, \"created\": 1700000005.5, \"h1_title\": \"Title 5 GIF\", \"content_description\": \"about 5\", \"user\": {\"username\": \"some_user\"}, \"tags\": [\"a\", \"b\"]}]}, \"11\": {\"results\": [{\"id\": \"11\", \"media_formats\": {\"webm\": {\"url\": \"https://media.example.org/m/11webmID/some-name.webm\", \"duration\": 1.5, \"dims\": [111, 200], \"size\": 1011}, \"gif\": {\"url\": \"https://media.example.org/m/11gifID/some-name.gif\", \"duration\": 1.5, \"dims\": [111, 200], \"size\": 1011}, \"mp4\": {\"url\": \"https://media.example.org/m/11mp4ID/some-name.mp4\", \"duration\": 1.5, \"dims\": [111, 200], \"size\": 1011}}, \"created\": 1700000011.5, \"h1_title\": \"Title 11 GIF\", \"content_description\": \"about 11\", \"user\": {\"username\": \"some_user\"}, \"tags\": [\"a\", \"b\"]}, {\"id\": \"12\", \"media_formats\": {\"gif\": {\"url\": \"https://media.example.org/m/12gifID/some-name.gif\", \"duration\": 1.5, \"dims\": [112, 200], \"size\": 1012}}, \"created\": 1700000012.5, \"h1_title\": \"Title 12 GIF\", \"content_description\": \"about 12\", \"user\": {\"username\": \"some_user\"}, \"tags\": [\"a\", \"b\"]}]}}}}</script></html>"}
+   ]},
+  {"url": "https://tenor.com/ja/view/12", "options": {"format": "mkv,webp,gif"},
+   "responses": [
+    {"url": "https://tenor.com/view/12", "text": "<html><script id=\"store-cache\" type=\"text/x-cache\">{\"gifs\": {\"byId\": {\"12\": {\"results\": [{\"id\": \"12\", \"media_formats\": {\"gif\": {\"url\": \"https://media.example.org/m/12gifID/some-name.gif\", \"duration\": 1.5, \"dims\": [112, 200], \"size\": 1012}, \"webp\": {\"url\": \"https://media.example.org/m/12webpID/some-name.webp\", \"duration\": 1.5, \"dims\": [112, 200], \"size\": 1012}}, \"created\": 1700000012.5, \"h1_title\": \"No suffix\", \"content_description\": \"about 12\", \"user\": {\"username\": \"some_user\"}, \"tags\": [\"a\", \"b\"]}]}}}}</script></html>"}
+   ]},
+  {"url": "https://tenor.com/en-GB/view/x-13", "options": {"format": ["mkv", "mp4"]},
+   "responses": [
+    {"url": "https://tenor.com/view/13", "text": "<html><script id=\"store-cache\" type=\"text/x-cache\">{\"gifs\": {\"byId\": {\"13\": {\"results\": [{\"id\": \"13\", \"media_formats\": {\"gif\": {\"url\": \"https://media.example.org/m/13gifID/some-name.gif\", \"duration\": 1.5, \"dims\": [113, 200], \"size\": 1013}}, \"created\": 1700000013.5, \"h1_title\": \"Title 13 GIF\", \"content_description\": \"about 13\", \"user\": {\"username\": \"some_user\"}, \"tags\": [\"a\", \"b\"]}]}}}}</script></html>"}
+   ]},
+  {"url": "https://tenor.com/view/x-14",
+   "responses": [
+    {"url": "https://tenor.com/view/14", "text": "<html></html>"}
+   ]},
+  {"url": "https://tenor.com/view/x-15",
+   "responses": [
+    {"url": "https://tenor.com/view/15", "text": "<script id=\"store-cache\""}
+   ]},
+  {"url": "https://tenor.com/view/x-16",
+   "responses": [
+    {"url": "https://tenor.com/view/16", "text": "<html><script id=\"store-cache\" type=\"text/x-cache\">{\"gifs\": {\"byId\": {}}}</script></html>"}
+   ]},
+  {"url": "https://tenor.com/view/x-17",
+   "responses": [
+    {"url": "https://tenor.com/view/17", "text": "<html><script id=\"store-cache\" type=\"text/x-cache\">{\"gifs\": {\"byId\": {\"17\": {\"results\": []}}}}</script></html>"}
+   ]},
+  {"url": "https://tenor.com/view/x-18",
+   "responses": [
+    {"url": "https://tenor.com/view/18", "text": "<html><script id=\"store-cache\" type=\"text/x-cache\">{\"gifs\": {\"byId\": {\"18\": {\"results\": [{\"id\": \"18\", \"media_formats\": {\"gif\": {\"url\": \"https://media.example.org/m/18gifID/some-name.gif\", \"duration\": 1.5, \"dims\": [118, 200], \"size\": 1018}}, \"created\": 1700000018.5, \"h1_title\": null, \"content_description\": \"about 18\", \"user\": {\"username\": \"some_user\"}, \"tags\": [\"a\", \"b\"]}]}}}}</script></html>"}
+   ]},
+  {"url": "https://tenor.com/search/some-%3Cwords%3E-gifs",
+   "responses": [
+    {"url": "https://tenor.googleapis.com/v2/search*", "json": {"results": [{"id": "1", "media_formats": {"gif": {"url": "https://media.example.org/m/1gifID/some-name.gif", "duration": 1.5, "dims": [101, 200], "size": 1001}}, "created": 1700000001.5, "h1_title": "Title 1 GIF", "content_description": "about 1", "user": {"username": "some_user"}, "tags": ["a", "b"]}, {"id": "2", "media_formats": {"avif": {"url": "https://media.example.org/m/2avifID/some-name.avif", "duration": 1.5, "dims": [102, 200], "size": 1002}}, "created": 1700000002.5, "h1_title": "Title 2 GIF", "content_description": "about 2", "user": {"username": "some_user"}, "tags": ["a", "b"]}, {"id": "3", "media_formats": {"webp": {"url": "https://media.example.org/m/3webpID/some-name.webp", "duration": 1.5, "dims": [103, 200], "size": 1003}}, "created": 1700000003.5, "h1_title": "Title 3 GIF", "content_description": "about 3", "user": {"username": "some_user"}, "tags": ["a", "b"]}], "next": "TOKEN+1"}},
+    {"url": "https://tenor.googleapis.com/v2/search*", "json": {"results": [{"id": "4", "media_formats": {"gif": {"url": "https://media.example.org/m/4gifID/some-name.gif", "duration": 1.5, "dims": [], "size": 1004}}, "created": 1700000004.5, "user": {"username": "some_user"}, "tags": ["a", "b"]}], "next": ""}}
+   ]},
+  {"url": "https://tenor.com/search/words",
+   "responses": [
+    {"url": "https://tenor.googleapis.com/v2/search*", "json": {"results": []}}
+   ]},
+  {"url": "https://tenor.com/search/broken",
+   "responses": [
+    {"url": "https://tenor.googleapis.com/v2/search*", "json": {"error": "x"}}
+   ]},
+  {"url": "https://tenor.com/users/some_user", "options": {"format": "mp4"},
+   "responses": [
+    {"url": "https://tenor.googleapis.com/v2/search*", "json": {"results": [{"id": "1", "media_formats": {"gif": {"url": "https://media.example.org/m/1gifID/some-name.gif", "duration": 1.5, "dims": [101, 200], "size": 1001}, "mp4": {"url": "https://media.example.org/m/1mp4ID/some-name.mp4", "duration": 1.5, "dims": [101, 200], "size": 1001}}, "created": 1700000001.5, "h1_title": "Title 1 GIF", "content_description": "about 1", "user": {"username": "some_user"}, "tags": ["a", "b"]}], "next": null}}
+   ]},
+  {"url": "https://tenor.com/official/SomeUser",
+   "responses": [
+    {"url": "https://tenor.googleapis.com/v2/search*", "json": {"results": [{"id": "1", "media_formats": {"gif": {"url": "https://media.example.org/m/1gifID/some-name.gif", "duration": 1.5, "dims": [101, 200], "size": 1001}}, "created": "x", "h1_title": "Title 1 GIF", "content_description": "about 1", "user": {"username": "some_user"}, "tags": ["a", "b"]}, {"id": "9", "media_formats": {"gif": {"url": "https://media.example.org/9.gif", "duration": 0, "size": 1}}}]}}
+   ]}
+ ]
+}

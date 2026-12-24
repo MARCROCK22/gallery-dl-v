@@ -1,0 +1,327 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "unsplash",
+ "class": "UnsplashImageExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-1", "id": "id1", "tags": ["one", "two"], "urls": {"raw": "https://images.example.org/photo-1?ixid=x", "small": "https://images.example.org/photo-1.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-1?ixid=x", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://unsplash.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://unsplash.com/napi/photos/some-id"}
+ ],
+ "root": "https://unsplash.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "unsplash",
+ "class": "UnsplashImageExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-2", "id": "id2", "urls": {"raw": "https://images.example.org/photo-2?ixid=x", "small": "https://images.example.org/photo-2.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-2.png?w=400", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://unsplash.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://unsplash.com/napi/photos/id2"}
+ ],
+ "root": "https://unsplash.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "unsplash",
+ "class": "UnsplashImageExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "error": ["KeyError", "'other'"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://unsplash.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://unsplash.com/napi/photos/id3"}
+ ],
+ "root": "https://unsplash.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "unsplash",
+ "class": "UnsplashImageExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://unsplash.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://unsplash.com/napi/photos/id4"}
+ ],
+ "root": "https://unsplash.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "unsplash",
+ "class": "UnsplashUserExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-0", "id": "id0", "tags": [], "urls": {"raw": "https://images.example.org/photo-0?ixid=x", "small": "https://images.example.org/photo-0.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-0?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-1", "id": "id1", "tags": [], "urls": {"raw": "https://images.example.org/photo-1?ixid=x", "small": "https://images.example.org/photo-1.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-1?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-2", "id": "id2", "tags": [], "urls": {"raw": "https://images.example.org/photo-2?ixid=x", "small": "https://images.example.org/photo-2.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-2?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-3", "id": "id3", "tags": [], "urls": {"raw": "https://images.example.org/photo-3?ixid=x", "small": "https://images.example.org/photo-3.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-3?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-4", "id": "id4", "tags": [], "urls": {"raw": "https://images.example.org/photo-4?ixid=x", "small": "https://images.example.org/photo-4.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-4?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-5", "id": "id5", "tags": [], "urls": {"raw": "https://images.example.org/photo-5?ixid=x", "small": "https://images.example.org/photo-5.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-5?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-6", "id": "id6", "tags": [], "urls": {"raw": "https://images.example.org/photo-6?ixid=x", "small": "https://images.example.org/photo-6.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-6?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-7", "id": "id7", "tags": [], "urls": {"raw": "https://images.example.org/photo-7?ixid=x", "small": "https://images.example.org/photo-7.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-7?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-8", "id": "id8", "tags": [], "urls": {"raw": "https://images.example.org/photo-8?ixid=x", "small": "https://images.example.org/photo-8.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-8?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-9", "id": "id9", "tags": [], "urls": {"raw": "https://images.example.org/photo-9?ixid=x", "small": "https://images.example.org/photo-9.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-9?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-10", "id": "id10", "tags": [], "urls": {"raw": "https://images.example.org/photo-10?ixid=x", "small": "https://images.example.org/photo-10.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-10?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-11", "id": "id11", "tags": [], "urls": {"raw": "https://images.example.org/photo-11?ixid=x", "small": "https://images.example.org/photo-11.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-11?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-12", "id": "id12", "tags": [], "urls": {"raw": "https://images.example.org/photo-12?ixid=x", "small": "https://images.example.org/photo-12.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-12?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-13", "id": "id13", "tags": [], "urls": {"raw": "https://images.example.org/photo-13?ixid=x", "small": "https://images.example.org/photo-13.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-13?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-14", "id": "id14", "tags": [], "urls": {"raw": "https://images.example.org/photo-14?ixid=x", "small": "https://images.example.org/photo-14.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-14?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-15", "id": "id15", "tags": [], "urls": {"raw": "https://images.example.org/photo-15?ixid=x", "small": "https://images.example.org/photo-15.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-15?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-16", "id": "id16", "tags": [], "urls": {"raw": "https://images.example.org/photo-16?ixid=x", "small": "https://images.example.org/photo-16.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-16?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-17", "id": "id17", "tags": [], "urls": {"raw": "https://images.example.org/photo-17?ixid=x", "small": "https://images.example.org/photo-17.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-17?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-18", "id": "id18", "tags": [], "urls": {"raw": "https://images.example.org/photo-18?ixid=x", "small": "https://images.example.org/photo-18.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-18?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-19", "id": "id19", "tags": [], "urls": {"raw": "https://images.example.org/photo-19?ixid=x", "small": "https://images.example.org/photo-19.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-19?ixid=x", "="]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://unsplash.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://unsplash.com/napi/users/some_user/photos?order_by=latest&per_page=20&page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://unsplash.com/napi/users/some_user/photos?order_by=latest&per_page=20&page=2"}
+ ],
+ "root": "https://unsplash.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "unsplash",
+ "class": "UnsplashUserExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-5", "id": "id5", "tags": ["one", "two"], "urls": {"raw": "https://images.example.org/photo-5?ixid=x", "small": "https://images.example.org/photo-5.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-5?ixid=x", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://unsplash.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://unsplash.com/napi/users/some_user/photos?order_by=latest&per_page=20&page=3"}
+ ],
+ "root": "https://unsplash.com",
+ "skipped": {"files": 40},
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "unsplash",
+ "class": "UnsplashFavoriteExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-6", "id": "id6", "tags": ["one", "two"], "urls": {"raw": "https://images.example.org/photo-6?ixid=x", "small": "https://images.example.org/photo-6.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-6?ixid=x", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://unsplash.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://unsplash.com/napi/users/some_user/likes?order_by=latest&per_page=20&page=1"}
+ ],
+ "root": "https://unsplash.com",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "unsplash",
+ "class": "UnsplashCollectionExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"collection_id": "12345", "collection_title": "some-title", "created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-7", "id": "id7", "tags": ["one", "two"], "urls": {"raw": "https://images.example.org/photo-7?ixid=x", "small": "https://images.example.org/photo-7.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-7?ixid=x", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://unsplash.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://unsplash.com/napi/collections/12345/photos?order_by=latest&per_page=20&page=1"}
+ ],
+ "root": "https://unsplash.com",
+ "status": 0,
+ "subcategory": "collection"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "unsplash",
+ "class": "UnsplashCollectionExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"collection_id": "678", "collection_title": "", "created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-8", "id": "id8", "tags": ["one", "two"], "urls": {"raw": "https://images.example.org/photo-8?ixid=x", "small": "https://images.example.org/photo-8.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-8?ixid=x", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://unsplash.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://unsplash.com/napi/collections/678/photos?order_by=latest&per_page=20&page=1"}
+ ],
+ "root": "https://unsplash.com",
+ "status": 0,
+ "subcategory": "collection"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "unsplash",
+ "class": "UnsplashSearchExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-9", "id": "id9", "tags": ["one", "two"], "urls": {"raw": "https://images.example.org/photo-9?ixid=x", "small": "https://images.example.org/photo-9.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-9?ixid=x", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://unsplash.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://unsplash.com/napi/search/photos?query=some+%C3%A4+words&per_page=20&page=1"}
+ ],
+ "root": "https://unsplash.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "unsplash",
+ "class": "UnsplashSearchExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-0", "id": "id0", "tags": [], "urls": {"raw": "https://images.example.org/photo-0?ixid=x", "small": "https://images.example.org/photo-0.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-0?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-1", "id": "id1", "tags": [], "urls": {"raw": "https://images.example.org/photo-1?ixid=x", "small": "https://images.example.org/photo-1.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-1?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-2", "id": "id2", "tags": [], "urls": {"raw": "https://images.example.org/photo-2?ixid=x", "small": "https://images.example.org/photo-2.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-2?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-3", "id": "id3", "tags": [], "urls": {"raw": "https://images.example.org/photo-3?ixid=x", "small": "https://images.example.org/photo-3.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-3?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-4", "id": "id4", "tags": [], "urls": {"raw": "https://images.example.org/photo-4?ixid=x", "small": "https://images.example.org/photo-4.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-4?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-5", "id": "id5", "tags": [], "urls": {"raw": "https://images.example.org/photo-5?ixid=x", "small": "https://images.example.org/photo-5.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-5?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-6", "id": "id6", "tags": [], "urls": {"raw": "https://images.example.org/photo-6?ixid=x", "small": "https://images.example.org/photo-6.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-6?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-7", "id": "id7", "tags": [], "urls": {"raw": "https://images.example.org/photo-7?ixid=x", "small": "https://images.example.org/photo-7.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-7?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-8", "id": "id8", "tags": [], "urls": {"raw": "https://images.example.org/photo-8?ixid=x", "small": "https://images.example.org/photo-8.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-8?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-9", "id": "id9", "tags": [], "urls": {"raw": "https://images.example.org/photo-9?ixid=x", "small": "https://images.example.org/photo-9.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-9?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-10", "id": "id10", "tags": [], "urls": {"raw": "https://images.example.org/photo-10?ixid=x", "small": "https://images.example.org/photo-10.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-10?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-11", "id": "id11", "tags": [], "urls": {"raw": "https://images.example.org/photo-11?ixid=x", "small": "https://images.example.org/photo-11.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-11?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-12", "id": "id12", "tags": [], "urls": {"raw": "https://images.example.org/photo-12?ixid=x", "small": "https://images.example.org/photo-12.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-12?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-13", "id": "id13", "tags": [], "urls": {"raw": "https://images.example.org/photo-13?ixid=x", "small": "https://images.example.org/photo-13.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-13?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-14", "id": "id14", "tags": [], "urls": {"raw": "https://images.example.org/photo-14?ixid=x", "small": "https://images.example.org/photo-14.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-14?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-15", "id": "id15", "tags": [], "urls": {"raw": "https://images.example.org/photo-15?ixid=x", "small": "https://images.example.org/photo-15.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-15?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-16", "id": "id16", "tags": [], "urls": {"raw": "https://images.example.org/photo-16?ixid=x", "small": "https://images.example.org/photo-16.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-16?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-17", "id": "id17", "tags": [], "urls": {"raw": "https://images.example.org/photo-17?ixid=x", "small": "https://images.example.org/photo-17.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-17?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-18", "id": "id18", "tags": [], "urls": {"raw": "https://images.example.org/photo-18?ixid=x", "small": "https://images.example.org/photo-18.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-18?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-19", "id": "id19", "tags": [], "urls": {"raw": "https://images.example.org/photo-19?ixid=x", "small": "https://images.example.org/photo-19.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-19?ixid=x", "="],
+  ["directory", {"created_at": "2025-01-15T10:20:30Z", "date": {"$date": "2025-01-15T10:20:30"}, "extension": "jpg", "filename": "photo-20", "id": "id20", "tags": ["one", "two"], "urls": {"raw": "https://images.example.org/photo-20?ixid=x", "small": "https://images.example.org/photo-20.png?w=400"}, "user": {"username": "some_user"}}],
+  ["url", "https://images.example.org/photo-20?ixid=x", "="]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://unsplash.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://unsplash.com/napi/search/photos?query=other&orientation=landscape&page=1&per_page=20"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://unsplash.com/napi/search/photos?query=other&orientation=landscape&page=2&per_page=20"}
+ ],
+ "root": "https://unsplash.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "unsplash",
+ "class": "UnsplashSearchExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "error": ["KeyError", "'results'"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://unsplash.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://unsplash.com/napi/search/photos?query=broken&per_page=20&page=1"}
+ ],
+ "root": "https://unsplash.com",
+ "status": 0,
+ "subcategory": "search"
+}]

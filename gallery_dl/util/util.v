@@ -465,8 +465,9 @@ const ch_ver = (ord_today - 735_597) / 28 // 150 on 2026-06-30
 
 pub const windows = os.user_os() == 'windows'
 
-// executable is upstream's sys.frozen: the program is one file, without Python.
-pub const executable = true
+// executable is upstream's sys.frozen: the program is one file, which can update itself. That is not so in a
+// package (`-d executable=false`).
+pub const executable = $d('executable', true)
 
 pub const special_extractors = ['oauth', 'recursive', 'generic']
 

@@ -276,6 +276,10 @@ their headers. A case has `args`, or `runs` for several runs after each other, a
 `tools/generate` writes the completions, the man pages, `docs/options.md` and `docs/supportedsites.md`.
 `tools/compare/scripts.py` compares them with those that upstream's scripts write.
 
+`tools/gen-nix.py` writes `docs/*.nix`, which are the configuration files in the Nix language. The Nix workflow compares
+them with the originals, and builds the package of `flake.nix`. Its inputs `v-src` and `vc-src` are the commits of
+`tools/build-v.sh`: change them in both files, and run `nix flake update v-src vc-src`.
+
 ## Style
 
 - `v fmt` decides the format.

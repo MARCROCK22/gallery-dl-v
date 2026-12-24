@@ -1,19 +1,22 @@
 {
+ "responses": [
+  {"url": "https://leakgallery.com/", "text": "<script>window.ENV={\"APP_TOKEN\":\"abc.123\"}</script>"}
+ ],
  "cases": [
   {"url": "https://leakgallery.com/some-one",
    "responses": [
-    {"url": "https://api.leakgallery.com/profile/some-one/1?type=All&sort=MostRecent", "json": {"medias": [{"id": 1, "file_path": "content3/watermark_01_some-one_a.jpg", "likes": 3, "profile": {"username": "other"}}, {"id": 2, "file_path": "content3/compressed_watermark_02_some-one_b%20c.MP4", "likes": 6}, {"id": 3, "file_path": "content3/watermark_01_some-one_a.jpg", "likes": 9}], "total": 4}},
-    {"url": "https://api.leakgallery.com/profile/some-one/2?type=All&sort=MostRecent", "json": {"medias": [{"id": 1, "file_path": "content3/watermark_01_some-one_a.jpg", "likes": 3}]}},
-    {"url": "https://api.leakgallery.com/profile/some-one/3?type=All&sort=MostRecent", "json": {"medias": []}}
+    {"url": "https://api.leakgallery.com/profile/some-one/1?type=All&sort=MostRecent&fake=true&tag=0", "json": {"medias": [{"id": 1, "file_path": "content3/watermark_01_some-one_a.jpg", "likes": 3, "profile": {"username": "other"}}, {"id": 2, "file_path": "content3/compressed_watermark_02_some-one_b%20c.MP4", "likes": 6}, {"id": 3, "file_path": "content3/watermark_01_some-one_a.jpg", "likes": 9}], "total": 4}},
+    {"url": "https://api.leakgallery.com/profile/some-one/2?type=All&sort=MostRecent&fake=true&tag=0", "json": {"medias": [{"id": 1, "file_path": "content3/watermark_01_some-one_a.jpg", "likes": 3}]}},
+    {"url": "https://api.leakgallery.com/profile/some-one/3?type=All&sort=MostRecent&fake=true&tag=0", "json": {"medias": []}}
    ]},
   {"url": "leakgallery.com/some-one/Videos/MostViewed/",
    "responses": [
-    {"url": "https://api.leakgallery.com/profile/some-one/1?type=Videos&sort=MostViewed", "json": [{"id": 5, "file_path": "content/noext", "likes": 15}]},
-    {"url": "https://api.leakgallery.com/profile/some-one/2?type=Videos&sort=MostViewed", "json": []}
+    {"url": "https://api.leakgallery.com/profile/some-one/1?type=Videos&sort=MostViewed&fake=true&tag=0", "json": [{"id": 5, "file_path": "content/noext", "likes": 15}]},
+    {"url": "https://api.leakgallery.com/profile/some-one/2?type=Videos&sort=MostViewed&fake=true&tag=0", "json": []}
    ]},
   {"url": "https://www.leakgallery.com/some-one/MostLiked",
    "responses": [
-    {"url": "https://api.leakgallery.com/profile/some-one/1?type=All&sort=MostLiked", "json": {}}
+    {"url": "https://api.leakgallery.com/profile/some-one/1?type=All&sort=MostLiked&fake=true&tag=0", "json": {}}
    ]},
   {"url": "https://leakgallery.com/trending-medias",
    "responses": [
@@ -46,9 +49,33 @@
    "responses": [
     {"url": "https://api.leakgallery.com/most-liked/1", "json": {"medias": [{"id": 1, "file_path": "content/a.jpg", "likes": 3}]}}
    ]},
+  {"url": "https://leakgallery.com/some-one/a-slug-123",
+   "responses": [
+    {"url": "https://leakgallery.com/some-one/a-slug-123", "text": "<script type=\"application/ld+json\">{\"@type\": \"VideoObject\", \"identifier\": \"123\", \"creator\": {\"@type\": \"Person\", \"name\": \"Some One\"}, \"datePublished\": \"2025-06-07T08:09:10.123Z\", \"description\": \"A \\u00e4 text\", \"duration\": \"PT12S\", \"contentUrl\": \"https://cdn.leakgallery.com/content3/watermark_0a_some-one_1.mp4?x=1\", \"interactionStatistic\": [{\"userInteractionCount\": 30}, {\"userInteractionCount\": 20}, {\"userInteractionCount\": 1}]}</script>"}
+   ]},
   {"url": "https://leakgallery.com/some-one/123",
    "responses": [
-    {"url": "https://leakgallery.com/some-one/123", "text": "<img src=\"https://cdn.leakgallery.com/content3/watermark_0a_some-one_1.jpg\"><source src=\"https://cdn.leakgallery.com/content-videos/watermark_7_some-one_2.mp4\"><img src=\"https://cdn.leakgallery.com/content3/watermark_0a_some-one_1.jpg\"><img src=\"https://cdn.leakgallery.com/content/watermark_0b_x.jpeg?w=1\"><source src=\"https://cdn.leakgallery.com/content/compressed_watermark_c_x.webm\"><img src=\"https://cdn.leakgallery.com/content/compressed_watermark_d_x.jpg\"><img src=\"https://cdn.leakgallery.com/content/thumb_e.png\"><source src=\"https://cdn.leakgallery.com/content-videos/watermark_7_some-one_2.mp4\">"}
+    {"url": "https://leakgallery.com/some-one/123", "text": "<script type=\"application/ld+json\">{\"identifier\": 5, \"creator\": {\"name\": \"x\"}, \"contentUrl\": \"https://cdn.leakgallery.com/content/a.jpg\"}</script>"}
+   ]},
+  {"url": "https://leakgallery.com/some-one/123", "limit": 1,
+   "responses": [
+    {"url": "https://leakgallery.com/some-one/123", "text": "<script type=\"application/ld+json\">{\"identifier\": 5, \"creator\": {\"name\": \"x\"}, \"contentUrl\": \"https://cdn.leakgallery.com/content/a.jpg\", \"interactionStatistic\": []}</script>"}
+   ]},
+  {"url": "https://leakgallery.com/some-one/x_y-123",
+   "responses": [
+    {"url": "https://leakgallery.com/some-one/x_y-123", "text": "<script type=\"application/ld+json\">{\"identifier\": 5, \"creator\": {\"name\": \"x\"}, \"contentUrl\": \"https://cdn.leakgallery.com/content/a.jpg\", \"interactionStatistic\": [{\"userInteractionCount\": 30}, {\"userInteractionCount\": 20}]}</script>"}
+   ]},
+  {"url": "https://leakgallery.com/some-one/123",
+   "responses": [
+    {"url": "https://leakgallery.com/some-one/123", "text": "<script type=\"application/ld+json\">{\"identifier\": 5, \"creator\": null, \"contentUrl\": \"https://cdn.leakgallery.com/content/a.jpg\"}</script>"}
+   ]},
+  {"url": "https://leakgallery.com/some-one/123",
+   "responses": [
+    {"url": "https://leakgallery.com/some-one/123", "text": "<script type=\"application/ld+json\">{\"contentUrl\": null}</script>"}
+   ]},
+  {"url": "https://leakgallery.com/some-one/123",
+   "responses": [
+    {"url": "https://leakgallery.com/some-one/123", "text": "<script type=\"application/ld+json\">{}</script>"}
    ]},
   {"url": "https://leakgallery.com/some-one/123",
    "responses": [
@@ -58,9 +85,14 @@
    "responses": [
     {"url": "https://leakgallery.com/some-one/123", "status": 404, "reason": "Not Found", "text": ""}
    ]},
-  {"url": "https://leakgallery.com/some-one/123", "limit": 1,
+  {"url": "https://leakgallery.com/most-liked",
    "responses": [
-    {"url": "https://leakgallery.com/some-one/123", "text": "\"https://cdn.leakgallery.com/content/watermark_1.png\""}
+    {"url": "https://leakgallery.com/", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://leakgallery.com/most-liked",
+   "responses": [
+    {"url": "https://leakgallery.com/", "text": "<html>"},
+    {"url": "https://api.leakgallery.com/most-liked/1", "json": {}}
    ]}
  ]
 }

@@ -121,6 +121,8 @@ mut:
 	api     &FlickrAPI = unsafe { nil }
 	user    Value
 	item_id string
+	// download is whether to use the download URLs of photos.
+	download bool
 }
 
 // PhotoSite is a site whose items() is photo_items().
@@ -140,6 +142,7 @@ fn (mut x Flickr) flickr() &Flickr {
 
 fn (mut x Flickr) init() ! {
 	x.item_id = x.group(0)
+	x.download = x.config('urls') == v('download')
 }
 
 // photo_items is FlickrExtractor.items().
@@ -156,7 +159,7 @@ fn photo_items(mut s PhotoSite) ! {
 			return
 		}
 		photo.update(data)
-		url := file_url(photo)!
+		url := x.file_url(photo)!
 		x.yield_directory(photo)!
 		x.yield_url(url, text.nameext_from_url(url, photo))!
 	})!
@@ -172,8 +175,11 @@ fn (mut x Flickr) metadata() !Value {
 	})
 }
 
-fn file_url(photo Value) !string {
+fn (x &Flickr) file_url(photo Value) !string {
 	url := photo.at('url')!
+	if !x.download {
+		return url.str()
+	}
 	if !url.is_str() {
 		return value.new_error('TypeError', "argument of type '${url.type_name()}' is not iterable")
 	}
@@ -232,7 +238,7 @@ fn (mut x FlickrImage) items() ! {
 		}
 	}
 
-	url := file_url(photo)!
+	url := x.file_url(photo)!
 	x.yield_directory(photo)!
 	x.yield_url(url, text.nameext_from_url(url, photo))!
 }
@@ -481,11 +487,14 @@ fn new_api(mut x Flickr) !&FlickrAPI {
 
 // api_key is FlickrAPI.API_KEY.
 fn api_key(mut x Flickr) !Value {
-	return x.cache('flickr._extract_apikey', fn [mut x] () !Value {
+	cached := x.cache('flickr._extract_apikey', fn [mut x] () !Value {
 		x.log.info('Retrieving public API key')
-		page := x.request(x.root + '/prints')!.text()
-		return v(text.extr(page, '.flickr.api.site_key = "', '"'))
+		response := x.request(x.root + '/photos/')!
+		key := text.extr(response.text(), '.flickr.api.site_key = "', '"')
+		return v([v(key), extractor.cookie_jar(response.cookies)])
 	}, exp: 3600)!
+	x.cookies_update(cached.idx(1)!)
+	return cached.idx(0)!
 }
 
 // favorites_get_list emits the user's favorite photos.

@@ -329,6 +329,7 @@ struct GrantArgs {
 	auth           bool   = true
 	cache          string // the function that has the token
 	instance       string
+	code_challenge bool
 }
 
 // oauth2_authorization_code_grant performs an OAuth2 authorization code grant.
@@ -344,15 +345,19 @@ fn (mut x OAuthBase) oauth2_authorization_code_grant(a GrantArgs) ! {
 
 	state := 'gallery-dl_${x.subcategory}_${oauth.nonce(8)}'
 
-	// receive an authorization code
-	x.open(a.auth_url, dict({
+	auth_params := dict({
 		'client_id':     client_id
 		'response_type': v('code')
 		'state':         v(state)
 		'redirect_uri':  v(x.redirect_uri)
 		'duration':      v(a.duration)
 		'scope':         v(a.scope)
-	}))!
+	})
+
+	code_verifier := if a.code_challenge { oauth2_code_challenge(auth_params) } else { '' }
+
+	// receive an authorization code
+	x.open(a.auth_url, auth_params)!
 	params := x.recv()!
 
 	// check authorization response
@@ -371,6 +376,10 @@ fn (mut x OAuthBase) oauth2_authorization_code_grant(a GrantArgs) ! {
 		'code':         params.at('code')!
 		'redirect_uri': v(x.redirect_uri)
 	})
+
+	if a.code_challenge {
+		data.set('code_verifier', code_verifier)
+	}
 
 	mut auth := ?http.Auth(none)
 	if a.auth {
@@ -403,6 +412,15 @@ fn (mut x OAuthBase) oauth2_authorization_code_grant(a GrantArgs) ! {
 
 	// display token
 	x.send(x.generate_message([token_name], [token])!)!
+}
+
+// oauth2_code_challenge adds a new code challenge to 'params', and returns its verifier.
+fn oauth2_code_challenge(params Value) string {
+	code_verifier := util.generate_token(32)
+	digest := sha256.sum(code_verifier.bytes())
+	params.set('code_challenge_method', 'S256')
+	params.set('code_challenge', base64.url_encode(digest))
+	return code_verifier
 }
 
 fn (x &OAuthBase) generate_message(names []string, values []Value) !string {
@@ -488,6 +506,7 @@ fn (mut x OAuthDeviantart) items() ! {
 		default_secret: v(deviantart_client_secret)
 		auth_url:       'https://www.deviantart.com/oauth2/authorize'
 		token_url:      'https://www.deviantart.com/oauth2/token'
+		code_challenge: true
 		scope:          'browse user.manage'
 		cache:          'deviantart._refresh_token_cache'
 	)!
@@ -524,7 +543,8 @@ fn (mut x OAuthMastodon) items() ! {
 	cls.full_pattern() // has the instances of the configuration from here on
 	for instance in cls.family.instances {
 		_, _, domain := text.partition(instance.root, '://')
-		if name == domain {
+		if name == domain && instance.info.get('client-id').truthy()
+			&& instance.info.get('client-secret').truthy() {
 			application = instance.info
 			break
 		}
@@ -584,15 +604,11 @@ struct OAuthPixiv {
 }
 
 fn (mut x OAuthPixiv) items() ! {
-	code_verifier := util.generate_token(32)
-	digest := sha256.sum(code_verifier.bytes())
-	code_challenge := base64.url_encode(digest)
-
-	x.open('https://app-api.pixiv.net/web/v1/login', dict({
-		'code_challenge':        v(code_challenge)
-		'code_challenge_method': v('S256')
-		'client':                v('pixiv-android')
-	}))!
+	params := dict({
+		'client': v('pixiv-android')
+	})
+	code_verifier := oauth2_code_challenge(params)
+	x.open('https://app-api.pixiv.net/web/v1/login', params)!
 	code := x.input_code()!
 
 	data := x.request_json('https://oauth.secure.pixiv.net/auth/token',

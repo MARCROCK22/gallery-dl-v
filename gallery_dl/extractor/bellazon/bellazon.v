@@ -108,6 +108,10 @@ fn posts_items(mut s PostsSite) ! {
 					|| url.contains('/topic/') {
 					continue
 				}
+				if url.contains('/main/login/') {
+					x.log.warning("'Image hidden for guests'")
+					continue
+				}
 				data.set('num', data.get('num').int() + 1)
 				data.set('num_internal', data.get('num_internal').int() + 1)
 				dc := data.copy()
@@ -246,8 +250,12 @@ fn parse_post(html string) !Value {
 	beg := (content.index('>') or { -1 }) + 1
 	sig := (content.last_index('<div data-role="memberSignature"') or { -1 }) + 1
 	searched := if sig != 0 { content[..sig] } else { content }
-	end := (searched.last_index('\n\t\t</div>') or { -1 }) + 1
-	post.set('content', if beg < end { text.strip(content[beg..end]) } else { '' })
+	inner := if end := searched.last_index('\n\t\t</div>') {
+		if beg < end { content[beg..end] } else { '' }
+	} else {
+		value.slice(content[beg..], 0, -1)
+	}
+	post.set('content', text.strip(inner))
 
 	author_id, author_slug := if url_a != '' { id_and_slug(url_a)! } else { '', '' }
 	post.set('author_id', author_id)

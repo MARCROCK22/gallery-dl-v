@@ -228,6 +228,15 @@ fn replay_site(site string, only int) !bool {
 	return ok
 }
 
+// cached is a value of the cache, which can be or have cookie jars.
+fn cached(val Value) Value {
+	if val.is_list() {
+		return v(val.arr().map(cached(it)))
+	}
+	// an extractor.cookie_jar() is the text of a cookies.txt file
+	return val.get('\$cookies').or_none(val)
+}
+
 fn run_case(case Value, shared Value) (Value, string) {
 	config.clear()
 	config.set(['cache'], 'file', v(':memory:'))
@@ -238,8 +247,7 @@ fn run_case(case Value, shared Value) (Value, string) {
 	cache.clear_memory()
 	cache.clear('ALL')
 	for key, val in case.get('cache').items() {
-		// an extractor.cookie_jar() is the text of a cookies.txt file
-		cache.update('gallery_dl.extractor.' + key, val.get('\$cookies').or_none(val))
+		cache.update('gallery_dl.extractor.' + key, cached(val))
 	}
 
 	mut server := &Server{
@@ -439,7 +447,11 @@ fn plain(x Value, lazy bool) Value {
 					// as in record.py: something else can need the values, too
 					x.set(key, val.iter() or { [v('error: ${err.msg()}')] })
 				}
-				res.set(key, plain(x.get(key), key == '_fallback'))
+				res.set(key, if key == 'User-Agent' && val.is_str() {
+					v(versionless(val.s))
+				} else {
+					plain(x.get(key), key == '_fallback')
+				})
 			}
 			return res
 		}

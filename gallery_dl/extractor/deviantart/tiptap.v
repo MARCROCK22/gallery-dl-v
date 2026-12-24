@@ -152,9 +152,35 @@ fn process_content(mut html strings.Builder, content Value) ! {
 			html.write_string(src)
 			html.write_string('" style="width:100%;height:100%;" preload="auto" controls=""></video></div></div></div>')
 		}
+		'da-poll' {
+			attrs := content.at('attrs')!
+			html.write_string('<div class="surface-tertiary ds-surface-tertiary it8jUA" data-da-type="da-poll" data-poll-id="${attrs.at('pollId')!}" data-version="${attrs.at('version')!}" role="group"><div class="zdtYXB">')
+			for element in content.at('content')!.iter()! {
+				process_poll(mut html, element)!
+			}
+			html.write_string('</div></div>')
+		}
 		else {
 			logging.get_logger('tiptap').warning("Unsupported content type '${type_}'")
 		}
+	}
+}
+
+fn process_poll(mut html strings.Builder, content Value) ! {
+	type_ := content.at('type')!.str()
+
+	if type_ == 'da-poll-question' {
+		html.write_string('<div class="sVKe97" data-da-type="da-poll-question">')
+		for element in content.at('content')!.iter()! {
+			process_content(mut html, element)!
+		}
+		html.write_string('</div>')
+	} else if type_ == 'da-poll-answer' {
+		html.write_string('<div class="rHP9pk KMlBpr" data-da-type="da-poll-answer" data-answer-id="${content.at('attrs', 'answerId')!}"><div class="yU6XHu">')
+		for element in content.at('content')!.iter()! {
+			process_content(mut html, element)!
+		}
+		html.write_string('</div></div>')
 	}
 }
 

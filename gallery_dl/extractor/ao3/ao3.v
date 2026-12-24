@@ -10,6 +10,7 @@ module ao3
 import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor { Class, Site }
+import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.util
 import gallery_dl.value { Emit, Value, new_dict, v }
@@ -151,7 +152,7 @@ fn (mut x Ao3Works) items() ! {
 }
 
 // items_list sends the works, series and users of a list.
-fn (mut x Ao3) items_list(type_ string, needle string, part bool) ! {
+fn (mut x Ao3) items_list(type_ string, find fn (string) []string, part bool) ! {
 	x.login()!
 
 	base := x.root + '/'
@@ -168,11 +169,12 @@ fn (mut x Ao3) items_list(type_ string, needle string, part bool) ! {
 		'type':       v('user')
 	})
 
-	x.pagination(x.group(0), needle, fn [mut x, type_, part, base, data_work, data_series, data_user] (e Value) ! {
+	x.pagination(x.group(0), find, fn [mut x, type_, part, base, data_work, data_series, data_user] (e Value) ! {
 		item := e.str()
 		mut path := item
 		if part {
-			path, _, _ = text.rpartition(item, '/')
+			// without a slash, this is all but the last character
+			path = if end := item.last_index('/') { item[..end] } else { value.slice(item, 0, -1) }
 		}
 		url := base + path
 		if item.starts_with('works/') {
@@ -188,7 +190,7 @@ fn (mut x Ao3) items_list(type_ string, needle string, part bool) ! {
 }
 
 fn (mut x Ao3) works(emit Emit) ! {
-	x.pagination(x.group(0), '<li id="work_', emit)!
+	x.pagination(x.group(0), needle('<li id="work_'), emit)!
 }
 
 fn (mut x Ao3) login() ! {
@@ -245,12 +247,19 @@ fn (mut x Ao3) login_impl(username string, password string) !Value {
 	})
 }
 
-fn (mut x Ao3) pagination(path_ string, needle string, emit Emit) ! {
+// needle finds everything between a text and the next quote.
+fn needle(begin string) fn (string) []string {
+	return fn [begin] (page string) []string {
+		return text.extract_iter(page, begin, '"')
+	}
+}
+
+fn (mut x Ao3) pagination(path_ string, find fn (string) []string, emit Emit) ! {
 	mut path := path_
 	for {
 		page := x.request(x.root + path)!.text()
 
-		for item in text.extract_iter(page, needle, '"') {
+		for item in find(page) {
 			emit(v(item))!
 		}
 
@@ -412,7 +421,7 @@ fn (mut x Ao3UserSeries) items() ! {
 }
 
 fn (mut x Ao3UserSeries) series(emit Emit) ! {
-	x.pagination(x.group(0), '<li id="series_', emit)!
+	x.pagination(x.group(0), needle('<li id="series_'), emit)!
 }
 
 // Ao3UserBookmark is for bookmarked works of an AO3 user.
@@ -421,7 +430,7 @@ struct Ao3UserBookmark {
 }
 
 fn (mut x Ao3UserBookmark) items() ! {
-	x.items_list('bookmark', '<span class="count"><a href="/', true)!
+	x.items_list('bookmark', needle('<span class="count"><a href="/'), true)!
 }
 
 // Ao3Subscriptions is for your AO3 account's subscriptions.
@@ -430,5 +439,7 @@ struct Ao3Subscriptions {
 }
 
 fn (mut x Ao3Subscriptions) items() ! {
-	x.items_list('subscription', '<dt>\n<a href="/', false)!
+	x.items_list('subscription', fn (page string) []string {
+		return re.re(r'<dt>\s+<a href="/([^"]+)').findall(page)
+	}, false)!
 }

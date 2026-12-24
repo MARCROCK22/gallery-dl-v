@@ -12,6 +12,7 @@ import gallery_dl.text
 import gallery_dl.util
 import gallery_dl.value { Emit, Value, v }
 
+const limit_reached = 'Free download limit reached.'
 const client_id = '5388'
 const client_secret = '76b08c69cfb27f26d6161f9ab6d061a1'
 
@@ -270,16 +271,27 @@ fn (mut a DeviantartOAuthAPI) deviation_content(deviation_id string, public ?boo
 }
 
 // deviation_download gets the original file download (if allowed).
-fn (mut a DeviantartOAuthAPI) deviation_download(deviation_id string, public ?bool) !Value {
-	endpoint := '/deviation/download/' + deviation_id
+fn (mut a DeviantartOAuthAPI) deviation_download(deviation Value, public_ ?bool) !Value {
+	endpoint := '/deviation/download/' + deviation.at('deviationid')!.to_str()!
 	params := value.dict({
 		'mature_content': v(a.mature)
 	})
 
+	public := public_ or { a.public }
+	index := deviation.at('index')!
+	a.x.log.info('${index}: Requesting download URL with ${if public { 'public' } else { 'private' }} token')
 	return a.call(endpoint, params: params, public: public, log: false) or {
-		if a.refresh_token_key == '' {
+		if !exception.is_a(err, .authorization) {
 			return err
 		}
+		if exception.name(err) == 'AuthorizationError' {
+			// Only this error has the data of the API's response as its message.
+			a.x.log.error("${index}: '${limit_reached}'")
+		}
+		if !public || a.refresh_token_key == '' {
+			return err
+		}
+		a.x.log.info('${index}: Retrying with private token')
 		return a.call(endpoint, params: params, public: false)!
 	}
 }
@@ -523,7 +535,10 @@ fn (mut a DeviantartOAuthAPI) call(endpoint string, o CallArgs) !Value {
 		}
 		if description == v('Deviation not downloadable.')
 			|| description == v('Only subscribers may have access to this download.') {
-			return exception.authorization()
+			return exception.auth_required([])
+		}
+		if description == v(limit_reached) {
+			return exception.authorization(data.str())
 		}
 
 		a.x.log.debug(response.text())
@@ -785,6 +800,14 @@ fn (mut a DeviantartEclipseAPI) deviation_extended_fetch(deviation_id Value, use
 		'include_session':  v('false')
 		'expand':           v('deviation.related')
 		'da_minor_version': v('20230710')
+	})
+	return a.call(endpoint, params)!
+}
+
+fn (mut a DeviantartEclipseAPI) deviation_media(deviation_id string) !Value {
+	endpoint := '/_puppy/dadeviation/media'
+	params := value.dict({
+		'deviationid': v(deviation_id)
 	})
 	return a.call(endpoint, params)!
 }

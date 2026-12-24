@@ -8,9 +8,9 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"album_category": "Gravure  ", "album_id": 123, "album_url": "https://www.xasiat.com/albums/123/title/", "count": 2, "model": ["Model A ", "Modèle B"], "tags": ["Tag 1", "Tag &amp; 2 "], "title": "One & Two"}],
-  ["url", "https://www.xasiat.com/get_image/2/abc/sources/1/12/a%20b.JPG/", {"album_category": "Gravure  ", "album_id": 123, "album_url": "https://www.xasiat.com/albums/123/title/", "count": 2, "extension": "jpg", "filename": "a b", "model": ["Model A ", "Modèle B"], "num": 1, "tags": ["Tag 1", "Tag &amp; 2 "], "title": "One & Two"}],
-  ["url", "https://www.xasiat.com/get_image/2/abc/sources/1/12/noext/", {"album_category": "Gravure  ", "album_id": 123, "album_url": "https://www.xasiat.com/albums/123/title/", "count": 2, "extension": "", "filename": "noext", "model": ["Model A ", "Modèle B"], "num": 2, "tags": ["Tag 1", "Tag &amp; 2 "], "title": "One & Two"}]
+  ["directory", {"album_category": "Gravure  ", "album_id": 123, "album_url": "https://www.xasiat.com/albums/123/title/", "count": 2, "lang": "en", "model": ["Model A ", "Modèle B"], "tags": ["Tag 1", "Tag &amp; 2 "], "title": "One & Two"}],
+  ["url", "https://www.xasiat.com/get_image/2/abc/sources/1/12/a%20b.JPG/", {"album_category": "Gravure  ", "album_id": 123, "album_url": "https://www.xasiat.com/albums/123/title/", "count": 2, "extension": "jpg", "filename": "a%20b", "lang": "en", "model": ["Model A ", "Modèle B"], "num": 1, "tags": ["Tag 1", "Tag &amp; 2 "], "title": "One & Two"}],
+  ["url", "https://www.xasiat.com/get_image/2/abc/sources/1/12/noext/", {"album_category": "Gravure  ", "album_id": 123, "album_url": "https://www.xasiat.com/albums/123/title/", "count": 2, "extension": "", "filename": "noext", "lang": "en", "model": ["Model A ", "Modèle B"], "num": 2, "tags": ["Tag 1", "Tag &amp; 2 "], "title": "One & Two"}]
  ],
  "order": [1, 1, 1],
  "requests": [
@@ -30,7 +30,7 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"album_category": "", "album_id": 124, "album_url": "https://www.xasiat.com/albums/124/b/", "count": 0, "model": [], "tags": [], "title": "T"}]
+  ["directory", {"album_category": "", "album_id": 124, "album_url": "https://www.xasiat.com/albums/124/b/", "count": 0, "lang": "ja", "model": [], "tags": [], "title": "T"}]
  ],
  "order": [2],
  "requests": [
@@ -51,7 +51,7 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"album_category": "", "album_id": 125, "album_url": "https://www.xasiat.com/albums/125/none/", "count": 0, "model": [], "tags": [], "title": ""}]
+  ["directory", {"album_category": "", "album_id": 125, "album_url": "https://www.xasiat.com/albums/125/none/", "count": 0, "lang": "en", "model": [], "tags": [], "title": ""}]
  ],
  "order": [1],
  "requests": [
@@ -62,11 +62,11 @@
  "subcategory": "album"
 },
 {
- "archive": "{album_url}_{num}",
+ "archive": "",
  "basecategory": "",
  "category": "xasiat",
  "class": "XasiatTagExtractor",
- "directory": ["{category}", "{title}"],
+ "directory": ["{category}"],
  "filename": "{filename}.{extension}",
  "kwdict": {},
  "log": [],
@@ -78,7 +78,7 @@
  ],
  "order": [1, 1, 2, 3],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.xasiat.com/albums/tags/tag-1/?mode=async&function=get_block&block_id=list_albums_common_albums_list&sort_by=post_date&from=1&_=1768478400000"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.xasiat.com/albums/tags/tag-1/?mode=async&function=get_block&block_id=list_albums_common_albums_list&sort_by=post_date&from=1&_=1768478400000"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.xasiat.com/albums/tags/tag-1/?mode=async&function=get_block&block_id=list_albums_common_albums_list&sort_by=post_date&from=2&_=1768478400000"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.xasiat.com/albums/tags/tag-1/?mode=async&function=get_block&block_id=list_albums_common_albums_list&sort_by=post_date&from=3&_=1768478400000"}
  ],
@@ -87,11 +87,11 @@
  "subcategory": "tag"
 },
 {
- "archive": "{album_url}_{num}",
+ "archive": "",
  "basecategory": "",
  "category": "xasiat",
  "class": "XasiatCategoryExtractor",
- "directory": ["{category}", "{title}"],
+ "directory": ["{category}"],
  "filename": "{filename}.{extension}",
  "kwdict": {},
  "log": [],
@@ -100,18 +100,18 @@
  ],
  "order": [1],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.xasiat.com/fr/albums/categories/c/?mode=async&function=get_block&block_id=list_albums_common_albums_list&sort_by=post_date&from=1&_=1768478400000"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.xasiat.com/fr/albums/categories/c/?mode=async&function=get_block&block_id=list_albums_common_albums_list&sort_by=post_date&from=1&_=1768478400000"}
  ],
  "root": "https://www.xasiat.com",
  "status": 0,
  "subcategory": "category"
 },
 {
- "archive": "{album_url}_{num}",
+ "archive": "",
  "basecategory": "",
  "category": "xasiat",
  "class": "XasiatModelExtractor",
- "directory": ["{category}", "{title}"],
+ "directory": ["{category}"],
  "error": ["HttpError", "'404 Not Found' for 'https://www.xasiat.com/albums/models/m/?mode=async&function=get_block&block_id=list_albums_common_albums_list&sort_by=post_date&from=2&_=1768478400000'"],
  "filename": "{filename}.{extension}",
  "kwdict": {},
@@ -119,10 +119,199 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.xasiat.com/albums/models/m/?mode=async&function=get_block&block_id=list_albums_common_albums_list&sort_by=post_date&from=1&_=1768478400000"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.xasiat.com/albums/models/m/?mode=async&function=get_block&block_id=list_albums_common_albums_list&sort_by=post_date&from=1&_=1768478400000"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.xasiat.com/albums/models/m/?mode=async&function=get_block&block_id=list_albums_common_albums_list&sort_by=post_date&from=2&_=1768478400000"}
  ],
  "root": "https://www.xasiat.com",
  "status": 4,
  "subcategory": "model"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "xasiat",
+ "class": "XasiatTagExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.xasiat.com/videos/1/a/", {"_extractor": "XasiatVideoExtractor"}],
+  ["queue", "https://www.xasiat.com/videos/2/b/", "="],
+  ["queue", "https://www.xasiat.com/videos/3/c/", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.xasiat.com/tags/t%201/?mode=async&function=get_block&block_id=list_videos_common_videos_list&sort_by=post_date&from=1&_=1768478400000"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.xasiat.com/tags/t%201/?mode=async&function=get_block&block_id=list_videos_common_videos_list&sort_by=post_date&from=2&_=1768478400000"}
+ ],
+ "root": "https://www.xasiat.com",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "xasiat",
+ "class": "XasiatCategoryExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.xasiat.com/videos/1/a/", {"_extractor": "XasiatVideoExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.xasiat.com/ja/categories/c/?mode=async&function=get_block&block_id=list_videos_common_videos_list&sort_by=post_date&from=1&_=1768478400000"}
+ ],
+ "root": "https://www.xasiat.com",
+ "status": 0,
+ "subcategory": "category"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "xasiat",
+ "class": "XasiatSearchExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.xasiat.com/albums/1/a/", {"_extractor": "XasiatAlbumExtractor"}],
+  ["queue", "https://www.xasiat.com/albums/2/b/", "="]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.xasiat.com/search/some%20one+x/?mode=async&function=get_block&block_id=list_albums_albums_list_search_result&q=some+one%2Bx&category_ids=&sort_by=&from_videos=1&from_albums=1&_=1768478400000"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.xasiat.com/search/some%20one+x/?mode=async&function=get_block&block_id=list_albums_albums_list_search_result&q=some+one%2Bx&category_ids=&sort_by=&from_videos=2&from_albums=2&_=1768478400000"}
+ ],
+ "root": "https://www.xasiat.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "xasiat",
+ "class": "XasiatSearchExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.xasiat.com/fr/search/abc/?mode=async&function=get_block&block_id=list_albums_albums_list_search_result&q=abc&category_ids=&sort_by=&from_videos=1&from_albums=1&_=1768478400000"}
+ ],
+ "root": "https://www.xasiat.com",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{video_url}",
+ "basecategory": "",
+ "category": "xasiat",
+ "class": "XasiatVideoExtractor",
+ "directory": ["{category}"],
+ "filename": "{video_id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "date": {"$date": "2025-06-07T08:09:10"}, "duration": 75, "format": "Best Quality", "height": 720, "lang": "en", "likes": 56, "model": ["Model A "], "tags": ["one", "two words"], "thumbnail": "https://i.example.org/a.jpg?x=1&y=2", "title": "A & B", "type": "video", "video_category": "Gravure</a><a href=\"https://www.xasiat.com/categories/x/\">X", "video_id": 12, "video_url": "https://www.xasiat.com/videos/12/a-b/", "views": 1234, "width": 1280}],
+  ["url", "https://www.xasiat.com/get_file/1/cd/1_720p.mp4/?br=2", {"count": 1, "date": {"$date": "2025-06-07T08:09:10"}, "duration": 75, "extension": "mp4", "filename": "1_720p", "format": "Best Quality", "height": 720, "lang": "en", "likes": 56, "model": ["Model A "], "tags": ["one", "two words"], "thumbnail": "https://i.example.org/a.jpg?x=1&y=2", "title": "A & B", "type": "video", "video_category": "Gravure</a><a href=\"https://www.xasiat.com/categories/x/\">X", "video_id": 12, "video_url": "https://www.xasiat.com/videos/12/a-b/", "views": 1234, "width": 1280}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.xasiat.com/videos/12/a-b/"}
+ ],
+ "root": "https://www.xasiat.com",
+ "status": 0,
+ "subcategory": "video"
+},
+{
+ "archive": "{video_url}",
+ "basecategory": "",
+ "category": "xasiat",
+ "class": "XasiatVideoExtractor",
+ "directory": ["{category}"],
+ "filename": "{video_id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "date": {"$date": "2025-06-07T08:09:10"}, "duration": 75, "format": "SD", "height": 720, "lang": "fr", "likes": 56, "model": ["Model A "], "tags": ["one", "two words"], "thumbnail": "https://i.example.org/a.jpg?x=1&y=2", "title": "A & B", "type": "video", "video_category": "Gravure</a><a href=\"https://www.xasiat.com/categories/x/\">X", "video_id": 12, "video_url": "https://www.xasiat.com/videos/12/a-b/", "views": 1234, "width": 1280}],
+  ["url", "https://www.xasiat.com/get_file/1/ab/1_480p.mp4/?br=1", {"count": 1, "date": {"$date": "2025-06-07T08:09:10"}, "duration": 75, "extension": "mp4", "filename": "1_480p", "format": "SD", "height": 720, "lang": "fr", "likes": 56, "model": ["Model A "], "tags": ["one", "two words"], "thumbnail": "https://i.example.org/a.jpg?x=1&y=2", "title": "A & B", "type": "video", "video_category": "Gravure</a><a href=\"https://www.xasiat.com/categories/x/\">X", "video_id": 12, "video_url": "https://www.xasiat.com/videos/12/a-b/", "views": 1234, "width": 1280}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.xasiat.com/fr/videos/12/a-b/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.xasiat.com/videos/12/a-b/"}
+ ],
+ "root": "https://www.xasiat.com",
+ "status": 0,
+ "subcategory": "video"
+},
+{
+ "archive": "{video_url}",
+ "basecategory": "",
+ "category": "xasiat",
+ "class": "XasiatVideoExtractor",
+ "directory": ["{category}"],
+ "filename": "{video_id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "date": {"$date": "2025-06-07T08:09:10"}, "duration": 75, "format": "SD", "height": 720, "lang": "en", "likes": 56, "model": ["Model A "], "tags": ["one", "two words"], "thumbnail": "https://i.example.org/a.jpg?x=1&y=2", "title": "A & B", "type": "video", "video_category": "Gravure</a><a href=\"https://www.xasiat.com/categories/x/\">X", "video_id": 12, "video_url": "https://www.xasiat.com/videos/12/a-b/", "views": 1234, "width": 1280}],
+  ["url", "https://www.xasiat.com/get_file/1/ab/1_480p.mp4/?br=1", {"count": 1, "date": {"$date": "2025-06-07T08:09:10"}, "duration": 75, "extension": "mp4", "filename": "1_480p", "format": "SD", "height": 720, "lang": "en", "likes": 56, "model": ["Model A "], "tags": ["one", "two words"], "thumbnail": "https://i.example.org/a.jpg?x=1&y=2", "title": "A & B", "type": "video", "video_category": "Gravure</a><a href=\"https://www.xasiat.com/categories/x/\">X", "video_id": 12, "video_url": "https://www.xasiat.com/videos/12/a-b/", "views": 1234, "width": 1280}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.xasiat.com/videos/12/a-b/"}
+ ],
+ "root": "https://www.xasiat.com",
+ "status": 0,
+ "subcategory": "video"
+},
+{
+ "archive": "{video_url}",
+ "basecategory": "",
+ "category": "xasiat",
+ "class": "XasiatVideoExtractor",
+ "directory": ["{category}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{video_id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "date": {"$date": null}, "duration": 0, "format": "Best Quality", "height": 0, "lang": "en", "likes": 0, "model": [], "tags": [""], "thumbnail": "", "title": "", "type": "video", "video_category": "", "video_id": 13, "video_url": "https://www.xasiat.com/videos/13/none/", "views": 0, "width": 0}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.xasiat.com/videos/13/none/"}
+ ],
+ "root": "https://www.xasiat.com",
+ "status": 0,
+ "subcategory": "video"
+},
+{
+ "archive": "{album_url}_{num}",
+ "basecategory": "",
+ "category": "xasiat",
+ "class": "XasiatAlbumExtractor",
+ "directory": ["{category}", "{title}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_category": "", "album_id": 126, "album_url": "https://www.xasiat.com/albums/126/bad/", "count": 1, "lang": "en", "model": [], "tags": [], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.xasiat.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.xasiat.com/albums/126/bad/"}
+ ],
+ "root": "https://www.xasiat.com",
+ "status": 0,
+ "subcategory": "album"
 }]

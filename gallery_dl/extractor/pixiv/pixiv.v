@@ -248,6 +248,7 @@ const limit_url = 'https://s.pximg.net/common/images/limit_'
 // https://s.pximg.net/common/images/limit_sanity_level_360.png
 // https://s.pximg.net/common/images/limit_unviewable_360.png
 // https://s.pximg.net/common/images/limit_mypixiv_360.png
+// https://s.pximg.net/common/images/limit_unknown_360.png
 
 const jump_links = re.re(r'<a href="/jump\.php\?([^"]+)')
 
@@ -327,7 +328,7 @@ fn work_items(mut s PixivSite) ! {
 			work.update(x.api.user_detail(v(work.at('user', 'id')!.str()), true)!)
 		}
 		if x.meta_comments {
-			if work.at('total_comments')!.truthy() && !work.get('_ajax').truthy() {
+			if work.get('total_comments').truthy() && !work.get('_ajax').truthy() {
 				work.set('comments', x.illust_comments(work) or { []Value{} })
 			} else {
 				work.set('comments', []Value{})
@@ -498,6 +499,9 @@ fn (mut x Pixiv) extract_files(work Value) ![]Value {
 		} else if limit_type == 'limit_mypixiv_360.png' {
 			work.set('_mypixiv', true)
 			x.log.warning("${work_id}: 'My pixiv' locked")
+		} else if limit_type == 'limit_unknown_360.png' {
+			work.set('_mypixiv', true) // stop further processing
+			x.log.warning('${work_id}: Deleted')
 		} else {
 			work.set('_mypixiv', true) // stop further processing
 			x.log.error("${work_id}: Unknown 'limit' URL type: ${limit_type}")
@@ -506,7 +510,7 @@ fn (mut x Pixiv) extract_files(work Value) ![]Value {
 		return [
 			dict({
 				'url':       v(url)
-				'_fallback': v(fallback_image(v(url))!)
+				'_fallback': work.get('_fallback').or_(v(fallback_image(v(url))!))
 			}),
 		]
 	} else if x.load_ugoira {
@@ -1254,8 +1258,11 @@ const search_orders = {
 }
 
 const search_modes = {
+	'tag':        'partial_match_for_tags'
 	's_tag':      'partial_match_for_tags'
+	'tag_full':   'exact_match_for_tags'
 	's_tag_full': 'exact_match_for_tags'
+	'tc':         'title_and_caption'
 	's_tc':       'title_and_caption'
 }
 
@@ -1265,10 +1272,11 @@ fn (mut x PixivSearch) metadata() !Value {
 	if x.group(0) != '' {
 		x.word = text.unquote(x.group(0))
 	} else {
-		if !query.has('word') {
+		word := query.get('q').or_(query.get('word'))
+		if word.is_none() {
 			return exception.abort('Missing search term')
 		}
-		x.word = query.get('word').str()
+		x.word = word.str()
 	}
 
 	sort := query.get_or('order', 'date_d').str()
@@ -1459,7 +1467,7 @@ fn novel_items(mut s NovelSite) ! {
 			novel.update(x.api.user_detail(v(novel.at('user', 'id')!.str()), true)!)
 		}
 		if x.meta_comments {
-			if novel.at('total_comments')!.truthy() {
+			if novel.get('total_comments').truthy() {
 				novel.set('comments', x.novel_comments(novel)!)
 			} else {
 				novel.set('comments', []Value{})

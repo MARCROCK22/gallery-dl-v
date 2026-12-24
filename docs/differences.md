@@ -76,6 +76,7 @@ All of these are about data that sites do not send, or options with a value of t
   the first request.
 - **deviantart:** the types of files are those that Python 3.10 knows. Replies to several comments are
   fetched in the order of the comments, not in that of a Python set.
+- **facebook:** a `fallback-retries` of `-1` works for profiles as well; gallery-dl fails with a `TypeError`.
 - **flickr:** IDs in `flic.kr` links have to fit into 64 bits.
 - **gelbooru:** a single favorite in reversed order works; gallery-dl fails with an `AttributeError`.
 - **leakgallery:** an error of the job itself is not logged as one of the page.

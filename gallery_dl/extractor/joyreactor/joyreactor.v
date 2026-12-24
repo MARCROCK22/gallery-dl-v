@@ -7,10 +7,10 @@
 // Extractors for https://joyreactor.com/
 module joyreactor
 
-import encoding.base64
 import gallery_dl.dt
 import gallery_dl.extractor { Class, Site }
 import gallery_dl.text
+import gallery_dl.util
 import gallery_dl.value { Value, dict, new_dict, new_list, v }
 
 const base_pattern = r'(?:https?://)?joyreactor\.c(om|c)'
@@ -227,15 +227,11 @@ fn (mut x Joyreactor) extract_files(html string) ![]Value {
 
 fn (mut x Joyreactor) request_graphql(opname string, variables Value) !Value {
 	url := 'https://api.joyreactor.com/graphql'
-	headers := {
-		'Referer': x.root + '/'
-		'Origin':  x.root
-	}
 	data := dict({
 		'variables': variables
 		'query':     v(graphql[opname])
 	})
-	return x.request_json(url, method: 'POST', headers: headers, json: data, interval: false)!.at('data')!
+	return x.request_json(url, method: 'POST', json: data, interval: false)!.at('data')!
 }
 
 fn (mut x Joyreactor) pagination(first string, opname string, variables Value, emit EmitPost) ! {
@@ -309,7 +305,7 @@ fn (mut x JoyreactorPost) posts(emit EmitPost) ! {
 	mut data := value.none_
 	if x.metadata {
 		data = x.request_graphql('IdPostPageQuery', dict({
-			'id':           v(base64.encode_str('Post:' + pid))
+			'id':           v(util.b64encode('Post:${pid}'.bytes()))
 			'isAuthorised': v(false)
 		}))!.at('node')!
 	}

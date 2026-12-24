@@ -10,7 +10,8 @@ module newgrounds
 import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.expr
-import gallery_dl.extractor { Class, Site }
+import gallery_dl.extractor { Class, RequestArgs, Site }
+import gallery_dl.http
 import gallery_dl.re
 import gallery_dl.text
 import gallery_dl.util
@@ -158,8 +159,6 @@ mut:
 	newgrounds() &Newgrounds
 	// posts emits the URLs of all relevant post pages.
 	posts(emit Emit) !
-	// metadata returns general metadata, or None.
-	metadata() !Value
 }
 
 fn (mut x Newgrounds) newgrounds() &Newgrounds {
@@ -172,6 +171,10 @@ fn (mut x Newgrounds) setup() ! {
 }
 
 fn (mut x Newgrounds) init() ! {
+	x.on_request = fn [mut x] (url string, a RequestArgs) !&http.Response {
+		return x.checked_request(url, a)!
+	}
+
 	x.flash = x.config('flash', v(true)).truthy()
 
 	fmt := x.config('format')
@@ -180,7 +183,7 @@ fn (mut x Newgrounds) init() ! {
 	} else if fmt.is_list() {
 		x.formats = fmt.arr()
 	} else {
-		x.limit = if fmt.is_int() || fmt.is_bool() {
+		x.limit = if fmt.is_int() && !fmt.is_bool() {
 			fmt.int()
 		} else {
 			text.parse_int(fmt.as_str('rstrip')!.trim_right('p'))
@@ -192,41 +195,40 @@ fn (mut x Newgrounds) init() ! {
 fn post_items(mut s NewgroundsSite) ! {
 	mut x := s.newgrounds()
 	x.login()!
-	metadata := s.metadata()!
-
-	s.posts(fn [mut x, metadata] (post_url Value) ! {
-		x.post_files(post_url.str(), metadata)!
+	s.posts(fn [mut x] (post_url Value) ! {
+		x.post_files(post_url.str())!
 	})!
 }
 
 // post_files sends the files of a post.
-fn (mut x Newgrounds) post_files(post_url string, metadata Value) ! {
+fn (mut x Newgrounds) post_files(post_url string) ! {
 	post := x.extract_post(post_url) or {
+		if exception.is_a(err, .control) {
+			return err
+		}
 		x.log.traceback(err)
-		new_dict()
+		value.none_
+	}
+	if !post.is_none() {
+		x.yield_directory(post)!
 	}
 
-	mut url := post.get('url').or_(v('')).str()
-	if url != '' {
-		if metadata.truthy() {
-			post.update(metadata)
-		}
-		x.yield_directory(post)!
+	file_url := post.get('url')
+	if file_url.truthy() {
+		mut url := file_url.str()
 		post.set('num', 0)
 		x.yield_url(url, text.nameext_from_url(url, post))!
 
-		if post.has('_multi') {
-			for data in post.at('_multi')!.iter()! {
-				next_index(post)!
-				post.update(data)
-				url = data.at('image')!.str()
+		for data in post.get('_multi').arr() {
+			next_index(post)!
+			post.update(data)
+			url = data.at('image')!.str()
 
-				text.nameext_from_url(url, post)
-				x.yield_url(url, post)!
+			text.nameext_from_url(url, post)
+			x.yield_url(url, post)!
 
-				if post.has('_fallback') {
-					post.delete('_fallback')
-				}
+			if post.has('_fallback') {
+				post.delete('_fallback')
 			}
 		}
 
@@ -236,7 +238,7 @@ fn (mut x Newgrounds) post_files(post_url string, metadata Value) ! {
 			text.nameext_from_url(url, post)
 			x.yield_url(url, post)!
 		}
-	} else {
+	} else if file_url != v(false) {
 		x.status |= 1
 		x.log.warning("Unable to get download URL for '${post_url}'")
 	}
@@ -248,12 +250,32 @@ fn next_index(post Value) ! {
 	post.set('_index', '${post.at('index')!}_${num:02}')
 }
 
-fn (mut x Newgrounds) posts(emit Emit) ! {
-	x.pagination(x.cls.subcategory, x.group(1), emit)!
+// checked_request is request() of upstream's class.
+fn (mut x Newgrounds) checked_request(url string, a RequestArgs) !&http.Response {
+	return x.base_request(url, RequestArgs{ ...a, fatal: .yes }) or {
+		exc := exception.get(err) or { return err }
+		if !exc.kind.is_a(.http) {
+			return err
+		}
+		if exc.status == 403 {
+			content := exc.response.content()!
+			if content#[..200].bytestr().contains('<title>NG Guard</title>') {
+				return exception.abort("'NG Guard' challenge. Visit ${x.root}/ in a browser to bypass it")
+			}
+		}
+		if a.fatal in [.yes, .never] {
+			return err
+		}
+		if isnil(exc.response) {
+			// upstream returns None, whose attributes nobody can use
+			return value.new_error('AttributeError', "'NoneType' object has no attribute 'text'")
+		}
+		return exc.response
+	}
 }
 
-fn (mut x Newgrounds) metadata() !Value {
-	return value.none_
+fn (mut x Newgrounds) posts(emit Emit) ! {
+	x.pagination(x.cls.subcategory, x.group(1), emit)!
 }
 
 fn (mut x Newgrounds) login() ! {
@@ -281,26 +303,45 @@ fn (mut x Newgrounds) login_impl(username string, password util.Secret) !Value {
 		return extractor.cookie_jar(x.cookies)
 	}
 
-	page := response.text()
+	token := text.unescape(text.extr(response.text(), 'name="_token" value="', '"'))
 	headers := {
 		'Accept':           'application/json, text/javascript, */*; q=0.01'
-		'Content-Type':     'application/x-www-form-urlencoded; charset=UTF-8'
+		'X-CSRF-TOKEN':     token
 		'X-Requested-With': 'XMLHttpRequest'
+		'Content-Type':     'application/x-www-form-urlencoded; charset=UTF-8'
 		'Origin':           x.root
 		'Referer':          url
 	}
-	data := dict({
-		'_token':   v(text.extr(page, 'name="_token" value="', '"'))
+
+	mut data := new_dict()
+	response, data = x.login_request(url, headers, dict({
+		'_token':   v(token)
 		'remember': v('1')
 		'identity': v(username)
 		'password': v(password.str())
-	})
+	}))!
 
-	response = x.request(url, method: 'POST', headers: headers, data: data) or {
-		return exception.authentication()
+	if data.get('two_factor').truthy() {
+		x.log.info("A one-time login code was sent to '>${data.get('obfuscated_email')}', please enter it below:")
+		response, _ = x.login_request(x.root + '/login/two-factor', headers, dict({
+			'_token':        v(token)
+			'code':          x.input_value('Email Confirmation Code: ')!
+			'codehint':      v('______')
+			'recovery_code': v('')
+		}))!
 	}
 
 	return extractor.cookie_dict(response.cookies)
+}
+
+fn (mut x Newgrounds) login_request(url string, headers map[string]string, body Value) !(&http.Response, Value) {
+	response := x.request(url, method: 'POST', headers: headers, data: body, fatal: .no)!
+	data := util.json_loads(response.text())!
+	if response.status >= 400 {
+		msg := data.get('message')
+		return exception.authentication(if msg.truthy() { '"${msg}"' } else { '' })
+	}
+	return response, data
 }
 
 fn (mut x Newgrounds) extract_post(post_url string) !Value {
@@ -311,17 +352,42 @@ fn (mut x Newgrounds) extract_post(post_url string) !Value {
 		url += '/format/flash'
 	}
 
-	response := x.request(url, fatal: .no)!
+	mut response := x.request(url, fatal: .no)!
 	page := response.text()
 
-	if pos := page.index('id="adults_only"') {
-		msg, end := text.extract(page, 'class="highlight">', '<', pos)
-		x.log.warning('"' + if end == pos { 'None' } else { msg } + '"')
-		return new_dict()
+	if pos := page.index('<h1 id="filter-title"') {
+		msg := text.strip(text.rextr(page, '">', '<', pos: pos))
+		x.log.warning('"${msg}"')
 	}
 
 	if response.status >= 400 {
-		return new_dict()
+		if !page.contains('<title>Content Filtered</title>') {
+			return new_dict()
+		}
+		x.log.debug('"Content Filtered" response')
+
+		x.request(x.root + '/age-verification/ignore-filter',
+			method:  'POST'
+			headers: {
+				'X-CSRF-TOKEN': text.extr(page, 'name="csrf-token" content="', '"')
+			}
+			data:    v({
+				'url': url
+			})
+			fatal:   .no
+		) or {
+			// upstream does not use this response, so that it can be None
+			if value.error_name(err) != 'AttributeError' {
+				return err
+			}
+		}
+
+		response = x.request(url, fatal: .no)!
+		if response.history.len > 0 && response.url.contains('/login') {
+			x.log.warning("Redirected to 'login' page (${response.url})")
+			return new_dict()
+		}
+		// upstream goes on with the text of the first response
 	}
 
 	mut extr := text.extract_from(page)
@@ -377,7 +443,7 @@ fn (mut x Newgrounds) extract_image_data(mut extr text.ExtractFrom) !Value {
 	})
 
 	if !data.at('url')!.truthy() {
-		data.set('url', extr.get('<a href="', '"'))
+		data.set('url', extr.get('art-item-container"><a href="', '"'))
 	}
 
 	file_url := data.at('url')!.str()
@@ -385,52 +451,50 @@ fn (mut x Newgrounds) extract_image_data(mut extr text.ExtractFrom) !Value {
 	data.set('index', text.parse_int(index))
 	data.set('_index', index)
 
+	mut multi := []Value{}
 	image_data := extr.get('let imageData =', '\n];')
 	if image_data != '' {
-		data.set('_multi', extract_images_multi(image_data))
+		multi = extract_images_multi(image_data)!
 	} else {
-		art_images := extr.get('<div class="art-images', '\n\t\t</div>')
-		if art_images != '' {
-			data.set('_multi', extract_images_art(art_images, file_url))
+		art_images := extr.get('<div class="art-images', '\n        </div>')
+		if art_images == '' {
+			// single image post
+			return data
 		}
+		multi = extract_images_art(art_images)
 	}
 
+	// multi image post
+	mut ext := text.ext_from_url(file_url)
+	if ext == 'webp' {
+		ext = 'jpg'
+	}
+	for img in multi {
+		image := img.at('image')!.str()
+		if text.ext_from_url(image) == 'webp' {
+			mut fallback :=
+				['jpg', 'png', 'gif'].filter(it != ext).map(image.replace('.webp', '.' + it))
+			fallback << image
+			img.set('image', image.replace('.webp', '.' + ext))
+			img.set('_fallback', fallback)
+		}
+	}
+	data.set('_multi', multi)
 	return data
 }
 
-// extract_images_multi is a generator: data that is not valid is an error after the first image.
-fn extract_images_multi(html string) Value {
-	mut images := []Value{}
-	mut num := 0
-	return value.iterator('generator', fn [html, mut images, mut num] () !Value {
-		if num == 0 {
-			images = util.json_loads(html + ']')!.arr()
-		}
-		num++
-		return images[num] or { return value.stop_iteration() }
-	})
+fn extract_images_multi(html string) ![]Value {
+	images := util.json_loads(html + ']')!
+	images.pop_idx(0) or {
+		return value.new_error('IndexError', 'list assignment index out of range')
+	}
+	return images.arr()
 }
 
-fn extract_images_art(html string, file_url string) []Value {
-	ext := text.ext_from_url(file_url)
-	mut images := []Value{}
-	for src in text.extract_iter(html, 'data-smartload-src="', '"') {
-		url := text.ensure_http_scheme(src).replace_once('/medium_views/', '/images/')
-		if text.ext_from_url(url) == 'webp' {
-			mut fallback :=
-				['jpg', 'png', 'gif'].filter(it != ext).map(url.replace('.webp', '.' + it))
-			fallback << url
-			images << dict({
-				'image':     v(url.replace('.webp', '.' + ext))
-				'_fallback': v(fallback)
-			})
-		} else {
-			images << dict({
-				'image': v(url)
-			})
-		}
-	}
-	return images
+fn extract_images_art(html string) []Value {
+	return text.extract_iter(html, 'data-smartload-src="', '"').map(dict({
+		'image': v(text.ensure_http_scheme(it.replace_once('/medium_views/', '/images/')))
+	}))
 }
 
 // index_of is the number in the path of a post.
@@ -443,10 +507,10 @@ fn (mut x Newgrounds) extract_audio_data(mut extr text.ExtractFrom, url string) 
 	return dict({
 		'title':       v(text.unescape(extr.get('"og:title" content="', '"')))
 		'description': v(text.unescape(extr.get(':description" content="', '"')))
+		'url':         v(text.unescape(extr.get('ty="og:audio" content="', '"')))
 		'type':        v('audio')
 		'_type':       v('a')
 		'date':        v(dt.parse_iso(extr.get('itemprop="datePublished" content="', '"')))
-		'url':         v(extr.get('{"url":"', '"').replace('\\/', '/'))
 		'index':       v(text.parse_int(index))
 		'_index':      v(index)
 		'rating':      v('')
@@ -455,58 +519,70 @@ fn (mut x Newgrounds) extract_audio_data(mut extr text.ExtractFrom, url string) 
 
 fn (mut x Newgrounds) extract_media_data(mut extr text.ExtractFrom, url string) !Value {
 	index := index_of(url)!
-	title := extr.get('"og:title" content="', '"')
-	mut type_ := extr.get('og:type" content="', '"')
-	mut descr := extr.get('"og:description" content="', '"')
-	mut src := extr.get('{"url":"', '"')
-	mut formats := value.tuple([])
-	mut date := dt.none_
 
-	if src != '' {
-		src = src.replace('\\/', '/')
-		type_ = extr.get(',"description":"', '"')
-		date = dt.parse_iso(extr.get('itemprop="datePublished" content="', '"'))
-		if type_ != '' {
-			type_ = text.lower(type_.all_after_last(' '))
-		} else {
-			type_ = if text.ext_from_url(url) == 'swf' { 'flash' } else { 'game' }
-		}
+	title := extr.get('"og:title" content="', '"')
+	mut date := dt.parse_iso(extr.get('itemprop="datePublished" content="', '"'))
+	descr := extr.get('itemprop="description" content="', '"')
+	mut type_ := extr.get('itemprop="applicationCategory" content="', '"')
+	rating := extr.get('class="rated-', '"')
+	mut formats := value.tuple([])
+	mut src := v(if x.flash { extr.get('swf: "', '"') } else { '' })
+
+	if src.truthy() {
+		src = v(src.s.replace('\\/', '/'))
+		type_ = if type_ != '' { text.lower(type_) } else { 'flash' }
+	} else if extr.get('"iframe-embed-box', '");') != '' {
+		x.log.info('${index}: HTML5 game, not downloadable')
+		src = v(false)
+		type_ = 'game (html5)'
 	} else {
-		sources := x.request_json(x.root + '/portal/video/' + index,
+		data := x.request_json('${x.root}/portal/video/${index}',
 			headers: {
 				'Accept':           'application/json, text/javascript, */*; q=0.01'
 				'X-Requested-With': 'XMLHttpRequest'
 			}
-		)!.at('sources')!
-		formats = if limit := x.limit {
-			video_formats_limit(sources, limit)!
-		} else {
-			x.video_formats(sources)!
+		)!
+		formats, src = x.video_sources(data) or {
+			failure := data.get('error')
+			if failure.truthy() {
+				x.log.warning('${index}: ${failure.get('msg')}')
+			}
+			v(''), v('')
 		}
-		first := formats.next() or {
-			value.stopped(err)!
-			v('')
+		ts := src.as_str('rpartition')!.all_after_last('?')
+		if ts != '' {
+			date = dt.parse_ts(ts)
 		}
-		src = first.as_str('rpartition')!
-		date = dt.parse_ts(src.all_after_last('?'))
 		type_ = 'movie'
 	}
 
-	if descr == '' {
-		descr = extr.get('itemprop="description" content="', '"')
-	}
 	return dict({
 		'title':       v(text.unescape(title))
-		'url':         v(src)
+		'url':         src
 		'date':        v(date)
 		'type':        v(type_)
 		'_type':       v('')
 		'description': v(text.unescape(descr))
-		'rating':      v(extr.get('class="rated-', '"'))
+		'rating':      v(rating)
 		'index':       v(text.parse_int(index))
 		'_index':      v(index)
 		'_fallback':   formats
 	})
+}
+
+// video_sources has the URLs of a video's formats, and the first one of them.
+fn (x &Newgrounds) video_sources(data Value) !(Value, Value) {
+	sources := data.at('sources')!
+	formats := if limit := x.limit {
+		video_formats_limit(sources, limit)!
+	} else {
+		x.video_formats(sources)!
+	}
+	src := formats.next() or {
+		value.stopped(err)!
+		v('')
+	}
+	return formats, src
 }
 
 // source_url is source[0]["src"].
@@ -536,7 +612,7 @@ fn (x &Newgrounds) video_formats(sources Value) !Value {
 }
 
 fn video_format(sources Value, src Value, fmt Value) !Value {
-	if fmt.is_int() || fmt.is_bool() {
+	if fmt.is_int() {
 		return source_url(sources.at('${fmt}p')!)!
 	} else if fmt.is_str() && sources.has(fmt.s) {
 		return source_url(sources.at(fmt.s)!)!
@@ -776,6 +852,7 @@ fn (mut x NewgroundsSearch) items() ! {
 }
 
 fn (mut x NewgroundsSearch) posts(emit Emit) ! {
+	x.kwdict.set('search_tags', x.query.get_or('terms', ''))
 	suitabilities := x.query.get('suitabilities')
 	if suitabilities.truthy() {
 		data := new_dict()
@@ -785,12 +862,6 @@ fn (mut x NewgroundsSearch) posts(emit Emit) ! {
 		x.request(x.root + '/suitabilities', method: 'POST', data: data)!
 	}
 	x.pagination_search('/search/conduct/' + x.path, x.query, emit)!
-}
-
-fn (mut x NewgroundsSearch) metadata() !Value {
-	return dict({
-		'search_tags': x.query.get_or('terms', '')
-	})
 }
 
 fn (mut x NewgroundsSearch) pagination_search(path string, params Value, emit Emit) ! {

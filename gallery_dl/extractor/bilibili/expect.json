@@ -210,4 +210,83 @@
  "root": "https://www.bilibili.com",
  "status": 0,
  "subcategory": "user-articles-favorite"
+},
+{
+ "archive": "{id}_{num}{suffix}",
+ "basecategory": "",
+ "category": "bilibili",
+ "class": "BilibiliArticleExtractor",
+ "directory": ["{category}", "{username}"],
+ "filename": "{id}_{num}{suffix}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"content": ["one ", "@two", "three", "four", "five", "six"], "count": 1, "date": {"$date": "2023-11-14T22:13:20"}, "detail": {"modules": {"module_author": {"mid": 8, "name": "n", "pub_ts": 1700000000}, "module_content": {"paragraphs": [{"text": {"nodes": [{"word": {"words": "one "}}, {"rich": {"orig_text": "@two", "text": "x"}}, {"rich": {"orig_text": "", "text": "three"}}, {"rich": {}, "word": null}]}}, {"pic": {"pics": [{"url": "http://i0.example.org/bfs/a.jpg"}]}, "text": {"nodes": [{"word": {"words": "four"}}, {"rich": {"text": "not"}, "word": {"x": 1}}, {"word": {"words": "not"}}]}}, {"text": {"nodes": [{"rich": {"text": "five"}}, {"rich": {"x": 1}}, {"rich": {"text": "not"}}]}}, {"text": {"nodes": [null, {"word": {"words": "not"}}]}}, {"text": null}, {"text": {"nodes": [{"word": {"words": "six"}}]}}]}, "module_title": {"tags": [{"text": "one"}], "text": "A title"}, "module_topic": {"id": 5, "jump_url": "https://example.org/topic/5", "name": "topic"}}}, "id": "106", "tags": [{"text": "one"}], "title": "A title", "topic": "topic", "topic_id": 5, "topic_url": "https://example.org/topic/5", "user_id": 8, "username": "n"}],
+  ["url", "http://i0.example.org/bfs/a.jpg", {"content": ["one ", "@two", "three", "four", "five", "six"], "count": 1, "date": {"$date": "2023-11-14T22:13:20"}, "detail": {"modules": {"module_author": {"mid": 8, "name": "n", "pub_ts": 1700000000}, "module_content": {"paragraphs": [{"text": {"nodes": [{"word": {"words": "one "}}, {"rich": {"orig_text": "@two", "text": "x"}}, {"rich": {"orig_text": "", "text": "three"}}, {"rich": {}, "word": null}]}}, {"pic": {"pics": [{"url": "http://i0.example.org/bfs/a.jpg"}]}, "text": {"nodes": [{"word": {"words": "four"}}, {"rich": {"text": "not"}, "word": {"x": 1}}, {"word": {"words": "not"}}]}}, {"text": {"nodes": [{"rich": {"text": "five"}}, {"rich": {"x": 1}}, {"rich": {"text": "not"}}]}}, {"text": {"nodes": [null, {"word": {"words": "not"}}]}}, {"text": null}, {"text": {"nodes": [{"word": {"words": "six"}}]}}]}, "module_title": {"tags": [{"text": "one"}], "text": "A title"}, "module_topic": {"id": 5, "jump_url": "https://example.org/topic/5", "name": "topic"}}}, "extension": "jpg", "filename": "a", "id": "106", "num": 1, "suffix": "", "tags": [{"text": "one"}], "title": "A title", "topic": "topic", "topic_id": 5, "topic_url": "https://example.org/topic/5", "url": "http://i0.example.org/bfs/a.jpg", "user_id": 8, "username": "n"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bilibili.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bilibili.com/opus/106"}
+ ],
+ "root": "https://www.bilibili.com",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{id}_{num}{suffix}",
+ "basecategory": "",
+ "category": "bilibili",
+ "class": "BilibiliArticleExtractor",
+ "directory": ["{category}", "{username}"],
+ "filename": "{id}_{num}{suffix}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"content": [], "count": 0, "date": {"$date": null}, "detail": {"modules": {"module_author": {"x": 1}, "module_content": {"paragraphs": []}, "module_title": {"x": 1}, "module_topic": {"x": 1}}}, "id": "107", "tags": null, "title": null, "topic": null, "topic_id": null, "topic_url": null, "user_id": null, "username": null}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bilibili.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bilibili.com/opus/107"}
+ ],
+ "root": "https://www.bilibili.com",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{id}_{num}{suffix}",
+ "basecategory": "",
+ "category": "bilibili",
+ "class": "BilibiliArticleExtractor",
+ "directory": ["{category}", "{username}"],
+ "error": ["KeyError", "'paragraphs'"],
+ "filename": "{id}_{num}{suffix}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bilibili.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bilibili.com/opus/108"}
+ ],
+ "root": "https://www.bilibili.com",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{id}_{num}{suffix}",
+ "basecategory": "",
+ "category": "bilibili",
+ "class": "BilibiliArticleExtractor",
+ "directory": ["{category}", "{username}"],
+ "error": ["KeyError", "'module_type'"],
+ "filename": "{id}_{num}{suffix}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.bilibili.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.bilibili.com/opus/109"}
+ ],
+ "root": "https://www.bilibili.com",
+ "status": 0,
+ "subcategory": "article"
 }]

@@ -153,6 +153,7 @@ mut:
 	parentdir    bool
 	previews     bool
 	embeds       bool
+	pinned       bool
 	videos       bool
 	video_source VideoSource
 	selftext     bool
@@ -182,6 +183,7 @@ fn reddit_items(mut s RedditSite) ! {
 	max_depth := x.config('recursion', v(0))
 	x.previews = x.config('previews', v(true)).truthy()
 	x.embeds = x.config('embeds', v(true)).truthy()
+	x.pinned = x.config('pinned', v(true)).truthy()
 
 	videos := x.config('videos', v('dash'))
 	x.videos = videos.truthy()
@@ -214,6 +216,13 @@ fn reddit_items(mut s RedditSite) ! {
 fn (mut x Reddit) entry_items(entry Entry) ! {
 	mut submission := entry.submission
 	comments := entry.comments
+
+	// upstream fails here when there is a comment without its submission
+	if !x.pinned && (submission.get('pinned').truthy() || submission.get('stickied').truthy()) {
+		x.log.debug('${submission.get('id')}: Skipping pinned submission')
+		return
+	}
+
 	mut urls := []Link{}
 
 	if submission.truthy() && submission.get_or('_media', true).truthy() {
@@ -284,8 +293,17 @@ fn (mut x Reddit) submission_items(submission Value, mut urls []Link) ! {
 			}
 			x.yield_url('ytdl:' + x.extract_video(media)!.to_str()!, submission)!
 		}
-	} else if !submission.at('is_self')!.truthy() {
-		urls << Link{url, submission}
+	} else {
+		src := if url.truthy() {
+			''
+		} else {
+			text.extr(media.get('secure_media_embed').get('content').str(), 'src="', '"')
+		}
+		if src != '' {
+			urls << Link{v(src), submission}
+		} else if !submission.at('is_self')!.truthy() {
+			urls << Link{url, submission}
+		}
 	}
 
 	if x.selftext {
@@ -305,10 +323,12 @@ fn (mut x Reddit) yield_media(url string, data Value) ! {
 	x.yield_url(url, data)!
 }
 
+const video_embed = re.re(r'https://reddit\.com/link/([^/]+)/video/([^/]+)/player')
+
 // comment_items sends the media of a comment, and adds its links to `urls`.
 fn (mut x Reddit) comment_items(submission Value, comment Value, mut urls Links) ! {
 	media := x.embeds && comment.has('media_metadata')
-	body := comment.at('body_html')!
+	body := comment.get('body_html').or_(comment.get('contentHTML'))
 	html := if body.truthy() { body.str() } else { '' }
 	href := html.contains(' href="')
 
@@ -318,7 +338,7 @@ fn (mut x Reddit) comment_items(submission Value, comment Value, mut urls Links)
 
 	data := submission.copy()
 	data.set('comment', comment)
-	date := dt.parse_ts(comment.at('created_utc')!)
+	date := dt.parse_ts(comment.get('created_utc'))
 	comment.set('date', date)
 	data.set('date', date)
 
@@ -329,11 +349,30 @@ fn (mut x Reddit) comment_items(submission Value, comment Value, mut urls Links)
 		submission.set('num', data.at('num')!)
 	}
 
+	// The submission of somebody else in a user's posts has no 'num': a KeyError in upstream, too.
 	if href {
 		for url in text.extract_iter(html, ' href="', '"') {
+			if x.embeds {
+				if m := video_embed.match_(url) {
+					data.set('num', data.at('num')!.int() + 1)
+					x.yield_video_embed(data, comment, m)!
+					continue
+				}
+			}
 			urls.links << Link{v(url), data}
 		}
+		submission.set('num', data.at('num')!)
 	}
+}
+
+// yield_video_embed sends what upstream's _extract_vembed() returns.
+fn (mut x Reddit) yield_video_embed(data Value, comment Value, m re.Match) ! {
+	link_id := value.slice(comment.at('link_id')!.str(), 3)
+	url := 'ytdl:https://v.redd.it/link/${link_id}/asset/${m.group(2)}/HLSPlaylist.m3u8'
+	data.set('_ytdl_manifest', 'hls')
+	data.set('filename', m.group(2))
+	data.set('extension', 'mp4')
+	x.yield_url(url, data)!
 }
 
 // link_items sends a link to another extractor, or remembers it if it is that of a submission.
@@ -383,19 +422,30 @@ fn (mut x Reddit) extract_gallery(submission Value, emit Emit) ! {
 		return
 	}
 
+	mut files := []Value{}
 	for item in gallery.at('items')!.iter()! {
-		media_id := item.at('media_id')!
-		data := meta.at(media_id.str())!
-		if data.at('status')! != v('valid') || !data.has('s') {
-			x.log.warning('gallery ${submission.at('id')!}: skipping item ${media_id} (status: ${data.get('status')})')
+		media := meta.get(item.at('media_id')!.str())
+		if media.truthy() {
+			files << media
+		}
+	}
+	if files.len == 0 {
+		x.log.warning('gallery ${submission.at('id')!}: unspecified file order')
+		files = meta.values()
+	}
+
+	for file in files {
+		if file.at('status')! != v('valid') || !file.has('s') {
+			// a file without an 'id' is a KeyError in upstream, too
+			x.log.warning('gallery ${submission.at('id')!}: skipping item ${file.at('id')!} (status: ${file.at('status')!})')
 			continue
 		}
-		src := data.at('s')!
+		src := file.at('s')!
 		url := source_url(src)
 		if url.truthy() {
 			emit(v(url.str().all_before('?').replace_once('/preview.', '/i.')))!
 		} else {
-			x.log.error('gallery ${submission.at('id')!}: unable to fetch download URL for item ${media_id}')
+			x.log.error('gallery ${submission.at('id')!}: unable to fetch download URL for item ${file.at('id')!}')
 			x.log.debug(src.str())
 		}
 	}
@@ -511,19 +561,11 @@ fn image_previews(post Value, mut urls []Value) ! {
 
 struct RedditSubreddit {
 	Reddit
-mut:
-	subreddit string
-	params    Value
 }
 
 fn (mut x RedditSubreddit) setup() ! {
-	x.subreddit = x.group(0)
 	sub := x.group(1)
-	x.params = text.parse_query(x.group(2))
 	if sub != '' {
-		if sub == 'search' && !x.params.has('restrict_sr') {
-			x.params.set('restrict_sr', '1')
-		}
 		x.set_category(x.cls.category, x.cls.subcategory + '-' + sub)
 	}
 }
@@ -533,7 +575,15 @@ fn (mut x RedditSubreddit) items() ! {
 }
 
 fn (mut x RedditSubreddit) submissions(emit EmitEntry) ! {
-	x.api.submissions_subreddit(x.subreddit, x.params, emit)!
+	subreddit, sub := x.group(0), x.group(1)
+	params := text.parse_query(x.group(2))
+	if sub == 'search' {
+		x.kwdict.set('search_tags', params.get_or('q', ''))
+		if !params.has('restrict_sr') {
+			params.set('restrict_sr', '1')
+		}
+	}
+	x.api.submissions_subreddit(subreddit, params, emit)!
 }
 
 struct RedditHome {
@@ -694,7 +744,8 @@ fn new_api(mut x Reddit) !&RedditAPI {
 		morecomments: x.config('morecomments', v(false)).truthy()
 	}
 
-	if x.config('api') != v('oauth') {
+	client_id := x.config('client-id')
+	if x.config('api') == v('rest') || !client_id.truthy() {
 		a.root = 'https://www.reddit.com'
 		a.log.debug('Using REST API')
 		return a
@@ -703,42 +754,43 @@ fn new_api(mut x Reddit) !&RedditAPI {
 	a.oauth = true
 	a.root = api_root
 
-	client_id := x.config('client-id')
-	if client_id.is_none() {
-		a.client_id = v(default_client_id)
+	a.client_id = client_id
+	mut kind := 'default'
+	mut hidden := default_client_id
+	if client_id == v(default_client_id) {
 		a.headers.set('User-Agent', default_user_agent)
+		a.warn_429 = true
 	} else {
-		a.client_id = client_id
-		user_agent := x.config('user-agent')
+		user_agent := x.config('user-agent-oauth').or_(x.config('user-agent'))
 		if user_agent.is_none() {
 			a.headers.set_none('User-Agent')
 		} else {
 			a.headers.set('User-Agent', user_agent.str())
 		}
+		kind = 'custom'
+		hidden = value.slice(client_id.str(), 0, 5) + '*'.repeat(int_max(client_id.len() - 5, 0))
 	}
-
-	if a.client_id == v(default_client_id) {
-		a.warn_429 = true
-		a.log.debug('Using default API credentials (client-id ${default_client_id})')
-	} else {
-		id := client_id.str()
-		hidden := value.slice(id, 0, 5) + '*'.repeat(int_max(client_id.len() - 5, 0))
-		a.log.debug('Using custom API credentials (client-id ${hidden})')
-	}
+	a.log.debug('Using OAuth API with ${kind} credentials (client-id ${hidden})')
 
 	token := x.config('refresh-token')
 	if token.is_none() || token == v('cache') {
-		// upstream has the cached token of _refresh_token_cache() in mind, but calls a method that
-		// does not exist
-		return value.new_error('AttributeError', "'${x.name}' object has no attribute '_cache'")
+		a.refresh_token = x.cache('reddit._refresh_token_cache-#${client_id}', refresh_token_cache,
+			mem: false
+		)!
+	} else {
+		a.refresh_token = token
 	}
-	a.refresh_token = token
 
 	if !a.refresh_token.truthy() {
 		// allow downloading from quarantined subreddits (#2180)
 		x.cookies.set('_options', '%7B%22pref_quarantine_optin%22%3A%20true%7D', x.cookies_domain)
 	}
 	return a
+}
+
+// refresh_token_cache has the token that `gallery-dl oauth:reddit` got.
+fn refresh_token_cache() !Value {
+	return value.none_
 }
 
 // submission fetches the (submission, comments) tuple for a submission id.
@@ -884,7 +936,11 @@ fn (mut a RedditAPI) call(endpoint string, params Value) !Value {
 			continue
 		}
 
-		data := response.json() or { return exception.abort(text.remove_html(response.text())) }
+		data := response.json() or {
+			html := response.text()
+			msg := text.extr(html, '-content-strong">', '</div>')
+			return exception.abort(text.remove_html(if msg != '' { '"${msg}"' } else { html }))
+		}
 
 		if data.contains('error') {
 			code := data.at('error')!

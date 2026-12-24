@@ -320,8 +320,8 @@ fn test_status() {
 
 fn test_interrupt() {
 	before_each()
-	interrupt.set()
 	mut j := new_url_job('test:')!
+	interrupt.set()
 	if _ := j.run() {
 		assert false
 	} else {

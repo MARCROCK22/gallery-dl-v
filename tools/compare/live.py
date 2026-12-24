@@ -14,6 +14,7 @@ import concurrent.futures
 import difflib
 import json
 import os
+import site
 import subprocess
 import sys
 import tempfile
@@ -27,7 +28,7 @@ def tests(upstream, categories, number):
     sys.path.insert(0, upstream)
     from test import results
 
-    sites = {}
+    found = {}
     for result in results.all():
         if "#category" in result:
             category = result["#category"][1] or result["#category"][0]
@@ -36,12 +37,12 @@ def tests(upstream, categories, number):
         if categories and category not in categories or result.get("#auth") or \
                 result.get("#fail") or "#exception" in result or "#skip" in result:
             continue
-        site = sites.setdefault(category, {})
+        urls = found.setdefault(category, {})
         # the first ones of different extractors
         cls = result["#class"].__name__
-        if len(site) < number and cls not in site:
-            site[cls] = (result["#url"], result.get("#options") or {})
-    return [(category, list(site.values())) for category, site in sites.items()]
+        if len(urls) < number and cls not in urls:
+            urls[cls] = (result["#url"], result.get("#options") or {})
+    return [(category, list(urls.values())) for category, urls in found.items()]
 
 
 def run(command, url, options, directory):
@@ -52,7 +53,8 @@ def run(command, url, options, directory):
             "extractor": {**CONFIG, "base-directory": directory},
             "cache": {"file": None},
         }, fp)
-    env = {**os.environ, "HOME": directory, "NO_COLOR": "1"}
+    env = {**os.environ, "HOME": directory, "NO_COLOR": "1",
+           "PYTHONUSERBASE": site.getuserbase()}
     try:
         result = subprocess.run(
             command + ["--config-ignore", "-c", path, "-j", "--range", "1-3", "--child-range", "1-3",
@@ -78,8 +80,8 @@ def main():
         [os.path.abspath(args.program)],
     )
 
-    def compare(site):
-        category, urls = site
+    def compare(test):
+        category, urls = test
         report = []
         with tempfile.TemporaryDirectory(prefix="live-") as directory:
             for url, options in urls:

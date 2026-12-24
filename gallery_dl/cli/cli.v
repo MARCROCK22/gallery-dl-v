@@ -50,7 +50,11 @@ pub fn run(args []string, a RunArgs) int {
 		if name == 'KeyboardInterrupt' {
 			output.stderr_write('\nKeyboardInterrupt\n') or {}
 		} else if name != 'BrokenPipeError' {
-			output.stderr_write('${name}: ${err.msg()}\n') or {}
+			output.stderr_write(if err.msg() == '' {
+				'${name}\n'
+			} else {
+				'${name}: ${err.msg()}\n'
+			}) or {}
 		}
 		return 1
 	}

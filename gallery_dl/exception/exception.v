@@ -143,6 +143,7 @@ fn (k Kind) default() string {
 		.authorization { 'Insufficient privileges to access this resource' }
 		.auth_required { 'Account credentials required' }
 		.not_found { 'resource (gallery/image)' }
+		.abort { 'None' } // there is no default, and what gets logged is Python's None
 		else { '' }
 	}
 }

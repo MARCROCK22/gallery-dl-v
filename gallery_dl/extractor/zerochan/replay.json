@@ -1,0 +1,145 @@
+{
+ "files": ["booru.py"],
+ "responses": [
+  {"url": "https://www.zerochan.net/1234", "text": "<html><head><script type=\"application/ld+json\">{\"@type\": \"ImageObject\", \"contentUrl\": \"https://static.zerochan.net/Some.One.full.1234.jpg\", \"datePublished\": \"2020-04-24T21:33:44+00:00\", \"width\": \"1920 px\", \"height\": \"1366 px\", \"contentSize\": \"1.5MB\", \"author\": {\"@type\": \"Person\", \"name\": \"Drawer 葉\"}}</script></head><body><nav class=\"breadcrumbs\"><a href=\"/\">Zerochan</a> <a href=\"/Game\">Game</a> <a href=\"/G\">Some &amp; Game</a> <a href=\"/S\">Some One</a></nav><p>by <a href=\"/user/uploader\">uploader</a></p><ul id=\"tags\"><li class=\"mangaka primary\"><a data-tag=\"Drawer 葉\"></a></li><li class=\"game\"><a data-tag=\"Some &amp; Game\"></a></li><li class=\"theme\"><a data-tag=\"Hat\"></a></li><li class=\"theme x\"><a data-tag=\"Shoes\"></a></li></ul><p id=\"source-url\"><s>Source</s> <a href='#'>https://example.org/a?b=1&amp;c=2</a></p></body></html>"},
+  {"url": "https://www.zerochan.net/1234?json", "json": {"id": 1234, "small": "https://s1.zerochan.net/240/1234.jpg", "full": "https://static.zerochan.net/Some.One.full.1234.jpg", "width": 1920, "height": 1366, "size": 1572864, "hash": "0123456789abcdef0123456789abcdef", "source": "https://example.org/", "primary": "Some One", "tags": ["Theme:Hat", "Theme:Shoes", "Game:Some: Game", "plain"]}},
+  {"url": "https://www.zerochan.net/1235", "text": "<html><head><script type=\"application/ld+json\">{\"@type\": \"ImageObject\", \"contentUrl\": \"https://static.zerochan.net/Some.One.full.1234.jpg\", \"datePublished\": \"2020-04-24T21:33:44+00:00\", \"width\": \"7 px\", \"height\": \"1366 px\", \"contentSize\": \"x B\", \"author\": null}</script></head><body><nav class=\"breadcrumbs\"><a href=\"/\">Zerochan</a> <a href=\"/Game\">Game</a> <a href=\"/G\">Some &amp; Game</a> <a href=\"/S\">Some One</a></nav><p>by <a href=\"/user/uploader\">uploader</a></p></body></html>"},
+  {"url": "https://www.zerochan.net/1235?json", "text": "{\n  \"id\": 1235,  \"small\": \"https://s1.zerochan.net/240/1235.jpg\",  \"full\": \"https://static.zerochan.net/Some.One.full.1235.jpg\",  \"width\": 1920,  \"height\": 1366,  \"size\": 1536000,  \"hash\": \"fedcba\",  \"source\": \"\",  \"nothing\",  \"empty\": ,  \"\": 1,  \"primary\": \"Some \\\"One\u0001\",  \"tags\": [\n    \"Hat\",    \"Some\tShoes\",    \"Last\"\n  ]\n}"}
+ ],
+ "cases": [
+  {"url": "https://www.zerochan.net/1234", "options": {"tags": true}},
+  {"url": "https://zerochan.net/1234", "options": {"metadata": true, "tags": true}},
+  {"url": "https://www.zerochan.net/1235", "options": {"metadata": true}},
+  {"url": "https://www.zerochan.net/1235", "options": {"metadata": true, "tags": true}},
+  {"url": "https://www.zerochan.net/1235"},
+  {"url": "https://www.zerochan.net/1236",
+   "responses": [
+    {"url": "https://www.zerochan.net/1236", "text": "<html><head><script type=\"application/ld+json\">{broken</script></head><body><nav class=\"breadcrumbs\"><a href=\"/\">Zerochan</a> <a href=\"/Game\">Game</a> <a href=\"/G\">Some &amp; Game</a> <a href=\"/S\">Some One</a></nav><p>by <a href=\"/user/uploader\">uploader</a></p><ul id=\"tags\"><li class=\"mangaka primary\"><a data-tag=\"Drawer 葉\"></a></li><li class=\"game\"><a data-tag=\"Some &amp; Game\"></a></li><li class=\"theme\"><a data-tag=\"Hat\"></a></li><li class=\"theme x\"><a data-tag=\"Shoes\"></a></li></ul><p id=\"source-url\"><s>Source</s> <a href='#'>https://example.org/a?b=1&amp;c=2</a></p></body></html>"}
+   ]},
+  {"url": "https://www.zerochan.net/1236",
+   "responses": [
+    {"url": "https://www.zerochan.net/1236", "status": 500, "reason": "Internal Server Error", "text": "<html><head><script type=\"application/ld+json\">{\"@type\": \"ImageObject\", \"contentUrl\": \"https://static.zerochan.net/Some.One.full.1234.jpg\", \"datePublished\": null, \"width\": \"1920 px\", \"height\": \"1366 px\", \"contentSize\": \"1.5MB\", \"author\": {}}</script></head><body><nav class=\"breadcrumbs\"><a href=\"/\">Zerochan</a> <a href=\"/Game\">Game</a> <a href=\"/G\">Some &amp; Game</a> <a href=\"/S\">Some One</a></nav><p>by <a href=\"/user/uploader\">uploader</a></p><ul id=\"tags\"><li class=\"mangaka primary\"><a data-tag=\"Drawer 葉\"></a></li><li class=\"game\"><a data-tag=\"Some &amp; Game\"></a></li><li class=\"theme\"><a data-tag=\"Hat\"></a></li><li class=\"theme x\"><a data-tag=\"Shoes\"></a></li></ul><p id=\"source-url\"><s>Source</s> <a href='#'>https://example.org/a?b=1&amp;c=2</a></p></body></html>"}
+   ]},
+  {"url": "https://www.zerochan.net/1236",
+   "responses": [
+    {"url": "https://www.zerochan.net/1236", "text": "<html><head><script type=\"application/ld+json\">{\"@type\": \"ImageObject\", \"datePublished\": \"2020-04-24T21:33:44+00:00\", \"width\": \"1920 px\", \"height\": \"1366 px\", \"contentSize\": \"1.5MB\", \"author\": {\"@type\": \"Person\", \"name\": \"Drawer 葉\"}}</script></head><body><nav class=\"breadcrumbs\"><a href=\"/\">Zerochan</a> <a href=\"/Game\">Game</a> <a href=\"/G\">Some &amp; Game</a> <a href=\"/S\">Some One</a></nav><p>by <a href=\"/user/uploader\">uploader</a></p><ul id=\"tags\"><li class=\"mangaka primary\"><a data-tag=\"Drawer 葉\"></a></li><li class=\"game\"><a data-tag=\"Some &amp; Game\"></a></li><li class=\"theme\"><a data-tag=\"Hat\"></a></li><li class=\"theme x\"><a data-tag=\"Shoes\"></a></li></ul><p id=\"source-url\"><s>Source</s> <a href='#'>https://example.org/a?b=1&amp;c=2</a></p></body></html>"}
+   ]},
+  {"url": "https://www.zerochan.net/1236",
+   "responses": [
+    {"url": "https://www.zerochan.net/1236", "text": "<html><head><script type=\"application/ld+json\">{\"@type\": \"ImageObject\", \"contentUrl\": \"https://static.zerochan.net/Some.One.full.1234.jpg\", \"datePublished\": \"2020-04-24T21:33:44+00:00\", \"width\": 1920, \"height\": \"1366 px\", \"contentSize\": \"1.5MB\", \"author\": {\"@type\": \"Person\", \"name\": \"Drawer 葉\"}}</script></head><body><nav class=\"breadcrumbs\"><a href=\"/\">Zerochan</a> <a href=\"/Game\">Game</a> <a href=\"/G\">Some &amp; Game</a> <a href=\"/S\">Some One</a></nav><p>by <a href=\"/user/uploader\">uploader</a></p><ul id=\"tags\"><li class=\"mangaka primary\"><a data-tag=\"Drawer 葉\"></a></li><li class=\"game\"><a data-tag=\"Some &amp; Game\"></a></li><li class=\"theme\"><a data-tag=\"Hat\"></a></li><li class=\"theme x\"><a data-tag=\"Shoes\"></a></li></ul><p id=\"source-url\"><s>Source</s> <a href='#'>https://example.org/a?b=1&amp;c=2</a></p></body></html>"}
+   ]},
+  {"url": "https://www.zerochan.net/1236", "options": {"metadata": true},
+   "responses": [
+    {"url": "https://www.zerochan.net/1236", "text": "<html><head><script type=\"application/ld+json\">{\"@type\": \"ImageObject\", \"contentUrl\": \"https://static.zerochan.net/Some.One.full.1234.jpg\", \"datePublished\": \"2020-04-24T21:33:44+00:00\", \"width\": \"1920 px\", \"height\": \"1366 px\", \"contentSize\": \"1.5MB\", \"author\": {\"@type\": \"Person\", \"name\": \"Drawer 葉\"}}</script></head><body><nav class=\"breadcrumbs\"><a href=\"/\">Zerochan</a> <a href=\"/Game\">Game</a> <a href=\"/G\">Some &amp; Game</a> <a href=\"/S\">Some One</a></nav><p>by <a href=\"/user/uploader\">uploader</a></p><ul id=\"tags\"><li class=\"mangaka primary\"><a data-tag=\"Drawer 葉\"></a></li><li class=\"game\"><a data-tag=\"Some &amp; Game\"></a></li><li class=\"theme\"><a data-tag=\"Hat\"></a></li><li class=\"theme x\"><a data-tag=\"Shoes\"></a></li></ul><p id=\"source-url\"><s>Source</s> <a href='#'>https://example.org/a?b=1&amp;c=2</a></p></body></html>"},
+    {"url": "https://www.zerochan.net/1236?json", "json": {"id": 1}}
+   ]},
+  {"url": "https://www.zerochan.net/1236", "options": {"metadata": true},
+   "responses": [
+    {"url": "https://www.zerochan.net/1236", "text": "<html><head><script type=\"application/ld+json\">{\"@type\": \"ImageObject\", \"contentUrl\": \"https://static.zerochan.net/Some.One.full.1234.jpg\", \"datePublished\": \"2020-04-24T21:33:44+00:00\", \"width\": \"1920 px\", \"height\": \"1366 px\", \"contentSize\": \"1.5MB\", \"author\": {\"@type\": \"Person\", \"name\": \"Drawer 葉\"}}</script></head><body><nav class=\"breadcrumbs\"><a href=\"/\">Zerochan</a> <a href=\"/Game\">Game</a> <a href=\"/G\">Some &amp; Game</a> <a href=\"/S\">Some One</a></nav><p>by <a href=\"/user/uploader\">uploader</a></p><ul id=\"tags\"><li class=\"mangaka primary\"><a data-tag=\"Drawer 葉\"></a></li><li class=\"game\"><a data-tag=\"Some &amp; Game\"></a></li><li class=\"theme\"><a data-tag=\"Hat\"></a></li><li class=\"theme x\"><a data-tag=\"Shoes\"></a></li></ul><p id=\"source-url\"><s>Source</s> <a href='#'>https://example.org/a?b=1&amp;c=2</a></p></body></html>"},
+    {"url": "https://www.zerochan.net/1236?json", "json": {"id": 1234, "small": "https://s1.zerochan.net/240/1234.jpg", "full": "https://static.zerochan.net/Some.One.full.1234.jpg", "width": 1920, "height": 1366, "size": 1572864, "hash": "0123456789abcdef0123456789abcdef", "primary": "Some One"}}
+   ]},
+  {"url": "https://www.zerochan.net/1236",
+   "responses": [
+    {"url": "https://www.zerochan.net/1236", "status": 404, "reason": "Not Found", "text": "<h2>This entry does not exist</h2>"}
+   ]},
+  {"url": "https://www.zerochan.net/1236",
+   "responses": [
+    {"url": "https://www.zerochan.net/1236", "status": 410, "reason": "Gone", "text": "<p>gone</p>"}
+   ]},
+  {"url": "https://www.zerochan.net/1236",
+   "responses": [
+    {"url": "https://www.zerochan.net/1236", "status": 403, "reason": "Forbidden", "text": "<h2>no</h2>"}
+   ]},
+  {"url": "https://www.zerochan.net/1234", "options": {"username": "user", "password": "pass", "metadata": true},
+   "responses": [
+    {"url": "https://www.zerochan.net/login", "method": "POST", "status": 302, "reason": "Found", "text": "", "headers": {"Location": "/", "Set-Cookie": ["z_first=0; Path=/"]}},
+    {"url": "https://www.zerochan.net/", "text": "ok", "headers": {"Set-Cookie": ["z_id=12; Domain=.zerochan.net; Path=/; Expires=Sat, 14 Feb 2026 12:00:00 GMT", "z_hash=abc; Domain=.zerochan.net; Path=/", "host=1; Path=/"]}}
+   ]},
+  {"url": "https://www.zerochan.net/1234", "options": {"username": "user", "password": "pass"},
+   "responses": [
+    {"url": "https://www.zerochan.net/login", "method": "POST", "status": 500, "reason": "Internal Server Error", "text": "wrong"}
+   ]},
+  {"url": "https://www.zerochan.net/1234", "options": {"cookies": {"z_id": "1", "z_hash": "2"}, "metadata": true}},
+  {"url": "https://www.zerochan.net/1234", "options": {"username": "user", "password": "pass"}, "cache": {"zerochan._login_impl-user": {"z_id": "7", "z_hash": "8"}}},
+  {"url": "https://www.zerochan.net/Some+One%20%28x%29",
+   "responses": [
+    {"url": "https://www.zerochan.net/Some+One%20%28x%29?p=1&l=200&json=1", "json": {"items": [{"id": 5, "width": 10, "height": 20, "tag": "Some One", "tags": ["Hat", "Theme:Coat"]}, {"id": 6}], "next": true}},
+    {"url": "https://www.zerochan.net/Some+One%20%28x%29?p=2&l=200&json=1", "json": {"items": [{"id": 7}], "next": false}}
+   ]},
+  {"url": "https://www.zerochan.net/Tag?s=fav&p=3&l=50&strict", "skip": {"files": 450}, "options": {"extensions": "png,jpg", "tags": true},
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?s=fav&p=3&l=50&strict=&json=1", "json": {"items": [{"id": 5, "tags": ["Theme:Hat", "Coat"]}, {"id": 6}]}}
+   ]},
+  {"url": "https://www.zerochan.net/Tag/", "skip": {"files": 450}, "options": {"extensions": ["webp"]},
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=3&l=200&json=1", "json": {"items": [{"id": 5}, {"width": 5}]}}
+   ]},
+  {"url": "https://www.zerochan.net/Tag", "options": {"metadata": true},
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1&l=200&json=1", "json": {"items": [{"id": 1234, "tag": "x"}, {"id": 1235}, {"id": 1236}]}},
+    {"url": "https://www.zerochan.net/1236", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://www.zerochan.net/Tag",
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1&l=200&json=1", "status": 404, "reason": "Not Found", "text": "<h2>no such tag</h2>"}
+   ]},
+  {"url": "https://www.zerochan.net/Tag",
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1&l=200&json=1", "status": 403, "reason": "Forbidden", "text": ""}
+   ]},
+  {"url": "https://www.zerochan.net/Tag",
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1&l=200&json=1", "json": {"error": "x"}}
+   ]},
+  {"url": "https://www.zerochan.net/Tag",
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1&l=200&json=1", "json": [1, 2]}
+   ]},
+  {"url": "https://www.zerochan.net/Tag",
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1&l=200&json=1", "json": {"items": null}}
+   ]},
+  {"url": "https://www.zerochan.net/Tag",
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1&l=200&json=1", "text": "<html>"}
+   ]},
+  {"url": "https://www.zerochan.net/Tag",
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1&l=200&json=1", "status": 301, "reason": "Moved Permanently", "text": "", "headers": {"Location": "/Other+Tag"}}
+   ]},
+  {"url": "https://www.zerochan.net/Tag",
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1&l=200&json=1", "status": 304, "reason": "Not Modified", "text": ""}
+   ]},
+  {"url": "https://www.zerochan.net/Tag", "options": {"redirects": true},
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1&l=200&json=1", "status": 301, "reason": "Moved Permanently", "text": "", "headers": {"Location": "/Other+Tag"}},
+    {"url": "https://www.zerochan.net/Other+Tag?p=1&l=200&json=1", "json": {"items": [{"id": 5}], "next": false}}
+   ]},
+  {"url": "https://www.zerochan.net/Tag", "options": {"pagination": "html"}, "skip": {"files": 50},
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=3", "text": "<html><ul id=\"thumbs2\"><li class=\"x\"><a href=\"/1\"><img alt=\"Name 1\" title=\"100&#10005;200 30kb\"></a> <a href=\"https://static.zerochan.net/Name.1.full.1.png\">x</a></li><li class=\"x\"><a href=\"/2\"><img alt=\"Name 2\" title=\"200&#10005;200 30kb\"></a> <a href=\"https://static.zerochan.net/Name.2.full.2.png\">x</a></li></ul><a rel=\"next\">"},
+    {"url": "https://www.zerochan.net/Tag?p=4", "status": 500, "reason": "Internal Server Error", "text": "<html><ul id=\"thumbs2\"><li class=\"x\"><a href=\"/3\"><img alt=\"Name 3\" title=\"300&#10005;200 30kb\"></a> <a href=\"https://static.zerochan.net/Name.3.full.3.png\">x</a></li></ul>"}
+   ]},
+  {"url": "https://www.zerochan.net/Tag?p=2", "options": {"pagination": "html", "metadata": true, "tags": true},
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=2", "text": "<html><ul id=\"thumbs2\"><li class=\"x\"><a href=\"/1234\"><img alt=\"Name 1234\" title=\"123400&#10005;200 30kb\"></a> <a href=\"https://static.zerochan.net/Name.1234.full.1234.png\">x</a></li><li class=\"x\"><a href=\"/1235\"><img alt=\"Name 1235\" title=\"123500&#10005;200 30kb\"></a> <a href=\"https://static.zerochan.net/Name.1235.full.1235.png\">x</a></li></ul>"}
+   ]},
+  {"url": "https://www.zerochan.net/Tag", "options": {"pagination": "html", "tags": true},
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1", "text": "<html><ul id=\"thumbs2\"><li class=\"x\"><a href=\"/1\"><img alt=\"Name 1\" title=\"100&#10005;200 30kb\"></a> <a href=\"https://static.zerochan.net/Name.1.full.1.png\">x</a></li></ul>"}
+   ]},
+  {"url": "https://www.zerochan.net/Tag", "options": {"pagination": "html"},
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1", "status": 404, "reason": "Not Found", "text": "<h2>no such tag</h2>"}
+   ]},
+  {"url": "https://www.zerochan.net/Tag", "options": {"pagination": "html"},
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1", "status": 403, "reason": "Forbidden", "text": ""}
+   ]},
+  {"url": "https://www.zerochan.net/Tag", "options": {"pagination": "html"},
+   "responses": [
+    {"url": "https://www.zerochan.net/Tag?p=1", "text": "<html>nothing</html>"}
+   ]}
+ ]
+}

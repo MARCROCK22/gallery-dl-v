@@ -66,8 +66,6 @@ fn url_unsplit(parts []Value) string {
 fn url_attr(x Value, name string) ?Value {
 	netloc := x.idx(1) or { return none }.s
 	user := if netloc.contains('@') { netloc.all_before_last('@') } else { '' }
-	host := netloc.all_after_last('@')
-	port := if host.starts_with('[') { host.all_after(']') } else { host }
 	match name {
 		'geturl' {
 			return function(name, [], fn [x] (a []Value) !Value {
@@ -85,14 +83,7 @@ fn url_attr(x Value, name string) ?Value {
 			return if h == '' { none_ } else { v(h) }
 		}
 		'port' {
-			if !port.contains(':') || port.all_after(':') == '' {
-				return none_
-			}
-			digits := port.all_after(':')
-			if !digits.bytes().all(it.is_digit()) {
-				return none
-			}
-			return v(digits.int())
+			return url_port(x) or { return none }
 		}
 		'username' {
 			return if netloc.contains('@') { v(user.all_before(':')) } else { none_ }
@@ -104,6 +95,24 @@ fn url_attr(x Value, name string) ?Value {
 			return none
 		}
 	}
+}
+
+// url_port is the port of a SplitResult or ParseResult, None without one.
+fn url_port(x Value) !Value {
+	host := x.idx(1)!.s.all_after_last('@')
+	after := if host.contains('[') { host.all_after('[').all_after(']') } else { host }
+	if !after.contains(':') || after.ends_with(':') {
+		return none_
+	}
+	port := after.all_after_first(':')
+	if !port.bytes().all(it.is_digit()) {
+		return value_error('Port could not be cast to integer value as ${value.str_repr(port)}')
+	}
+	n := value.integer(port)
+	if n.kind == .bigint || n.num > 65535 {
+		return value_error('Port out of range 0-65535')
+	}
+	return n
 }
 
 fn split_params(path string) (string, string) {
@@ -127,7 +136,7 @@ fn unquote_to_bytes(s string) string {
 	return out.bytestr()
 }
 
-fn quote(x Value, safe Value, encoding []Value, plus bool) !string {
+fn url_quote(x Value, safe Value, encoding []Value, plus bool) !string {
 	s := match x.kind {
 		.text {
 			encode(x.s, codec_arg('quote', encoding, 0, 'utf-8')!, codec_arg('quote', encoding,
@@ -195,14 +204,14 @@ fn urllib_call(name string, args []Value, kw Value) !Value {
 	match name {
 		'quote', 'quote_plus' {
 			a := bind(name, ['string', 'safe?', 'encoding?', 'errors?'], args, kw)!
-			return v(quote(a[0], a[1], a[2..4], name == 'quote_plus')!)
+			return v(url_quote(a[0], a[1], a[2..4], name == 'quote_plus')!)
 		}
 		'quote_from_bytes' {
 			a := bind(name, ['bs', 'safe?'], args, kw)!
 			if a[0].kind != .bytes {
 				return type_error('quote_from_bytes() expected bytes')
 			}
-			return v(quote(a[0], a[1], [missing, missing], false)!)
+			return v(url_quote(a[0], a[1], [missing, missing], false)!)
 		}
 		'unquote', 'unquote_plus' {
 			a := bind(name, ['string', 'encoding?', 'errors?'], args, kw)!
@@ -299,7 +308,7 @@ fn url_encode(args []Value, kw Value) !string {
 		if given(a[5]) {
 			return call_function(a[5], [s, if given(a[2]) { a[2] } else { v('') }], none_)!.str()
 		}
-		return quote(s, a[2], a[3..5], true)!
+		return url_quote(s, a[2], a[3..5], true)!
 	}
 	mut parts := []string{}
 	for item in items {

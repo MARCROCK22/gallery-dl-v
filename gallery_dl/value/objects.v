@@ -463,16 +463,23 @@ fn (x Value) dict_repr() string {
 		}
 	}
 
+	mut keys := d.m.keys()
+	if d.name == 'Counter' {
+		// the most common first
+		keys.sort_with_compare(fn [d] (a &string, b &string) int {
+			x := d.m[*a] or { none_ }
+			y := d.m[*b] or { none_ }
+			return y.compare(x) or { 0 }
+		})
+	}
 	sb.write_u8(`{`)
-	mut first := true
-	for k, e in d.m {
-		if !first {
+	for i, k in keys {
+		if i > 0 {
 			sb.write_string(', ')
 		}
-		first = false
 		sb.write_string(d.key_of(k).repr())
 		sb.write_string(': ')
-		sb.write_string(e.repr())
+		sb.write_string((d.m[k] or { none_ }).repr())
 	}
 	sb.write_u8(`}`)
 	if d.name != '' {

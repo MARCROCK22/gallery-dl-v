@@ -123,7 +123,6 @@ str
 int.param
 datetime
 timedelta
-re
 d['id']
 d['nested']['k'][1]['x']
 d['foo']
@@ -1992,8 +1991,128 @@ std.collections.namedtuple("P", "x y")(1, 2)
 std.collections.namedtuple("P", ["x", "y"])(1, y=2).y
 std.sys.maxsize
 std.sys.byteorder
-std.datetime
-std.math
+# arguments, fields and numbers that are not right
+"".join(**{"a":1}, **{"a":2})
+"".join(*1)
+"".join(**1)
+[].append(*1)
+[].append(a=1,**{"a":1})
+datetime(a=1, **{"a":2})
+datetime.strptime(*3)
+datetime.now(*3)
+std.datetime.date(*3)
+(lambda x:x)(*3)
+(lambda x:x)(a=1,**{"a":2})
+abs(*3)
+str(*3)
+dict(*3)
+dict(**3)
+[*3]
+{*3}
+(*3,)
+print(*3)
+max(*3)
+{**3}
+3(*4)
+None(*4)
+KeyError(*3)
+std.math.pi(*3)
+int.from_bytes(*3)
+"a".format(*3)
+dict.fromkeys(*3)
+str.join(*3)
+(lambda **k: k)(**{1: 2})
+datetime(2020,1,1,foo=1)
+datetime(2020,1,1,year=1)
+datetime(1,2,3,4,5,6,7,8,9)
+"{!".format(1)
+"{!r".format(1)
+"{a:{b".format(a=1)
+"{0!r:".format(1)
+"{0!r".format(1)
+"{0!rr}".format(1)
+"{0!}".format(1)
+"{0!x}".format(1)
+"{a{b}}".format(a=1)
+"{0[a}b]}".format({"a}b":5})
+"{0[a]".format(1)
+"{0:}}".format(1)
+"{0!r}}".format(1)
+"{0!r:}}".format(1)
+"{0[{a}]}".format({"{a}":3})
+"{0[a!b]}".format({"a!b":3})
+"{}{".format(1)
+"{0:{1}}}".format(1,2)
+"{0:{{}}}".format(1)
+"{0!:}".format(1)
+format(1.5,"99999999999999999999")
+format("a","9999999999999999999999")
+format("a",".9999999999999999999999")
+"%99999999999999999999s"%1
+"%.99999999999999999999s"%1
+"%.3000000000f"%1.0
+format(1.0,".3000000000f")
+"%.3000000000d"%1
+"%.99999999999d"%1
+std.math.ceil(None)
+std.math.sin("a")
+std.math.isnan(None)
+std.math.hypot("a")
+(1+2j)/(0j)
+(0j)**-1
+(1+2j)**2
+(1+2j)**-3
+(1+2j)**0.5
+(1+2j)**101
+(1+2j)/(1-3j)
+2/(1+1j)
+(1+1j)**(2+1j)
+(0j)**0
+(0j)**2
+(0j)**(1+1j)
+(3+0j)**-200
+"\ud800"
+"a\ud800b".upper()
+"\ud800\udc00"
+len("\ud800")
+list("\udc80a")
+"\ud800".encode("utf-8", "surrogatepass")
+"a\tb".isascii()
+b"\t\n"
+"\x7f".isascii()
+abs is abs
+abs == len
+[].append == [].append
+timedelta(microseconds=2.5)
+timedelta(microseconds=-1.5)
+timedelta(milliseconds=0.0005, microseconds=1)
+timedelta(days=0.1, hours=0.1, microseconds=0.5)
+re.sub(r"\d", lambda m: 1, "1b2")
+re.sub(r"\d", lambda m: None, "1b2")
+re.sub(b"a", lambda m: "x", b"abc")
+re.sub("a|b", lambda m: m[0] * 2, "abcab")
+zip(1, [1])
+sorted()
+sorted([1], None)
+urlsplit("//a:99999/").port
+urlsplit("//a:80/").port
+urlsplit("//a:/").port
+urlsplit("//[::1]:80/").port
+urlsplit("//[::1]/").port
+getattr(urlsplit("//a:x/"), "port", 1)
+std.random.choice("")
+std.random.choice(())
+std.collections.Counter("abcab")
+std.collections.Counter({"a": 1, "b": 3, "c": 2})
+std.collections.Counter({"a": 1, "b": "x"})
+max((i for i in l), default=1)
+(lambda f, n: f(f, n - 1) + 1 if n else 0)(lambda f, n: f(f, n - 1) + 1 if n else 0, 50)
+(lambda f: [f(f)])(lambda f: [f(f)])
+(lambda f: max(f(f) for x in "ab"))(lambda f: max(f(f) for x in "ab"))
+sorted({'a': 1}.keys() ^ {'b'})
+{'a': 1}.items() - {('a', 1)}
+{1, 2} - [1]
+{1: 2} - {1}
 # typical filters
 width >= 1000 and height >= 1000
 width / height > 1.5
@@ -2026,7 +2145,7 @@ FORMAT_INT = r"""
 |_d|_o|_X|010_x|#010_x|0>5|0<5|é>5|^+7|=+7| =7|+=7|+x|-5|<|>|1|0|00|20,d|020,d|5c|05c|s|.2|.2d|,x|,b|,n|_c|__|,,|_,|,_|y|5 |é|{|5y|=c|#c|+c|#|z|#d|#,
 """
 FORMAT_FLOAT = r"""
-|f|.0f|.1f|.2f|.10f|.20f|F|e|.0e|.3e|E|.3E|g|.0g|.1g|.3g|.10g|.17g|G|n|%|.1%|.0%|10|<10|>10|^10|=10|010|010.2f|+|+.1f| |-|,|,.2f|_|_.1f|15,.2f|015,.2f|*^15.3f|#.0f|#g|#.3g|#|#.0e|.0|.1|.2|.3|.5|.10|.16|.17|.20|5.1f|+010.1f|=+10.1f|0=10|d|x|s|c|b|y|.f|.|1.|,e|,g|,%|_e|,n|.3n|.3F
+|f|.0f|.1f|.2f|.10f|.20f|F|e|.0e|.3e|E|.3E|g|.0g|.1g|.3g|.10g|.17g|G|n|%|.1%|.0%|10|<10|>10|^10|=10|010|010.2f|+|+.1f| |-|,|,.2f|_|_.1f|15,.2f|015,.2f|*^15.3f|#.0f|#g|#.3g|#|#.0e|.0|.1|.2|.3|.5|.10|.16|.17|.20|5.1f|+010.1f|=+10.1f|0=10|d|x|s|c|b|y|.f|.|1.|,e|,g|,%|_e|,n|.3n|.3F|.99999999999|99999999999999999999|,.3000000000f
 """
 FORMAT_STR = r"""
 |s|10|<10|>10|^10|=10|010|.2|.0|10.2|*^10|*^10.3s|10s|é<8|{<8|0>8|^|d|f|x|c|+|-| |#|,|_|,s|y|.|.s|5.|0|05s|=5s|^9.1|99999999999999999999
@@ -2326,6 +2445,91 @@ b'\xff\x'
 '\x'
 rb'\x'
 u'\u'
+(c d)
+(b, c d)
+f(b, c d)
+f(b, c 1)
+(b, c 1)
+(b, 1 c)
+(a if b else 1 c)
+a[b, 1 2]
+a[c d]
+a[b:1 2]
+f(b=c d)
+f(b=1 2)
+[b, c d]
+[c d, b]
+{b, c d}
+{b: c d}
+{b: 1 2}
+{c d: 1}
+f(a, c d)
+f(*c d)
+f(**c d)
+(a or c d)
+(a + c d)
+(not c d)
+(lambda: c d)
+(a.b c d)
+(a if b else c.d e)
+(b, c.d e)
+a[b, c.d e]
+(a if c d else e)
+(c d if a else b)
+(x for x in c d)
+[x for x in a if c d]
+[c d for x in a]
+(a, b c, d)
+f(a)(c d)
+((c d))
+(yield c d)
+(a := c d)
+a[(c d)]
+f((a, c d))
+(a if b else (c d))
+{"a": 1, "b" 2}
+{'a': 1, 'b' 2, 'c': 3}
+{'b' 2}
+{b 2}
+{'a': 1, b c}
+{'a': b 'b': 2}
+{'a': b c}
+f(a, 1=2)
+f(a[0]=2)
+f(a()=2)
+(1=2)
+[a.b=2]
+f(1=2, a)
+f((a)=2)
+f(a+b=2)
+f(-a=1)
+f(not a=1)
+f(a if b else c=1)
+f("a"=1)
+f(1==2=3)
+f(a==b=3)
+f(x=1=2)
+f(a.b=2 for a in b)
+f(a.b =c d)
+f(1=c d)
+f(a b, c=1)
+f(b=c d, e)
+a[b c:1]
+a[1:2, c d]
+a[:c d]
+a[::c d]
+(b, c d) + (e f)
+"{" "a" b
+(a b if c else d)
+(a b, c)
+(1 if a else b, c d)
+(a if b else c, c d)
+{a, b c}
+{**a, b c}
+{a: b, c d}
+{a: b, c d: e}
+(*a, b c)
+(b, *a c)
 '''.split("\n")[1:-1]
 
 SYNTAX_MORE = [
@@ -2411,7 +2615,7 @@ def main():
         try:
             compile(source, "<filter>", "eval")
         except SyntaxError as exc:
-            table.append([source, str(exc)])
+            table.append([source, f"{type(exc).__name__}: {exc}"])
         else:
             table.append([source, None])
     write("syntax.json", table)

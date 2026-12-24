@@ -4,6 +4,7 @@ import math.big
 import time
 import gallery_dl.dt
 import gallery_dl.value { DateTime, TimeDelta, Value, new_error, v }
+import math
 
 // Python's datetime module. A datetime and a timedelta are kinds of Value; the other classes are
 // here.
@@ -768,8 +769,8 @@ fn make_timedelta(args []Value, kw Value) !Value {
 	a := bind('__new__', names.map(it + '?'), args, kw)!
 	mut whole := big.zero_int
 	mut rest := 0.0
-	for i, name in names {
-		x := a[i]
+	for name in ['microseconds', 'milliseconds', 'seconds', 'minutes', 'hours', 'days', 'weeks'] {
+		x := a[names.index(name)]
 		if !given(x) {
 			continue
 		}
@@ -778,14 +779,20 @@ fn make_timedelta(args []Value, kw Value) !Value {
 			whole += x.big() * big.integer_from_i64(unit)
 		} else if x.is_float() {
 			f := x.f64()
-			part := v(f).to_int()!.big()
-			whole += part * big.integer_from_i64(unit)
-			rest += (f - f64(i64(f))) * f64(unit)
+			whole += x.to_int()!.big() * big.integer_from_i64(unit)
+			fraction := (f - math.trunc(f)) * f64(unit)
+			whole += big.integer_from_i64(i64(fraction))
+			rest += fraction - math.trunc(fraction)
 		} else {
 			return type_error('unsupported type for timedelta ${name} component: ${x.full_type_name()}')
 		}
 	}
-	return timedelta_of(whole + big.integer_from_i64(i64(round_half_even(rest))))!
+	mut micros := math.round(rest)
+	if math.abs(micros - rest) == 0.5 {
+		odd := if whole.is_odd() { 1.0 } else { 0.0 }
+		micros = 2.0 * math.round((rest + odd) * 0.5) - odd
+	}
+	return timedelta_of(whole + big.integer_from_i64(i64(micros)))!
 }
 
 fn timedelta_of(micros big.Integer) !Value {

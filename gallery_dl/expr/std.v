@@ -928,7 +928,7 @@ fn unicodedata_attr(name string) ?Value {
 					of := if name == 'decimal' { ' 1' } else { '' }
 					return type_error('${name}() argument${of} must be a unicode character, not ${a[0].full_type_name()}')
 				}
-				r := a[0].s.runes()[0]
+				r := unicodedata.code_points(a[0].s)[0]
 				return match name {
 					'category' {
 						v(unicodedata.category(r))
@@ -988,7 +988,7 @@ fn base64_call(name string, args []Value, kw Value) !Value {
 		if x.kind != .bytes {
 			return type_error("a bytes-like object is required, not '${x.full_type_name()}'")
 		}
-	} else if x.kind == .text && !x.s.is_ascii() {
+	} else if x.kind == .text && !unicodedata.is_ascii(x.s) {
 		return value_error('string argument should contain only ASCII characters')
 	} else if x.kind !in [.text, .bytes] {
 		return type_error("argument should be a bytes-like object or ASCII string, not '${x.full_type_name()}'")

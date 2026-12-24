@@ -1,6 +1,7 @@
 module expr
 
 import gallery_dl.re
+import gallery_dl.unicodedata
 import gallery_dl.value { Value, new_error, v }
 
 // Python's re module.
@@ -99,7 +100,7 @@ fn text_of(x Value) !string {
 }
 
 fn made_of(s string, is_bytes bool) Value {
-	return if is_bytes { value.bytes(s.runes().map(u8(it))) } else { v(s) }
+	return if is_bytes { value.bytes(unicodedata.code_points(s).map(u8(it))) } else { v(s) }
 }
 
 fn compile_pattern(x Value, flags_ Value) !&Pattern {
@@ -270,26 +271,27 @@ fn (p Pattern) run(name string, args []Value, kw Value) !Value {
 					return new_error('re.error', err.msg())
 				}
 			}
-			mut out := ''
+			mut parts := []Value{}
 			mut last := 0
 			found := if count < 0 { []re.Match{} } else { p.matches(s, 0, count) }
 			for m in found {
-				out += s[last..m.start()]
-				out += if is_text {
-					m.expand(template)
+				if last < m.start() {
+					parts << p.make(s[last..m.start()])
+				}
+				e := if is_text {
+					p.make(m.expand(template))
 				} else {
-					e := call_function(a[0], [p.new_match(m, a[1], 0, Str{s, false}.len())], none_)!
-					if e.is_none() {
-						''
-					} else {
-						text_of(e) or {
-							return type_error('sequence item 0: expected str instance, ${e.full_type_name()} found')
-						}
-					}
+					call_function(a[0], [p.new_match(m, a[1], 0, Str{s, false}.len())], none_)!
+				}
+				if !e.is_none() {
+					parts << e
 				}
 				last = m.end()
 			}
-			result := p.make(out + s[last..])
+			if last < s.len {
+				parts << p.make(s[last..])
+			}
+			result := call_method(p.make(''), 'join', [value.list(parts)], value.new_dict())!
 			return if name == 'sub' { result } else { value.tuple([result, v(found.len)]) }
 		}
 		else {

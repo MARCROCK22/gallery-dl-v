@@ -4,20 +4,31 @@ import hash.fnv1a
 import math
 import math.big
 import os
+import gallery_dl.unicodedata
 import gallery_dl.value { TimeDelta, Value, new_error, stop_iteration, v }
 
 // Python's built-in functions and types.
 
-const builtin_functions = ['abs', 'all', 'any', 'ascii', 'bin', 'callable', 'chr', 'divmod', 'format',
-	'getattr', 'hasattr', 'hash', 'hex', 'id', 'isinstance', 'issubclass', 'iter', 'len', 'max',
-	'min', 'next', 'oct', 'ord', 'pow', 'print', 'repr', 'round', 'sorted', 'sum', '__import__']
+// builtin_functions has one object for each function, so that `abs is abs`.
+const builtin_functions = make_builtins(['abs', 'all', 'any', 'ascii', 'bin', 'callable', 'chr',
+	'divmod', 'format', 'getattr', 'hasattr', 'hash', 'hex', 'id', 'isinstance', 'issubclass',
+	'iter', 'len', 'max', 'min', 'next', 'oct', 'ord', 'pow', 'print', 'repr', 'round', 'sorted',
+	'sum', '__import__'])
+
+fn make_builtins(names []string) map[string]Value {
+	mut out := map[string]Value{}
+	for name in names {
+		out[name] = func(name, fn [name] (args []Value, kw Value) !Value {
+			return call_builtin(name, args, kw)!
+		})
+	}
+	return out
+}
 
 // builtin is what a name means that is neither a local variable nor a global one.
 fn builtin(name string) ?Value {
-	if name in builtin_functions {
-		return func(name, fn [name] (args []Value, kw Value) !Value {
-			return call_builtin(name, args, kw)!
-		})
+	if f := builtin_functions[name] {
+		return f
 	}
 	if name in builtin_types || (is_exception_type(name) && !name.contains('.')) {
 		return type_object(name)
@@ -34,7 +45,7 @@ fn builtin(name string) ?Value {
 fn call_builtin(name string, args []Value, kw Value) !Value {
 	match name {
 		'abs' {
-			return absolute(bind(name, ['/x'], args, kw)![0])!
+			return abs_of(bind(name, ['/x'], args, kw)![0])!
 		}
 		'all', 'any' {
 			it := iterate(bind(name, ['/iterable'], args, kw)![0])!
@@ -190,7 +201,11 @@ fn call_builtin(name string, args []Value, kw Value) !Value {
 			if x.len() != 1 {
 				return type_error('ord() expected a character, but string of length ${x.len()} found')
 			}
-			return v(if x.kind == .bytes { int(x.s[0]) } else { int(x.s.runes()[0]) })
+			return v(if x.kind == .bytes {
+				int(x.s[0])
+			} else {
+				int(unicodedata.code_points(x.s)[0])
+			})
 		}
 		'pow' {
 			a := bind(name, ['base', 'exp', 'mod?'], args, kw)!
@@ -210,6 +225,9 @@ fn call_builtin(name string, args []Value, kw Value) !Value {
 			return round(a[0], if given(a[1]) { a[1] } else { none_ })!
 		}
 		'sorted' {
+			if args.len != 1 {
+				return type_error('sorted expected 1 argument, got ${args.len}')
+			}
 			a := bind(name, ['/iterable', '*key?', '*reverse?'], args, kw)!
 			return value.list(sort_values(a[0].iter()!, a[1], given(a[2]) && a[2].truthy())!)
 		}
@@ -226,7 +244,7 @@ fn call_builtin(name string, args []Value, kw Value) !Value {
 				else {}
 			}
 
-			return sum(a[0].iter()!, start)!
+			return sum_of(a[0].iter()!, start)!
 		}
 		'__import__' {
 			a := bind(name, ['name', 'globals?', 'locals?', 'fromlist?', 'level?'], args, kw)!
@@ -248,7 +266,7 @@ fn propagate(err IError) IError {
 	return if is_stop(err) { stop_iteration() } else { err }
 }
 
-fn absolute(x Value) !Value {
+fn abs_of(x Value) !Value {
 	match x.kind {
 		.boolean, .integer, .bigint {
 			return if compare('<', x, v(0))! { neg_int(x) } else { x.to_int()! }
@@ -281,7 +299,7 @@ fn divmod(a Value, b Value) !Value {
 	return value.tuple([binary('//', a, b)!, binary('%', a, b)!])
 }
 
-fn sum(items []Value, start Value) !Value {
+fn sum_of(items []Value, start Value) !Value {
 	mut total := start
 	for e in items {
 		total = binary('+', total, e)!
@@ -702,15 +720,8 @@ fn zip(args []Value, kw Value) !Value {
 	strict := bind('zip', ['*strict?'], [], kw)![0]
 	is_strict := given(strict) && strict.truthy()
 	mut its := []Value{}
-	for i, x in args {
-		its << iterate(x) or {
-			if err is value.PyError {
-				if err.name == 'TypeError' && err.message.ends_with('is not iterable') && args.len > 1 {
-					return type_error('zip argument #${i + 1} must support iteration')
-				}
-			}
-			return err
-		}
+	for x in args {
+		its << iterate(x)!
 	}
 	mut done := &Counter{}
 	return value.iterator('zip', fn [its, is_strict, mut done] () !Value {

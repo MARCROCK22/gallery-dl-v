@@ -39,7 +39,7 @@ fn (x Str) make_list(parts []string) Value {
 
 // single tells whether every byte is a character.
 fn (x Str) single() bool {
-	return x.is_bytes || x.s.is_ascii()
+	return x.is_bytes || unicodedata.is_ascii(x.s)
 }
 
 fn (x Str) len() int {
@@ -113,7 +113,7 @@ fn is_blank(x Str, r rune) bool {
 }
 
 fn (x Str) runes() []rune {
-	return if x.is_bytes { x.s.bytes().map(rune(it)) } else { x.s.runes() }
+	return if x.is_bytes { x.s.bytes().map(rune(it)) } else { unicodedata.code_points(x.s) }
 }
 
 // strip removes the characters of `chars`, or spaces when it is None, from the ends.
@@ -141,14 +141,18 @@ fn (x Str) strip(chars Value, left bool, right bool) !string {
 	if from == 0 && to == r.len {
 		return x.s
 	}
-	return if x.single() { x.s[from..to] } else { r[from..to].string() }
+	return if x.single() { x.s[from..to] } else { unicodedata.from_code_points(r[from..to]) }
 }
 
 // words splits at runs of spaces.
 fn (x Str) words(max i64, from_right bool) []string {
 	r := x.runes()
 	text := fn [x] (part []rune) string {
-		return if x.is_bytes { part.map(u8(it)).bytestr() } else { part.string() }
+		return if x.is_bytes {
+			part.map(u8(it)).bytestr()
+		} else {
+			unicodedata.from_code_points(part)
+		}
 	}
 	mut out := []string{}
 	if !from_right {
@@ -252,7 +256,7 @@ fn (x Str) splitlines(keepends bool) []string {
 }
 
 fn (x Str) part(r []rune, from int, to int) string {
-	return if x.single() { x.s[from..to] } else { r[from..to].string() }
+	return if x.single() { x.s[from..to] } else { unicodedata.from_code_points(r[from..to]) }
 }
 
 fn (x Str) replace(old string, new string, count i64) string {
@@ -271,7 +275,7 @@ fn (x Str) replace(old string, new string, count i64) string {
 			if x.is_bytes {
 				sb.write_u8(u8(r))
 			} else {
-				sb.write_string(code_point(u32(r)))
+				unicodedata.write_code_point(mut sb, u32(r))
 			}
 		}
 		if count < 0 || n < count {
@@ -370,7 +374,7 @@ fn (x Str) is_title() bool {
 }
 
 fn is_identifier(s string) bool {
-	for i, r in s.runes() {
+	for i, r in unicodedata.code_points(s) {
 		if (i == 0 && !unicodedata.is_identifier_start(r)) || !unicodedata.is_identifier_part(r) {
 			return false
 		}
@@ -459,7 +463,7 @@ fn (x Str) expandtabs(size i64) string {
 		if x.is_bytes {
 			sb.write_u8(u8(r))
 		} else {
-			sb.write_string(code_point(u32(r)))
+			unicodedata.write_code_point(mut sb, u32(r))
 		}
 	}
 	return sb.str()
@@ -612,7 +616,7 @@ fn (x Str) call(name string, args []Value, kw Value) !Value {
 			return v(match name {
 				'isalnum' { x.all_runes(unicodedata.is_alnum) }
 				'isalpha' { x.all_runes(unicodedata.is_alpha) }
-				'isascii' { x.s.is_ascii() }
+				'isascii' { unicodedata.is_ascii(x.s) }
 				'isdecimal' { x.all_runes(unicodedata.is_decimal) }
 				'isdigit' { x.all_runes(unicodedata.is_digit) }
 				'isidentifier' { is_identifier(x.s) }
@@ -734,7 +738,7 @@ fn make_translation(args []Value, kw Value) !Value {
 				if k.len() != 1 {
 					return value_error('string keys in translate table must be of length 1')
 				}
-				d.set_key(v(int(k.s.runes()[0])), vals[i])!
+				d.set_key(v(int(unicodedata.code_points(k.s)[0])), vals[i])!
 			} else {
 				d.set_key(index_of(k)!, vals[i])!
 			}
@@ -746,8 +750,8 @@ fn make_translation(args []Value, kw Value) !Value {
 			return type_error('maketrans() argument ${i + 1} must be str, not ${e.full_type_name()}')
 		}
 	}
-	from := a[0].s.runes()
-	to := a[1].s.runes()
+	from := unicodedata.code_points(a[0].s)
+	to := unicodedata.code_points(a[1].s)
 	if from.len != to.len {
 		return value_error('the first two maketrans arguments must have equal length')
 	}
@@ -755,7 +759,7 @@ fn make_translation(args []Value, kw Value) !Value {
 		d.set_key(v(int(r)), v(int(to[i])))!
 	}
 	if given(a[2]) {
-		for r in a[2].s.runes() {
+		for r in unicodedata.code_points(a[2].s) {
 			d.set_key(v(int(r)), none_)!
 		}
 	}
@@ -777,11 +781,11 @@ fn (x Str) translate(args []Value, kw Value) !Value {
 	}
 	a := bind('str.translate', ['/table'], args, kw)!
 	mut sb := strings.new_builder(x.s.len)
-	for r in x.s.runes() {
+	for r in unicodedata.code_points(x.s) {
 		to := getitem(a[0], v(int(r))) or {
 			if err is value.PyError {
 				if err.name in ['KeyError', 'IndexError'] {
-					sb.write_string(code_point(u32(r)))
+					unicodedata.write_code_point(mut sb, u32(r))
 					continue
 				}
 			}
@@ -790,7 +794,7 @@ fn (x Str) translate(args []Value, kw Value) !Value {
 		match to.kind {
 			.null {}
 			.integer {
-				sb.write_string(code_point(u32(to.num)))
+				unicodedata.write_code_point(mut sb, u32(to.num))
 			}
 			.text {
 				sb.write_string(to.s)
@@ -864,7 +868,7 @@ fn encode(s string, encoding string, errors string) ![]u8 {
 	if name == 'utf-8' && !has_surrogates(s) {
 		return s.bytes()
 	}
-	runes := s.runes()
+	runes := unicodedata.code_points(s)
 	is_be := name.ends_with('be')
 	mut i := 0
 	for i < runes.len {
@@ -1124,7 +1128,7 @@ fn decode(s string, encoding string, errors string) !string {
 						continue
 					}
 				}
-				sb.write_string(code_point(n))
+				unicodedata.write_code_point(mut sb, n)
 				i++
 			}
 		}
@@ -1181,7 +1185,7 @@ fn decode(s string, encoding string, errors string) !string {
 					i += bad
 					continue
 				}
-				sb.write_string(code_point(n))
+				unicodedata.write_code_point(mut sb, n)
 				i += used
 			}
 		}

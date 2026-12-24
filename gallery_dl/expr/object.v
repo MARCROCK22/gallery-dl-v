@@ -66,6 +66,8 @@ fn bind(fname string, params []string, args []Value, kw Value) ![]Value {
 		}
 	}
 	short := fname.all_after_last('.')
+	// the functions of datetime do not tell their name
+	call := if fname == 'function' { fname } else { short + '()' }
 	if args.len > positional {
 		if params.len == 0 {
 			return type_error('${fname}() takes no arguments (${args.len} given)')
@@ -78,7 +80,10 @@ fn bind(fname string, params []string, args []Value, kw Value) ![]Value {
 			return type_error('${short} expected ${most}${positional} argument${plural(positional)}, got ${args.len}')
 		}
 		most := if required == positional { 'exactly' } else { 'at most' }
-		return type_error('${short}() takes ${most} ${positional} argument${plural(positional)} (${args.len} given)')
+		if args.len + kw.len() <= params.len {
+			return type_error('${call} takes ${most} ${positional} positional argument${plural(positional)} (${args.len} given)')
+		}
+		return type_error('${call} takes ${most} ${params.len} argument${plural(params.len)} (${args.len + kw.len()} given)')
 	}
 	for i, a in args {
 		out[i] = a
@@ -92,14 +97,18 @@ fn bind(fname string, params []string, args []Value, kw Value) ![]Value {
 			for i, p in params {
 				if p[0] != `/` && p.trim('*?') == name {
 					if given(out[i]) {
-						return type_error("argument for ${short}() given by name ('${name}') and position (${i + 1})")
+						return type_error("argument for ${call} given by name ('${name}') and position (${i + 1})")
 					}
 					out[i] = a
 					found = true
 				}
 			}
 			if !found {
-				return type_error("'${name}' is an invalid keyword argument for ${short}()")
+				return type_error("'${name}' is an invalid keyword argument for ${if fname == 'function' {
+					'this function'
+				} else {
+					call
+				}}")
 			}
 		}
 	}
@@ -115,7 +124,7 @@ fn bind(fname string, params []string, args []Value, kw Value) ![]Value {
 			if p[0] == `*` {
 				return type_error("${short}() missing 1 required keyword-only argument: '${p.trim('*')}'")
 			}
-			return type_error("${short}() missing required argument '${p}' (pos ${i + 1})")
+			return type_error("${call} missing required argument '${p}' (pos ${i + 1})")
 		}
 	}
 	return out

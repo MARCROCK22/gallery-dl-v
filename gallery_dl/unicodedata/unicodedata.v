@@ -168,14 +168,23 @@ pub fn is_identifier_part(r rune) bool {
 
 // to_upper is Python's str.upper().
 pub fn to_upper(s string) string {
-	if s.is_ascii() {
+	if is_ascii(s) {
 		return s.to_upper()
 	}
 	mut sb := strings.new_builder(s.len + 8)
-	for r in s.runes() {
+	for r in code_points(s) {
 		write_upper(mut sb, r)
 	}
 	return sb.str()
+}
+
+// known is the other case of a character, unless V knows it from a later version of Unicode.
+fn known(r rune, other rune) u32 {
+	return if other == r || category(r) == 'Cn' || category(other) == 'Cn' {
+		u32(r)
+	} else {
+		u32(other)
+	}
 }
 
 fn write_upper(mut sb strings.Builder, r rune) {
@@ -185,7 +194,7 @@ fn write_upper(mut sb strings.Builder, r rune) {
 			return
 		}
 	}
-	sb.write_rune(r.to_upper())
+	write_code_point(mut sb, known(r, r.to_upper()))
 }
 
 fn write_title(mut sb strings.Builder, r rune) {
@@ -195,7 +204,7 @@ fn write_title(mut sb strings.Builder, r rune) {
 			return
 		}
 	}
-	sb.write_rune(r.to_title())
+	write_code_point(mut sb, known(r, r.to_title()))
 }
 
 // write_lower writes the lowercase of the character at runes[i].
@@ -204,9 +213,9 @@ fn write_lower(mut sb strings.Builder, runes []rune, i int) {
 	if r == 0x130 {
 		sb.write_string('i\u0307')
 	} else if r == 0x3a3 {
-		sb.write_rune(if is_final_sigma(runes, i) { rune(0x3c2) } else { rune(0x3c3) })
+		write_code_point(mut sb, if is_final_sigma(runes, i) { u32(0x3c2) } else { u32(0x3c3) })
 	} else {
-		sb.write_rune(r.to_lower())
+		write_code_point(mut sb, known(r, r.to_lower()))
 	}
 }
 
@@ -238,11 +247,11 @@ fn is_case_ignorable(r rune) bool {
 
 // to_lower is Python's str.lower().
 pub fn to_lower(s string) string {
-	if s.is_ascii() {
+	if is_ascii(s) {
 		return s.to_lower()
 	}
 	mut sb := strings.new_builder(s.len + 8)
-	runes := s.runes()
+	runes := code_points(s)
 	for i in 0 .. runes.len {
 		write_lower(mut sb, runes, i)
 	}
@@ -252,7 +261,7 @@ pub fn to_lower(s string) string {
 // capitalize is Python's str.capitalize().
 pub fn capitalize(s string) string {
 	mut sb := strings.new_builder(s.len + 8)
-	runes := s.runes()
+	runes := code_points(s)
 	for i in 0 .. runes.len {
 		if i == 0 {
 			write_title(mut sb, runes[0])
@@ -266,7 +275,7 @@ pub fn capitalize(s string) string {
 // to_title is Python's str.title().
 pub fn to_title(s string) string {
 	mut sb := strings.new_builder(s.len + 8)
-	runes := s.runes()
+	runes := code_points(s)
 	mut cased := false
 	for i, r in runes {
 		if cased {
@@ -282,14 +291,14 @@ pub fn to_title(s string) string {
 // swapcase is Python's str.swapcase().
 pub fn swapcase(s string) string {
 	mut sb := strings.new_builder(s.len + 8)
-	runes := s.runes()
+	runes := code_points(s)
 	for i, r in runes {
 		if is_upper(r) {
 			write_lower(mut sb, runes, i)
 		} else if is_lower(r) {
 			write_upper(mut sb, r)
 		} else {
-			sb.write_rune(r)
+			write_code_point(mut sb, u32(r))
 		}
 	}
 	return sb.str()
@@ -297,15 +306,15 @@ pub fn swapcase(s string) string {
 
 // casefold is Python's str.casefold().
 pub fn casefold(s string) string {
-	if s.is_ascii() {
+	if is_ascii(s) {
 		return s.to_lower()
 	}
 	mut sb := strings.new_builder(s.len + 8)
-	for r in s.runes() {
+	for r in code_points(s) {
 		if t := special_fold[int(r)] {
 			sb.write_string(t)
 		} else {
-			sb.write_rune(r.to_lower())
+			write_code_point(mut sb, known(r, r.to_lower()))
 		}
 	}
 	return sb.str()
@@ -403,11 +412,11 @@ pub fn normalize(form string, s string) ?string {
 	if form !in ['NFC', 'NFD', 'NFKC', 'NFKD'] {
 		return none
 	}
-	if s.is_ascii() {
+	if is_ascii(s) {
 		return s
 	}
 	mut runes := []rune{cap: s.len}
-	for r in s.runes() {
+	for r in code_points(s) {
 		decompose(mut runes, r, form.len == 4)
 	}
 	// canonical order: combining characters by their class, those of the same class as they were
@@ -425,7 +434,7 @@ pub fn normalize(form string, s string) ?string {
 		runes[j] = r
 	}
 	if form.ends_with('D') || runes.len == 0 {
-		return runes.string()
+		return from_code_points(runes)
 	}
 	mut out := []rune{cap: runes.len}
 	mut starter := -1
@@ -444,5 +453,5 @@ pub fn normalize(form string, s string) ?string {
 		last = class
 		out << r
 	}
-	return out.string()
+	return from_code_points(out)
 }

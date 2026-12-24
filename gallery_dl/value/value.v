@@ -503,8 +503,15 @@ pub fn (x Value) to_int() !Value {
 // to_f64 is Python's float(x).
 pub fn (x Value) to_f64() !f64 {
 	match x.kind {
-		.boolean, .integer, .bigint, .float {
+		.boolean, .integer, .float {
 			return x.f64()
+		}
+		.bigint {
+			f := x.f64()
+			if math.is_inf(f, 0) {
+				return new_error('OverflowError', 'int too large to convert to float')
+			}
+			return f
 		}
 		.text, .bytes {
 			return parse_float(x.s) or {
@@ -521,10 +528,10 @@ pub fn (x Value) to_f64() !f64 {
 // trim_space is Python's s.strip(), which also knows the spaces that are not ASCII.
 fn trim_space(s string) string {
 	t := s.trim_space()
-	if t.is_ascii() {
+	if unicodedata.is_ascii(t) {
 		return t.trim(' \t\n\r\v\f\x1c\x1d\x1e\x1f')
 	}
-	r := t.runes()
+	r := unicodedata.code_points(t)
 	mut from := 0
 	mut to := r.len
 	for from < to && unicodedata.is_space(r[from]) {
@@ -533,12 +540,12 @@ fn trim_space(s string) string {
 	for to > from && unicodedata.is_space(r[to - 1]) {
 		to--
 	}
-	return r[from..to].string()
+	return unicodedata.from_code_points(r[from..to])
 }
 
 // ascii_digits replaces the decimal digits of other scripts.
 fn ascii_digits(s string) string {
-	if s.is_ascii() {
+	if unicodedata.is_ascii(s) {
 		return s
 	}
 	mut out := []rune{cap: s.len}
@@ -740,7 +747,9 @@ pub fn (x Value) repr() string {
 			return unsafe { &ObjectBox(x.ref) }.o.str()
 		}
 		.iterator {
-			return '<${unsafe { &Iterator(x.ref) }.name} object at 0x${u64(x.ref):012x}>'
+			name := unsafe { &Iterator(x.ref) }.name
+			what := if name == 'generator' { ' <genexpr>' } else { '' }
+			return '<${name} object${what} at 0x${u64(x.ref):012x}>'
 		}
 		.native {
 			return x.native_ref().repr()
@@ -756,7 +765,7 @@ pub fn str_repr(s string) string {
 	quote := if s.contains("'") && !s.contains('"') { `"` } else { `'` }
 	mut sb := strings.new_builder(s.len + 2)
 	sb.write_u8(quote)
-	for r in s.runes_iterator() {
+	for r in unicodedata.code_points(s) {
 		match r {
 			`\\` {
 				sb.write_string('\\\\')
@@ -775,7 +784,7 @@ pub fn str_repr(s string) string {
 					sb.write_u8(`\\`)
 					sb.write_u8(quote)
 				} else if unicodedata.is_printable(r) {
-					sb.write_rune(r)
+					unicodedata.write_code_point(mut sb, u32(r))
 				} else {
 					sb.write_string(escape_rune(r))
 				}

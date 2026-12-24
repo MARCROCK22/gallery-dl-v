@@ -3,10 +3,37 @@ module expr
 import strings
 import gallery_dl.value { Value, new_error, stop_iteration, v }
 
+$if msvc {
+	#include <intrin.h>
+}
+
+fn C._AddressOfReturnAddress() voidptr
+fn C.__builtin_frame_address(level u32) voidptr
+
+// max_stack is how much of the stack an evaluation can take, which stands in for Python's limit of
+// 1000 calls inside of each other: a thread has 8 MB.
+const max_stack = 5 << 20
+
 fn (s &Scope) eval(n &Node) !Value {
-	if s.depth > 200 {
+	if n.kind == .constant {
+		return n.val
+	}
+	if s.stack - stack_pointer() > max_stack {
 		return new_error('RecursionError', 'maximum recursion depth exceeded')
 	}
+	return s.eval_node(n)!
+}
+
+// stack_pointer is where the stack is now; it grows down.
+fn stack_pointer() int {
+	$if msvc {
+		return int(C._AddressOfReturnAddress())
+	} $else {
+		return int(C.__builtin_frame_address(0))
+	}
+}
+
+fn (s &Scope) eval_node(n &Node) !Value {
 	match n.kind {
 		.constant {
 			return n.val
@@ -140,7 +167,7 @@ fn convert(x Value, conversion string) Value {
 }
 
 // elements evaluates the elements of a display, or the arguments of a call. `what` is for the
-// error message: the name of the function, or 'set'.
+// error message: what is called, or 'set'.
 fn (s &Scope) elements(nodes []&Node, what string) ![]Value {
 	mut out := []Value{cap: nodes.len}
 	for e in nodes {
@@ -155,7 +182,7 @@ fn (s &Scope) elements(nodes []&Node, what string) ![]Value {
 					return type_error(if what == '' {
 						'Value after * must be an iterable, not ${x.full_type_name()}'
 					} else {
-						'${what}() argument after * must be an iterable, not ${x.full_type_name()}'
+						'${what} argument after * must be an iterable, not ${x.full_type_name()}'
 					})
 				}
 			}
@@ -197,26 +224,30 @@ fn (s &Scope) call(n &Node) !Value {
 	} else {
 		f = s.eval(n.a)!
 	}
-	args := s.elements(n.list, callable_name(f, method))!
+	mut what := ''
+	if n.kws.len > 0 || n.list.any(it.kind == .starred) {
+		what = callable_name(f, self, method)
+	}
+	args := s.elements(n.list, what)!
 	kw := value.new_dict()
 	for k in n.kws {
 		x := s.eval(k.node)!
 		if k.name != '' {
 			if kw.has(k.name) {
-				return type_error("${callable_name(f, method)}() got multiple values for keyword argument '${k.name}'")
+				return type_error("${what} got multiple values for keyword argument '${k.name}'")
 			}
 			kw.set(k.name, x)
 			continue
 		}
 		if !x.is_dict() {
-			return type_error('${callable_name(f, method)}() argument after ** must be a mapping, not ${x.full_type_name()}')
+			return type_error('${what} argument after ** must be a mapping, not ${x.full_type_name()}')
 		}
 		for key in x.key_values() {
 			if !key.is_str() {
 				return type_error('keywords must be strings')
 			}
 			if kw.has(key.s) {
-				return type_error("${callable_name(f, method)}() got multiple values for keyword argument '${key.s}'")
+				return type_error("${what} got multiple values for keyword argument '${key.s}'")
 			}
 			kw.set(key.s, x.get(key.s))
 		}
@@ -227,8 +258,24 @@ fn (s &Scope) call(n &Node) !Value {
 	return call_function(f, args, kw)!
 }
 
-fn callable_name(f Value, method string) string {
-	return if method != '' { method } else { f.func_name() }
+// callable_name is what an error message about the arguments of a call says that was called:
+// f, or the method of an object.
+fn callable_name(f Value, self Value, method string) string {
+	if method != '' {
+		return '${self.type_name()}.${method}()'
+	}
+	if class := as_type_name(f) {
+		return class + '()'
+	}
+	if f.kind != .func {
+		return f.str()
+	}
+	name := f.func_name().all_after_last('.')
+	if class := as_type_name(self) {
+		return '${class.all_after_last('.')}.${name}()'
+	}
+	of := as_module(self)
+	return if of == '' { '${name}()' } else { '${of}.${name}()' }
 }
 
 // unpack assigns a value to the target of a `for`.

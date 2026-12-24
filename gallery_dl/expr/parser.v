@@ -1,6 +1,7 @@
 module expr
 
 import strings
+import gallery_dl.unicodedata
 import gallery_dl.value { Value, v }
 
 enum NodeKind as u8 {
@@ -237,13 +238,10 @@ fn (mut p Parser) expressions() !&Node {
 	}
 }
 
-fn (mut p Parser) expression() !&Node {
-	return p.expression_rule(true)!
-}
-
-// expression_rule tries the rules for mistakes too when `invalid` is set.
-fn (mut p Parser) expression_rule(invalid bool) !&Node {
-	key := p.i * 3 + if invalid { 1 } else { 0 }
+// memoized is the result of a rule at this place: rule 0 is disjunction, 1 expression, 2 primary.
+// As in CPython, what a rule found without the rules for mistakes is not looked at again with them.
+fn (mut p Parser) memoized(rule int, parse fn (mut Parser) !&Node) !&Node {
+	key := p.i * 3 + rule
 	if m := p.memo[key] {
 		if m.node == unsafe { nil } {
 			return p.no()
@@ -251,25 +249,41 @@ fn (mut p Parser) expression_rule(invalid bool) !&Node {
 		p.i = m.end
 		return m.node
 	}
-	p.depth++
-	defer {
-		p.depth--
-	}
-	if p.depth > 400 {
-		return value.new_error('MemoryError', '')
-	}
-	start := p.i
-	if p.second && invalid {
-		p.invalid_expression()!
-		p.i = start
-	}
-	node := p.expression_body() or {
+	node := parse(mut p) or {
 		soft(err)!
 		p.memo[key] = Memo{}
 		return p.no()
 	}
 	p.memo[key] = Memo{node, p.i}
 	return node
+}
+
+fn (mut p Parser) expression() !&Node {
+	return p.memoized(1, fn (mut p Parser) !&Node {
+		p.depth++
+		defer {
+			p.depth--
+		}
+		if p.depth > 400 {
+			return value.new_error('MemoryError', '')
+		}
+		start := p.i
+		if p.second {
+			p.invalid_expression()!
+			p.i = start
+		}
+		return p.expression_body()!
+	})!
+}
+
+// expression_without_invalid does not try the rules for mistakes, inside of the expression either.
+fn (mut p Parser) expression_without_invalid() !&Node {
+	second := p.second
+	p.second = false
+	defer {
+		p.second = second
+	}
+	return p.expression_body()!
 }
 
 fn (mut p Parser) expression_body() !&Node {
@@ -306,6 +320,11 @@ fn (mut p Parser) expression_body() !&Node {
 	}
 }
 
+// is_soft_keyword is whether CPython takes a name for `match`, `case` or `_`: their beginnings too.
+fn is_soft_keyword(name string) bool {
+	return ['_', 'case', 'match'].any(it.starts_with(name))
+}
+
 fn (mut p Parser) invalid_expression() ! {
 	start := p.i
 	first := p.tok()
@@ -317,8 +336,8 @@ fn (mut p Parser) invalid_expression() ! {
 	mid := p.i
 	is_legacy := first.kind == .name && first.s in ['print', 'exec']
 	if first.kind != .name
-		|| (first.s !in ['match', 'case', '_'] && p.look(start + 1).kind != .text) {
-		if _ := p.expression_rule(false) {
+		|| (!is_soft_keyword(first.s) && p.look(start + 1).kind != .text) {
+		if _ := p.expression_without_invalid() {
 			if p.toks[p.i - 1].level > 0 && !(a.kind == .name && is_legacy) {
 				return p.fail('invalid syntax. Perhaps you forgot a comma?', line)
 			}
@@ -375,8 +394,10 @@ fn (mut p Parser) bool_op(op string, next fn (mut Parser) !&Node) !&Node {
 }
 
 fn (mut p Parser) disjunction() !&Node {
-	return p.bool_op('or', fn (mut p Parser) !&Node {
-		return p.conjunction()!
+	return p.memoized(0, fn (mut p Parser) !&Node {
+		return p.bool_op('or', fn (mut p Parser) !&Node {
+			return p.conjunction()!
+		})!
 	})!
 }
 
@@ -517,21 +538,9 @@ fn (mut p Parser) factor() !&Node {
 }
 
 fn (mut p Parser) primary() !&Node {
-	key := p.i * 3 + 2
-	if m := p.memo[key] {
-		if m.node == unsafe { nil } {
-			return p.no()
-		}
-		p.i = m.end
-		return m.node
-	}
-	node := p.primary_body() or {
-		soft(err)!
-		p.memo[key] = Memo{}
-		return p.no()
-	}
-	p.memo[key] = Memo{node, p.i}
-	return node
+	return p.memoized(2, fn (mut p Parser) !&Node {
+		return p.primary_body()!
+	})!
 }
 
 fn (mut p Parser) primary_body() !&Node {
@@ -644,6 +653,15 @@ fn (mut p Parser) slice() !&Node {
 }
 
 fn (mut p Parser) named_expression() !&Node {
+	return p.assignment_or_expression(true)!
+}
+
+// argument is a named_expression without the rules for mistakes: that of a call.
+fn (mut p Parser) argument() !&Node {
+	return p.assignment_or_expression(false)!
+}
+
+fn (mut p Parser) assignment_or_expression(invalid bool) !&Node {
 	t := p.tok()
 	start := p.i
 	if t.kind == .name && p.look(p.i + 1).s == ':=' {
@@ -660,7 +678,7 @@ fn (mut p Parser) named_expression() !&Node {
 			p.i = start
 		}
 	}
-	if p.second {
+	if p.second && invalid {
 		p.invalid_named_expression()!
 		p.i = start
 	}
@@ -1045,18 +1063,14 @@ fn (mut p Parser) braces() !&Node {
 			}
 			return n
 		}
-		if p.second {
-			p.i = start + 1
-			p.invalid_dict(line)!
-		}
-		return p.no()
-	}
-	if p.second {
-		// CPython tries a dict before a set
 		p.i = start + 1
 		p.invalid_dict(line)!
-		p.i = start + 1
+		return p.no()
 	}
+	// CPython tries a dict before a set
+	p.i = start + 1
+	p.invalid_dict(line)!
+	p.i = start + 1
 	if first := p.star_named_expression() {
 		if p.at_for() && first.kind != .starred {
 			clauses := p.for_if_clauses()!
@@ -1114,8 +1128,9 @@ fn (mut p Parser) kvpair() !(&Node, &Node) {
 	return key, val
 }
 
+// invalid_dict looks for mistakes in a dict, which CPython does in the first pass already.
 fn (mut p Parser) invalid_dict(line int) ! {
-	if p.at('**') {
+	if p.second && p.at('**') {
 		save := p.i
 		p.i++
 		if _ := p.binary(0) {
@@ -1347,7 +1362,7 @@ fn (mut p Parser) read_arguments(mut n Node) !bool {
 			if n.kws.len > 0 {
 				break
 			}
-			e := p.named_expression() or {
+			e := p.argument() or {
 				soft(err)!
 				p.i = save
 				break
@@ -1437,7 +1452,7 @@ fn (mut p Parser) invalid_arguments() ! {
 				return p.fail('expression cannot contain assignment, perhaps you meant "=="?', t.line)
 			}
 			p.i = save
-			p.named_expression() or {
+			p.argument() or {
 				soft(err)!
 				return
 			}
@@ -1581,7 +1596,7 @@ fn (mut p Parser) strings() !&Node {
 			is_f = true
 			p.fstring(body, prefix.contains('r'), t.line, 0, mut text, mut parts)!
 		} else if is_bytes {
-			if !body.is_ascii() {
+			if !unicodedata.is_ascii(body) {
 				return p.fail('bytes can only contain ASCII literal characters', t.line)
 			}
 			text.write_string(if prefix.contains('r') {
@@ -1858,7 +1873,7 @@ fn (mut p Parser) unescape(s string, line int) !string {
 						i++
 					}
 				}
-				sb.write_string(code_point(n))
+				unicodedata.write_code_point(mut sb, n)
 			}
 			`x`, `u`, `U` {
 				size := match c {
@@ -1889,7 +1904,7 @@ fn (mut p Parser) unescape(s string, line int) !string {
 				if n > 0x10ffff {
 					return p.unicode_error(from, from + 9, 'illegal Unicode character', line)
 				}
-				sb.write_string(code_point(n))
+				unicodedata.write_code_point(mut sb, n)
 			}
 			`N` {
 				from := escaped_len(s[..start])

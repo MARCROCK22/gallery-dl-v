@@ -59,6 +59,7 @@ pub fn (e &Expression) eval(locals Value, globals &Globals) !Value {
 		locals:           locals
 		globals:          unsafe { globals }
 		explicit_globals: e.globals
+		stack:            stack_pointer()
 	}
 	return scope.eval(e.node) or {
 		if err is value.StopIteration {
@@ -100,9 +101,9 @@ struct Scope {
 	// variables of eval(); that of a list, set or dict comprehension does since 3.12
 	sees_locals      bool = true
 	explicit_globals []string
+	stack            int // where the stack was when the evaluation began
 mut:
-	vars  map[string]Value
-	depth int
+	vars map[string]Value
 }
 
 fn (s &Scope) child(lambda bool, sees_locals bool) &Scope {
@@ -113,7 +114,7 @@ fn (s &Scope) child(lambda bool, sees_locals bool) &Scope {
 		globals:          s.globals
 		sees_locals:      sees_locals && s.sees_locals
 		explicit_globals: s.explicit_globals
-		depth:            s.depth + 1
+		stack:            s.stack
 	}
 }
 

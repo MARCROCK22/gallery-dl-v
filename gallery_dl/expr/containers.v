@@ -268,7 +268,7 @@ fn dict_method(x Value, name string, args []Value, kw Value) !Value {
 		else {
 			// total
 			bind('Counter.total', [], args, kw)!
-			return sum(x.values(), v(0))!
+			return sum_of(x.values(), v(0))!
 		}
 	}
 
@@ -282,7 +282,9 @@ fn count_into(counter Value, x Value, kw Value, sign int) ! {
 		counter.set_key(key, binary(if sign > 0 { '+' } else { '-' }, old, n)!)!
 	}
 	if given(x) && !x.is_none() {
-		if x.is_dict() {
+		if x.is_dict() && counter.len() == 0 && sign > 0 {
+			counter.update(x)
+		} else if x.is_dict() {
 			vals := x.values()
 			for i, key in x.key_values() {
 				add(key, vals[i])!

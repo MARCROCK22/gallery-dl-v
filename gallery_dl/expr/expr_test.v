@@ -44,7 +44,11 @@ fn without_address(s string) string {
 }
 
 fn error_text(err IError) string {
-	return if err is PyError { '${err.name}: ${err.message}' } else { 'V error: ${err.msg()}' }
+	return if err is PyError {
+		'${err.name.all_after_last('.')}: ${err.message}'
+	} else {
+		'V error: ${err.msg()}'
+	}
 }
 
 fn shown(expected Value) string {
@@ -101,8 +105,7 @@ fn test_syntax() {
 	mut failed := 0
 	for c in table.cases {
 		source := c.idx(0)!.str()
-		message := c.idx(1)!
-		expected := if message.is_none() { 'None' } else { 'SyntaxError: ' + message.str() }
+		expected := c.idx(1)!.str()
 		mut got := 'None'
 		compile(source, '<filter>') or { got = error_text(err) }
 		if got != expected {

@@ -1,6 +1,7 @@
 module expr
 
 import math
+import gallery_dl.unicodedata
 import gallery_dl.value { TimeDelta, Value, new_error, stop_iteration, v }
 
 // binary is `a op b` for the operators + - * / // % @ ** << >> & | ^.
@@ -60,11 +61,13 @@ pub fn binary(op string, a Value, b Value) !Value {
 			}
 		}
 		'-' {
-			if a.is_set() && b.is_set() {
-				return set_op(op, a, b)!
-			}
 			if a.type_name() == 'Counter' && b.type_name() == 'Counter' {
 				return counter_op(op, a, b)!
+			}
+			if x := set_like(a) {
+				if y := set_like(b) {
+					return set_op(op, x, y)!
+				}
 			}
 			x, ok := date_op(op, a, b)!
 			if ok {
@@ -185,7 +188,7 @@ fn number_op(op string, a Value, b Value) !Value {
 			return pow_ints(a, b)!
 		}
 		'<<', '>>' {
-			return shift(op, a, b)!
+			return shift_int(op, a, b)!
 		}
 		'&', '|', '^' {
 			if a.is_bool() && b.is_bool() {
@@ -204,15 +207,9 @@ fn repeat(x Value, times Value) !Value {
 	if !times.is_int() {
 		return type_error("can't multiply sequence by non-int of type '${times.full_type_name()}'")
 	}
-	n := if times.kind == .bigint {
-		if times.s[0] == `-` { i64(0) } else { max_i64 }
-	} else if times.num < 0 {
-		i64(0)
-	} else {
-		times.num
-	}
+	n := if times.num < 0 { i64(0) } else { times.num }
 	len := if x.kind in [.text, .bytes] { x.s.len } else { x.len() }
-	if times.kind == .bigint && len > 0 && n > 0 {
+	if times.kind == .bigint {
 		return overflow("cannot fit 'int' into an index-sized integer")
 	}
 	if len > 0 && n > 1_000_000_000 / len {
@@ -503,7 +500,7 @@ pub fn getitem(x Value, key Value) !Value {
 		}
 		.text {
 			if s := as_slice(key) {
-				if x.s.is_ascii() {
+				if unicodedata.is_ascii(x.s) {
 					start, _, step, n := s.indices(x.s.len)!
 					if step == 1 {
 						return v(x.s[start..start + n])
@@ -514,13 +511,13 @@ pub fn getitem(x Value, key Value) !Value {
 					}
 					return v(out.bytestr())
 				}
-				r := x.s.runes()
+				r := unicodedata.code_points(x.s)
 				start, _, step, n := s.indices(r.len)!
 				mut out := []rune{cap: n}
 				for i in 0 .. n {
 					out << r[start + i * step]
 				}
-				return v(out.string())
+				return v(unicodedata.from_code_points(out))
 			}
 			mut i := index_error(key, 'string')!
 			len := x.s.len_utf8()
@@ -609,8 +606,4 @@ fn is_stop(err IError) bool {
 		return err.name == 'StopIteration'
 	}
 	return false
-}
-
-fn stop() IError {
-	return stop_iteration()
 }

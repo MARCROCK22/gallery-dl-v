@@ -3203,6 +3203,7 @@ const special_title = {
 const special_fold = {
 	0xb5: '\u03bc'
 	0xdf: 'ss'
+	0x130: 'i\u0307'
 	0x149: '\u02bcn'
 	0x17f: 's'
 	0x1f0: 'j\u030c'

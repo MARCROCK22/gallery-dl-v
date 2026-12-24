@@ -1,9 +1,13 @@
 module expr
 
 import strings
+import gallery_dl.unicodedata
 import gallery_dl.value { Value, new_error, v }
 
 // Python's three ways to format: format() with its mini-language, str.format(), and `%`.
+
+const max_width = 1 << 31
+const max_precision = 1 << 31 - 1
 
 // Spec is a parsed format specification: [[fill]align][sign][#][0][width][grouping][.precision][type]
 struct Spec {
@@ -19,26 +23,42 @@ mut:
 	kind      rune // 0 without one
 }
 
-fn spec_number(s string, i int) !(int, int) {
-	mut n := i64(0)
-	mut j := i
-	for j < s.len && s[j].is_digit() {
-		n = n * 10 + i64(s[j] - `0`)
-		if n > max_int {
-			return value_error('Too many decimal digits in format string')
+// read_number reads the digits of a width or a precision, and none when it is over the limit.
+fn read_number(s string, from int, limit int) ?(int, int) {
+	mut n := 0
+	mut i := from
+	for i < s.len && s[i].is_digit() {
+		d := int(s[i] - `0`)
+		if n > (limit - d) / 10 {
+			return none
 		}
-		j++
+		n = n * 10 + d
+		i++
 	}
-	return int(n), j
+	return n, i
+}
+
+fn spec_number(s string, from int) !(int, int) {
+	n, i := read_number(s, from, max_int) or {
+		return value_error('Too many decimal digits in format string')
+	}
+	return n, i
+}
+
+// check_width is Python's MemoryError for a width that nobody means.
+fn check_width(width int) ! {
+	if width > max_width {
+		return new_error('MemoryError', '')
+	}
 }
 
 // parse_spec parses a specification for a type whose default code is `default`.
 fn parse_spec(spec string, default rune) !Spec {
 	mut f := Spec{}
 	mut i := 0
-	runes := if spec.len > 0 { spec.runes() } else { []rune{} }
+	runes := if spec.len > 0 { unicodedata.code_points(spec) } else { []rune{} }
 	if runes.len >= 2 && is_align(runes[1]) {
-		f.fill = runes[0].str()
+		f.fill = code_point(u32(runes[0]))
 		f.align = u8(runes[1])
 		i = f.fill.len + 1
 	} else if runes.len >= 1 && is_align(runes[0]) {
@@ -61,6 +81,7 @@ fn parse_spec(spec string, default rune) !Spec {
 	}
 	width, after := spec_number(spec, i)!
 	if after > i {
+		check_width(width)!
 		f.width = width
 		i = after
 	} else if f.zero {
@@ -92,7 +113,7 @@ fn parse_spec(spec string, default rune) !Spec {
 		f.precision = precision
 		i = end
 	}
-	rest := spec[i..].runes()
+	rest := unicodedata.code_points(spec[i..])
 	if rest.len > 1 {
 		return value_error('Invalid format specifier')
 	}
@@ -226,7 +247,7 @@ fn number_layout(neg bool, prefix string, digits_ string, tail string, f Spec, g
 		u8(`>`)
 	}
 	mut digits := digits_
-	if f.sep != 0 {
+	if f.sep != 0 && digits != '' {
 		// zeros between the sign and the digits are grouped too
 		min := if f.fill == '0' && align == `=` {
 			f.width - sign.len - prefix.len - tail.len
@@ -289,7 +310,8 @@ fn format_int(x Value, spec string, name string) !string {
 		if f.alt {
 			return value_error("Alternate form (#) not allowed with integer format specifier 'c'")
 		}
-		if x.kind == .bigint || x.num < 0 || x.num > 0x10ffff {
+		n := int_arg(x)!
+		if n < 0 || n > 0x10ffff {
 			return overflow('%c arg not in range(0x110000)')
 		}
 		return pad(code_point(u32(x.num)), f.fill, if f.align == 0 {
@@ -351,18 +373,15 @@ fn format_float(x_ f64, f Spec) !string {
 	if precision < 0 {
 		precision = 6
 	}
-	s := float_digits(x, u8(kind), precision, f.alt, dot0)
-	neg := is_negative(x)
-	mut whole := s
-	if s[0].is_digit() {
-		mut end := 0
-		for end < s.len && s[end].is_digit() {
-			end++
-		}
-		whole = s[..end]
-		tail = s[end..] + tail
+	if precision > max_precision {
+		return value_error('precision too big')
 	}
-	return number_layout(neg, '', whole, tail, f, 3)
+	s := float_digits(x, u8(kind), precision, f.alt, dot0)
+	mut end := 0
+	for end < s.len && s[end].is_digit() {
+		end++
+	}
+	return number_layout(is_negative(x), '', s[..end], s[end..] + tail, f, 3)
 }
 
 fn is_negative(x f64) bool {
@@ -370,6 +389,9 @@ fn is_negative(x f64) bool {
 }
 
 fn format_complex(c Complex, f Spec) !string {
+	if f.kind !in [rune(0), `e`, `E`, `f`, `F`, `g`, `G`, `n`] {
+		return unknown_code(f.kind, 'complex')
+	}
 	if f.align == `=` {
 		return value_error("'=' alignment flag is not allowed in complex format specifier")
 	}
@@ -435,61 +457,63 @@ pub fn parse_format(s string) ![]Field {
 		if i + 1 >= s.len {
 			return value_error("Single '{' encountered in format string")
 		}
-		// the field ends at the brace that closes it
+		// the name goes on to the first of }:! that is not in brackets
 		i++
 		start := i
-		mut depth := 1
-		for i < s.len {
+		mut end := u8(0)
+		for i < s.len && end == 0 {
+			match s[i] {
+				`{` {
+					return value_error("unexpected '{' in field name")
+				}
+				`[` {
+					i = s.index_after(']', i) or { s.len }
+				}
+				`}`, `:`, `!` {
+					end = s[i]
+				}
+				else {}
+			}
+
+			i++
+		}
+		if end == 0 {
+			return value_error("expected '}' before end of string")
+		}
+		name := s[start..i - 1]
+		mut conversion := ''
+		if end == `!` {
+			if i >= s.len {
+				return value_error('end of string while looking for conversion specifier')
+			}
+			conversion = code_point(u32(unicodedata.code_points(s[i..])[0]))
+			i += conversion.len
+			if i < s.len {
+				end = s[i]
+				if end !in [`}`, `:`] {
+					return value_error("expected ':' after conversion specifier")
+				}
+				i++
+			}
+		}
+		from := i
+		mut depth := if end == `}` { 0 } else { 1 }
+		for i < s.len && depth > 0 {
 			if s[i] == `{` {
 				depth++
 			} else if s[i] == `}` {
 				depth--
-				if depth == 0 {
-					break
-				}
 			}
 			i++
 		}
 		if depth > 0 {
-			return value_error("expected '}' before end of string")
+			return value_error("unmatched '{' in format spec")
 		}
-		body := s[start..i]
-		i++
-		mut j := 0
-		mut in_brackets := false
-		for j < body.len {
-			b := body[j]
-			if b == `{` {
-				return value_error("unexpected '{' in field name")
-			}
-			if b == `[` {
-				in_brackets = true
-			} else if b == `]` {
-				in_brackets = false
-			} else if !in_brackets && b in [`:`, `!`] {
-				break
-			}
-			j++
-		}
-		name := body[..j]
-		mut conversion := ''
-		if j < body.len && body[j] == `!` {
-			r := body[j + 1..].runes()
-			if r.len == 0 {
-				return value_error("unmatched '{' in format spec")
-			}
-			conversion = r[0].str()
-			j += 1 + conversion.len
-			if j < body.len && body[j] != `:` {
-				return value_error("expected ':' after conversion specifier")
-			}
-		}
-		spec := if j < body.len { body[j + 1..] } else { '' }
 		out << Field{
 			text:       text.str()
 			has_field:  true
 			name:       name
-			spec:       spec
+			spec:       if end == `}` { '' } else { s[from..i - 1] }
 			conversion: conversion
 		}
 		text = strings.new_builder(16)
@@ -713,16 +737,9 @@ fn format_percent(s string, args Value, is_bytes bool) !string {
 			}
 			i++
 		} else {
-			mut n := i64(0)
-			for i < s.len && s[i].is_digit() {
-				n = n * 10 + i64(s[i] - `0`)
-				if n > max_int {
-					return value_error('width too big')
-				}
-				i++
-			}
-			f.width = int(n)
+			f.width, i = read_number(s, i, max_int) or { return value_error('width too big') }
 		}
+		check_width(f.width)!
 		if i < s.len && s[i] == `.` {
 			i++
 			f.precision = 0
@@ -738,15 +755,9 @@ fn format_percent(s string, args Value, is_bytes bool) !string {
 				}
 				i++
 			} else {
-				mut n := i64(0)
-				for i < s.len && s[i].is_digit() {
-					n = n * 10 + i64(s[i] - `0`)
-					if n > max_int {
-						return value_error('precision too big')
-					}
-					i++
+				f.precision, i = read_number(s, i, max_precision) or {
+					return value_error('precision too big')
 				}
-				f.precision = int(n)
 			}
 		}
 		if i < s.len && s[i] in [`h`, `l`, `L`] {
@@ -773,10 +784,10 @@ fn format_percent(s string, args Value, is_bytes bool) !string {
 		sb.write_string(percent_field(c, arg, f, is_bytes) or {
 			if err is value.PyError {
 				if err.name == 'UnsupportedCode' {
-					r := s[i - 1..].runes()[0]
+					r := unicodedata.code_points(s[i - 1..])[0]
 					index := s[..i - 1].len_utf8()
-					shown := if r >= 0x20 && r < 0x7f { r.str() } else { '?' }
-					return value_error("unsupported format character '${shown}' (0x${u32(r):x}) at index ${index}")
+					c_ := if r >= 0x20 && r < 0x7f { r.str() } else { '?' }
+					return value_error("unsupported format character '${c_}' (0x${u32(r):x}) at index ${index}")
 				}
 			}
 			return err
@@ -882,7 +893,7 @@ fn ascii(x Value) string {
 		return s
 	}
 	mut sb := strings.new_builder(s.len * 2)
-	for r in s.runes() {
+	for r in unicodedata.code_points(s) {
 		if r < 0x80 {
 			sb.write_u8(u8(r))
 		} else {
@@ -892,23 +903,7 @@ fn ascii(x Value) string {
 	return sb.str()
 }
 
-// code_point is the character with this number; half of a surrogate pair too, as its three bytes.
+// code_point is the character with this number; half of a surrogate pair too.
 fn code_point(n u32) string {
-	mut b := []u8{cap: 4}
-	if n < 0x80 {
-		b << u8(n)
-	} else if n < 0x800 {
-		b << u8(0xc0 | (n >> 6))
-		b << u8(0x80 | (n & 0x3f))
-	} else if n < 0x10000 {
-		b << u8(0xe0 | (n >> 12))
-		b << u8(0x80 | ((n >> 6) & 0x3f))
-		b << u8(0x80 | (n & 0x3f))
-	} else {
-		b << u8(0xf0 | (n >> 18))
-		b << u8(0x80 | ((n >> 12) & 0x3f))
-		b << u8(0x80 | ((n >> 6) & 0x3f))
-		b << u8(0x80 | (n & 0x3f))
-	}
-	return b.bytestr()
+	return unicodedata.from_code_points([rune(n)])
 }

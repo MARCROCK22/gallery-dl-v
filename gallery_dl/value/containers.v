@@ -1,5 +1,7 @@
 module value
 
+import gallery_dl.unicodedata
+
 // --------------------------------------------------------------------
 // dict
 
@@ -254,7 +256,7 @@ pub fn (x Value) iter() ![]Value {
 		.list, .tuple { return x.list_ref().a }
 		.dict { return x.key_values() }
 		.set { return x.set_ref().m.values() }
-		.text { return x.s.runes().map(v(it.str())) }
+		.text { return unicodedata.code_points(x.s).map(v(unicodedata.from_code_points([it]))) }
 		.bytes { return x.s.bytes().map(v(int(it))) }
 		.iterator { return x.drain()! }
 		.native { return x.native_ref().iter()!.drain()! }
@@ -301,7 +303,7 @@ pub fn (x Value) idx(i int) !Value {
 			return x
 		}
 		.text {
-			r := x.s.runes()
+			r := unicodedata.code_points(x.s)
 			j := if i < 0 { r.len + i } else { i }
 			if j < 0 || j >= r.len {
 				return new_error('IndexError', 'string index out of range')
@@ -401,13 +403,13 @@ pub fn (x Value) contains[T](e T) bool {
 
 // slice is Python's s[a:b] of a string, in characters. Leave out b for s[a:].
 pub fn slice(s string, a int, b ...int) string {
-	if s.is_ascii() {
+	if unicodedata.is_ascii(s) {
 		from, to := slice_bounds(s.len, a, if b.len > 0 { b[0] } else { s.len })
 		return s[from..to]
 	}
-	r := s.runes()
+	r := unicodedata.code_points(s)
 	from, to := slice_bounds(r.len, a, if b.len > 0 { b[0] } else { r.len })
-	return r[from..to].string()
+	return unicodedata.from_code_points(r[from..to])
 }
 
 fn slice_bounds(len int, a int, b int) (int, int) {

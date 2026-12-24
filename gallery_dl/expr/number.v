@@ -17,6 +17,9 @@ fn overflow(msg string) IError {
 
 // float_of is the float of a number, and an OverflowError when it is too large for one.
 fn float_of(x Value) !f64 {
+	if !x.is_number() && x.kind != .custom_none {
+		return type_error('must be real number, not ${x.full_type_name()}')
+	}
 	f := x.f64()
 	if x.kind == .bigint && math.is_inf(f, 0) {
 		return overflow('int too large to convert to float')
@@ -261,7 +264,7 @@ fn bitwise(op string, a Value, b Value) Value {
 	return from_big(if is_neg { s - mod } else { s })
 }
 
-fn shift(op string, a Value, b Value) !Value {
+fn shift_int(op string, a Value, b Value) !Value {
 	if (b.kind == .bigint && b.s[0] == `-`) || (b.kind != .bigint && b.num < 0) {
 		return value_error('negative shift count')
 	}
@@ -344,6 +347,12 @@ fn parts_of(f f64) (u64, int) {
 
 // round_scaled is f * 10**places as an integer, rounded to the nearest, and to even in between.
 fn round_scaled(f f64, places int) big.Integer {
+	n, up := scaled(f, places)
+	return if up { n + big.one_int } else { n }
+}
+
+// scaled is the integer part of f * 10**places, and whether to round it up.
+fn scaled(f f64, places int) (big.Integer, bool) {
 	mant, exp := parts_of(f)
 	mut n := big.integer_from_u64(mant)
 	mut d := big.one_int
@@ -358,12 +367,9 @@ fn round_scaled(f f64, places int) big.Integer {
 	} else {
 		d = d.left_shift(u32(-exp))
 	}
-	mut q, r := n.div_mod(d)
+	q, r := n.div_mod(d)
 	twice := r + r
-	if d < twice || (twice == d && q.is_odd()) {
-		q = q + big.one_int
-	}
-	return q
+	return q, d < twice || (twice == d && q.is_odd())
 }
 
 // fixed_digits has the digits of a positive float up to a number of decimal places.
@@ -381,17 +387,18 @@ fn significant_digits(f f64, count int) Decimal {
 		return Decimal{'0'.repeat(count), 1}
 	}
 	mut point := int(math.floor(math.log10(f))) + 1
-	mut s := round_scaled(f, count - point).str()
+	mut n, mut up := scaled(f, count - point)
+	mut s := if n.signum == 0 { '' } else { n.str() }
 	if s.len != count {
-		// the logarithm was off by one, or rounding made one more digit
+		// the logarithm was off by one
 		point += s.len - count
-		s = round_scaled(f, count - point).str()
-		if s.len > count {
-			point++
-			s = s[..count]
-		} else if s.len < count {
-			s += '0'.repeat(count - s.len)
-		}
+		n, up = scaled(f, count - point)
+	}
+	s = if up { (n + big.one_int).str() } else { n.str() }
+	if s.len > count {
+		// rounding made one more digit
+		point++
+		s = s[..count]
 	}
 	return Decimal{s, point}
 }
@@ -639,14 +646,12 @@ fn complex_op(op string, a Complex, b Complex) !Value {
 			return complex_value(a.re - b.re, a.im - b.im)
 		}
 		'*' {
-			return complex_value(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re)
+			p := multiply_complex(a, b)
+			return complex_value(p.re, p.im)
 		}
 		'/' {
-			d := b.re * b.re + b.im * b.im
-			if d == 0 {
-				return zero_division('complex division by zero')
-			}
-			return complex_value((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d)
+			q := divide_complex(a, b) or { return zero_division('complex division by zero') }
+			return complex_value(q.re, q.im)
 		}
 		'**' {
 			return complex_pow(a, b)!
@@ -657,7 +662,55 @@ fn complex_op(op string, a Complex, b Complex) !Value {
 	}
 }
 
+fn divide_complex(a Complex, b Complex) ?Complex {
+	if math.abs(b.re) >= math.abs(b.im) {
+		if b.re == 0 {
+			return none
+		}
+		ratio := b.im / b.re
+		d := b.re + b.im * ratio
+		return Complex{
+			re: (a.re + a.im * ratio) / d
+			im: (a.im - a.re * ratio) / d
+		}
+	}
+	ratio := b.re / b.im
+	d := b.re * ratio + b.im
+	return Complex{
+		re: (a.re * ratio + a.im) / d
+		im: (a.im * ratio - a.re) / d
+	}
+}
+
+fn multiply_complex(a Complex, b Complex) Complex {
+	return Complex{
+		re: a.re * b.re - a.im * b.im
+		im: a.re * b.im + a.im * b.re
+	}
+}
+
 fn complex_pow(a Complex, b Complex) !Value {
+	if b.im == 0 && b.re == math.floor(b.re) && math.abs(b.re) <= 100 {
+		// by multiplications
+		mut n := int(math.abs(b.re))
+		mut r := Complex{
+			re: 1
+		}
+		mut p := a
+		for n > 0 {
+			if n & 1 == 1 {
+				r = multiply_complex(r, p)
+			}
+			n >>= 1
+			p = multiply_complex(p, p)
+		}
+		if b.re <= 0 {
+			r = divide_complex(Complex{ re: 1 }, r) or {
+				return zero_division('0.0 to a negative or complex power')
+			}
+		}
+		return complex_value(r.re, r.im)
+	}
 	if b.re == 0 && b.im == 0 {
 		return complex_value(1, 0)
 	}

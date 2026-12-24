@@ -1,6 +1,7 @@
 module expr
 
 import gallery_dl.re
+import gallery_dl.unicodedata
 import gallery_dl.value { Value, v }
 
 // Python's textwrap module.
@@ -150,7 +151,7 @@ fn wrap(text_ string, o []Value) ![]string {
 			space := if room < 1 { 1 } else { room - len }
 			if flag(6, true) {
 				mut end := space
-				chunk := chunks.last().runes()
+				chunk := unicodedata.code_points(chunks.last())
 				if flag(8, true) && chunk.len > space {
 					// after its last hyphen that fits, if there is something else before it
 					head := chunk[..space]
@@ -159,8 +160,8 @@ fn wrap(text_ string, o []Value) ![]string {
 						end = hyphen + 1
 					}
 				}
-				line << chunk[..end].string()
-				chunks[chunks.len - 1] = chunk[end..].string()
+				line << unicodedata.from_code_points(chunk[..end])
+				chunks[chunks.len - 1] = unicodedata.from_code_points(chunk[end..])
 			} else if line.len == 0 {
 				line << chunks.pop()
 			}

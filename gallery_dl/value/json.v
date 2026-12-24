@@ -2,6 +2,7 @@ module value
 
 import math
 import strings
+import gallery_dl.unicodedata
 
 // --------------------------------------------------------------------
 // decoding
@@ -203,7 +204,7 @@ fn (mut p JsonParser) string() !string {
 						p.i = save
 					}
 				}
-				write_code_point(mut sb, r)
+				unicodedata.write_code_point(mut sb, r)
 			}
 			else {
 				return p.fail('Invalid \\escape', p.i - 2)
@@ -211,25 +212,6 @@ fn (mut p JsonParser) string() !string {
 		}
 	}
 	return p.fail('Unterminated string starting at', start - 1)
-}
-
-// write_code_point writes a code point as UTF-8; half of a surrogate pair too, as its three bytes.
-fn write_code_point(mut sb strings.Builder, r u32) {
-	if r < 0x80 {
-		sb.write_u8(u8(r))
-	} else if r < 0x800 {
-		sb.write_u8(u8(0xc0 | (r >> 6)))
-		sb.write_u8(u8(0x80 | (r & 0x3f)))
-	} else if r < 0x10000 {
-		sb.write_u8(u8(0xe0 | (r >> 12)))
-		sb.write_u8(u8(0x80 | ((r >> 6) & 0x3f)))
-		sb.write_u8(u8(0x80 | (r & 0x3f)))
-	} else {
-		sb.write_u8(u8(0xf0 | (r >> 18)))
-		sb.write_u8(u8(0x80 | ((r >> 12) & 0x3f)))
-		sb.write_u8(u8(0x80 | ((r >> 6) & 0x3f)))
-		sb.write_u8(u8(0x80 | (r & 0x3f)))
-	}
 }
 
 fn (mut p JsonParser) hex4() !u32 {
@@ -448,7 +430,7 @@ fn json_write_string(mut sb strings.Builder, s string, ensure_ascii bool) {
 	for i < s.len {
 		c := s[i]
 		if c >= 0x80 {
-			r, n := decode_utf8(s, i)
+			r, n := unicodedata.decode_utf8(s, i)
 			if !ensure_ascii {
 				unsafe { sb.write_ptr(s.str + i, n) }
 			} else if r >= 0x10000 {
@@ -493,35 +475,4 @@ fn json_write_string(mut sb strings.Builder, s string, ensure_ascii bool) {
 		i++
 	}
 	sb.write_u8(`"`)
-}
-
-// decode_utf8 is the code point at s[i] and the number of its bytes; U+FFFD for an invalid byte.
-fn decode_utf8(s string, i int) (u32, int) {
-	c := u32(s[i])
-	n := if c < 0x80 {
-		1
-	} else if c >= 0xf0 && c < 0xf8 {
-		4
-	} else if c >= 0xe0 {
-		3
-	} else if c >= 0xc0 {
-		2
-	} else {
-		0
-	}
-	if n == 1 {
-		return c, 1
-	}
-	if n == 0 || c >= 0xf8 || i + n > s.len {
-		return 0xfffd, 1
-	}
-	mut r := c & (u32(0x7f) >> n)
-	for j in 1 .. n {
-		b := u32(s[i + j])
-		if b & 0xc0 != 0x80 {
-			return 0xfffd, 1
-		}
-		r = (r << 6) | (b & 0x3f)
-	}
-	return r, n
 }

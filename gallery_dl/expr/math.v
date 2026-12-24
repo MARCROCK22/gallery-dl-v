@@ -414,10 +414,7 @@ fn random_call(name string, args []Value, kw Value) !Value {
 		'choice' {
 			a := bind(full, ['seq'], args, kw)!
 			n := a[0].len()
-			if n == 0 {
-				return new_error('IndexError', 'Cannot choose from an empty sequence')
-			}
-			return getitem(a[0], v(random_below(n)!))!
+			return getitem(a[0], v(if n == 0 { i64(0) } else { random_below(n)! }))!
 		}
 		'choices' {
 			a := bind(full, ['population', 'weights?', '*cum_weights?', '*k?'], args, kw)!

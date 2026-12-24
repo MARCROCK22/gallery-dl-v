@@ -414,7 +414,13 @@ fn (mut l Lexer) quoted(from int) {
 			l.fail('unterminated triple-quoted string literal (detected at line ${line +
 				rest.count('\n')})', line)
 		} else {
-			l.fail('unterminated string literal (detected at line ${line})', line)
+			mut i := q
+			for i < l.src.len && l.src[i] != `\n` {
+				i += if l.src[i] == `\\` { 2 } else { 1 }
+			}
+			rest := l.src[q..if i < l.src.len { i } else { l.src.len }]
+			l.fail('unterminated string literal (detected at line ${line + rest.count('\n')})',
+				line)
 		}
 		return
 	}
@@ -522,6 +528,11 @@ fn scan_field(s string, from int, quote u8, n int) int {
 			`#` {
 				return -1
 			}
+			`\n` {
+				if n == 1 {
+					return -1
+				}
+			}
 			`:` {
 				if depth == 0 {
 					return scan_spec(s, i + 1, quote, n)
@@ -542,7 +553,7 @@ fn scan_spec(s string, from int, quote u8, n int) int {
 		if c == `}` {
 			return i + 1
 		}
-		if c == quote && (n == 1 || quote_len(s, i) == 3) {
+		if (c == quote && (n == 1 || quote_len(s, i) == 3)) || (c == `\n` && n == 1) {
 			return -1
 		}
 		if c == `{` {

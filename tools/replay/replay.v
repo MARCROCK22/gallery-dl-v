@@ -383,6 +383,9 @@ fn plain(x Value, lazy bool) Value {
 				'\$object': v(x.type_name())
 			})
 		}
+		.custom_none {
+			return new_list()
+		}
 		else {
 			return x
 		}

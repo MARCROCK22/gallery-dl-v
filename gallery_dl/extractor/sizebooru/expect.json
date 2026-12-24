@@ -1,0 +1,172 @@
+[{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sizebooru",
+ "class": "SizebooruPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "file_url": "https://sizebooru.com/Picture/283342", "filename": "283342", "id": 283342}],
+  ["url", "https://sizebooru.com/Picture/283342", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "https://sizebooru.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sizebooru",
+ "class": "SizebooruPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"approver": "Mr_A", "artist": null, "date": {"$date": "2025-07-30T00:00:00"}, "date_approved": {"$date": "2025-08-01T00:00:00"}, "extension": "jpg", "favorite": ["Some One"], "file_url": "https://sizebooru.com/Picture/283342", "filename": "Some.name", "id": 283342, "source": "https://example.org/status/19", "tags": ["one", "two & three"], "uploader": "B B", "views": 234}],
+  ["url", "https://sizebooru.com/Picture/283342", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sizebooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sizebooru.com/Details/283342"}
+ ],
+ "root": "https://sizebooru.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sizebooru",
+ "class": "SizebooruPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"approver": "Mr_A", "artist": "some artist", "date": {"$date": "2025-07-30T00:00:00"}, "date_approved": {"$date": "2025-08-01T00:00:00"}, "extension": "name", "favorite": ["Some One"], "file_url": "https://sizebooru.com/Picture/2", "filename": "", "id": 2, "source": null, "tags": ["one", "two & three"], "uploader": "B B", "views": 234}],
+  ["url", "https://sizebooru.com/Picture/2", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sizebooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sizebooru.com/Details/2"}
+ ],
+ "root": "https://sizebooru.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sizebooru",
+ "class": "SizebooruPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"approver": "", "artist": "", "date": {"$date": null}, "date_approved": {"$date": null}, "extension": "", "favorite": [], "file_url": "https://sizebooru.com/Picture/3", "filename": "", "id": 3, "source": null, "tags": [], "uploader": "", "views": 0}],
+  ["url", "https://sizebooru.com/Picture/3", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sizebooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sizebooru.com/Details/3"}
+ ],
+ "root": "https://sizebooru.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sizebooru",
+ "class": "SizebooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {"search_tags": "some tag"},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "png", "file_url": "https://sizebooru.com/Picture/15", "filename": "15", "id": 15}],
+  ["url", "https://sizebooru.com/Picture/15", "="],
+  ["directory", {"extension": "jpg", "file_url": "https://sizebooru.com/Picture/14", "filename": "14", "id": 14}],
+  ["url", "https://sizebooru.com/Picture/14", "="],
+  ["directory", {"extension": "jpg", "file_url": "https://sizebooru.com/Picture/13", "filename": "13", "id": 13}],
+  ["url", "https://sizebooru.com/Picture/13", "="],
+  ["directory", {"extension": "12", "file_url": "https://sizebooru.com/Picture/1", "filename": "1", "id": 1}],
+  ["url", "https://sizebooru.com/Picture/1", "="]
+ ],
+ "order": [1, 1, 1, 1, 2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sizebooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sizebooru.com/Search/some%20tag?pageNo=1&pageSize=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sizebooru.com/Search/some%20tag?pageNo=2&pageSize=100"}
+ ],
+ "root": "https://sizebooru.com",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sizebooru",
+ "class": "SizebooruGalleryExtractor",
+ "directory": ["{category}", "{gallery_name} ({gallery_id})"],
+ "filename": "{id}.{extension}",
+ "kwdict": {"gallery_id": 7, "gallery_name": "someone's work"},
+ "log": [],
+ "messages": [
+  ["directory", {"approver": "Mr_A", "artist": null, "date": {"$date": "2025-07-30T00:00:00"}, "date_approved": {"$date": "2025-08-01T00:00:00"}, "extension": "png", "favorite": ["Some One"], "file_url": "https://sizebooru.com/Picture/16", "filename": "a", "id": 16, "source": null, "tags": ["one", "two & three"], "uploader": "B B", "views": 234}],
+  ["url", "https://sizebooru.com/Picture/16", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sizebooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sizebooru.com/Galleries/List/7?pageNo=3&pageSize=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://sizebooru.com/Details/16"}
+ ],
+ "root": "https://sizebooru.com",
+ "skipped": {"files": 200},
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sizebooru",
+ "class": "SizebooruUserExtractor",
+ "directory": ["{category}", "Uploads {user}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {"user": "Some One"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sizebooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sizebooru.com/Profile/Uploads/Some%20One?pageNo=1&pageSize=100"}
+ ],
+ "root": "https://sizebooru.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "sizebooru",
+ "class": "SizebooruFavoriteExtractor",
+ "directory": ["{category}", "Favorites {user}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {"user": "Some One"},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "gif", "file_url": "https://sizebooru.com/Picture/17", "filename": "17", "id": 17}],
+  ["url", "https://sizebooru.com/Picture/17", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://sizebooru.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://sizebooru.com/Profile/Favorites/Some%20One?pageNo=1&pageSize=100"}
+ ],
+ "root": "https://sizebooru.com",
+ "status": 0,
+ "subcategory": "favorite"
+}]

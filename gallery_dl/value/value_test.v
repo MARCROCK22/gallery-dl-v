@@ -184,6 +184,16 @@ fn test_conversions() {
 	assert parse_float('') == none
 }
 
+fn test_as_str() {
+	assert v('a').as_str('strip')! == 'a'
+	v(1).as_str('strip') or {
+		assert error_name(err) == 'AttributeError'
+		assert err.msg() == "'int' object has no attribute 'strip'"
+		return
+	}
+	assert false
+}
+
 fn test_slice() {
 	assert slice('abcdef', 1, 3) == 'bc'
 	assert slice('abcdef', -2) == 'ef'

@@ -1,0 +1,24 @@
+{
+ "files": ["booru.py"],
+ "responses": [],
+ "cases": [
+  {"url": "https://booru.bcbnsfw.space/posts",
+   "skip": {"files": 250},
+   "responses": [
+    {"url": "https://booru.bcbnsfw.space/api/posts/?query=%2A&offset=0&limit=100", "json": {"results": [{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}},
+    {"url": "https://booru.bcbnsfw.space/api/posts/?query=%2A&offset=100&limit=100", "json": {"results": [{"id": 1, "version": 2, "checksumMD5": "f4f4ddfc", "contentUrl": "data/posts/1_e7533131.png", "creationTime": "2023-12-02T01:11:01.433664Z", "tags": [{"names": ["one", "uno"], "category": "default", "usages": 3}, {"names": ["someone"], "category": "2_artist", "usages": 1}, {"names": ["two"], "category": "default", "usages": 4}]}]}}
+   ]},
+  {"url": "https://snootbooru.com/posts/query=some+tag%20x",
+   "options": {"username": "user", "token": "abc-def"},
+   "responses": [{"url": "https://snootbooru.com/api/posts/?query=some+tag+x&offset=0&limit=100", "json": {"results": [{"id": 1, "version": 2, "checksumMD5": "f4f4ddfc", "contentUrl": "data/posts/1_e7533131.png", "creationTime": "2023-12-02T01:11:01.433664Z", "tags": [{"names": ["one", "uno"], "category": "default", "usages": 3}, {"names": ["someone"], "category": "2_artist", "usages": 1}, {"names": ["two"], "category": "default", "usages": 4}]}, {"id": 2, "version": 2, "checksumMD5": "f4f4ddfc", "contentUrl": null, "creationTime": "2023-12-02T01:11:01.433664Z", "tags": [{"names": ["one", "uno"], "category": "default", "usages": 3}, {"names": ["someone"], "category": "2_artist", "usages": 1}, {"names": ["two"], "category": "default", "usages": 4}]}, {"id": 3, "version": 2, "checksumMD5": "f4f4ddfc", "contentUrl": "https://cdn.example.org/3.webm", "creationTime": null, "tags": []}, {"id": 4, "version": 2, "checksumMD5": "f4f4ddfc", "contentUrl": "data/posts/4_e7533131.png", "creationTime": "2023-12-02T01:11:01.433664Z", "tags": [{"names": [], "category": "default"}]}, {"id": 5, "version": 2, "checksumMD5": "f4f4ddfc", "contentUrl": "data/posts/5_e7533131.png", "creationTime": "2023-12-02T01:11:01.433664Z", "tags": [{"names": ["one", "uno"], "category": "default", "usages": 3}, {"names": ["someone"], "category": "2_artist", "usages": 1}, {"names": ["two"], "category": "default", "usages": 4}]}]}}]},
+  {"url": "https://snootbooru.com/posts/query=",
+   "options": {"username": "user"},
+   "responses": [{"url": "https://snootbooru.com/api/posts/?offset=0&limit=100", "json": {"name": "AuthError", "title": "Authentication error"}}]},
+  {"url": "https://snootbooru.com/posts/query=+",
+   "responses": [{"url": "https://snootbooru.com/api/posts/?offset=0&limit=100", "json": {"results": [{"id": 1, "version": 2, "checksumMD5": "f4f4ddfc", "contentUrl": "data/posts/1_e7533131.png", "creationTime": "2023-12-02T01:11:01.433664Z", "tags": [{"names": ["a"], "category": null}]}]}}]},
+  {"url": "https://visuabusters.com/booru/post/12",
+   "responses": [{"url": "https://www.visuabusters.com/booru/api/post/12", "json": {"id": 12, "version": 2, "checksumMD5": "f4f4ddfc", "contentUrl": "data/posts/12_e7533131.png", "creationTime": "2023-12-02T01:11:01.433664Z", "tags": [{"names": ["one", "uno"], "category": "default", "usages": 3}, {"names": ["someone"], "category": "2_artist", "usages": 1}, {"names": ["two"], "category": "default", "usages": 4}]}}]},
+  {"url": "szurubooru:https://booru.example.org/post/13",
+   "responses": [{"url": "https://booru.example.org/api/post/13", "status": 404, "reason": "Not Found", "json": {"name": "PostNotFoundError"}}]}
+ ]
+}

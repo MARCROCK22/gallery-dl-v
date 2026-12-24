@@ -56,17 +56,16 @@
  "directory": ["{category}", "{gallery_id} {title}"],
  "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
  "kwdict": {},
- "log": [
-  ["warning", "hentaiera", "12: Missing image data"]
- ],
+ "log": [],
  "messages": [
-  ["directory", {"artist": [], "character": ["a b c", "zed"], "count": 2, "gallery_id": 12, "group": ["group one"], "lang": null, "language": ["klingon"], "parody": ["original"], "tags": ["no badge"], "title": "[A & B] Some Title", "title_alt": "Alt <1>", "type": "doujinshi"}],
-  ["url", "https://m1.imhentai.example/001/abc/1.jpg", {"_fallback": ["https://m1.imhentai.example/001/abc/1.png", "https://m1.imhentai.example/001/abc/1.gif", "https://m1.imhentai.example/001/abc/1.webp", "https://m1.imhentai.example/001/abc/1.avif"], "artist": [], "character": ["a b c", "zed"], "count": 2, "extension": "jpg", "filename": "1", "gallery_id": 12, "group": ["group one"], "lang": null, "language": ["klingon"], "num": 1, "parody": ["original"], "tags": ["no badge"], "title": "[A & B] Some Title", "title_alt": "Alt <1>", "type": "doujinshi"}],
-  ["url", "https://m1.imhentai.example/001/abc/2.jpg", {"_fallback": ["https://m1.imhentai.example/001/abc/2.png", "https://m1.imhentai.example/001/abc/2.gif", "https://m1.imhentai.example/001/abc/2.webp", "https://m1.imhentai.example/001/abc/2.avif"], "artist": [], "character": ["a b c", "zed"], "count": 2, "extension": "jpg", "filename": "2", "gallery_id": 12, "group": ["group one"], "lang": null, "language": ["klingon"], "num": 2, "parody": ["original"], "tags": ["no badge"], "title": "[A & B] Some Title", "title_alt": "Alt <1>", "type": "doujinshi"}]
+  ["directory", {"artist": ["x"], "character": [], "count": 2, "gallery_id": 12, "group": [], "lang": "en", "language": ["english"], "parody": ["original"], "tags": ["a", "b c"], "title": "[A & B] New <Title>", "title_alt": "Alt <2>", "type": "doujinshi"}],
+  ["url", "https://m9.hentaiera.example/033/xyz/1.webp", {"artist": ["x"], "character": [], "count": 2, "ext": "webp", "extension": "webp", "filename": "1", "gallery_id": 12, "group": [], "height": 1807, "lang": "en", "language": ["english"], "num": 1, "page": 1, "parody": ["original"], "tags": ["a", "b c"], "title": "[A & B] New <Title>", "title_alt": "Alt <2>", "type": "doujinshi", "width": 1280}],
+  ["url", "https://m9.hentaiera.example/033/xyz/2.jpg", {"artist": ["x"], "character": [], "count": 2, "ext": "jpg", "extension": "jpg", "filename": "2", "gallery_id": 12, "group": [], "height": 20, "lang": "en", "language": ["english"], "num": 2, "page": 2, "parody": ["original"], "tags": ["a", "b c"], "title": "[A & B] New <Title>", "title_alt": "Alt <2>", "type": "doujinshi", "width": 10}]
  ],
- "order": [1, 1, 1],
+ "order": [2, 2, 2],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hentaiera.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hentaiera.com/gallery/12/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hentaiera.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hentaiera.com/gallery/12/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hentaiera.com/g/12/1/"}
  ],
  "root": "https://hentaiera.com",
  "status": 0,
@@ -102,17 +101,15 @@
  "category": "imhentai",
  "class": "ImhentaiGalleryExtractor",
  "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
  "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
  "kwdict": {},
- "log": [
-  ["warning", "imhentai", "12: Missing image data"]
- ],
- "messages": [
-  ["directory", {"artist": [], "character": [], "count": 0, "gallery_id": 12, "group": [], "language": [], "parody": [], "tags": [], "title": "", "title_alt": "", "type": ""}]
- ],
- "order": [1],
+ "log": [],
+ "messages": [],
+ "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imhentai.xxx/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imhentai.xxx/gallery/12/"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imhentai.xxx/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imhentai.xxx/gallery/12/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imhentai.xxx/g/12/1/"}
  ],
  "root": "https://imhentai.xxx",
  "status": 0,
@@ -192,6 +189,73 @@
  ],
  "root": "https://imhentai.xxx",
  "status": 4,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "IMHentai",
+ "category": "imhentai",
+ "class": "ImhentaiGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "imhentai", "13: Missing image data"]
+ ],
+ "messages": [
+  ["directory", {"artist": [], "character": ["a b c", "zed"], "count": 2, "gallery_id": 13, "group": ["group one"], "lang": "en", "language": ["English", "translated"], "parody": ["original"], "tags": ["no badge"], "title": "[A & B] Some Title", "title_alt": "Alt <1>", "type": "doujinshi"}],
+  ["url", "https://m1.imhentai.example/001/abc/1.jpg", {"_fallback": ["https://m1.imhentai.example/001/abc/1.png", "https://m1.imhentai.example/001/abc/1.gif", "https://m1.imhentai.example/001/abc/1.webp", "https://m1.imhentai.example/001/abc/1.avif"], "artist": [], "character": ["a b c", "zed"], "count": 2, "extension": "jpg", "filename": "1", "gallery_id": 13, "group": ["group one"], "lang": "en", "language": ["English", "translated"], "num": 1, "parody": ["original"], "tags": ["no badge"], "title": "[A & B] Some Title", "title_alt": "Alt <1>", "type": "doujinshi"}],
+  ["url", "https://m1.imhentai.example/001/abc/2.jpg", {"_fallback": ["https://m1.imhentai.example/001/abc/2.png", "https://m1.imhentai.example/001/abc/2.gif", "https://m1.imhentai.example/001/abc/2.webp", "https://m1.imhentai.example/001/abc/2.avif"], "artist": [], "character": ["a b c", "zed"], "count": 2, "extension": "jpg", "filename": "2", "gallery_id": 13, "group": ["group one"], "lang": "en", "language": ["English", "translated"], "num": 2, "parody": ["original"], "tags": ["no badge"], "title": "[A & B] Some Title", "title_alt": "Alt <1>", "type": "doujinshi"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imhentai.xxx/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imhentai.xxx/gallery/13/"}
+ ],
+ "root": "https://imhentai.xxx",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "IMHentai",
+ "category": "imhentai",
+ "class": "ImhentaiGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["x"], "character": [], "count": 2, "gallery_id": 14, "group": [], "lang": "en", "language": ["english"], "parody": ["original"], "tags": ["a", "b c"], "title": "[A & B] New <Title>", "title_alt": "Alt <2>", "type": "doujinshi"}],
+  ["url", "https://m9.hentaiera.example/033/xyz/2.jpg", {"artist": ["x"], "character": [], "count": 2, "ext": "jpg", "extension": "jpg", "filename": "2", "gallery_id": 14, "group": [], "lang": "en", "language": ["english"], "num": 2, "page": 2, "parody": ["original"], "tags": ["a", "b c"], "title": "[A & B] New <Title>", "title_alt": "Alt <2>", "type": "doujinshi"}],
+  ["url", "https://m9.hentaiera.example/033/xyz/1.webp", {"artist": ["x"], "character": [], "count": 2, "ext": "webp", "extension": "webp", "filename": "1", "gallery_id": 14, "group": [], "lang": "en", "language": ["english"], "num": 1, "page": 1, "parody": ["original"], "tags": ["a", "b c"], "title": "[A & B] New <Title>", "title_alt": "Alt <2>", "type": "doujinshi"}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imhentai.xxx/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imhentai.xxx/gallery/14/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imhentai.xxx/g/14/1/"}
+ ],
+ "root": "https://imhentai.xxx",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "IMHentai",
+ "category": "imhentai",
+ "class": "ImhentaiGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["KeyError", "'ext'"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imhentai.xxx/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imhentai.xxx/gallery/15/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imhentai.xxx/g/15/1/"}
+ ],
+ "root": "https://imhentai.xxx",
+ "status": 0,
  "subcategory": "gallery"
 },
 {
@@ -299,4 +363,26 @@
  "root": "https://hentaienvy.com",
  "status": 0,
  "subcategory": "search"
+},
+{
+ "archive": "",
+ "basecategory": "IMHentai",
+ "category": "hentaiera",
+ "class": "ImhentaiTagExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://hentaiera.com/gallery/1/", {"_extractor": "ImhentaiGalleryExtractor"}],
+  ["queue", "https://hentaiera.com/gallery/2/", "="]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://hentaiera.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://hentaiera.com/tag/other/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://hentaiera.com/tag/other/?a=1&page=2"}
+ ],
+ "root": "https://hentaiera.com",
+ "status": 0,
+ "subcategory": "tag"
 }]

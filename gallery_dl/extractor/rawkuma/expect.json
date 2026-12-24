@@ -1,0 +1,150 @@
+[{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "rawkuma",
+ "class": "RawkumaChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 12, "chapter_id": 6789, "chapter_minor": ".5", "count": 2, "date": {"$date": "2025-01-01T20:04:05"}, "lang": "ja", "language": "Japanese", "manga": "Some & Manga", "manga_id": 345}],
+  ["url", "https://img.example.org/a/1.jpg", {"chapter": 12, "chapter_id": 6789, "chapter_minor": ".5", "count": 2, "date": {"$date": "2025-01-01T20:04:05"}, "extension": "jpg", "filename": "1", "lang": "ja", "language": "Japanese", "manga": "Some & Manga", "manga_id": 345, "page": 1}],
+  ["url", "https://img.example.org/a/2.jpg", {"chapter": 12, "chapter_id": 6789, "chapter_minor": ".5", "count": 2, "date": {"$date": "2025-01-01T20:04:05"}, "extension": "jpg", "filename": "2", "lang": "ja", "language": "Japanese", "manga": "Some & Manga", "manga_id": 345, "page": 2}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rawkuma.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rawkuma.net//manga/some-manga/chapter-12.5.6789/"}
+ ],
+ "root": "https://rawkuma.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "rawkuma",
+ "class": "RawkumaChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 3, "chapter_id": 55, "chapter_minor": "", "count": 2, "date": {"$date": "2025-01-01T20:04:05"}, "lang": "ja", "language": "Japanese", "manga": "X", "manga_id": 345}],
+  ["url", "https://img.example.org/a/2.jpg", {"chapter": 3, "chapter_id": 55, "chapter_minor": "", "count": 2, "date": {"$date": "2025-01-01T20:04:05"}, "extension": "jpg", "filename": "2", "lang": "ja", "language": "Japanese", "manga": "X", "manga_id": 345, "page": 2}],
+  ["url", "https://img.example.org/a/1.jpg", {"chapter": 3, "chapter_id": 55, "chapter_minor": "", "count": 2, "date": {"$date": "2025-01-01T20:04:05"}, "extension": "jpg", "filename": "1", "lang": "ja", "language": "Japanese", "manga": "X", "manga_id": 345, "page": 1}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rawkuma.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rawkuma.net//manga/some-manga/chapter-3.55/"}
+ ],
+ "root": "https://rawkuma.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "rawkuma",
+ "class": "RawkumaChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 0, "chapter_id": 6789, "chapter_minor": "", "count": 0, "date": {"$date": null}, "lang": "ja", "language": "Japanese", "manga": "", "manga_id": 0}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rawkuma.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rawkuma.net//manga/some-manga/chapter-12.5.6789/"}
+ ],
+ "root": "https://rawkuma.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "rawkuma",
+ "class": "RawkumaChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["NotFoundError", "Requested chapter could not be found"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rawkuma.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rawkuma.net//manga/some-manga/chapter-12.5.6789/"}
+ ],
+ "root": "https://rawkuma.net",
+ "status": 4,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "rawkuma",
+ "class": "RawkumaMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "x", {"_extractor": "RawkumaChapterExtractor", "chapter": 0, "chapter-minor": "", "chapter_id": 0, "manga": "Some & Manga", "manga_id": 345}],
+  ["queue", "", "="],
+  ["queue", "https://rawkuma.net/manga/some-manga/chapter-2.6780/", {"_extractor": "RawkumaChapterExtractor", "chapter": 2, "chapter-minor": "", "chapter_id": 6780, "manga": "Some & Manga", "manga_id": 345}],
+  ["queue", "https://rawkuma.net/manga/some-manga/chapter-12.5.6789/", {"_extractor": "RawkumaChapterExtractor", "chapter": 12, "chapter-minor": ".5", "chapter_id": 6789, "manga": "Some & Manga", "manga_id": 345}]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rawkuma.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rawkuma.net/manga/some-manga/"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "hx-current-url": "https://rawkuma.net/manga/some-manga/", "hx-request": "true", "hx-target": "chapter-list", "hx-trigger": "chapter-list", "referer": "https://rawkuma.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rawkuma.net/wp-admin/admin-ajax.php?manga_id=345&page=1&action=chapter_list"}
+ ],
+ "root": "https://rawkuma.net",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "rawkuma",
+ "class": "RawkumaMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://rawkuma.net/manga/some-manga/chapter-12.5.6789/", {"_extractor": "RawkumaChapterExtractor", "chapter": 12, "chapter-minor": ".5", "chapter_id": 6789, "manga": "", "manga_id": 0}],
+  ["queue", "https://rawkuma.net/manga/some-manga/chapter-2.6780/", {"_extractor": "RawkumaChapterExtractor", "chapter": 2, "chapter-minor": "", "chapter_id": 6780, "manga": "", "manga_id": 0}],
+  ["queue", "", {"_extractor": "RawkumaChapterExtractor", "chapter": 0, "chapter-minor": "", "chapter_id": 0, "manga": "", "manga_id": 0}],
+  ["queue", "x", "="]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rawkuma.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rawkuma.net/manga/some-manga/"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "hx-current-url": "https://rawkuma.net/manga/some-manga/", "hx-request": "true", "hx-target": "chapter-list", "hx-trigger": "chapter-list", "referer": "https://rawkuma.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rawkuma.net/wp-admin/admin-ajax.php?manga_id=0&page=1&action=chapter_list"}
+ ],
+ "root": "https://rawkuma.net",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "rawkuma",
+ "class": "RawkumaMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rawkuma.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rawkuma.net/manga/some-manga/"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "hx-current-url": "https://rawkuma.net/manga/some-manga/", "hx-request": "true", "hx-target": "chapter-list", "hx-trigger": "chapter-list", "referer": "https://rawkuma.net/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rawkuma.net/wp-admin/admin-ajax.php?manga_id=345&page=1&action=chapter_list"}
+ ],
+ "root": "https://rawkuma.net",
+ "status": 0,
+ "subcategory": "manga"
+}]

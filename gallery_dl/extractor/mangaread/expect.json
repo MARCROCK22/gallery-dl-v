@@ -1,0 +1,319 @@
+[{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 12, "chapter_minor": ".5", "count": 2, "lang": "en", "language": "English", "manga": "Some & Manga", "tags": ["Action", "Slice & Life", "Éa"], "title": "The - Title"}],
+  ["url", "https://img.example.org/a/1.jpg", {"chapter": 12, "chapter_minor": ".5", "count": 2, "extension": "jpg", "filename": "1", "lang": "en", "language": "English", "manga": "Some & Manga", "page": 1, "tags": ["Action", "Slice & Life", "Éa"], "title": "The - Title"}],
+  ["url", "https://img.example.org/a/2.jpg", {"chapter": 12, "chapter_minor": ".5", "count": 2, "extension": "jpg", "filename": "2", "lang": "en", "language": "English", "manga": "Some & Manga", "page": 2, "tags": ["Action", "Slice & Life", "Éa"], "title": "The - Title"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga/chapter-12-5"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 3, "chapter_minor": "", "count": 2, "lang": "en", "language": "English", "manga": "", "tags": ["Action", "Slice & Life", "Éa"], "title": ""}],
+  ["url", "https://img.example.org/a/2.jpg", {"chapter": 3, "chapter_minor": "", "count": 2, "extension": "jpg", "filename": "2", "lang": "en", "language": "English", "manga": "", "page": 2, "tags": ["Action", "Slice & Life", "Éa"], "title": ""}],
+  ["url", "https://img.example.org/a/1.jpg", {"chapter": 3, "chapter_minor": "", "count": 2, "extension": "jpg", "filename": "1", "lang": "en", "language": "English", "manga": "", "page": 1, "tags": ["Action", "Slice & Life", "Éa"], "title": ""}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga/chapter-3"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["NotFoundError", "Requested chapter could not be found"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga/chapter-12-5"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'groups'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga/chapter-12-5"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 7, "chapter_minor": "", "count": 0, "lang": "en", "language": "English", "manga": "A - B", "tags": [], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga/chapter-12-5"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["NotFoundError", "Requested chapter could not be found"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga/chapter-12-5"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 4,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.mangaread.org/manga/some-manga/chapter-1/", {"_extractor": "MangareadChapterExtractor", "artist": ["Three"], "author": ["One", "Two"], "chapter": 1, "chapter_minor": "", "description": "One & two three", "genres": ["Action", "Drama"], "lang": "en", "language": "English", "manga": "Some Manga", "manga_alt": ["First", "Second Name", "Drei"], "rating": 4.5, "release": 2019, "status": "OnGoing", "title": "Start", "type": "Manga"}],
+  ["queue", "https://www.mangaread.org/manga/some-manga/chapter-2/", {"_extractor": "MangareadChapterExtractor", "artist": ["Three"], "author": ["One", "Two"], "chapter": 2, "chapter_minor": "", "description": "One & two three", "genres": ["Action", "Drama"], "lang": "en", "language": "English", "manga": "Some Manga", "manga_alt": ["First", "Second Name", "Drei"], "rating": 4.5, "release": 2019, "status": "OnGoing", "title": "", "type": "Manga"}],
+  ["queue", "https://www.mangaread.org/manga/some-manga/chapter-12-5/", {"_extractor": "MangareadChapterExtractor", "artist": ["Three"], "author": ["One", "Two"], "chapter": 12, "chapter_minor": ".5", "description": "One & two three", "genres": ["Action", "Drama"], "lang": "en", "language": "English", "manga": "Some Manga", "manga_alt": ["First", "Second Name", "Drei"], "rating": 4.5, "release": 2019, "status": "OnGoing", "title": "A & B", "type": "Manga"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.mangaread.org/manga/some-manga/chapter-12-5/", {"_extractor": "MangareadChapterExtractor", "artist": ["Three"], "author": ["One", "Two"], "chapter": 12, "chapter_minor": ".5", "description": "", "genres": ["Action", "Drama"], "lang": "en", "language": "English", "manga": "", "manga_alt": ["First", "Second Name", "Drei"], "rating": 0.0, "release": 2019, "status": "OnGoing", "title": "A & B", "type": "Manga"}],
+  ["queue", "https://www.mangaread.org/manga/some-manga/chapter-2/", {"_extractor": "MangareadChapterExtractor", "artist": ["Three"], "author": ["One", "Two"], "chapter": 2, "chapter_minor": "", "description": "", "genres": ["Action", "Drama"], "lang": "en", "language": "English", "manga": "", "manga_alt": ["First", "Second Name", "Drei"], "rating": 0.0, "release": 2019, "status": "OnGoing", "title": "", "type": "Manga"}],
+  ["queue", "https://www.mangaread.org/manga/some-manga/chapter-1/", {"_extractor": "MangareadChapterExtractor", "artist": ["Three"], "author": ["One", "Two"], "chapter": 1, "chapter_minor": "", "description": "", "genres": ["Action", "Drama"], "lang": "en", "language": "English", "manga": "", "manga_alt": ["First", "Second Name", "Drei"], "rating": 0.0, "release": 2019, "status": "OnGoing", "title": "Start", "type": "Manga"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.mangaread.org/manga/some-manga/chapter-1/", {"_extractor": "MangareadChapterExtractor", "artist": [], "author": [], "chapter": 1, "chapter_minor": "", "description": "text", "genres": [], "lang": "en", "language": "English", "manga": "", "manga_alt": [""], "rating": 0.0, "release": 0, "status": "", "title": "Start", "type": ""}],
+  ["queue", "https://www.mangaread.org/manga/some-manga/chapter-2/", {"_extractor": "MangareadChapterExtractor", "artist": [], "author": [], "chapter": 2, "chapter_minor": "", "description": "text", "genres": [], "lang": "en", "language": "English", "manga": "", "manga_alt": [""], "rating": 0.0, "release": 0, "status": "", "title": "", "type": ""}],
+  ["queue", "https://www.mangaread.org/manga/some-manga/chapter-12-5/", {"_extractor": "MangareadChapterExtractor", "artist": [], "author": [], "chapter": 12, "chapter_minor": ".5", "description": "text", "genres": [], "lang": "en", "language": "English", "manga": "", "manga_alt": [""], "rating": 0.0, "release": 0, "status": "", "title": "A & B", "type": ""}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested manga could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'groups'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'groups'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangaread",
+ "class": "MangareadMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested manga could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangaread.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangaread.org/manga/some-manga"}
+ ],
+ "root": "https://www.mangaread.org",
+ "status": 4,
+ "subcategory": "manga"
+}]

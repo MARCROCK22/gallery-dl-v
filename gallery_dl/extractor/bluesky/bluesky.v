@@ -404,6 +404,13 @@ fn (mut x Bluesky) extract_files(post Value) ![]Value {
 			files << extract_media(image, 'image') or { continue }
 		}
 	}
+	if media.has('items') {
+		for item in media.at('items')!.iter()! {
+			files << extract_media(item, if item.has('image') { 'image' } else { 'video' }) or {
+				continue
+			}
+		}
+	}
 	if media.has('video') && x.videos {
 		if file := extract_media(media, 'video') {
 			files << file
@@ -597,7 +604,7 @@ struct BlueskyInfo {
 fn (mut x BlueskyInfo) items() ! {
 	x.metadata_user = true
 	x.api.did_from_actor(x.group(0), false)!
-	x.yield_directory(x.user)!
+	x.yield_directory(x.user.copy())!
 }
 
 // BlueskyImage is for the avatar or banner of a user.
@@ -857,7 +864,7 @@ fn (mut a BlueskyAPI) authenticate_impl() !Value {
 	)!
 	mut endpoint := ''
 	mut headers := map[string]string{}
-	mut data := value.none_
+	mut json := value.none_
 	if refresh_token.truthy() {
 		a.extractor.log.info('Refreshing access token for ${a.username}')
 		endpoint = 'com.atproto.server.refreshSession'
@@ -865,24 +872,35 @@ fn (mut a BlueskyAPI) authenticate_impl() !Value {
 	} else {
 		a.extractor.log.info('Logging in as ${a.username}')
 		endpoint = 'com.atproto.server.createSession'
-		data = dict({
+		json = dict({
 			'identifier': a.username
 			'password':   if a.password.is_set() { v(a.password.str()) } else { value.none_ }
 		})
 	}
 
 	url := '${a.root}/xrpc/${endpoint}'
-	response := a.extractor.request(url,
-		method:  'POST'
-		headers: headers
-		json:    data
-		fatal:   .none_
-	)!
-	data = response.json()!
+	mut data := value.none_
+	for {
+		response := a.extractor.request(url,
+			method:  'POST'
+			headers: headers
+			json:    json
+			fatal:   .none_
+		)!
+		data = response.json()!
 
-	if response.status != 200 {
-		a.extractor.log.debug('Server response: ${data}')
-		return exception.authentication('"${data.get('error')}: ${data.get('message')}"')
+		if data.get('error') == v('AuthFactorTokenRequired') {
+			token := a.extractor.input_value('${data.get_or('message', 'Login Code')}: ')!
+			if json.is_none() {
+				return value.new_error('TypeError', "'NoneType' object does not support item assignment")
+			}
+			json.set('authFactorToken', token)
+		} else if response.status != 200 {
+			a.extractor.log.debug('Server response: ${data}')
+			return exception.authentication('"${data.get('error')}: ${data.get('message')}"')
+		} else {
+			break // success
+		}
 	}
 
 	a.extractor.cache_update('bluesky._refresh_token_cache-${a.username}', data.at('refreshJwt')!,

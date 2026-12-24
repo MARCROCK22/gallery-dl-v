@@ -8,7 +8,7 @@
 module util
 
 import crypto.md5 as crypto_md5
-import crypto.rand as crypto_rand
+import gallery_dl.random
 import crypto.sha1 as crypto_sha1
 import encoding.base64
 import encoding.hex
@@ -127,8 +127,7 @@ pub fn sha1(s string) string {
 
 // generate_token generates a random token with hexadecimal digits.
 pub fn generate_token(size ...int) string {
-	bytes := crypto_rand.bytes(size[0] or { 16 }) or { panic(err) }
-	return hex.encode(bytes)
+	return hex.encode(random.randbytes(size[0] or { 16 }))
 }
 
 // format_value is a number with a suffix for its size: 12345 is '12.34k'.
@@ -328,7 +327,7 @@ pub fn set_mtime(path string, mtime Value) {
 	} else {
 		mtime.to_f64() or { return }
 	}
-	os.utime(path, int(time.now().unix()), int(stamp)) or {}
+	os.utime(path, int(dt.time()), int(stamp)) or {}
 }
 
 // code_to_language maps an ISO 639-1 language code to its actual name.

@@ -21,8 +21,7 @@ Upstream is gallery-dl 1.32.23, commit `856b72931b3a51fda276e557fd6ad1d266db9940
 
 `gallery_dl/text.py` is the module `gallery_dl.text`, in `gallery_dl/text/text.v`, and so on: a
 Python module becomes a V module, and its functions keep their names, so `text.extr(...)` is
-`text.extr(...)`. Extractors keep their files: `gallery_dl/extractor/danbooru.py` is
-`gallery_dl/extractor/danbooru.v`. V has no import cycles, so a module only imports those above it:
+`text.extr(...)`. V has no import cycles, so a module only imports those above it:
 
 | Module | Upstream | What it has |
 |---|---|---|
@@ -37,7 +36,10 @@ Python module becomes a V module, and its functions keep their names, so `text.e
 | `expr` | `eval` | Python expressions, for filters and `\fE` |
 | `util` | `util.py` | everything else that is shared |
 | `config`, `formatter`, `output`, `cache`, `path`, `archive`, `cookies`, `oauth`, `ytdl` | the same | the same |
-| `extractor` | `extractor/` | the extractors, all in one module |
+| `random` | `random` | random numbers, which tests can turn off |
+| `extractor` | `extractor/__init__.py`, `extractor/common.py` | the base of all extractors |
+| `extractor.SITE` | `extractor/SITE.py` | see [Extractors](#extractors) |
+| `sites` | `extractor/__init__.py` | loads all sites |
 | `downloader`, `postprocessor`, `job`, `actions`, `option`, `update` | the same | the same |
 
 ## Python to V
@@ -59,7 +61,7 @@ local that is always a string is a `string`, a list of URLs is a `[]string`.
 | `isinstance(x, str)` | `x.is_str()` |
 | `s[2:-1]` | `s[2..s.len - 1]` for ASCII, `value.slice(s, 2, -1)` in characters |
 | `s.partition(x)`, `s.rpartition(x)` | `text.partition(s, x)`, `text.rpartition(s, x)` |
-| `if m := text.re(r"...").search(s):` | `if m := text.re(r'...').search(s) {`; `match` is `match_` |
+| `if m := text.re(r"...").search(s):` | `if m := re.re(r'...').search(s) {`; `match` is `match_` |
 | `m[0]`, `m[1]`, `m["id"]`, `m[1] is None` | `m.group(0)`, `m.group(1)`, `m.name('id')`, `!m.has(1)` |
 | `r.findall(s)`, `r.sub(repl, s)`, `r.sub(func, s)` | `r.findall(s)`, or `r.findall_groups(s)` for several groups, `r.sub(repl, s)`, `r.sub_fn(func, s)` |
 | `raise exception.NotFoundError("user")` | `return exception.not_found('user')` |
@@ -83,6 +85,110 @@ local that is always a string is a `string`, a list of URLs is a `[]string`.
 - Generators stay lazy: `emit` each value as Python would `yield` it, before the next request is
   made. `--range` and `--abort` depend on it.
 - Errors pass through with `!`. Do not hide one with `or {}` where upstream lets it out.
+
+## Extractors
+
+Every module of `gallery_dl/extractor/` is a V module in a directory of its own:
+`extractor/danbooru.py` is `gallery_dl/extractor/danbooru/danbooru.v`. A name that begins with a digit
+gets an `x`: `extractor/x500px`. Files of `extractor/utils/` that one site uses go into its directory.
+`gallery_dl/sites` imports all of them, in the order in which upstream tries them.
+`gallery_dl/extractor/rule34us` is a small site to look at, and `gallery_dl/extractor/booru` a base
+class for several of them.
+
+**Classes.** `pub const classes` has the class attributes of every extractor class of the module. This
+table is complete for all sites and checked against upstream (`gallery_dl/sites/sites_test.v`): do not
+change more in it than `new`, which makes the extractor. It is `extractor.unported` until the site has
+its code.
+
+**Structs.** A site is a struct that embeds `extractor.Extractor`, `extractor.GalleryExtractor`,
+`extractor.MangaExtractor`, or the struct of another site that its upstream class derives from. It
+defines the methods that its upstream class overrides, and no others:
+
+| Upstream | Here |
+|---|---|
+| `__init__(self, match)` | `setup() !`; `match[1]` is `x.group(0)`, as in `self.groups[0]` |
+| `_init(self)` | `init() !` |
+| `initialize(self)` | `initialize() !`, only what the override adds before `Extractor.initialize(self)` |
+| `items`, `login`, `finalize(status)` | the same |
+| `skip_files(num)`, `skip_posts`, `skip_children`, `skip_date`, `import_blacklist` | the same |
+| `metadata(page)`, `images(page)`, `assets(page)` of a `GalleryExtractor` | the same; `images` emits `extractor.image(url, data)`; `items` is `extractor.gallery_items(mut x)!`; set `images_lazy` when upstream's `images` is a generator |
+| `chapters(page)` of a `MangaExtractor` | the same, a list of `extractor.chapter(url, data)`; `items` is `extractor.manga_items(mut x)!` |
+| `request(self, url, **kwargs)` | `x.on_request = fn [mut x] (url string, a RequestArgs) !&http.Response {...}` in `init`; `x.base_request(url, a)!` is the original |
+| `_handle_429(self, response)` | `x.handle_429 = fn ...` in `init` |
+
+Small classes that differ in one method can share a struct with an enum field: `new: fn () Site {
+return &Tag{ kind: .popular } }`.
+
+V has no virtual methods: a method of an embedded struct never calls the one of the struct around it.
+Where upstream's base class calls methods that its subclasses override, write a function that takes an
+interface with these methods, as `booru.items(mut s BooruSite)` does, and call it from each `items()`.
+A method cannot be stored in a variable: use a closure, `fn [mut x] (emit Emit) ! { x.posts(emit)! }`.
+
+| Python | V |
+|---|---|
+| `self.config("k")`, `self.config("k", 5)` | `x.config('k')`, `x.config('k', v(5))`: a `Value` |
+| `self.request(url).text`, `.content`, `.status_code` | `x.request(url)!.text()`, `.content()!`, `.status` |
+| `self.request(url, params=p, headers=h, notfound="post")` | `x.request(url, params: p, headers: h, notfound: 'post')!` |
+| `fatal=False`, `fatal=None`, `fatal=...` | `fatal: .no`, `fatal: .none_`, `fatal: .never` |
+| `method="POST", json=data`, `data=data` | `method: 'POST', json: data`, `data: data` |
+| `self.request_json(url)`, `request_location`, `request_xml` | the same |
+| `yield Message.Directory, "", data` | `x.yield_directory(data)!` |
+| `yield Message.Url, url, data` | `x.yield_url(url, data)!` |
+| `data["_extractor"] = X`, `yield Message.Queue, url, data` | `data.set('_extractor', 'X')`, `x.yield_queue(url, data)!` |
+| `self._dispatch_extractors(((A, url), ...), ("posts",))` | `x.dispatch_extractors([['A', url], ...], default: ['posts'])!` |
+| `data["_fallback"] = (url,)`; a generator | `data.set('_fallback', [url])`; `value.func('fallback', fn (args []Value) !Value { return v(list) })` if it makes requests, else the list |
+| `self._get_auth_info()` | `username, password := x.get_auth_info()!`; `password.str()` asks for it |
+| `self.cache(self._login_impl, username, password, _exp=N, _mem=False)` | `x.cache('site._login_impl-${username}', fn [mut x] () !Value {...}, exp: N, mem: false)!` |
+| `self.cookies_check(("a",))`, `cookies_update(d)`, `self.cookies.set(...)` | `x.cookies_check(['a'])`, `x.cookies_update(d)`, `x.cookies.set(...)` |
+| `self.wait(seconds=60)`, `time.time()`, `time.sleep(n)` | `x.wait(seconds: 60)!`, `dt.time()`, `dt.sleep(n)` |
+| `random.choice(x)`, `random.randrange(1, 6)` | `random.choice(x)`, `random.randrange(1, 6)` of `gallery_dl.random` |
+| `self.log.warning("%s: %s", a, b)` | `x.log.warning('${a}: ${b}')` |
+| `text.extract(s, a, b)[0]` in metadata | `text.extract_value(s, a, b)`: None if missing |
+
+### How a site is tested
+
+`gallery_dl/extractor/SITE/replay.json` has cases: URLs, options, and the made-up responses to the
+requests that the extractor makes. `tools/replay/record.py` runs upstream's extractor on them and
+writes what it does to `expect.json`: every message with its metadata, every request with its headers
+and body, warnings and errors. In CI, `tools/replay` runs the V extractor on the same responses, and any
+difference is an error.
+
+```
+python3 tools/replay/record.py UPSTREAM SITE...      # UPSTREAM: a checkout of gallery-dl
+```
+
+It also lists the lines of upstream's module that no case reaches. Write cases until none is left that
+a response or an option can reach: a line that is not reached is a line whose port nobody has checked.
+
+```json
+{
+ "files": ["booru.py"],
+ "responses": [],
+ "cases": [
+  {
+   "url": "https://example.org/post/1",
+   "options": {"videos": false, "username": "u", "password": "p"},
+   "responses": [
+    {"url": "https://example.org/api/post/1", "json": {"id": 1}},
+    {"url": "https://example.org/login", "method": "POST", "status": 302, "reason": "Found",
+     "headers": {"Location": "/", "Set-Cookie": ["a=1; Path=/"]}, "text": ""},
+    {"url": "https://example.org/search*", "text": "<html>...</html>"}
+   ]
+  }
+ ]
+}
+```
+
+- `files` are other files of upstream's `extractor/` whose lines should be listed, such as a base class.
+- `responses` outside of the cases are for all of them.
+- `options` is the `extractor` object of the configuration; it can have a `{"SITE": {...}}` object.
+- A response has `json`, `text` or `base64`. It is used once, in the order of the list; the last one for
+  a URL is used again when all are used up. A `*` at the end of `url` stands for anything.
+- `cache` sets cached values: `{"site._login_impl-u": ...}`. `skip` calls `skip_files` and the like
+  after the initialization: `{"files": 100}`. `limit` ends a case after so many messages. `class` names
+  the extractor class where the URL alone does not choose it.
+- The responses are made up, short, and have only what the extractor looks at. No copies of real pages,
+  no real people.
 
 ## Style
 

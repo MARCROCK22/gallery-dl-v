@@ -1,7 +1,7 @@
 module util
 
 import math
-import rand
+import gallery_dl.random
 import gallery_dl.text
 import gallery_dl.value { Value }
 
@@ -19,9 +19,9 @@ pub fn (s Selection) get() f64 {
 	upper := s.upper or { return s.lower }
 	if s.integer {
 		low, high := i64(s.lower), i64(upper)
-		return f64(rand.i64_in_range(low, high + 1) or { low })
+		return f64(random.randint(low, high))
 	}
-	return s.lower + rand.f64() * (upper - s.lower)
+	return random.uniform(s.lower, upper)
 }
 
 @[params]

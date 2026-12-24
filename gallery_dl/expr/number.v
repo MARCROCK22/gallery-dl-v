@@ -537,7 +537,7 @@ fn place(d Decimal, places int) string {
 }
 
 // round_float is round(x, places).
-fn round_float(x f64, places i64) !f64 {
+pub fn round_float(x f64, places i64) !f64 {
 	if math.is_nan(x) || math.is_inf(x, 0) || x == 0 || places > 323 {
 		return x
 	}

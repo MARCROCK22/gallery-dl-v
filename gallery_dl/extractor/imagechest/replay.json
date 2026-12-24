@@ -1,0 +1,91 @@
+{
+ "cases": [
+  {"url": "https://imgchest.com/p/abcdefghijk",
+   "responses": [
+    {"url": "https://imgchest.com/p/abcdefghijk", "text": "<div id=\"app\" data-page=\"{&quot;props&quot;: {&quot;post&quot;: {&quot;id&quot;: 1, &quot;title&quot;: &quot;A &amp; \\&quot;b\\&quot;&quot;, &quot;tags&quot;: [{&quot;id&quot;: 1, &quot;name&quot;: &quot;one&quot;}, {&quot;id&quot;: 2, &quot;name&quot;: null}], &quot;files&quot;: [{&quot;id&quot;: &quot;f1&quot;, &quot;link&quot;: &quot;https://cdn.imgchest.com/files/f1.png&quot;, &quot;position&quot;: 1}, {&quot;id&quot;: &quot;f2&quot;, &quot;link&quot;: &quot;https://cdn.imgchest.com/files/f2.png&quot;, &quot;position&quot;: 2}]}}}\"></div>"}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "options": {"page-reverse": true},
+   "responses": [
+    {"url": "https://imgchest.com/p/abcdefghijk", "text": "<div id=\"app\" data-page=\"{&quot;props&quot;: {&quot;post&quot;: {&quot;title&quot;: &quot;x&quot;, &quot;tags&quot;: [], &quot;files&quot;: [{&quot;id&quot;: &quot;f1&quot;, &quot;link&quot;: &quot;https://cdn.imgchest.com/files/f1.png&quot;, &quot;position&quot;: 1}, {&quot;id&quot;: &quot;f2&quot;, &quot;link&quot;: &quot;https://cdn.imgchest.com/files/f2.png&quot;, &quot;position&quot;: 2, &quot;extension&quot;: &quot;gif&quot;}, {&quot;id&quot;: &quot;f3&quot;, &quot;link&quot;: &quot;https://cdn.imgchest.com/files/f3.png&quot;, &quot;position&quot;: 3}]}}}\"></div>"}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk",
+   "responses": [
+    {"url": "https://imgchest.com/p/abcdefghijk", "text": "<title>Not Found</title>"}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk",
+   "responses": [
+    {"url": "https://imgchest.com/p/abcdefghijk", "text": "<div data-page=\"{}\">"}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk",
+   "responses": [
+    {"url": "https://imgchest.com/p/abcdefghijk", "text": "<div id=\"app\" data-page=\"{&quot;props&quot;: {&quot;post&quot;: {&quot;tags&quot;: []}}}\"></div>"}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk",
+   "responses": [
+    {"url": "https://imgchest.com/p/abcdefghijk", "text": "<div id=\"app\" data-page=\"{&quot;props&quot;: {&quot;post&quot;: {&quot;tags&quot;: [], &quot;files&quot;: [{&quot;id&quot;: &quot;f1&quot;, &quot;link&quot;: &quot;https://cdn.imgchest.com/files/f1.png&quot;, &quot;position&quot;: 1}, {&quot;id&quot;: 2}]}}}\"></div>"}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk",
+   "responses": [
+    {"url": "https://imgchest.com/p/abcdefghijk", "text": "<div id=\"app\" data-page=\"{&quot;props&quot;: {&quot;post&quot;: {&quot;tags&quot;: [], &quot;files&quot;: null}}}\"></div>"}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk",
+   "responses": [
+    {"url": "https://imgchest.com/p/abcdefghijk", "text": "<div id=\"app\" data-page=\"{&quot;props&quot;: {&quot;post&quot;: {&quot;tags&quot;: null, &quot;files&quot;: []}}}\"></div>"}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk",
+   "responses": [
+    {"url": "https://imgchest.com/p/abcdefghijk", "text": "<div id=\"app\" data-page=\"{&quot;props&quot;: {&quot;post&quot;: {&quot;files&quot;: []}}}\"></div>"}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk",
+   "responses": [
+    {"url": "https://imgchest.com/p/abcdefghijk", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "options": {"access-token": "token"},
+   "responses": [
+    {"url": "https://api.imgchest.com/v1/post/abcdefghijk", "json": {"data": {"id": "abcdefghijk", "title": "x", "created": "2024-01-02T03:04:05.000000Z", "image_count": 2, "images": [{"id": "f1", "link": "https://cdn.imgchest.com/files/f1.png", "position": 1, "created": "2024-01-02T03:04:06.000000Z"}, {"id": "f2", "link": "https://cdn.imgchest.com/files/f2.png", "position": 2, "created": null}]}}}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "options": {"access-token": "token"},
+   "responses": [
+    {"url": "https://api.imgchest.com/v1/post/abcdefghijk", "status": 429, "reason": "Too Many Requests", "text": ""},
+    {"url": "https://api.imgchest.com/v1/post/abcdefghijk", "json": {"data": {"created": "x", "images": []}}}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "options": {"access-token": "token"},
+   "responses": [
+    {"url": "https://api.imgchest.com/v1/post/abcdefghijk", "status": 302, "reason": "Found", "headers": {"Location": "https://imgchest.com/login"}, "text": ""}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "options": {"access-token": "token"},
+   "responses": [
+    {"url": "https://api.imgchest.com/v1/post/abcdefghijk", "status": 404, "reason": "Not Found", "text": "no"}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "options": {"access-token": "token", "retries": 1},
+   "responses": [
+    {"url": "https://api.imgchest.com/v1/post/abcdefghijk", "status": 500, "reason": "Internal Server Error", "text": "no"}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "options": {"access-token": "token"},
+   "responses": [
+    {"url": "https://api.imgchest.com/v1/post/abcdefghijk", "json": {"data": {"images": []}}}
+   ]},
+  {"url": "www.imgchest.com/u/Some%20One",
+   "responses": [
+    {"url": "https://imgchest.com/api/posts?page=1&sort=new&tag=&q=&username=Some+One&nsfw=true", "json": {"data": [{"id": 1, "link": "https://imgchest.com/p/aaaaaaaaaaa"}, {"id": 2, "link": "https://imgchest.com/p/bbbbbbbbbbb"}]}},
+    {"url": "https://imgchest.com/api/posts?page=2&sort=new&tag=&q=&username=Some+One&nsfw=true", "json": {"data": [{"id": 3, "link": "https://imgchest.com/p/ccccccccccc"}]}},
+    {"url": "https://imgchest.com/api/posts?page=3&sort=new&tag=&q=&username=Some+One&nsfw=true", "json": {"data": []}}
+   ]},
+  {"url": "https://imgchest.com/u/a",
+   "responses": [
+    {"url": "https://imgchest.com/api/posts?*", "json": {"error": 1}}
+   ]},
+  {"url": "https://imgchest.com/u/b",
+   "responses": [
+    {"url": "https://imgchest.com/api/posts?*", "json": [1]}
+   ]},
+  {"url": "https://imgchest.com/u/c",
+   "responses": [
+    {"url": "https://imgchest.com/api/posts?*", "json": {"data": [{"id": 1}]}}
+   ]},
+  {"url": "https://imgchest.com/u/d",
+   "responses": [
+    {"url": "https://imgchest.com/api/posts?*", "text": "<html>"}
+   ]}
+ ]
+}

@@ -1,0 +1,423 @@
+[{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "gallery_id": "abcdefghijk", "id": 1, "tags": ["one", null], "title": "A & \"b\""}],
+  ["url", "https://cdn.imgchest.com/files/f1.png", {"count": 2, "extension": "png", "filename": "f1", "gallery_id": "abcdefghijk", "id": "f1", "link": "https://cdn.imgchest.com/files/f1.png", "num": 1, "position": 1, "tags": ["one", null], "title": "A & \"b\""}],
+  ["url", "https://cdn.imgchest.com/files/f2.png", {"count": 2, "extension": "png", "filename": "f2", "gallery_id": "abcdefghijk", "id": "f2", "link": "https://cdn.imgchest.com/files/f2.png", "num": 2, "position": 2, "tags": ["one", null], "title": "A & \"b\""}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/p/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "gallery_id": "abcdefghijk", "tags": [], "title": "x"}],
+  ["url", "https://cdn.imgchest.com/files/f3.png", {"count": 3, "extension": "png", "filename": "f3", "gallery_id": "abcdefghijk", "id": "f3", "link": "https://cdn.imgchest.com/files/f3.png", "num": 3, "position": 3, "tags": [], "title": "x"}],
+  ["url", "https://cdn.imgchest.com/files/f2.png", {"count": 3, "extension": "gif", "filename": "f3", "gallery_id": "abcdefghijk", "id": "f2", "link": "https://cdn.imgchest.com/files/f2.png", "num": 2, "position": 2, "tags": [], "title": "x"}],
+  ["url", "https://cdn.imgchest.com/files/f1.png", {"count": 3, "extension": "png", "filename": "f1", "gallery_id": "abcdefghijk", "id": "f1", "link": "https://cdn.imgchest.com/files/f1.png", "num": 1, "position": 1, "tags": [], "title": "x"}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/p/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["NotFoundError", "Requested gallery could not be found"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/p/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/p/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "gallery_id": "abcdefghijk", "tags": []}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/p/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "gallery_id": "abcdefghijk", "tags": []}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/p/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "gallery_id": "abcdefghijk", "tags": []}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/p/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/p/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["KeyError", "'tags'"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/p/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["NotFoundError", "Requested gallery could not be found"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/p/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 4,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "created": "2024-01-02T03:04:05.000000Z", "date": {"$date": "2024-01-02T03:04:05"}, "gallery_id": "abcdefghijk", "id": "abcdefghijk", "title": "x"}],
+  ["url", "https://cdn.imgchest.com/files/f1.png", {"count": 2, "created": "2024-01-02T03:04:06.000000Z", "date": {"$date": "2024-01-02T03:04:06"}, "extension": "png", "filename": "f1", "gallery_id": "abcdefghijk", "id": "f1", "link": "https://cdn.imgchest.com/files/f1.png", "num": 1, "position": 1, "title": "x"}],
+  ["url", "https://cdn.imgchest.com/files/f2.png", {"count": 2, "created": null, "date": {"$date": null}, "extension": "png", "filename": "f2", "gallery_id": "abcdefghijk", "id": "f2", "link": "https://cdn.imgchest.com/files/f2.png", "num": 2, "position": 2, "title": "x"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer token", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.imgchest.com/v1/post/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "imagechest", "Waiting for 10 minutes until 12:10:00 (rate limit)"]
+ ],
+ "messages": [
+  ["directory", {"count": 0, "created": "x", "date": {"$date": null}, "gallery_id": "abcdefghijk"}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer token", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.imgchest.com/v1/post/abcdefghijk"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.imgchest.com/v1/post/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["AuthenticationError", "Invalid API access token"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer token", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.imgchest.com/v1/post/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["AbortExtraction", "API request failed"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer token", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.imgchest.com/v1/post/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["AbortExtraction", "API request failed"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "imagechest", "'500 Internal Server Error' for 'https://api.imgchest.com/v1/post/abcdefghijk'"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer token", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.imgchest.com/v1/post/abcdefghijk"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.imgchest.com/v1/post/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "error": ["KeyError", "'created'"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer token", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.imgchest.com/v1/post/abcdefghijk"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://imgchest.com/p/aaaaaaaaaaa", {"_extractor": "ImagechestGalleryExtractor", "id": 1, "link": "https://imgchest.com/p/aaaaaaaaaaa"}],
+  ["queue", "https://imgchest.com/p/bbbbbbbbbbb", {"_extractor": "ImagechestGalleryExtractor", "id": 2, "link": "https://imgchest.com/p/bbbbbbbbbbb"}],
+  ["queue", "https://imgchest.com/p/ccccccccccc", {"_extractor": "ImagechestGalleryExtractor", "id": 3, "link": "https://imgchest.com/p/ccccccccccc"}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/api/posts?page=1&sort=new&tag=&q=&username=Some+One&nsfw=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imgchest.com/api/posts?page=2&sort=new&tag=&q=&username=Some+One&nsfw=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imgchest.com/api/posts?page=3&sort=new&tag=&q=&username=Some+One&nsfw=true"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/api/posts?page=1&sort=new&tag=&q=&username=a&nsfw=true"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/api/posts?page=1&sort=new&tag=&q=&username=b&nsfw=true"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestUserExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'link'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/api/posts?page=1&sort=new&tag=&q=&username=c&nsfw=true"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "imagechest",
+ "class": "ImagechestUserExtractor",
+ "directory": ["{category}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgchest.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgchest.com/api/posts?page=1&sort=new&tag=&q=&username=d&nsfw=true"}
+ ],
+ "root": "https://imgchest.com",
+ "status": 0,
+ "subcategory": "user"
+}]

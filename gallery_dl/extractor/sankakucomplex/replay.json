@@ -1,0 +1,39 @@
+{
+ "cases": [
+  {"url": "https://news.sankakucomplex.com/2024/01/02/some-title/",
+   "responses": [
+    {"url": "https://news.sankakucomplex.com/2024/01/02/some-title/?pg=X", "text": "<meta property=\"og:title\" content=\"Title &amp; more\"/><meta property=\"og:description\" content=\"Some &quot;text&quot;\"/>\n<meta property=\"article:published_time\" content=\"2024-01-02T03:04:05+00:00\"/>\n<div class=\"entry-content\"><img data-lazy-src=\"/wp-content/a-1.jpg-640x480.jpg\"/><img data-lazy-src=\"https://i.example.org/b.png\"/>\n<img data-lazy-src=\"https://i.example.org/b.png\"/><video><source type=\"x\" src=\"https://v.example.org/c.mp4\"></video><video><source src='/d.webm'></video>\n<iframe width=\"1\" src=\"https://www.example.org/embed/xyz\"></iframe></div></article>\n<div class=\"meta-tags\"><a>One</a>, <a>Two &amp; x</a>, <a>Three</a></div>"}
+   ]},
+  {"url": "https://www.sankakucomplex.com/2024/01/02/some-title", "options": {"videos": false, "embeds": true},
+   "responses": [
+    {"url": "https://news.sankakucomplex.com/2024/01/02/some-title/?pg=X", "text": "<meta property=\"og:title\" content=\"Title &amp; more\"/><meta property=\"og:description\" content=\"Some &quot;text&quot;\"/>\n<meta property=\"article:published_time\" content=\"2024-01-02T03:04:05+00:00\"/>\n<div class=\"entry-content\"><img data-lazy-src=\"/wp-content/a-1.jpg-640x480.jpg\"/><img data-lazy-src=\"https://i.example.org/b.png\"/>\n<img data-lazy-src=\"https://i.example.org/b.png\"/><video><source type=\"x\" src=\"https://v.example.org/c.mp4\"></video><video><source src='/d.webm'></video>\n<iframe width=\"1\" src=\"https://www.example.org/embed/xyz\"></iframe></div></article>\n<div class=\"meta-tags\"><a>One</a>, <a>Two &amp; x</a>, <a>Three</a></div>"}
+   ]},
+  {"url": "https://news.sankakucomplex.com/2024/01/02/empty",
+   "responses": [
+    {"url": "https://news.sankakucomplex.com/2024/01/02/empty/?pg=X", "text": "<html></html>"}
+   ]},
+  {"url": "https://news.sankakucomplex.com/2024/01/02/bad",
+   "responses": [
+    {"url": "https://news.sankakucomplex.com/2024/01/02/bad/?pg=X", "text": "<div class=\"entry-content\"><img data-lazy-src=\"\"/></article>"}
+   ]},
+  {"url": "https://news.sankakucomplex.com/2024/01/02/none",
+   "responses": [
+    {"url": "https://news.sankakucomplex.com/2024/01/02/none/?pg=X", "text": "", "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://news.sankakucomplex.com/tag/some-tag/",
+   "responses": [
+    {"url": "https://news.sankakucomplex.com/tag/some-tag/page/1/", "text": "<a data-direct=\"https://news.sankakucomplex.com/2024/01/02/a/\"><a data-direct=\"https://news.sankakucomplex.com/2024/01/02/a/\"><a data-direct=\"https://news.sankakucomplex.com/2024/01/01/b/\"><a data-direct=\"https://news.sankakucomplex.com/2024/01/02/a/\">"},
+    {"url": "https://news.sankakucomplex.com/tag/some-tag/page/2/", "text": "<a data-direct=\"https://news.sankakucomplex.com/2024/01/02/a/\">"},
+    {"url": "https://news.sankakucomplex.com/tag/some-tag/page/3/", "text": "", "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://www.sankakucomplex.com/author/some-one",
+   "responses": [
+    {"url": "https://news.sankakucomplex.com/author/some-one/page/1/", "text": "", "status": 403, "reason": "Forbidden"}
+   ]},
+  {"url": "https://news.sankakucomplex.com/category/x/page/2",
+   "responses": [
+    {"url": "https://news.sankakucomplex.com/category/x/page/1/", "text": ""},
+    {"url": "https://news.sankakucomplex.com/category/x/page/2/", "text": "", "status": 404, "reason": "Not Found"}
+   ]}
+ ]
+}

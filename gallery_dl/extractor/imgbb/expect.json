@@ -1,0 +1,347 @@
+[{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbAlbumExtractor",
+ "directory": ["{category}", "{user[name]:?//}{user[id]:? (/)/}", "{album[title]} ({album[id]})"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {"album": {"count": 1, "description": "d <", "id": "ALB", "title": "Album & one", "url": "https://ibb.co/album/ALB"}, "user": {"id": "u1", "name": "Some"}},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "title-1", "height": 600, "id": "id1", "name": "title-1.jpg", "size": 12345, "title": "Title 1 é", "url": "https://i.ibb.co/h1/title-1.jpg", "width": 800}],
+  ["url", "https://i.ibb.co/h1/title-1.jpg", "="],
+  ["directory", {"extension": "jpg", "filename": "title-2", "height": 600, "id": "id2", "name": "title-2.jpg", "size": 12345, "title": "Title 2 é", "url": "https://i.ibb.co/h2/title-2.jpg", "width": 800}],
+  ["url", "https://i.ibb.co/h2/title-2.jpg", "="],
+  ["directory", {"extension": "jpg", "filename": "title-3", "height": 600, "id": "id3", "name": "title-3.jpg", "size": 12345, "title": "Title 3 é", "url": "https://i.ibb.co/h3/title-3.jpg", "width": 800}],
+  ["url", "https://i.ibb.co/h3/title-3.jpg", "="],
+  ["directory", {"extension": "jpg", "filename": "title-4", "height": 600, "id": "id4", "name": "title-4.jpg", "size": 12345, "title": "Title 4 é", "url": "https://i.ibb.co/h4/title-4.jpg", "width": 800}],
+  ["url", "https://i.ibb.co/h4/title-4.jpg", "="]
+ ],
+ "order": [1, 1, 1, 1, 2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ibb.co/album/ALB?sort=date_desc&page=1"},
+  {"body": "sort=date_desc&page=2&pathname=%2Falbum%2FALB&action=list&seek=seek1&auth_token=tok", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-length": "83", "content-type": "application/x-www-form-urlencoded", "origin": "https://ibb.co", "referer": "https://ibb.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://ibb.co/json"},
+  {"body": "sort=date_desc&page=3&pathname=%2Falbum%2FALB&action=list&seek=seek2&auth_token=tok", "headers": "=", "method": "POST", "url": "https://ibb.co/json"},
+  {"body": "sort=date_desc&page=4&pathname=%2Falbum%2FALB&action=list&seek=seek3&auth_token=tok", "headers": "=", "method": "POST", "url": "https://ibb.co/json"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbAlbumExtractor",
+ "directory": ["{category}", "{user[name]:?//}{user[id]:? (/)/}", "{album[title]} ({album[id]})"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {"album": {"count": 1, "description": "d <", "id": "ALB", "title": "Album & one", "url": "https://ibb.co/album/ALB"}, "user": {"id": "u1", "name": "Some"}},
+ "log": [
+  ["info", "imgbb", "Logging in as user@example.org"]
+ ],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "title-1", "height": 600, "id": "id1", "name": "title-1.jpg", "size": 12345, "title": "Title 1 é", "url": "https://i.ibb.co/h1/title-1.jpg", "width": 800}],
+  ["url", "https://i.ibb.co/h1/title-1.jpg", "="]
+ ],
+ "order": [4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgbb.com/login"},
+  {"body": "auth_token=t1&login-subject=user%40example.org&password=secret", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "62", "content-type": "application/x-www-form-urlencoded", "referer": "https://imgbb.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://imgbb.com/login"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "PHPSESSID=s1; LID=l1", "referer": "https://imgbb.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgbb.com/"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ibb.co/album/ALB"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbUserExtractor",
+ "directory": ["{category}", "{user[name]} ({user[id]})"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {"user": {"id": "u1", "name": "Some"}},
+ "log": [
+  ["info", "imgbb", "Logging in as user@example.org"]
+ ],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "title-1", "height": 600, "id": "id1", "name": "title-1.jpg", "size": 12345, "title": "Title 1 é", "url": "https://i.ibb.co/h1/title-1.jpg", "width": 800}],
+  ["url", "https://i.ibb.co/h1/title-1.jpg", "="]
+ ],
+ "order": [4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgbb.com/login"},
+  {"body": "auth_token=t1&login-subject=user%40example.org&password=secret", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "62", "content-type": "application/x-www-form-urlencoded", "referer": "https://imgbb.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://imgbb.com/login"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "PHPSESSID=s1; LID=l1", "referer": "https://imgbb.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgbb.com/"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "LID=l1; PHPSESSID=s1", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://user.imgbb.com/"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbAlbumExtractor",
+ "directory": ["{category}", "{user[name]:?//}{user[id]:? (/)/}", "{album[title]} ({album[id]})"],
+ "error": ["AuthenticationError", "Invalid login credentials"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "imgbb", "Logging in as user@example.org"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgbb.com/login"},
+  {"body": "auth_token=&login-subject=user%40example.org&password=secret", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "60", "content-type": "application/x-www-form-urlencoded", "referer": "https://imgbb.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://imgbb.com/login"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbAlbumExtractor",
+ "directory": ["{category}", "{user[name]:?//}{user[id]:? (/)/}", "{album[title]} ({album[id]})"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {"album": {"count": 1, "description": "d <", "id": "ALB", "title": "Album & one", "url": "https://ibb.co/album/ALB"}, "user": null},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "title-1", "height": 600, "id": "id1", "name": "title-1.jpg", "size": 12345, "title": "Title 1 é", "url": "https://i.ibb.co/h1/title-1.jpg", "width": 800}],
+  ["url", "https://i.ibb.co/h1/title-1.jpg", "="],
+  ["directory", {"extension": "jpg", "filename": "title-2", "height": 600, "id": "id2", "name": "title-2.jpg", "size": 12345, "title": "Title 2 é", "url": "https://i.ibb.co/h2/title-2.jpg", "width": 800}],
+  ["url", "https://i.ibb.co/h2/title-2.jpg", "="]
+ ],
+ "order": [1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ibb.co/album/ALB"},
+  {"body": "pathname=%2Falbum%2FALB&action=list&page=2&seek=seek1", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-length": "53", "content-type": "application/x-www-form-urlencoded", "origin": "https://ibb.co", "referer": "https://ibb.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://ibb.co/json"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbAlbumExtractor",
+ "directory": ["{category}", "{user[name]:?//}{user[id]:? (/)/}", "{album[title]} ({album[id]})"],
+ "error": ["TypeError", "unsupported operand type(s) for +: 'NoneType' and 'str'"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {"album": {"count": 0, "description": "", "id": "", "title": "", "url": ""}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ibb.co/album/ALB"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbAlbumExtractor",
+ "directory": ["{category}", "{user[name]:?//}{user[id]:? (/)/}", "{album[title]} ({album[id]})"],
+ "error": ["KeyError", "'image'"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {"album": {"count": 1, "description": "d <", "id": "ALB", "title": "Album & one", "url": "https://ibb.co/album/ALB"}, "user": {"id": "u1", "name": "Some"}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ibb.co/album/ALB"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbAlbumExtractor",
+ "directory": ["{category}", "{user[name]:?//}{user[id]:? (/)/}", "{album[title]} ({album[id]})"],
+ "error": ["KeyError", "'html'"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {"album": {"count": 1, "description": "d <", "id": "ALB", "title": "Album & one", "url": "https://ibb.co/album/ALB"}, "user": {"id": "u1", "name": "Some"}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ibb.co/album/ALB"},
+  {"body": "pathname=%2Falbum%2FALB&action=list&page=2&seek=seek1&auth_token=tok", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-length": "68", "content-type": "application/x-www-form-urlencoded", "origin": "https://ibb.co", "referer": "https://ibb.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://ibb.co/json"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbImageExtractor",
+ "directory": ["{category}", "{user[name]:?//}{user[id]:? (/)/}", "{album[title]} ({album[id]})"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album": {"id": "ALB", "title": "Album & one"}, "date": {"$date": "2024-01-02T03:04:05"}, "extension": "png", "filename": "a-b", "height": 20, "id": "ABC", "title": "A & b", "url": "https://i.ibb.co/x/a-b.png", "user": {"id": "u1", "name": "Some"}, "width": 10}],
+  ["url", "https://i.ibb.co/x/a-b.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ibb.co/ABC"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbImageExtractor",
+ "directory": ["{category}", "{user[name]:?//}{user[id]:? (/)/}", "{album[title]} ({album[id]})"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album": null, "date": {"$date": "2024-01-02T03:04:05"}, "extension": "png", "filename": "a-b", "height": 20, "id": "ABC", "title": "A & b", "url": "https://i.ibb.co/x/a-b.png", "user": {"id": "u1", "name": "Some"}, "width": 10}],
+  ["url", "https://i.ibb.co/x/a-b.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ibb.co/ABC"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbImageExtractor",
+ "directory": ["{category}", "{user[name]:?//}{user[id]:? (/)/}", "{album[title]} ({album[id]})"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ibb.co/ABC"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbUserExtractor",
+ "directory": ["{category}", "{user[name]} ({user[id]})"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {"user": {"id": "u1", "name": "Some"}},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "title-1", "height": 600, "id": "id1", "name": "title-1.jpg", "size": 12345, "title": "Title 1 é", "url": "https://i.ibb.co/h1/title-1.jpg", "width": 800}],
+  ["url", "https://i.ibb.co/h1/title-1.jpg", "="],
+  ["directory", {"extension": "jpg", "filename": "title-2", "height": 600, "id": "id2", "name": "title-2.jpg", "size": 12345, "title": "Title 2 é", "url": "https://i.ibb.co/h2/title-2.jpg", "width": 800}],
+  ["url", "https://i.ibb.co/h2/title-2.jpg", "="]
+ ],
+ "order": [1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://some-user.imgbb.com/?list=images"},
+  {"body": "list=images&pathname=%2F&action=list&page=2&seek=seek1&auth_token=tok", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "content-length": "69", "content-type": "application/x-www-form-urlencoded", "origin": "https://ibb.co", "referer": "https://ibb.co/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://some-user.imgbb.com/json"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbUserExtractor",
+ "directory": ["{category}", "{user[name]} ({user[id]})"],
+ "error": ["NotFoundError", "Requested user could not be found"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://user.imgbb.com/"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbUserExtractor",
+ "directory": ["{category}", "{user[name]} ({user[id]})"],
+ "error": ["AuthRequired", "username & password or authenticated cookies needed to access this profile ('HTTP redirect to https://imgbb.com/login')"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://user.imgbb.com/"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbUserExtractor",
+ "directory": ["{category}", "{user[name]} ({user[id]})"],
+ "error": ["AbortExtraction", "HTTP redirect to /x"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://user.imgbb.com/"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{user[id]} {id}",
+ "basecategory": "",
+ "category": "imgbb",
+ "class": "ImgbbUserExtractor",
+ "directory": ["{category}", "{user[name]} ({user[id]})"],
+ "error": ["AbortExtraction", "HTTP redirect to "],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ibb.co/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://user.imgbb.com/"}
+ ],
+ "root": "https://ibb.co",
+ "status": 0,
+ "subcategory": "user"
+}]

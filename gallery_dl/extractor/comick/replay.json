@@ -1,0 +1,44 @@
+{
+ "responses": [
+  {"url": "https://comick.io/comic/some-manga", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"comic\": {\"title\": \"Some Manga\", \"id\": 12, \"hid\": \"aBc1\", \"slug\": \"some-manga\", \"desc\": \"About & more\", \"md_titles\": [{\"title\": \"\\u3042\\u308b\\u6f2b\\u753b\"}, {\"title\": \"Some Manga\"}], \"md_comic_md_genres\": [{\"md_genres\": {\"group\": \"Genre\", \"name\": \"Comedy\"}}, {\"md_genres\": {\"group\": \"Genre\", \"name\": \"Drama\"}}, {\"md_genres\": {\"group\": \"Theme\", \"name\": \"Animals\"}}, {\"md_genres\": {\"group\": \"Format\", \"name\": \"Full Color\"}}], \"mu_comics\": {\"mu_comic_categories\": [{\"mu_categories\": {\"title\": \"Cat/s\"}}], \"mu_comic_publishers\": [{\"mu_publishers\": {\"title\": \"Some House\"}}]}, \"year\": 2023, \"iso639_1\": \"ja\", \"content_rating\": \"safe\", \"follow_rank\": 321, \"bayesian_rating\": \"7.89\", \"status\": 1, \"links\": {\"al\": \"1\"}}, \"artists\": [{\"name\": \"Artist\"}], \"authors\": [{\"name\": \"Author\"}], \"demographic\": \"Seinen\", \"matureContent\": false}}, \"buildId\": \"b1\"}</script></html>"},
+  {"url": "https://comick.io/comic/other", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"comic\": {\"title\": \"Some Manga\", \"id\": 12, \"hid\": \"aBc1\", \"slug\": \"other\", \"desc\": \"About & more\", \"md_titles\": [{\"title\": \"\\u3042\\u308b\\u6f2b\\u753b\"}, {\"title\": \"Some Manga\"}], \"md_comic_md_genres\": [], \"mu_comics\": null, \"year\": null, \"iso639_1\": \"ja\", \"content_rating\": \"safe\", \"follow_rank\": 321, \"bayesian_rating\": null, \"status\": 2, \"links\": {\"al\": \"1\"}}, \"artists\": [{\"name\": \"Artist\"}], \"authors\": [{\"name\": \"Author\"}], \"demographic\": \"Seinen\", \"matureContent\": false}}, \"buildId\": \"b1\"}</script></html>"}
+ ],
+ "cases": [
+  {"url": "https://comick.io/comic/some-manga/cover",
+   "responses": [
+    {"url": "https://comick.io/comic/some-manga/cover", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"comic\": {\"md_covers\": [{\"id\": 1, \"b2key\": \"a.jpg\", \"w\": 10, \"h\": 20, \"s\": 300, \"locale\": \"ja\", \"vol\": \"1\"}, {\"id\": 2, \"b2key\": \"b.png\", \"w\": 20, \"h\": 40, \"s\": 300, \"locale\": \"en\", \"vol\": null}, {\"id\": 3, \"b2key\": \"c.jpg\", \"w\": 30, \"h\": 60, \"s\": 300, \"locale\": \"ja\", \"vol\": \"2.5\"}]}}}, \"buildId\": \"b1\"}</script></html>"}
+   ]},
+  {"url": "https://comick.io/comic/some-manga/cover", "options": {"page-reverse": true},
+   "responses": [
+    {"url": "https://comick.io/comic/some-manga/cover", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"comic\": {\"md_covers\": [{\"id\": 1, \"b2key\": \"a.jpg\", \"w\": 10, \"h\": 20, \"s\": 300, \"locale\": \"ja\", \"vol\": \"1\"}, {\"id\": 2, \"b2key\": \"b.jpg\", \"w\": 20, \"h\": 40, \"s\": 300, \"locale\": \"ja\", \"vol\": \"2\"}]}}}, \"buildId\": \"b1\"}</script></html>"}
+   ]},
+  {"url": "https://comick.io/comic/some-manga/cover",
+   "responses": [
+    {"url": "https://comick.io/comic/some-manga/cover", "text": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"comic\": {\"md_covers\": [{\"id\": 1, \"b2key\": null, \"w\": 10, \"h\": 20, \"s\": 300, \"locale\": \"ja\", \"vol\": \"1\"}]}}}, \"buildId\": \"b1\"}</script></html>"}
+   ]},
+  {"url": "https://comick.io/comic/some-manga/hid1-chapter-10.5-en"},
+  {"url": "https://comick.io/comic/some-manga",
+   "responses": [
+    {"url": "https://api.comick.io/comic/aBc1/chapters?page=1&chap-order=1", "json": {"limit": 2, "total": 7, "chapters": [{"id": 1, "hid": "c1", "chap": "1", "vol": "1", "lang": "en", "title": null, "group_name": ["One Scans", "Two"]}, {"id": 1, "hid": "c2", "chap": "2.5", "vol": null, "lang": "es-419", "title": null, "group_name": ["One Scans", "Two"]}]}},
+    {"url": "https://api.comick.io/comic/aBc1/chapters?page=2&chap-order=1", "json": {"limit": 2, "total": 7, "chapters": [{"id": 1, "hid": "c3", "chap": null, "vol": "3", "lang": "en", "title": null, "group_name": ["One Scans", "Two"]}, {"id": 1, "hid": "c4", "chap": null, "vol": null, "lang": "en", "title": null, "group_name": ["One Scans", "Two"]}]}},
+    {"url": "https://api.comick.io/comic/aBc1/chapters?page=3&chap-order=1", "json": {"limit": 2, "total": 7, "chapters": []}},
+    {"url": "https://api.comick.io/comic/aBc1/chapters?page=4&chap-order=1", "json": {"limit": 2, "total": 7, "chapters": [{"id": 1, "hid": "c7", "chap": "", "vol": "", "lang": "en", "title": null, "group_name": ["One Scans", "Two"]}]}}
+   ]},
+  {"url": "https://comick.io/comic/other?lang=en&lang=fr&chap-order=0&page=3&group=One+Scans",
+   "responses": [
+    {"url": "https://api.comick.io/comic/aBc1/chapters?lang=en%2Cfr&page=3&chap-order=0", "json": {"limit": 1, "total": 3, "chapters": [{"id": 1, "hid": "c1", "chap": "1", "vol": "1", "lang": "en", "title": null, "group_name": ["One Scans", "Two"]}, {"id": 1, "hid": "c2", "chap": "2", "vol": "1", "lang": "en", "title": null, "group_name": null}, {"id": 1, "hid": "c3", "chap": "3", "vol": "1", "lang": "en", "title": null, "group_name": ["Two"]}]}}
+   ]},
+  {"url": "https://comick.io/comic/some-manga/?date-order=1&chap-order=0&group=0", "options": {"lang": ["fr", "id"]},
+   "responses": [
+    {"url": "https://api.comick.io/comic/aBc1/chapters?lang=fr%2Cid&page=1&date-order=1", "json": {"limit": 60, "total": 1, "chapters": [{"id": 1, "hid": "c1", "chap": "1", "vol": "1", "lang": "en", "title": null, "group_name": ["One Scans", "Two"]}]}}
+   ]},
+  {"url": "https://comick.io/comic/some-manga", "options": {"lang": "fr,id", "chapter-reverse": true},
+   "responses": [
+    {"url": "https://api.comick.io/comic/aBc1/chapters?lang=fr%2Cid&page=1&chap-order=0", "json": {"limit": 60, "total": 0, "chapters": []}}
+   ]},
+  {"url": "https://comick.io/comic/some-manga",
+   "responses": [
+    {"url": "https://comick.io/comic/some-manga", "text": "<html></html>"}
+   ]}
+ ]
+}

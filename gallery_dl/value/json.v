@@ -335,6 +335,7 @@ pub:
 	sort_keys    bool
 	item_sep     string = ','
 	key_sep      string = ':'
+	indent_with  string = ' ' // what every one of `indent` is
 }
 
 // json_dumps is gallery-dl's util.json_dumps: without spaces unless `indent` is given.
@@ -352,18 +353,29 @@ pub fn json_dumps(x Value, o JsonOptions) string {
 	return sb.str()
 }
 
-fn json_newline(mut sb strings.Builder, indent int, level int) {
-	if indent >= 0 {
+fn json_newline(mut sb strings.Builder, o JsonOptions, level int) {
+	if o.indent >= 0 {
 		sb.write_u8(`\n`)
-		for _ in 0 .. indent * level {
-			sb.write_u8(` `)
+		for _ in 0 .. o.indent * level {
+			sb.write_string(o.indent_with)
 		}
+	}
+}
+
+// json_key is the string that json.dumps writes for a key that is not a string.
+fn json_key(k Value) string {
+	return match k.kind {
+		.null, .custom_none { 'null' }
+		.boolean {
+			if k.num != 0 { 'true' } else { 'false' }
+		}
+		else { k.str() }
 	}
 }
 
 fn json_write(mut sb strings.Builder, x Value, o JsonOptions, level int) {
 	match x.kind {
-		.null {
+		.null, .custom_none {
 			sb.write_string('null')
 		}
 		.boolean {
@@ -387,7 +399,7 @@ fn json_write(mut sb strings.Builder, x Value, o JsonOptions, level int) {
 				float_repr(f)
 			})
 		}
-		.list {
+		.list, .tuple {
 			a := x.list_ref().a
 			if a.len == 0 {
 				sb.write_string('[]')
@@ -398,10 +410,10 @@ fn json_write(mut sb strings.Builder, x Value, o JsonOptions, level int) {
 				if i > 0 {
 					sb.write_string(o.item_sep)
 				}
-				json_newline(mut sb, o.indent, level + 1)
+				json_newline(mut sb, o, level + 1)
 				json_write(mut sb, e, o, level + 1)
 			}
-			json_newline(mut sb, o.indent, level)
+			json_newline(mut sb, o, level)
 			sb.write_u8(`]`)
 		}
 		.dict {
@@ -416,12 +428,12 @@ fn json_write(mut sb strings.Builder, x Value, o JsonOptions, level int) {
 				if i > 0 {
 					sb.write_string(o.item_sep)
 				}
-				json_newline(mut sb, o.indent, level + 1)
-				json_write_string(mut sb, k, o.ensure_ascii)
+				json_newline(mut sb, o, level + 1)
+				json_write_string(mut sb, if key := d.keys[k] { json_key(key) } else { k }, o.ensure_ascii)
 				sb.write_string(o.key_sep)
 				json_write(mut sb, d.m[k] or { none_ }, o, level + 1)
 			}
-			json_newline(mut sb, o.indent, level)
+			json_newline(mut sb, o, level)
 			sb.write_u8(`}`)
 		}
 		else {

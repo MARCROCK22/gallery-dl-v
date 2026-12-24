@@ -257,7 +257,13 @@ pub fn (d DateTime) repr() string {
 	if d.microsecond != 0 {
 		parts << d.microsecond
 	}
-	return 'datetime.datetime(' + parts.map(it.str()).join(', ') + ')'
+	off := d.offset or { return 'datetime.datetime(' + parts.map(it.str()).join(', ') + ')' }
+	tz := if off == 0 {
+		'datetime.timezone.utc'
+	} else {
+		'datetime.timezone(' + TimeDelta{i64(off) * 1_000_000}.repr() + ')'
+	}
+	return 'datetime.datetime(' + parts.map(it.str()).join(', ') + ', tzinfo=${tz})'
 }
 
 // strftime formats the date as Python's strftime does in the C locale.
@@ -369,7 +375,9 @@ pub fn (t TimeDelta) total_seconds() f64 {
 	return f64(t.micros) / 1_000_000
 }
 
-pub fn (t TimeDelta) str() string {
+// parts are the days, seconds and microseconds of Python's timedelta; only the days can be
+// negative.
+pub fn (t TimeDelta) parts() (i64, i64, i64) {
 	mut secs := t.micros / 1_000_000
 	mut us := t.micros % 1_000_000
 	if us < 0 {
@@ -382,6 +390,26 @@ pub fn (t TimeDelta) str() string {
 		rest += 86400
 		days--
 	}
+	return days, rest, us
+}
+
+pub fn (t TimeDelta) repr() string {
+	days, secs, us := t.parts()
+	mut args := []string{}
+	if days != 0 {
+		args << 'days=${days}'
+	}
+	if secs != 0 {
+		args << 'seconds=${secs}'
+	}
+	if us != 0 {
+		args << 'microseconds=${us}'
+	}
+	return 'datetime.timedelta(' + (if args.len == 0 { '0' } else { args.join(', ') }) + ')'
+}
+
+pub fn (t TimeDelta) str() string {
+	days, rest, us := t.parts()
 	mut s := '${rest / 3600}:${rest % 3600 / 60:02}:${rest % 60:02}'
 	if us != 0 {
 		s += '.${us:06}'

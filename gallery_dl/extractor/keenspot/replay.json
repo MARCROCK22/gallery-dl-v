@@ -1,0 +1,82 @@
+{
+ "cases": [
+  {"url": "http://SomeComic.keenspot.com/",
+   "responses": [
+    {"url": "http://somecomic.keenspot.com/", "text": "<link rel=\"first\" href=\"/d/1.html\">"},
+    {"url": "http://somecomic.keenspot.com/d/1.html", "text": "<img class=\"ksc\" src=\"/ads/x.js\"><img class=\"ksc\" src=\"/comics/a%20b.PNG\"><img class=\"ksc\" src=\"https://www.youtube.com/embed/abc\"><img class=\"ksc\" src=\"http://cdn.example.org/c.gif\"><link rel=\"next\" href=\"/d/2.html\">"},
+    {"url": "http://somecomic.keenspot.com/d/2.html", "text": "<img class=\"ksc\" src=\"/comics/2.jpg\"><link rel=\"next\" href=\"/d/2.html\">"}
+   ]},
+  {"url": "somecomic.keenspot.com/d/5.html",
+   "responses": [
+    {"url": "http://somecomic.keenspot.com/", "text": "<link rel=\"first\" href=\"/d/1.html\">"},
+    {"url": "http://somecomic.keenspot.com/d/5.html", "text": "no image here"}
+   ]},
+  {"url": "http://porcelain.keenspot.com",
+   "responses": [
+    {"url": "http://porcelain.keenspot.com/", "text": "<link rel=\"first\" href=\"/archive/1\">"},
+    {"url": "http://porcelain.keenspot.com/archive/1", "text": "<img class=\"ksc\" src=\"/1.png\"><a id=\"porArchivetop_\" href=\"/archive/2\">"},
+    {"url": "http://porcelain.keenspot.com/archive/2", "text": "<img class=\"ksc\" src=\"/2.png\">"}
+   ]},
+  {"url": "http://idcomic.keenspot.com/",
+   "responses": [
+    {"url": "http://idcomic.keenspot.com/", "text": "<a href=\"/d/19990101.html\"><img id=\"first_day1\"></a>"},
+    {"url": "http://idcomic.keenspot.com/d/19990101.html", "text": "<img class=\"ksc\" src=\"/1.png\"><a href=\"/d/2.html\"><img id=\"next_day1\"></a>"},
+    {"url": "http://idcomic.keenspot.com/d/2.html", "text": "<img class=\"ksc\" src=\"/2.png\">"}
+   ]},
+  {"url": "http://idcomic.keenspot.com/",
+   "responses": [
+    {"url": "http://idcomic.keenspot.com/", "text": "<a href=\"/d/1.html\">FIRST PAGE</a>"},
+    {"url": "http://idcomic.keenspot.com/d/1.html", "text": "<img class=\"ksc\">"}
+   ]},
+  {"url": "http://idcomic.keenspot.com/",
+   "responses": [
+    {"url": "http://idcomic.keenspot.com/", "text": "<a href=\"/d/1.html\">FIRST PAGE</a>"},
+    {"url": "http://idcomic.keenspot.com/d/1.html", "text": "<img class=\"ksc\" src=\"\">"}
+   ]},
+  {"url": "http://lastblood.keenspot.com/",
+   "responses": [
+    {"url": "http://lastblood.keenspot.com/", "text": "<a href=\"/comic/1/\">FIRST PAGE</a>"},
+    {"url": "http://lastblood.keenspot.com/comic/1/", "text": "<div id=\"comic\"><img src=\"/c/1.jpg\"></div><link rel='next' href='/comic/2/'>"},
+    {"url": "http://lastblood.keenspot.com/comic/2/", "text": "<div id=\"comic\"><img src=\"/c/2.jpg\"></div>"}
+   ]},
+  {"url": "http://partcomic.keenspot.com/",
+   "responses": [
+    {"url": "http://partcomic.keenspot.com/", "text": "<a href=\"/no\"></a><div id=\"kscomicpart\"><a href=\"/1.html\">"},
+    {"url": "http://partcomic.keenspot.com/1.html", "text": "<img class=\"ksc\" src=\"1.jpg\"><a href=\"/archive.html\">all</a><a href=\"/2.html\">"},
+    {"url": "http://partcomic.keenspot.com/2.html", "text": "<img class=\"ksc\" src=\"/2.jpg\"><a href=\"/archive.html\">all</a>"}
+   ]},
+  {"url": "http://twocomic.keenspot.com/",
+   "responses": [
+    {"url": "http://twocomic.keenspot.com/", "text": "<a href=\"/comic/1/\">First Comic</a>"},
+    {"url": "http://twocomic.keenspot.com/comic/1/", "text": "<header></header><img src=\"/c/1.jpg\"><a href=\"/archive\" class=\"navarchive\"></a><a href=\"/comic/1/\">"}
+   ]},
+  {"url": "http://flipcomic.keenspot.com/",
+   "responses": [
+    {"url": "http://flipcomic.keenspot.com/", "text": "<a href=\"/p/1.php\"><img id=\"flip_FirstDay\"></a>"},
+    {"url": "http://flipcomic.keenspot.com/p/1.php", "text": "<img class=\"flip_Pages ksc\" src=\"/c/1.jpg\"><img class=\"ksc\" src=\"/no.jpg\"><img id=\"flip_ArcButton\"><a href=\"/p/2.php\">"},
+    {"url": "http://flipcomic.keenspot.com/p/2.php", "text": ""}
+   ]},
+  {"url": "http://unknown.keenspot.com",
+   "responses": [
+    {"url": "http://unknown.keenspot.com/", "text": "<html></html>"}
+   ]},
+  {"url": "http://unknown.keenspot.com/page/1",
+   "responses": [
+    {"url": "http://unknown.keenspot.com/", "text": "<html></html>"},
+    {"url": "http://unknown.keenspot.com/page/1", "text": "<a href=\"/page/2\"><img class=\"ksc\" src=\"/1.jpg\">"},
+    {"url": "http://unknown.keenspot.com/page/2", "text": ""}
+   ]},
+  {"url": "http://brawlinthefamily.keenspot.com/",
+   "responses": [
+    {"url": "http://brawlinthefamily.keenspot.com/", "text": ""},
+    {"url": "http://brawlinthefamily.keenspot.com/comic/theshowdown/", "text": "<div id=\"comic\"><img src=\"http://brawl.example.org/1.png\"></div><a href=\"/comic/2/\" class=\"comic-nav-next\">"},
+    {"url": "http://brawlinthefamily.keenspot.com/comic/2/", "text": "<div id=\"comic\"><img src=\"/2.png\"></div><a href=\"/?random&amp;nocache=1\" class=\"comic-nav-next\">"}
+   ]},
+  {"url": "http://moved.keenspot.com/",
+   "responses": [
+    {"url": "http://moved.keenspot.com/", "status": 302, "reason": "Found", "headers": {"Location": "http://www.moved.example.org/home/index.html"}, "text": ""},
+    {"url": "http://www.moved.example.org/home/index.html", "text": "<link rel=\"first\" href=\"/1\">"},
+    {"url": "http://www.moved.example.org/1", "text": "<img class=\"ksc\" src=\"/i/1.jpg\">"}
+   ]}
+ ]
+}

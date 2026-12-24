@@ -163,6 +163,9 @@ pub fn index(s string, sub string, pos int) ?int {
 	if pos > s.len {
 		return none
 	}
+	if pos < 0 && s.len + pos > 0 {
+		return index(s, sub, s.len + pos)
+	}
 	if pos <= 0 {
 		return s.index(sub)
 	}

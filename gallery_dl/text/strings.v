@@ -158,33 +158,6 @@ pub fn splitlines(s string) []string {
 	return res
 }
 
-// lower is Python's s.lower().
-pub fn lower(s string) string {
-	if s.is_ascii() {
-		return s.to_lower()
-	}
-	mut out := []rune{cap: s.len}
-	runes := s.runes()
-	for i, r in runes {
-		match r {
-			0x130 {
-				// İ
-				out << [`i`, rune(0x307)]
-			}
-			0x3a3 {
-				// a sigma at the end of a word
-				before := i > 0 && unicode.is_letter(runes[i - 1])
-				after := i + 1 < runes.len && unicode.is_letter(runes[i + 1])
-				out << if before && !after { rune(0x3c2) } else { rune(0x3c3) }
-			}
-			else {
-				out << unicode.to_lower(r)
-			}
-		}
-	}
-	return out.string()
-}
-
 // upper is Python's s.upper().
 pub fn upper(s string) string {
 	if s.is_ascii() {
@@ -208,35 +181,84 @@ pub fn upper(s string) string {
 	return out.string()
 }
 
+// capwords is Python's string.capwords(s).
+pub fn capwords(s string) string {
+	return split_ws(s).map(capitalize(it)).join(' ')
+}
+
+// lower is Python's s.lower().
+pub fn lower(s string) string {
+	if s.is_ascii() {
+		return s.to_lower()
+	}
+	return lower_from(s.runes(), 0)
+}
+
+// lower_from is the lower case of the characters from `start` on.
+fn lower_from(runes []rune, start int) string {
+	mut out := []rune{cap: runes.len}
+	for i in start .. runes.len {
+		write_lower(mut out, runes, i)
+	}
+	return out.string()
+}
+
+fn write_lower(mut out []rune, runes []rune, i int) {
+	match runes[i] {
+		0x130 {
+			// İ
+			out << [`i`, rune(0x307)]
+		}
+		0x3a3 {
+			// a sigma at the end of a word
+			before := i > 0 && unicode.is_letter(runes[i - 1])
+			after := i + 1 < runes.len && unicode.is_letter(runes[i + 1])
+			out << if before && !after { rune(0x3c2) } else { rune(0x3c3) }
+		}
+		else {
+			out << unicode.to_lower(runes[i])
+		}
+	}
+}
+
+fn write_title(mut out []rune, r rune) {
+	match r {
+		0xdf { out << [`S`, `s`] }
+		0x149 { out << [rune(0x2bc), `N`] }
+		0x1f0 { out << [`J`, rune(0x30c)] }
+		0xfb00 { out << [`F`, `f`] }
+		0xfb01 { out << [`F`, `i`] }
+		0xfb02 { out << [`F`, `l`] }
+		0xfb03 { out << [`F`, `f`, `i`] }
+		0xfb04 { out << [`F`, `f`, `l`] }
+		0xfb05, 0xfb06 { out << [`S`, `t`] }
+		else { out << unicode.to_title(r) }
+	}
+}
+
 // capitalize is Python's s.capitalize().
 pub fn capitalize(s string) string {
 	runes := s.runes()
 	if runes.len == 0 {
 		return s
 	}
-	first := if runes[0] == 0xdf { 'Ss' } else { unicode.to_title(runes[0]).str() }
-	return first + lower(runes[1..].string())
-}
-
-// capwords is Python's string.capwords(s).
-pub fn capwords(s string) string {
-	return split_ws(s).map(capitalize(it)).join(' ')
+	mut out := []rune{cap: runes.len}
+	write_title(mut out, runes[0])
+	return out.string() + lower_from(runes, 1)
 }
 
 // title is Python's s.title().
 pub fn title(s string) string {
-	mut out := []rune{cap: s.len}
+	runes := s.runes()
+	mut out := []rune{cap: runes.len}
 	mut cased := false
-	for r in s.runes() {
-		is_cased := unicode.is_upper(r) || unicode.is_lower(r) || unicode.to_title(r) != r
-		out << if !is_cased {
-			r
-		} else if cased {
-			unicode.to_lower(r)
+	for i, r in runes {
+		if cased {
+			write_lower(mut out, runes, i)
 		} else {
-			unicode.to_title(r)
+			write_title(mut out, r)
 		}
-		cased = is_cased
+		cased = unicode.is_upper(r) || unicode.is_lower(r) || unicode.is_title(r)
 	}
 	return out.string()
 }

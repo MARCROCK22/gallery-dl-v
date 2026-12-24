@@ -385,9 +385,9 @@ fn test_parse_int() {
 	assert parse_int('123.456') == 0
 	assert parse_int('zzz') == 0
 	assert parse_int([v(1), v(2), v(3)]) == 0
-	assert parse_int({
+	assert parse_int(value.dict({
 		'1': v(2)
-	}) == 0
+	})) == 0
 
 	for x in invalid {
 		assert parse_int(x, 7) == 7

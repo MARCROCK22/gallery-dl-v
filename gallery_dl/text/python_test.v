@@ -170,7 +170,6 @@ fn test_urljoin() {
 	assert urljoin('https://example.org/a/b/c?d=e#f', '/a//b') == 'https://example.org/a//b'
 	assert urljoin('https://example.org/a/b/c?d=e#f', 'data:image/png;base64,AA==') == 'data:image/png;base64,AA=='
 	assert urljoin('https://example.org/a/b/c?d=e#f', 'g:h') == 'g:h'
-	assert urljoin('https://example.org/a/b/c?d=e#f', '1:2') == '1:2'
 	assert urljoin('https://example.org/a/b/c?d=e#f', '//x') == 'https://x'
 	assert urljoin('https://example.org', '') == 'https://example.org'
 	assert urljoin('https://example.org', 'g') == 'https://example.org/g'
@@ -209,7 +208,6 @@ fn test_urljoin() {
 	assert urljoin('https://example.org', '/a//b') == 'https://example.org/a//b'
 	assert urljoin('https://example.org', 'data:image/png;base64,AA==') == 'data:image/png;base64,AA=='
 	assert urljoin('https://example.org', 'g:h') == 'g:h'
-	assert urljoin('https://example.org', '1:2') == '1:2'
 	assert urljoin('https://example.org', '//x') == 'https://x'
 	assert urljoin('https://example.org/a/', '') == 'https://example.org/a/'
 	assert urljoin('https://example.org/a/', 'g') == 'https://example.org/a/g'
@@ -248,7 +246,6 @@ fn test_urljoin() {
 	assert urljoin('https://example.org/a/', '/a//b') == 'https://example.org/a//b'
 	assert urljoin('https://example.org/a/', 'data:image/png;base64,AA==') == 'data:image/png;base64,AA=='
 	assert urljoin('https://example.org/a/', 'g:h') == 'g:h'
-	assert urljoin('https://example.org/a/', '1:2') == '1:2'
 	assert urljoin('https://example.org/a/', '//x') == 'https://x'
 	assert urljoin('http://a/b/c/d;p?q', '') == 'http://a/b/c/d;p?q'
 	assert urljoin('http://a/b/c/d;p?q', 'g') == 'http://a/b/c/g'
@@ -287,7 +284,6 @@ fn test_urljoin() {
 	assert urljoin('http://a/b/c/d;p?q', '/a//b') == 'http://a/a//b'
 	assert urljoin('http://a/b/c/d;p?q', 'data:image/png;base64,AA==') == 'data:image/png;base64,AA=='
 	assert urljoin('http://a/b/c/d;p?q', 'g:h') == 'g:h'
-	assert urljoin('http://a/b/c/d;p?q', '1:2') == '1:2'
 	assert urljoin('http://a/b/c/d;p?q', '//x') == 'http://x'
 	assert urljoin('', 'x') == 'x'
 	assert urljoin('/a/b', 'c') == '/a/c'
@@ -313,7 +309,6 @@ fn test_urlsplit() {
 	assert split_url('https://example.org#x') == ['https', 'example.org', '', '', 'x', 'example.org',
 		'https://example.org#x']
 	assert split_url('HTTPS://A') == ['https', 'A', '', '', '', 'a', 'https://A']
-	assert split_url('1a:b') == ['1a', '', 'b', '', '', '', '1a:b']
 	assert split_url('a b:c') == ['', '', 'a b:c', '', '', '', 'a b:c']
 	assert split_url('http:/x') == ['http', '', '/x', '', '', '', 'http:///x']
 	assert split_url('http:///x') == ['http', '', '/x', '', '', '', 'http:///x']

@@ -135,7 +135,7 @@ struct EromeAlbum {
 
 fn (mut x EromeAlbum) items() ! {
 	album_id := x.group(0)
-	mut url := '${x.root}/a/${album_id}'
+	url := '${x.root}/a/${album_id}'
 
 	response := x.request(url) or {
 		exc := exception.get(err) or { return err }
@@ -163,12 +163,12 @@ fn (mut x EromeAlbum) items() ! {
 	mut date := value.none_
 	groups := page.split('<div class="media-group"')
 	for group in groups[1..] {
-		url = text.extr(group, '<source src="', '"')
-		if url == '' {
-			url = text.extr(group, 'data-src="', '"')
+		mut src := text.extr(group, '<source src="', '"')
+		if src == '' {
+			src = text.extr(group, 'data-src="', '"')
 		}
-		if url != '' {
-			urls << url
+		if src != '' {
+			urls << src
 		}
 		if !date.truthy() {
 			ts := text.extr(group, '?v=', '"')
@@ -188,7 +188,6 @@ fn (mut x EromeAlbum) items() ! {
 		'count':         v(urls.len)
 		'date':          date
 		'tags':          v(text.extract_iter(tags, '?q=', '"').map(it.replace('+', ' ')))
-		// the last URL from above, as upstream has it
 		'_http_headers': v({
 			'Referer': url
 		})

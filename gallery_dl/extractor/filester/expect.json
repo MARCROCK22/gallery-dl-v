@@ -9,12 +9,12 @@
  "log": [],
  "messages": [
   ["directory", {"date": {"$date": "2025-12-24T01:02:03"}, "extension": "mp4", "filename": "A file & more", "hash": "abcdef", "id": "AbC1", "mime": "video/mp4", "size": "1.5 MB", "uuid": "0123-45"}],
-  ["url", "https://cache1.filester.me/v/one?download=true", "="]
+  ["url", "https://cache1.example.org/v2/one?token=t-one&download=true", "="]
  ],
  "order": [1, 2],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://filester.me/d/AbC1"},
-  {"body": "{\"file_slug\":\"AbC1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/json", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://filester.me/api/public/download"}
+  {"body": "{\"file_slug\":\"AbC1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/json", "origin": "https://filester.me", "referer": "https://filester.me/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://filester.me/v2/api/public/download"}
  ],
  "root": "https://filester.me",
  "status": 0,
@@ -26,7 +26,7 @@
  "category": "filester",
  "class": "FilesterFileExtractor",
  "directory": ["{category}"],
- "error": ["KeyError", "'download_url'"],
+ "error": ["KeyError", "'server'"],
  "filename": "{id} {filename}.{extension}",
  "kwdict": {},
  "log": [],
@@ -36,7 +36,7 @@
  "order": [1],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://filester.me/d/AbC2"},
-  {"body": "{\"file_slug\":\"AbC2\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/json", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://filester.me/api/public/download"}
+  {"body": "{\"file_slug\":\"AbC2\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "20", "content-type": "application/json", "origin": "https://filester.me", "referer": "https://filester.me/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://filester.me/v2/api/public/download"}
  ],
  "root": "https://filester.me",
  "status": 0,
@@ -53,17 +53,17 @@
  "log": [],
  "messages": [
   ["directory", {}],
-  ["url", "https://cache1.filester.me/v/one?download=true", {"date": {"$date": "2025-12-24T01:02:03"}, "extension": "jpg", "filename": "one & x", "id": "1", "num": 3, "size": "100", "uuid": "uuid1"}],
-  ["url", "https://cache1.filester.me/v/two?download=true", {"date": {"$date": "2025-12-24T01:02:03"}, "extension": "gz", "filename": "two.tar", "id": "2", "num": 2, "size": "200", "uuid": "uuid2"}],
-  ["url", "https://cache1.filester.me/v/three?download=true", {"date": {"$date": "2025-12-24T01:02:03"}, "extension": "", "filename": "three", "id": "3", "num": 1, "size": "300", "uuid": "uuid3"}]
+  ["url", "https://cache1.example.org/v2/one?token=t-one&download=true", {"date": {"$date": "2025-12-24T01:02:03"}, "extension": "jpg", "filename": "one & x", "id": "1", "num": 3, "size": "100", "uuid": "uuid1"}],
+  ["url", "https://cache1.example.org/v2/two?token=t-two&download=true", {"date": {"$date": "2025-12-24T01:02:03"}, "extension": "gz", "filename": "two.tar", "id": "2", "num": 2, "size": "200", "uuid": "uuid2"}],
+  ["url", "https://cache1.example.org/v2/three?token=t-three&download=true", {"date": {"$date": "2025-12-24T01:02:03"}, "extension": "", "filename": "three", "id": "3", "num": 1, "size": "300", "uuid": "uuid3"}]
  ],
  "order": [1, 2, 3, 5],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://filester.me/f/XyZ1?page=1"},
-  {"body": "{\"file_slug\":\"1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "17", "content-type": "application/json", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://filester.me/api/public/download"},
-  {"body": "{\"file_slug\":\"2\"}", "headers": "=", "method": "POST", "url": "https://filester.me/api/public/download"},
+  {"body": "{\"file_slug\":\"1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "17", "content-type": "application/json", "origin": "https://filester.me", "referer": "https://filester.me/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://filester.me/v2/api/public/download"},
+  {"body": "{\"file_slug\":\"2\"}", "headers": "=", "method": "POST", "url": "https://filester.me/v2/api/public/download"},
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://filester.me/f/XyZ1?page=2"},
-  {"body": "{\"file_slug\":\"3\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "17", "content-type": "application/json", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://filester.me/api/public/download"}
+  {"body": "{\"file_slug\":\"3\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "17", "content-type": "application/json", "origin": "https://filester.me", "referer": "https://filester.me/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://filester.me/v2/api/public/download"}
  ],
  "root": "https://filester.me",
  "status": 0,
@@ -107,4 +107,132 @@
  "root": "https://filester.me",
  "status": 4,
  "subcategory": "folder"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "filester",
+ "class": "FilesterFileExtractor",
+ "directory": ["{category}"],
+ "error": ["AuthRequired", "password needed to access this file ('This & that is protected.')"],
+ "filename": "{id} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://filester.me/d/P1"}
+ ],
+ "root": "https://filester.me",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "filester",
+ "class": "FilesterFileExtractor",
+ "directory": ["{category}"],
+ "filename": "{id} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": null}, "extension": "png", "filename": "a", "hash": "", "id": "P2", "mime": "", "size": "", "uuid": ""}],
+  ["url", "https://cache1.example.org/v2/f1?token=x&download=true", "="]
+ ],
+ "order": [3, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://filester.gg/d/P2"},
+  {"body": "nonce=N%261&password=cMOkIHNzfDE3Njg0Nzg0MDAwMDB8TiYx", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "53", "content-type": "application/x-www-form-urlencoded", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://filester.gg/v2/unlock?a=1&b=2"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://filester.gg/d/P2"},
+  {"body": "{\"file_slug\":\"P2\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "18", "content-type": "application/json", "origin": "https://filester.gg", "referer": "https://filester.gg/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://filester.gg/v2/api/public/download"}
+ ],
+ "root": "https://filester.gg",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "filester",
+ "class": "FilesterFileExtractor",
+ "directory": ["{category}"],
+ "error": ["AuthorizationError", "'Wrong & password'"],
+ "filename": "{id} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://filester.si/d/P3"},
+  {"body": "nonce=N%261&password=d3Jvbmd8MTc2ODQ3ODQwMDAwMHxOJjE%3D", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "55", "content-type": "application/x-www-form-urlencoded", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://filester.si/v2/unlock?a=1&b=2"}
+ ],
+ "root": "https://filester.si",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "filester",
+ "class": "FilesterFolderExtractor",
+ "directory": ["{category}", "{folder_name} ({folder_id})"],
+ "error": ["AuthRequired", "password needed to access this folder ('This & that is protected.')"],
+ "filename": "{num:>03} {id} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://filester.me/f/P4?page=1"}
+ ],
+ "root": "https://filester.me",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "filester",
+ "class": "FilesterFolderExtractor",
+ "directory": ["{category}", "{folder_name} ({folder_id})"],
+ "filename": "{num:>03} {id} {filename}.{extension}",
+ "kwdict": {"count": 0, "folder_date": {"$date": null}, "folder_id": "P5", "folder_name": "a.png", "folder_size": 0, "folder_uuid": "uuid1"},
+ "log": [],
+ "messages": [
+  ["directory", {}],
+  ["url", "https://cache1.example.org/v2/f1?token=x&download=true", {"date": {"$date": "2025-12-24T01:02:03"}, "extension": "jpg", "filename": "one", "id": "1", "num": 0, "size": "1", "uuid": "uuid1"}]
+ ],
+ "order": [3, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://filester.si/f/P5?page=1"},
+  {"body": "nonce=N%261&password=MTJ8MTc2ODQ3ODQwMDAwMHxOJjE%3D", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "51", "content-type": "application/x-www-form-urlencoded", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "http://filester.si/v2/unlock?a=1&b=2"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://filester.si/f/P5?page=1"},
+  {"body": "{\"file_slug\":\"1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "17", "content-type": "application/json", "origin": "http://filester.si", "referer": "http://filester.si/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "http://filester.si/v2/api/public/download"}
+ ],
+ "root": "http://filester.si",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "filester",
+ "class": "FilesterFileExtractor",
+ "directory": ["{category}"],
+ "filename": "{id} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": null}, "extension": "png", "filename": "a", "hash": "", "id": "P6", "mime": "", "size": "", "uuid": ""}],
+  ["url", "https://cache1.example.org/v2/f1?token=x&download=true", "="]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://filester.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://filester.me/d/P6"},
+  {"body": "{\"file_slug\":\"P6\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "18", "content-type": "application/json", "origin": "https://filester.me", "referer": "https://filester.me/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://filester.me/v2/api/public/download"}
+ ],
+ "root": "https://filester.me",
+ "status": 0,
+ "subcategory": "file"
 }]

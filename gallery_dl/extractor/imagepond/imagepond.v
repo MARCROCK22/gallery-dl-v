@@ -8,6 +8,7 @@
 module imagepond
 
 import gallery_dl.dt
+import gallery_dl.exception
 import gallery_dl.extractor { Class, Site }
 import gallery_dl.re
 import gallery_dl.text
@@ -103,10 +104,33 @@ fn (mut x ImagepondFile) items() ! {
 
 	title := text.unescape(extr.get('property="og:title" content="', '"'))
 	typ := extr.get('property="og:type" content="', '"')
+	file_id := response.url.all_after_last('/')
 
 	// V bug: https://github.com/vlang/v/issues/35898 (`Value{}`)
 	mut file := value.none_
-	if typ == 'image' {
+	if typ == '' {
+		// 'Content Expired' pages have no metadata,
+		// but their thumbnail URL still redirects to the original file
+		location := x.request_location('${x.root}/i/${file_id}/thumb/300')!
+
+		name := text.filename_from_url(location)
+		if name.contains('_thumb.') || re.re(r'thumb_\d+_').match_(name) != none
+			|| re.re(r'https://media\d*.imagepond.net').match_(location) == none {
+			msg := text.unescape(extr.get('<title>', '<'))
+			return exception.abort('${file_id}: ${if msg != '' {
+				msg
+			} else {
+				'Unable to find media'
+			}}')
+		}
+
+		file = v({
+			'url':   location
+			'id':    file_id
+			'title': ''
+			'type':  if location.contains('/videos/') { 'video' } else { 'image' }
+		})
+	} else if typ == 'image' {
 		file = value.dict({
 			'type':   v('image')
 			'url':    v(extr.get('property="og:image" content="', '"'))
@@ -127,7 +151,7 @@ fn (mut x ImagepondFile) items() ! {
 		file.set('duration', text.parse_int(min) * 60 + text.parse_int(sec))
 	}
 
-	file.set('id', response.url.all_after_last('/'))
+	file.set('id', file_id)
 	file.set('title', title)
 	file.set('date', dt.parse(extr.get('<span class="hidden sm:inline">', '<'), '%b %d, %Y'))
 	file.set('user', extr.get('/user/', '"'))

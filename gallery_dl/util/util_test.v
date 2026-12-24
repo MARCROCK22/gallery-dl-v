@@ -106,6 +106,7 @@ fn test_decrypt_xor() {
 	assert decrypt_xor('0a07', 'ab'.bytes(), base64: false, fromhex: true)! == 'ke'
 
 	assert xor_error('CQAVBwY') == 'Error: Incorrect padding'
+	assert xor_error('ä') == 'ValueError: string argument should contain only ASCII characters'
 	assert xor_error('nw==') == "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xfe in position 0: invalid start byte"
 	assert xor_error('eng=', fromhex: true).starts_with('ValueError: non-hexadecimal number found in fromhex() arg')
 	assert xor_error('MDA0', fromhex: true).starts_with('ValueError: ')

@@ -7,13 +7,13 @@
 // Extractors for XenForo forums
 module xenforo
 
-import gallery_dl.aes
 import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor { Class, Instance, Site }
 import gallery_dl.http
 import gallery_dl.re
 import gallery_dl.text
+import gallery_dl.unicodedata
 import gallery_dl.util
 import gallery_dl.value { Emit, Value, dict, new_dict, v }
 
@@ -185,8 +185,8 @@ pub const classes = [
 const url_pattern = r'(?s)(?:<video (.*?\ssrc="[^"]+".*?)</video>' +
 	r'|<a [^>]*?href="([^"]*?/(?:index\.php\?)?attachments/[^"]+".*?)</a>' +
 	r'|<div class="bb(?:Image|Media)Wrapper[^>]*?data-src="([^"]+".*?) />' +
-	r'|(?:<a [^>]*?href="|<iframe [^>]*?src="|onclick="loadMedia\(this, ' + r"')([^" + r'"' +
-	r"']+[^<]*?<))"
+	r'|(?:<a [^>]*?href=["' + r"']|<iframe [^>]*?src=[" + r'"' + r"']|onclick=" +
+	r'"loadMedia\(this, ' + r"')([^" + r'"' + r"']+[^<]*?<))"
 
 // Xenforo is the base of the xenforo extractors.
 struct Xenforo {
@@ -273,19 +273,23 @@ fn (mut x Xenforo) post_files(post Value, urls [][]string) ! {
 					ext = 'https:' + ext.all_before("'")
 				} else if ext.starts_with('/goto/link-confirmation?') {
 					params := text.parse_query(text.unescape(ext[24..]))
-					ext = text.decode_utf8(aes.a2b_base64(params.at('url')!.str())!)!
+					ext = b64decode(params.at('url')!.str())!
 				} else if ext.starts_with('/redirect/') {
 					to := text.extr(ext, '?to=', '&')
-					ext = if to != '' {
-						text.decode_utf8(aes.a2b_base64(to)!)!
-					} else {
-						text.unescape(text.strip(text.extr(ext, '>', '<')))
+					html := text.strip(text.extr(ext, '>', '<'))
+					if to != '' {
+						ext = b64decode(to)!
+					} else if html != '' {
+						ext = text.unescape(html)
 					}
 				} else {
 					continue
 				}
 			} else {
 				ext = ext.all_before('"')
+			}
+			if ext.starts_with('https://anonym.es/?') {
+				ext = text.unquote(ext[19..])
 			}
 			num++
 			num_external++
@@ -313,8 +317,19 @@ fn (mut x Xenforo) post_files(post Value, urls [][]string) ! {
 			slash := last_slash(url)
 			part := if slash < 0 { value.slice(url, -1) } else { url[slash..] }
 			name, _, id_ := text.rpartition(part.trim('/'), '.')
-			id := text.parse_int(id_)
+			mut id := text.parse_int(id_)
 			data.set('id', id)
+			mut direct := false
+			if id == 0 {
+				file := text.nameext_from_url(text.unescape(url))
+				extension := file.at('extension')!.str()
+				direct = extension != '' && !is_decimal(extension)
+				if direct {
+					data.update(file)
+					id = text.parse_int(file.at('filename')!.str().all_before('-'))
+					data.set('id', id)
+				}
+			}
 			if id != 0 {
 				if id == id_last {
 					id_last = 0
@@ -333,7 +348,7 @@ fn (mut x Xenforo) post_files(post Value, urls [][]string) ! {
 				if !data.at('extension')!.truthy() {
 					data.set('extension', extension)
 				}
-			} else {
+			} else if !direct {
 				data.set('filename', filename)
 				data.set('extension', extension)
 			}
@@ -511,7 +526,7 @@ fn (mut x Xenforo) pagination_reverse(path string, pnum string, callback ?PageFn
 	if pnum == '' && response.history.len == 0 {
 		return require_auth('')
 	}
-	url = response.url
+	url = response.url.all_before('?')
 	mut num := if url.ends_with('/') {
 		i64(1)
 	} else {
@@ -555,6 +570,15 @@ fn remove_quotes(html string) !string {
 		content = content[..beg] + content#[end + 13..]
 	}
 	return content
+}
+
+fn b64decode(val string) !string {
+	return util.b64decode(val.replace('-', '+').replace('_', '/'))!
+}
+
+// is_decimal is Python's str.isdecimal() of a string that is not empty.
+fn is_decimal(s string) bool {
+	return s.runes().all(unicodedata.is_decimal(it))
 }
 
 // extract_error is the message of an error on a page, or ''.
@@ -617,11 +641,22 @@ fn page_posts(page string, reverse bool, emit Emit) ! {
 fn (mut x Xenforo) parse_thread(page string) ! {
 	data := x.extract_jsonld(page) or { return }
 
+	path := text.split_html(text.extr(page, 'class="p-breadcrumbs', '</ul>'))
+	if path.len == 0 {
+		return value.new_error('IndexError', 'list assignment index out of range')
+	}
+
 	main := data.get_or('mainEntity', data)
 	url := main.get('url').or_(main.get('@id')).or_(v('')).str()
 
+	mut section := main.get('articleSection')
+	part := main.get('isPartOf')
+	if section.is_none() && part.truthy() {
+		section = part.at('name')!
+	}
+
 	thread_ := parse_author(main.at('author')!, dict({
-		'id':      v(value.slice(url.all_after_last('.'), 0, -1))
+		'id':      v(last_segment(url).all_after_last('.'))
 		'url':     v(url)
 		'title':   main.at('headline')!
 		'date':    v(dt.parse_iso(main.at('datePublished')!))
@@ -630,7 +665,8 @@ fn (mut x Xenforo) parse_thread(page string) ! {
 		} else {
 			value.tuple([])
 		}
-		'section': main.at('articleSection')!
+		'section': section
+		'path':    v(path[1..])
 	}))
 	x.kwdict.set('thread', thread_)
 
@@ -645,7 +681,8 @@ fn (mut x Xenforo) parse_thread(page string) ! {
 }
 
 fn (mut x Xenforo) parse_album(page string) ! {
-	main := x.extract_jsonld(page)!.at('mainEntity')!
+	data := x.extract_jsonld(page)!
+	main := data.get('mainEntity').or_(data)
 	url := main.get('url').or_(main.get('@id')).or_(v('')).str()
 	slug, _, id := text.rpartition(last_segment(url), '.')
 
@@ -894,7 +931,8 @@ struct XenforoForum {
 }
 
 fn (mut x XenforoForum) items() ! {
-	extract_threads := re.re(r'(/(?:index\.php\?)?threads/[^"]+)"[^>]+data-xf-init=')
+	extract_threads := re.re(r'(/(?:index\.php\?)?th(?:read[sz]?|ema)/[^"]+)' +
+		r'"[^>]+data-xf-init=')
 
 	data := dict({
 		'_extractor': v('XenforoThreadExtractor')

@@ -135,14 +135,10 @@ fn (mut x Imgbb) pagination(first string, url string, params Value, emit Emit) !
 	}
 	x.kwdict.set('user', util.json_loads(resource + '}')!.get('user'))
 
-	headers := {
+	headers := v({
 		'Accept':           'application/json, text/javascript, */*; q=0.01'
 		'X-Requested-With': 'XMLHttpRequest'
-		'Origin':           x.root
-		'Sec-Fetch-Dest':   'empty'
-		'Sec-Fetch-Mode':   'cors'
-		'Sec-Fetch-Site':   'same-origin'
-	}
+	})
 
 	mut num := 2
 	mut data := value.none_

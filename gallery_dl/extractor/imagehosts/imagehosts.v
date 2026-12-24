@@ -57,7 +57,13 @@ pub const classes = [
 		subcategory: 'image'
 		pattern:     r'(?:https?://)?(?:www\.)?(imx\.(?:bz|tw)/(\w+))'
 		example:     'https://imx.bz/ID'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &ImxtwImage{
+				Imagehost: Imagehost{
+					form: .complex
+				}
+			}
+		}
 	},
 	Class{
 		...site
@@ -244,7 +250,9 @@ pub const classes = [
 		subcategory: 'image'
 		pattern:     r'(?:https?://)?((?:www\.)?fastpic\.org/view/\d+/\d+/\d+/(\w{10,})\.[\w\.]+)'
 		example:     'https://fastpic.org/view/1/2000/1000/abcde12345.EXT.html'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &FastpicImage{}
+		}
 	},
 	Class{
 		...site
@@ -384,6 +392,10 @@ fn image_items(mut s ImagehostSite) ! {
 	}
 	data.set('token', s.token)
 	data.set('post_url', s.page_url)
+	data.set('_http_headers', v({
+		'Referer': s.page_url
+	}))
+
 	data.update(s.metadata(page)!)
 
 	if url.starts_with('http:') {
@@ -466,6 +478,8 @@ fn find(page string, sub string) !int {
 
 struct ImxtoImage {
 	Imagehost
+mut:
+	file_url string
 }
 
 fn (mut x ImxtoImage) setup() ! {
@@ -480,24 +494,57 @@ fn (mut x ImxtoImage) items() ! {
 }
 
 fn (mut x ImxtoImage) get_info(page string) !(Value, Value) {
-	url, pos := extract(page, '<div style="text-align:center;"><a href="', '"')
-	if !url.truthy() {
+	mut img := ''
+	for needle in [
+		'<a class="img-photo" href="',
+		'<div style="text-align:center;"><a href="',
+		'class="img-center"><a href="',
+		'class="centred img-full" src="',
+	] {
+		img = text.extr(page, needle, '>')
+		if img != '' {
+			break
+		}
+	}
+	if img == '' {
 		return x.not_found()
 	}
-	filename, _ := extract(page, ' title="', '"', pos)
-	return url, filename
+
+	x.file_url = if end := img.index('"') { img[..end] } else { value.slice(img, 0, -1) }
+	mut filename := text.extr(img, ' title="', '"')
+	if filename == '' {
+		filename = text.extr(img, ' alt="', '"')
+	}
+	return v(x.file_url), v(filename)
 }
 
 fn (mut x ImxtoImage) metadata(page string) !Value {
-	mut extr := text.extract_from(page, pos: find(page, '[ FILESIZE <')!)
-	size := value.slice(extr.get('>', '</span>').replace(' ', ''), 0, -1)
-	width, _, height := text.partition(extr.get('>', ' px</span>'), 'x')
+	mut extr := text.extract_from(page, pos: find(page, 'class="img-meta')!)
+	size := extr.get('<b>', '<')
+	width, _, height := text.partition(extr.get('<b>', ' px<'), '&times;')
+
+	date := x.file_date() or {
+		x.log.traceback(err)
+		dt.none_
+	}
+
 	return value.dict({
-		'size':   v(text.parse_bytes(size))
+		'size':   v(text.parse_bytes(value.slice(size.replace(' ', ''), 0, -1)))
 		'width':  v(text.parse_int(width))
 		'height': v(text.parse_int(height))
-		'hash':   v(extr.get('>', '</span>'))
+		'hash':   v(extr.get('<b>', '<'))
+		'date':   v(date)
 	})
+}
+
+// file_date is the date in the path of the file: https://i.imx.to/i/2020/02/09/21fc9e.jpg
+fn (x &ImxtoImage) file_date() !value.DateTime {
+	parts := text.rsplit(x.file_url, '/', 4)
+	if parts.len != 5 {
+		return value.new_error('ValueError', 'not enough values to unpack (expected 5, got ${parts.len})')
+	}
+	return dt.datetime(int(v(parts[1]).to_int()!.int()), int(v(parts[2]).to_int()!.int()),
+		int(v(parts[3]).to_int()!.int()))!
 }
 
 struct ImxtoGallery {
@@ -506,11 +553,10 @@ struct ImxtoGallery {
 
 fn (mut x ImxtoGallery) items() ! {
 	mut page := x.request(x.page_url)!.text()
-	title, pos := extract(page, '<div class="title', '<')
-	_, _, name := text.partition(title.as_str('partition')!, '>')
+	title, pos := extract(page, 'class="gal-title', '<')
 	data := v({
 		'_extractor': 'ImxtoImageExtractor'
-		'title':      text.strip(text.unescape(name))
+		'title':      text.strip(text.unescape(after_tag(title.as_str('find')!)))
 	})
 
 	mut num := 1
@@ -521,8 +567,8 @@ fn (mut x ImxtoGallery) items() ! {
 			}
 		}
 
-		if !page.contains('class="pagination') || page.contains('class="disabled">Last') {
-			return
+		if !page.contains(' rel="next"') {
+			break
 		}
 
 		num++
@@ -532,6 +578,25 @@ fn (mut x ImxtoGallery) items() ! {
 			})
 		)!.text()
 	}
+}
+
+// after_tag is what follows the first '>', or all of it.
+fn after_tag(s string) string {
+	return s[(s.index('>') or { -1 }) + 1..]
+}
+
+struct ImxtwImage {
+	Imagehost
+}
+
+fn (mut x ImxtwImage) items() ! {
+	image_items(mut x)!
+}
+
+fn (mut x ImxtwImage) get_info(page string) !(Value, Value) {
+	url, pos := extract(page, '<br><img src="', '"')
+	alt, _ := extract(page, ' alt="', '"', pos)
+	return url, alt
 }
 
 struct AcidimgImage {
@@ -604,8 +669,9 @@ fn (mut x ImagetwistImage) request_cookies() !http.CookieMap {
 }
 
 fn (mut x ImagetwistImage) get_info(page string) !(Value, Value) {
-	url, pos := extract(page, '<img src="', '"')
-	if url.str().starts_with('/imgs/') {
+	start := (page.index('</header>') or { -1 }) + 1
+	url, pos := extract(page, '<img src="', '"', start)
+	if url.is_none() || url.s.starts_with('/imgs/') || page.contains('class="it-missing') {
 		return x.not_found()
 	}
 	filename, _ := extract(page, ' alt="', '"', pos)
@@ -621,23 +687,23 @@ fn (mut x ImagetwistGallery) items() ! {
 	mut page := x.request(x.page_url)!.text()
 
 	mut extr := text.extract_from(page)
-	title := text.unescape(extr.get('page_main_title">', '<'))
+	title := extr.get('id="it-gallery-title"', '<')
 	data := v({
 		'_extractor':    'ImagetwistImageExtractor'
-		'gallery_title': title
+		'gallery_title': text.unescape(after_tag(title))
 		'gallery_id':    if x.group(2) != '' { x.group(2) } else { extr.get('&amp;fld_id=', '&') }
 	})
 
 	for {
-		gallery := text.extr(page, 'class="gallerys', '</div')
-		for path in text.extract_iter(gallery, ' href="', '"') {
-			x.yield_queue(root + path, data)!
+		for url in text.extract_iter(page, 'class="it-pg__card" href="', '"') {
+			x.yield_queue(url, data)!
 		}
 
-		pos := page.index('&#187;</a>') or { break }
-		qs := text.unescape(text.rextr(page, "href='", "'", pos: pos))
-
-		page = x.request('${root}/${qs}')!.text()
+		next := text.extr(page, 'rel="next" href="', '"')
+		if next == '' {
+			break
+		}
+		page = x.request(root + text.unescape(next))!.text()
 	}
 }
 
@@ -700,9 +766,8 @@ fn (mut x PixhostImage) request_cookies() !http.CookieMap {
 fn (mut x PixhostImage) get_info(page string) !(Value, Value) {
 	parts := x.page_url.split('/')
 	x.kwdict.set('directory', parts[parts.len - 2])
-	url, pos := extract(page, 'class="image-img" src="', '"')
-	name, _ := extract(page, 'alt="', '"', pos)
-	return url, if name.truthy() { unescape(name)! } else { value.none_ }
+	data := x.extract_jsonld(page)!
+	return data.at('contentUrl')!, data.get('name')
 }
 
 struct PixhostGallery {
@@ -878,6 +943,26 @@ fn (mut x FappicImage) get_info(page string) !(Value, Value) {
 		return value.new_error('TypeError', "expected string or bytes-like object, got 'NoneType'")
 	}
 	return url, v(re.re(r'^Porn[ -]Pic(?:s|ture)[ -]').sub('', filename.str()))
+}
+
+struct FastpicImage {
+	Imagehost
+}
+
+fn (mut x FastpicImage) items() ! {
+	image_items(mut x)!
+}
+
+fn (mut x FastpicImage) request_cookies() !http.CookieMap {
+	return x.page_cookies()!
+}
+
+fn (mut x FastpicImage) get_info(page string) !(Value, Value) {
+	url := text.extr(page, '<template><img src="', '"')
+	if url == '' {
+		return x.not_found()
+	}
+	return v(text.unescape(url)), value.none_
 }
 
 struct PicstateImage {

@@ -2,6 +2,7 @@
 module http
 
 import time
+import gallery_dl.dt
 
 // Cookie is an http.cookiejar.Cookie.
 pub struct Cookie {
@@ -253,7 +254,7 @@ pub fn (mut j CookieJar) header_for(url string) string {
 }
 
 fn (mut j CookieJar) header(r CookieRequest) ?string {
-	now := time.utc().unix()
+	now := i64(dt.time())
 	mut cookies := []Cookie{}
 	for domain, by_path in j.cookies {
 		if !domain_return_ok(domain, r) {
@@ -325,7 +326,7 @@ pub fn (mut j CookieJar) extract(url string, set_cookie []string) {
 }
 
 fn (mut j CookieJar) extract_cookies(r CookieRequest, set_cookie []string) {
-	now := time.utc().unix()
+	now := i64(dt.time())
 	mut cookies := []Cookie{}
 	for header in set_cookie {
 		cookies << j.make_cookie(header, r, now) or { continue }

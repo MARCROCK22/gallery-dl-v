@@ -55,6 +55,8 @@ pub mut:
 	handle_429 ?fn (mut response http.Response) !bool
 	// sink receives the messages.
 	sink Sink = no_sink
+	// interval_429 is how long to wait after a '429 Too Many Requests'.
+	interval_429 util.Backoff
 mut:
 	initialized bool
 	fault       IError = none // of the sink
@@ -68,7 +70,6 @@ mut:
 	proxies          map[string]string
 	interval_request util.Selection
 	interval_retry   util.Backoff
-	interval_429     util.Backoff
 }
 
 // Shared is what upstream keeps in the class Extractor itself.

@@ -85,17 +85,24 @@ def main():
         report = []
         with tempfile.TemporaryDirectory(prefix="live-") as directory:
             for url, options in urls:
-                expected, got = (run(command, url, options, directory) for command in commands)
-                report.append((category, url, expected, got))
-                time.sleep(1)
+                results = ([], [])
+                # again if they differ, because sites change by themselves
+                for _ in range(3):
+                    for command, outputs in zip(commands, results):
+                        outputs.append(run(command, url, options, directory))
+                        time.sleep(1)
+                    if results[0][-1] in results[1] or results[1][-1] in results[0]:
+                        break
+                report.append((category, url, *results))
         return report
 
-    counts = {"same": 0, "same error": 0, "different": 0}
+    counts = dict.fromkeys(("same", "same error", "changing", "different"), 0)
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
         for report in pool.map(compare, tests(upstream, args.categories, args.number)):
-            for category, url, expected, got in report:
-                if expected != got:
-                    kind = "different"
+            for category, url, upstreams, programs in report:
+                expected, got = upstreams[-1], programs[-1]
+                if not any(result in programs for result in upstreams):
+                    kind = "different" if all(result == expected for result in upstreams) else "changing"
                 elif expected[0] == "status 0" and len(expected) > 5:
                     kind = "same"
                 else:
@@ -104,7 +111,7 @@ def main():
                 print(f"{kind}: {category} {url}", flush=True)
                 if kind == "same error":
                     print("   ", " | ".join(line for line in expected if line)[-200:])
-                elif kind == "different":
+                elif kind != "same":
                     diff = difflib.unified_diff(expected, got, "upstream", "this", lineterm="", n=1)
                     print("\n".join("    " + line[:240] for line in list(diff)[2:30]))
     print(counts)

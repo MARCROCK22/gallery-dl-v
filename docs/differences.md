@@ -33,6 +33,8 @@ has no equivalent. Everything else is meant to be the same; where it is not, tha
   `requests` does, with `br` and `zstd` in `Accept-Encoding`, as if `brotli` and `zstandard` were installed.
   TLS connections use Mbed TLS: the options `ciphers` and `tls12` work, but the handshake is not the one of
   OpenSSL, and sites that look at it can tell the difference.
+- The certificates that it trusts are those of the system, or Mozilla's if the system has none. The option
+  `truststore` has nothing to change then.
 - Errors of TLS connections do not have the place in the source of Python: `(_ssl.c:1007)`.
 - Extractors that fetch the next pages in a thread while files are being downloaded do it between two
   downloads instead. The requests and files are the same.

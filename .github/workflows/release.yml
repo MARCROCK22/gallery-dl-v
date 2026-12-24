@@ -41,6 +41,8 @@ jobs:
           ls -l dist
           dist/${{ matrix.file }} --version
           dist/${{ matrix.file }} --config-ignore --list-modules | wc -l
+          # HTTPS with the certificates of the system
+          dist/${{ matrix.file }} --config-ignore -v -D build/https https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.file }}

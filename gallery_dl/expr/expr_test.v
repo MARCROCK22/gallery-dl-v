@@ -1,7 +1,7 @@
 module expr
 
 import os
-import gallery_dl.value { PyError, Value }
+import gallery_dl.value { PyError, Value, v }
 
 // The tables in testdata are what CPython makes of the same expressions: see
 // tools/gen-expr-tests.py.
@@ -115,4 +115,216 @@ fn test_syntax() {
 	}
 	assert table.cases.len > 280
 	assert failed == 0
+}
+
+// --------------------------------------------------------------------
+// what the tables cannot have: local variables, globals, util.NONE
+
+fn eval_with(source string, locals map[string]Value, globals &Globals) !Value {
+	return compile(source, '<expr>')!.eval(value.dict(locals), globals)!
+}
+
+struct Stop {
+	Error
+}
+
+fn (e Stop) msg() string {
+	return 'stop'
+}
+
+fn test_upstream_compile_expression() {
+	mut g := new_globals()
+	g.names['abort'] = value.func('abort', fn (args []Value) !Value {
+		return Stop{}
+	})
+	seven := compile('1 + 2 * 3', '<expr>')!
+	assert seven.eval(value.new_dict(), g)!.int() == 7
+	assert seven.eval(value.dict({
+		'a': v(9)
+	}), g)!.int() == 7
+	sum := compile('a + b * c', '<expr>')!
+	assert sum.eval(value.dict({
+		'a': v(1)
+		'b': v(2)
+		'c': v(3)
+	}), g)!.int() == 7
+	assert sum.eval(value.dict({
+		'a': v(9)
+		'b': v(9)
+		'c': v(9)
+	}), g)!.int() == 90
+	assert evaluate('', g) == 'SyntaxError: unexpected EOF while parsing (<expr>, line 0)'
+	assert evaluate('x++', g) == 'SyntaxError: invalid syntax (<expr>, line 1)'
+	for source in ['1 and abort()', 'any(abort() for x in "ab")', '[abort()]',
+		'sorted([2, 1], key=lambda x: abort())', 'f"{abort()}"', 'list(map(abort, [1]))',
+		're.sub("a", lambda m: abort(), "a")', 'max([1, 2], key=lambda x: abort())'] {
+		if x := eval_with(source, {}, g) {
+			assert false, '${source}: ${x}'
+		} else {
+			assert err is Stop, source
+		}
+	}
+	assert evaluate('a + b * c', g) == "NameError: name 'a' is not defined"
+	assert evaluate('int.param', g) == "AttributeError: type object 'int' has no attribute 'param'"
+}
+
+fn test_default_none() {
+	mut g := new_globals()
+	g.default_none = true
+	g.names['b'] = v(5)
+	assert eval_with('a + b * c', {}, g)!.same(custom_none)
+	assert eval_with('a + b * c', {
+		'a': v(2)
+	}, g)!.same(custom_none)
+	assert eval_with('b', {}, g)!.int() == 5
+	assert eval_with('[a for x in "ab"]', {}, g)!.repr() == '[None, None]'
+	assert evaluate('int.param', g) == "AttributeError: type object 'int' has no attribute 'param'"
+}
+
+fn test_scopes() {
+	g := new_globals()
+	locals := {
+		'a': v(1)
+		'l': v(['x', 'y'])
+	}
+	// the first iterable of a generator expression is evaluated outside of it
+	assert eval_with('list(x for x in l)', locals, g)!.repr() == "['x', 'y']"
+	assert eval_with('[x + str(a) for x in l]', locals, g)!.repr() == "['x1', 'y1']"
+	assert eval_with('{x: a for x in l}', locals, g)!.repr() == "{'x': 1, 'y': 1}"
+	assert eval_with('{a for x in l}', locals, g)!.repr() == '{1}'
+	for source in ['list(a for x in l)', '(lambda: a)()', '[(lambda: a)() for x in l]',
+		'list(1 for x in l if a)', 'list(1 for x in l for y in l)'] {
+		if x := eval_with(source, locals, g) {
+			assert false, '${source}: ${x}'
+		} else {
+			assert err.msg() == "name '${if source.contains('y in l') { 'l' } else { 'a' }}' is not defined"
+		}
+	}
+	assert eval_with('(lambda b=a: b)()', locals, g)!.int() == 1
+	assert eval_with('(lambda a: [a for x in "ab"])(3)', locals, g)!.repr() == '[3, 3]'
+	assert eval_with('(lambda a: list(a for x in "ab"))(3)', locals, g)!.repr() == '[3, 3]'
+	assert eval_with('locals()["a"]', locals, g)!.int() == 1
+	assert eval_with('"re" in globals()', locals, g)!.truthy()
+	assert eval_with('[x for x in l] and "x" in locals()', locals, g)!.repr() == 'False'
+}
+
+fn test_walrus() {
+	g := new_globals()
+	locals := value.dict({
+		'a': v(1)
+	})
+	assert compile('(y := a + 1) * y', '<expr>')!.eval(locals, g)!.int() == 4
+	assert locals.get('y').int() == 2
+	assert compile('[(z := x) for x in "ab"] and z', '<expr>')!.eval(locals, g)!.str() == 'b'
+	assert !locals.has('z')
+	assert (g.names['z'] or { none_ }).str() == 'b'
+	assert compile('(lambda: (w := 3) + w)()', '<expr>')!.eval(locals, g)!.int() == 6
+	assert !locals.has('w') && 'w' !in g.names
+}
+
+fn test_recursion() {
+	g := new_globals()
+	for source in ['(lambda f: f(f))(lambda f: f(f))',
+		'(lambda f: sorted([1, 2], key=lambda x: f(f)))(lambda f: sorted([1, 2], key=lambda x: f(f)))',
+		'(lambda f: re.sub("a", lambda m: f(f), "a"))(lambda f: re.sub("a", lambda m: f(f), "a"))'] {
+		assert evaluate(source, g) == 'RecursionError: maximum recursion depth exceeded', source
+	}
+	assert evaluate('(lambda f, n: f(f, n - 1) if n else "end")(lambda f, n: f(f, n - 1) if n else "end", 400)',
+		g) == "'end'"
+}
+
+fn test_module_proxy() {
+	g := new_globals()
+	for source in ['std.os is std.os', 'std.os.path is std["os.path"]', 'std["os"] is std.os',
+		'std["os"].path is std.os.path', 'std.os is not std.re', 'std.re is re'] {
+		assert evaluate(source, g) == 'True', source
+	}
+	for source in ['std.abcdefghi', 'std["abcdefghi"]', 'std["abc.def.ghi"]', 'std["os.path2"]',
+		'std.abcdefghi.foo(1)[2]'] {
+		assert eval_with(source, {}, g)!.same(custom_none), source
+	}
+	assert evaluate('std.os.abc', g) == "AttributeError: module 'os' has no attribute 'abc'"
+}
+
+// test_custom_none is upstream's test_universal_none.
+fn test_custom_none() {
+	mut g := new_globals()
+	g.names['obj'] = custom_none
+	for source in ['not obj', 'obj == obj', 'obj == None', 'None == obj', 'obj != False', 'obj != 0',
+		'obj != ""', 'len(obj) == 0', 'int(obj) == 0', 'hash(obj) == 0', 'str(obj) == str(None)',
+		'repr(obj) == repr(None)', 'format(obj) == str(None)', 'format(obj, "%F") == str(None)',
+		'obj.attr is obj', 'obj["key"] is obj', 'obj() is obj', 'obj(1, "a") is obj',
+		'obj(foo="bar") is obj', 'iter(obj) is obj', 'std.json.dumps(obj) == "null"', 'obj < "foo"',
+		'obj <= None', 'not obj == 0', 'not obj != obj', '123 > obj', '1.23 >= obj', 'not obj > 1',
+		'not obj >= 1', '{obj: 123}[obj] == 123', 'obj in {obj: 123}', '[1, 2, 3][obj] == 1',
+		'bool(std.time.localtime(obj))', '[x for x in obj] == []', 'obj is not None', 'list(obj) == []',
+		'f"{obj:>10}" == "None"', '"%s" % obj == "None"', 'next(obj, 5) == 5'] {
+		assert evaluate(source, g) == 'True', source
+	}
+	for op in ['+', '-', '*', '@', '/', '//', '%', '<<', '>>', '&', '^', '|'] {
+		for source in ['obj ${op} 123', '123 ${op} obj', 'obj ${op} obj', 'obj ${op} "a"',
+			'[1] ${op} obj'] {
+			assert eval_with(source, {}, g)!.same(custom_none), source
+		}
+	}
+	for source in ['-obj', '+obj', '~obj', 'abs(obj)', '"a" + obj', '"a" * obj', 'obj.a.b[1:2](3)'] {
+		assert eval_with(source, {}, g)!.same(custom_none), source
+	}
+	assert evaluate('obj ** 2', g) == "TypeError: unsupported operand type(s) for ** or pow(): 'CustomNone' and 'int'"
+}
+
+struct Path {
+	dir string
+}
+
+fn (p Path) str() string {
+	return p.dir
+}
+
+fn (p Path) attr(name string) ?Value {
+	return if name == 'directory' { v(p.dir) } else { none }
+}
+
+fn test_object() {
+	mut g := new_globals()
+	g.names['path'] = value.object(Path{'/tmp/a'})
+	assert evaluate('path.directory', g) == "'/tmp/a'"
+	assert evaluate('path["directory"]', g) == "'/tmp/a'"
+	assert evaluate('str(path) + f"{path}|{path:>7}"', g) == "'/tmp/a/tmp/a| /tmp/a'"
+	assert evaluate('path.other', g) == "AttributeError: 'object' object has no attribute 'other'"
+	assert evaluate('path["other"]', g) == "KeyError: 'other'"
+	assert evaluate('std.os.path.join(path, "b")', g) == "'/tmp/a/b'"
+}
+
+// test_formatter has the expressions of the tests of upstream's formatter.
+fn test_formatter() {
+	g := new_globals()
+	locals := {
+		'a':    v('hElLo wOrLd')
+		'name': v('Name')
+	}
+	assert eval_with("name * 2 + ' ' + a", locals, g)!.str() == 'NameName hElLo wOrLd'
+	assert eval_with('f"""{a}"""', locals, g)!.str() == 'hElLo wOrLd'
+	assert eval_with('f"""{name}{name} {a}"""', locals, g)!.str() == 'NameName hElLo wOrLd'
+	assert eval_with('f"""foo-\'"{a.upper()}"\'-bar"""', locals, g)!.str() == 'foo-\'"HELLO WORLD"\'-bar'
+}
+
+fn test_parse_format() {
+	fields := parse_format('a{{b{0.x[y]!r:>{w}}}}c{}')!
+	assert fields.len == 3
+	assert fields[0] == Field{
+		text:       'a{b'
+		has_field:  true
+		name:       '0.x[y]'
+		spec:       '>{w}'
+		conversion: 'r'
+	}
+	assert fields[1] == Field{
+		text:      '}c'
+		has_field: true
+	}
+	first, steps := split_field_name('0.x[y][12].z')!
+	assert first == '0'
+	assert steps.map(it.is_attr) == [true, false, false, true]
+	assert steps.map(it.key.repr()) == ["'x'", "'y'", '12', "'z'"]
 }

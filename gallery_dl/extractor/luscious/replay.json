@@ -1,0 +1,52 @@
+{
+ "cases": [
+  {"url": "https://luscious.net/albums/some-title_12345/",
+   "responses": [
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumGet", "method": "POST", "json": {"data": {"album": {"get": {"__typename": "Album", "id": "12345", "title": "Some Title", "labels": [], "created": 1479625853.237386, "cover": {"url": "https://cdni.luscious.net/c.jpg", "size": 1}, "created_by": {"id": "1", "display_name": "Some One"}, "content": {"title": "Hentai"}, "language": {"id": "1", "title": "English (US)"}, "tags": [{"text": "one", "id": "1"}, {"text": "two", "id": "2"}], "genres": [{"title": "Genre"}], "audiences": [{"title": "All"}, {"title": "Some"}]}}}}},
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumListOwnPictures", "method": "POST", "json": {"data": {"picture": {"list": {"info": {"page": 1, "has_next_page": true}, "items": [{"__typename": "Picture", "id": "1", "title": "p1", "created": 1479625855, "url_to_original": "https://cdni.luscious.net/a_1.jpg?md5=x&expires=1", "url_to_video": "https://cdni.luscious.net/v1.mp4", "tags": [{"text": "t"}], "thumbnails": [{"url": "https://cdni.luscious.net/t1.jpg"}, {"url": "x"}]}, {"__typename": "Picture", "id": "2", "title": "p2", "created": 1479625856, "url_to_original": "https://cdni.luscious.net/a_2.jpg?md5=x&expires=1", "url_to_video": null, "tags": [{"text": "t"}], "thumbnails": [{"url": "https://cdni.luscious.net/t2.jpg"}, {"url": "x"}]}]}}}}},
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumListOwnPictures", "method": "POST", "json": {"data": {"picture": {"list": {"info": {"page": 1, "has_next_page": false}, "items": [{"__typename": "Picture", "id": "3", "title": "p3", "created": 1479625857, "url_to_original": null, "url_to_video": "https://cdni.luscious.net/v3.mp4", "tags": [{"text": "t"}], "thumbnails": [{"url": "https://cdni.luscious.net/t3.jpg"}, {"url": "x"}]}, {"__typename": "Picture", "id": "4", "title": "p4", "created": 1479625858, "url_to_original": null, "url_to_video": null, "tags": [{"text": "t"}], "thumbnails": [{"url": "https://cdni.luscious.net/t4.jpg"}, {"url": "x"}]}]}}}}}
+   ]},
+  {"url": "https://members.luscious.net/pictures/c/some/album/some-title_12345/sorted/id/1", "options": {"gif": true},
+   "responses": [
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumGet", "method": "POST", "json": {"data": {"album": {"get": {"__typename": "Album", "id": "12345", "title": "Some Title", "labels": [], "created": 1479625853.237386, "cover": {"url": "https://cdni.luscious.net/c.jpg", "size": 1}, "created_by": {"id": "1", "display_name": "Some One"}, "content": {"title": "Hentai"}, "language": {"id": "1", "title": "English (US)"}, "tags": [{"text": "one", "id": "1"}, {"text": "two", "id": "2"}], "genres": [{"title": "Genre"}], "audiences": [{"title": "All"}, {"title": "Some"}]}}}}},
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumListOwnPictures", "method": "POST", "json": {"data": {"picture": {"list": {"info": {"page": 1, "has_next_page": true}, "items": [{"__typename": "Picture", "id": "1", "title": "p1", "created": 1479625855, "url_to_original": "https://cdni.luscious.net/a_1.jpg?md5=x&expires=1", "url_to_video": "https://cdni.luscious.net/v1.mp4", "tags": [{"text": "t"}], "thumbnails": [{"url": "https://cdni.luscious.net/t1.jpg"}, {"url": "x"}]}, {"__typename": "Picture", "id": "2", "title": "p2", "created": 1479625856, "url_to_original": "https://cdni.luscious.net/a_2.jpg?md5=x&expires=1", "url_to_video": null, "tags": [{"text": "t"}], "thumbnails": [{"url": "https://cdni.luscious.net/t2.jpg"}, {"url": "x"}]}]}}}}},
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumListOwnPictures", "method": "POST", "json": {"data": {"picture": {"list": {"info": {"page": 1, "has_next_page": false}, "items": [{"__typename": "Picture", "id": "3", "title": "p3", "created": 1479625857, "url_to_original": null, "url_to_video": "https://cdni.luscious.net/v3.mp4", "tags": [{"text": "t"}], "thumbnails": [{"url": "https://cdni.luscious.net/t3.jpg"}, {"url": "x"}]}, {"__typename": "Picture", "id": "4", "title": "p4", "created": 1479625858, "url_to_original": null, "url_to_video": null, "tags": [{"text": "t"}], "thumbnails": [{"url": "https://cdni.luscious.net/t4.jpg"}, {"url": "x"}]}]}}}}}
+   ]},
+  {"url": "https://luscious.net/albums/some-title_12345/",
+   "responses": [
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumGet", "method": "POST", "json": {"data": {"album": {"get": {"__typename": "Album", "id": null, "title": "Some Title", "labels": [], "created": null, "cover": {"url": "https://cdni.luscious.net/c.jpg", "size": 1}, "created_by": {"id": "1", "display_name": "Some One"}, "content": {"title": "Hentai"}, "language": {"id": "1", "title": "English (US)"}, "tags": [], "genres": [{"title": "Genre"}], "audiences": [{"title": "All"}, {"title": "Some"}]}}}}},
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumListOwnPictures", "method": "POST", "json": {"data": {"picture": {"list": {"info": {"page": 1, "has_next_page": false}, "items": [{"__typename": "Picture", "id": "1", "title": "p1", "created": 1479625855, "url_to_original": "https://cdni.luscious.net/a_1.jpg?md5=x&expires=1", "url_to_video": null, "tags": [{"text": "t"}], "thumbnails": []}, {"__typename": "Picture", "id": "2", "title": "p2", "created": 1479625856, "url_to_original": "https://cdni.luscious.net/a_2.jpg?md5=x&expires=1", "url_to_video": null, "tags": [{"text": "t"}]}, {"__typename": "Picture", "id": "x", "title": "p3", "created": "?", "url_to_original": "", "url_to_video": "", "tags": [], "thumbnails": [{}]}, {"__typename": "Picture", "id": "4", "title": "p4", "created": 1479625858, "url_to_original": "https://cdni.luscious.net/a_4.jpg?md5=x&expires=1", "url_to_video": null, "tags": [{"text": "t"}], "thumbnails": [{"url": null}]}, {"__typename": "Picture", "id": "5", "title": "p5", "created": 1479625859, "url_to_original": "https://cdni.luscious.net/a_5.jpg?md5=x&expires=1", "url_to_video": null, "tags": [{"text": "t"}], "thumbnails": null}]}}}}}
+   ]},
+  {"url": "https://luscious.net/albums/some-title_12345/",
+   "responses": [
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumGet", "method": "POST", "json": {"data": {"album": {"get": {"__typename": "Album", "id": "12345", "title": "Some Title", "labels": [], "created": 1479625853.237386, "cover": {"url": "https://cdni.luscious.net/c.jpg", "size": 1}, "created_by": {"id": "1", "display_name": "Some One"}, "content": {"title": "Hentai"}, "language": null, "tags": [{"text": "one", "id": "1"}, {"text": "two", "id": "2"}], "genres": [{"title": "Genre"}], "audiences": [{"title": "All"}, {"title": "Some"}]}}}}}
+   ]},
+  {"url": "https://luscious.net/albums/some-title_12345/",
+   "responses": [
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumGet", "method": "POST", "json": {"data": {"album": {"get": {"errors": [{"code": 1, "message": "not found"}]}}}}}
+   ]},
+  {"url": "https://luscious.net/albums/some-title_12345/",
+   "responses": [
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumGet", "method": "POST", "status": 403, "reason": "Forbidden", "text": "no"}
+   ]},
+  {"url": "https://luscious.net/albums/some-title_12345/", "options": {"retries": 1},
+   "responses": [
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumGet", "method": "POST", "json": {"data": {"album": {"get": {"__typename": "Album", "id": "12345", "title": "Some Title", "labels": [], "created": 1479625853.237386, "cover": {"url": "https://cdni.luscious.net/c.jpg", "size": 1}, "created_by": {"id": "1", "display_name": "Some One"}, "content": {"title": "Hentai"}, "language": {"id": "1", "title": "English (US)"}, "tags": [{"text": "one", "id": "1"}, {"text": "two", "id": "2"}], "genres": [{"title": "Genre"}], "audiences": [{"title": "All"}, {"title": "Some"}]}}}}},
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumListOwnPictures", "method": "POST", "status": 429, "reason": "Too Many Requests", "text": ""}
+   ]},
+  {"url": "https://luscious.net/albums/list/",
+   "responses": [
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumListWithPeek", "method": "POST", "json": {"data": {"album": {"list": {"info": {"page": 1, "has_next_page": true}, "items": [{"id": "1", "title": "One", "url": "/albums/one_1/"}, {"id": "2", "title": "Two", "url": "/albums/two_2/"}]}}}}},
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumListWithPeek", "method": "POST", "json": {"data": {"album": {"list": {"info": {"page": 1, "has_next_page": false}, "items": [{"id": "3", "url": "/albums/three_3/"}]}}}}}
+   ]},
+  {"url": "https://members.luscious.net/albums/list/?display=rating_all_time&language_ids=%2B1&tagged=+a+b&page=7",
+   "responses": [
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumListWithPeek", "method": "POST", "json": {"data": {"album": {"list": {"info": {"page": 1, "has_next_page": true}, "items": []}}}}},
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumListWithPeek", "method": "POST", "json": {"data": {"album": {"list": {"info": {"page": 1, "has_next_page": false}, "items": []}}}}}
+   ]},
+  {"url": "luscious.net/albums/list?page=x",
+   "responses": [
+    {"url": "https://members.luscious.net/graphql/nobatch/?operationName=AlbumListWithPeek", "method": "POST", "json": {"data": {"album": {"list": {"info": {"page": 1, "has_next_page": false}, "items": [{"id": "1"}]}}}}}
+   ]}
+ ]
+}

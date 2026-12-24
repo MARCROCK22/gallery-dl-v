@@ -263,12 +263,13 @@ pub:
 @[heap]
 pub struct DataJob {
 	Job
-	file          ?fn (s string) !
 	ascii         bool
 	jsonl         bool
 	private       bool
 	resolve       int
 	resolve_again int
+mut:
+	file ?fn (s string) !
 pub mut:
 	data      Value = value.new_list()
 	data_urls Value = value.new_list()
@@ -393,5 +394,9 @@ pub fn (mut j DataJob) handle_queue(url string, kwdict Value) ! {
 	child.data_urls = j.data_urls
 	child.data_post = j.data_post
 	child.data_meta = j.data_meta
+	if j.jsonl {
+		// upstream's child has no file, and fails with an AttributeError
+		child.file = j.file
+	}
 	child.run()!
 }

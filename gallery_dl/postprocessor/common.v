@@ -155,6 +155,17 @@ fn items_of(x Value) !map[string]Value {
 }
 
 // is_exception tells whether `except Exception` catches an error.
+// check_pair fails for a list that cannot be unpacked into two variables.
+fn check_pair(pair []Value) ! {
+	if pair.len != 2 {
+		return new_error('ValueError', if pair.len > 2 {
+			'too many values to unpack (expected 2)'
+		} else {
+			'not enough values to unpack (expected 2, got ${pair.len})'
+		})
+	}
+}
+
 fn is_exception(err IError) bool {
 	return err !is exception.Exit
 		&& value.error_name(err) !in ['KeyboardInterrupt', 'GeneratorExit', 'BaseException']

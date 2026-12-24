@@ -8,7 +8,6 @@
     env        environment variables
     stdin      the standard input
     colors     True to not set NO_COLOR
-    pause      seconds to wait after each run
     server     the arguments of a program that waits for URLs while the others run. Its output comes last.
     normalize  regular expressions and replacements for the output and the requests, where they cannot be
                the same
@@ -315,6 +314,11 @@ case("python-arguments", files={**config({"extractor": {"postprocessors": [
      "kwargs": {"tags": "{tags!u}"}}]}}),
     "names.py": "def show(kwdict, *args, **kwargs):\n    print(kwdict['id'], args, kwargs, flush=True)\n"},
     args=CONF + [ALL])
+for name, kwargs in ("pairs", [["b", "{id}"], ["a", "2"]]), ("three", [["b", "1", "2"]]), ("name", [[1, "x"]]):
+    case(f"python-arguments-{name}", files={**config({"extractor": {"postprocessors": [
+        {"name": "python", "function": "$DIR/names.py:show", "kwargs": kwargs}]}}),
+        "names.py": "def show(kwdict, **kwargs):\n    print(kwdict['id'], kwargs, flush=True)\n"},
+        args=CONF + [ALL])
 case("mtime-from-date", "--mtime-from-date", ALL)
 case("rename-to", runs=[BOARD + [ALL], BOARD + ["--rename-to", "{id}.{extension}", ALL]])
 case("rename", runs=[BOARD + ["-f", "{id}.{extension}", ALL],
@@ -457,6 +461,8 @@ case("children-init", "-o", "children=false", "-o", "init=true", "recursive:$URL
 case("symlink", "-x", "urls.txt", files={"list.txt": INPUT}, links={"urls.txt": "list.txt"})
 case("follow-symlinks", "-o", "follow-symlinks=true", "-x", "urls.txt",
      files={"list.txt": INPUT}, links={"urls.txt": "list.txt"})
+case("follow-symlinks-missing", "-o", "follow-symlinks=true", "-o", "cookies={\"a\": \"b\"}", "-o",
+     "cookies-update=link.txt", ALL, links={"link.txt": "new.txt"})
 
 # --------------------------------------------------------------------
 # the server
@@ -469,7 +475,7 @@ for name, port, listen, *runs in (
 ):
     port = ["-o", f"server.port={port}"]
     case(f"server-{name}", server=BOARD + port + ["-S", "-o", "server.timeout=3"] + listen,
-         runs=[port + args for args in runs], pause=0.5)
+         runs=[port + args for args in runs])
 case("server-missing", "-S", "-o", "server.port=64705", IMAGE)
 
 # --------------------------------------------------------------------

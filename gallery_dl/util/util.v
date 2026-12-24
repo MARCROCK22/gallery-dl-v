@@ -18,6 +18,7 @@ import os.user
 import time
 import gallery_dl.aes
 import gallery_dl.dt
+import gallery_dl.expr
 import gallery_dl.fs
 import gallery_dl.text
 import gallery_dl.value { Value, new_dict, v }
@@ -205,7 +206,8 @@ pub fn format_bytes_binary(num i64) string {
 	if index < 1 {
 		return num.str()
 	}
-	return '${f64(num) / math.pow(1024, index):.2f}${suffixes[index - 1..index]}i'
+	number := expr.format_value(v(f64(num) / math.pow(1024, index)), '.2f') or { return '0' }
+	return '${number}${suffixes[index - 1..index]}i'
 }
 
 // combine_dict recursively combines the contents of 'b' into 'a'.

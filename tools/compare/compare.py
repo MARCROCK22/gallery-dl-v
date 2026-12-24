@@ -122,6 +122,14 @@ def start(command, args, directory, env):
     return process, path
 
 
+def idle(path):
+    """Wait until a program has written nothing to its log for a second"""
+    size = -1
+    while size != os.path.getsize(path):
+        size = os.path.getsize(path)
+        time.sleep(1)
+
+
 def run(command, case, directory, server):
     shutil.rmtree(directory, ignore_errors=True)
     os.makedirs(directory + "/home")
@@ -170,7 +178,8 @@ def run(command, case, directory, server):
         status.append(result.returncode)
         outputs.append((result.stdout.decode(errors="replace"),
                         result.stderr.decode(errors="replace")))
-        time.sleep(case.get("pause", 0))
+        if "server" in case:
+            idle(log)
     if "server" in case:
         status.append(process.wait(120))
         with open(log, "rb") as fp:

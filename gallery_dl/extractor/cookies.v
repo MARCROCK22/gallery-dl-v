@@ -53,7 +53,7 @@ pub fn (mut x Extractor) cookies_load(source Value) {
 		x.set_cookies(list)
 		x.cookies_file = path
 	} else if source.is_list() {
-		key := source.repr()
+		key := value.tuple(source.arr()).repr()
 		mut shared := shared_state()
 		mut list := []http.Cookie{}
 		if known := shared.cache_cookies[key] {
@@ -91,19 +91,16 @@ pub fn (mut x Extractor) cookies_store() {
 		return
 	}
 	path_tmp := path + '.tmp'
-	replace_file(path_tmp, path, util.cookiestxt_store(x.cookies.all())) or {
-		x.log.error("cookies: Failed to write to '${path}' (${exception.name(err)}: ${err.msg()})")
+	util.write_file(path_tmp, util.cookiestxt_store(x.cookies.all())) or {
+		x.store_failed(path, err)
+		return
 	}
+	target := util.follow(path)
+	fs.replace(path_tmp, target) or { x.store_failed(target, err) }
 }
 
-fn replace_file(path_tmp string, path string, content string) ! {
-	mut fp := util.open_file(path_tmp, 'w')!
-	fp.write_string(content) or {
-		fp.close()
-		return err
-	}
-	fp.close()
-	fs.replace(path_tmp, util.follow(path))!
+fn (x &Extractor) store_failed(path string, err IError) {
+	x.log.error("cookies: Failed to write to '${path}' (${exception.name(err)}: ${err.msg()})")
 }
 
 // cookies_update updates the session's cookiejar with name-value pairs from a dict, or with the cookies

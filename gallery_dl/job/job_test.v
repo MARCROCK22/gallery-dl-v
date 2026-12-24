@@ -760,6 +760,17 @@ fn test_data_jsonl() {
 	}
 }
 
+fn test_data_jsonl_resolve() {
+	before_each()
+	config.set(['output'], 'jsonl', v(true))
+	mut buffer := &Buffer{}
+	mut j := new_data_job('test:parent:3', file: buffer.write, resolve: 1)!
+	j.run()!
+	lines := buffer.text.split_into_lines()
+	assert lines.len == j.data.len()
+	assert lines.filter(it.starts_with('[6,"test:parent:1"')).len == 9
+}
+
 fn test_data_jsonl_exception() {
 	before_each()
 	config.set(['output'], 'jsonl', v(true))

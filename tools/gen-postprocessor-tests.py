@@ -140,6 +140,7 @@ CASES = [
     ("exec", {"commands": []}, "", []),
     ("exec", {"command": "a b", "async": True, "event": "prepare", "session": True, "output": False,
               "success": "status = 1", "error": "status = 2"}, "", ["prepare"], {"popen": [5]}),
+    ("exec", {"command": "a", "async": True, "archive": "$DIR/a.sqlite3"}, "", ["after", "after", "finalize"]),
     ("exec", {"command": "a b", "session": True, "output": False}, "", ["after"]),
     ("exec", {"command": "a b", "verbose": False}, "", ["after"], {"popen": [3]}),
     ("exec", {"command": ["a", "b"], "verbose": False}, "", ["after"], {"popen": [3]}),

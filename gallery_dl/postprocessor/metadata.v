@@ -463,13 +463,7 @@ fn (mut p MetadataPP) make_encoder(options Value, default_indent Value) ! {
 	separators := options.get('separators')
 	if !separators.is_none() {
 		pair := separators.iter()!
-		if pair.len != 2 {
-			return new_error('ValueError', if pair.len > 2 {
-				'too many values to unpack (expected 2)'
-			} else {
-				'not enough values to unpack (expected 2, got ${pair.len})'
-			})
-		}
+		check_pair(pair)!
 		item_sep, key_sep = pair[0].str(), pair[1].str()
 	}
 

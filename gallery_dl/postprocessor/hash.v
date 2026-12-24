@@ -57,13 +57,7 @@ fn new_hash(mut job hooks.Job, options Value) !PostProcessor {
 fn (p &HashPP) run(mut pathfmt path.PathFormat) ! {
 	mut hashes := []&Hash{}
 	for pair in p.hashes {
-		if pair.len != 2 {
-			return new_error('ValueError', if pair.len > 2 {
-				'too many values to unpack (expected 2)'
-			} else {
-				'not enough values to unpack (expected 2, got ${pair.len})'
-			})
-		}
+		check_pair(pair)!
 		name := pair[1]
 		if !name.is_str() {
 			return new_error('TypeError', 'name must be a string')

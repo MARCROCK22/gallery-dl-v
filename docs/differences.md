@@ -38,6 +38,9 @@ it is not, that is a bug.
   `truststore` has nothing to change then.
 - Errors of TLS connections do not have the place in the source of Python: `(_ssl.c:1007)`.
 - `environment` can be an object, as its documentation says; gallery-dl ends with an `AttributeError`.
+- `output.jsonl` works with `--resolve-json`; gallery-dl writes an `AttributeError` for each URL that it follows.
+- `--server` works with `--quiet` and with `output.progress` set to `false`; gallery-dl ends with a `TypeError` at
+  the first URL.
 - The server that `--server` starts goes on after a message that it cannot read. gallery-dl's one receives nothing
   any more then.
 - Extractors that fetch the next pages in a thread while files are being downloaded do it between two
@@ -57,6 +60,8 @@ it is not, that is a bug.
 
 ## Postprocessors and actions
 
+- Texts can be encoded as ASCII, Latin-1, `cp1252`, UTF-8, UTF-16 and UTF-32 (`metadata.encoding`, the method
+  `encode()`). Other encodings are a `LookupError`.
 - `hash` knows the names of OpenSSL's algorithms, but not their numbers (OIDs).
 - The action `raise NAME` with something of Python that is no exception (`raise print`) is a `TypeError`.
   gallery-dl calls it first.

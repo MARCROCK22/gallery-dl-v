@@ -234,7 +234,8 @@ fn (mut m InputManager) rewrite() {
 		m.warn(url.path, err)
 		return
 	}
-	fs.replace(path_tmp, util.follow(url.path)) or { m.warn(url.path, err) }
+	target := util.follow(url.path)
+	fs.replace(path_tmp, target) or { m.warn(target, err) }
 }
 
 fn (m &InputManager) warn(path string, err IError) {

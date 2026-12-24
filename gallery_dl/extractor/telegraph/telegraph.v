@@ -5,7 +5,10 @@
 // Extractor for https://telegra.ph/
 module telegraph
 
-import gallery_dl.extractor { Class }
+import gallery_dl.dt
+import gallery_dl.extractor { Class, Site }
+import gallery_dl.text
+import gallery_dl.value { Emit, Value, v }
 
 pub const classes = [
 	Class{
@@ -18,6 +21,62 @@ pub const classes = [
 		root:          'https://telegra.ph'
 		pattern:       r'(?:https?://)(?:www\.)??telegra\.ph(/[^/?#]+)'
 		example:       'https://telegra.ph/TITLE'
-		new:           extractor.unported
+		new:           fn () Site {
+			return &TelegraphGallery{}
+		}
 	},
 ]
+
+struct TelegraphGallery {
+	extractor.GalleryExtractor
+}
+
+fn (mut x TelegraphGallery) items() ! {
+	extractor.gallery_items(mut x)!
+}
+
+fn (mut x TelegraphGallery) metadata(page string) !Value {
+	mut extr := text.extract_from(page)
+	data := value.dict({
+		'title':       v(text.unescape(extr.get('property="og:title" content="', '"')))
+		'description': v(text.unescape(extr.get('property="og:description" content="', '"')))
+		'date':        v(dt.parse_iso(extr.get('property="article:published_time" content="', '"')))
+		'author':      v(text.unescape(extr.get('property="article:author" content="', '"')))
+		'post_url':    v(text.unescape(extr.get('rel="canonical" href="', '"')))
+	})
+	data.set('slug', value.slice(data.get('post_url').str(), 19))
+	return data
+}
+
+fn (mut x TelegraphGallery) images(page string, emit Emit) ! {
+	mut figures := text.extract_iter(page, '<figure>', '</figure>')
+	if figures.len == 0 {
+		figures = text.extract_iter(page, '<img', '>')
+	}
+	num_zeroes := figures.len.str().len
+	mut num := 0
+
+	for figure in figures {
+		mut url, pos := text.extract(figure, 'src="', '"')
+		if pos == 0 {
+			return value.new_error('AttributeError', "'NoneType' object has no attribute 'startswith'")
+		}
+		if url.starts_with('/embed/') {
+			continue
+		} else if url == '' {
+			return value.new_error('IndexError', 'string index out of range')
+		} else if url[0] == `/` {
+			url = x.root + url
+		}
+		caption, _ := text.extract(figure, '<figcaption>', '<', pos)
+		num++
+
+		number := num.str()
+		emit(extractor.image(url, value.dict({
+			'url':           v(url)
+			'caption':       v(text.unescape(caption))
+			'num':           v(num)
+			'num_formatted': v('0'.repeat(num_zeroes - number.len) + number)
+		})))!
+	}
+}

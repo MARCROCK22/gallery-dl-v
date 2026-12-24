@@ -279,10 +279,11 @@ pub fn (mut x Extractor) request_json(url string, a RequestArgs) !Value {
 			}
 		}
 	}
-	mut response := x.request(url, RequestArgs{
-		...a
-		headers: if a.headers is Value { a.headers } else { http.HeaderMap(headers) }
-	})!
+	mut passed := http.HeaderMap(headers)
+	if a.headers is Value && a.headers.is_dict() {
+		passed = a.headers
+	}
+	mut response := x.request(url, RequestArgs{ ...a, headers: passed })!
 	return util.json_loads(response.text()) or {
 		x.invalid_data(mut response, a, err)!
 		return new_dict()

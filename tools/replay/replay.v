@@ -339,7 +339,9 @@ fn set_input(s string) {
 }
 
 fn set_error(got Value, err IError) {
-	got.set('error', [exception.name(err), err.msg()])
+	// an error of gallery-dl without a message has None as its message upstream
+	message := if err.msg() == '' && exception.get(err) != none { 'None' } else { err.msg() }
+	got.set('error', [exception.name(err), message])
 }
 
 fn run_extractor(case Value, got Value, messages Value, order Value, server &Server) ! {
@@ -463,7 +465,7 @@ fn plain(x Value, lazy bool) Value {
 				'\$func': v(true)
 			})
 		}
-		.object {
+		.object, .native {
 			return value.dict({
 				'\$object': v(x.type_name())
 			})

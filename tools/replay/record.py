@@ -175,7 +175,9 @@ def plain(x, lazy=False):
         if hasattr(x.get("_fallback"), "__next__"):
             # the next message can have the same dict, and must not find an empty generator
             x["_fallback"] = list(x["_fallback"])
-        return {str(k): plain(v, k == "_fallback") for k, v in x.items()}
+        # youtube-dl's dicts are in themselves
+        return {str(k): plain(v, k == "_fallback") if v is not x else {"$object": "dict"}
+                for k, v in x.items()}
     if isinstance(x, (list, tuple)):
         return [plain(v) for v in x]
     if isinstance(x, (set, frozenset)):

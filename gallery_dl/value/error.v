@@ -6,6 +6,9 @@ pub struct PyError {
 pub:
 	name    string
 	message string
+	// of an exception that comes out of Python code
+	package   string // the module of its class, '' for Python's own
+	traceback string
 }
 
 pub fn (e &PyError) msg() string {

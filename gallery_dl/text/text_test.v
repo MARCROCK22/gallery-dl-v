@@ -384,9 +384,9 @@ fn test_parse_int() {
 	}
 	assert parse_int('123.456') == 0
 	assert parse_int('zzz') == 0
-	assert parse_int([1, 2, 3]) == 0
+	assert parse_int([v(1), v(2), v(3)]) == 0
 	assert parse_int({
-		'1': 2
+		'1': v(2)
 	}) == 0
 
 	for x in invalid {
@@ -409,7 +409,7 @@ fn test_parse_float() {
 		assert parse_float(x) == 0.0
 	}
 	assert parse_float('zzz') == 0.0
-	assert parse_float([1, 2, 3]) == 0.0
+	assert parse_float([v(1), v(2), v(3)]) == 0.0
 
 	for x in invalid {
 		assert parse_float(x, 1.5) == 1.5

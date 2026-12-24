@@ -8,9 +8,9 @@
  "kwdict": {},
  "log": [],
  "messages": [
-  ["directory", {"categories": ["D"], "channel": ["Ch & 1"], "count": 2, "gallery_id": 123, "models": ["B b", "C"], "slug": "other-title", "tags": ["e", "f & g"], "title": "The & title", "views": 1234567}],
-  ["url", "https://cdni.example.net/1/001.jpg", {"categories": ["D"], "channel": ["Ch & 1"], "count": 2, "extension": "jpg", "filename": "001", "gallery_id": 123, "models": ["B b", "C"], "num": 1, "slug": "other-title", "tags": ["e", "f & g"], "title": "The & title", "views": 1234567}],
-  ["url", "https://cdni.example.net/1/002.jpg", {"categories": ["D"], "channel": ["Ch & 1"], "count": 2, "extension": "jpg", "filename": "002", "gallery_id": 123, "models": ["B b", "C"], "num": 2, "slug": "other-title", "tags": ["e", "f & g"], "title": "The & title", "views": 1234567}]
+  ["directory", {"categories": ["A", "D"], "channel": ["Ch & 1"], "count": 2, "gallery_id": 123, "models": ["B b", "C"], "slug": "other-title", "tags": ["Z", "e", "f & g", "é"], "title": "The & title", "views": 1234567}],
+  ["url", "https://cdni.example.net/1/001.jpg", {"categories": ["A", "D"], "channel": ["Ch & 1"], "count": 2, "extension": "jpg", "filename": "001", "gallery_id": 123, "models": ["B b", "C"], "num": 1, "slug": "other-title", "tags": ["Z", "e", "f & g", "é"], "title": "The & title", "views": 1234567}],
+  ["url", "https://cdni.example.net/1/002.jpg", {"categories": ["A", "D"], "channel": ["Ch & 1"], "count": 2, "extension": "jpg", "filename": "002", "gallery_id": 123, "models": ["B b", "C"], "num": 2, "slug": "other-title", "tags": ["Z", "e", "f & g", "é"], "title": "The & title", "views": 1234567}]
  ],
  "order": [1, 1, 1],
  "requests": [
@@ -75,7 +75,7 @@
  "order": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornpics.com/tags/some-tag/"},
-  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/tags/some-tag/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pornpics.com/tags/some-tag/?offset=20&limit=20"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.pornpics.com", "referer": "https://www.pornpics.com/tags/some-tag/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornpics.com/tags/some-tag/?offset=20&limit=20"},
   {"body": "", "headers": "=", "method": "GET", "url": "https://www.pornpics.com/tags/some-tag/?offset=30&limit=20"}
  ],
  "root": "https://www.pornpics.com",
@@ -106,8 +106,8 @@
  ],
  "order": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
  "requests": [
-  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pornpics.com/search/srch.php?q=some+thing&lang=en&offset=0&limit=20"},
-  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pornpics.com/search/srch.php?q=some+thing&lang=en&offset=10&limit=20"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.pornpics.com", "referer": "https://www.pornpics.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornpics.com/search/srch.php?q=some+thing&lang=en&offset=0&limit=20"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.pornpics.com/search/srch.php?q=some+thing&lang=en&offset=11&limit=20"}
  ],
  "root": "https://www.pornpics.com",
  "status": 0,
@@ -126,7 +126,7 @@
  "messages": [],
  "order": [],
  "requests": [
-  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pornpics.com/search/srch.php?q=some+thing&lang=en&offset=0&limit=20"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.pornpics.com", "referer": "https://www.pornpics.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornpics.com/search/srch.php?q=some+thing&lang=en&offset=0&limit=20"}
  ],
  "root": "https://www.pornpics.com",
  "status": 0,
@@ -166,7 +166,7 @@
  "order": [],
  "requests": [
   {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornpics.com/ass/"},
-  {"body": "", "headers": {"accept": "application/json, text/javascript, */*; q=0.01", "accept-language": "en-US,en;q=0.5", "referer": "https://www.pornpics.com/ass/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.pornpics.com/ass/?offset=20&limit=20"}
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.pornpics.com", "referer": "https://www.pornpics.com/ass/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornpics.com/ass/?offset=20&limit=20"}
  ],
  "root": "https://www.pornpics.com",
  "status": 0,
@@ -192,4 +192,22 @@
  "root": "https://www.pornpics.com",
  "status": 0,
  "subcategory": "category"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "pornpics",
+ "class": "PornpicsSearchExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "origin": "https://www.pornpics.com", "referer": "https://www.pornpics.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.pornpics.com/search/srch.php?q=a+b+1&lang=en&offset=0&limit=20"}
+ ],
+ "root": "https://www.pornpics.com",
+ "status": 0,
+ "subcategory": "search"
 }]

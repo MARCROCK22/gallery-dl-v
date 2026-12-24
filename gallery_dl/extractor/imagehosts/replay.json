@@ -2,11 +2,31 @@
  "cases": [
   {"url": "https://imx.to/i/1abc",
    "responses": [
-    {"url": "https://imx.to/i/1abc", "method": "POST", "text": "<div style=\"text-align:center;\"><a href=\"http://i.imx.example/i/1/abc.jpg\" title=\"a &amp;.jpg\"></a></div><div>[ FILESIZE <span style=\"\">1.5 MB</span> ] [ DIMENSIONS <span>800x600 px</span> ] [ HASH <span>0123abcd</span> ]</div>"}
+    {"url": "https://imx.to/i/1abc", "method": "POST", "text": "<a class=\"img-photo\" href=\"http://i.imx.example/i/2018/04/09/1abc.jpg\" title=\"a &amp;.jpg\" alt=\"no\"><b>no</b></a><div class=\"img-meta x\"><b>1.5 MB</b> <b>800&times;600 px</b> <b>0123abcd</b></div>"}
+   ]},
+  {"url": "https://imx.to/i/1abc",
+   "responses": [
+    {"url": "https://imx.to/i/1abc", "method": "POST", "text": "<div style=\"text-align:center;\"><a href=\"https://i.imx.example/i/2020/12/31/1abc.png\" x alt=\"b\"></a></div><b>no</b><div class=\"img-meta x\"><b>18.00 B</b> <b>? x ? px</b> <b>0123abcd</b></div>"}
+   ]},
+  {"url": "https://imx.to/i/1abc",
+   "responses": [
+    {"url": "https://imx.to/i/1abc", "method": "POST", "text": "<p class=\"img-center\"><a href=\"https://i.imx.example/i/2020/02/30/1abc.png\"></a></p><div class=\"img-meta x\"><b></b> <b>800&times;600 px</b> <b>0123abcd</b></div>"}
+   ]},
+  {"url": "https://imx.to/i/1abc",
+   "responses": [
+    {"url": "https://imx.to/i/1abc", "method": "POST", "text": "<img class=\"centred img-full\" src=\"https://i.imx.example/a/1abc.png\" alt=\"c.jpg\" title=\"d.gif\"><div class=\"img-meta x\"><b>1.5 MB</b> <b>800&times;600 px</b> <b>0123abcd</b></div>"}
+   ]},
+  {"url": "https://imx.to/i/1abc",
+   "responses": [
+    {"url": "https://imx.to/i/1abc", "method": "POST", "text": "<a class=\"img-photo\" href=\"https://i.imx.example/2020/ab/01/1abc.png\"><p class=\"img-meta\">"}
+   ]},
+  {"url": "https://imx.to/i/1abc",
+   "responses": [
+    {"url": "https://imx.to/i/1abc", "method": "POST", "text": "<a class=\"img-photo\" href=\"1.jpg><div class=\"img-meta x\"><b>1.5 MB</b> <b>800&times;600 px</b> <b>0123abcd</b></div>"}
    ]},
   {"url": "https://img.yt/img-1abc.html",
    "responses": [
-    {"url": "https://imx.to/img-1abc.html", "method": "POST", "text": "<div style=\"text-align:center;\"><a href=\"http://i.imx.example/i/1/abc.jpg\"></a></div><div>[ FILESIZE <span style=\"\">1.5 MB</span> ] [ DIMENSIONS <span>? px</span> ] [ HASH <span>0123abcd</span> ]</div>"}
+    {"url": "https://imx.to/img-1abc.html", "method": "POST", "text": "<a class=\"img-photo\" href=\"http://i.imx.example/u/i/2016/08/03/1abc.jpg\"></a><div class=\"img-meta x\"><b>1.5 MB</b> <b>800&times;600 px</b> <b>0123abcd</b></div>"}
    ]},
   {"url": "https://imx.to/i/1abc",
    "responses": [
@@ -14,20 +34,36 @@
    ]},
   {"url": "https://imx.to/i/1abc",
    "responses": [
-    {"url": "https://imx.to/i/1abc", "method": "POST", "text": "<div style=\"text-align:center;\"><a href=\"http://i.imx.example/i/1/abc.jpg\" title=\"a &amp;.jpg\"></a></div>"}
+    {"url": "https://imx.to/i/1abc", "method": "POST", "text": "<a class=\"img-photo\" href=\"http://i.imx.example/i/2018/04/09/1abc.jpg\" title=\"a.jpg\"></a>"}
    ]},
   {"url": "https://imx.to/g/abc",
    "responses": [
-    {"url": "https://imx.to/g/abc", "text": "<a href='https://imx.to/i/0' ><div class=\"title x\"> Some &amp; Title </div><a href=\"https://imx.to/i/1\" x><a href='https://imx.to/i/2' x><a href=\"/other\" x><ul class=\"pagination\">"},
-    {"url": "https://imx.to/g/abc?page=2", "text": "<a href='https://imx.to/i/9' x>                                                            <a href='https://imx.to/i/3' x><ul class=\"pagination\"><li class=\"disabled\">Last"}
+    {"url": "https://imx.to/g/abc", "text": "<a href='https://imx.to/i/0' ><div class=\"gal-title x\"> Some &amp; Title </div><a href=\"https://imx.to/i/1\" x><a href='https://imx.to/i/2' x><a href=\"/other\" x><a href=\"?page=2\" rel=\"next\">"},
+    {"url": "https://imx.to/g/abc?page=2", "text": "<a href='https://imx.to/i/9' x>                                                                      <a href='https://imx.to/i/3' x><a rel=\"prev\">"}
    ]},
   {"url": "https://imx.to/g/abc",
    "responses": [
-    {"url": "https://imx.to/g/abc", "text": "<div class=\"title\"></div>"}
+    {"url": "https://imx.to/g/abc", "text": "<div class=\"gal-title\"></div>"}
+   ]},
+  {"url": "https://imx.to/g/abc",
+   "responses": [
+    {"url": "https://imx.to/g/abc", "text": "<div class=\"gal-title Name</div><a href=\"https://imx.to/i/1\" x>"}
    ]},
   {"url": "https://imx.to/g/abc",
    "responses": [
     {"url": "https://imx.to/g/abc", "text": ""}
+   ]},
+  {"url": "https://imx.bz/1a2b3c",
+   "responses": [
+    {"url": "https://imx.bz/1a2b3c", "method": "POST", "text": "<img src=\"/no\" alt=\"no\"><br><img src=\"http://i.imx.example/i/1/1a2b3c.jpg\" alt=\"a &amp;.png\">"}
+   ]},
+  {"url": "https://www.imx.tw/1a2b3c",
+   "responses": [
+    {"url": "https://imx.tw/1a2b3c", "method": "POST", "text": "<br><img src=\"https://i.imx.example/i/1/1a2b3c.jpg\">"}
+   ]},
+  {"url": "imx.tw/1a2b3c",
+   "responses": [
+    {"url": "https://imx.tw/1a2b3c", "method": "POST", "text": ""}
    ]},
   {"url": "https://acidimg.cc/img-abc123.html",
    "responses": [
@@ -65,11 +101,23 @@
   {"url": "https://imagetwist.com/abcdef123456/NAME.EXT",
    "responses": [
     {"url": "https://imagetwist.com/abcdef123456", "text": "", "headers": {"Set-Cookie": ["b=1; Path=/", "second=2; Path=/; Secure"]}},
-    {"url": "https://imagetwist.com/abcdef123456", "text": "<img src=\"https://i1.imagetwist.example/i/1/abc.jpg/a.jpg\" alt=\"a.jpg\">"}
+    {"url": "https://imagetwist.com/abcdef123456", "text": "<header><img src=\"/logo.png\" alt=\"no\"></header><img src=\"https://i1.imagetwist.example/i/1/abc.jpg\" class=\"x\" alt=\"a &amp;.jpg\">"}
+   ]},
+  {"url": "https://imagetwist.com/abcdef123456",
+   "responses": [
+    {"url": "https://imagetwist.com/abcdef123456", "text": "<img src=\"https://i1.imagetwist.example/i/1/abc.jpg\">"}
    ]},
   {"url": "https://imagetwist.com/abcdef123456",
    "responses": [
     {"url": "https://imagetwist.com/abcdef123456", "text": "<img src=\"/imgs/404.png\">"}
+   ]},
+  {"url": "https://imagetwist.com/abcdef123456",
+   "responses": [
+    {"url": "https://imagetwist.com/abcdef123456", "text": "<img src=\"https://i1.imagetwist.example/i/1/abc.jpg\" alt=\"a.jpg\"><p class=\"it-missing x\">"}
+   ]},
+  {"url": "https://imagetwist.com/abcdef123456",
+   "responses": [
+    {"url": "https://imagetwist.com/abcdef123456", "text": "<header><img src=\"/logo.png\"></header>"}
    ]},
   {"url": "https://phun.imagehaha.com/abcdef123456",
    "responses": [
@@ -77,12 +125,16 @@
    ]},
   {"url": "https://imagetwist.com/p/some_one/12345/title",
    "responses": [
-    {"url": "https://imagetwist.com/p/some_one/12345", "text": "<h3 class=\"page_main_title\">Some &amp; Gallery</h3><a href=\"/no\"></a><div class=\"gallerys\"><a href=\"/aaaaaaaaaaaa/1.jpg\"></a><a href=\"/bbbbbbbbbbbb/2.jpg\"></a></div><a href=\"/no\"></a><a href='?page=1'>1</a><a href='?op=x&amp;page=2'>&#187;</a>"},
-    {"url": "https://imagetwist.com/?op=x&page=2", "text": "<div class=\"gallerys\"><a href=\"/cccccccccccc/3.jpg\"></a></div>"}
+    {"url": "https://imagetwist.com/p/some_one/12345", "text": "<h1 class=\"x\" id=\"it-gallery-title\" title=\"no\">Some &amp; Gallery</h1><a href=\"/no\"><a class=\"it-pg__card\" href=\"https://imagetwist.com/abcdef123456/a.jpg\"><a class=\"it-pg__card\" href=\"https://imagetwist.com/abcdef123457/a.jpg\"><a rel=\"next\" href=\"/p/some_one/12345?a=1&amp;page=2\">"},
+    {"url": "https://imagetwist.com/p/some_one/12345?a=1&page=2", "text": "<a class=\"it-pg__card\" href=\"https://imagetwist.com/abcdef123458/a.jpg\"><a rel=\"prev\" href=\"/p/some_one/12345\">"}
    ]},
   {"url": "https://imagetwist.com/?op=user_public&fld_id=678&page=1",
    "responses": [
-    {"url": "https://imagetwist.com/?op=user_public&fld_id=678&page=1", "text": "<h3 class=\"page_main_title\">T</h3><a href=\"?x&amp;fld_id=678&amp;page=2\">2</a><div class=\"gallerys\"><a href=\"/dddddddddddd/4.jpg\"></a></div>"}
+    {"url": "https://imagetwist.com/?op=user_public&fld_id=678&page=1", "text": "<h1 id=\"it-gallery-title\">T</h1><a href=\"/?op=user_public&amp;fld_id=678&amp;page=2\"><a class=\"it-pg__card\" href=\"https://imagetwist.com/abcdef123456/a.jpg\">"}
+   ]},
+  {"url": "https://imagetwist.com/?op=user_public&fld_id=678&page=1",
+   "responses": [
+    {"url": "https://imagetwist.com/?op=user_public&fld_id=678&page=1", "text": "<a class=\"it-pg__card\" href=\"\">"}
    ]},
   {"url": "https://imgadult.com/img-0123456789abc.html",
    "responses": [
@@ -108,17 +160,25 @@
    "responses": [
     {"url": "https://imgspice.com/abc", "text": ""}
    ]},
-  {"url": "https://pixhost.to/show/123/45678_a.jpg",
+  {"url": "https://pixhost.cc/show/123/45678_a.jpg",
    "responses": [
-    {"url": "https://pixhost.to/show/123/45678_a.jpg", "text": "<img id=\"image\" class=\"image-img\" src=\"https://img1.pixhost.example/images/123/45678_a.jpg\" alt=\"45678_a &amp;.jpg\">"}
+    {"url": "https://pixhost.cc/show/123/45678_a.jpg", "text": "<script type=\"application/ld+json\">{\"contentUrl\": \"https://img1.pixhost.example/images/123/45678_a.jpg\", \"name\": \"45678_a &amp;.jpg\"}</script>"}
    ]},
   {"url": "https://www.pixhost.org/show/123/45678_a.jpg",
    "responses": [
-    {"url": "https://pixhost.to/show/123/45678_a.jpg", "text": "<img id=\"image\" class=\"image-img\" src=\"https://img1.pixhost.example/images/123/45678_a.jpg\">"}
+    {"url": "https://pixhost.cc/show/123/45678_a.jpg", "text": "<script type=\"application/ld+json\">{\"contentUrl\": \"http://img1.pixhost.example/images/123/45678_a.jpg\"}</script>"}
+   ]},
+  {"url": "https://pixhost.to/show/123/45678_a.jpg",
+   "responses": [
+    {"url": "https://pixhost.cc/show/123/45678_a.jpg", "text": "<script type=\"application/ld+json\">{\"name\": \"a\"}</script>"}
+   ]},
+  {"url": "https://pixhost.cc/show/123/45678_a.jpg",
+   "responses": [
+    {"url": "https://pixhost.cc/show/123/45678_a.jpg", "text": ""}
    ]},
   {"url": "https://pixhost.to/gallery/AbC",
    "responses": [
-    {"url": "https://pixhost.to/gallery/AbC", "text": "<a href=\"/no\"></a><div class=\"images\"><a href=\"https://pixhost.to/show/1/2_a.jpg\"></a><a href=\"https://pixhost.to/show/1/3_b.jpg\"></a></div><a href=\"/no\"></a>"}
+    {"url": "https://pixhost.cc/gallery/AbC", "text": "<a href=\"/no\"></a><div class=\"images\"><a href=\"https://pixhost.cc/show/1/2_a.jpg\"></a><a href=\"https://pixhost.cc/show/1/3_b.jpg\"></a></div><a href=\"/no\"></a>"}
    ]},
   {"url": "https://postimg.cc/AbCd",
    "responses": [
@@ -201,6 +261,15 @@
   {"url": "https://fappic.com/abcde12345_t/NAME.EXT",
    "responses": [
     {"url": "https://fappic.com/abcde12345_t/pic.jpg", "text": "<a href=\"#\"><img src=\"https://img1.fappic.example/i/1/abcde12345.jpg\">"}
+   ]},
+  {"url": "https://fastpic.org/view/1/2000/1000/abcde12345.jpg.html",
+   "responses": [
+    {"url": "https://fastpic.org/view/1/2000/1000/abcde12345.jpg.html", "text": "", "headers": {"Set-Cookie": ["c=1; Path=/", "second=2; Path=/; Secure"]}},
+    {"url": "https://fastpic.org/view/1/2000/1000/abcde12345.jpg.html", "text": "<img src=\"/no\"><template><img src=\"http://i1.fastpic.example/big/2000/1000/45/abcde12345.jpg?md5=a-b&amp;expires=1\"></template>"}
+   ]},
+  {"url": "https://fastpic.org/view/1/2000/1000/abcde12345.jpg.html",
+   "responses": [
+    {"url": "https://fastpic.org/view/1/2000/1000/abcde12345.jpg.html", "text": "<img src=\"/no\">"}
    ]},
   {"url": "https://picstate.com/view/full/123_a",
    "responses": [

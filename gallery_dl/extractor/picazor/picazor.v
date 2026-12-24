@@ -33,12 +33,13 @@ struct User {
 }
 
 fn (mut x User) items() ! {
-	user := x.group(0)
+	tld, user := x.group(0), x.group(1)
+	root := x.root[..x.root.len - 3] + tld
 	mut first := true
 
-	url := '${x.root}/api/files/${user}/sfiles'
+	url := '${root}/api/files/${user}/sfiles'
 	headers := {
-		'Referer': '${x.root}/en/${user}'
+		'Referer': '${root}/en/${user}'
 	}
 	mut page := 1
 
@@ -64,15 +65,15 @@ fn (mut x User) items() ! {
 				x.kwdict.set('user', user)
 				x.kwdict.set('count', item.get('order'))
 				x.yield_directory(value.dict({
-					'subject': item.get('subject')
-					'user':    v(user)
+					'userId': item.get('userId')
+					'user':   v(user)
 				}))!
 			}
 
 			item.delete('blurDataURL')
 			item.set('num', item.at('order')!)
 
-			file_url := x.root + path.to_str()!
+			file_url := root + path.to_str()!
 			text.nameext_from_url(file_url, item)
 			x.yield_url(file_url, item)!
 		}

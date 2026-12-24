@@ -11,7 +11,7 @@
    ]},
   {"url": "https://www.imagepond.net/image/none",
    "responses": [
-    {"url": "https://www.imagepond.net/image/none", "text": "nothing"}
+    {"url": "https://www.imagepond.net/image/none", "text": "property=\"og:type\" content=\"video\""}
    ]},
   {"url": "https://www.imagepond.net/img/none",
    "responses": [
@@ -39,6 +39,25 @@
   {"url": "https://www.imagepond.net/other",
    "responses": [
     {"url": "https://www.imagepond.net/user/other", "text": "nothing"}
-   ]}
+   ]},
+  {"url": "https://www.imagepond.net/videos/exp1", "responses": [
+   {"url": "https://www.imagepond.net/videos/exp1", "status": 301, "reason": "Moved Permanently", "headers": {"Location": "/i/exp1"}, "text": ""},
+   {"url": "https://www.imagepond.net/i/exp1", "text": "<title> &amp;Content Expired </title><span class=\"hidden sm:inline\">Jan 02, 2026</span><a href=\"/user/some\">"},
+   {"url": "https://www.imagepond.net/i/exp1/thumb/300", "status": 302, "reason": "Found", "headers": {"Location": "https://media2.imagepond.net/videos/2026/a%20b.mp4"}, "text": ""}]},
+  {"url": "https://www.imagepond.net/i/exp2", "responses": [
+   {"url": "https://www.imagepond.net/i/exp2", "text": "<title> &amp;Content Expired </title><span class=\"hidden sm:inline\">Jan 02, 2026</span><a href=\"/user/some\">"},
+   {"url": "https://www.imagepond.net/i/exp2/thumb/300", "status": 302, "reason": "Found", "headers": {"Location": "https://media.imagepond.net/media/thumbnail_1_c.png"}, "text": ""}]},
+  {"url": "https://www.imagepond.net/i/exp3", "responses": [
+   {"url": "https://www.imagepond.net/i/exp3", "text": "<title> &amp;Content Expired </title><span class=\"hidden sm:inline\">Jan 02, 2026</span><a href=\"/user/some\">"},
+   {"url": "https://www.imagepond.net/i/exp3/thumb/300", "status": 302, "reason": "Found", "headers": {"Location": "https://media.imagepond.net/media/c_thumb.png"}, "text": ""}]},
+  {"url": "https://www.imagepond.net/i/exp4", "responses": [
+   {"url": "https://www.imagepond.net/i/exp4", "text": "none<span class=\"hidden sm:inline\">Jan 02, 2026</span><a href=\"/user/some\">"},
+   {"url": "https://www.imagepond.net/i/exp4/thumb/300", "status": 302, "reason": "Found", "headers": {"Location": "https://media.imagepond.net/media/thumb_300_c.png"}, "text": ""}]},
+  {"url": "https://www.imagepond.net/i/exp5", "responses": [
+   {"url": "https://www.imagepond.net/i/exp5", "text": "<title> &amp;Content Expired </title><span class=\"hidden sm:inline\">Jan 02, 2026</span><a href=\"/user/some\">"},
+   {"url": "https://www.imagepond.net/i/exp5/thumb/300", "status": 302, "reason": "Found", "headers": {"Location": "https://www.imagepond.net/media/c.png"}, "text": ""}]},
+  {"url": "https://www.imagepond.net/i/exp6", "responses": [
+   {"url": "https://www.imagepond.net/i/exp6", "text": "<title> &amp;Content Expired </title><span class=\"hidden sm:inline\">Jan 02, 2026</span><a href=\"/user/some\">"},
+   {"url": "https://www.imagepond.net/i/exp6/thumb/300", "status": 302, "reason": "Found", "headers": {}, "text": ""}]}
  ]
 }

@@ -1,4 +1,4 @@
-// Copyright 2022-2025 Mike Fährmann
+// Copyright 2022-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -39,7 +39,9 @@ pub const classes = [
 			'{tab:?//}{tab_id:? (/)/}']
 		pattern:       r'(?:https?://)?(?:www\.)?toyhou\.se/(\d+\.[\w-]*)/(?:(\d+\.[\w-]*)/)?gallery'
 		example:       'https://www.toyhou.se/12345.CHARACTER/gallery'
-		new:           extractor.unported
+		new:           fn () Site {
+			return &ToyhouseCharacterGallery{}
+		}
 	},
 	Class{
 		...site
@@ -57,7 +59,6 @@ pub const classes = [
 struct Toyhouse {
 	extractor.Extractor
 mut:
-	user   string
 	offset int
 }
 
@@ -68,28 +69,21 @@ mut:
 	offset int
 	// posts emits the relevant posts.
 	posts(emit Emit) !
-	// metadata returns a dict with general metadata, or None.
-	metadata() Value
 }
 
-fn (mut x Toyhouse) setup() ! {
-	x.user = x.group(0)
+fn (mut x Toyhouse) init() ! {
 	x.offset = 0
 }
 
 // post_items is upstream's ToyhouseExtractor.items().
 fn post_items(mut s ToyhouseSite) ! {
 	mut x := s.base()
-	metadata := s.metadata()
 
-	s.posts(fn [mut s, mut x, metadata] (post Value) ! {
+	s.posts(fn [mut s, mut x] (post Value) ! {
 		if s.offset > 0 {
 			// V bug: https://github.com/vlang/v/issues/35912 (`s.offset--`)
 			s.offset -= 1
 			return
-		}
-		if metadata.truthy() {
-			post.update(metadata)
 		}
 		url := post.at('url')!.str()
 		text.nameext_from_url(url, post)
@@ -101,10 +95,6 @@ fn post_items(mut s ToyhouseSite) ! {
 	})!
 }
 
-fn (mut x Toyhouse) metadata() Value {
-	return value.none_
-}
-
 fn (mut x Toyhouse) skip_files(num int) !int {
 	x.offset += num
 	return num
@@ -112,17 +102,59 @@ fn (mut x Toyhouse) skip_files(num int) !int {
 
 fn parse_post(post string, needle string) Value {
 	mut extr := text.extract_from(post)
+	url := extr.get(needle, '"')
+	detail := text.split_html(extr.get('class="image-detail', 'class="image-credit'))
+
+	added := extr.get('', '</div')
+	date := if added == '' {
+		v('')
+	} else {
+		start := if pos := added.index('mb-1">') { added[pos + 6..] } else { value.slice(added, 5) }
+		v(dt.parse(start, '%d %b %Y, %I:%M:%S %p'))
+	}
+
+	artists := split(extr.get('<div class="artist-credit', '<div class="image-character'), '</div>',
+		' ')
+	mut characters := extr.get('', 'class="image-')
+	if characters == '' {
+		characters = extr.get('', 'id="footer"')
+	}
+	if characters == '' {
+		characters = extr.get('', '\n                </div>')
+	}
+
 	return value.dict({
-		'url':        v(extr.get(needle, '"'))
-		'date':       v(dt.parse(extr.get('</h2>\n            <div class="mb-1">', '<'),
-			'%d %b %Y, %I:%M:%S %p'))
-		'artists':    v(extr.get('<div class="artist-credit">', '</div>\n                    </div>').split('<div class="ar tist-credit">').map(text.remove_html(it)))
-		'characters': v(text.split_html(extr.get('<div class="image-characters', '<div class="image-comments">'))#[2..])
+		'url':        v(url)
+		'detail':     v(detail#[2..-2].join('\n'))
+		'date':       date
+		'artists':    v(artists)
+		'characters': v(split(characters, '</a>', ''))
+		'status':     v(if url.contains('/watermarks/') {
+			'watermark'
+		} else if url.contains('/thumbnails/') {
+			'thumbnail'
+		} else {
+			'original'
+		})
 	})
 }
 
-fn (mut x Toyhouse) pagination(path string, emit Emit) ! {
-	url := x.root + path
+// split extracts the texts of links that end with `end`.
+fn split(html string, end string, ws string) []string {
+	return text.extract_iter(html, '<a', end).map(text.unescape(text.remove_html(after_tag(it),
+		repl: ws
+		sep:  ws
+	)))
+}
+
+// after_tag is what follows the first '>', or all of it.
+fn after_tag(s string) string {
+	return s[(s.index('>') or { -1 }) + 1..]
+}
+
+// pagination emits the posts of all pages, and calls `extract` with the first one: upstream's
+// _extract_webpage(), which one class overrides.
+fn (mut x Toyhouse) pagination(url string, extract fn (page string), emit Emit) ! {
 	mut pnum := 1
 
 	for {
@@ -132,45 +164,84 @@ fn (mut x Toyhouse) pagination(path string, emit Emit) ! {
 			})
 		)!.text()
 
+		if pnum == 1 {
+			if x.check_content_warning(page)! {
+				continue
+			}
+			extract(page)
+		}
+
 		mut cnt := 0
 		for post in text.extract_iter(page, '<li class="gallery-item">', '</li>') {
 			cnt++
-			emit(parse_post(post, '<a href="'))!
-		}
-
-		if cnt == 0 && pnum == 1 {
-			if x.accept_content_warning(page)! {
-				continue
-			}
-			return
+			emit(parse_post(post, ' href="'))!
 		}
 
 		if cnt < 18 {
-			return
+			break
 		}
 		pnum++
 	}
 }
 
-fn (mut x Toyhouse) accept_content_warning(page string) !bool {
-	start := (page.index(' name="_token"') or { -1 }) + 1
-	token, pos := text.extract(page, ' value="', '"', start)
-	user, _ := text.extract(page, ' value="', '"', pos)
-	if token == '' || user == '' {
+fn (mut x Toyhouse) extract_webpage(page string) {
+	mut extr := text.extract_from(page)
+	kw := x.kwdict
+	user := extr.get('class="user-name">', '</')
+	if user != '' {
+		kw.set('user', text.extr(user, 'href="https://toyhou.se/', '"'))
+		kw.set('display_name', text.unescape(user.all_after_last('>')))
+	}
+	folder := extr.get('class="character-folder', '</a')
+	if folder != '' {
+		kw.set('folder', text.unescape(folder.all_after_last('>')))
+		kw.set('folder_id', text.extr(folder, '/folder:', '"'))
+	}
+	character := extr.get('class="character-name">', '</')
+	if character != '' {
+		kw.set('character', text.unescape(character.all_after_last('>')))
+		id, _, slug := text.partition(text.extr(character, ' href="/', '"'), '.')
+		kw.set('character_id', id)
+		kw.set('character_slug', slug)
+	}
+	tab := x.group(1)
+	if tab != '' {
+		if tab[0] == `/` {
+			id := tab[1..].all_before('.')
+			kw.set('variant_id', id)
+			kw.set('variant_slug', extr.get('/${id}.', '/'))
+		} else {
+			id := tab.all_before('.')
+			kw.set('tab_id', id)
+			kw.set('tab_slug', extr.get('/${id}.', '"'))
+			kw.set('tab', text.unescape(text.strip(extr.get('</i>', '<'))))
+		}
+	}
+}
+
+fn (mut x Toyhouse) check_content_warning(page string) !bool {
+	if !page.contains('>Content Warning<') {
 		return false
 	}
 
+	data := value.new_dict()
+	for input in text.extract_iter(page, '<input ', '>') {
+		data.set(text.extr(input, 'name="', '"'), text.unescape(text.extr(input, 'value="', '"')))
+	}
+
+	if !data.get('_token').truthy() {
+		return false
+	}
+	x.log.info("Accepting 'Content Warning'")
 	x.request(x.root + '/~account/warnings/accept',
 		method:          'POST'
-		data:            v({
-			'_token': token
-			'user':   user
-		})
+		data:            data
 		allow_redirects: false
 	)!
 	return true
 }
 
+// ToyhouseArt is for artworks of a toyhouse user.
 struct ToyhouseArt {
 	Toyhouse
 }
@@ -180,15 +251,43 @@ fn (mut x ToyhouseArt) items() ! {
 }
 
 fn (mut x ToyhouseArt) posts(emit Emit) ! {
-	x.pagination('/${x.user}/art', emit)!
+	x.pagination('${x.root}/${x.group(0)}/art', fn [mut x] (page string) {
+		x.extract_user(page)
+	}, emit)!
 }
 
-fn (mut x ToyhouseArt) metadata() Value {
-	return v({
-		'user': x.user
-	})
+// extract_user is _extract_webpage() of this class.
+fn (mut x ToyhouseArt) extract_user(page string) {
+	user := text.extr(page, 'class="display-user', '</')
+	if user != '' {
+		x.kwdict.set('user', text.extr(user, 'href="https://toyhou.se/', '"'))
+		x.kwdict.set('display_name', text.unescape(user.all_after_last('>')))
+	}
 }
 
+// ToyhouseCharacterGallery is for a toyhouse character's gallery.
+struct ToyhouseCharacterGallery {
+	Toyhouse
+}
+
+fn (mut x ToyhouseCharacterGallery) items() ! {
+	post_items(mut x)!
+}
+
+fn (mut x ToyhouseCharacterGallery) posts(emit Emit) ! {
+	character, tab := x.group(0), x.group(1)
+	url := if !x.has_group(1) {
+		'${x.root}/${character}/gallery'
+	} else {
+		id, _, name := text.partition(character, '.')
+		'${x.root}/${id}.${if name != '' { name } else { 'name' }}/${tab}/gallery'
+	}
+	x.pagination(url, fn [mut x] (page string) {
+		x.extract_webpage(page)
+	}, emit)!
+}
+
+// ToyhouseImage is for individual toyhouse images.
 struct ToyhouseImage {
 	Toyhouse
 }
@@ -198,6 +297,13 @@ fn (mut x ToyhouseImage) items() ! {
 }
 
 fn (mut x ToyhouseImage) posts(emit Emit) ! {
-	url := '${x.root}/~images/${x.user}'
-	emit(parse_post(x.request(url)!.text(), '<img class="mw-100" src="'))!
+	path := if x.has_group(0) { x.group(0) } else { '~images' }
+	url := '${x.root}/${path}/${x.group(2)}'
+	response := x.request(url)!
+	mut page := response.text()
+	if x.check_content_warning(page)! {
+		page = x.request(response.url)!.text()
+	}
+	x.extract_webpage(page)
+	emit(parse_post(page, '<img class="mw-100" src="'))!
 }

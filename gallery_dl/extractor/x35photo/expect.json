@@ -278,4 +278,83 @@
  "root": "https://35photo.pro",
  "status": 0,
  "subcategory": "image"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoImageExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "35photo", "1: \"18+ Content. To view this photo, sign in and turn off the adult content filter in your account settings.\""]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://35photo.pro", "referer": "https://35photo.pro/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=1"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 1,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoImageExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "35photo", "2: Photo not found"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://35photo.pro", "referer": "https://35photo.pro/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=2"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 1,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoImageExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "35photo", "3: Failed to retrieve photo data"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://35photo.pro", "referer": "https://35photo.pro/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=3"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 1,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoImageExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["AttributeError", "'list' object has no attribute 'get'"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://35photo.pro", "referer": "https://35photo.pro/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=4"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 1,
+ "subcategory": "image"
 }]

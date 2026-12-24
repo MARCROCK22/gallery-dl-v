@@ -79,7 +79,7 @@ pub fn b64decode(data string) !string {
 
 // b64rdecode are the bytes that base64 with padding stands for.
 pub fn b64rdecode(data string) ![]u8 {
-	return aes.a2b_base64(data) or { return value.new_error('Error', err.msg()) }
+	return aes.a2b_base64(data)!
 }
 
 @[params]
@@ -91,7 +91,7 @@ pub:
 
 pub fn decrypt_xor(encrypted string, key []u8, a DecryptXorArgs) !string {
 	mut data := if a.base64 {
-		aes.a2b_base64(encrypted) or { return value.new_error('Error', err.msg()) }
+		aes.a2b_base64(encrypted)!
 	} else {
 		encrypted.bytes()
 	}

@@ -121,6 +121,12 @@
   {"url": "https://fantia.jp/mypage/users/plans?type=not_free",
    "responses": [
     {"url": "https://fantia.jp/mypage/users/plans?type=not_free&page=1", "text": "<meta name=\"csrf-token\" content=\"TOK0\" />"}
-   ]}
+   ]},
+  {"url": "https://fantia.jp/posts/9", "responses": [
+   {"url": "https://fantia.jp/", "text": "<meta name=\"csrf-token\" content=\"TOK0\" />"},
+   {"url": "https://fantia.jp/api/v1/posts/9", "json": {"post": {"id": 9, "title": "Post 9", "comment": "text", "rating": "general", "posted_at": "Tue, 05 Mar 2024 15:06:07 +0900", "fanclub": {"id": 5, "name": "The club", "user": {"id": 6, "name": "N"}}, "tags": [], "post_contents": [{"id": 30, "title": "Content", "category": "blog", "visible_status": "visible", "plan": null, "comment": "{\"ops\": [{\"insert\": \"Hello \"}, {\"insert\": \"you.\\n\"}]}"}, {"id": 31, "title": null, "category": "blog", "visible_status": "visible", "plan": null, "comment": "{\"ops\": [{\"insert\": \"x/y.z?\"}]}"}, {"id": 32, "title": "Content", "category": "blog", "visible_status": "visible", "plan": null, "comment": "{\"ops\": [{\"insert\": \"\"}]}"}, {"id": 33, "title": "Content", "category": "blog", "visible_status": "visible", "plan": null, "comment": "{\"ops\": [{\"insert\": \"text\"}]}", "download_uri": "/a/b.pdf"}]}}}]},
+  {"url": "https://fantia.jp/posts/9", "options": {"text": false}, "responses": [
+   {"url": "https://fantia.jp/", "text": "<meta name=\"csrf-token\" content=\"TOK0\" />"},
+   {"url": "https://fantia.jp/api/v1/posts/9", "json": {"post": {"id": 9, "title": "Post 9", "comment": "text", "rating": "general", "posted_at": "Tue, 05 Mar 2024 15:06:07 +0900", "fanclub": {"id": 5, "name": "The club", "user": {"id": 6, "name": "N"}}, "tags": [], "post_contents": [{"id": 30, "title": "Content", "category": "blog", "visible_status": "visible", "plan": null, "comment": "{\"ops\": [{\"insert\": \"Hello\"}]}"}]}}}]}
  ]
 }

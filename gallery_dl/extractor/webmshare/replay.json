@@ -14,7 +14,14 @@
    ]},
   {"url": "https://webmshare.com/none",
    "responses": [
-    {"url": "https://webmshare.com/none", "text": ""}
-   ]}
+    {"url": "https://webmshare.com/none", "text": ""}, {"url": "https://webmshare.com/is_adult", "method": "POST", "text": ""}
+   ]},
+  {"url": "https://webmshare.com/adult", "options": {"cookies": {"is_adult": "1"}}, "responses": [
+   {"url": "https://webmshare.com/adult", "text": "<form><input name=\"url_to_go\" value=\"https://webmshare.com/abc?a&amp;b\"><input type=\"hidden\" name=\"_token\" value=\"T&amp;1\"></form>"},
+   {"url": "https://webmshare.com/is_adult", "method": "POST", "text": "<meta property=\"og:title\" content=\"Some &amp; Title — webmshare\"><meta property=\"og:video\" content=\"//s1.example.org/abc.webm\">"}]},
+  {"url": "https://webmshare.com/results?q=a+b%20%C3%A4&page=2", "responses": [
+   {"url": "https://webmshare.com/results?q=a+b%20%C3%A4", "text": "<a href=\"/v1\"><img></a><a href=\"/v2\">x</a><a href=\"https://x.example/\">x</a>"}]},
+  {"url": "webmshare.com/results?q=%20", "responses": [
+   {"url": "https://webmshare.com/results?q=%20", "text": ""}]}
  ]
 }

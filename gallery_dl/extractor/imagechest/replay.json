@@ -86,6 +86,28 @@
   {"url": "https://imgchest.com/u/d",
    "responses": [
     {"url": "https://imgchest.com/api/posts?*", "text": "<html>"}
-   ]}
+   ]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "responses": [
+   {"url": "https://imgchest.com/p/abcdefghijk", "text": "<div id=\"app\" data-page=\"{&quot;props&quot;: {&quot;post&quot;: {&quot;title&quot;: &quot;x&quot;, &quot;files_total&quot;: 81, &quot;files&quot;: [{&quot;id&quot;: &quot;f1&quot;, &quot;link&quot;: &quot;https://cdn.imgchest.com/files/f1.png&quot;}, {&quot;id&quot;: &quot;f2&quot;, &quot;link&quot;: &quot;https://cdn.imgchest.com/files/f2.png&quot;}]}}}\"></div>"},
+   {"url": "https://imgchest.com/p/abcdefghijk/files?page=2", "json": {"files": [{"id": "f3", "link": "https://cdn.imgchest.com/files/f3.png"}], "page": 2, "total": 81}},
+   {"url": "https://imgchest.com/p/abcdefghijk/files?page=3", "json": {"files": [{"id": "f4", "link": "https://cdn.imgchest.com/files/f4.png"}], "page": 3, "total": 81}}]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "responses": [
+   {"url": "https://imgchest.com/p/abcdefghijk", "text": "<div id=\"app\" data-page=\"{&quot;props&quot;: {&quot;post&quot;: {&quot;tags&quot;: [], &quot;files_total&quot;: 3, &quot;files&quot;: [{&quot;id&quot;: &quot;f1&quot;, &quot;link&quot;: &quot;https://cdn.imgchest.com/files/f1.png&quot;}]}}}\"></div>"},
+   {"url": "https://imgchest.com/p/abcdefghijk/files?page=2", "json": {"error": 1}}]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "responses": [
+   {"url": "https://imgchest.com/p/abcdefghijk", "text": "<div id=\"app\" data-page=\"{&quot;props&quot;: {&quot;post&quot;: {&quot;tags&quot;: [], &quot;files_total&quot;: null, &quot;files&quot;: [{&quot;id&quot;: &quot;f1&quot;, &quot;link&quot;: &quot;https://cdn.imgchest.com/files/f1.png&quot;}]}}}\"></div>"}]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "responses": [
+   {"url": "https://imgchest.com/p/abcdefghijk", "text": "<div data-page=\"[]\">"}]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "responses": [
+   {"url": "https://imgchest.com/p/abcdefghijk", "text": "<div data-page=\"x\">"}]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "options": {"access-token": "token"}, "responses": [
+   {"url": "https://api.imgchest.com/v1/post/abcdefghijk", "json": {"data": {"created": "2024-01-02T03:04:05.000000Z", "image_count": 42, "images": [{"id": "f1", "link": "https://cdn.imgchest.com/files/f1.png", "created": null}]}}},
+   {"url": "https://imgchest.com/p/abcdefghijk/files?page=2", "json": {"files": [{"id": "f3", "link": "https://cdn.imgchest.com/files/f3.png"}], "page": 2, "total": 42}}]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "options": {"access-token": "token"}, "responses": [
+   {"url": "https://api.imgchest.com/v1/post/abcdefghijk", "json": {"data": {"created": null, "images": []}}}]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "options": {"access-token": "token"}, "responses": [
+   {"url": "https://api.imgchest.com/v1/post/abcdefghijk", "status": 404, "reason": "Not Found", "json": {"message": "No query results"}}]},
+  {"url": "https://imgchest.com/p/abcdefghijk", "options": {"access-token": "token"}, "responses": [
+   {"url": "https://api.imgchest.com/v1/post/abcdefghijk", "status": 403, "reason": "Forbidden", "json": {"error": "x"}}]}
  ]
 }

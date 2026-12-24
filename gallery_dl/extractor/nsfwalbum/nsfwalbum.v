@@ -1,4 +1,4 @@
-// Copyright 2019-2025 Mike Fährmann
+// Copyright 2019-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -37,39 +37,25 @@ pub const classes = [
 		referer:      false
 		pattern:      r'(?:https?://)?(?:www\.)?nsfwalbum\.com/photo/(\d+)'
 		example:      'https://nsfwalbum.com/photo/12345'
-		new:          extractor.unported
+		new:          fn () Site {
+			return &Image{}
+		}
 	},
 ]
 
-// Album is for image albums on nsfwalbum.com
-struct Album {
+// Nsfwalbum is the base of the nsfwalbum extractors.
+struct Nsfwalbum {
 	extractor.GalleryExtractor
-mut:
-	album_id string
 }
 
-fn (mut x Album) setup() ! {
-	x.album_id = x.group(1)
+fn (mut x Nsfwalbum) setup() ! {
 	x.GalleryExtractor.setup()!
 	x.images_lazy = true
 }
 
-fn (mut x Album) items() ! {
-	extractor.gallery_items(mut x)!
-}
-
-fn (mut x Album) metadata(page string) !Value {
-	mut extr := text.extract_from(page)
-	return value.dict({
-		'album_id': v(text.parse_int(x.album_id))
-		'title':    v(text.unescape(extr.get('<h6>', '</h6>')))
-		'models':   v(text.split_html(extr.get('"models"> Models:', '</div>')))
-		'studio':   v(text.remove_html(extr.get('"models"> Studio:', '</div>')))
-	})
-}
-
-fn (mut x Album) images(page string, emit Emit) ! {
-	for image_id in text.extract_iter(page, 'data-img-id="', '"') {
+// image_files is NsfwalbumExtractor.images(), for the images with these IDs.
+fn (mut x Nsfwalbum) image_files(image_ids []string, emit Emit) ! {
+	for image_id in image_ids {
 		mut spirit := ''
 		mut tries := i64(0)
 		mut data := ?Value(none)
@@ -108,7 +94,7 @@ fn (mut x Album) images(page string, emit Emit) ! {
 	}
 }
 
-fn (mut x Album) spirit(image_id string) !string {
+fn (mut x Nsfwalbum) spirit(image_id string) !string {
 	page := x.request(x.root + '/iframe_image.php?id=' + image_id)!.text()
 	return annihilate(text.extr_opt(page, 'giraffe.annihilate("', '"') or {
 		return value.new_error('TypeError', "'NoneType' object is not iterable")
@@ -123,4 +109,51 @@ fn validate_response(args []Value) !Value {
 
 fn annihilate(val string) string {
 	return val.runes().map(rune(u32(it) ^ 6)).string()
+}
+
+// Album is for image albums on nsfwalbum.com
+struct Album {
+	Nsfwalbum
+}
+
+fn (mut x Album) items() ! {
+	extractor.gallery_items(mut x)!
+}
+
+fn (mut x Album) skip_files(num int) !int {
+	x.enum_start += num
+	return num
+}
+
+fn (mut x Album) metadata(page string) !Value {
+	mut extr := text.extract_from(page)
+	return value.dict({
+		'album_id': v(text.parse_int(x.group(1)))
+		'title':    v(text.unescape(extr.get('<h6>', '</h6>')))
+		'models':   v(text.split_html(extr.get('"models"> Models:', '</div>')))
+		'studio':   v(text.remove_html(extr.get('"models"> Studio:', '</div>')))
+	})
+}
+
+fn (mut x Album) images(page string, emit Emit) ! {
+	ids := text.extract_iter(page, 'data-img-id="', '"')
+	skip := if x.enum_start - 1 < ids.len { x.enum_start - 1 } else { ids.len }
+	x.image_files(ids[skip..], emit)!
+}
+
+// Image is for single nsfwalbum.com images
+struct Image {
+	Nsfwalbum
+}
+
+fn (mut x Image) items() ! {
+	extractor.gallery_items(mut x)!
+}
+
+fn (mut x Image) metadata(page string) !Value {
+	return value.new_dict()
+}
+
+fn (mut x Image) images(page string, emit Emit) ! {
+	x.image_files([x.group(0)], emit)!
 }

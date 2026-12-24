@@ -70,11 +70,13 @@ fn state() &State {
 struct Fantia {
 	Extractor
 mut:
+	blog_text  bool
 	headers    http.Headers
 	empty_plan Value
 }
 
 fn (mut x Fantia) init() ! {
+	x.blog_text = x.config('text', v(true)).truthy()
 	x.headers = http.new_headers({
 		'Accept':           'application/json, text/plain, */*'
 		'X-Requested-With': 'XMLHttpRequest'
@@ -253,6 +255,15 @@ fn (mut x Fantia) process_content(post Value, content Value) ![]Value {
 			}
 		}
 		post.set('blogpost_text', blog_text)
+
+		if files.len == 0 && blog_text != '' && x.blog_text {
+			title := content.at('title')!.or_(post.at('post_title')!)
+			files << value.dict({
+				'file_id':          content.at('id')!
+				'file_url':         v('text:' + blog_text)
+				'content_filename': v(title.str() + '.txt')
+			})
+		}
 	} else {
 		post.set('blogpost_text', '')
 	}

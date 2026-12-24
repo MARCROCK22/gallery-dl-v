@@ -1,0 +1,128 @@
+{
+ "responses": [
+  {"url": "https://aryion.com/g4/data.php?id=1", "method": "HEAD", "headers": {"Content-Type": "image/jpeg", "Content-Disposition": "inline; filename=\"artist-1-name.jpg\"", "Last-Modified": "Sat, 16 Feb 2019 19:30:34 GMT", "Content-Length": "784239"}, "text": ""},
+  {"url": "https://aryion.com/g4/view/1", "text": "<title>g4 :: A &amp; B by the sea by artist</title><meta property=\"og:description\" content=\"It&#39;s 1\"><div><span class='cookiecrumb'><a href='#'>artist</a> &raquo; <a href='#'>Gallery</a> &raquo; Title</span></div><p><b>Views</b>: 1,234<br><b>Resolution</b>: 1665x1619<br><b>Comments</b>: 5<br><b>Favorites</b>: 67<br></p><span class='taglist'><a>Tag</a>, <a>Other &amp; tag</a></span>"},
+  {"url": "https://aryion.com/g4/data.php?id=2", "method": "HEAD", "headers": {"Content-Type": "image/jpeg", "Content-Disposition": "attachment; filename=\"noextension\"", "Last-Modified": "Sat, 16 Feb 2019 19:3034 GMT"}, "text": ""},
+  {"url": "https://aryion.com/g4/view/2", "text": "<title>g4 :: A &amp; B by the sea by artist</title><meta property=\"og:description\" content=\"It&#39;s 2\"><div><span class='cookiecrumb'><a href='#'>artist</a> &raquo; <a href='#'>Gallery</a> &raquo; <a href='#'>Folder</a> &raquo; <a href='#'>Sub &amp; Folder</a> &raquo; Title</span></div><p><b>Views</b>: 1,234<br><b>Resolution</b>: 1665x1619<br><b>Comments</b>: 5<br><b>Favorites</b>: 67<br></p><span class='taglist'><a>Tag</a>, <a>Other &amp; tag</a></span>"},
+  {"url": "https://aryion.com/g4/data.php?id=3", "method": "HEAD", "headers": {"Content-Type": "image/jpeg", "Last-Modified": "Sat, 16 Feb 2019 19:30:34 GMT"}, "text": ""},
+  {"url": "https://aryion.com/g4/view/3", "text": "<title>g4 :: No Artist</title><meta property=\"og:description\" content=\"It&#39;s 3\">"},
+  {"url": "https://aryion.com/g4/data.php?id=9", "method": "HEAD", "headers": {"Content-Type": "application/x-folder"}, "text": ""},
+  {"url": "https://aryion.com/g4/data.php?id=8", "method": "HEAD", "headers": {"Content-Type": "application/x-comic-folder"}, "text": ""},
+  {"url": "https://aryion.com/g4/data.php?id=4", "method": "HEAD", "headers": {"Content-Type": "image/jpeg", "Content-Disposition": "inline; filename=\"artist-4-name.jpg\"", "Last-Modified": "Sat, 16 Feb 2019 19:30:34 GMT"}, "text": ""},
+  {"url": "https://aryion.com/g4/view/4", "text": "<title>g4 :: A &amp; B by the sea by artist</title><meta property=\"og:description\" content=\"It&#39;s 4\"><div><span class='cookiecrumb'><a href='#'>artist</a> &raquo; <a href='#'>Gallery</a> &raquo; Title</span></div><p><b>Views</b>: 1,234<br><b>Resolution</b>: 1665x1619<br><b>Comments</b>: 5<br><b>Favorites</b>: 67<br></p><span class='taglist'><a>Tag</a>, <a>Other &amp; tag</a></span>"},
+  {"url": "https://aryion.com/g4/data.php?id=5", "method": "HEAD", "headers": {"Content-Type": "image/jpeg", "Content-Disposition": "inline; filename=\"artist-5-name.jpg\"", "Last-Modified": "Sat, 16 Feb 2019 19:30:34 +0200"}, "text": ""},
+  {"url": "https://aryion.com/g4/view/5", "text": "<title>g4 :: A &amp; B by the sea by artist</title><meta property=\"og:description\" content=\"It&#39;s 5\"><div><span class='cookiecrumb'><a href='#'>artist</a> &raquo; <a href='#'>Gallery</a> &raquo; Title</span></div><p><b>Views</b>: 1,234<br><b>Resolution</b>: 1665x1619<br><b>Comments</b>: 5<br><b>Favorites</b>: 67<br></p><span class='taglist'><a>Tag</a>, <a>Other &amp; tag</a></span>"}
+ ],
+ "cases": [
+  {"url": "https://aryion.com/g4/gallery/User", "skip": {"files": 2},
+   "responses": [
+    {"url": "https://aryion.com/g4/gallery/User?p=1", "text": "<li class='gallery-item' id='1'></li><li class='gallery-item' id='9'></li><li class='gallery-item' id='2'></li><a href='#'>Next &gt;&gt;</a>"},
+    {"url": "https://aryion.com/g4/gallery/User?p=2", "text": "<li class='gallery-item' id='3'></li>"},
+    {"url": "https://aryion.com/g4/view/9?p=1", "text": "<li class='gallery-item' id='4'></li><li class='gallery-item' id='8'></li><a href='#'>Next &gt;&gt;</a>"},
+    {"url": "https://aryion.com/g4/view/9?p=2", "text": "<li class='gallery-item' id='5'></li>"}
+   ]},
+  {"url": "https://aryion.com/g4/user/User", "options": {"recursive": false},
+   "responses": [
+    {"url": "https://aryion.com/g4/latest.php?name=User", "text": "<div class='thumb' href='/g4/view/1'></div><div class='thumb' href='/g4/view/2'></div><a href='/g4/latest.php?name=User&p=2'>Next &gt;&gt;</a>"},
+    {"url": "https://aryion.com/g4/latest.php?name=User&p=2", "text": "<div class='thumb' href='/g4/view/3'></div><a>Next</a>"}
+   ]},
+  {"url": "https://aryion.com/g4/latest.php?name=User", "options": {"recursive": false}, "skip": {"files": 2},
+   "responses": [
+    {"url": "https://aryion.com/g4/latest.php?name=User", "text": "<div class='thumb' href='/g4/view/1'></div><div class='thumb' href='/g4/view/2'></div><a href='/g4/latest.php?name=User&p=2'>Next &gt;&gt;</a>"},
+    {"url": "https://aryion.com/g4/latest.php?name=User&p=2", "text": "<div class='thumb' href='/g4/view/3'></div><a>Next</a>"}
+   ]},
+  {"url": "https://aryion.com/g4/user/User", "options": {"recursive": false},
+   "responses": [
+    {"url": "https://aryion.com/g4/latest.php?name=User", "text": "<div class='thumb' href='/g4/view/9'></div><div class='thumb' href='/g4/view/1'></div>"}
+   ]},
+  {"url": "https://aryion.com/g4/gallery/User",
+   "responses": [
+    {"url": "https://aryion.com/g4/gallery/User?p=1", "text": "<li class='gallery-item' id='100'></li><li class='gallery-item' id='101'></li><li class='gallery-item' id='102'></li><li class='gallery-item' id='103'></li><li class='gallery-item' id='104'></li><li class='gallery-item' id='105'></li><li class='gallery-item' id='106'></li><li class='gallery-item' id='107'></li><li class='gallery-item' id='108'></li><li class='gallery-item' id='109'></li><li class='gallery-item' id='110'></li><li class='gallery-item' id='111'></li><li class='gallery-item' id='112'></li><li class='gallery-item' id='113'></li><li class='gallery-item' id='114'></li><li class='gallery-item' id='115'></li><li class='gallery-item' id='116'></li><li class='gallery-item' id='117'></li><li class='gallery-item' id='118'></li><li class='gallery-item' id='119'></li><li class='gallery-item' id='120'></li><li class='gallery-item' id='121'></li><li class='gallery-item' id='122'></li><li class='gallery-item' id='123'></li><li class='gallery-item' id='124'></li><li class='gallery-item' id='125'></li><li class='gallery-item' id='126'></li><li class='gallery-item' id='127'></li><li class='gallery-item' id='128'></li><li class='gallery-item' id='129'></li><li class='gallery-item' id='130'></li><li class='gallery-item' id='131'></li><li class='gallery-item' id='132'></li><li class='gallery-item' id='133'></li><li class='gallery-item' id='134'></li><li class='gallery-item' id='135'></li><li class='gallery-item' id='136'></li><li class='gallery-item' id='137'></li><li class='gallery-item' id='138'></li><li class='gallery-item' id='139'></li>"},
+    {"url": "https://aryion.com/g4/gallery/User?p=2", "text": ""},
+    {"url": "https://aryion.com/g4/data.php?id=1*", "method": "HEAD", "status": 403, "reason": "Forbidden", "text": ""}
+   ]},
+  {"url": "https://aryion.com/g4/favorites/User",
+   "responses": [
+    {"url": "https://aryion.com/g4/favorites/User?p=1", "text": "<li class='gallery-item' data-item-type=\"Items\" data-item-id='1'></li><li class='gallery-item' data-item-type=\"Folders\"><a href='/g4/favorites/User/Some%20Folder'></a></li><li class='gallery-item' data-item-type=\"Items\" data-item-id='2'></li><li class='gallery-item' data-item-type=\"Folders\"><a href='/g4/favorites/User/Some%20Folder'></a></li><a href='/x'>Next &gt;&gt;</a>"},
+    {"url": "https://aryion.com/g4/favorites/User?p=2", "text": "<li class='gallery-item' data-item-type=\"Items\" data-item-id='3'></li>"},
+    {"url": "https://aryion.com/g4/favorites/User/Some%20Folder?p=1", "text": "<li class='gallery-item' data-item-type=\"Folders\"><a href='/g4/favorites/User/Deep'></a></li><li class='gallery-item' data-item-type=\"Items\" data-item-id='4'></li>"},
+    {"url": "https://aryion.com/g4/favorites/User/Some%20Folder/Deep?p=1", "text": "<li class='gallery-item' data-item-type=\"Items\" data-item-id='5'></li><li class='gallery-item' data-item-type=\"Folders\"><a href='/g4/favorites/User/Some%20Folder'></a></li>"}
+   ]},
+  {"url": "https://aryion.com/g4/favorites/User", "options": {"recursive": false},
+   "responses": [
+    {"url": "https://aryion.com/g4/favorites/User?p=1", "text": "<li class='gallery-item' data-item-type=\"Items\" data-item-id='1'></li><li class='gallery-item' data-item-type=\"Folders\"><a href='/g4/favorites/User/Some%20Folder'></a></li><li class='gallery-item' data-item-type=\"Items\" data-item-id='2'></li><li class='gallery-item' data-item-type=\"Folders\"><a href='/g4/favorites/User/Some%20Folder'></a></li><a href='/x'>Next &gt;&gt;</a>"},
+    {"url": "https://aryion.com/g4/favorites/User?p=2", "text": "<li class='gallery-item' data-item-type=\"Items\" data-item-id='3'></li>"}
+   ]},
+  {"url": "https://aryion.com/g4/favorites/User/Elf%27s%20Folder",
+   "responses": [
+    {"url": "https://aryion.com/g4/favorites/User/Elf%27s%20Folder?p=1", "text": "<li class='gallery-item' data-item-type=\"Items\" data-item-id='4'></li>"}
+   ]},
+  {"url": "https://aryion.com/g4/messagepage.php", "options": {"cookies": {"phpbb3_rl7a3_sid": "sid"}},
+   "responses": [
+    {"url": "https://aryion.com/g4/messagepage.php?p=1", "text": "<li data-item-id=\"1\"></li><li data-item-id=\"9\"></li>"},
+    {"url": "https://aryion.com/g4/view/9?p=1", "text": ""}
+   ]},
+  {"url": "https://aryion.com/g4/messagepage.php"},
+  {"url": "https://aryion.com/g4/tags.php?tag=star+wars&p=28",
+   "responses": [
+    {"url": "https://aryion.com/g4/tags.php?tag=star+wars&p=28", "text": "<li class='gallery-item' id='1'></li><a href='#'>Next &gt;&gt;</a>"},
+    {"url": "https://aryion.com/g4/tags.php?tag=star+wars&p=29", "text": "<li class='gallery-item' id='2'></li>"}
+   ]},
+  {"url": "https://aryion.com/g4/tags.php?x=y",
+   "responses": [
+    {"url": "https://aryion.com/g4/tags.php?x=y&p=1", "text": "<li class='gallery-item' id='1'></li>"}
+   ]},
+  {"url": "https://aryion.com/g4/search.php?q=forest&tags=a",
+   "responses": [
+    {"url": "https://aryion.com/g4/search.php?q=forest&tags=a", "text": "<div class='thumb' href='/g4/view/1'></div>"}
+   ]},
+  {"url": "https://aryion.com/g4/search.php?q=&tags=water%2C+&user=",
+   "responses": [
+    {"url": "https://aryion.com/g4/search.php?q=&tags=water%2C+&user=", "text": "<div class='thumb' href='/g4/view/1'></div>"}
+   ]},
+  {"url": "https://aryion.com/g4/search.php?user=me",
+   "responses": [
+    {"url": "https://aryion.com/g4/search.php?user=me", "text": "<div class='thumb' href='/g4/view/1'></div>"}
+   ]},
+  {"url": "https://aryion.com/g4/search.php?sort=x&prefix=y",
+   "responses": [
+    {"url": "https://aryion.com/g4/search.php?sort=x&prefix=y", "text": "<div class='thumb' href='/g4/view/1'></div>"}
+   ]},
+  {"url": "https://aryion.com/g4/view/2"},
+  {"url": "https://aryion.com/g4/view/3"},
+  {"url": "https://www.aryion.com/g4/view/8",
+   "responses": [
+    {"url": "https://aryion.com/g4/view/8?p=1", "text": "<li class='gallery-item' id='1'></li><li class='gallery-item' id='2'></li>"}
+   ]},
+  {"url": "https://aryion.com/g4/view/7",
+   "responses": [
+    {"url": "https://aryion.com/g4/data.php?id=7", "method": "HEAD", "headers": {"Content-Type": "image/jpeg", "Content-Disposition": "inline; filename=\"artist-7-name.jpg\"", "Last-Modified": "Sat, 16 Feb 2019 19:30:34 GMT"}, "text": "", "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://aryion.com/g4/view/7",
+   "responses": [
+    {"url": "https://aryion.com/g4/data.php?id=7", "method": "HEAD", "headers": {"Content-Type": "image/jpeg", "Content-Disposition": "inline; filename=\"artist-7-name.jpg\""}, "text": ""}
+   ]},
+  {"url": "https://aryion.com/g4/view/7",
+   "responses": [
+    {"url": "https://aryion.com/g4/data.php?id=7", "method": "HEAD", "headers": {"Content-Type": "image/jpeg", "Content-Disposition": "inline; filename=\"artist-7-name.jpg\"", "Last-Modified": "Sat, 16 Feb 2019"}, "text": ""}
+   ]},
+  {"url": "https://aryion.com/g4/view/7",
+   "responses": [
+    {"url": "https://aryion.com/g4/data.php?id=7", "method": "HEAD", "headers": {"Content-Type": "image/jpeg", "Content-Disposition": "inline; filename=\"artist-7-name.jpg\"", "Last-Modified": "this is not a date, but long"}, "text": ""},
+    {"url": "https://aryion.com/g4/view/7", "text": "<title>g4 :: A &amp; B by the sea by artist</title><meta property=\"og:description\" content=\"It&#39;s 7\"><div><span class='cookiecrumb'><a href='#'>artist</a> &raquo; <a href='#'>Gallery</a> &raquo; Title</span></div><p><b>Views</b>: 1,234<br><b>Resolution</b>: 1665x1619<br><b>Comments</b>: 5<br><b>Favorites</b>: 67<br></p><span class='taglist'><a>Tag</a>, <a>Other &amp; tag</a></span>"}
+   ]},
+  {"url": "https://aryion.com/g4/view/1", "options": {"username": "u", "password": "p"},
+   "responses": [
+    {"url": "https://aryion.com/forum/ucp.php?mode=login", "method": "POST", "headers": {"Set-Cookie": ["phpbb3_rl7a3_sid=abc; Path=/; Domain=.aryion.com", "phpbb3_rl7a3_u=1; Path=/"]}, "text": "<p>You have been successfully logged in.</p>"}
+   ]},
+  {"url": "https://aryion.com/g4/view/1", "options": {"username": "u", "password": "p"},
+   "responses": [
+    {"url": "https://aryion.com/forum/ucp.php?mode=login", "method": "POST", "text": "<p>You have specified an incorrect password.</p>"}
+   ]},
+  {"url": "https://aryion.com/g4/view/1", "options": {"username": "u", "password": "p"},
+   "responses": [
+    {"url": "https://aryion.com/forum/ucp.php?mode=login", "method": "POST", "text": "<p>You have been successfully logged in.</p>"}
+   ]},
+  {"url": "https://aryion.com/g4/view/1", "options": {"username": "u", "password": "p"}, "cache": {"aryion._login_impl-u": {"phpbb3_rl7a3_sid": "cached"}}}
+ ]
+}

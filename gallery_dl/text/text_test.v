@@ -50,6 +50,7 @@ fn test_split_html() {
 	assert split_html("<div><b class='a'>Hello</b><i>World.</i></div>") == result
 
 	assert split_html('<i>&lt;foo&gt;</i> <i>&lt;bar&gt; </i>') == ['<foo>', '<bar>']
+	assert split_html('<b>a</b> &nbsp; <b>&nbsp;</b>') == ['a', '', '']
 
 	assert split_html('<div></div>') == empty
 	assert split_html(' <div>   </div> ') == empty

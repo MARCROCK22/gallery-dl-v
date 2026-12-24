@@ -1,0 +1,118 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "mixdrop",
+ "class": "MixdropFileExtractor",
+ "directory": ["{category}"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "mp4", "filename": "abcdef", "id": "abc1", "poster": "https://s-cdn.example.org/thumbs/abcdef.jpg", "title": "A & title .mp4"}],
+  ["url", "https://s-cdn.example.org/v/abcdef.MP4?s=123", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mixdrop.ag/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mixdrop.ag/e/abc1"}
+ ],
+ "root": "https://mixdrop.ag",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "mixdrop",
+ "class": "MixdropFileExtractor",
+ "directory": ["{category}"],
+ "error": ["ValueError", "invalid literal for int() with base 10: 'x'"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mixdrop.ag/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mixdrop.ag/e/abc2"}
+ ],
+ "root": "https://mixdrop.ag",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "mixdrop",
+ "class": "MixdropFileExtractor",
+ "directory": ["{category}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mixdrop.ag/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mixdrop.ag/e/abc3"}
+ ],
+ "root": "https://mixdrop.ag",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "mixdrop",
+ "class": "MixdropFileExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'split'"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mixdrop.ag/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mixdrop.ag/e/abc4"}
+ ],
+ "root": "https://mixdrop.ag",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "mixdrop",
+ "class": "MixdropFileExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "expected string or bytes-like object"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mixdrop.ag/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mixdrop.ag/e/abc5"}
+ ],
+ "root": "https://mixdrop.ag",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "mixdrop",
+ "class": "MixdropFileExtractor",
+ "directory": ["{category}"],
+ "filename": "{title} ({id}).{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "", "filename": "", "id": "abc6", "poster": "", "title": ""}],
+  ["url", "", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mixdrop.ag/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mixdrop.ag/e/abc6"}
+ ],
+ "root": "https://mixdrop.ag",
+ "status": 0,
+ "subcategory": "file"
+}]

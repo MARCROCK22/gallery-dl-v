@@ -1,0 +1,48 @@
+{
+ "cases": [
+  {"url": "https://pixeldrain.com/u/a", "options": {"api-key": "0123-45"},
+   "responses": [
+    {"url": "https://pixeldrain.com/api/file/a/info", "json": {"id": "a", "name": "one.JPG", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "", "availability_message": ""}}
+   ]},
+  {"url": "https://pixeldrain.com/api/file/b",
+   "responses": [
+    {"url": "https://pixeldrain.com/api/file/b/info", "json": {"id": "b", "name": "two", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "file_rate_limited_captcha_required", "availability_message": "Please wait"}}
+   ]},
+  {"url": "https://pixeldrain.com/u/c",
+   "responses": [
+    {"url": "https://pixeldrain.com/api/file/c/info", "status": 404, "reason": "Not Found", "json": {"success": false}}
+   ]},
+  {"url": "https://pixeldrain.com/l/abc",
+   "responses": [
+    {"url": "https://pixeldrain.com/api/list/abc", "json": {"id": "abc", "title": "An album", "date_created": "2025-12-24T01:02:03Z", "file_count": 3, "files": [{"id": "a", "name": "one.JPG", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "", "availability_message": ""}, {"id": "b", "name": "two", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "file_rate_limited_captcha_required", "availability_message": "Please wait"}, {"id": "c", "name": "three.tar.gz", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "", "availability_message": ""}]}}
+   ]},
+  {"url": "https://pixeldrain.com/api/list/abc#item=2",
+   "responses": [
+    {"url": "https://pixeldrain.com/api/list/abc", "json": {"id": "abc", "title": "An album", "date_created": "2025-12-24T01:02:03Z", "file_count": 3, "files": [{"id": "a", "name": "one.JPG", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "", "availability_message": ""}, {"id": "b", "name": "two", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "file_rate_limited_captcha_required", "availability_message": "Please wait"}, {"id": "c", "name": "three.tar.gz", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "", "availability_message": ""}]}}
+   ]},
+  {"url": "https://pixeldrain.com/l/abc#item=3",
+   "responses": [
+    {"url": "https://pixeldrain.com/api/list/abc", "json": {"id": "abc", "title": "An album", "date_created": "2025-12-24T01:02:03Z", "file_count": 3, "files": [{"id": "a", "name": "one.JPG", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "", "availability_message": ""}, {"id": "b", "name": "two", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "file_rate_limited_captcha_required", "availability_message": "Please wait"}, {"id": "c", "name": "three.tar.gz", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "", "availability_message": ""}]}}
+   ]},
+  {"url": "https://pixeldrain.com/l/abc", "options": {"zip": true},
+   "responses": [
+    {"url": "https://pixeldrain.com/api/list/abc", "json": {"id": "abc", "title": "An album", "date_created": "2025-12-24T01:02:03Z", "file_count": 3, "files": [{"id": "a", "name": "one.JPG", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "", "availability_message": ""}, {"id": "b", "name": "two", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "file_rate_limited_captcha_required", "availability_message": "Please wait"}, {"id": "c", "name": "three.tar.gz", "size": 10, "date_upload": "2025-12-24T01:02:03.456Z", "availability": "", "availability_message": ""}]}}
+   ]},
+  {"url": "https://pixeldrain.com/l/abc",
+   "responses": [
+    {"url": "https://pixeldrain.com/api/list/abc", "json": {"date_created": "x"}}
+   ]},
+  {"url": "https://pixeldrain.com/d/AbC/sub",
+   "responses": [
+    {"url": "https://pixeldrain.com/api/filesystem/AbC/sub?stat", "json": {"path": [{"type": "dir", "path": "/AbC", "name": "AbC", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z", "id": "AbC"}, {"type": "dir", "path": "/AbC/sub", "name": "sub", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z"}], "base_index": 1, "children": [{"type": "file", "path": "/AbC/sub/one.two.PNG", "name": "one.two.PNG", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z"}, {"type": "file", "path": "/AbC/sub/off.png", "name": "off.png", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z", "availability": "file_rate_limited_captcha_required", "availability_message": "Please wait"}, {"type": "dir", "path": "/AbC/sub/deep", "name": "deep", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z"}, {"type": "file", "path": "/AbC/sub/.search_index.gz", "name": ".search_index.gz", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z"}, {"type": "link", "path": "/AbC/sub/link", "name": "link", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z"}, {"type": "file", "path": "/AbC/sub/noext", "name": "noext", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z"}]}}
+   ]},
+  {"url": "https://pixeldrain.com/api/filesystem/AbC/sub?x", "options": {"recursive": false},
+   "responses": [
+    {"url": "https://pixeldrain.com/api/filesystem/AbC/sub?stat", "json": {"path": [{"type": "dir", "path": "/AbC", "name": "AbC", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z", "id": "AbC"}, {"type": "dir", "path": "/AbC/sub", "name": "sub", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z"}], "base_index": 1, "children": [{"type": "file", "path": "/AbC/sub/one.two.PNG", "name": "one.two.PNG", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z"}, {"type": "file", "path": "/AbC/sub/off.png", "name": "off.png", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z", "availability": "file_rate_limited_captcha_required", "availability_message": "Please wait"}, {"type": "dir", "path": "/AbC/sub/deep", "name": "deep", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z"}, {"type": "file", "path": "/AbC/sub/.search_index.gz", "name": ".search_index.gz", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z"}, {"type": "link", "path": "/AbC/sub/link", "name": "link", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z"}, {"type": "file", "path": "/AbC/sub/noext", "name": "noext", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z"}]}}
+   ]},
+  {"url": "https://pixeldrain.com/d/AbC",
+   "responses": [
+    {"url": "https://pixeldrain.com/api/filesystem/AbC?stat", "json": {"path": [{"type": "file", "path": "/AbC", "name": "AbC", "file_type": "image/png", "file_size": 10, "sha256_sum": "abcdef", "created": "2025-12-24T01:02:03Z", "id": "AbC"}], "base_index": 0}}
+   ]}
+ ]
+}

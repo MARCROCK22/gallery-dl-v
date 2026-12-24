@@ -1,0 +1,58 @@
+{
+ "cases": [
+  {"url": "https://www.erome.com/a/AbC1",
+   "responses": [
+    {"url": "https://www.erome.com/a/AbC1", "headers": {"Set-Cookie": ["a=1; Path=/; Domain=.erome.com", "b=2"]}, "text": "<head><title>Please wait a few moments</title></head>"},
+    {"url": "https://www.erome.com/a/AbC1", "text": "<meta property=\"og:title\" content=\"A &amp; title\"/><div class=\"user-profile\"><a href=\"https://www.erome.com/some%20one\">x</a></div><p class=\"mt-10\"><a href=\"/search?q=one+two\">x</a><a href=\"/search?q=three\">x</a></p><div class=\"media-group\" id=\"one\"><source src=\"https://v1.example.org/one.JPG?v=1\"></div><div class=\"media-group\" id=\"two\"><img data-src=\"https://v1.example.org/two.JPG?v=1766538123\"></div><div class=\"media-group\" id=\"none\"><img src=\"https://v1.example.org/none.JPG?v=1700000000\"></div>"}
+   ]},
+  {"url": "erome.com/a/AbC2", "cache": {"erome._cookie_cache": {"x": "y"}},
+   "responses": [
+    {"url": "https://www.erome.com/a/AbC2", "text": "<meta property=\"og:title\" content=\"A &amp; title\"/><div class=\"user-profile\"><a href=\"https://www.erome.com/some%20one\">x</a></div><div class=\"media-group\" id=\"one\"><img data-src=\"https://v1.example.org/one.JPG\"></div>"}
+   ]},
+  {"url": "https://www.erome.com/a/AbC3",
+   "responses": [
+    {"url": "https://www.erome.com/a/AbC3", "text": "<meta property=\"og:title\" content=\"A &amp; title\"/><div class=\"user-profile\"><a href=\"https://www.erome.com/some%20one\">x</a></div><p class=\"mt-10\"><a href=\"/search?q=one+two\">x</a><a href=\"/search?q=three\">x</a></p>"}
+   ]},
+  {"url": "https://www.erome.com/a/AbC4",
+   "responses": [
+    {"url": "https://www.erome.com/a/AbC4", "status": 410, "reason": "Gone", "text": "<h1>This album is gone</h1>"}
+   ]},
+  {"url": "https://www.erome.com/a/AbC5",
+   "responses": [
+    {"url": "https://www.erome.com/a/AbC5", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://www.erome.com/a/AbC6",
+   "responses": [
+    {"url": "https://www.erome.com/a/AbC6", "text": "<head><title>Please wait a few moments</title></head>"}
+   ]},
+  {"url": "https://www.erome.com/a/AbC7",
+   "responses": [
+    {"url": "https://www.erome.com/a/AbC7", "text": "<html></html>"}
+   ]},
+  {"url": "https://www.erome.com/a/AbC8",
+   "responses": [
+    {"url": "https://www.erome.com/a/AbC8", "text": "<div class=\"user-profile\"><a href=\"https://www.erome.com/some%20one\">x</a></div><p class=\"mt-10\"><a href=\"/search?q=one+two\">x</a><a href=\"/search?q=three\">x</a></p>"}
+   ]},
+  {"url": "https://www.erome.com/a/AbC9",
+   "responses": [
+    {"url": "https://www.erome.com/a/AbC9", "text": "<meta property=\"og:title\" content=\"A &amp; title\"/><div class=\"user-profile\"></div><p class=\"mt-10\"><a href=\"/search?q=one+two\">x</a><a href=\"/search?q=three\">x</a></p>"}
+   ]},
+  {"url": "https://www.erome.com/someone",
+   "responses": [
+    {"url": "https://www.erome.com/someone?t=posts&page=1", "text": "<a href=\"https://www.erome.com/a/a0\"><img></a><a href=\"https://www.erome.com/a/a0\">x</a><a href=\"https://www.erome.com/a/a1\"><img></a><a href=\"https://www.erome.com/a/a1\">x</a><a href=\"https://www.erome.com/a/a2\"><img></a><a href=\"https://www.erome.com/a/a2\">x</a><a href=\"https://www.erome.com/a/a3\"><img></a><a href=\"https://www.erome.com/a/a3\">x</a><a href=\"https://www.erome.com/a/a4\"><img></a><a href=\"https://www.erome.com/a/a4\">x</a><a href=\"https://www.erome.com/a/a5\"><img></a><a href=\"https://www.erome.com/a/a5\">x</a><a href=\"https://www.erome.com/a/a6\"><img></a><a href=\"https://www.erome.com/a/a6\">x</a><a href=\"https://www.erome.com/a/a7\"><img></a><a href=\"https://www.erome.com/a/a7\">x</a><a href=\"https://www.erome.com/a/a8\"><img></a><a href=\"https://www.erome.com/a/a8\">x</a><a href=\"https://www.erome.com/a/a9\"><img></a><a href=\"https://www.erome.com/a/a9\">x</a><a href=\"https://www.erome.com/a/a10\"><img></a><a href=\"https://www.erome.com/a/a10\">x</a><a href=\"https://www.erome.com/a/a11\"><img></a><a href=\"https://www.erome.com/a/a11\">x</a><a href=\"https://www.erome.com/a/a12\"><img></a><a href=\"https://www.erome.com/a/a12\">x</a><a href=\"https://www.erome.com/a/a13\"><img></a><a href=\"https://www.erome.com/a/a13\">x</a><a href=\"https://www.erome.com/a/a14\"><img></a><a href=\"https://www.erome.com/a/a14\">x</a><a href=\"https://www.erome.com/a/a15\"><img></a><a href=\"https://www.erome.com/a/a15\">x</a><a href=\"https://www.erome.com/a/a16\"><img></a><a href=\"https://www.erome.com/a/a16\">x</a><a href=\"https://www.erome.com/a/a17\"><img></a><a href=\"https://www.erome.com/a/a17\">x</a><a href=\"https://www.erome.com/a/a18\"><img></a><a href=\"https://www.erome.com/a/a18\">x</a><a href=\"https://www.erome.com/a/a19\"><img></a><a href=\"https://www.erome.com/a/a19\">x</a><a href=\"https://www.erome.com/a/a20\"><img></a><a href=\"https://www.erome.com/a/a20\">x</a><a href=\"https://www.erome.com/a/a21\"><img></a><a href=\"https://www.erome.com/a/a21\">x</a><a href=\"https://www.erome.com/a/a22\"><img></a><a href=\"https://www.erome.com/a/a22\">x</a><a href=\"https://www.erome.com/a/a23\"><img></a><a href=\"https://www.erome.com/a/a23\">x</a><a href=\"https://www.erome.com/a/a24\"><img></a><a href=\"https://www.erome.com/a/a24\">x</a><a href=\"https://www.erome.com/a/a25\"><img></a><a href=\"https://www.erome.com/a/a25\">x</a><a href=\"https://www.erome.com/a/a26\"><img></a><a href=\"https://www.erome.com/a/a26\">x</a><a href=\"https://www.erome.com/a/a27\"><img></a><a href=\"https://www.erome.com/a/a27\">x</a><a href=\"https://www.erome.com/a/a28\"><img></a><a href=\"https://www.erome.com/a/a28\">x</a><a href=\"https://www.erome.com/a/a29\"><img></a><a href=\"https://www.erome.com/a/a29\">x</a><a href=\"https://www.erome.com/a/a30\"><img></a><a href=\"https://www.erome.com/a/a30\">x</a><a href=\"https://www.erome.com/a/a31\"><img></a><a href=\"https://www.erome.com/a/a31\">x</a><a href=\"https://www.erome.com/a/a32\"><img></a><a href=\"https://www.erome.com/a/a32\">x</a><a href=\"https://www.erome.com/a/a33\"><img></a><a href=\"https://www.erome.com/a/a33\">x</a><a href=\"https://www.erome.com/a/a34\"><img></a><a href=\"https://www.erome.com/a/a34\">x</a><a href=\"https://www.erome.com/a/a35\"><img></a><a href=\"https://www.erome.com/a/a35\">x</a>"},
+    {"url": "https://www.erome.com/someone?t=posts&page=2", "text": "<a href=\"https://www.erome.com/a/b1\"><img></a><a href=\"https://www.erome.com/a/b1\">x</a><a href=\"https://www.erome.com/a/b2\"><img></a><a href=\"https://www.erome.com/a/b2\">x</a>"}
+   ]},
+  {"url": "https://www.erome.com/someone?t=reposts&page=3#x",
+   "responses": [
+    {"url": "https://www.erome.com/someone?t=reposts&page=3", "text": "<a href=\"https://www.erome.com/a/b1\"><img></a><a href=\"https://www.erome.com/a/b1\">x</a><a href=\"https://www.erome.com/a/b2\"><img></a><a href=\"https://www.erome.com/a/b2\">x</a>"}
+   ]},
+  {"url": "https://www.erome.com/someone", "options": {"erome": {"user": {"reposts": true}}},
+   "responses": [
+    {"url": "https://www.erome.com/someone?page=1", "text": ""}
+   ]},
+  {"url": "https://www.erome.com/search?q=one+two&o=new",
+   "responses": [
+    {"url": "https://www.erome.com/search?q=one+two&o=new&page=1", "text": "<a href=\"https://www.erome.com/a/c1\"><img></a><a href=\"https://www.erome.com/a/c1\">x</a>"}
+   ]}
+ ]
+}

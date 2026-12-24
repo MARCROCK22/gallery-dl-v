@@ -1,0 +1,299 @@
+[{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeAlbumExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": ""}, "album_id": "AbC1", "count": 2, "date": {"$date": "2025-12-24T01:02:03"}, "tags": ["one two", "three"], "title": "A & title", "user": "some one"}],
+  ["url", "https://v1.example.org/one.JPG?v=1", {"_http_headers": {"Referer": ""}, "album_id": "AbC1", "count": 2, "date": {"$date": "2025-12-24T01:02:03"}, "extension": "jpg", "filename": "one", "num": 1, "tags": ["one two", "three"], "title": "A & title", "user": "some one"}],
+  ["url", "https://v1.example.org/two.JPG?v=1766538123", {"_http_headers": {"Referer": ""}, "album_id": "AbC1", "count": 2, "date": {"$date": "2025-12-24T01:02:03"}, "extension": "jpg", "filename": "two", "num": 2, "tags": ["one two", "three"], "title": "A & title", "user": "some one"}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/a/AbC1"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "b=2; a=1", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/a/AbC1"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeAlbumExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": "https://v1.example.org/one.JPG"}, "album_id": "AbC2", "count": 1, "date": null, "tags": [], "title": "A & title", "user": "some one"}],
+  ["url", "https://v1.example.org/one.JPG", {"_http_headers": {"Referer": "https://v1.example.org/one.JPG"}, "album_id": "AbC2", "count": 1, "date": null, "extension": "jpg", "filename": "one", "num": 1, "tags": [], "title": "A & title", "user": "some one"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "x=y", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/a/AbC2"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeAlbumExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_headers": {"Referer": "https://www.erome.com/a/AbC3"}, "album_id": "AbC3", "count": 0, "date": null, "tags": ["one two", "three"], "title": "A & title", "user": "some one"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/a/AbC3"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeAlbumExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["AbortExtraction", "AbC4: This album is gone ('410 Gone' for 'https://www.erome.com/a/AbC4')"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/a/AbC4"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 4,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeAlbumExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["AbortExtraction", "AbC5: Unable to fetch album page ('404 Not Found' for 'https://www.erome.com/a/AbC5')"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/a/AbC5"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 4,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeAlbumExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'text'"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/a/AbC6"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.erome.com/a/AbC6"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.erome.com/a/AbC6"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.erome.com/a/AbC6"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.erome.com/a/AbC6"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeAlbumExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/a/AbC7"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeAlbumExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/a/AbC8"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeAlbumExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/a/AbC9"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeUserExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.erome.com/a/a0", {"_extractor": "EromeAlbumExtractor"}],
+  ["queue", "https://www.erome.com/a/a1", "="],
+  ["queue", "https://www.erome.com/a/a2", "="],
+  ["queue", "https://www.erome.com/a/a3", "="],
+  ["queue", "https://www.erome.com/a/a4", "="],
+  ["queue", "https://www.erome.com/a/a5", "="],
+  ["queue", "https://www.erome.com/a/a6", "="],
+  ["queue", "https://www.erome.com/a/a7", "="],
+  ["queue", "https://www.erome.com/a/a8", "="],
+  ["queue", "https://www.erome.com/a/a9", "="],
+  ["queue", "https://www.erome.com/a/a10", "="],
+  ["queue", "https://www.erome.com/a/a11", "="],
+  ["queue", "https://www.erome.com/a/a12", "="],
+  ["queue", "https://www.erome.com/a/a13", "="],
+  ["queue", "https://www.erome.com/a/a14", "="],
+  ["queue", "https://www.erome.com/a/a15", "="],
+  ["queue", "https://www.erome.com/a/a16", "="],
+  ["queue", "https://www.erome.com/a/a17", "="],
+  ["queue", "https://www.erome.com/a/a18", "="],
+  ["queue", "https://www.erome.com/a/a19", "="],
+  ["queue", "https://www.erome.com/a/a20", "="],
+  ["queue", "https://www.erome.com/a/a21", "="],
+  ["queue", "https://www.erome.com/a/a22", "="],
+  ["queue", "https://www.erome.com/a/a23", "="],
+  ["queue", "https://www.erome.com/a/a24", "="],
+  ["queue", "https://www.erome.com/a/a25", "="],
+  ["queue", "https://www.erome.com/a/a26", "="],
+  ["queue", "https://www.erome.com/a/a27", "="],
+  ["queue", "https://www.erome.com/a/a28", "="],
+  ["queue", "https://www.erome.com/a/a29", "="],
+  ["queue", "https://www.erome.com/a/a30", "="],
+  ["queue", "https://www.erome.com/a/a31", "="],
+  ["queue", "https://www.erome.com/a/a32", "="],
+  ["queue", "https://www.erome.com/a/a33", "="],
+  ["queue", "https://www.erome.com/a/a34", "="],
+  ["queue", "https://www.erome.com/a/a35", "="],
+  ["queue", "https://www.erome.com/a/b1", "="],
+  ["queue", "https://www.erome.com/a/b2", "="]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/someone?t=posts&page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.erome.com/someone?t=posts&page=2"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeUserExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.erome.com/a/b1", {"_extractor": "EromeAlbumExtractor"}],
+  ["queue", "https://www.erome.com/a/b2", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/someone?t=reposts&page=3"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeUserExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/someone?page=1"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{album_id}_{num}",
+ "basecategory": "",
+ "category": "erome",
+ "class": "EromeSearchExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{album_id} {title} {num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.erome.com/a/c1", {"_extractor": "EromeAlbumExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.erome.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.erome.com/search?q=one+two&o=new&page=1"}
+ ],
+ "root": "https://www.erome.com",
+ "status": 0,
+ "subcategory": "search"
+}]

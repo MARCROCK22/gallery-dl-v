@@ -1,0 +1,38 @@
+{
+ "cases": [
+  {"url": "https://app.koofr.net/links/0123-45",
+   "responses": [
+    {"url": "https://app.koofr.net/api/v2/public/links/0123-45?password=", "json": {"id": "0123-45", "name": "A post", "file": {"name": "one & two.JSON", "type": "file", "modified": 1766538123456, "size": 10, "hash": "0123456789abcdef"}, "publicUrlBase": "https://files.example.org"}}
+   ]},
+  {"url": "https://k00.fr/AbC", "options": {"password": "a&b c"},
+   "responses": [
+    {"url": "https://k00.fr/AbC", "status": 302, "reason": "Found", "headers": {"Location": "https://app.koofr.net/links/6789-01"}, "text": ""},
+    {"url": "https://app.koofr.net/api/v2/public/links/6789-01?password=a%26b+c", "json": {"id": "6789-01", "name": "A post", "file": {"name": "one.txt", "type": "file", "modified": 1000, "size": 10, "hash": "0123456789abcdef"}, "publicUrlBase": null}}
+   ]},
+  {"url": "koofr.eu/links/dir1", "options": {"password": "pw"},
+   "responses": [
+    {"url": "https://app.koofr.net/api/v2/public/links/dir1?password=pw", "json": {"id": "dir1", "name": "A folder", "file": {"name": "A folder", "type": "dir", "modified": 1766538123456, "size": 0}}},
+    {"url": "https://app.koofr.net/api/v2/public/links/dir1/bundle?password=pw&path=%2F", "json": {"files": [{"name": "sub 1", "type": "dir", "modified": 1766538123456, "size": 0}, {"name": "a.txt", "type": "file", "modified": 1766538123456, "size": 10, "hash": "0123456789abcdef"}, {"name": "sub2", "type": "dir", "modified": 1766538123456, "size": 0}, {"name": "b", "type": "file", "modified": 1766538123456, "size": 10, "hash": "0123456789abcdef"}]}},
+    {"url": "https://app.koofr.net/api/v2/public/links/dir1/bundle?password=pw&path=%2Fsub+1", "json": {"files": [{"name": "c<d>.png", "type": "file", "modified": 1766538123456, "size": 10, "hash": "0123456789abcdef"}, {"name": "deep", "type": "dir", "modified": 1766538123456, "size": 0}]}},
+    {"url": "https://app.koofr.net/api/v2/public/links/dir1/bundle?password=pw&path=%2Fsub+1%2Fdeep", "json": {"files": [{"name": "e.png", "type": "file", "modified": 1766538123456, "size": 10, "hash": "0123456789abcdef"}]}},
+    {"url": "https://app.koofr.net/api/v2/public/links/dir1/bundle?password=pw&path=%2Fsub2", "json": {"files": []}}
+   ]},
+  {"url": "https://app.koofr.net/links/dir2", "options": {"recursive": false},
+   "responses": [
+    {"url": "https://app.koofr.net/api/v2/public/links/dir2?password=", "json": {"id": "dir2", "name": "A folder", "file": {"name": "A folder", "type": "dir", "modified": 1766538123456, "size": 0}}}
+   ]},
+  {"url": "https://app.koofr.net/links/none",
+   "responses": [
+    {"url": "https://app.koofr.net/api/v2/public/links/none?password=", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://app.koofr.net/links/nofile",
+   "responses": [
+    {"url": "https://app.koofr.net/api/v2/public/links/nofile?password=", "json": {"id": "nofile", "name": "x"}}
+   ]},
+  {"url": "https://k00.fr/Nothing",
+   "responses": [
+    {"url": "https://k00.fr/Nothing", "text": ""},
+    {"url": "https://app.koofr.net/api/v2/public/links/?password=", "json": {"file": {"type": "file"}}}
+   ]}
+ ]
+}

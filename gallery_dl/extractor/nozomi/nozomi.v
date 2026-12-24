@@ -135,8 +135,8 @@ fn items(mut s NozomiSite) ! {
 		for i, image in images.iter()! {
 			post.set('num', i + 1)
 			did := image.at('dataid')!.str()
-			post.set('dataid', did)
 			post.set('filename', did)
+			post.set('dataid', did)
 			video := image.get('is_video').truthy()
 			post.set('is_video', video)
 

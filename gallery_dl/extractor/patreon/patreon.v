@@ -309,7 +309,7 @@ fn (mut x Patreon) update_cursor(url string) {
 		return
 	}
 	_, _, query := text.partition(url, '?')
-	// V bug: https://github.com/vlang/v/issues/35905 (`parse_query(query).get_or(...)`)
+	// V bug: https://github.com/vlang/v/issues/35902 (`parse_query(query).get_or(...)`)
 	params := text.parse_query(query)
 	x.cursor = params.get_or('page[cursor]', '').str()
 	if x.cursor != '' {

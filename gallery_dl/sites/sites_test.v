@@ -92,6 +92,13 @@ fn test_classes() {
 	assert wrong == 0
 }
 
+fn test_modules() {
+	assert v(extractor.modules()).repr() == v(rows('modules.json')).repr()
+	for name, _ in docs {
+		assert extractor.class_named(name) != none, name
+	}
+}
+
 fn test_urls() {
 	setup_config()
 	mut wrong := 0
@@ -365,4 +372,18 @@ fn test_date_min_max() {
 	assert log.lines == [
 		"warning:generic:Unable to parse 'date-max': Invalid ISO 8601 date/time value '2010-01'",
 	]
+}
+
+// This has to be the last test: the other extractors are gone after it.
+fn test_set_modules() {
+	extractor.set_modules(['recursive', 'directlink'])!
+	assert extractor.modules() == ['recursive', 'directlink']
+	assert extractor.classes().map(it.name) == ['RecursiveExtractor', 'DirectlinkExtractor']
+	if _ := extractor.set_modules(['nothing']) {
+		assert false
+	} else {
+		assert err.msg() == "No module named 'gallery_dl.extractor.nothing'"
+	}
+	extractor.set_modules([])!
+	assert extractor.classes() == []
 }

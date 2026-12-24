@@ -1,0 +1,25 @@
+{
+ "cases": [
+  {"url": "https://www.vanilla-rock.com/some-title/",
+   "responses": [
+    {"url": "https://vanilla-rock.com/some-title", "text": "<h1 class=\"entry-title\">Some &amp; Title</h1><div class=\"main-img\"><a href=\"https://example.org/up/1.JPG\"><img src=\"/s.jpg\"></a></div><div class=\"main-img\"><a href=\"https://example.org/up/two.png\"></a></div><div class=\"date\">2025-01-15 10:20</div><div class=\"cat-tag\"><a>one</a>, <a>two &amp; 2</a>, <a>three</a></div>"}
+   ]},
+  {"url": "https://vanilla-rock.com/%E3%81%82",
+   "responses": [
+    {"url": "https://vanilla-rock.com/%E3%81%82", "text": "<div class=\"main-img\"></div>"}
+   ]},
+  {"url": "https://vanilla-rock.com/missing",
+   "responses": [
+    {"url": "https://vanilla-rock.com/missing", "text": "", "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://vanilla-rock.com/tag/some/tag",
+   "responses": [
+    {"url": "https://vanilla-rock.com/tag/some/tag", "text": "<h2 class=\"entry-title\"><a href=\"https://vanilla-rock.com/a\">a</a></h2><h2 class=\"entry-title\"><a href=\"https://vanilla-rock.com/b\">b</a></h2><a class=\"next page-numbers\" href=\"https://vanilla-rock.com/tag/some/tag/page/2?a=1&amp;b=2\">"},
+    {"url": "https://vanilla-rock.com/tag/some/tag/page/2?a=1&b=2", "text": "<h2 class=\"entry-title\"><a href=\"https://vanilla-rock.com/c\">c</a></h2>"}
+   ]},
+  {"url": "https://vanilla-rock.com/category/empty?x",
+   "responses": [
+    {"url": "https://vanilla-rock.com/category/empty", "text": ""}
+   ]}
+ ]
+}

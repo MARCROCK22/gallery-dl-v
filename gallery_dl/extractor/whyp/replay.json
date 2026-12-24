@@ -1,0 +1,40 @@
+{
+ "cases": [
+  {"url": "https://whyp.it/tracks/1/slug",
+   "responses": [
+    {"url": "https://api.whyp.it/api/tracks/1", "json": {"track": {"id": 1, "title": "Track 1", "created_at": "2025-11-24T16:59:50+00:00", "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa1.MP3?token=x%20y", "user": {"id": 1, "username": "brad"}}}}
+   ]},
+  {"url": "whyp.it/tracks/2?token=a+b&token=c&x=%26",
+   "responses": [
+    {"url": "https://api.whyp.it/api/tracks/2?token=a+b&x=%26", "json": {"track": {"id": 2, "title": "Track 2", "created_at": "invalid", "lossless_url": "https://cdn.whyp.it/bb%202.flac?token=z", "lossy_url": "https://cdn.whyp.it/aa2.MP3?token=x%20y", "user": {"id": 1, "username": "brad"}}}}
+   ]},
+  {"url": "https://whyp.it/tracks/4",
+   "responses": [
+    {"url": "https://api.whyp.it/api/tracks/4", "json": {"track": {"id": 4, "title": "Track 4", "created_at": "2025-11-24T16:59:50+00:00", "lossless_url": null, "user": {"id": 1, "username": "brad"}}}}
+   ]},
+  {"url": "https://whyp.it/tracks/5",
+   "responses": [
+    {"url": "https://api.whyp.it/api/tracks/5", "status": 404, "reason": "Not Found", "json": {"message": "x"}}
+   ]},
+  {"url": "https://www.whyp.it/users/1/brad?token=t#x",
+   "responses": [
+    {"url": "https://api.whyp.it/api/users/1/tracks?token=t", "json": {"tracks": [{"id": 1, "title": "Track 1", "created_at": "2025-11-24T16:59:50+00:00", "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa1.MP3?token=x%20y", "user": {"id": 1, "username": "brad"}}, {"id": 2, "title": "Track 2", "created_at": null, "lossless_url": "https://cdn.whyp.it/b.flac", "lossy_url": "https://cdn.whyp.it/aa2.MP3?token=x%20y", "user": {"id": 1, "username": "brad"}}], "next_cursor": "c=/1"}},
+    {"url": "https://api.whyp.it/api/users/1/tracks?token=t&cursor=c%3D%2F1", "json": {"tracks": [{"id": 3, "title": "Track 3", "lossy_url": "https://cdn.whyp.it/aa3.MP3?token=x%20y", "user": {"id": 1, "username": "brad"}}], "next_cursor": "c2"}},
+    {"url": "https://api.whyp.it/api/users/1/tracks?token=t&cursor=c2", "json": {"tracks": [], "next_cursor": null}}
+   ]},
+  {"url": "https://whyp.it/users/2",
+   "responses": [
+    {"url": "https://api.whyp.it/api/users/2/tracks", "json": {"tracks": null}}
+   ]},
+  {"url": "https://whyp.it/collections/1/example-collection",
+   "responses": [
+    {"url": "https://api.whyp.it/api/collections/1", "json": {"collection": {"id": 1, "title": "C", "token": "VFc 7Q"}}},
+    {"url": "https://api.whyp.it/api/collections/1/tracks?token=VFc+7Q", "json": {"tracks": [{"id": 1, "title": "Track 1", "created_at": "2025-11-24T16:59:50+00:00", "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa1.MP3?token=x%20y", "user": {"id": 1, "username": "brad"}}, {"id": 2, "title": "Track 2", "created_at": "2025-11-24T16:59:50+00:00", "lossless_url": null, "lossy_url": "https://cdn.whyp.it/aa2.MP3?token=x%20y", "user": {"id": 1, "username": "brad"}}]}}
+   ]},
+  {"url": "https://whyp.it/collections/2?token=abc",
+   "responses": [
+    {"url": "https://api.whyp.it/api/collections/2?token=abc", "json": {"collection": {"id": 2, "token": null}}},
+    {"url": "https://api.whyp.it/api/collections/2/tracks", "json": {"tracks": []}}
+   ]}
+ ]
+}

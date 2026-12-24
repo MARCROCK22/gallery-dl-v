@@ -5,7 +5,11 @@
 // Extractors for https://www.xasiat.com
 module xasiat
 
-import gallery_dl.extractor { Class }
+import gallery_dl.dt
+import gallery_dl.extractor { Class, Site }
+import gallery_dl.re
+import gallery_dl.text
+import gallery_dl.value { Emit, Value, v }
 
 const base_pattern = r'(?:https?://)?(?:www\.)?xasiat\.com((?:/fr|/ja)?/albums'
 
@@ -24,7 +28,9 @@ pub const classes = [
 		subcategory: 'album'
 		pattern:     base_pattern + r'/(\d+)/[^/?#]+)'
 		example:     'https://www.xasiat.com/albums/12345/TITLE/'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &XasiatAlbum{}
+		}
 	},
 	Class{
 		...site
@@ -32,7 +38,9 @@ pub const classes = [
 		subcategory: 'tag'
 		pattern:     base_pattern + '/tags/[^/?#]+)'
 		example:     'https://www.xasiat.com/albums/tags/TAG/'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &Xasiat{}
+		}
 	},
 	Class{
 		...site
@@ -40,7 +48,9 @@ pub const classes = [
 		subcategory: 'category'
 		pattern:     base_pattern + '/categories/[^/?#]+)'
 		example:     'https://www.xasiat.com/albums/categories/CATEGORY/'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &Xasiat{}
+		}
 	},
 	Class{
 		...site
@@ -48,6 +58,86 @@ pub const classes = [
 		subcategory: 'model'
 		pattern:     base_pattern + '/models/[^/?#]+)'
 		example:     'https://www.xasiat.com/albums/models/MODEL/'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &Xasiat{}
+		}
 	},
 ]
+
+// Xasiat is for the albums of a tag, a category, or a model.
+struct Xasiat {
+	extractor.Extractor
+}
+
+fn (mut x Xasiat) items() ! {
+	data := value.dict({
+		'_extractor': v('XasiatAlbumExtractor')
+	})
+	x.posts(fn [mut x, data] (url Value) ! {
+		x.yield_queue(url.str(), data)!
+	})!
+}
+
+fn (mut x Xasiat) posts(emit Emit) ! {
+	x.pagination(x.group(0), 1, emit)!
+}
+
+fn (mut x Xasiat) pagination(path string, first int, emit Emit) ! {
+	mut pnum := first
+	url := '${x.root}${path}/'
+	find_posts := re.re(r'class="item  ">\s*<a href="([^"]+)')
+
+	for {
+		params := value.dict({
+			'mode':     v('async')
+			'function': v('get_block')
+			'block_id': v('list_albums_common_albums_list')
+			'sort_by':  v('post_date')
+			'from':     v(pnum)
+			'_':        v(i64(dt.time() * 1000))
+		})
+
+		page := x.request(url, params: params)!.text()
+		for post in find_posts.findall(page) {
+			emit(v(post))!
+		}
+
+		if page.contains('<span>Next</span>') {
+			return
+		}
+
+		pnum++
+	}
+}
+
+struct XasiatAlbum {
+	extractor.Extractor
+}
+
+fn (mut x XasiatAlbum) items() ! {
+	path, album_id := x.group(0), x.group(1)
+	response := x.request('${x.root}${path}/')!
+	mut extr := text.extract_from(response.text())
+
+	title := extr.get('<h1>', '<')
+	info := extr.get('class="info-content"', '</div>')
+	images := extr.get('class="images"', '</div>')
+
+	urls := text.extract_iter(images, 'href="', '"')
+	categories := re.re(r'categories/[^"]+\">\s*(.+)\s*</a').findall(info)
+	data := value.dict({
+		'title':          v(text.unescape(title))
+		'model':          v(re.re(r'top_models1"></i>\s*(.+)\s*</span').findall(info))
+		'tags':           v(re.re(r'tags/[^"]+\">\s*(.+)\s*</a').findall(info))
+		'album_category': v(categories[0] or { '' })
+		'album_url':      v(response.url)
+		'album_id':       v(text.parse_int(album_id))
+		'count':          v(urls.len)
+	})
+
+	x.yield_directory(data)!
+	for i, url in urls {
+		data.set('num', i + 1)
+		x.yield_url(url, text.nameext_from_url(value.slice(url, 0, -1), data))!
+	}
+}

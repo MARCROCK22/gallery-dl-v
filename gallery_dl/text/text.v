@@ -58,7 +58,7 @@ pub fn remove_html(txt string, a RemoveHtmlArgs) string {
 
 // split_html splits the input string by HTML tags.
 pub fn split_html(txt string) []string {
-	return split_tags(txt).map(strip(unescape(it))).filter(it != '')
+	return split_tags(txt).filter(strip(it) != '').map(strip(unescape(it)))
 }
 
 // slugify converts a string to a URL slug.

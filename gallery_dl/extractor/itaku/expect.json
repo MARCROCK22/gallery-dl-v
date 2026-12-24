@@ -1,0 +1,572 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuUserExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://itaku.ee/profile/user/gallery", {"_extractor": "ItakuGalleryExtractor"}]
+ ],
+ "order": [0],
+ "requests": [],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuUserExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://itaku.ee/profile/user/gallery", {"_extractor": "ItakuGalleryExtractor"}],
+  ["queue", "https://itaku.ee/profile/user/posts", {"_extractor": "ItakuPostsExtractor"}],
+  ["queue", "https://itaku.ee/profile/user/followers", {"_extractor": "ItakuFollowersExtractor"}],
+  ["queue", "https://itaku.ee/profile/user/following", {"_extractor": "ItakuFollowingExtractor"}],
+  ["queue", "https://itaku.ee/profile/user/stars", {"_extractor": "ItakuStarsExtractor"}]
+ ],
+ "order": [0, 0, 0, 0, 0],
+ "requests": [],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuGalleryExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/img_1.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 1", "video": null}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/img_1.png", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "extension": "png", "filename": "img_1", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/img_1.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 1", "video": null}],
+  ["directory", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "id": 2, "image": "https://itaku.ee/api/media/gallery_imgs/img_2.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 2", "video": {"video": "https://itaku.ee/api/media/gallery_vids/vid.mp4"}}],
+  ["url", "https://itaku.ee/api/media/gallery_vids/vid.mp4", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "extension": "mp4", "filename": "vid", "id": 2, "image": "https://itaku.ee/api/media/gallery_imgs/img_2.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 2", "video": {"video": "https://itaku.ee/api/media/gallery_vids/vid.mp4"}}],
+  ["directory", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "id": 3, "image": "https://itaku.ee/api/media/gallery_imgs/img_3.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 3", "video": null}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/img_3.png", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "extension": "png", "filename": "img_3", "id": 3, "image": "https://itaku.ee/api/media/gallery_imgs/img_3.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 3", "video": null}]
+ ],
+ "order": [3, 3, 4, 4, 6, 6],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/user_profiles/user/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-date_added&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&owner=16775"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/1/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/2/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/?cursor=abc&page_size=30"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/3/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuGalleryExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "id": 2, "image": "https://itaku.ee/api/media/gallery_imgs/img_2.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 2", "video": {"video": "https://itaku.ee/api/media/gallery_vids/vid.mp4"}}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/img_2.png", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "extension": "png", "filename": "img_2", "id": 2, "image": "https://itaku.ee/api/media/gallery_imgs/img_2.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 2", "video": {"video": "https://itaku.ee/api/media/gallery_vids/vid.mp4"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/galleries/images/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=date_added&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&owner=123&sections=7391"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/2/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuGalleryExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "error": ["ValueError", "invalid literal for int() with base 10: 'abc'"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuGalleryExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/user_profiles/user/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-date_added&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&owner=16775"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuPostsExtractor",
+ "directory": ["{category}", "{owner_username}", "Posts", "{id}{title:? //}"],
+ "filename": "{file[id]}{file[title]:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "date": {"$date": "2022-04-26T16:06:30"}, "date_added": "2022-04-26T16:06:30.352389Z", "id": 1, "owner_username": "user", "tags": ["t"], "title": "Post 1"}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/file_1.jpg", {"count": 2, "date": {"$date": "2022-04-26T16:06:30"}, "date_added": "2022-04-26T16:06:30.352389Z", "extension": "jpg", "file": {"date": {"$date": "2022-04-26T16:06:28"}, "date_added": "2022-04-26T16:06:28.272442Z", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/file_1.jpg", "title": "File 1"}, "filename": "file_1", "id": 1, "num": 1, "owner_username": "user", "tags": ["t"], "title": "Post 1"}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/file_2.jpg", {"count": 2, "date": {"$date": "2022-04-26T16:06:30"}, "date_added": "2022-04-26T16:06:30.352389Z", "extension": "jpg", "file": {"date": {"$date": "2022-04-26T16:06:28"}, "date_added": "2022-04-26T16:06:28.272442Z", "id": 2, "image": "https://itaku.ee/api/media/gallery_imgs/file_2.jpg", "title": "File 2"}, "filename": "file_2", "id": 1, "num": 2, "owner_username": "user", "tags": ["t"], "title": "Post 1"}],
+  ["directory", {"count": 0, "date": {"$date": "2022-04-26T16:06:30"}, "date_added": "2022-04-26T16:06:30.352389Z", "id": 2, "owner_username": "user", "tags": ["t"], "title": "Post 2"}],
+  ["directory", {"count": 1, "date": {"$date": "2022-04-26T16:06:30"}, "date_added": "2022-04-26T16:06:30.352389Z", "id": 3, "owner_username": "user", "tags": ["t"], "title": "Post 3"}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/file_3.jpg", {"count": 1, "date": {"$date": "2022-04-26T16:06:30"}, "date_added": "2022-04-26T16:06:30.352389Z", "extension": "jpg", "file": {"date": {"$date": "2022-04-26T16:06:28"}, "date_added": "2022-04-26T16:06:28.272442Z", "id": 3, "image": "https://itaku.ee/api/media/gallery_imgs/file_3.jpg", "title": "File 3"}, "filename": "file_3", "id": 3, "num": 1, "owner_username": "user", "tags": ["t"], "title": "Post 3"}]
+ ],
+ "order": [2, 2, 2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/user_profiles/user/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/posts/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-num_likes&page=1&page_size=30&owner=16775"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/posts/?cursor=x"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "posts"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuPostsExtractor",
+ "directory": ["{category}", "{owner_username}", "Posts", "{id}{title:? //}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'get'"],
+ "filename": "{file[id]}{file[title]:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/user_profiles/user/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/posts/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-date_added&page=1&page_size=30&owner=16775&folders=2008"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "posts"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuStarsExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/img_1.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 1", "video": null}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/img_1.png", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "extension": "png", "filename": "img_1", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/img_1.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 1", "video": null}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/user_profiles/user/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/user_starred_imgs/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-like_date&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&stars_of=16775"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/1/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "stars"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuStarsExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/user_profiles/user/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/user_starred_imgs/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-like_date&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&stars_of=16775&sections=12"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "stars"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuFollowingExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://itaku.ee/profile/a", {"_extractor": "ItakuUserExtractor", "displayname": "A", "owner_username": "a"}],
+  ["queue", "https://itaku.ee/profile/b", {"_extractor": "ItakuUserExtractor", "displayname": "B", "owner_username": "b"}],
+  ["queue", "https://itaku.ee/profile/c", {"_extractor": "ItakuUserExtractor", "displayname": "C", "owner_username": "c"}]
+ ],
+ "order": [2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/user_profiles/user/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/user_profiles/?ordering=-date_added&page=1&page_size=50&sfw_only=false&followed_by=16775"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/user_profiles/?cursor=x"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuFollowersExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "error": ["TypeError", "can only concatenate str (not \"NoneType\") to str"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://itaku.ee/profile/a", {"_extractor": "ItakuUserExtractor", "displayname": "A", "owner_username": "a"}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/user_profiles/user/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/user_profiles/?ordering=-date_added&page=1&page_size=50&sfw_only=false&followers_of=16775"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "followers"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuBookmarksExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/img_1.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 1", "video": null}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/img_1.png", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "extension": "png", "filename": "img_1", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/img_1.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 1", "video": null}],
+  ["directory", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "id": 2, "image": "https://itaku.ee/api/media/gallery_imgs/img_2.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 2", "video": {"video": "https://itaku.ee/api/media/gallery_vids/vid.mp4"}}],
+  ["url", "https://itaku.ee/api/media/gallery_vids/vid.mp4", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "extension": "mp4", "filename": "vid", "id": 2, "image": "https://itaku.ee/api/media/gallery_imgs/img_2.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 2", "video": {"video": "https://itaku.ee/api/media/gallery_vids/vid.mp4"}}]
+ ],
+ "order": [2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/galleries/images/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-date_added&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&bookmark_folder=13712"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/1/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/2/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "bookmarks"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuBookmarksExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://itaku.ee/profile/a", {"_extractor": "ItakuUserExtractor", "displayname": "A", "owner_username": "a"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/user_profiles/?ordering=-date_added&page=1&page_size=50&sfw_only=false&bookmark_folder=11069"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "bookmarks"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuImageExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/img_1.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 1", "video": null}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/img_1.png", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "extension": "png", "filename": "img_1", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/img_1.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 1", "video": null}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/galleries/images/1/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuImageExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "id": 2, "image": "https://itaku.ee/api/media/gallery_imgs/img_2.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 2", "video": {"video": "https://itaku.ee/api/media/gallery_vids/vid.mp4"}}],
+  ["url", "https://itaku.ee/api/media/gallery_vids/vid.mp4", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "extension": "mp4", "filename": "vid", "id": 2, "image": "https://itaku.ee/api/media/gallery_imgs/img_2.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 2", "video": {"video": "https://itaku.ee/api/media/gallery_vids/vid.mp4"}}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/galleries/images/2/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuImageExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "id": 7, "image": "https://itaku.ee/api/media/gallery_imgs/img_7.png", "owner_username": "user", "sections": [], "tags": [], "title": "Title 7", "video": null}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/img_7.png", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "extension": "png", "filename": "img_7", "id": 7, "image": "https://itaku.ee/api/media/gallery_imgs/img_7.png", "owner_username": "user", "sections": [], "tags": [], "title": "Title 7", "video": null}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/galleries/images/7/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuImageExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "error": ["KeyError", "'categorized_tags'"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/galleries/images/7/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuImageExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "error": ["KeyError", "'video'"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/galleries/images/7/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuImageExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "id": 7, "image": "https://itaku.ee/api/media/gallery_imgs/img_7.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 7"}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/img_7.png", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "extension": "png", "filename": "img_7", "id": 7, "image": "https://itaku.ee/api/media/gallery_imgs/img_7.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 7"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/galleries/images/7/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuImageExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'items'"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/galleries/images/7/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuImageExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/galleries/images/7/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuPostExtractor",
+ "directory": ["{category}", "{owner_username}", "Posts", "{id}{title:? //}"],
+ "filename": "{file[id]}{file[title]:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "date": {"$date": "2022-04-26T16:06:30"}, "date_added": "2022-04-26T16:06:30.352389Z", "id": 5, "owner_username": "user", "tags": ["t"], "title": "Post 5"}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/file_1.jpg", {"count": 2, "date": {"$date": "2022-04-26T16:06:30"}, "date_added": "2022-04-26T16:06:30.352389Z", "extension": "jpg", "file": {"date": {"$date": "2022-04-26T16:06:28"}, "date_added": "2022-04-26T16:06:28.272442Z", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/file_1.jpg", "title": "File 1"}, "filename": "file_1", "id": 5, "num": 1, "owner_username": "user", "tags": ["t"], "title": "Post 5"}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/file_2.jpg", {"count": 2, "date": {"$date": "2022-04-26T16:06:30"}, "date_added": "2022-04-26T16:06:30.352389Z", "extension": "jpg", "file": {"date": {"$date": "2022-04-26T16:06:28"}, "date_added": "2022-04-26T16:06:28.272442Z", "id": 2, "image": "https://itaku.ee/api/media/gallery_imgs/file_2.jpg", "title": "File 2"}, "filename": "file_2", "id": 5, "num": 2, "owner_username": "user", "tags": ["t"], "title": "Post 5"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/posts/5/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuPostExtractor",
+ "directory": ["{category}", "{owner_username}", "Posts", "{id}{title:? //}"],
+ "error": ["KeyError", "'gallery_images'"],
+ "filename": "{file[id]}{file[title]:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/posts/5/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}_{file[id]}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuPostExtractor",
+ "directory": ["{category}", "{owner_username}", "Posts", "{id}{title:? //}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://itaku.ee/api/posts/5/'"],
+ "filename": "{file[id]}{file[title]:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/posts/5/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuSearchExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/img_1.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 1", "video": null}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/img_1.png", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "extension": "png", "filename": "img_1", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/img_1.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 1", "video": null}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/galleries/images/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-date_added&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY&required_tags=cute&negative_tags=bad&optional_tags=maybe+so"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/1/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "search"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "itaku",
+ "class": "ItakuSearchExtractor",
+ "directory": ["{category}", "{owner_username}"],
+ "filename": "{id}{title:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/img_1.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 1", "video": null}],
+  ["url", "https://itaku.ee/api/media/gallery_imgs/img_1.png", {"date": {"$date": "2022-05-05T19:21:17"}, "date_added": "2022-05-05T19:21:17.674148Z", "extension": "png", "filename": "img_1", "id": 1, "image": "https://itaku.ee/api/media/gallery_imgs/img_1.png", "owner_username": "user", "sections": ["Fanart/Miku", "Single"], "tags": ["one", "two"], "tags_character": ["two"], "tags_empty": [], "tags_general": ["one"], "title": "Title 1", "video": null}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://itaku.ee/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://itaku.ee/api/galleries/images/?date_range=&maturity_rating=SFW&maturity_rating=Questionable&maturity_rating=NSFW&ordering=-date_added&page=1&page_size=30&visibility=PUBLIC&visibility=PROFILE_ONLY"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://itaku.ee/api/galleries/images/1/"}
+ ],
+ "root": "https://itaku.ee",
+ "status": 0,
+ "subcategory": "search"
+}]

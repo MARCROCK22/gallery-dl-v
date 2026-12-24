@@ -1,0 +1,161 @@
+[{
+ "archive": "{board}_{postId}_{num}",
+ "basecategory": "jschan",
+ "category": "94chan",
+ "class": "JschanThreadExtractor",
+ "directory": ["{category}", "{board}", "{threadId} {subject|nomarkup[:50]}"],
+ "filename": "{postId}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "art", "files": [{"filename": "aa.png", "originalFilename": "one.two.PNG", "size": 5}, {"filename": "bb.jpg", "originalFilename": "noext", "size": 5}], "nomarkup": "x", "postId": 25, "subject": "Tom", "threadId": 25}],
+  ["url", "https://94chan.org/file/aa.png", {"board": "art", "count": 2, "extension": "png", "filename": "one.two", "nomarkup": "x", "num": 0, "originalFilename": "one.two.PNG", "postId": 25, "siteFilename": "aa.png", "size": 5, "subject": "Tom", "threadId": 25}],
+  ["url", "https://94chan.org/file/bb.jpg", {"board": "art", "count": 2, "extension": "", "filename": "noext", "nomarkup": "x", "num": 1, "originalFilename": "noext", "postId": 25, "siteFilename": "bb.jpg", "size": 5, "subject": "Tom", "threadId": 25}],
+  ["url", "https://94chan.org/file/cc.webm", {"board": "art", "count": 1, "extension": "webm", "filename": "clip 1", "nomarkup": "z", "num": 0, "originalFilename": "dir/clip%201.webm?x", "postId": 27, "siteFilename": "cc.webm", "size": 5, "subject": "Tom", "threadId": 25}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://94chan.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://94chan.org/art/thread/25.json"}
+ ],
+ "root": "https://94chan.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{postId}_{num}",
+ "basecategory": "jschan",
+ "category": "94chan",
+ "class": "JschanThreadExtractor",
+ "directory": ["{category}", "{board}", "{threadId} {subject|nomarkup[:50]}"],
+ "filename": "{postId}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "art", "postId": 26, "threadId": 26}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://94chan.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://94chan.org/art/thread/26.json"}
+ ],
+ "root": "https://94chan.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{postId}_{num}",
+ "basecategory": "jschan",
+ "category": "94chan",
+ "class": "JschanThreadExtractor",
+ "directory": ["{category}", "{board}", "{threadId} {subject|nomarkup[:50]}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{postId}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"files": [{"filename": "x", "originalFilename": null}], "postId": 27, "threadId": 27}],
+  ["url", "https://94chan.org/file/x", {"count": 1, "extension": "", "filename": "", "num": 0, "originalFilename": null, "postId": 27, "siteFilename": "x", "threadId": 27}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://94chan.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://94chan.org/art/thread/27.json"}
+ ],
+ "root": "https://94chan.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{postId}_{num}",
+ "basecategory": "jschan",
+ "category": "94chan",
+ "class": "JschanThreadExtractor",
+ "directory": ["{category}", "{board}", "{threadId} {subject|nomarkup[:50]}"],
+ "error": ["KeyError", "'postId'"],
+ "filename": "{postId}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://94chan.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://94chan.org/art/thread/28.json"}
+ ],
+ "root": "https://94chan.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{postId}_{num}",
+ "basecategory": "jschan",
+ "category": "chan.example.org",
+ "class": "JschanThreadExtractor",
+ "directory": ["{category}", "{board}", "{threadId} {subject|nomarkup[:50]}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://chan.example.org/art/thread/29.json'"],
+ "filename": "{postId}{num:?-//} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://chan.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://chan.example.org/art/thread/29.json"}
+ ],
+ "root": "https://chan.example.org",
+ "status": 4,
+ "subcategory": "thread"
+},
+{
+ "archive": "",
+ "basecategory": "jschan",
+ "category": "94chan",
+ "class": "JschanBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://94chan.org/art/thread/1.html", {"_extractor": "JschanThreadExtractor", "postId": 1, "subject": "a"}],
+  ["queue", "https://94chan.org/art/thread/2.html", {"_extractor": "JschanThreadExtractor", "postId": 2}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://94chan.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://94chan.org/art/catalog.json"}
+ ],
+ "root": "https://94chan.org",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "jschan",
+ "category": "94chan",
+ "class": "JschanBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://94chan.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://94chan.org/art/catalog.json"}
+ ],
+ "root": "https://94chan.org",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "jschan",
+ "category": "94chan",
+ "class": "JschanBoardExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'postId'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://94chan.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://94chan.org/art/catalog.json"}
+ ],
+ "root": "https://94chan.org",
+ "status": 0,
+ "subcategory": "board"
+}]

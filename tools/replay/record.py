@@ -44,10 +44,14 @@ def freeze():
     random.choice = lambda items: items[0]
     random.getrandbits = lambda n: 0
 
+    # before Python 3.12, this does not use time.gmtime()
+    from gallery_dl import dt
+    dt.now = lambda: dt.from_ts(NOW)
+
 
 def versionless(useragent):
-    """Remove the versions of browsers: they depend on the date"""
-    return re.sub(r"(rv:|Firefox/|Chrome/)\d+", r"\1N", useragent)
+    """Remove the versions of browsers and requests: they depend on the date and on the machine"""
+    return re.sub(r"(rv:|Firefox/|Chrome/)\d+|(python-requests/)[\d.]+", r"\1\2N", useragent)
 
 
 class NoResponse(BaseException):

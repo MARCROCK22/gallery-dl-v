@@ -162,9 +162,10 @@ fn (mut s Server) send(req &http.Prepared) !&http.Response {
 		list, data)
 }
 
-// versionless removes the versions of browsers: they depend on the date.
+// versionless removes the versions of browsers and of requests: they depend on the date and on the
+// machine.
 fn versionless(useragent string) string {
-	return re.re(r'(rv:|Firefox/|Chrome/)\d+').sub(r'\1N', useragent)
+	return re.re(r'(rv:|Firefox/|Chrome/)\d+|(python-requests/)[\d.]+').sub(r'\1\2N', useragent)
 }
 
 // is_text tells whether a request's body can be a string of JSON.

@@ -9,6 +9,7 @@ module oauth
 
 import crypto.sha256
 import encoding.base64
+import io
 import net
 import os
 import time
@@ -184,7 +185,7 @@ fn (mut x OAuthBase) receive() !string {
 	mut buf := []u8{len: 1024}
 	x.client.set_read_timeout(net.infinite_timeout)
 	n := x.client.read(mut buf) or {
-		if err.type_name() == 'io.Eof' {
+		if err is io.Eof {
 			return ''
 		}
 		return socket_error(err)

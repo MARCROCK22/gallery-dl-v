@@ -281,7 +281,7 @@ fn run_case(case Value, shared Value) (Value, string) {
 	}
 	if case.get('show_cache').truthy() {
 		rows := new_list()
-		for entry in cache.get('ALL') or { [] } {
+		for entry in (cache.get('ALL') or { [] }).sorted(a.key < b.key) {
 			rows.push([v(entry.key), value.json_loads(entry.value) or { value.none_ }])
 		}
 		got.set('cache', rows)

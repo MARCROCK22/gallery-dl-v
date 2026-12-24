@@ -7,10 +7,10 @@
 // Recursive extractor
 module recursive
 
-import os
 import gallery_dl.extractor { Class, Site }
 import gallery_dl.re
 import gallery_dl.text
+import gallery_dl.util
 import gallery_dl.value { new_dict }
 
 pub const classes = [
@@ -35,8 +35,7 @@ fn (mut x Recursive) items() ! {
 
 	page := if url.starts_with('file://') {
 		path := url[7..]
-		data := os.read_bytes(path) or { return value.os_error(err.code(), path) }
-		text.decode_utf8(data)!
+		text.decode_utf8(util.read_file(path)!.bytes())!
 	} else {
 		x.request(text.ensure_http_scheme(url))!.text()
 	}

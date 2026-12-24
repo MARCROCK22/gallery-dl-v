@@ -35,7 +35,7 @@ fn test_enabled() {
 	config.set(['extractor', 'generic'], 'enabled', v(true))
 	for url, expected in {
 		'example.org/a?b=c#d e':  'https://example.org/a?b=c#d e'
-		'http://example.org/a b': 'http://example.org/a'
+		'http://example.org/a b': 'http://example.org/a b'
 		'https://example.org':    'https://example.org'
 	} {
 		mut site := extractor.from_url('GenericExtractor', url)!

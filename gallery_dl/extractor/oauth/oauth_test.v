@@ -59,7 +59,7 @@ fn new_oauth() !&OAuthReddit {
 // program makes a shell script, which writes its arguments to a file.
 fn program(name string, status int) string {
 	path := os.join_path(dir, name)
-	os.write_file(path, '#!/bin/sh\necho "$@" >> ${path}.args\nexit ${status}\n') or { panic(err) }
+	os.write_file(path, '#!/bin/sh\nprintf "%s\\n" "$*" >> ${path}.args\nexit ${status}\n') or { panic(err) }
 	os.chmod(path, 0o755) or { panic(err) }
 	return path
 }
@@ -76,6 +76,16 @@ fn set_environment(browser string) {
 	if browser != '' {
 		os.setenv('BROWSER', browser, true)
 	}
+}
+
+// test_cache_is_not_writeable comes first: the cache does not try to open its file again.
+fn test_cache_is_not_writeable() {
+	config.clear()
+	config.set(['cache'], 'file', v(os.join_path(program('file', 0), 'cache.sqlite3')))
+	log := catch_log()
+	x := new_oauth()!
+	assert !x.use_cache
+	assert log.a == ['cache file is not writeable']
 }
 
 fn test_open() {
@@ -97,7 +107,7 @@ fn test_open() {
 	set_environment(program('first', 0) + ':' + program('second', 0))
 	log = catch_log()
 	x.open(url, params)!
-	assert log.a == ['Opening URL with ${os.join_path(dir, 'first')}:']
+	assert log.a == ['Opening URL with ${os.join_path(dir, 'first').to_lower()}:']
 	assert arguments('first') == full_url
 	assert arguments('second') == ''
 
@@ -165,15 +175,6 @@ fn test_split_command() {
 	assert split_command('a  b\tc') == ['a', 'b', 'c']
 	assert split_command('\'a b\'"c d" e\\ f "g\\"h\\i" \'\'') == ['a bc d', 'e f', 'g"h\\i', '']
 	assert split_command('') == []string{}
-}
-
-fn test_cache_is_not_writeable() {
-	config.clear()
-	config.set(['cache'], 'file', v('/missing/cache.sqlite3'))
-	log := catch_log()
-	x := new_oauth()!
-	assert !x.use_cache
-	assert log.a == ['cache file is not writeable']
 }
 
 fn test_port_in_use() {

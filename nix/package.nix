@@ -5,6 +5,7 @@
   makeWrapper,
   pkg-config,
   python3,
+  removeReferencesTo,
   sqlite,
   v,
   # What runs the user's own Python functions, Jinja templates, and yt-dlp.
@@ -33,6 +34,7 @@ stdenv.mkDerivation {
     installShellFiles
     makeWrapper
     pkg-config
+    removeReferencesTo
     v
   ];
   buildInputs = [ sqlite ];
@@ -50,6 +52,8 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
     install -Dt $out/bin gallery-dl
+    # it has the names of V's files, but does not use them
+    remove-references-to -t ${v} $out/bin/gallery-dl
     wrapProgram $out/bin/gallery-dl --prefix PATH : ${lib.makeBinPath [ pythonEnv ]}
     installManPage data/man/*
     installShellCompletion --bash data/completion/gallery-dl
@@ -57,6 +61,8 @@ stdenv.mkDerivation {
     installShellCompletion --zsh data/completion/_gallery-dl
     runHook postInstall
   '';
+
+  disallowedReferences = [ v ];
 
   doInstallCheck = true;
   installCheckPhase = ''

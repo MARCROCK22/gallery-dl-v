@@ -34,10 +34,15 @@
       lib.hasInfix "v_commit=${v-src.rev}\n" script && lib.hasInfix "vc_commit=${vc-src.rev}\n" script
     ) "flake.nix does not have the commits of tools/build-v.sh";
     {
-      packages = lib.genAttrs systems (system: {
-        default = nixpkgs.legacyPackages.${system}.callPackage ./nix/package.nix {
-          inherit v-src vc-src;
-        };
-      });
+      packages = lib.genAttrs systems (
+        system:
+        let
+          inherit (nixpkgs.legacyPackages.${system}) callPackage;
+          v = callPackage ./nix/v.nix { inherit v-src vc-src; };
+        in
+        {
+          default = callPackage ./nix/package.nix { inherit v; };
+        }
+      );
     };
 }

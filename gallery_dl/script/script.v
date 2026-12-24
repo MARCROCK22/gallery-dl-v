@@ -65,8 +65,9 @@ fn compile(path string, function string, log &logging.Logger) !string {
 	output := os.join_path(build, os.file_name(program))
 	result := os.exec([compiler, '-skip-running', '-o', output, copy])
 	if result.exit_code != 0 {
-		return new_error('RuntimeError', "V cannot compile '${path}':\n" +
-			result.output.replace(copy, path).trim_space())
+		// without V's advice about the directory of the file
+		lines := result.output.replace(copy, path).split_into_lines().filter(!it.contains(build))
+		return new_error('RuntimeError', "V cannot compile '${path}':\n" + lines.join('\n').trim_space())
 	}
 	// those of what the script was before
 	for old in os.ls(directory)!.filter(it.starts_with(prefix)) {

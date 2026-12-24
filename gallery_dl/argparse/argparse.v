@@ -85,8 +85,8 @@ pub mut:
 	has_negative_number_optionals bool
 	stdout                        fn (s string) = write_stdout
 	stderr                        fn (s string) = write_stderr
+	actions                       []&Action
 mut:
-	actions []&Action
 	options map[string]&Action // by their option strings
 	groups  []&Group
 }

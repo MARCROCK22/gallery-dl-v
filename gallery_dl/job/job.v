@@ -660,6 +660,10 @@ fn (o ExtractorObject) repr() string {
 	return '<${o.x.name} object>'
 }
 
+fn (o ExtractorObject) text() ?string {
+	return o.x.str()
+}
+
 fn (o ExtractorObject) attr(name string) ?Value {
 	x := o.x
 	return match name {

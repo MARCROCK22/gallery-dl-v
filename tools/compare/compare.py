@@ -37,7 +37,9 @@ def normalize(text, case):
         if re.search(r"(Version \d|Python \d|requests \d|V [0-9a-f]{7}).*( - |$)", line) and \
                 "[gallery-dl][debug]" in line:
             continue
-        # tracebacks: only their last line is an error of the program
+        # tracebacks: this program only has their last line
+        if re.match(r"\S*(Error|Exception|Warning|Interrupt)(: .*)?$", line):
+            continue
         if "Traceback (most recent call last):" in line:
             traceback = True
             continue
@@ -48,6 +50,8 @@ def normalize(text, case):
             continue
         out.append(line)
     text = "\n".join(out)
+    # where to report issues
+    text = text.replace("/MARCROCK22/gallery-dl-v/issues", "/mikf/gallery-dl/issues")
     # how fast a download is
     text = re.sub(r"[ \d.]{6,7}[kMG]?B/s", "   N B/s", text)
     for pattern, repl in case.get("normalize", ()):
@@ -175,10 +179,14 @@ def main():
     names = args.cases or list(CASES)
     base = tempfile.mkdtemp(prefix="compare-")
     upstream = os.path.abspath(args.upstream)
+    program = os.path.abspath(args.program)
     commands = (
         [sys.executable, "-c", f"import sys; sys.path[:0] = [{upstream!r}]; "
-         "sys.argv[0] = 'gallery-dl'; import gallery_dl; sys.exit(gallery_dl.main())"],
-        [os.path.abspath(args.program)],
+         # an executable of a release
+         f"python = sys.executable; sys.executable = {program!r}; sys.argv[0] = 'gallery-dl'; "
+         "import gallery_dl.util; gallery_dl.util.EXECUTABLE = True; import gallery_dl.config; "
+         "sys.executable = python; sys.exit(gallery_dl.main())"],
+        [program],
     )
     workers = queue.Queue()
     for i in range(os.cpu_count() or 1):

@@ -246,7 +246,7 @@ fn (e &OpenError) msg() string {
 }
 
 fn read(path string) !Value {
-	text := os.read_file(path) or {
+	text := util.read_file(path) or {
 		return &OpenError{
 			message: err.msg()
 		}
@@ -344,7 +344,7 @@ pub fn load(paths []string, a LoadArgs) ! {
 	mut s := mutable()
 	for pathfmt in if paths.len > 0 { paths } else { s.default_configs } {
 		path := util.expand_path(pathfmt)
-		text := os.read_file(path) or {
+		text := util.read_file(path) or {
 			if a.strict {
 				log.error(err.msg())
 				return exception.exit(1)

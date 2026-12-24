@@ -135,7 +135,7 @@ pub fn detect_challenge(mut response http.Response) !string {
 
 // cookiestxt_load_file parses a Netscape cookies.txt file and returns its cookies.
 pub fn cookiestxt_load_file(path string) ![]http.Cookie {
-	return cookiestxt_load(os.read_file(path)!)!
+	return cookiestxt_load(read_file(path)!)!
 }
 
 // cookiestxt_load parses the text of a Netscape cookies.txt file and returns its cookies.

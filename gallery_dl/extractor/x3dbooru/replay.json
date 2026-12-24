@@ -1,0 +1,27 @@
+{
+ "cases": [
+  {"url": "http://behoimi.org/post?tags=one+two", "options": {"tags": true},
+   "responses": [
+    {"url": "http://behoimi.org/post/index.json?tags=one+two&page=1&limit=100", "json": [{"id": 2, "created_at": {"json_class": "Time", "s": 1}, "md5": "00000000000000000000000000000002", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000002/some%202.jpg"}, {"id": 1, "created_at": 1300000001, "md5": "00000000000000000000000000000001", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000001/some%201.jpg"}]},
+    {"url": "http://behoimi.org/post/show/2", "text": "<html><div id=\"note-container\">\n<div class=\"note-box\" style=\"width: 283px; height: 529px; top: 626px; left: 90px;\" id=\"note-box-7096\"></div><div class=\"note-body\" id=\"note-body-7096\" title=\"x\">Some &amp;<br/> text</div>\n<div class=\"note-box\" style=\"width: 3px; height: 5px; top: 6px; left: 9px;\" id=\"note-box-7\"></div><div class=\"note-body\" id=\"note-body-7\" title=\"x\"></div>\n<img src=\"x\"></div>\n<ul id=\"tag-sidebar\"><li class=\"tag-type-artist\"><a href=\"/x\">?</a> <a href=\"/post?tags=some_one\">some one</a></li>\n<li class='tag-type-general'><a href=\"/post?page=1&amp;tags=two%28x%29\">x</a></li>\n<li class=\"tag-type-general\"><a href=\"/post?tags=three+-x\">x</a></li></ul></html>"},
+    {"url": "http://behoimi.org/post/show/1", "text": ""}
+   ]},
+  {"url": "behoimi.org/post/index?tags=one", "skip": {"files": 100},
+   "responses": [
+    {"url": "http://behoimi.org/post/index.json?tags=one&page=2&limit=100", "json": []}
+   ]},
+  {"url": "https://www.behoimi.org/pool/show/27",
+   "responses": [
+    {"url": "http://behoimi.org/post/index.json?tags=pool%3A27&page=1&limit=100", "json": [{"id": 3, "created_at": 1300000003, "md5": "00000000000000000000000000000003", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000003/some%203.jpg"}]}
+   ]},
+  {"url": "http://behoimi.org/post/show/140852"},
+  {"url": "http://behoimi.org/post/popular_by_month?month=2&year=2013",
+   "responses": [
+    {"url": "http://behoimi.org/post/popular_by_month.json?month=2&year=2013", "json": [{"id": 4, "created_at": 1300000004, "md5": "00000000000000000000000000000004", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000004/some%204.jpg"}]}
+   ]},
+  {"url": "http://behoimi.org/post/popular_recent",
+   "responses": [
+    {"url": "http://behoimi.org/post/popular_recent.json", "json": [{"id": 4, "created_at": 1300000004, "md5": "00000000000000000000000000000004", "tags": "one two", "file_url": "https://files.example.org/image/00000000000000000000000000000004/some%204.jpg"}]}
+   ]}
+ ]
+}

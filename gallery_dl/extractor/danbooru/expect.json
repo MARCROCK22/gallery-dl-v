@@ -1,0 +1,974 @@
+[{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/9.jpg", "filename": "9", "id": 9, "search_tags": "some tag ä", "source": "https://src.example.org/9", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/9.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file_url": "/data/8.PNG", "filename": "8", "id": 8, "search_tags": "some tag ä", "source": "https://src.example.org/8", "tag_string": "", "tag_string_artist": "", "tag_string_character": "", "tag_string_copyright": "", "tag_string_general": "", "tag_string_meta": "", "tags": [], "tags_artist": [], "tags_character": [], "tags_copyright": [], "tags_general": [], "tags_meta": []}],
+  ["url", "https://danbooru.donmai.us/data/8.PNG", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "webm", "file_url": "//cdn.example.org/7.webm?x=1", "filename": "7", "id": 7, "search_tags": "some tag ä", "source": "https://src.example.org/7", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.example.org/7.webm?x=1", "="]
+ ],
+ "order": [1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTprZXk=", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=some+tag+%C3%A4&limit=200"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/9.jpg", "filename": "9", "id": 9, "notes": [{"id": 1}], "search_tags": "x", "source": "https://src.example.org/9", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"], "uploader": {"id": 5}}],
+  ["url", "https://cdn.donmai.us/original/9.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/8.jpg", "filename": "8", "id": 8, "notes": [], "search_tags": "x", "source": "https://src.example.org/8", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/8.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/7.jpg", "filename": "7", "id": 7, "notes": [], "search_tags": "x", "source": "https://src.example.org/7", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/7.jpg", "="]
+ ],
+ "order": [2, 2, 2, 2, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://safebooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://safebooru.donmai.us/posts.json?tags=x&limit=200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.donmai.us/posts.json?only=artist_commentary%2Cchildren%2Cnotes%2Cparent%2Cuploader%2Cid&limit=2&tags=id%3A9%2C8"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.donmai.us/posts.json?tags=x&limit=200&page=b8"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://safebooru.donmai.us/posts.json?only=artist_commentary%2Cchildren%2Cnotes%2Cparent%2Cuploader%2Cid&limit=1&tags=id%3A7"}
+ ],
+ "root": "https://safebooru.donmai.us",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/1.jpg", "filename": "1", "id": 1, "search_tags": "x order:id", "source": "https://src.example.org/1", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/1.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/2.jpg", "filename": "2", "id": 2, "search_tags": "x order:id", "source": "https://src.example.org/2", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/2.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/3.jpg", "filename": "3", "id": 3, "search_tags": "x order:id", "source": "https://src.example.org/3", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/3.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/4.jpg", "filename": "4", "id": 4, "search_tags": "x order:id", "source": "https://src.example.org/4", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/4.jpg", "="]
+ ],
+ "order": [1, 1, 1, 1, 2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=x+order%3Aid&limit=200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=x+order%3Aid&limit=200&page=a2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=x+order%3Aid&limit=200&page=a4"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=order%3Aid_asc+order%3Aid_desc&limit=200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=order%3Aid_asc+order%3Aid_desc&limit=200&page=b5"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=order%3Ascore+x&limit=200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=order%3Ascore+x&limit=200&page=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=order%3Ascore+x&limit=200&page=3"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=id%3A1%2C2+order%3Aid&limit=200&page=3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=id%3A1%2C2+order%3Aid&limit=200&page=4"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "skipped": {"files": 400},
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=many&limit=200&page=1000"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=many&limit=200&page=b821"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "skipped": {"posts": 199800},
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "atfbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "id": 3, "search_tags": "ext", "source": "https://src.example.org/3", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres"}],
+  ["queue", "https://src.example.org/3", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/1.jpg", "filename": "1", "id": 1, "search_tags": "ext", "source": "https://src.example.org/1", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/1.jpg", "="]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://booru.allthefallen.moe/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://booru.allthefallen.moe/posts.json?tags=ext&limit=200"}
+ ],
+ "root": "https://booru.allthefallen.moe",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "booruvar",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["KeyError", "'source'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://booru.borvar.art/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://booru.borvar.art/posts.json?tags=ext&limit=200"}
+ ],
+ "root": "https://booru.borvar.art",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "booru.example.org",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://booru.example.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://booru.example.org/posts.json?tags=x&limit=200"}
+ ],
+ "root": "https://booru.example.org",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["IndexError", "string index out of range"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=y&limit=200"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["KeyError", "1"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=z&limit=200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?only=comments%2Cai_tags%2Cid&limit=1&tags=id%3A1"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["HttpError", "'422 Unprocessable Entity' for 'https://danbooru.donmai.us/posts.json?tags=many+tags&limit=200'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=many+tags&limit=200"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 4,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "webm", "file_url": "https://cdn.donmai.us/original/20.zip", "filename": "20", "id": 20, "large_file_url": "https://cdn.donmai.us/sample/sample-20.webm", "source": "https://src.example.org/20", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/sample/sample-20.webm", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts/20.json"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_adjust_extension": false, "_ugoira_frame_data": [{"delay": 100, "file": "000000.jpg"}, {"delay": 50, "file": "000001.jpg"}], "_ugoira_original": false, "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "zip", "file_url": "https://cdn.donmai.us/original/20.zip", "filename": "20", "frames": [{"delay": 100, "file": "000000.jpg"}, {"delay": 50, "file": "000001.jpg"}], "id": 20, "source": "https://src.example.org/20", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/20.zip", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts/20.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts/20.json?only=media_metadata"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_adjust_extension": false, "_ugoira_frame_data": [], "_ugoira_original": false, "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "zip", "file_url": "https://cdn.donmai.us/original/21.zip", "filename": "21", "frames": [], "id": 21, "source": "https://src.example.org/21", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/21.zip", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts/21.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts/21.json?only=media_metadata"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_adjust_extension": false, "_ugoira_frame_data": [{"delay": 70, "file": "000000.gif"}], "_ugoira_original": false, "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "zip", "file_url": "https://cdn.donmai.us/original/22.zip", "filename": "22", "frames": [{"delay": 70, "file": "000000.gif"}], "id": 22, "source": "https://src.example.org/22", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/22.zip", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts/22.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts/22.json?only=media_metadata"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPostExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'ZIP:ZipFileName'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts/23.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts/23.json?only=media_metadata"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruRandomExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/1.jpg", "filename": "1", "id": 1, "search_tags": "some tag", "source": "https://src.example.org/1", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/1.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts/random.json?tags=some+tag"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "random"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruRandomExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/1.jpg", "filename": "1", "id": 1, "search_tags": "", "source": "https://src.example.org/1", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/1.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/2.jpg", "filename": "2", "id": 2, "search_tags": "", "source": "https://src.example.org/2", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/2.jpg", "="]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts/random.json"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "random"
+},
+{
+ "archive": "p_{pool[id]}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPoolExtractor",
+ "directory": ["{category}", "pool", "{pool[id]} {pool[name]}"],
+ "filename": "{num:>04}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/3.jpg", "filename": "3", "id": 3, "num": 1, "pool": {"id": 10, "name": "Some Pool Name"}, "source": "https://src.example.org/3", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/3.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/1.jpg", "filename": "1", "id": 1, "num": 2, "pool": {"id": 10, "name": "Some Pool Name"}, "source": "https://src.example.org/1", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/1.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/2.jpg", "filename": "2", "id": 2, "num": 3, "pool": {"id": 10, "name": "Some Pool Name"}, "source": "https://src.example.org/2", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/2.jpg", "="]
+ ],
+ "order": [2, 2, 2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/pools/10.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=ordpool%3A10&limit=200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=ordpool%3A10&limit=200&page=2"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "p_{pool[id]}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPoolExtractor",
+ "directory": ["{category}", "pool", "{pool[id]} {pool[name]}"],
+ "filename": "{num:>04}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/3.jpg", "filename": "3", "id": 3, "num": 1, "pool": {"id": 10, "name": "Some Pool Name"}, "source": "https://src.example.org/3", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/3.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/2.jpg", "filename": "2", "id": 2, "num": 3, "pool": {"id": 10, "name": "Some Pool Name"}, "source": "https://src.example.org/2", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/2.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/1.jpg", "filename": "1", "id": 1, "num": 2, "pool": {"id": 10, "name": "Some Pool Name"}, "source": "https://src.example.org/1", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/1.jpg", "="]
+ ],
+ "order": [2, 2, 2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/pools/10.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=pool%3A10&limit=200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=pool%3A10&limit=200&page=b2"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "p_{pool[id]}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPoolExtractor",
+ "directory": ["{category}", "pool", "{pool[id]} {pool[name]}"],
+ "filename": "{num:>04}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "danbooru", "Collecting posts of pool 10"]
+ ],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/2.jpg", "filename": "2", "id": 2, "num": 3, "pool": {"id": 10, "name": "Some Pool Name"}, "source": "https://src.example.org/2", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/2.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/1.jpg", "filename": "1", "id": 1, "num": 2, "pool": {"id": 10, "name": "Some Pool Name"}, "source": "https://src.example.org/1", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/1.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/3.jpg", "filename": "3", "id": 3, "num": 1, "pool": {"id": 10, "name": "Some Pool Name"}, "source": "https://src.example.org/3", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/3.jpg", "="]
+ ],
+ "order": [3, 3, 3, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/pools/10.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=ordpool%3A10&limit=200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=ordpool%3A10&limit=200&page=2"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "p_{pool[id]}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPoolExtractor",
+ "directory": ["{category}", "pool", "{pool[id]} {pool[name]}"],
+ "filename": "{num:>04}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "danbooru", "Collecting posts of pool 10"]
+ ],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/1.jpg", "filename": "1", "id": 1, "num": 2, "pool": {"id": 10, "name": "Some Pool Name"}, "source": "https://src.example.org/1", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/1.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/2.jpg", "filename": "2", "id": 2, "num": 3, "pool": {"id": 10, "name": "Some Pool Name"}, "source": "https://src.example.org/2", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/2.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/3.jpg", "filename": "3", "id": 3, "num": 1, "pool": {"id": 10, "name": "Some Pool Name"}, "source": "https://src.example.org/3", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/3.jpg", "="]
+ ],
+ "order": [2, 2, 2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/pools/10.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=pool%3A10&limit=200"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "p_{pool[id]}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPoolExtractor",
+ "directory": ["{category}", "pool", "{pool[id]} {pool[name]}"],
+ "error": ["UnboundLocalError", "local variable 'params' referenced before assignment"],
+ "filename": "{num:>04}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/pools/10.json"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "p_{pool[id]}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPoolExtractor",
+ "directory": ["{category}", "pool", "{pool[id]} {pool[name]}"],
+ "error": ["KeyError", "3"],
+ "filename": "{num:>04}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/pools/12.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=ordpool%3A12&limit=200"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "p_{pool[id]}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPoolExtractor",
+ "directory": ["{category}", "pool", "{pool[id]} {pool[name]}"],
+ "error": ["KeyError", "3"],
+ "filename": "{num:>04}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "danbooru", "Collecting posts of pool 12"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/pools/12.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=ordpool%3A12&limit=200"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "fg_{favgroup[id]}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruFavgroupExtractor",
+ "directory": ["{category}", "Favorite Groups", "{favgroup[id]} {favgroup[name]}"],
+ "filename": "{num:>04}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "favgroup": {"id": 11, "name": "Fav Group"}, "file_url": "https://cdn.donmai.us/original/1.jpg", "filename": "1", "id": 1, "num": 1, "source": "https://src.example.org/1", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/1.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "favgroup": {"id": 11, "name": "Fav Group"}, "file_url": "https://cdn.donmai.us/original/2.jpg", "filename": "2", "id": 2, "num": 2, "source": "https://src.example.org/2", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/2.jpg", "="]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/favorite_groups/11.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=ordfavgroup%3A11&limit=200"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "favgroup"
+},
+{
+ "archive": "fg_{favgroup[id]}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruFavgroupExtractor",
+ "directory": ["{category}", "Favorite Groups", "{favgroup[id]} {favgroup[name]}"],
+ "filename": "{num:>04}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "danbooru", "Collecting posts of favgroup 11"]
+ ],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "favgroup": {"id": 11, "name": "Fav Group"}, "file_url": "https://cdn.donmai.us/original/1.jpg", "filename": "1", "id": 1, "num": 1, "source": "https://src.example.org/1", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/1.jpg", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "favgroup": {"id": 11, "name": "Fav Group"}, "file_url": "https://cdn.donmai.us/original/2.jpg", "filename": "2", "id": 2, "num": 2, "source": "https://src.example.org/2", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/2.jpg", "="]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/favorite_groups/11.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=favgroup%3A11&limit=200"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "favgroup"
+},
+{
+ "archive": "{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comments": [{"id": 1}], "created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "jpg", "file_url": "https://cdn.donmai.us/original/30.jpg", "filename": "30", "id": 30, "source": "https://src.example.org/30", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/30.jpg", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts/30.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts/30.json?only=replacements%2Ccomments%2Cid"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPostExtractor",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://donmai.moe/posts/31.json'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://donmai.moe/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://donmai.moe/posts/31.json"}
+ ],
+ "root": "https://donmai.moe",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPostExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'tag_string_meta'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/posts/32.json"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "m{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruMediaassetExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_ma{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05Z", "date": {"$date": "2024-01-02T03:04:05"}, "extension": "png", "file_url": "https://cdn.donmai.us/original/a.png", "filename": "a", "id": 40, "tag_string": "", "tag_string_artist": "", "tag_string_character": "", "tag_string_copyright": "", "tag_string_general": "", "tag_string_meta": "", "tags": [], "tags_artist": [], "tags_character": [], "tags_copyright": [], "tags_general": [], "tags_meta": [], "variants": [{"type": "180x180", "url": "https://cdn.donmai.us/180x180/a.jpg"}, {"type": "original", "url": "https://cdn.donmai.us/original/a.png"}]}],
+  ["url", "https://cdn.donmai.us/original/a.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/media_assets/40.json"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "media-asset"
+},
+{
+ "archive": "m{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruMediaassetExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_ma{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"ai_metadata": null, "created_at": null, "date": {"$date": null}, "extension": "png", "file_url": "https://cdn.donmai.us/original/b.png", "filename": "b", "id": 41, "tag_string": "", "tag_string_artist": "", "tag_string_character": "", "tag_string_copyright": "", "tag_string_general": "", "tag_string_meta": "", "tags": [], "tags_artist": [], "tags_character": [], "tags_copyright": [], "tags_general": [], "tags_meta": [], "variants": [{"url": "https://cdn.donmai.us/original/b.png"}]}],
+  ["url", "https://cdn.donmai.us/original/b.png", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/media_assets/41.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/media_assets/41.json?only=ai_metadata%2Cid"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "media-asset"
+},
+{
+ "archive": "m{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruMediaassetExtractor",
+ "directory": ["{category}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{category}_ma{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/media_assets/42.json"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "media-asset"
+},
+{
+ "archive": "P_{scale[0]}_{date}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPopularExtractor",
+ "directory": ["{category}", "popular", "{scale}", "{date}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": "2026-01-15", "extension": "jpg", "file_url": "https://cdn.donmai.us/original/1.jpg", "filename": "1", "id": 1, "scale": "day", "source": "https://src.example.org/1", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/1.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/explore/posts/popular.json?limit=200"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/explore/posts/popular.json?limit=200&page=2"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "popular"
+},
+{
+ "archive": "P_{scale[0]}_{date}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPopularExtractor",
+ "directory": ["{category}", "popular", "{scale}", "{date}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": "2013-06-03", "extension": "jpg", "file_url": "https://cdn.donmai.us/original/1.jpg", "filename": "1", "id": 1, "scale": "week", "source": "https://src.example.org/1", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/1.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/explore/posts/popular.json?date=2013-06-06&scale=week&limit=200"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "popular"
+},
+{
+ "archive": "P_{scale[0]}_{date}_{id}",
+ "basecategory": "Danbooru",
+ "category": "aibooru",
+ "class": "DanbooruPopularExtractor",
+ "directory": ["{category}", "popular", "{scale}", "{date}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": "2013-06", "extension": "jpg", "file_url": "https://cdn.donmai.us/original/1.jpg", "filename": "1", "id": 1, "scale": "month", "source": "https://src.example.org/1", "tag_string": "1girl solo artist_a char_a copy_a highres", "tag_string_artist": "artist_a", "tag_string_character": "char_a", "tag_string_copyright": "copy_a", "tag_string_general": "1girl solo", "tag_string_meta": "highres", "tags": ["1girl", "solo", "artist_a", "char_a", "copy_a", "highres"], "tags_artist": ["artist_a"], "tags_character": ["char_a"], "tags_copyright": ["copy_a"], "tags_general": ["1girl", "solo"], "tags_meta": ["highres"]}],
+  ["url", "https://cdn.donmai.us/original/1.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://aibooru.online/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://aibooru.online/explore/posts/popular.json?date=2013-06-06&scale=month&limit=200"}
+ ],
+ "root": "https://aibooru.online",
+ "status": 0,
+ "subcategory": "popular"
+},
+{
+ "archive": "P_{scale[0]}_{date}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruPopularExtractor",
+ "directory": ["{category}", "popular", "{scale}", "{date}"],
+ "error": ["ValueError", "Invalid isoformat string: '2013-6'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "popular"
+},
+{
+ "archive": "",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruArtistExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://danbooru.donmai.us/posts?tags=some_one_%28x%29", {"_extractor": "DanbooruTagExtractor", "id": 50, "name": "some_one_(x)"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/artists/50.json"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "artist"
+},
+{
+ "archive": "",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruArtistSearchExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://danbooru.donmai.us/posts?tags=a0", {"_extractor": "DanbooruTagExtractor", "id": 0, "name": "a0"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a1", {"_extractor": "DanbooruTagExtractor", "id": 1, "name": "a1"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a2", {"_extractor": "DanbooruTagExtractor", "id": 2, "name": "a2"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a3", {"_extractor": "DanbooruTagExtractor", "id": 3, "name": "a3"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a4", {"_extractor": "DanbooruTagExtractor", "id": 4, "name": "a4"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a5", {"_extractor": "DanbooruTagExtractor", "id": 5, "name": "a5"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a6", {"_extractor": "DanbooruTagExtractor", "id": 6, "name": "a6"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a7", {"_extractor": "DanbooruTagExtractor", "id": 7, "name": "a7"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a8", {"_extractor": "DanbooruTagExtractor", "id": 8, "name": "a8"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a9", {"_extractor": "DanbooruTagExtractor", "id": 9, "name": "a9"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a10", {"_extractor": "DanbooruTagExtractor", "id": 10, "name": "a10"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a11", {"_extractor": "DanbooruTagExtractor", "id": 11, "name": "a11"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a12", {"_extractor": "DanbooruTagExtractor", "id": 12, "name": "a12"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a13", {"_extractor": "DanbooruTagExtractor", "id": 13, "name": "a13"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a14", {"_extractor": "DanbooruTagExtractor", "id": 14, "name": "a14"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a15", {"_extractor": "DanbooruTagExtractor", "id": 15, "name": "a15"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a16", {"_extractor": "DanbooruTagExtractor", "id": 16, "name": "a16"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a17", {"_extractor": "DanbooruTagExtractor", "id": 17, "name": "a17"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a18", {"_extractor": "DanbooruTagExtractor", "id": 18, "name": "a18"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=a19", {"_extractor": "DanbooruTagExtractor", "id": 19, "name": "a19"}],
+  ["queue", "https://danbooru.donmai.us/posts?tags=%C3%A4%20b/c", {"_extractor": "DanbooruTagExtractor", "id": 99, "name": "ä b/c"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/artists.json?commit=Search&search%5Bname%5D=a%2A&page=3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/artists.json?commit=Search&search%5Bname%5D=a%2A&page=4"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "artist-search"
+},
+{
+ "archive": "",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruArtistSearchExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/artists.json?search%5Bname%5D=b&page=1"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "artist-search"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "blacklist": ["one two", "-three", "", "four"],
+ "category": "danbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTpw", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/profile.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://danbooru.donmai.us/posts.json?tags=bl&limit=200"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "Danbooru",
+ "category": "danbooru",
+ "class": "DanbooruTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["KeyError", "'blacklisted_tags'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://danbooru.donmai.us/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://danbooru.donmai.us/profile.json"}
+ ],
+ "root": "https://danbooru.donmai.us",
+ "status": 0,
+ "subcategory": "tag"
+}]

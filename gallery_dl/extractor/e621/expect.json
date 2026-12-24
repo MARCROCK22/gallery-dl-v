@@ -1,0 +1,501 @@
+[{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000003", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000003.png", "width": 1}, "filename": "00000000000000000000000000000003", "has_notes": false, "id": 3, "pools": [], "search_tags": "some tag", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000003.png", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "webm", "file": {"ext": "webm", "md5": "0123456789abcdef0123456789abcdef", "url": "https://static1.e621.net/data/01/23/0123456789abcdef0123456789abcdef.webm"}, "filename": "0123456789abcdef0123456789abcdef", "has_notes": true, "id": 2, "pools": [1], "search_tags": "some tag", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e621.net/data/01/23/0123456789abcdef0123456789abcdef.webm", "="]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=some+tag&limit=320"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000009", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000009.png", "width": 1}, "filename": "00000000000000000000000000000009", "has_notes": true, "id": 9, "notes": [{"body": "x", "id": 1}], "pools": [{"id": 1, "name": "Pool One"}, {"id": 2, "name": "Two"}], "search_tags": "one two", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000009.png", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000008", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000008.png", "width": 1}, "filename": "00000000000000000000000000000008", "has_notes": true, "id": 8, "notes": [], "pools": [], "search_tags": "one two", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000008.png", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000007", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000007.png", "width": 1}, "filename": "00000000000000000000000000000007", "has_notes": false, "id": 7, "pools": [{"id": 1, "name": "Pool One"}, {"id": 2, "name": "Two"}], "search_tags": "one two", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000007.png", "="]
+ ],
+ "order": [3, 3, 5, 5, 6, 6],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic dTpr", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=one+two&limit=320"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/notes.json?search%5Bpost_id%5D=9"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/pools.json?search%5Bid%5D=1,2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/notes.json?search%5Bpost_id%5D=8"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/pools.json?search%5Bid%5D=3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=one+two&limit=320&page=b8"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "E621",
+ "category": "e926",
+ "class": "E621TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "webm", "file": {"ext": "webm", "md5": "0123456789abcdef0123456789abcdef", "url": "https://static1.e926.net/data/01/23/0123456789abcdef0123456789abcdef.webm"}, "filename": "0123456789abcdef0123456789abcdef", "has_notes": true, "id": 9, "notes": {"notes": []}, "pools": [1, 2], "search_tags": "n", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e926.net/data/01/23/0123456789abcdef0123456789abcdef.webm", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e926.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e926.net/posts.json?tags=n&limit=320"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e926.net/notes.json?search%5Bpost_id%5D=9"}
+ ],
+ "root": "https://e926.net",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "E621",
+ "category": "e6ai",
+ "class": "E621TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["KeyError", "'name'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e6ai.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e6ai.net/posts.json?tags=p&limit=320"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e6ai.net/pools.json?search%5Bid%5D=1"}
+ ],
+ "root": "https://e6ai.net",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=order%3Aid&limit=320&page=3"}
+ ],
+ "root": "https://e621.net",
+ "skipped": {"files": 640},
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000001", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000001.png", "width": 1}, "filename": "00000000000000000000000000000001", "has_notes": false, "id": 1, "search_tags": "x", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000001.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=x&limit=320&page=750"}
+ ],
+ "root": "https://e621.net",
+ "skipped": {"posts": 239680},
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["KeyError", "'pools'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=xx&limit=320"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["KeyError", "'tags'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts.json?tags=xy&limit=320"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "p_{pool[id]}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621PoolExtractor",
+ "directory": ["{category}", "pool", "{pool[id]} {pool[name]}"],
+ "filename": "{num:>04}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "e621", "Collecting posts of pool 73"],
+  ["warning", "e621", "Post 5 is unavailable"]
+ ],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000001", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000001.png", "width": 1}, "filename": "00000000000000000000000000000001", "has_notes": false, "id": 1, "num": 1, "pool": {"id": 73, "name": "Some Pool", "post_count": 4}, "pools": [], "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000001.png", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000003", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000003.png", "width": 1}, "filename": "00000000000000000000000000000003", "has_notes": false, "id": 3, "num": 3, "pool": {"id": 73, "name": "Some Pool", "post_count": 4}, "pools": [], "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000003.png", "="],
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000002", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000002.png", "width": 1}, "filename": "00000000000000000000000000000002", "has_notes": false, "id": 2, "num": 4, "pool": {"id": 73, "name": "Some Pool", "post_count": 4}, "pools": [], "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000002.png", "="]
+ ],
+ "order": [3, 3, 3, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/pools/73.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=pool%3A73&limit=320"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=pool%3A73&limit=320&page=2"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "p_{pool[id]}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621PoolExtractor",
+ "directory": ["{category}", "pool", "{pool[id]} {pool[name]}"],
+ "filename": "{num:>04}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "e621", "Collecting posts of pool 74"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/pools/74.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=pool%3A74&limit=320"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "pool"
+},
+{
+ "archive": "{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621PostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000217", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000217.png", "width": 1}, "filename": "00000000000000000000000000000217", "has_notes": false, "id": 535, "pools": [], "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000217.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts/535.json"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621PostExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'post'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts/535.json"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621PostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000217", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000217.png", "width": 1}, "filename": "00000000000000000000000000000217", "has_notes": false, "id": 535, "pools": [], "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000217.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/posts/535.json"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621PostExtractor",
+ "directory": ["{category}"],
+ "error": ["ValueError", "invalid literal for int() with base 32: 'xyz'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "P_{scale[0]}_{date}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621PopularExtractor",
+ "directory": ["{category}", "popular", "{scale}", "{date}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": "2026-01-15", "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000001", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000001.png", "width": 1}, "filename": "00000000000000000000000000000001", "has_notes": false, "id": 1, "pools": [], "scale": "day", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000001.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/popular.json?limit=320"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "popular"
+},
+{
+ "archive": "P_{scale[0]}_{date}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621PopularExtractor",
+ "directory": ["{category}", "popular", "{scale}", "{date}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": "2019-06", "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000001", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000001.png", "width": 1}, "filename": "00000000000000000000000000000001", "has_notes": false, "id": 1, "pools": [], "scale": "month", "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": []}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000001.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/popular.json?date=2019-06-01&scale=month&limit=320"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/popular.json?date=2019-06-01&scale=month&limit=320&page=2"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "popular"
+},
+{
+ "archive": "",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621ArtistExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://e621.net/posts?tags=some_one_%28x%29", {"_extractor": "E621TagExtractor", "id": 50, "name": "some_one_(x)"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/artists/50.json"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "artist"
+},
+{
+ "archive": "",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621ArtistSearchExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://e621.net/posts?tags=a", {"_extractor": "E621TagExtractor", "id": 1, "name": "a"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/artists.json?search%5Bname%5D=a&page=1"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "artist-search"
+},
+{
+ "archive": "f_{user_id}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621FavoriteExtractor",
+ "directory": ["{category}", "Favorites", "{user_id}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"created_at": "2024-01-02T03:04:05.678-05:00", "date": {"$date": "2024-01-02T08:04:05"}, "extension": "png", "file": {"ext": "png", "md5": "00000000000000000000000000000001", "url": "https://static1.e621.net/data/00/00/00000000000000000000000000000001.png", "width": 1}, "filename": "00000000000000000000000000000001", "has_notes": false, "id": 1, "pools": [], "tags": ["a", "b", "c", "d", "ä"], "tags_artist": ["c"], "tags_general": ["b", "d", "ä"], "tags_meta": ["a"], "tags_species": [], "user_id": ""}],
+  ["url", "https://static1.e621.net/data/00/00/00000000000000000000000000000001.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/favorites.json?limit=320"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "f_{user_id}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621FavoriteExtractor",
+ "directory": ["{category}", "Favorites", "{user_id}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/favorites.json?user_id=53275&limit=320"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621FrontendExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://e621.net/posts?tags=rating:safe", {"_extractor": "E621TagExtractor"}]
+ ],
+ "order": [0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "frontend"
+},
+{
+ "archive": "",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621FrontendExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://e621.net/posts?tags=rating:safe+x", {"_extractor": "E621TagExtractor"}]
+ ],
+ "order": [0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "frontend"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "E621",
+ "blacklist": ["one", "two three"],
+ "category": "e621",
+ "class": "E621TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic c29tZSBvbmU6aw==", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/users/some%20one.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://e621.net/posts.json?tags=bl&limit=320"}
+ ],
+ "root": "https://e621.net",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "E621",
+ "category": "e621",
+ "class": "E621TagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://e621.net/users/None.json'"],
+ "filename": "{category}_{id}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://e621.net/", "user-agent": "gallery-dl/1.32.23 (by mikf)"}, "method": "GET", "url": "https://e621.net/users/None.json"}
+ ],
+ "root": "https://e621.net",
+ "status": 4,
+ "subcategory": "tag"
+}]

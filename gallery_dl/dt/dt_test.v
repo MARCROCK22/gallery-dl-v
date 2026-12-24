@@ -117,6 +117,29 @@ fn test_parse_iso() {
 	}
 }
 
+fn test_date_fromisoformat() {
+	assert date_fromisoformat('2013-06-06')! == date(2013, 6, 6)
+	assert date_fromisoformat('20130606')! == date(2013, 6, 6)
+	assert date_fromisoformat('2013-W23-4')! == date(2013, 6, 6)
+	assert date_fromisoformat('2013W23')! == date(2013, 6, 3)
+	for s in ['', '2013-6-6', '2013-06-06T00:00:00', '2013-06-06 '] {
+		if d := date_fromisoformat(s) {
+			assert false, '${s}: ${d}'
+		} else {
+			assert err.msg() == "Invalid isoformat string: '${s}'"
+		}
+	}
+}
+
+fn test_today() {
+	freeze(1262304000)
+	defer {
+		unfreeze()
+	}
+	// the local time zone is not known here
+	assert today() in [date(2009, 12, 31), date(2010, 1, 1)]
+}
+
 fn test_none() {
 	assert !v(none_).truthy()
 	assert none_.str() == '[Invalid DateTime]'

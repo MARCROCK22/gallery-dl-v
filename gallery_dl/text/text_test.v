@@ -51,6 +51,9 @@ fn test_split_html() {
 
 	assert split_html('<i>&lt;foo&gt;</i> <i>&lt;bar&gt; </i>') == ['<foo>', '<bar>']
 
+	// not in upstream's test: only what is a space before unescape() is left out
+	assert split_html('<b>a</b>&nbsp;<i> </i>\u00a0<b>b</b>') == ['a', '', 'b']
+
 	assert split_html('<div></div>') == empty
 	assert split_html(' <div>   </div> ') == empty
 

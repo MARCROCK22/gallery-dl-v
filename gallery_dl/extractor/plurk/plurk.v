@@ -1,4 +1,4 @@
-// Copyright 2019-2025 Mike Fährmann
+// Copyright 2019-2026 Mike Fährmann
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License version 2 as
@@ -12,6 +12,7 @@ import gallery_dl.exception
 import gallery_dl.extractor { Class, Site }
 import gallery_dl.re
 import gallery_dl.text
+import gallery_dl.util
 import gallery_dl.value { Emit, Value, v }
 
 // site is what the classes have in common.
@@ -49,23 +50,58 @@ pub const classes = [
 
 const new_date = re.re(r'new Date\(([^)]+)\)')
 
+const internal = [
+	'https://images.plurk.com/',
+	'https://imgs.plurk.com/',
+	'http://images.plurk.com/',
+	'http://imgs.plurk.com/',
+]
+
 // Plurk is the base of the plurk extractors.
 struct Plurk {
 	extractor.Extractor
+mut:
+	num int
 }
 
-// plurk_items sends the URLs of a 'plurk' object, and of its comments with the option for them: the
+// plurk_items sends the files of a 'plurk' object, and of its comments with the option for them: the
 // loop of upstream's items().
 fn (mut x Plurk) plurk_items(plurk Value) ! {
-	for url in urls(plurk)! {
-		x.yield_queue(url, plurk)!
+	if !x.config('replurk', v(false)).truthy() && plurk.get('replurked').truthy() {
+		return
 	}
+	plurk.set('plurk_id_base36', util.b36encode(u64(plurk.get('plurk_id').int())))
+	plurk.set('date', dt.parse(plurk.get('posted'), '%a, %d %b %Y %H:%M:%S %Z'))
+	if plurk.get('last_edited').truthy() {
+		plurk.set('date_edited', dt.parse(plurk.get('last_edited'), '%a, %d %b %Y %H:%M:%S %Z'))
+	}
+	plurk.pop('favorers')
+	plurk.pop('replurkers')
+
+	x.num = 1
+	x.yield_directory(plurk)!
+	x.content_items(plurk, plurk)!
 	if x.config('comments', v(false)).truthy() {
 		x.comments(plurk, fn [mut x, plurk] (comment Value) ! {
-			for url in urls(comment)! {
-				x.yield_queue(url, plurk)!
-			}
+			x.content_items(comment, plurk)!
 		})!
+	}
+}
+
+// content_items sends the files in the text of a 'plurk' or of one of its comments.
+fn (mut x Plurk) content_items(obj Value, plurk Value) ! {
+	external := x.config('external', v(false)).truthy()
+	for url in urls(obj)! {
+		data := plurk.copy()
+		data.set('num', x.num)
+		if internal.any(url.starts_with(it)) {
+			x.yield_url(url, text.nameext_from_url(url, data))!
+			x.num++
+		} else if external {
+			text.nameext_from_url(url, data)
+			x.yield_queue(url, data)!
+			x.num++
+		}
 	}
 }
 
@@ -82,8 +118,6 @@ fn (mut x Plurk) comments(plurk Value, emit Emit) ! {
 		'count':    v('200')
 	})
 	headers := {
-		'Origin':           x.root
-		'Referer':          x.root
 		'X-Requested-With': 'XMLHttpRequest'
 	}
 
@@ -111,15 +145,9 @@ fn load(data string) !Value {
 	return value.json_loads(new_date.sub(r'\1', data))!
 }
 
-// Timeline is for URLs from all posts in a Plurk timeline
+// Timeline is for a plurk timeline
 struct Timeline {
 	Plurk
-mut:
-	user string
-}
-
-fn (mut x Timeline) setup() ! {
-	x.user = x.group(0)
 }
 
 fn (mut x Timeline) items() ! {
@@ -129,7 +157,7 @@ fn (mut x Timeline) items() ! {
 }
 
 fn (mut x Timeline) plurks(emit Emit) ! {
-	page_url := '${x.root}/${x.user}'
+	page_url := '${x.root}/${x.group(0)}'
 	page := x.request(page_url)!.text()
 	info, _ := text.extract_all(page, [['user_id', '"page_user": {"id":', ','],
 		['plurks', '_PLURKS = ', ';\n']])
@@ -155,7 +183,7 @@ fn (mut x Timeline) plurks(emit Emit) ! {
 	}
 }
 
-// Post is for URLs from a Plurk post
+// Post is for a plurk post
 struct Post {
 	Plurk
 }

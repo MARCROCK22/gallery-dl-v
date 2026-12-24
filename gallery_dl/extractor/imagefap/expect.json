@@ -33,6 +33,31 @@
  "kwdict": {},
  "log": [],
  "messages": [
+  ["directory", {"categories": [], "count": 3, "description": "", "gallery_id": 76, "tags": [], "title": "x", "uploader": ""}],
+  ["url", "https://cdn.example.org/images/full/1/1.jpg?x=1", {"categories": [], "count": 3, "description": "", "extension": "jpg", "filename": "1", "gallery_id": 76, "image_id": 1, "num": 1, "tags": [], "title": "x", "uploader": ""}],
+  ["url", "https://cdn.example.org/images/full/1/2.jpg?x=1", {"categories": [], "count": 3, "description": "", "extension": "jpg", "filename": "2", "gallery_id": 76, "image_id": 2, "num": 2, "tags": [], "title": "x", "uploader": ""}],
+  ["url", "https://cdn.example.org/images/full/1/4.jpg?x=1", {"categories": [], "count": 3, "description": "", "extension": "jpg", "filename": "4", "gallery_id": 76, "image_id": 4, "num": 3, "tags": [], "title": "x", "uploader": ""}]
+ ],
+ "order": [1, 2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.imagefap.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagefap.com/gallery/76"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-type": "application/x-www-form-urlencoded", "referer": "https://www.imagefap.com/photo/554/?pgid=&gid=554&page=0", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.imagefap.com/photo/554/?gid=76&idx=0&partial=true"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.imagefap.com/photo/554/?gid=76&idx=3&partial=true"}
+ ],
+ "root": "https://www.imagefap.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{image_id}",
+ "basecategory": "",
+ "category": "imagefap",
+ "class": "ImagefapGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:?/_/>04}{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
   ["directory", {"categories": ["Categories:", ","], "count": 24, "description": "A <b>\n text", "gallery_id": 77, "tags": ["four", ","], "title": "Some & title", "uploader": "someone"}],
   ["url", "https://cdn.example.org/images/full/1/1.jpg?x=1", {"categories": ["Categories:", ","], "count": 24, "description": "A <b>\n text", "extension": "jpg", "filename": "1", "gallery_id": 77, "image_id": 1, "num": 1, "tags": ["four", ","], "title": "Some & title", "uploader": "someone"}],
   ["url", "https://cdn.example.org/images/full/1/2.jpg?x=1", {"categories": ["Categories:", ","], "count": 24, "description": "A <b>\n text", "extension": "jpg", "filename": "2", "gallery_id": 77, "image_id": 2, "num": 2, "tags": ["four", ","], "title": "Some & title", "uploader": "someone"}],

@@ -154,7 +154,7 @@ fn (mut x Sizebooru) pagination(url string, callback ?fn (page string), emit Emi
 		for thumb in thumbs {
 			_, _, extension := text.rpartition(thumb, '/')
 			emit(value.dict({
-				'id':        v(value.slice(thumb, 0, thumb.index('"') or { -1 }))
+				'id':        v(value.slice(thumb, 0, thumb.index('?') or { -1 }))
 				'extension': v(extension)
 			}))!
 		}

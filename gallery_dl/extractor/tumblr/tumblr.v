@@ -112,11 +112,11 @@ pub const classes = [
 
 const post_types = ['text', 'quote', 'link', 'answer', 'video', 'audio', 'photo', 'chat', 'search']
 
-// File is a message for a file or an external link: a tuple of upstream's `posts`.
+// File is a message for a file or an external link: a tuple of upstream's `files`.
 struct File {
 	queue bool // Message.Queue
 	url   string
-	post  Value
+	data  Value
 }
 
 // Tumblr is the base of the tumblr extractors.
@@ -128,6 +128,7 @@ mut:
 	types            []string
 	avatar           bool
 	inline           bool
+	inline_body      Value // the 'inline' option: whose text to look at
 	reblogs          Value
 	external         bool
 	original         bool
@@ -157,7 +158,9 @@ fn (mut x Tumblr) init() ! {
 // init_types is _init() with the result of _setup_posttypes().
 fn (mut x Tumblr) init_types(types []string) ! {
 	name := x.group(1)
-	x.blog = if name != '' {
+	x.blog = if name.starts_with('t:') {
+		name
+	} else if name != '' {
 		name + '.tumblr.com'
 	} else if x.group(0) != '' {
 		x.group(0)
@@ -168,7 +171,8 @@ fn (mut x Tumblr) init_types(types []string) ! {
 	x.api = new_api(mut x)!
 	x.types = types
 	x.avatar = x.config('avatar', v(false)).truthy()
-	x.inline = x.config('inline', v(true)).truthy()
+	x.inline_body = x.config('inline', v(true))
+	x.inline = x.inline_body.truthy()
 	x.reblogs = x.config('reblogs', v(true))
 	x.external = x.config('external', v(false)).truthy()
 	x.original = x.config('original', v(true)).truthy()
@@ -232,15 +236,31 @@ fn (mut x Tumblr) post_items(post Value) ! {
 	}
 	post.set('reblogged', reblog)
 
-	post.delete('trail')
+	files := x.extract_files(post)!
 	post.set('date', dt.parse_ts(post.at('timestamp')!))
-	mut posts := []File{}
+	post.set('count', files.len)
+	post.delete('trail')
+	if post.has('source') {
+		post.set('Source', post.pop('source'))
+	}
+
+	x.yield_directory(post)!
+	for i, file in files {
+		post.set('num', i + 1)
+		file.data.update(post)
+		x.yield_file(file)!
+	}
+}
+
+fn (mut x Tumblr) extract_files(post Value) ![]File {
+	mut files := []File{}
 
 	if post.has('photos') { // type "photo" or "link"
-		photos := post.pop('photos')
-
-		for photo in photos.iter()! {
-			post.set('photo', photo)
+		for photo in post.pop('photos').iter()! {
+			file := dict({
+				'source': v('photo')
+				'photo':  photo
+			})
 
 			mut best_photo := photo.at('original_size')!
 			for alt_photo in photo.at('alt_sizes')!.iter()! {
@@ -250,6 +270,8 @@ fn (mut x Tumblr) post_items(post Value) ! {
 				}
 			}
 			photo.update(best_photo)
+			photo.delete('original_size')
+			photo.delete('alt_sizes')
 
 			mut url := photo.at('url')!.str()
 			if x.original && url.contains('/s2048x3072/')
@@ -258,77 +280,65 @@ fn (mut x Tumblr) post_items(post Value) ! {
 				url = updated
 				photo.set('url', url)
 				if fb {
-					post.set('_fallback', x.original_image_fallback(url, post.at('id')!))
+					file.set('_fallback', x.original_image_fallback(url, post.at('id')!))
 				}
 			}
-
-			photo.delete('original_size')
-			photo.delete('alt_sizes')
-			posts << prepare_image(url, post.copy())
-			post.delete('photo')
-			post.delete('_fallback')
+			files << prepare_image(url, file)
 		}
 	}
 
 	audio_url := post.get('audio_url') // type "audio"
 	if audio_url.is_str() && audio_url.s.starts_with('https://a.tumblr.com/') {
-		posts << prepare(audio_url.s, post.copy())
+		files << prepare(audio_url.s, v({
+			'source': 'audio'
+		}))
 	}
 
 	video_url := post.get('video_url') // type "video"
 	if video_url.truthy() {
-		posts << prepare(original_video(video_url.str()), post.copy())
+		files << prepare(original_video(video_url.str()), v({
+			'source': 'video'
+		}))
 	}
 
 	if x.inline && post.has('reblog') { // inline media
 		// only "chat" posts are missing a "reblog" key in their
 		// API response, but they can't contain images/videos anyway
-		mut body := post.at('reblog', 'comment')!.to_str()! +
-			post.at('reblog', 'tree_html')!.to_str()!
-		if post.has('question') {
-			body = '${body} ${post.at('question')!} ${post.get('answer').or_(v(''))}'
-		}
-		for img in re.re('<img src="([^"]+)"').findall(body) {
-			url, fb := x.original_inline_image(img)
-			if fb {
-				post.set('_fallback', x.original_image_fallback(url, post.at('id')!))
+		mut seen := map[string]bool{}
+		for source in ['answer', 'question'] {
+			txt := post.get(source)
+			if txt.truthy() {
+				files << x.extract_inline(post, source, mut seen, txt.to_str()!)!
 			}
-			posts << prepare_image(url, post.copy())
-			post.delete('_fallback')
 		}
-		for video in re.re('<source src="([^"]+)"').findall(body) {
-			posts << prepare(original_video(video), post.copy())
+		txt := x.extract_body(post)!
+		if txt != '' {
+			files << x.extract_inline(post, 'inline', mut seen, txt)!
 		}
 	}
 
 	if x.external { // external links
 		url := post.get('permalink_url').or_(post.get('url'))
 		if url.truthy() {
-			post.set('extension', value.none_)
-			posts << File{
+			files << File{
 				queue: true
 				url:   url.str()
-				post:  post.copy()
+				data:  dict({
+					'source':    v('external')
+					'extension': value.none_
+				})
 			}
-			post.delete('extension')
 		}
 	}
 
-	post.set('count', posts.len)
-	x.yield_directory(post)!
-
-	for i, file in posts {
-		file.post.set('num', i + 1)
-		file.post.set('count', posts.len)
-		x.yield_file(file)!
-	}
+	return files
 }
 
 fn (mut x Tumblr) yield_file(file File) ! {
 	if file.queue {
-		x.yield_queue(file.url, file.post)!
+		x.yield_queue(file.url, file.data)!
 	} else {
-		x.yield_url(file.url, file.post)!
+		x.yield_url(file.url, file.data)!
 	}
 }
 
@@ -367,57 +377,57 @@ fn (mut x Tumblr) setup_posttypes() ![]string {
 	return types
 }
 
-fn prepare(url string, post Value) File {
-	text.nameext_from_url(url, post)
-	_, _, hash := text.partition(post.get('filename').str(), '_')
-	post.set('hash', hash)
+fn prepare(url string, file Value) File {
+	text.nameext_from_url(url, file)
+	_, _, hash := text.partition(file.get('filename').str(), '_')
+	file.set('hash', hash)
 	return File{
 		url:  url
-		post: post
+		data: file
 	}
 }
 
-fn prepare_image(url string, post Value) File {
-	text.nameext_from_url(url, post)
+fn prepare_image(url string, file Value) File {
+	text.nameext_from_url(url, file)
 
 	// try ".gifv" (#3095)
 	// it's unknown whether all gifs in this case are actually webps
 	// incorrect extensions will be corrected by 'adjust-extensions'
-	if post.get('extension') == v('gif') {
-		post.set('_fallback', [url + 'v'])
-		post.set('_http_headers', dict({
+	if file.get('extension') == v('gif') {
+		file.set('_fallback', [url + 'v'])
+		file.set('_http_headers', dict({
 			// copied from chrome 106
 			'Accept': v('image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8')
 		}))
 	}
 
-	filename := post.get('filename').str()
+	filename := file.get('filename').str()
 	parts := filename.split('_')
 	mut hash := parts[1] or { filename }
 	if hash == 'inline' && parts.len > 1 {
 		hash = parts[2] or { filename }
 	}
 	// if the filename doesn't follow the usual pattern, it is the hash (#129)
-	post.set('hash', hash)
+	file.set('hash', hash)
 
 	return File{
 		url:  url
-		post: post
+		data: file
 	}
 }
 
-fn prepare_avatar(url string, post Value, blog Value) File {
-	text.nameext_from_url(url, post)
-	post.set('num', 1)
-	post.set('count', 1)
-	post.set('blog', blog)
-	post.set('reblogged', false)
-	post.set('type', 'avatar')
-	post.set('id', 'avatar')
-	post.set('hash', 'avatar')
+fn prepare_avatar(url string, file Value, blog Value) File {
+	text.nameext_from_url(url, file)
+	file.set('num', 1)
+	file.set('count', 1)
+	file.set('blog', blog)
+	file.set('reblogged', false)
+	file.set('type', 'avatar')
+	file.set('id', 'avatar')
+	file.set('hash', 'avatar')
 	return File{
 		url:  url
-		post: post
+		data: file
 	}
 }
 
@@ -431,6 +441,52 @@ fn (x &Tumblr) skip_reblog(post Value) bool {
 fn (x &Tumblr) skip_reblog_same_blog(post Value) bool {
 	uuid := post.at('blog', 'uuid') or { v(x.blog) }
 	return uuid != post.get('reblogged_root_uuid')
+}
+
+fn (x &Tumblr) extract_body(post Value) !string {
+	reblog := post.at('reblog')!
+	if x.inline_body == v('reblog') {
+		return reblog.at('comment')!.or_(v('')).to_str()!
+	}
+	if x.inline_body == v('original') {
+		tree := reblog.at('tree_html')!
+		return if tree.truthy() {
+			tree.to_str()!
+		} else {
+			reblog.at('comment')!.or_(v('')).to_str()!
+		}
+	}
+	return reblog.at('comment')!.to_str()! + reblog.at('tree_html')!.to_str()!
+}
+
+fn (mut x Tumblr) extract_inline(post Value, source string, mut seen map[string]bool, txt string) ![]File {
+	mut files := []File{}
+	more := (txt.index('>[[MORE]]<') or { -1 }) + 1
+	for m in re.re(r'<(?:img|source()) [^>]*src="([^"]+)"').finditer(txt) {
+		file := dict({
+			'source':      v(source)
+			'keepreading': v(more > 0 && m.end() > more)
+		})
+
+		mut url := m.group(2)
+		if !m.has(1) {
+			if url !in seen {
+				seen[url] = true
+				updated, fb := x.original_inline_image(url)
+				if fb {
+					file.set('_fallback', x.original_image_fallback(updated, post.at('id')!))
+				}
+				files << prepare_image(updated, file)
+			}
+		} else {
+			url = original_video(url)
+			if url !in seen {
+				seen[url] = true
+				files << prepare(url, file)
+			}
+		}
+	}
+	return files
 }
 
 fn (mut x Tumblr) original_photo(url string) (string, bool) {
@@ -655,7 +711,6 @@ fn (mut a TumblrAPI) avatar(blog string) !string {
 // posts retrieves published posts.
 fn (mut a TumblrAPI) posts(blog string, params Value, emit Emit) ! {
 	params.set('offset', a.extractor.config('offset'))
-	params.set('limit', 50)
 	params.set('reblog_info', 'true')
 	params.set('type', a.posts_type)
 	params.set('before', a.before)
@@ -671,7 +726,6 @@ fn (mut a TumblrAPI) posts(blog string, params Value, emit Emit) ! {
 fn (mut a TumblrAPI) likes(blog string, emit Emit) ! {
 	endpoint := '/v2/blog/${blog}/likes'
 	params := dict({
-		'limit':  v('50')
 		'before': a.before
 	})
 	if a.api_key.truthy() {
@@ -700,7 +754,6 @@ fn (mut a TumblrAPI) followers(blog string, emit Emit) ! {
 
 // search retrieves search results.
 fn (mut a TumblrAPI) search(query string, params Value, mode Value, post_type string, emit Emit) ! {
-	params.set('limit', '50')
 	params.set('days', params.pop('t'))
 	params.set('query', query)
 	params.set('mode', mode)
@@ -886,7 +939,7 @@ fn (mut a TumblrAPI) pagination(first string, first_params Value, blog string, e
 			params.set('before', timestamp)
 			params.set('offset', value.none_)
 		} else { // offset
-			offset := add(v(text.parse_int(params.at('offset')!)), params.at('limit')!)!
+			offset := text.parse_int(params.at('offset')!) + posts.len()
 			params.set('offset', offset)
 			params.set('before', value.none_)
 			if v(offset).compare(data.at('total_posts')!)! >= 0 {
@@ -910,19 +963,18 @@ fn (mut a TumblrAPI) pagination_blogs(endpoint string, emit Emit) ! {
 	if a.api_key.truthy() {
 		params.set('api_key', a.api_key)
 	}
-	limit := 20
 	mut offset := 0
-	params.set('limit', limit)
 	params.set('offset', offset)
 
 	for {
 		data := a.call(endpoint, params)!
 
-		for blog in data.at('blogs')!.iter()! {
+		blogs := data.at('blogs')!.iter()!
+		for blog in blogs {
 			emit(blog)!
 		}
 
-		offset += limit
+		offset += blogs.len
 		params.set('offset', offset)
 		if v(offset).compare(data.at('total_blogs')!)! >= 0 {
 			return

@@ -1,0 +1,21 @@
+{
+ "cases": [
+  {"url": "https://www.pictoa.com/albums/some-name-12/345.html",
+   "responses": [
+    {"url": "https://pictoa.com/albums/12/345.html", "text": "<meta property=\"og:title\" content=\"Some Name #3 #12\"/><meta property=\"og:image\" content=\"https://s2.example.net/media/a/b_c.JPG?x=1\"/>"}
+   ]},
+  {"url": "pictoa.com.de/albums/12/346",
+   "responses": [
+    {"url": "https://pictoa.com/albums/12/346.html", "text": "<html></html>"}
+   ]},
+  {"url": "https://www.pictoa.com/albums/some-name-12.html",
+   "responses": [
+    {"url": "https://pictoa.com/albums/12.html", "text": "<link rel=\"next\" href=\"https://pictoa.com/albums/some-name-12/page2.html\"/><h1>Some Name</h1><ol class=\"related-categories x\"><li>Tags:</li><li><a>one</a></li> <li><a>two &amp; three</a></li></ol><main><a rel=\"nofollow\" href=\"https://pictoa.com/albums/some-name-12/1.html\">x</a><a rel=\"nofollow\" href=\"https://pictoa.com/albums/some-name-12/2.html\">x</a><span id=\"flag\" ></span></main>"},
+    {"url": "https://pictoa.com/albums/some-name-12/page2.html", "text": "<main><a rel=\"nofollow\" href=\"https://pictoa.com/albums/some-name-12/3.html\">x</a><span id=\"flag\" ></span></main>"}
+   ]},
+  {"url": "https://de.pictoa.com/albums/13.html",
+   "responses": [
+    {"url": "https://pictoa.com/albums/13.html", "text": "<main></main>"}
+   ]}
+ ]
+}

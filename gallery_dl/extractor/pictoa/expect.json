@@ -1,0 +1,83 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pictoa",
+ "class": "PictoaImageExtractor",
+ "directory": ["{category}", "{album_id} {album_title}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "12", "album_title": "Some Name #3", "extension": "jpg", "filename": "b_c", "id": "345", "url": "https://s2.example.net/media/a/b_c.JPG?x=1"}],
+  ["url", "https://s2.example.net/media/a/b_c.JPG?x=1", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://pictoa.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://pictoa.com/albums/12/345.html"}
+ ],
+ "root": "https://pictoa.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pictoa",
+ "class": "PictoaImageExtractor",
+ "directory": ["{category}", "{album_id} {album_title}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "12", "album_title": "", "extension": "", "filename": "", "id": "346", "url": ""}],
+  ["url", "", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://pictoa.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://pictoa.com/albums/12/346.html"}
+ ],
+ "root": "https://pictoa.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pictoa",
+ "class": "PictoaAlbumExtractor",
+ "directory": ["{category}", "{album_id} {album_title}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://pictoa.com/albums/some-name-12/1.html", {"_extractor": "PictoaImageExtractor", "album_id": "12", "album_title": "Some Name", "tags": ["Tags:", "one", "two & three"]}],
+  ["queue", "https://pictoa.com/albums/some-name-12/2.html", "="],
+  ["queue", "https://pictoa.com/albums/some-name-12/3.html", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://pictoa.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://pictoa.com/albums/12.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://pictoa.com/albums/some-name-12/page2.html"}
+ ],
+ "root": "https://pictoa.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "pictoa",
+ "class": "PictoaAlbumExtractor",
+ "directory": ["{category}", "{album_id} {album_title}"],
+ "filename": "{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://pictoa.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://pictoa.com/albums/13.html"}
+ ],
+ "root": "https://pictoa.com",
+ "status": 0,
+ "subcategory": "album"
+}]

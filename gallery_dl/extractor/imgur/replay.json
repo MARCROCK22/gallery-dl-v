@@ -18,6 +18,10 @@
    ]},
   {"url": "https://imgur.com/abcdefg",
    "responses": [
+    {"url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount", "headers": {"Content-Type": "text/html"}, "text": "{\"id\": \"abcdefg\", \"title\": \"Tëst ☃\", \"is_album\": false, \"created_at\": \"2016-11-10T14:24:35Z\", \"cover_id\": \"abcdefg\", \"media\": [{\"id\": \"abcdefg\", \"ext\": \"png\", \"created_at\": \"2016-11-10T14:24:35Z\", \"metadata\": {\"title\": \"ä\"}}]}"}
+   ]},
+  {"url": "https://imgur.com/abcdefg",
+   "responses": [
     {"url": "https://api.imgur.com/post/v1/media/abcdefg?include=media%2Ctags%2Caccount", "json": {"id": "abcdefg", "media": []}}
    ]},
   {"url": "https://imgur.com/abcdefg",

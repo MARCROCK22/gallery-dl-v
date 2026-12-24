@@ -392,24 +392,25 @@ fn (mut a ImgurApi) gallery_tag(tag string, emit Emit) ! {
 fn (mut a ImgurApi) image(image_hash string) !Value {
 	return a.call('/post/v1/media/' + image_hash, v({
 		'include': 'media,tags,account'
-	}), a.headers)!
+	}))!
 }
 
 fn (mut a ImgurApi) album(album_hash string) !Value {
 	return a.call('/post/v1/albums/' + album_hash, v({
 		'include': 'media,tags,account'
-	}), a.headers)!
+	}))!
 }
 
 fn (mut a ImgurApi) gallery(gallery_hash string) !Value {
-	return a.call('/post/v1/posts/' + gallery_hash, value.none_, a.headers)!
+	return a.call('/post/v1/posts/' + gallery_hash, value.none_)!
 }
 
-fn (mut a ImgurApi) call(endpoint string, params Value, headers map[string]string) !Value {
+fn (mut a ImgurApi) call(endpoint string, params Value) !Value {
 	for {
 		if data := a.extractor.request_json('https://api.imgur.com' + endpoint,
-			params:  params
-			headers: headers
+			params:   params
+			headers:  a.headers
+			encoding: 'utf-8'
 		)
 		{
 			return data
@@ -429,7 +430,7 @@ fn (mut a ImgurApi) pagination(endpoint string, params Value, key string, emit E
 	mut num := 0
 
 	for {
-		mut data := a.call('${endpoint}/${num}', params, a.headers)!.at('data')!
+		mut data := a.call('${endpoint}/${num}', params)!.at('data')!
 		if key != '' {
 			data = data.at(key)!
 		}
@@ -447,12 +448,9 @@ fn (mut a ImgurApi) pagination_v2(endpoint string, params Value, emit Emit) ! {
 	params.set('client_id', a.client_id)
 	params.setdefault('page', 0)
 	params.setdefault('sort', 'newest')
-	headers := {
-		'Origin': 'https://imgur.com'
-	}
 
 	for {
-		mut data := a.call(endpoint, params, headers)!
+		mut data := a.call(endpoint, params)!
 		if data.has('data') {
 			data = data.at('data')!
 		}

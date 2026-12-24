@@ -75,12 +75,60 @@ fn process_content(mut html []string, content Value) ! {
 				html << '/></figure></div>'
 			}
 		}
+		'video' {
+			attrs := content.get('attrs')
+			mid := attrs.get('media_id')
+			if mid.truthy() {
+				id := escape(mid)!
+				html << '<div data-video-container="true"'
+				align := attrs.get('alignment')
+				if align.truthy() {
+					html << ' data-alignment="${escape(align)!}"'
+				}
+				html << '><video src="'
+				html << 'https://www.patreon.com/api/video/${id}/video.m3u8'
+				html << '" data-media-id="${id}" controls playsinline'
+				html << '></video></div>'
+			}
+		}
+		'audio' {
+			attrs := content.get('attrs')
+			mid := attrs.get('media_id')
+			if mid.truthy() {
+				id := escape(mid)!
+				html << '<div data-audio-container="true"'
+				align := attrs.get('alignment')
+				if align.truthy() {
+					html << ' data-alignment="${escape(align)!}"'
+				}
+				html << '><audio src="'
+				html << 'https://www.patreon.com/api/media/${id}'
+				html << '" data-media-id="${id}" controls'
+				html << '></audio></div>'
+			}
+		}
+		'caption' {
+			html << '<p class="caption" style="margin: 20px 0;">'
+			process_children(mut html, content)!
+			html << '</p>'
+		}
 		'link' {
 			href := content.get('attrs').get('href')
 			if href.truthy() {
 				html << '<a href="${escape(href)!}">'
 				process_children(mut html, content)!
 				html << '</a>'
+			}
+		}
+		'cta' {
+			attrs := content.get('attrs')
+			link := attrs.get('button_link')
+			if link.truthy() {
+				html << '<p><a href="${escape(link)!}">${escape(attrs.get('button_text'))!}</a></p>'
+				caption := attrs.get('caption')
+				if caption.truthy() {
+					html << '<p class="caption">${escape(caption)!}</p>'
+				}
 			}
 		}
 		'hardBreak' {

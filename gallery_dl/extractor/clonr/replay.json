@@ -1,0 +1,28 @@
+{
+ "cases": [
+  {"url": "https://clonr.co/AbC",
+   "responses": [
+    {"url": "https://clonr.co/api/clone/AbC", "json": {"id": "AbC", "name": "A folder", "state": "done", "source_url": "https://mega.example/folder/x", "total_files": 3, "zip_url": "https://clonr.co/api/zip/abc/a-folder.zip?s=1", "files": [{"name": "one.two.WEBM", "url": "https://clonr.co/api/download/abc/1?s=x", "size": 10, "width": 640, "poster": null}, {"name": "noext", "url": "https://clonr.co/api/download/abc/noext.m4a?s=x", "size": 20}, {"name": "nothing", "url": "https://clonr.co/api/download/abc/3", "size": 0, "id": "other"}]}}
+   ]},
+  {"url": "www.clonr.co/AbC?x#y", "options": {"zip": true},
+   "responses": [
+    {"url": "https://clonr.co/api/clone/AbC", "json": {"id": "AbC", "name": "A folder", "state": "done", "source_url": "https://mega.example/folder/x", "total_files": 3, "zip_url": "https://clonr.co/api/zip/abc/a-folder.zip?s=1", "files": [{"name": "one.two.WEBM", "url": "https://clonr.co/api/download/abc/1?s=x", "size": 10, "width": 640, "poster": null}, {"name": "noext", "url": "https://clonr.co/api/download/abc/noext.m4a?s=x", "size": 20}, {"name": "nothing", "url": "https://clonr.co/api/download/abc/3", "size": 0, "id": "other"}]}}
+   ]},
+  {"url": "https://clonr.co/AbC",
+   "responses": [
+    {"url": "https://clonr.co/api/clone/AbC", "json": {"id": "AbC", "name": "Empty", "files": []}}
+   ]},
+  {"url": "https://clonr.co/AbC", "options": {"zip": true},
+   "responses": [
+    {"url": "https://clonr.co/api/clone/AbC", "json": {"id": "AbC", "name": "Empty", "files": []}}
+   ]},
+  {"url": "https://clonr.co/AbC",
+   "responses": [
+    {"url": "https://clonr.co/api/clone/AbC", "json": {"error": "x"}}
+   ]},
+  {"url": "https://clonr.co/AbC",
+   "responses": [
+    {"url": "https://clonr.co/api/clone/AbC", "json": {"error": "not found"}, "status": 404, "reason": "Not Found"}
+   ]}
+ ]
+}

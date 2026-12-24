@@ -11,6 +11,7 @@ import math
 import gallery_dl.config
 import gallery_dl.exception
 import gallery_dl.extractor { Class, Site }
+import gallery_dl.text
 import gallery_dl.value { Value, dict, v }
 import gallery_dl.ytdl
 
@@ -95,6 +96,18 @@ fn domain(url string) string {
 		}
 	}
 	return if start < end { chars[start..end].string() } else { '' }
+}
+
+fn (mut x YoutubeDLExtractor) init() ! {
+	mut websites := x.config('websites')
+	if !x.url.starts_with('ytdl:') && websites.truthy() {
+		if websites.is_str() {
+			websites = v(text.lower(websites.s.replace(' ', '')).split(','))
+		}
+		if !websites.contains(text.lower(x.subcategory)) {
+			return exception.new(.no_extractor, '')
+		}
+	}
 }
 
 fn (mut x YoutubeDLExtractor) items() ! {

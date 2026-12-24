@@ -34,7 +34,7 @@ jobs:
         env:
           PKG_CONFIG_LIBDIR: /nonexistent
           VFLAGS: ${{ runner.os == 'Windows' && '-cc gcc' || '-cc cc' }}
-        run: v -prod -o dist/${{ matrix.file }} .
+        run: v -prod -o "$PWD/dist/${{ matrix.file }}" .
       - name: Check
         run: |
           ls -l dist

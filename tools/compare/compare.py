@@ -16,6 +16,7 @@ import os
 import queue
 import re
 import shutil
+import site
 import sqlite3
 import subprocess
 import sys
@@ -27,29 +28,18 @@ from cases import CASES
 from server import Server
 
 
+TRACEBACK = r"Traceback \(most recent call last\):\n(?:[ \t]+.*\n)+"
+CHAIN = TRACEBACK + r"(?:.+\n)+\n(?:During handling|The above exception).*:\n\n"
+
+
 def normalize(text, case):
     """Remove what has to be different"""
-    out = []
-    lines = iter(text.split("\n"))
-    traceback = False
-    for line in lines:
-        # the versions of Python and its modules, and the system
-        if re.search(r"(Version \d|Python \d|requests \d|V [0-9a-f]{7}).*( - |$)", line) and \
-                "[gallery-dl][debug]" in line:
-            continue
-        # tracebacks: this program only has their last line
-        if re.match(r"\S*(Error|Exception|Warning|Interrupt)(: .*)?$", line):
-            continue
-        if "Traceback (most recent call last):" in line:
-            traceback = True
-            continue
-        if traceback:
-            if line.startswith((" ", "\t")) or not line:
-                continue
-            traceback = False
-            continue
-        out.append(line)
-    text = "\n".join(out)
+    # the versions of Python and its modules, and the system
+    text = re.sub(
+        r"(?m)^\[gallery-dl\]\[debug\] "
+        r"(Version \d|Python \d|requests \d|V [0-9a-f]{7}).*( - .*)?\n", "", text)
+    # tracebacks: this program only has their last line, without the module of the exception
+    text = re.sub(f"(?:{CHAIN})*{TRACEBACK}(?:\\w+\\.)*", "", text)
     # where to report issues
     text = text.replace("/MARCROCK22/gallery-dl-v/issues", "/mikf/gallery-dl/issues")
     # how fast a download is
@@ -124,6 +114,7 @@ def run(command, case, directory, server):
         "HOME": directory + "/home",
         "LANG": "C.UTF-8",
         "TZ": "UTC",
+        "PYTHONUSERBASE": site.getuserbase(),
         "NO_COLOR": "" if case.get("colors") else "1",
         **{k: fill(v) for k, v in case.get("env", {}).items()},
     }

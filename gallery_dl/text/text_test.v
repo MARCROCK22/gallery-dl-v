@@ -204,6 +204,10 @@ fn test_extract() {
 	for i in 4 .. 10 {
 		assert extract_is(txt, '<', '>', i, '', i)
 	}
+	// a negative position counts from the end
+	assert extract_is(txt, '<', '>', -1, '', -1)
+	assert extract_is(txt, '<', '>', -3, 'b', 6)
+	assert extract_is(txt, '<', '>', -9, 'a', 3)
 }
 
 fn test_extr() {

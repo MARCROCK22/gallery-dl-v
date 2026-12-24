@@ -1,0 +1,1239 @@
+[{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imxto",
+ "class": "ImxtoImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a &amp;", "hash": "0123abcd", "height": 600, "post_url": "https://imx.to/i/1abc", "size": 1572864, "token": "1abc", "width": 800}],
+  ["url", "https://i.imx.example/i/1/abc.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "imgContinue=Continue%2Bto%2Bimage%2B...%2B", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "42", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://imx.to/i/1abc"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imxto",
+ "class": "ImxtoImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "abc", "hash": "0123abcd", "height": 0, "post_url": "https://imx.to/img-1abc.html", "size": 1572864, "token": "1abc", "width": 0}],
+  ["url", "https://i.imx.example/i/1/abc.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "imgContinue=Continue%2Bto%2Bimage%2B...%2B", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "42", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://imx.to/img-1abc.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imxto",
+ "class": "ImxtoImageExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested image could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "imgContinue=Continue%2Bto%2Bimage%2B...%2B", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "42", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://imx.to/i/1abc"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imxto",
+ "class": "ImxtoImageExtractor",
+ "directory": ["{category}"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "imgContinue=Continue%2Bto%2Bimage%2B...%2B", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "42", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://imx.to/i/1abc"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imxto",
+ "class": "ImxtoGalleryExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://imx.to/i/1", {"_extractor": "ImxtoImageExtractor", "title": "Some & Title"}],
+  ["queue", "https://imx.to/i/2", "="],
+  ["queue", "https://imx.to/i/3", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imx.to/g/abc"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imx.to/g/abc?page=2"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imxto",
+ "class": "ImxtoGalleryExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imx.to/g/abc"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imxto",
+ "class": "ImxtoGalleryExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'partition'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imx.to/g/abc"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "acidimg",
+ "class": "AcidimgImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "b", "post_url": "https://acidimg.cc/img-abc123.html", "token": "abc123"}],
+  ["url", "https://i.acidimg.example/1/a.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "imgContinue=Continue%2Bto%2Bimage%2B...%2B", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "42", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://acidimg.cc/img-abc123.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "acidimg",
+ "class": "AcidimgImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "noext", "post_url": "https://www.acidimg.cc/img-abc123.html", "token": "abc123"}],
+  ["url", "https://i.acidimg.example/1/a.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "imgContinue=Continue%2Bto%2Bimage%2B...%2B", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "42", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://www.acidimg.cc/img-abc123.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "acidimg",
+ "class": "AcidimgImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a b", "post_url": "https://acidimg.cc/img-abc123.html", "token": "abc123"}],
+  ["url", "https://i.acidimg.example/1/a%20b.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "imgContinue=Continue%2Bto%2Bimage%2B...%2B", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "42", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://acidimg.cc/img-abc123.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "acidimg",
+ "class": "AcidimgImageExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested image could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "imgContinue=Continue%2Bto%2Bimage%2B...%2B", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "42", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://acidimg.cc/img-abc123.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imagevenue",
+ "class": "ImagevenueImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_http_validate": {"$func": true}, "extension": "jpg", "filename": "x & y", "post_url": "https://www.imagevenue.com/ME12345678", "token": "ME12345678"}],
+  ["url", "https://cdn.imagevenue.example/a/1.jpg", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagevenue.com/ME12345678"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "a=1; second=2", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagevenue.com/ME12345678"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imagevenue",
+ "class": "ImagevenueImageExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://img123.imagevenue.com/img.php?image=1_abc.jpg"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://img123.imagevenue.com/img.php?image=1_abc.jpg"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imagevenue",
+ "class": "ImagevenueImageExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'endswith'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagevenue.com/ME12345678"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.imagevenue.com/ME12345678"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imagevenue",
+ "class": "ImagevenueImageExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested image could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.imagevenue.com/ME12345678"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.imagevenue.com/ME12345678"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imagetwist",
+ "class": "ImagetwistImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a", "post_url": "https://imagetwist.com/abcdef123456", "token": "abcdef123456"}],
+  ["url", "https://i1.imagetwist.example/i/1/abc.jpg/a.jpg", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imagetwist.com/abcdef123456"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "b=1; second=2", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imagetwist.com/abcdef123456"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imagetwist",
+ "class": "ImagetwistImageExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested image could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imagetwist.com/abcdef123456"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imagetwist.com/abcdef123456"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imagetwist",
+ "class": "ImagetwistImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://phun.imagehaha.com/abcdef123456"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://phun.imagehaha.com/abcdef123456"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imagetwist",
+ "class": "ImagetwistGalleryExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://imagetwist.com/aaaaaaaaaaaa/1.jpg", {"_extractor": "ImagetwistImageExtractor", "gallery_id": "12345", "gallery_title": "Some & Gallery"}],
+  ["queue", "https://imagetwist.com/bbbbbbbbbbbb/2.jpg", "="],
+  ["queue", "https://imagetwist.com/cccccccccccc/3.jpg", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imagetwist.com/p/some_one/12345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imagetwist.com/?op=x&page=2"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imagetwist",
+ "class": "ImagetwistGalleryExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://imagetwist.com/dddddddddddd/4.jpg", {"_extractor": "ImagetwistImageExtractor", "gallery_id": "678", "gallery_title": "T"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imagetwist.com/?op=user_public&fld_id=678&page=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgadult",
+ "class": "ImgadultImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpeg", "filename": "a & b", "post_url": "https://imgadult.com/img-0123456789abc.html", "token": "0123456789abc"}],
+  ["url", "https://imgadult.example/upload/big/1.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "img_i_d=1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgadult.com/img-0123456789abc.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgadult",
+ "class": "ImgadultImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "other", "post_url": "https://imgadult.com/img-0123456789abc.html", "token": "0123456789abc"}],
+  ["url", "https://imgadult.example/upload/big/1.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "img_i_d=1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgadult.com/img-0123456789abc.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgadult",
+ "class": "ImgadultImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "1", "post_url": "https://imgadult.com/img-0123456789abc.html", "token": "0123456789abc"}],
+  ["url", "https://imgadult.example/upload/big/1.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "img_i_d=1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgadult.com/img-0123456789abc.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgspice",
+ "class": "ImgspiceImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a'b", "post_url": "https://imgspice.com/abc", "token": "abc"}],
+  ["url", "https://img1.imgspice.example/i/1/a.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgspice.com/abc"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgspice",
+ "class": "ImgspiceImageExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgspice.com/abc"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgspice",
+ "class": "ImgspiceImageExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested image could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgspice.com/abc"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "pixhost",
+ "class": "PixhostImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {"directory": "123"},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "45678_a &", "post_url": "https://pixhost.to/show/123/45678_a.jpg", "token": "45678"}],
+  ["url", "https://img1.pixhost.example/images/123/45678_a.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "pixhostads=1; pixhosttest=1", "referer": "https://pixhost.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://pixhost.to/show/123/45678_a.jpg"}
+ ],
+ "root": "https://pixhost.to",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "pixhost",
+ "class": "PixhostImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {"directory": "123"},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "45678_a", "post_url": "https://pixhost.to/show/123/45678_a.jpg", "token": "45678"}],
+  ["url", "https://img1.pixhost.example/images/123/45678_a.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "pixhostads=1; pixhosttest=1", "referer": "https://pixhost.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://pixhost.to/show/123/45678_a.jpg"}
+ ],
+ "root": "https://pixhost.to",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "pixhost",
+ "class": "PixhostGalleryExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://pixhost.to/show/1/2_a.jpg", {"_extractor": "PixhostImageExtractor"}],
+  ["queue", "https://pixhost.to/show/1/3_b.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://pixhost.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://pixhost.to/gallery/AbC"}
+ ],
+ "root": "https://pixhost.to",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "postimg",
+ "class": "PostimgImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a & b", "post_url": "https://postimg.cc/AbCd", "token": "AbCd"}],
+  ["url", "https://i.postimg.example/1/a.jpg?dl=1", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://postimg.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://postimg.cc/AbCd"}
+ ],
+ "root": "https://postimg.cc",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "postimg",
+ "class": "PostimgImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a", "post_url": "https://postimg.cc/image/AbCd/", "token": "AbCd"}],
+  ["url", "https://i.postimg.example/1/a.jpg?dl=1", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://postimg.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://postimg.cc/image/AbCd/"}
+ ],
+ "root": "https://postimg.cc",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "postimg",
+ "class": "PostimgImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://postimg.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://postimg.cc/AbCd"}
+ ],
+ "root": "https://postimg.cc",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "postimg",
+ "class": "PostimgImageExtractor",
+ "directory": ["{category}"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://postimg.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://postimg.cc/AbCd"}
+ ],
+ "root": "https://postimg.cc",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "postimg",
+ "class": "PostimgGalleryExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://postimg.cc/aaax", {"_extractor": "PostimgImageExtractor", "extension": "jpg", "filename": "name 1", "gallery_title": "A & B", "height": 600, "thumbnail": "aaax", "token": "aaa", "width": 800}],
+  ["queue", "https://postimg.cc/bbbx", {"_extractor": "PostimgImageExtractor", "extension": "jpg", "filename": "name 2", "gallery_title": "A & B", "height": 600, "thumbnail": "bbbx", "token": "bbb", "width": 800}],
+  ["queue", "https://postimg.cc/cccx", {"_extractor": "PostimgImageExtractor", "extension": "jpg", "filename": "name 3", "gallery_title": "A & B", "height": 600, "thumbnail": "cccx", "token": "ccc", "width": 800}]
+ ],
+ "order": [2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://postimg.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://postimg.cc/gallery/AbCd"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://postimg.cc/json?action=list&page=1&album=AbCd"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://postimg.cc/json?action=list&page=2&album=AbCd"}
+ ],
+ "root": "https://postimg.cc",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "postimg",
+ "class": "PostimgGalleryExtractor",
+ "directory": ["{category}"],
+ "error": ["ValueError", "not enough values to unpack (expected 11, got 2)"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://postimg.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://postimg.cc/gallery/AbCd"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://postimg.cc/json?action=list&page=1&album=AbCd"}
+ ],
+ "root": "https://postimg.cc",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "postimg",
+ "class": "PostimgGalleryExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'images'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://postimg.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://postimg.cc/gallery/AbCd"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://postimg.cc/json?action=list&page=1&album=AbCd"}
+ ],
+ "root": "https://postimg.cc",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "turboimagehost",
+ "class": "TurboimagehostImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "12345_a", "post_url": "https://www.turboimagehost.com/p/12345/a.jpg.html", "token": "12345"}],
+  ["url", "https://s1.turbo.example/t/12345_a.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.turboimagehost.com/p/12345/a.jpg.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "turboimagehost",
+ "class": "TurboimagehostImageExtractor",
+ "directory": ["{category}"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.turboimagehost.com/p/12345/a.jpg.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "turboimagehost",
+ "class": "TurboimagehostGalleryExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.turboimagehost.com/p/1/a.html", {"_extractor": "TurboimagehostImageExtractor"}],
+  ["queue", "https://www.turboimagehost.com/p/2/b.html", "="],
+  ["queue", "https://www.turboimagehost.com/p/3/c.html", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.turboimagehost.com/album/12345/some-gallery?p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.turboimagehost.com/album/12345/some-gallery?p=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.turboimagehost.com/album/12345/some-gallery?p=3"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "turboimagehost",
+ "class": "TurboimagehostGalleryExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested gallery could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.turboimagehost.com/album/12345/some-gallery?p=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "vipr",
+ "class": "ViprImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a &", "post_url": "https://vipr.im/abc123", "token": "abc123"}],
+  ["url", "https://i1.vipr.example/i/1/abc.jpg/a.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vipr.im/abc123"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "vipr",
+ "class": "ViprImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "abc", "post_url": "https://vipr.im/abc123", "token": "abc123"}],
+  ["url", "https://i1.vipr.example/i/1/abc.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vipr.im/abc123"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "vipr",
+ "class": "ViprImageExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested image could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vipr.im/abc123"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgclick",
+ "class": "ImgclickImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a", "post_url": "https://imgclick.net/abc123", "token": "abc123"}],
+  ["url", "https://main.imgclick.example/i/1/abc.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "op=view&id=abc123&pre=1&adb=1&next=Continue%2Bto%2Bimage%2B...%2B", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "65", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://imgclick.net/abc123"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgclick",
+ "class": "ImgclickImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "op=view&id=abc123&pre=1&adb=1&next=Continue%2Bto%2Bimage%2B...%2B", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "65", "content-type": "application/x-www-form-urlencoded", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://imgclick.net/abc123"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "fappic",
+ "class": "FappicImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a", "post_url": "https://fappic.com/abcde12345/pic.jpg", "token": "abcde12345"}],
+  ["url", "https://img1.fappic.example/i/1/abcde12345.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fappic.com/abcde12345/pic.jpg"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "fappic",
+ "class": "FappicImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "png", "filename": "a b", "post_url": "https://fappic.com/abcde12345/pic.jpg", "token": "abcde12345"}],
+  ["url", "https://img1.fappic.example/i/1/abcde12345.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fappic.com/abcde12345/pic.jpg"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "fappic",
+ "class": "FappicImageExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "expected string or bytes-like object"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fappic.com/abcde12345_t/pic.jpg"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "picstate",
+ "class": "PicstateImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a", "post_url": "https://picstate.com/view/full/123_a", "token": "123_a"}],
+  ["url", "https://picstate.example/files/123_a.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://picstate.com/view/full/123_a"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "picstate",
+ "class": "PicstateImageExtractor",
+ "directory": ["{category}"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://picstate.com/view/full/123_a"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgdrive",
+ "class": "ImgdriveImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a | b", "post_url": "https://imgdrive.net/img-0123456789abc.html", "token": "0123456789abc"}],
+  ["url", "https://imgdrive.example/images/big/1/a.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgdrive.net/img-0123456789abc.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgwallet",
+ "class": "ImgdriveImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "b", "post_url": "https://imgwallet.com/img-abc.html", "token": "abc"}],
+  ["url", "https://imgwallet.example/images/big/1/a.jpg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgwallet.com/img-abc.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgtaxi",
+ "class": "ImgdriveImageExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'replace'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgtaxi.com/img-abc.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgtaxi",
+ "class": "ImgdriveImageExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'rsplit'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgtaxi.com/img-abc.html"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "silverpic",
+ "class": "SilverpicImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "png", "filename": "a", "height": 600, "post_url": "https://silverpic.net/a1b2c3d4f5g6/NAME.EXT.html", "token": "a1b2c3d4f5g6", "width": 800}],
+  ["url", "https://silverpic.net/img/abc/a.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "op=view&id=a1b2c3d4f5g6&pre=1&adb=1&next=Continue%2Bto%2Bimage%2B...%2B", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "71", "content-type": "application/x-www-form-urlencoded", "referer": "https://silverpic.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://silverpic.net/a1b2c3d4f5g6/NAME.EXT.html"}
+ ],
+ "root": "https://silverpic.net",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "silverpic",
+ "class": "SilverpicImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "", "filename": "None", "height": 0, "post_url": "https://silverpic.net/a1b2c3d4f5g6/NAME.EXT.html", "token": "a1b2c3d4f5g6", "width": 0}],
+  ["url", "https://silverpic.net/img/None", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "op=view&id=a1b2c3d4f5g6&pre=1&adb=1&next=Continue%2Bto%2Bimage%2B...%2B", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "71", "content-type": "application/x-www-form-urlencoded", "referer": "https://silverpic.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://silverpic.net/a1b2c3d4f5g6/NAME.EXT.html"}
+ ],
+ "root": "https://silverpic.net",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgpv",
+ "class": "ImgpvImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2024-01-02T03:04:05"}, "extension": "png", "filename": "a <b>", "post_url": "https://imgpv.com/a1b2c3d4f5g6/NAME.EXT.html", "token": "a1b2c3d4f5g6", "user": "some & one"}],
+  ["url", "https://s.imgpv.example/i/1/abc.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgpv.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgpv.com/a1b2c3d4f5g6/NAME.EXT.html"}
+ ],
+ "root": "https://imgpv.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgpv",
+ "class": "ImgpvImageExtractor",
+ "directory": ["{category}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgpv.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgpv.com/a1b2c3d4f5g6/NAME.EXT.html"}
+ ],
+ "root": "https://imgpv.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgpv",
+ "class": "ImgpvImageExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgpv.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgpv.com/a1b2c3d4f5g6/NAME.EXT.html"}
+ ],
+ "root": "https://imgpv.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgpv",
+ "class": "ImgpvImageExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'split'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgpv.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgpv.com/a1b2c3d4f5g6/NAME.EXT.html"}
+ ],
+ "root": "https://imgpv.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{token}",
+ "basecategory": "imagehost",
+ "category": "imgpv",
+ "class": "ImgpvImageExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgpv.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgpv.com/a1b2c3d4f5g6/NAME.EXT.html"}
+ ],
+ "root": "https://imgpv.com",
+ "status": 0,
+ "subcategory": "image"
+}]

@@ -382,6 +382,12 @@ def record(site, args):
     files = [os.path.join(root, name + ".py")]
     files += [os.path.join(root, f) for f in replay.get("files", ())]
     list(extractor.extractors())
+    # the thread of an AsynchronousMixin would make its requests in another order each time, and
+    # hide its lines from coverage()
+    from gallery_dl.extractor import common
+    del common.AsynchronousMixin.__iter__
+    # the LoggerAdapter of a job has this method
+    logging.Logger.traceback = lambda self, exc: self.debug("", exc_info=exc)
     expects = []
 
     def cases():

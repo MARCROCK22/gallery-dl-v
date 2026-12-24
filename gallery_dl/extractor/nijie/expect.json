@@ -1,0 +1,412 @@
+[{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "nijie",
+ "class": "NijieUserExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://nijie.info/members_illust.php?id=77", {"_extractor": "NijieIllustrationExtractor"}],
+  ["queue", "https://nijie.info/members_dojin.php?id=77", {"_extractor": "NijieDoujinExtractor"}]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "https://nijie.info",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "horne",
+ "class": "NijieUserExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://horne.red/user_like_illust_view.php?id=88", {"_extractor": "NijieFavoriteExtractor"}],
+  ["queue", "https://horne.red/history_nuita.php?id=88", {"_extractor": "NijieNuitaExtractor"}]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "https://horne.red",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "example.org",
+ "class": "NijieUserExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://example.org/members_illust.php?id=5", {"_extractor": "NijieIllustrationExtractor"}],
+  ["queue", "https://example.org/members_dojin.php?id=5", {"_extractor": "NijieDoujinExtractor"}]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "nijie",
+ "class": "NijieIllustrationExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist_id": 77, "artist_name": "artist", "count": 1, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "image_id": 1, "tags": ["tag1", "tag2", "x&y"], "title": "title", "user_id": 77, "user_name": "some & one"}],
+  ["url", "https://pic.nijie.net/01/1_0.jpg", {"artist_id": 77, "artist_name": "artist", "count": 1, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "extension": "jpg", "filename": "1_0", "image_id": 1, "num": 0, "tags": ["tag1", "tag2", "x&y"], "title": "title", "url": "https://pic.nijie.net/01/1_0.jpg", "user_id": 77, "user_name": "some & one"}],
+  ["directory", {"artist_id": 77, "artist_name": "artist", "count": 2, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "image_id": 3, "tags": ["tag1", "tag2", "x&y"], "title": "title", "user_id": 77, "user_name": "some & one"}],
+  ["url", "https://pic.nijie.net/a/3_0.png", {"artist_id": 77, "artist_name": "artist", "count": 2, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "extension": "png", "filename": "3_0", "image_id": 3, "num": 0, "tags": ["tag1", "tag2", "x&y"], "title": "title", "url": "https://pic.nijie.net/a/3_0.png", "user_id": 77, "user_name": "some & one"}],
+  ["url", "https://pic.nijie.net/a/3_1", {"artist_id": 77, "artist_name": "artist", "count": 2, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "extension": "jpg", "filename": "3_1", "image_id": 3, "num": 1, "tags": ["tag1", "tag2", "x&y"], "title": "title", "url": "https://pic.nijie.net/a/3_1", "user_id": 77, "user_name": "some & one"}]
+ ],
+ "order": [2, 2, 6, 6, 6],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nijie_tok=t", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nijie.info/members_illust.php?id=77&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/members_illust.php?id=77&p=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view_popup.php?id=3"}
+ ],
+ "root": "https://nijie.info",
+ "status": 0,
+ "subcategory": "illustration"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "nijie",
+ "class": "NijieDoujinExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "error": ["TypeError", "can only concatenate str (not \"NoneType\") to str"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist_id": 77, "artist_name": "artist", "count": 1, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "image_id": 1, "tags": ["tag1", "tag2", "x&y"], "title": "title", "user_id": 77, "user_name": "artist"}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nijie_tok=t", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nijie.info/members_dojin.php?id=77&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=1"}
+ ],
+ "root": "https://nijie.info",
+ "status": 0,
+ "subcategory": "doujin"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "nijie",
+ "class": "NijieDoujinExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "error": ["NotFoundError", "Requested artist could not be found"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nijie_tok=t", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nijie.info/members_dojin.php?id=78&p=1"}
+ ],
+ "root": "https://nijie.info",
+ "status": 4,
+ "subcategory": "doujin"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "nijie",
+ "class": "NijieDoujinExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "error": ["OverflowError", "date value out of range"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "nijie", "'500 Error' for 'https://nijie.info/view.php?id=4'"]
+ ],
+ "messages": [
+  ["directory", {"artist_id": 77, "artist_name": "b", "count": 1, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "image_id": 5, "tags": ["c"], "title": "a", "user_id": 79, "user_name": "some & one"}],
+  ["url", "https://pic.nijie.net/01/5_0.jpg", {"artist_id": 77, "artist_name": "b", "count": 1, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "extension": "jpg", "filename": "5_0", "image_id": 5, "num": 0, "tags": ["c"], "title": "a", "url": "https://pic.nijie.net/01/5_0.jpg", "user_id": 79, "user_name": "some & one"}]
+ ],
+ "order": [7, 7],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nijie_tok=t", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nijie.info/members_dojin.php?id=79&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=4"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=4"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=4"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=4"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=4"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=5"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=6"}
+ ],
+ "root": "https://nijie.info",
+ "status": 0,
+ "subcategory": "doujin"
+},
+{
+ "archive": "f_{user_id}_{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "nijie",
+ "class": "NijieFavoriteExtractor",
+ "directory": ["{category}", "bookmarks", "{user_id}"],
+ "error": ["TypeError", "NijieExtractor._extract_data() missing 1 required positional argument: 'page'"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nijie_tok=t", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nijie.info/user_like_illust_view.php?id=77&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=1"}
+ ],
+ "root": "https://nijie.info",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "n_{user_id}_{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "nijie",
+ "class": "NijieNuitaExtractor",
+ "directory": ["{category}", "nuita", "{user_id}"],
+ "error": ["TypeError", "NijieExtractor._extract_data() missing 1 required positional argument: 'page'"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nijie_tok=t", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nijie.info/history_nuita.php?id=77&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=1"}
+ ],
+ "root": "https://nijie.info",
+ "status": 0,
+ "subcategory": "nuita"
+},
+{
+ "archive": "f_{user_id}_{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "horne",
+ "class": "NijieFavoriteExtractor",
+ "directory": ["{category}", "bookmarks", "{user_id}"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist_id": 88, "artist_name": "artist", "count": 1, "date": {"$date": "2023-01-09T05:29:11"}, "description": "a \"b\"", "image_id": 1, "tags": ["tag1"], "title": "title", "user_id": 88, "user_name": "some & one"}],
+  ["url", "https://pic.horne.red/1.png", {"artist_id": 88, "artist_name": "artist", "count": 1, "date": {"$date": "2023-01-09T05:29:11"}, "description": "a \"b\"", "extension": "png", "filename": "1", "image_id": 1, "num": 0, "tags": ["tag1"], "title": "title", "url": "https://pic.horne.red/1.png", "user_id": 88, "user_name": "some & one"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "horne_tok=t", "referer": "https://horne.red/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://horne.red/user_like_illust_view.php?id=88&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://horne.red/view.php?id=1"}
+ ],
+ "root": "https://horne.red",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "n_{user_id}_{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "horne",
+ "class": "NijieNuitaExtractor",
+ "directory": ["{category}", "nuita", "{user_id}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist_id": 88, "artist_name": "artist", "count": 1, "date": {"$date": "2023-01-09T05:29:11"}, "description": "a \"b\"", "image_id": 1, "tags": ["tag1"], "title": "title", "user_id": 88, "user_name": "n&n"}],
+  ["url", "https://pic.horne.red/1.png", {"artist_id": 88, "artist_name": "artist", "count": 1, "date": {"$date": "2023-01-09T05:29:11"}, "description": "a \"b\"", "extension": "png", "filename": "1", "image_id": 1, "num": 0, "tags": ["tag1"], "title": "title", "url": "https://pic.horne.red/1.png", "user_id": 88, "user_name": "n&n"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "horne_tok=t", "referer": "https://horne.red/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://horne.red/history_nuita.php?id=88&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://horne.red/view.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://horne.red/view.php?id=2"}
+ ],
+ "root": "https://horne.red",
+ "status": 0,
+ "subcategory": "nuita"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "nijie",
+ "class": "NijieFeedExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist_id": 77, "artist_name": "artist", "count": 1, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "image_id": 1, "tags": ["tag1", "tag2", "x&y"], "title": "title", "user_id": 77, "user_name": "artist"}],
+  ["url", "https://pic.nijie.net/01/1_0.jpg", {"artist_id": 77, "artist_name": "artist", "count": 1, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "extension": "jpg", "filename": "1_0", "image_id": 1, "num": 0, "tags": ["tag1", "tag2", "x&y"], "title": "title", "url": "https://pic.nijie.net/01/1_0.jpg", "user_id": 77, "user_name": "artist"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nijie_tok=t", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nijie.info/like_user_view.php?id=0&p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view.php?id=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/like_user_view.php?id=0&p=2"}
+ ],
+ "root": "https://nijie.info",
+ "status": 0,
+ "subcategory": "feed"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "nijie",
+ "class": "NijieFollowedExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://nijie.info/members.php?id=1", {"_extractor": "NijieUserExtractor"}],
+  ["queue", "https://nijie.info/members.php?id=2", "="],
+  ["queue", "https://nijie.info/members.php?id=3", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nijie_tok=t", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nijie.info/like_my.php?p=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/like_my.php?p=2"}
+ ],
+ "root": "https://nijie.info",
+ "status": 0,
+ "subcategory": "followed"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "nijie",
+ "class": "NijieImageExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist_id": 77, "artist_name": "artist", "count": 2, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "image_id": 3, "tags": ["tag1", "tag2", "x&y"], "title": "title", "user_id": 77, "user_name": "artist"}],
+  ["url", "https://pic.nijie.net/a/3_0.png", {"artist_id": 77, "artist_name": "artist", "count": 2, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "extension": "png", "filename": "3_0", "image_id": 3, "num": 0, "tags": ["tag1", "tag2", "x&y"], "title": "title", "url": "https://pic.nijie.net/a/3_0.png", "user_id": 77, "user_name": "artist"}],
+  ["url", "https://pic.nijie.net/a/3_1", {"artist_id": 77, "artist_name": "artist", "count": 2, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "extension": "jpg", "filename": "3_1", "image_id": 3, "num": 1, "tags": ["tag1", "tag2", "x&y"], "title": "title", "url": "https://pic.nijie.net/a/3_1", "user_id": 77, "user_name": "artist"}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nijie_tok=t", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nijie.info/view.php?id=3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nijie.info/view_popup.php?id=3"}
+ ],
+ "root": "https://nijie.info",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "nijie",
+ "class": "NijieImageExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "error": ["AuthenticationError", "Username and password required"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "https://nijie.info",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "nijie",
+ "class": "NijieImageExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "nijie", "Logging in as u"]
+ ],
+ "messages": [
+  ["directory", {"artist_id": 77, "artist_name": "artist", "count": 1, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "image_id": 1, "tags": ["tag1", "tag2", "x&y"], "title": "title", "user_id": 77, "user_name": "artist"}],
+  ["url", "https://pic.nijie.net/01/1_0.jpg", {"artist_id": 77, "artist_name": "artist", "count": 1, "date": {"$date": "2023-01-09T14:29:11"}, "description": "some <b> text", "extension": "jpg", "filename": "1_0", "image_id": 1, "num": 0, "tags": ["tag1", "tag2", "x&y"], "title": "title", "url": "https://pic.nijie.net/01/1_0.jpg", "user_id": 77, "user_name": "artist"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "email=u&password=p&save=on", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "26", "content-type": "application/x-www-form-urlencoded", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://nijie.info/login_int.php"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nijie_tok=abc; NIJIEIJIEID=1", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nijie.info/view.php?id=1"}
+ ],
+ "root": "https://nijie.info",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "horne",
+ "class": "NijieImageExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "error": ["AuthenticationError", "Invalid login credentials"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "horne", "Logging in as u"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "email=u&password=p&save=on", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "26", "content-type": "application/x-www-form-urlencoded", "referer": "https://horne.red/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://horne.red/login_int.php"}
+ ],
+ "root": "https://horne.red",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "nijie",
+ "class": "NijieFollowedExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "nijie_tok=cached", "referer": "https://nijie.info/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nijie.info/like_my.php?p=1"}
+ ],
+ "root": "https://nijie.info",
+ "status": 0,
+ "subcategory": "followed"
+},
+{
+ "archive": "{image_id}_{num}",
+ "basecategory": "Nijie",
+ "category": "horne",
+ "class": "NijieImageExtractor",
+ "directory": ["{category}", "{user_id}"],
+ "error": ["OverflowError", "date value out of range"],
+ "filename": "{image_id}_p{num}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "horne_tok=t", "referer": "https://horne.red/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://horne.red/view.php?id=1"}
+ ],
+ "root": "https://horne.red",
+ "status": 0,
+ "subcategory": "image"
+}]

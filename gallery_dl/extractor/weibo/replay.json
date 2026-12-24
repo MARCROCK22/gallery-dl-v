@@ -1,0 +1,293 @@
+{
+ "cases": [
+  {"url": "https://weibo.com/u/1234567890"},
+  {"url": "https://weibo.com/p/1001234567890/home#x",
+   "options": {"include": "all"}},
+  {"url": "https://www.weibo.com/some_name",
+   "options": {"include": ["home", "subalbums", "nothing"]},
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/info?custom=some_name", "json": {"ok": 1, "data": {"user": {"id": 1234567890, "idstr": "987", "screen_name": "name"}}}}
+   ]},
+  {"url": "https://m.weibo.cn/n/名字",
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/info?screen_name=%E5%90%8D%E5%AD%97", "json": {"ok": 1, "data": {"user": {"id": 1234567890, "idstr": "988", "screen_name": "name"}}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=home",
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/myhot?uid=1234567890&page=1&feature=2", "json": {"ok": 1, "data": {"list": [{"id": 1, "idstr": "1", "mid": "1", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "pic_ids": ["a"], "pic_infos": {"a": {"pic_id": "a", "type": "pic", "largest": {"url": "https://wx1.example.org/large/a.jpg", "width": 10, "height": 20}}}}, {"id": 2, "idstr": "2", "mid": "2", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]}}, "headers": {"Set-Cookie": "XSRF-TOKEN=x1; Path=/"}},
+    {"url": "https://weibo.com/ajax/profile/myhot?uid=1234567890&page=2&feature=2", "json": {"ok": 1, "data": {"list": [{"id": 3, "idstr": "3", "mid": "3", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "pic_ids": ["b"], "pic_infos": {"b": {"pic_id": "b", "type": "pic", "largest": {"url": "https://wx1.example.org/large/b.jpg", "width": 10, "height": 20}}}}]}}},
+    {"url": "https://weibo.com/ajax/profile/myhot?uid=1234567890&page=3&feature=2", "json": {"ok": 1, "data": {"list": []}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=feed",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/mymblog?uid=1234567890&feature=0", "json": {"ok": 1, "data": {"list": [{"id": 20, "idstr": "20", "mid": "20", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}, {"id": 19, "idstr": "19", "mid": "19", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "pic_ids": ["a"], "pic_infos": {"a": {"pic_id": "a", "type": "pic", "largest": {"url": "https://wx1.example.org/large/a.jpg", "width": 10, "height": 20}}}}]}}},
+    {"url": "https://weibo.com/ajax/statuses/mymblog?uid=1234567890&feature=0&since_id=18", "json": {"ok": 1, "data": {"list": [{"id": 18, "idstr": "18", "mid": "18", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]}}},
+    {"url": "https://weibo.com/ajax/statuses/mymblog?uid=1234567890&feature=0&since_id=17", "json": {"ok": 0, "data": {"list": [{"id": 17, "idstr": "17", "mid": "17", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]}}},
+    {"url": "https://weibo.com/ajax/statuses/mymblog?uid=1234567890&feature=0&since_id=16", "json": {"ok": 1, "data": {"list": []}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=feed",
+   "options": {"cookies": {"SUB": "a", "SUBP": "b"}},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/mymblog?uid=1234567890&feature=0&page=1", "json": {"ok": 1, "data": {"since_id": "5kp3", "list": [{"id": 20, "idstr": "20", "mid": "20", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]}}},
+    {"url": "https://weibo.com/ajax/statuses/mymblog?uid=1234567890&feature=0&page=2&sinceid=5kp3", "json": {"ok": 1, "data": {"since_id": "", "list": [{"id": 19, "idstr": "19", "mid": "19", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=feed",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/mymblog?*", "json": {"ok": 0, "msg": "nope"}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=feed",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/mymblog?*", "json": {"msg": null}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=feed",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/mymblog?*", "json": {"ok": 1}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=feed",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/mymblog?*", "json": {"ok": 1, "data": null}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=feed",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/mymblog?uid=1234567890&feature=0", "json": {"ok": 1, "data": {"list": [{"created_at": "Sat Dec 30 13:56:36 +0800 2023"}]}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=article",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/mymblog?uid=1234567890&page=1&feature=10", "json": {"ok": -100, "url": "x"}},
+    {"url": "https://weibo.com/", "text": "home"},
+    {"url": "https://weibo.com/ajax/statuses/mymblog?uid=1234567890&page=1&feature=10", "json": {"ok": 1, "data": {"list": [{"id": 5, "idstr": "5", "mid": "5", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]}}},
+    {"url": "https://weibo.com/ajax/statuses/mymblog?uid=1234567890&page=2&feature=10", "json": {"ok": 1, "data": {"list": []}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=video",
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/getprofilevideolist?uid=1234567890", "json": {"ok": 1, "data": {"next_cursor": 77, "list": [{"video_detail_vo": {"id": 6, "idstr": "6", "mid": "6", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "page_info": {"type": "11", "media_info": {"stream_url": "https://f.example.org/6.mp4?x=1"}}}}]}}},
+    {"url": "https://weibo.com/ajax/profile/getprofilevideolist?uid=1234567890&cursor=77", "json": {"ok": 1, "data": {"next_cursor": -1, "list": [{"video_detail_vo": {"id": 7, "idstr": "7", "mid": "7", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}}]}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=newVideo",
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/getWaterFallContent?uid=1234567890", "json": {"ok": 1, "data": {"next_cursor": "c1", "list": [{"id": 8, "idstr": "8", "mid": "8", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}]}}},
+    {"url": "https://weibo.com/ajax/profile/getWaterFallContent?uid=1234567890&cursor=c1", "json": {"ok": 1, "data": {"next_cursor": 0, "list": []}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=album",
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890", "json": {"ok": 1, "data": {"since_id": "s1", "list": [{"pid": "p1", "mid": "1"}, {"pid": "p2", "mid": "1"}, {"pid": "p3", "mid": "2"}]}}},
+    {"url": "https://weibo.com/ajax/statuses/show?id=1&isGetLongText=true", "json": {"ok": 1, "id": 1, "idstr": "1", "mid": "1", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "pic_ids": ["a"], "pic_infos": {"a": {"pic_id": "a", "type": "pic", "largest": {"url": "https://wx1.example.org/large/a.jpg", "width": 10, "height": 20}}}}},
+    {"url": "https://weibo.com/ajax/statuses/show?id=2&isGetLongText=true", "json": {"ok": 0}},
+    {"url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=s1", "json": {"ok": 1, "data": {"since_id": 0, "list": []}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=album",
+   "options": {"subalbums": true},
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/info?custom=1234567890", "json": {"ok": 1, "data": {"user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}}},
+    {"url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true", "json": {"ok": 1, "data": {"album_list": [{"pic_title": "one", "containerid": "c%3A1"}, {"pic_title": "t w", "containerid": "c2"}], "since_id": "s1", "list": [{"pid": "p1", "type": "pic"}, {"other": 1}]}}},
+    {"url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=s1&has_album=true", "json": {"ok": 1, "data": {"since_id": 0, "list": [{"mid": "1"}, {"mid": "2"}]}}},
+    {"url": "https://weibo.com/ajax/statuses/show?id=1&isGetLongText=true", "json": {"ok": 1, "id": 1, "idstr": "1", "mid": "1", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "pic_ids": ["a"], "pic_infos": {"a": {"pic_id": "a", "type": "pic", "largest": {"url": "https://wx1.example.org/large/a.jpg", "width": 10, "height": 20}}}}},
+    {"url": "https://weibo.com/ajax/statuses/show?id=2&isGetLongText=true", "json": {"ok": 0}}
+   ]},
+  {"url": "https://weibo.com/n/name?tabtype=album:all",
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/info?screen_name=name", "json": {"ok": 1, "data": {"user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}}},
+    {"url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true", "json": {"ok": 1, "data": {"album_list": [{"pic_title": "one", "containerid": "c%3A1"}, {"pic_title": "t w", "containerid": "c2"}], "since_id": 0, "list": [{"pid": "w1"}]}}},
+    {"url": "https://weibo.com/ajax/profile/getAlbumDetail?uid=1234567890&containerid=c%3A1", "json": {"ok": 1, "data": {"since_id": "x", "list": [{"pid": "o1"}]}}},
+    {"url": "https://weibo.com/ajax/profile/getAlbumDetail?uid=1234567890&containerid=c%3A1&since_id=x", "json": {"ok": 1, "data": {"list": [{"pid": "o2", "id": 5}]}}},
+    {"url": "https://weibo.com/ajax/profile/getAlbumDetail?uid=1234567890&containerid=c%3A1&since_id=4", "json": {"ok": 1, "data": {"list": [{"pid": "o3"}]}}},
+    {"url": "https://weibo.com/ajax/profile/getAlbumDetail?uid=1234567890&containerid=c2", "json": {"ok": 1, "data": {"since_id": 0, "list": [{"pid": "t1"}]}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=album-only",
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/info?custom=1234567890", "json": {"ok": 1, "data": {"user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}}},
+    {"url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true", "json": {"ok": 1, "data": {"album_list": [{"pic_title": "t w", "containerid": "c2"}], "list": [{"pid": "w1"}]}}},
+    {"url": "https://weibo.com/ajax/profile/getAlbumDetail?uid=1234567890&containerid=c2", "json": {"ok": 1, "data": {"since_id": 0, "list": [{"pid": "t1"}]}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=album_2",
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/info?custom=1234567890", "json": {"ok": 1, "data": {"user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}}},
+    {"url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true", "json": {"ok": 1, "data": {"album_list": [{"pic_title": "one", "containerid": "c%3A1"}, {"pic_title": "t w", "containerid": "c2"}], "list": []}}},
+    {"url": "https://weibo.com/ajax/profile/getAlbumDetail?uid=1234567890&containerid=c2", "json": {"ok": 1, "data": {"since_id": 0, "list": []}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=album-3",
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/info?custom=1234567890", "json": {"ok": 1, "data": {"user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}}},
+    {"url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true", "json": {"ok": 1, "data": {"album_list": [{"pic_title": "one", "containerid": "c%3A1"}, {"pic_title": "t w", "containerid": "c2"}], "list": []}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=album:t%20w",
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/info?custom=1234567890", "json": {"ok": 1, "data": {"user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}}},
+    {"url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true", "json": {"ok": 1, "data": {"album_list": [{"pic_title": "one", "containerid": "c%3A1"}, {"pic_title": "t w", "containerid": "c2"}], "list": []}}},
+    {"url": "https://weibo.com/ajax/profile/getAlbumDetail?uid=1234567890&containerid=c2", "json": {"ok": 1, "data": {"since_id": 0, "list": [{"pid": "t1"}]}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=album:none",
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/info?custom=1234567890", "json": {"ok": 1, "data": {"user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}}},
+    {"url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true", "json": {"ok": 1, "data": {"list": []}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=album:0",
+   "responses": [
+    {"url": "https://weibo.com/ajax/profile/info?custom=1234567890", "json": {"ok": 1, "data": {"user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}}},
+    {"url": "https://weibo.com/ajax/profile/getImageWall?uid=1234567890&sinceid=0&has_album=true", "json": {"ok": 1}}
+   ]},
+  {"url": "https://weibo.com/detail/100",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=100&isGetLongText=true", "json": {"ok": 1, "id": 100, "idstr": "100", "mid": "100", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"pic_id": "a", "type": "pic", "largest": {"url": "https://wx1.example.org/large/a.jpg", "width": 10, "height": 20}}, "b": {"pic_id": "b", "type": "gif", "largest": {"url": "https://wx1.example.org/large/b.jpg", "width": 10, "height": 20}, "video": "https://video.example.org/b.mp4"}, "c": {"pic_id": "c", "type": "livephoto", "largest": {"url": "https://wx1.example.org/large/c.jpg", "width": 10, "height": 20}, "video": "https://video.example.org/c.mov"}}}}
+   ]},
+  {"url": "https://weibo.com/detail/101",
+   "options": {"gifs": "video", "livephoto": false},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=101&isGetLongText=true", "json": {"ok": 1, "id": 101, "idstr": "101", "mid": "101", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"pic_id": "a", "type": "pic", "largest": {"url": "https://wx1.example.org/large/a.jpg", "width": 10, "height": 20}}, "b": {"pic_id": "b", "type": "gif", "largest": {"url": "https://wx1.example.org/large/b.jpg", "width": 10, "height": 20}, "video": "https://video.example.org/b.mp4"}, "c": {"pic_id": "c", "type": "livephoto", "largest": {"url": "https://wx1.example.org/large/c.jpg", "width": 10, "height": 20}, "video": "https://video.example.org/c.mov"}}}}
+   ]},
+  {"url": "https://weibo.com/detail/102",
+   "options": {"gifs": false},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=102&isGetLongText=true", "json": {"ok": 1, "id": 102, "idstr": "102", "mid": "102", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "pic_ids": ["a", "b", "c"], "pic_infos": {"a": {"pic_id": "a", "type": "pic", "largest": {"url": "https://wx1.example.org/large/a.jpg", "width": 10, "height": 20}}, "b": {"pic_id": "b", "type": "gif", "largest": {"url": "https://wx1.example.org/large/b.jpg", "width": 10, "height": 20}, "video": "https://video.example.org/b.mp4"}, "c": {"pic_id": "c", "type": "livephoto", "largest": {"url": "https://wx1.example.org/large/c.jpg", "width": 10, "height": 20}, "video": "https://video.example.org/c.mov"}}}}
+   ]},
+  {"url": "https://weibo.com/detail/103",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=103&isGetLongText=true", "json": {"ok": 1, "id": 103, "idstr": "103", "mid": "103", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "mix_media_info": {"items": [{"type": "pic", "data": {"pic_id": "m", "type": "pic", "largest": {"url": "https://wx1.example.org/large/m.jpg", "width": 10, "height": 20}}}, {"type": "video", "data": {"media_info": {"playback_list": [{"meta": {"quality_index": 480}, "play_info": {"url": "http://f.example.org/low.mp4?q=1", "bitrate": 1}}, {"meta": {"quality_index": 1080}, "play_info": {"url": "http://f.example.org/high.mp4?q=2", "bitrate": 3}}, {"meta": {"quality_index": 1080}, "play_info": {"url": "http://f.example.org/same.mp4", "bitrate": 2}}]}}}, {"type": "audio"}]}}}
+   ]},
+  {"url": "https://weibo.com/detail/104",
+   "options": {"videos": false},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=104&isGetLongText=true", "json": {"ok": 1, "id": 104, "idstr": "104", "mid": "104", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "mix_media_info": {"items": [{"type": "video", "data": {"media_info": {}}}]}, "page_info": {"type": "11", "media_info": {"stream_url": "x"}}}}
+   ]},
+  {"url": "https://weibo.com/detail/105",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=105&isGetLongText=true", "json": {"ok": 1, "id": 105, "idstr": "105", "mid": "105", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "page_info": {"type": "11", "media_info": {"playback_list": [], "replay_hd": "", "stream_url_hd": "https://live.example.org/hd.m3u8", "stream_url": "https://live.example.org/sd.m3u8"}}}}
+   ]},
+  {"url": "https://weibo.com/detail/106",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=106&isGetLongText=true", "json": {"ok": 1, "id": 106, "idstr": "106", "mid": "106", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "page_info": {"type": "11", "media_info": {"playback_list": null, "replay_hd": "https://us.sinaimg.example.org/replay.json"}}}}
+   ]},
+  {"url": "https://weibo.com/detail/107",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=107&isGetLongText=true", "json": {"ok": 1, "id": 107, "idstr": "107", "mid": "107", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "page_info": {"type": "11", "media_info": {"live_status": 1, "stream_url": "x"}}}}
+   ]},
+  {"url": "https://weibo.com/detail/108",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=108&isGetLongText=true", "json": {"ok": 1, "id": 108, "idstr": "108", "mid": "108", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "page_info": {"type": "11", "media_info": {}}}}
+   ]},
+  {"url": "https://weibo.com/detail/109",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=109&isGetLongText=true", "json": {"ok": 1, "id": 109, "idstr": "109", "mid": "109", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "page_info": {"type": "5", "media_info": {"stream_url": "https://f.example.org/movie.mp4"}}}}
+   ]},
+  {"url": "https://weibo.com/detail/110",
+   "options": {"movies": true},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=110&isGetLongText=true", "json": {"ok": 1, "id": 110, "idstr": "110", "mid": "110", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "page_info": {"type": "5", "media_info": {"stream_url": "https://f.example.org/movie.mp4"}}}}
+   ]},
+  {"url": "https://weibo.com/detail/111",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=111&isGetLongText=true", "json": {"ok": 1, "id": 111, "idstr": "111", "mid": "111", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "page_info": {"type": "2"}}}
+   ]},
+  {"url": "https://weibo.com/detail/112",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=112&isGetLongText=true", "json": {"ok": 1, "id": 112, "idstr": "112", "mid": "112", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "page_info": null}}
+   ]},
+  {"url": "https://weibo.com/detail/113",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=113&isGetLongText=true", "json": {"ok": 1, "id": 113, "idstr": "113", "mid": "113", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "page_info": {"type": "11", "media_info": {"stream_url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play?id=1"}}}},
+    {"url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play?id=1", "method": "HEAD", "status": 302, "headers": {"Location": "http://live.example.org/a.m3u8?b=c"}, "text": ""}
+   ]},
+  {"url": "https://weibo.com/detail/114",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=114&isGetLongText=true", "json": {"ok": 1, "id": 114, "idstr": "114", "mid": "114", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "page_info": {"type": "11", "media_info": {"stream_url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play"}}}},
+    {"url": "http://x.example.org//wblive-out.api.example.org/2/wblive/room/play", "method": "HEAD", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://weibo.com/detail/115",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=115&isGetLongText=true", "json": {"ok": 1, "id": 115, "idstr": "115", "mid": "115", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "page_info": {"type": "11", "media_info": {"stream_url": "http://x.example.org//wblive-out.api.example.org/a.mp4"}}}}
+   ]},
+  {"url": "https://weibo.com/detail/116",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=116&isGetLongText=true", "json": {"ok": 1, "id": 116, "idstr": "116", "mid": "116", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "page_info": {"type": "11", "media_info": null}}}
+   ]},
+  {"url": "https://weibo.com/detail/117",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=117&isGetLongText=true", "json": {"ok": 1, "id": 117, "idstr": "117", "mid": "117", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "pic_ids": ["a"], "pic_infos": {}}}
+   ]},
+  {"url": "https://weibo.com/detail/118",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=118&isGetLongText=true", "json": {"ok": 1, "id": 118, "idstr": "118", "mid": "118", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "ori_mid": "1"}}
+   ]},
+  {"url": "https://weibo.com/detail/119",
+   "options": {"retweets": true},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=119&isGetLongText=true", "json": {"ok": 1, "id": 119, "idstr": "119", "mid": "119", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "ori_mid": "1", "pic_ids": ["a"], "pic_infos": {"a": {"pic_id": "a", "type": "pic", "largest": {"url": "https://wx1.example.org/large/a.jpg", "width": 10, "height": 20}}}}}
+   ]},
+  {"url": "https://weibo.com/detail/120",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=120&isGetLongText=true", "json": {"ok": 1, "id": 120, "idstr": "120", "mid": "120", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "retweeted_status": {"id": 1, "idstr": "1", "mid": "1", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "pic_ids": ["r"], "pic_infos": {"r": {"pic_id": "r", "type": "pic", "largest": {"url": "https://wx1.example.org/large/r.jpg", "width": 10, "height": 20}}}}}}
+   ]},
+  {"url": "https://weibo.com/detail/121",
+   "options": {"retweets": true},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=121&isGetLongText=true", "json": {"ok": 1, "id": 121, "idstr": "121", "mid": "121", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "retweeted_status": {"id": 1, "idstr": "1", "mid": "1", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "pic_ids": ["r"], "pic_infos": {"r": {"pic_id": "r", "type": "pic", "largest": {"url": "https://wx1.example.org/large/r.jpg", "width": 10, "height": 20}}}}, "page_info": {"type": "11", "media_info": {"stream_url": "https://f.example.org/v.mp4"}}}}
+   ]},
+  {"url": "https://weibo.com/detail/122",
+   "options": {"retweets": "original"},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=122&isGetLongText=true", "json": {"ok": 1, "id": 122, "idstr": "122", "mid": "122", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "retweeted_status": {"id": 1, "idstr": "1", "mid": "1", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "pic_ids": ["r"], "pic_infos": {"r": {"pic_id": "r", "type": "pic", "largest": {"url": "https://wx1.example.org/large/r.jpg", "width": 10, "height": 20}}}}}}
+   ]},
+  {"url": "https://weibo.com/detail/123",
+   "options": {"retweets": true},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=123&isGetLongText=true", "json": {"ok": 1, "id": 123, "idstr": "123", "mid": "123", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "retweeted_status": null}}
+   ]},
+  {"url": "https://weibo.com/detail/124",
+   "options": {"text": true},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=124&isGetLongText=true", "json": {"ok": 1, "id": 124, "idstr": "124", "mid": "124", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "abc <span class=\"expand\">展开</span>", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "isLongText": true}},
+    {"url": "https://weibo.com/ajax/statuses/show?id=124&isGetLongText=true", "json": {"ok": 1, "id": 124, "idstr": "124", "mid": "124", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "all of it", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}}
+   ]},
+  {"url": "https://weibo.com/detail/125",
+   "options": {"text": true},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=125&isGetLongText=true", "json": {"ok": 1, "id": 125, "idstr": "125", "mid": "125", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "short", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "isLongText": true}}
+   ]},
+  {"url": "https://weibo.com/detail/126",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=126&isGetLongText=true", "json": {"ok": 1, "id": 126, "idstr": "126", "mid": "126", "created_at": "?", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}}
+   ]},
+  {"url": "https://weibo.com/1234567890/Nabc",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=Nabc&isGetLongText=true", "json": {"ok": 0, "message": "x"}}
+   ]},
+  {"url": "https://weibo.cn/status/Nabd",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=Nabd&isGetLongText=true", "status": 400, "reason": "Bad Request", "json": {"ok": 0}}
+   ]},
+  {"url": "https://weibo.com/detail/200",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=200&isGetLongText=true", "status": 302, "reason": "Found", "headers": {"Location": "https://passport.weibo.com/visitor/visitor?entry=miniblog"}, "text": ""},
+    {"url": "https://passport.weibo.com/visitor/genvisitor2", "method": "POST", "text": "window.visitor_gray_callback && visitor_gray_callback({\"retcode\":20000000,\"data\":{\"sub\":\"_s\",\"subp\":\"_p\",\"tid\":\"t=\"}});"},
+    {"url": "https://passport.weibo.com/visitor/visitor?*", "headers": {"Set-Cookie": ["SUB=_s; Domain=.weibo.com; Path=/; Expires=Fri, 15 Jan 2027 12:00:00 GMT", "SUBP=_p; Domain=.weibo.com; Path=/"]}, "text": ""},
+    {"url": "https://weibo.com/ajax/statuses/show?id=200&isGetLongText=true", "json": {"ok": 1, "id": 200, "idstr": "200", "mid": "200", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}, "pic_ids": ["a"], "pic_infos": {"a": {"pic_id": "a", "type": "pic", "largest": {"url": "https://wx1.example.org/large/a.jpg", "width": 10, "height": 20}}}}}
+   ]},
+  {"url": "https://weibo.com/detail/201",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=201&isGetLongText=true", "status": 302, "reason": "Found", "headers": {"Location": "https://login.sina.com.cn/sso/login.php?url=x"}, "text": ""},
+    {"url": "https://login.sina.com.cn/*", "text": ""}
+   ]},
+  {"url": "https://weibo.com/detail/202",
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/show?id=202&isGetLongText=true", "status": 302, "reason": "Found", "headers": {"Location": "https://weibo.com/other"}, "text": ""},
+    {"url": "https://weibo.com/other", "json": {"ok": 1, "id": 202, "idstr": "202", "mid": "202", "created_at": "Sat Dec 30 13:56:36 +0800 2023", "text": "t", "user": {"id": 1234567890, "idstr": "1234567890", "screen_name": "name"}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=feed",
+   "cache": {"weibo._cookie_cache": {"$cookies": ".weibo.com\tTRUE\t/\tFALSE\t1800000000\tSUB\ts\n.weibo.com\tTRUE\t/\tFALSE\t1800000000\tSUBP\tp\n.example.org\tTRUE\t/\tFALSE\t1800000000\tother\to\n"}},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/mymblog?uid=1234567890&feature=0", "json": {"ok": 1, "data": {"list": []}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=feed",
+   "cache": {"weibo._cookie_cache": {"$cookies": ".weibo.com\tTRUE\t/\tFALSE\t1800000000\tSUB\ts\n.weibo.com\tTRUE\t/\tFALSE\t1800000000\tSUBP\tp\n.example.org\tTRUE\t/\tFALSE\t1800000000\tother\to\n"}},
+   "options": {"cookies": {"SUB": "a", "x": "y"}},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/mymblog?uid=1234567890&feature=0", "json": {"ok": 1, "data": {"list": []}}}
+   ]},
+  {"url": "https://weibo.com/u/1234567890?tabtype=feed",
+   "cache": {"weibo._cookie_cache": {"$cookies": ".weibo.com\tTRUE\t/\tFALSE\t1800000000\tSUB\ts\n.weibo.com\tTRUE\t/\tFALSE\t1800000000\tSUBP\tp\n.example.org\tTRUE\t/\tFALSE\t1800000000\tother\to\n"}},
+   "options": {"cookies": {"SUB": "a", "SUBP": "b"}},
+   "responses": [
+    {"url": "https://weibo.com/ajax/statuses/mymblog?uid=1234567890&feature=0&page=1", "json": {"ok": 1, "data": {"list": []}}}
+   ]}
+ ]
+}

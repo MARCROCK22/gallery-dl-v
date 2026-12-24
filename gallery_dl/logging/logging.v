@@ -223,7 +223,13 @@ pub fn (l &Logger) error(message string) {
 // traceback logs an error as debug output. Python shows its stack there; V errors have none.
 pub fn (l &Logger) traceback(err IError) {
 	if l.enabled(debug) {
-		l.log(debug, '', '${value.error_name(err)}: ${err.msg()}')
+		mut text := '${value.error_name(err)}: ${err.msg()}'
+		if err is value.PyError {
+			if err.traceback != '' {
+				text = err.traceback
+			}
+		}
+		l.log(debug, '', text)
 	}
 }
 

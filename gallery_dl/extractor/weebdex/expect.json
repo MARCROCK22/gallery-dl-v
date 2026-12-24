@@ -1,0 +1,473 @@
+[{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["Two", "Three"], "author": ["One"], "chapter": 12, "chapter_id": "xyz89", "chapter_minor": ".5", "count": 2, "date": {"$date": "2025-02-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:04:05"}, "demographic": "seinen", "description": "D", "group": ["G1", "G2"], "lang": "en", "manga": "Some Manga", "manga_date": {"$date": "2025-01-02T03:04:05"}, "manga_id": "abc12", "origin": "ja", "status": "ongoing", "tags": ["genre:Action", "theme:School"], "title": "T", "uploader": "Up", "version": 2, "volume": 3, "year": 2020}],
+  ["url", "https://n1.example.org/data/xyz89/1-a.png", {"artist": ["Two", "Three"], "author": ["One"], "chapter": 12, "chapter_id": "xyz89", "chapter_minor": ".5", "count": 2, "date": {"$date": "2025-02-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:04:05"}, "demographic": "seinen", "description": "D", "extension": "png", "filename": "1-a", "group": ["G1", "G2"], "height": 1200, "lang": "en", "manga": "Some Manga", "manga_date": {"$date": "2025-01-02T03:04:05"}, "manga_id": "abc12", "origin": "ja", "original": true, "page": 1, "status": "ongoing", "tags": ["genre:Action", "theme:School"], "title": "T", "uploader": "Up", "version": 2, "volume": 3, "width": 800, "year": 2020}],
+  ["url", "https://n1.example.org/data/xyz89/2-b.png", {"artist": ["Two", "Three"], "author": ["One"], "chapter": 12, "chapter_id": "xyz89", "chapter_minor": ".5", "count": 2, "date": {"$date": "2025-02-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:04:05"}, "demographic": "seinen", "description": "D", "extension": "png", "filename": "2-b", "group": ["G1", "G2"], "height": 1201, "lang": "en", "manga": "Some Manga", "manga_date": {"$date": "2025-01-02T03:04:05"}, "manga_id": "abc12", "origin": "ja", "original": true, "page": 2, "status": "ongoing", "tags": ["genre:Action", "theme:School"], "title": "T", "uploader": "Up", "version": 2, "volume": 3, "width": 801, "year": 2020}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": [], "author": [], "chapter": 0, "chapter_id": "xyz89", "chapter_minor": "", "count": 1, "date": {"$date": null}, "date_updated": {"$date": null}, "demographic": null, "description": null, "group": [], "lang": null, "manga": null, "manga_date": {"$date": null}, "manga_id": null, "origin": null, "status": null, "tags": [], "title": "", "uploader": "", "version": 0, "volume": 0, "year": null}],
+  ["url", "https://n1.example.org/data/xyz89/1-a.webp", {"artist": [], "author": [], "chapter": 0, "chapter_id": "xyz89", "chapter_minor": "", "count": 1, "date": {"$date": null}, "date_updated": {"$date": null}, "demographic": null, "description": null, "extension": "webp", "filename": "1-a", "group": [], "height": 600, "lang": null, "manga": null, "manga_date": {"$date": null}, "manga_id": null, "origin": null, "original": false, "page": 1, "status": null, "tags": [], "title": "", "uploader": "", "version": 0, "volume": 0, "width": 400, "year": null}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["Two", "Three"], "author": ["One"], "chapter": 0, "chapter_id": "xyz89", "chapter_minor": "", "count": 2, "date": {"$date": "2025-02-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:04:05"}, "demographic": "seinen", "description": "D", "group": [], "lang": "en", "manga": "Some Manga", "manga_date": {"$date": "2025-01-02T03:04:05"}, "manga_id": "abc12", "origin": "ja", "status": "ongoing", "tags": ["genre:Action", "theme:School"], "title": "T", "uploader": "", "version": 2, "volume": 3, "year": 2020}],
+  ["url", "https://n1.example.org/data/xyz89/2-b.png", {"artist": ["Two", "Three"], "author": ["One"], "chapter": 0, "chapter_id": "xyz89", "chapter_minor": "", "count": 2, "date": {"$date": "2025-02-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:04:05"}, "demographic": "seinen", "description": "D", "extension": "png", "filename": "2-b", "group": [], "height": 1201, "lang": "en", "manga": "Some Manga", "manga_date": {"$date": "2025-01-02T03:04:05"}, "manga_id": "abc12", "origin": "ja", "original": true, "page": 2, "status": "ongoing", "tags": ["genre:Action", "theme:School"], "title": "T", "uploader": "", "version": 2, "volume": 3, "width": 801, "year": 2020}],
+  ["url", "https://n1.example.org/data/xyz89/1-a.png", {"artist": ["Two", "Three"], "author": ["One"], "chapter": 0, "chapter_id": "xyz89", "chapter_minor": "", "count": 2, "date": {"$date": "2025-02-02T03:04:05"}, "date_updated": {"$date": "2025-02-03T03:04:05"}, "demographic": "seinen", "description": "D", "extension": "png", "filename": "1-a", "group": [], "height": 1200, "lang": "en", "manga": "Some Manga", "manga_date": {"$date": "2025-01-02T03:04:05"}, "manga_id": "abc12", "origin": "ja", "original": true, "page": 1, "status": "ongoing", "tags": ["genre:Action", "theme:School"], "title": "T", "uploader": "", "version": 2, "volume": 3, "width": 800, "year": 2020}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'relationships'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'manga'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'name'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'node'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'data'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'relationships'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'get'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'name'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{version}_{page}",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://api.weebdex.org/chapter/xyz89'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/chapter/xyz89"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 4,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://weebdex.org/chapter/c1", {"_extractor": "WeebdexChapterExtractor", "artist": ["Two", "Three"], "author": ["One"], "chapter": 1, "chapter_minor": "", "demographic": "seinen", "description": "D", "id": "c1", "manga": "Some Manga", "manga_date": {"$date": "2025-01-02T03:04:05"}, "manga_id": "abc12", "origin": "ja", "status": "ongoing", "tags": ["genre:Action", "theme:School"], "title": "A", "volume": 0, "year": 2020}],
+  ["queue", "https://weebdex.org/chapter/c2", {"_extractor": "WeebdexChapterExtractor", "artist": ["Two", "Three"], "author": ["One"], "chapter": 1, "chapter_minor": ".5", "demographic": "seinen", "description": "D", "id": "c2", "manga": "Some Manga", "manga_date": {"$date": "2025-01-02T03:04:05"}, "manga_id": "abc12", "origin": "ja", "status": "ongoing", "tags": ["genre:Action", "theme:School"], "volume": 2, "year": 2020}],
+  ["queue", "https://weebdex.org/chapter/c3", {"_extractor": "WeebdexChapterExtractor", "artist": ["Two", "Three"], "author": ["One"], "chapter": 0, "chapter_minor": "", "demographic": "seinen", "description": "D", "id": "c3", "manga": "Some Manga", "manga_date": {"$date": "2025-01-02T03:04:05"}, "manga_id": "abc12", "origin": "ja", "status": "ongoing", "tags": ["genre:Action", "theme:School"], "volume": 0, "year": 2020}],
+  ["queue", "https://weebdex.org/chapter/c4", {"_extractor": "WeebdexChapterExtractor", "artist": ["Two", "Three"], "author": ["One"], "chapter": 0, "chapter_minor": "", "demographic": "seinen", "description": "D", "id": "c4", "manga": "Some Manga", "manga_date": {"$date": "2025-01-02T03:04:05"}, "manga_id": "abc12", "origin": "ja", "status": "ongoing", "tags": ["genre:Action", "theme:School"], "volume": 0, "year": 2020}]
+ ],
+ "order": [4, 4, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/manga/abc12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12/chapters?limit=100&order=asc&tlang=en"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12/chapters?limit=100&order=asc&tlang=en&page=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12/chapters?limit=100&order=asc&tlang=en&page=3"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://weebdex.org/chapter/c2", {"_extractor": "WeebdexChapterExtractor", "artist": ["Two", "Three"], "author": ["One"], "chapter": 1, "chapter_minor": ".5", "demographic": "seinen", "description": "D", "id": "c2", "manga": "Some Manga", "manga_date": {"$date": "2025-01-02T03:04:05"}, "manga_id": "abc12", "origin": "ja", "status": "ongoing", "tags": ["genre:Action", "theme:School"], "volume": 2, "year": 2020}],
+  ["queue", "https://weebdex.org/chapter/c1", {"_extractor": "WeebdexChapterExtractor", "artist": ["Two", "Three"], "author": ["One"], "chapter": 1, "chapter_minor": "", "demographic": "seinen", "description": "D", "id": "c1", "manga": "Some Manga", "manga_date": {"$date": "2025-01-02T03:04:05"}, "manga_id": "abc12", "origin": "ja", "status": "ongoing", "tags": ["genre:Action", "theme:School"], "title": "A", "volume": 0, "year": 2020}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/manga/abc12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12/chapters?limit=100&order=asc&tlang=fr"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://weebdex.org/chapter/c1", {"_extractor": "WeebdexChapterExtractor", "artist": ["Two", "Three"], "author": ["One"], "chapter": 1, "chapter_minor": "", "demographic": "seinen", "description": "D", "id": "c1", "manga": "Some Manga", "manga_date": {"$date": "2025-01-02T03:04:05"}, "manga_id": "abc12", "origin": "ja", "status": "ongoing", "tags": ["genre:Action", "theme:School"], "title": "A", "volume": 0, "year": 2020}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/manga/abc12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12/chapters?tlang=de&order=desc&group=1&limit=100"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "'<=' not supported between instances of 'int' and 'str'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/manga/abc12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12/chapters?limit=1&order=asc&tlang=en"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'id'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/manga/abc12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12/chapters?limit=100&order=asc&tlang=en"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'page'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/manga/abc12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12/chapters?limit=100&order=asc&tlang=en"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'total'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/manga/abc12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12/chapters?limit=100&order=asc&tlang=en"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "weebdex",
+ "class": "WeebdexMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'data'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://weebdex.org", "referer": "https://weebdex.org/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-site", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.weebdex.org/manga/abc12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.weebdex.org/manga/abc12/chapters?limit=100&order=asc&tlang=en"}
+ ],
+ "root": "https://weebdex.org",
+ "status": 0,
+ "subcategory": "manga"
+}]

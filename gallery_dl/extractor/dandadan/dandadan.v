@@ -7,7 +7,9 @@
 // Extractors for https://dandadan.net/
 module dandadan
 
-import gallery_dl.extractor { Class }
+import gallery_dl.extractor { Class, Site }
+import gallery_dl.text
+import gallery_dl.value { Emit, Value, new_dict, v }
 
 const base_pattern = r'(?:https?://)?(?:www\.)?dandadan\.net'
 
@@ -25,7 +27,9 @@ pub const classes = [
 		root:     'https://dandadan.net'
 		pattern:  base_pattern + '(/manga/dandadan-chapter-([^/?#]+)/?)'
 		example:  'https://dandadan.net/manga/dandadan-chapter-123/'
-		new:      extractor.unported
+		new:      fn () Site {
+			return &DandadanChapter{}
+		}
 	},
 	Class{
 		...site
@@ -35,6 +39,55 @@ pub const classes = [
 		chapterclass:     'DandadanChapterExtractor'
 		pattern:          base_pattern + '(/)'
 		example:          'https://dandadan.net/'
-		new:              extractor.unported
+		new:              fn () Site {
+			return &DandadanManga{}
+		}
 	},
 ]
+
+struct DandadanChapter {
+	extractor.GalleryExtractor
+}
+
+fn (mut x DandadanChapter) items() ! {
+	extractor.gallery_items(mut x)!
+}
+
+fn (mut x DandadanChapter) metadata(page string) !Value {
+	chapter, sep, minor := text.partition(text.extr(page, 'hapter ', ' - '), '.')
+	return value.dict({
+		'manga':         v('Dandadan')
+		'chapter':       v(text.parse_int(chapter))
+		'chapter_minor': v(sep + minor)
+		'lang':          v('en')
+	})
+}
+
+fn (mut x DandadanChapter) images(page string, emit Emit) ! {
+	figures := text.extract_iter(page, '<figure', '</figure>')
+	for figure in figures {
+		emit(extractor.image(text.extr(figure, 'src="', '"')))!
+	}
+
+	if figures.len > 0 {
+		return
+	}
+
+	for src in text.extract_iter(page, '<img decoding="async" class="aligncenter" src="', '"') {
+		emit(extractor.image(src))!
+	}
+}
+
+struct DandadanManga {
+	extractor.MangaExtractor
+}
+
+fn (mut x DandadanManga) items() ! {
+	extractor.manga_items(mut x)!
+}
+
+fn (mut x DandadanManga) chapters(page string) ![]Value {
+	data := new_dict()
+	return text.extract_iter(page, '<li id="su-post', '</li>').map(extractor.chapter(text.extr(it,
+		'href="', '"'), data))
+}

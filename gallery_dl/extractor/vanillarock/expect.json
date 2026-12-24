@@ -1,0 +1,102 @@
+[{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "vanillarock",
+ "class": "VanillarockPostExtractor",
+ "directory": ["{category}", "{path}"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "date": {"$date": "2025-01-15T10:20:00"}, "path": "some-title", "tags": ["one", "two & 2", "three"], "title": "Some & Title"}],
+  ["url", "https://example.org/up/1.JPG", {"count": 2, "date": {"$date": "2025-01-15T10:20:00"}, "extension": "jpg", "filename": "1", "num": 1, "path": "some-title", "tags": ["one", "two & 2", "three"], "title": "Some & Title"}],
+  ["url", "https://example.org/up/two.png", {"count": 2, "date": {"$date": "2025-01-15T10:20:00"}, "extension": "png", "filename": "two", "num": 2, "path": "some-title", "tags": ["one", "two & 2", "three"], "title": "Some & Title"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vanilla-rock.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vanilla-rock.com/some-title"}
+ ],
+ "root": "https://vanilla-rock.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "vanillarock",
+ "class": "VanillarockPostExtractor",
+ "directory": ["{category}", "{path}"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "date": {"$date": null}, "path": "%E3%81%82", "tags": [], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vanilla-rock.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vanilla-rock.com/%E3%81%82"}
+ ],
+ "root": "https://vanilla-rock.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "vanillarock",
+ "class": "VanillarockPostExtractor",
+ "directory": ["{category}", "{path}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://vanilla-rock.com/missing'"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vanilla-rock.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vanilla-rock.com/missing"}
+ ],
+ "root": "https://vanilla-rock.com",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "vanillarock",
+ "class": "VanillarockTagExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://vanilla-rock.com/a", {"_extractor": "VanillarockPostExtractor"}],
+  ["queue", "https://vanilla-rock.com/b", "="],
+  ["queue", "https://vanilla-rock.com/c", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vanilla-rock.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vanilla-rock.com/tag/some/tag"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://vanilla-rock.com/tag/some/tag/page/2?a=1&b=2"}
+ ],
+ "root": "https://vanilla-rock.com",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "vanillarock",
+ "class": "VanillarockTagExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://vanilla-rock.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://vanilla-rock.com/category/empty"}
+ ],
+ "root": "https://vanilla-rock.com",
+ "status": 0,
+ "subcategory": "tag"
+}]

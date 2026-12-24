@@ -1,0 +1,72 @@
+{
+ "cases": [
+  {"url": "https://www.weasyl.com/~someuser/submissions/12/some-title", "options": {"api-key": "KEY"},
+   "responses": [
+    {"url": "https://www.weasyl.com/api/submissions/12/view", "json": {"submitid": 12, "title": "Title 12", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"submission": [{"mediaid": 12, "url": "https://cdn.example.org/~someuser/12/some%20name-12.PNG"}]}, "tags": ["a"], "folder_name": "Some Folder"}}
+   ]},
+  {"url": "https://www.weasyl.com/submission/13",
+   "responses": [
+    {"url": "https://www.weasyl.com/api/submissions/13/view", "json": {"submitid": 13, "title": "Title 13", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {}, "tags": ["a"], "folder_name": "Some Folder"}}
+   ]},
+  {"url": "weasyl.com/view/14/x",
+   "responses": [
+    {"url": "https://www.weasyl.com/api/submissions/14/view", "json": {"submitid": 14, "title": "Title 14", "owner_login": "someuser", "posted_at": null, "media": {"submission": [{"mediaid": 14, "url": "https://cdn.example.org/~someuser/14/some%20name-14.PNG"}]}, "tags": ["a"], "folder_name": "Some Folder"}}
+   ]},
+  {"url": "https://www.weasyl.com/~someuser",
+   "responses": [
+    {"url": "https://www.weasyl.com/api/users/someuser/gallery", "json": {"submissions": [{"submitid": 1, "title": "Title 1", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"submission": [{"mediaid": 1, "url": "https://cdn.example.org/~someuser/1/some%20name-1.PNG"}]}}, {"submitid": 2, "title": "Title 2", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"thumbnail": []}}, {"submitid": 3, "title": "Title 3", "owner_login": "someuser", "posted_at": "unknown", "media": {"submission": [{"mediaid": 3, "url": "https://cdn.example.org/~someuser/3/some%20name-3.PNG"}]}}], "nextid": 3, "backid": null}},
+    {"url": "https://www.weasyl.com/api/users/someuser/gallery?nextid=3", "json": {"submissions": [{"submitid": 4, "title": "Title 4", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"submission": [{"mediaid": 4, "url": "https://cdn.example.org/~someuser/4/some%20name-4.PNG"}]}}], "nextid": null}}
+   ]},
+  {"url": "https://www.weasyl.com/submissions/someuser/", "options": {"metadata": true, "api-key": "KEY"},
+   "responses": [
+    {"url": "https://www.weasyl.com/api/users/someuser/gallery", "json": {"submissions": [{"submitid": 5, "title": "Title 5", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"submission": [{"mediaid": 5, "url": "https://cdn.example.org/~someuser/5/some%20name-5.PNG"}]}}, {"submitid": 6, "title": "Title 6", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"submission": [{"mediaid": 6, "url": "https://cdn.example.org/~someuser/6/some%20name-6.PNG"}]}}], "nextid": null}},
+    {"url": "https://www.weasyl.com/api/submissions/5/view", "json": {"submitid": 5, "title": "Title 5", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"submission": [{"mediaid": 5, "url": "https://cdn.example.org/~someuser/5/some%20name-5.PNG"}]}, "tags": ["a"], "folder_name": "Some Folder"}},
+    {"url": "https://www.weasyl.com/api/submissions/6/view", "json": {"submitid": 6, "title": "Title 6", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {}, "tags": ["a"], "folder_name": "Some Folder"}}
+   ]},
+  {"url": "https://www.weasyl.com/submissions/someuser",
+   "responses": [
+    {"url": "https://www.weasyl.com/api/users/someuser/gallery", "json": {"error": {"code": 1}}}
+   ]},
+  {"url": "https://www.weasyl.com/submissions/someuser?folderid=678",
+   "responses": [
+    {"url": "https://www.weasyl.com/api/users/someuser/gallery?folderid=678", "json": {"submissions": [{"submitid": 7, "title": "Title 7", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {}}, {"submitid": 8, "title": "Title 8", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"submission": [{"mediaid": 8, "url": "https://cdn.example.org/~someuser/8/some%20name-8.PNG"}]}}, {"submitid": 9, "title": "Title 9", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"submission": [{"mediaid": 9, "url": "https://cdn.example.org/~someuser/9/some%20name-9.PNG"}]}}], "nextid": 9}},
+    {"url": "https://www.weasyl.com/api/submissions/8/view", "json": {"submitid": 8, "title": "Title 8", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"submission": [{"mediaid": 8, "url": "https://cdn.example.org/~someuser/8/some%20name-8.PNG"}]}, "tags": ["a"], "folder_name": "Some Folder"}},
+    {"url": "https://www.weasyl.com/api/users/someuser/gallery?nextid=9&folderid=678", "json": {"submissions": [{"submitid": 10, "title": "Title 10", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"submission": [{"mediaid": 10, "url": "https://cdn.example.org/~someuser/10/some%20name-10.PNG"}]}}], "nextid": null}}
+   ]},
+  {"url": "https://www.weasyl.com/submissions/someuser?folderid=1",
+   "responses": [
+    {"url": "https://www.weasyl.com/api/users/someuser/gallery?folderid=1", "json": {"submissions": [], "nextid": null}}
+   ]},
+  {"url": "https://www.weasyl.com/journal/21/some-title",
+   "responses": [
+    {"url": "https://www.weasyl.com/api/journals/21/view", "json": {"journalid": 21, "title": "Journal 21", "owner_login": "someuser", "content": "<p>text 21</p>", "posted_at": "2025-01-15T10:20:30.123456"}}
+   ]},
+  {"url": "https://www.weasyl.com/journal/22",
+   "responses": [
+    {"url": "https://www.weasyl.com/api/journals/22/view", "json": {"journalid": 22, "title": "Journal 22", "owner_login": "someuser", "content": null, "posted_at": "2025-01-15T10:20:30.123456"}}
+   ]},
+  {"url": "https://www.weasyl.com/journals/someuser",
+   "responses": [
+    {"url": "https://www.weasyl.com/journals/someuser", "text": "<a href=\"/journal/23/a\">a</a><a href=\"/journal/24/b\">b</a>"},
+    {"url": "https://www.weasyl.com/api/journals/23/view", "json": {"journalid": 23, "title": "Journal 23", "owner_login": "someuser", "content": "<p>text 23</p>", "posted_at": "2025-01-15T10:20:30.123456"}},
+    {"url": "https://www.weasyl.com/api/journals/24/view", "json": {"journalid": 24, "title": "Journal 24", "owner_login": "someuser", "content": "<p>text 24</p>", "posted_at": "2025-01-15T10:20:30.123456"}}
+   ]},
+  {"url": "https://www.weasyl.com/favorites?userid=12345",
+   "responses": [
+    {"url": "https://www.weasyl.com/favorites?userid=12345&feature=submit", "text": "<a href=\"/submissions/1/no\">x</a><a href=\"/~some_owner\">x</a><div id=\"favorites-content\"><a href=\"/~x/submissions/31/slug\"><img></a><a href=\"/~x/submissions/31/slug\">x</a><a href=\"/~x/submissions/32/slug\"><img></a><a href=\"/~x/submissions/32/slug\">x</a><a href=\"/favorites?userid=12345&amp;feature=submit&amp;nextid=32\">Next (5)</a>"},
+    {"url": "https://www.weasyl.com/api/submissions/31/view", "json": {"submitid": 31, "title": "Title 31", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"submission": [{"mediaid": 31, "url": "https://cdn.example.org/~someuser/31/some%20name-31.PNG"}]}, "tags": ["a"], "folder_name": "Some Folder"}},
+    {"url": "https://www.weasyl.com/api/submissions/32/view", "json": {"submitid": 32, "title": "Title 32", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {}, "tags": ["a"], "folder_name": "Some Folder"}},
+    {"url": "https://www.weasyl.com/favorites?userid=12345&feature=submit&nextid=32", "text": "<a href=\"/submissions/1/no\">x</a><a href=\"/~other\">x</a><div id=\"favorites-content\"><a href=\"/~x/submissions/32/slug\"><img></a><a href=\"/~x/submissions/32/slug\">x</a><a href=\"/~x/submissions/33/slug\"><img></a><a href=\"/~x/submissions/33/slug\">x</a>"},
+    {"url": "https://www.weasyl.com/api/submissions/33/view", "json": {"submitid": 33, "title": "Title 33", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"submission": [{"mediaid": 33, "url": "https://cdn.example.org/~someuser/33/some%20name-33.PNG"}]}, "tags": ["a"], "folder_name": "Some Folder"}}
+   ]},
+  {"url": "https://www.weasyl.com/favorites/some_user",
+   "responses": [
+    {"url": "https://www.weasyl.com/favorites/some_user?feature=submit", "text": "<a href=\"/submissions/1/no\">x</a><a href=\"/~some_owner\">x</a><div id=\"favorites-content\"><a href=\"/~x/submissions/34/slug\"><img></a><a href=\"/~x/submissions/34/slug\">x</a><a href=\"/~x/submissions/34/slug\"><img></a><a href=\"/~x/submissions/34/slug\">x</a>"},
+    {"url": "https://www.weasyl.com/api/submissions/34/view", "json": {"submitid": 34, "title": "Title 34", "owner_login": "someuser", "posted_at": "2025-01-15T10:20:30Z", "media": {"submission": [{"mediaid": 34, "url": "https://cdn.example.org/~someuser/34/some%20name-34.PNG"}]}, "tags": ["a"], "folder_name": "Some Folder"}}
+   ]},
+  {"url": "https://www.weasyl.com/favorites/none",
+   "responses": [
+    {"url": "https://www.weasyl.com/favorites/none?feature=submit", "text": "x"}
+   ]}
+ ]
+}

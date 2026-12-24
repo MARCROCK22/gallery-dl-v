@@ -1,0 +1,14 @@
+{
+ "cases": [
+  {"url": "https://picarto.tv/someone/gallery",
+   "responses": [
+    {"url": "https://ptvintern.picarto.tv/api/channel-gallery?first=30&page=1&filter_params%5Balbum_id%5D=&filter_params%5Bchannel_name%5D=someone&filter_params%5Bq%5D=&filter_params%5Bvisibility%5D=&order_by%5Bfield%5D=published_at&order_by%5Border%5D=DESC", "json": [{"id": 1, "title": "t1", "created_at": "2020-01-02 03:04:05", "default_image": {"name": "a/one.JPG", "id": 5}, "channel": {"name": "someone"}, "variations": [{"id": 11, "default_image": {"name": "a/two.png"}}, {"id": 12, "default_image": {"name": "three"}}]}, {"id": 2, "title": "t2", "created_at": "2020-01-02 03:04:05", "default_image": null, "channel": {"name": "someone"}, "variations": [{"id": 21, "default_image": {"name": "x.png"}}]}, {"id": 3, "title": "t3", "created_at": "2020-01-02 03:04:05", "default_image": {"name": "b.jpg"}, "channel": {"name": "someone"}}]},
+    {"url": "https://ptvintern.picarto.tv/api/channel-gallery?first=30&page=2&filter_params%5Balbum_id%5D=&filter_params%5Bchannel_name%5D=someone&filter_params%5Bq%5D=&filter_params%5Bvisibility%5D=&order_by%5Bfield%5D=published_at&order_by%5Border%5D=DESC", "json": [{"id": 4, "title": "t4", "created_at": "2020-01-02 03:04:05", "default_image": {"name": "c.jpg"}, "channel": {"name": "someone"}, "variations": []}]},
+    {"url": "https://ptvintern.picarto.tv/api/channel-gallery?first=30&page=3&filter_params%5Balbum_id%5D=&filter_params%5Bchannel_name%5D=someone&filter_params%5Bq%5D=&filter_params%5Bvisibility%5D=&order_by%5Bfield%5D=published_at&order_by%5Border%5D=DESC", "json": []}
+   ]},
+  {"url": "picarto.tv/someone/gallery/title/",
+   "responses": [
+    {"url": "https://ptvintern.picarto.tv/api/channel-gallery?first=30&page=1&filter_params%5Balbum_id%5D=&filter_params%5Bchannel_name%5D=someone&filter_params%5Bq%5D=&filter_params%5Bvisibility%5D=&order_by%5Bfield%5D=published_at&order_by%5Border%5D=DESC", "json": [{"id": 5, "title": "t5", "created_at": "2020-01-02 03:04:05", "default_image": {"name": null}, "channel": {"name": "someone"}}]}
+   ]}
+ ]
+}

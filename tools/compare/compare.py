@@ -174,9 +174,8 @@ def main():
     commands = (
         [sys.executable, "-c", f"import sys; sys.path[:0] = [{upstream!r}]; "
          # an executable of a release
-         f"python = sys.executable; sys.executable = {program!r}; sys.argv[0] = 'gallery-dl'; "
-         "import gallery_dl.util; gallery_dl.util.EXECUTABLE = True; import gallery_dl.config; "
-         "sys.executable = python; sys.exit(gallery_dl.main())"],
+         f"sys.executable = {program!r}; sys.argv[0] = 'gallery-dl'; "
+         "import gallery_dl.util; gallery_dl.util.EXECUTABLE = True; sys.exit(gallery_dl.main())"],
         [program],
     )
     workers = queue.Queue()

@@ -2,6 +2,7 @@ module main
 
 import os
 import gallery_dl.cli
+import gallery_dl.downloader.ytdl as _
 import gallery_dl.sites
 
 fn main() {

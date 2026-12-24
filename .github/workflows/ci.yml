@@ -66,3 +66,4 @@ jobs:
       - run: python3 tools/gen-docs.py build/upstream && git diff --exit-code
       - run: python3 tools/gen-downloader-tests.py build/upstream && git diff --exit-code
       - run: python3 tools/gen-postprocessor-tests.py build/upstream && git diff --exit-code
+      - run: python3 tools/gen-ytdl-tests.py build/upstream && git diff --exit-code

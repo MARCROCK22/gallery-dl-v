@@ -1,0 +1,46 @@
+{
+ "cases": [
+  {"url": "https://gall.dcinside.com/mgallery/board/view?id=board1&no=12345",
+   "responses": [
+    {"url": "https://gall.dcinside.com/mgallery/board/view?id=board1&no=12345", "text": "<script type=\"application/ld+json\">{\"headline\":\"A \"quoted\" title - 갤러리\",\r\n\"articleBody\":\"Some \"text\" 호시노\",\r\n\"datePublished\":\"2026-07-11T14:40:41+09:00\",\r\n\"image\":{\r\n\"@type\":\"ImageObject\",\"URL\":\"https://example.org/first.png?a=1\"\r\n},\"author\":{\"name\":\"유람\",\r\n\"url\":\"https://gallog.dcinside.com/user1\"},\"interactionStatistic\":[{\"userInteractionCount\": 25 },{\"userInteractionCount\": 3500 }]}</script><div class=\"write_div\" style=\"x\"><p>text</p><img src=\"https://dcimg.example.org/viewimage.php?id=fid1&amp;no=k1\" alt=\"alt1\" onclick=\"javascript:imgPop('https://image.dcinside.com/viewimagePop.php?no=key1','image')\"><img src=\"https://dcimg.example.org/lazy.gif\" data-original=\"https://dcimg.example.org/viewimage.php?id=fid2&amp;no=k2\" onclick=\"javascript:imgPop('https://image.dcinside.com/viewimagePop.php?no=key2','image')\"><img src='https://cdn.example.org/single/3.jpg?x&amp;y'><img src=\"https://cdn.example.org/4.jpg\" alt=\"4\" onclick=\"javascript:imgPop('https://image.dcinside.com/viewimagePop.php?no=key4','image')\"><img alt=\"empty\"></div><div class=\"appending_file_box\"><ul><li><a href=\"https://image.dcinside.com/download.php?no=key1&f_no=some%20file%20%ED%98%B8.PNG\">x</a><a href=\"https://image.dcinside.com/download.php?no=key4&f_no=a&amp;b\">x</a></li></ul></div>"}
+   ]},
+  {"url": "https://gall.dcinside.com/board/view/?id=board1&no=12345&page=2#x", "options": {"page-reverse": true},
+   "responses": [
+    {"url": "https://gall.dcinside.com/board/view/?id=board1&no=12345&page=2", "text": "<script type=\"application/ld+json\">{\"headline\":\"A \"quoted\" title - 갤러리\",\r\n\"articleBody\":\"Some \"text\" 호시노\",\r\n\"datePublished\":\"2026-07-11T14:40:41+09:00\",\r\n\"image\":{\r\n\"@type\":\"ImageObject\",\"URL\":\"https://example.org/first.png?a=1\"\r\n},\"author\":{\"name\":\"유람\",\r\n\"url\":\"https://gallog.dcinside.com/user1\"},\"interactionStatistic\":[{\"userInteractionCount\": 25 },{\"userInteractionCount\": 3500 }]}</script><div class=\"write_div\" style=\"x\"><p>text</p><img src=\"https://dcimg.example.org/viewimage.php?id=fid1&amp;no=k1\" alt=\"alt1\" onclick=\"javascript:imgPop('https://image.dcinside.com/viewimagePop.php?no=key1','image')\"><img src=\"https://dcimg.example.org/lazy.gif\" data-original=\"https://dcimg.example.org/viewimage.php?id=fid2&amp;no=k2\" onclick=\"javascript:imgPop('https://image.dcinside.com/viewimagePop.php?no=key2','image')\"><img src='https://cdn.example.org/single/3.jpg?x&amp;y'><img src=\"https://cdn.example.org/4.jpg\" alt=\"4\" onclick=\"javascript:imgPop('https://image.dcinside.com/viewimagePop.php?no=key4','image')\"><img alt=\"empty\"></div>"}
+   ]},
+  {"url": "gall.dcinside.com/board/view/?no=x",
+   "responses": [
+    {"url": "https://gall.dcinside.com/board/view/?no=x", "text": "<script type=\"application/ld+json\">{\"headline\":\"A \"quoted\" title - 갤러리\",\r\n\"articleBody\":\"Some \"text\" 호시노\",\r\n\"datePublished\":\"2026-07-11T14:40:41+09:00\",\r\n\"image\":{\r\n\"@type\":\"ImageObject\",\"URL\":\"https://example.org/first.png?a=1\"\r\n},\"author\":{\"name\":\"유람\",\r\n\"url\":\"https://gallog.dcinside.com/user1\"},\"interactionStatistic\":[{\"userInteractionCount\": 25 },{\"userInteractionCount\": 3500 }]}</script><div class=\"write_div\" style=\"x\">text only</div>"}
+   ]},
+  {"url": "https://gall.dcinside.com/board/view?id=board1&no=6",
+   "responses": [
+    {"url": "https://gall.dcinside.com/board/view?id=board1&no=6", "text": "<script type=\"application/ld+json\">{\"headline\":\"A \"quoted\" title - 갤러리\",\r\n\"articleBody\":\"Some \"text\" 호시노\",\r\n\"datePublished\":\"2026-07-11T14:40:41+09:00\",\r\n\"image\":{\r\n\"@type\":\"ImageObject\",\"URL\":\"https://example.org/first.png?a=1\"\r\n},\"author\":{\"name\":\"유람\",\r\n\"url\":\"https://gallog.dcinside.com/user1\"},\"interactionStatistic\":[{\"userInteractionCount\": 25 },{\"userInteractionCount\": 3500 }]}</script>"}
+   ]},
+  {"url": "https://gall.dcinside.com/board/view?id=board1&no=7",
+   "responses": [
+    {"url": "https://gall.dcinside.com/board/view?id=board1&no=7", "text": "\"image\":{}"}
+   ]},
+  {"url": "https://gall.dcinside.com/board/view?id=board1&no=8",
+   "responses": [
+    {"url": "https://gall.dcinside.com/board/view?id=board1&no=8", "text": ""}
+   ]},
+  {"url": "https://gall.dcinside.com/board/view?id=board1&no=9",
+   "responses": [
+    {"url": "https://gall.dcinside.com/board/view?id=board1&no=9", "text": "", "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://gallog.dcinside.com/user1",
+   "responses": [
+    {"url": "https://gallog.dcinside.com/user1/posting?p=1", "text": "<ul><li><a class=\"link \" href=\"https://gall.dcinside.com/mgallery/board/view?id=b&amp;no=1\">x</a></li><li><a class=\"link \" href=\"https://gall.dcinside.com/mgallery/board/view?id=b&amp;no=2\">x</a></li></ul><em>1</em><a href=\"?p=2\">2</a>"},
+    {"url": "https://gallog.dcinside.com/user1/posting?p=2", "text": "<ul><li><a class=\"link \" href=\"https://gall.dcinside.com/mgallery/board/view?id=b&amp;no=3\">x</a></li></ul><em>1</em>"}
+   ]},
+  {"url": "https://gallog.dcinside.com/user1/posting?p=4",
+   "responses": [
+    {"url": "https://gallog.dcinside.com/user1/posting?p=4", "text": ""}
+   ]},
+  {"url": "gallog.dcinside.com/user1/posting/index/?cno=5",
+   "responses": [
+    {"url": "https://gallog.dcinside.com/user1/posting/index?cno=5&p=1", "text": "<ul><li><a class=\"link \" href=\"https://gall.dcinside.com/mgallery/board/view?id=b&amp;no=1\">x</a></li></ul><em>1</em><a href=\"?p=2\">2</a>"},
+    {"url": "https://gallog.dcinside.com/user1/posting/index?cno=5&p=2", "text": "<ul></ul><em>1</em>"}
+   ]}
+ ]
+}

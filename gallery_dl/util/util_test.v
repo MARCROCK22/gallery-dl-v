@@ -4,6 +4,7 @@ module util
 import math
 import os
 import rand
+import gallery_dl.http
 import gallery_dl.text
 import gallery_dl.value { Value, new_dict, new_list, v }
 
@@ -60,11 +61,16 @@ fn test_b36() {
 	assert b36encode(123) == '3f'
 	assert b36encode(1234567890) == 'kf12oi'
 
-	assert b36decode('') == 0
-	assert b36decode('g') == 16
-	assert b36decode('11') == 37
-	assert b36decode('3f') == 123
-	assert b36decode('kf12oi') == 1234567890
+	assert b36decode('')! == v(0)
+	assert b36decode('g')! == v(16)
+	assert b36decode('11')! == v(37)
+	assert b36decode('3f')! == v(123)
+	assert b36decode('kf12oi')! == v(1234567890)
+	if n := b36decode('a-b') {
+		assert false, n.repr()
+	} else {
+		assert err.msg() == "invalid literal for int() with base 36: 'a-b'"
+	}
 }
 
 fn test_decrypt_xor() {
@@ -379,6 +385,83 @@ fn test_json() {
 }
 '
 	assert dump_json(d, indent: -1) == '{"a": {}, "b": [1, {"c": "\\u00e4"}]}\n'
+}
+
+fn cookie(name string, val string, domain string, path string, secure bool, expires ?i64) http.Cookie {
+	return http.Cookie{
+		name:               name
+		value:              val
+		domain:             domain
+		domain_specified:   domain.starts_with('.')
+		domain_initial_dot: domain.starts_with('.')
+		path:               path
+		secure:             secure
+		expires:            expires
+	}
+}
+
+fn cookies_txt() []http.Cookie {
+	return [
+		cookie('n1', 'v1', '.example.org', '/', false, none),
+		cookie('n2', 'v2', '.example.org', '/', true, 2145945600),
+		http.Cookie{
+			...cookie('n3', '', '.example.org', '/path', false, none)
+			no_value: true
+		},
+		cookie('n4', '', 'www.example.org', '/', false, none),
+		cookie('n5', 'v5', 'www.example.org', '/path', false, 100),
+	]
+}
+
+fn test_cookiestxt_load() {
+	for content in ['', '\n\n\n', '$ Comment', '# Comment', ' # Comment \n\n $ Comment '] {
+		assert cookiestxt_load(content)! == []
+	}
+	assert cookiestxt_load('.example.org\tTRUE\t/\tTRUE\t0\tname\tvalue')! == [
+		cookie('name', 'value', '.example.org', '/', true, none),
+	]
+	assert cookiestxt_load('.example.org\tTRUE\t/\tTRUE\t\tname\t')! == [
+		cookie('name', '', '.example.org', '/', true, none),
+	]
+	assert cookiestxt_load('\tTRUE\t/\tTRUE\t\tname\t')! == [
+		http.Cookie{
+			...cookie('name', '', '', '/', true, none)
+			domain_specified: true
+		},
+	]
+	assert cookiestxt_load('# Netscape HTTP Cookie File
+
+# default
+.example.org	TRUE	/	FALSE	0	n1	v1
+.example.org	TRUE	/	TRUE	2145945600	n2	v2
+.example.org	TRUE	/path	FALSE	0		n3
+
+  # # extra # #  
+www.example.org	FALSE	/	FALSE		n4	
+www.example.org	FALSE	/path	FALSE	100	n5	v5
+')! == cookies_txt()
+
+	if _ := cookiestxt_load('example.org\tTRUE\t/\tTRUE\t0\tname') {
+		assert false
+	} else {
+		assert value.error_name(err) == 'ValueError'
+	}
+}
+
+fn test_cookiestxt_store() {
+	header := '# Netscape HTTP Cookie File\n\n'
+	assert cookiestxt_store([]) == header
+	assert cookiestxt_store([cookie('name', 'value', '.example.org', '/', true, none)]) == header +
+		'.example.org\tTRUE\t/\tTRUE\t0\tname\tvalue\n'
+
+	mut cookies := cookies_txt()
+	cookies << cookie('n6', 'v6', '', '/', true, none)
+	assert cookiestxt_store(cookies) == header + '.example.org	TRUE	/	FALSE	0	n1	v1
+.example.org	TRUE	/	TRUE	2145945600	n2	v2
+.example.org	TRUE	/path	FALSE	0		n3
+www.example.org	FALSE	/	FALSE	0	n4	
+www.example.org	FALSE	/path	FALSE	100	n5	v5
+'
 }
 
 fn test_basic_auth() {

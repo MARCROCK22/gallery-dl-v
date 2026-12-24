@@ -275,3 +275,12 @@ fn test_config_files() {
 		}
 	}
 }
+
+// The files in docs/ are valid.
+fn test_docs() {
+	docs := os.join_path(os.dir(os.dir(os.dir(@FILE))), 'docs')
+	for name in ['gallery-dl.conf', 'gallery-dl-example.conf'] {
+		cfg := util.json_loads(os.read_file(os.join_path(docs, name))!)!
+		assert cfg.kind == .dict && cfg.truthy(), name
+	}
+}

@@ -94,8 +94,12 @@ fn test_classes() {
 
 fn test_modules() {
 	assert v(extractor.modules()).repr() == v(rows('modules.json')).repr()
-	for name, _ in docs {
+	mut seen := map[string]string{}
+	for name, doc in docs {
 		assert extractor.class_named(name) != none, name
+		// Ensure docstring uniqueness
+		assert doc !in seen, '${name} <-> ${seen[doc]}'
+		seen[doc] = name
 	}
 }
 

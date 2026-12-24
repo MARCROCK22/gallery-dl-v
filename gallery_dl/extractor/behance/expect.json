@@ -112,6 +112,85 @@
  "category": "behance",
  "class": "BehanceGalleryExtractor",
  "directory": ["{category}", "{owners:J, }", "{id} {name}"],
+ "filename": "{category}_{id}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "creator": {"id": 3, "name": "someone", "url": "https://www.behance.net/someone"}, "date": {"$date": "2017-07-14T02:40:00"}, "fields": ["Photo", "Art"], "gallery_id": 123, "id": 123, "matureAccess": "allowed", "modules": [], "name": "Some Name", "owners": ["Some One", "Other"], "publishedOn": 1500000000, "tags": ["one", "two"], "title": "Some Name", "url": "https://www.behance.net/gallery/123/Some-Name", "user": "Some One, Other"}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "cookie": "bcp=00000000-0000-4000-8000-000000000000; gk_suid=50010966; gki=feature_progressive_profile:false,; gpv=behance.net:profile:default", "priority": "u=0, i", "referer": "https://www.behance.net/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "none", "sec-fetch-user": "?1", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.behance.net/gallery/123/a"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "cookie": "bcp=00000000-0000-4000-8000-000000000000; js_challenge_value=abc123; gk_suid=50010966; gki=feature_progressive_profile:false,; gpv=behance.net:profile:default", "priority": "u=0, i", "referer": "https://www.behance.net/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "none", "sec-fetch-user": "?1", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.behance.net/gallery/123/a"}
+ ],
+ "root": "https://www.behance.net",
+ "status": 4,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "behance",
+ "class": "BehanceGalleryExtractor",
+ "directory": ["{category}", "{owners:J, }", "{id} {name}"],
+ "error": ["HttpError", "'403 Forbidden' for 'https://www.behance.net/gallery/123/a'"],
+ "filename": "{category}_{id}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "cookie": "bcp=00000000-0000-4000-8000-000000000000; gk_suid=50010966; gki=feature_progressive_profile:false,; gpv=behance.net:profile:default", "priority": "u=0, i", "referer": "https://www.behance.net/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "none", "sec-fetch-user": "?1", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.behance.net/gallery/123/a"},
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "cookie": "bcp=00000000-0000-4000-8000-000000000000; js_challenge_value=abc123; gk_suid=50010966; gki=feature_progressive_profile:false,; gpv=behance.net:profile:default", "priority": "u=0, i", "referer": "https://www.behance.net/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "none", "sec-fetch-user": "?1", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.behance.net/gallery/123/a"}
+ ],
+ "root": "https://www.behance.net",
+ "status": 4,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "behance",
+ "class": "BehanceGalleryExtractor",
+ "directory": ["{category}", "{owners:J, }", "{id} {name}"],
+ "error": ["HttpError", "'403 Forbidden' for 'https://www.behance.net/gallery/123/a'"],
+ "filename": "{category}_{id}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "cookie": "bcp=00000000-0000-4000-8000-000000000000; gk_suid=50010966; gki=feature_progressive_profile:false,; gpv=behance.net:profile:default", "priority": "u=0, i", "referer": "https://www.behance.net/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "none", "sec-fetch-user": "?1", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.behance.net/gallery/123/a"}
+ ],
+ "root": "https://www.behance.net",
+ "status": 4,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "behance",
+ "class": "BehanceGalleryExtractor",
+ "directory": ["{category}", "{owners:J, }", "{id} {name}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://www.behance.net/gallery/123/a'"],
+ "filename": "{category}_{id}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9", "connection": "keep-alive", "cookie": "bcp=00000000-0000-4000-8000-000000000000; gk_suid=50010966; gki=feature_progressive_profile:false,; gpv=behance.net:profile:default", "priority": "u=0, i", "referer": "https://www.behance.net/", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", "sec-fetch-site": "none", "sec-fetch-user": "?1", "te": "trailers", "upgrade-insecure-requests": "1", "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.behance.net/gallery/123/a"}
+ ],
+ "root": "https://www.behance.net",
+ "status": 4,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "behance",
+ "class": "BehanceGalleryExtractor",
+ "directory": ["{category}", "{owners:J, }", "{id} {name}"],
  "error": ["AuthorizationError", "Mature content blocked in account settings"],
  "filename": "{category}_{id}_{num:>02}.{extension}",
  "kwdict": {},

@@ -45,7 +45,7 @@ pub fn (m HeaderMap) headers() Headers {
 				if val.is_none() {
 					h.set_none(name)
 				} else if val.kind == .bytes {
-					h.set(name, decode_latin1(val.s))
+					h.set(name, decode_latin1(val.s.bytes()))
 				} else {
 					h.set(name, val.str())
 				}

@@ -1,5 +1,5 @@
 // The parser of the command line: what gallery-dl uses of Python's argparse module, with its
-// messages and its quirks.
+// messages and its quirks. They are those of Python 3.13; 3.10 differs in a few wrong command lines.
 module argparse
 
 import os
@@ -35,7 +35,8 @@ pub enum Type {
 
 // ActionFn is what a custom action does with the values of an argument: an Action's __call__.
 // `ns` is the namespace, a dict.
-pub type ActionFn = fn (p &Parser, ns Value, a &Action, values Value) !
+// V bug: https://github.com/vlang/v/issues/35888 (`Value` without its module)
+pub type ActionFn = fn (p &Parser, ns value.Value, a &Action, values value.Value) !
 
 // Action is what happens for an argument.
 @[heap; params]
@@ -175,7 +176,14 @@ pub fn (p &Parser) parse_args(args []string) !Value {
 struct Match {
 	action       ?&Action // none for an unknown option
 	option       string
+	sep          string // '=' if there is one before the value
 	explicit_arg ?string
+}
+
+// Taken is an option with its arguments.
+struct Taken {
+	action &Action
+	args   []string
 }
 
 // Run is the parsing of a list of arguments.
@@ -187,7 +195,7 @@ mut:
 	// what each argument is: 'O' for an option, 'A' for any other, and '-' for the '--' that makes
 	// all those after it 'A'
 	pattern     []u8
-	options     map[int]Match
+	options     map[int][]Match // more than one for an ambiguous option
 	positionals []&Action
 	extras      []string
 }
@@ -201,12 +209,9 @@ fn (mut r Run) run() ! {
 			r.pattern << `-`
 		} else {
 			matches := r.p.parse_optional(arg)
-			if matches.len > 1 {
-				return r.p.error('ambiguous option: ${arg} could match ${matches.map(it.option).join(', ')}')
-			}
-			if matches.len == 1 {
+			if matches.len > 0 {
 				r.pattern << `O`
-				r.options[i] = matches[0]
+				r.options[i] = matches
 				last = i
 			} else {
 				r.pattern << `A`
@@ -240,41 +245,50 @@ fn (mut r Run) run() ! {
 
 // consume_optional takes the action of the option at an index, and returns where its arguments end.
 fn (mut r Run) consume_optional(start int) !int {
-	m := r.options[start] or { Match{} }
+	matches := r.options[start] or { []Match{} }
+	if matches.len > 1 {
+		names := matches.map(it.option).join(', ')
+		return r.p.error('ambiguous option: ${r.args[start]} could match ${names}')
+	}
+	m := matches[0]
 	mut action := m.action or {
 		r.extras << r.args[start]
 		return start + 1
 	}
 	mut option := m.option
+	mut sep := m.sep
 	mut explicit_arg := m.explicit_arg
-	mut flags := []&Action{} // -xyz is the same as -x -y -z if no args are required
-	mut args := []string{}
+	mut taken := []Taken{} // -xyz is the same as -x -y -z if no args are required
 	mut stop := start + 1
 	for {
-		if arg := explicit_arg {
-			count := r.p.match_argument(action, [u8(`A`)])!
-			if count == 1 {
-				args = [arg]
-				break
-			}
-			key := '-' + arg#[..1]
-			if count != 0 || option.starts_with('--') || arg == '' || key !in r.p.options {
-				return r.p.argument_error(action, 'ignored explicit argument ${value.str_repr(arg)}')
-			}
-			flags << action
-			option = key
-			action = r.p.options[key] or { action }
-			explicit_arg = if arg.len > 1 { ?string(arg[1..]) } else { none }
-		} else {
+		arg := explicit_arg or {
+			// the arguments are the following strings
 			stop += r.p.match_argument(action, r.pattern[stop..])!
-			args = r.args[start + 1..stop].clone()
+			taken << Taken{action, r.args[start + 1..stop]}
 			break
 		}
+		count := r.p.match_argument(action, [u8(`A`)])!
+		if count == 1 {
+			taken << Taken{action, [arg]}
+			break
+		}
+		if count != 0 || option.starts_with('--') || arg == '' || sep != '' || arg[0] == `-` {
+			return r.p.argument_error(action, 'ignored explicit argument ${value.str_repr(arg)}')
+		}
+		// another option in the rest of the string
+		taken << Taken{action, []}
+		option = '-' + arg[..1]
+		action = r.p.options[option] or {
+			r.extras << '-' + arg
+			break
+		}
+		sep = if arg[1..].starts_with('=') { '=' } else { '' }
+		rest := arg[1 + sep.len..]
+		explicit_arg = if arg.len > 1 { ?string(rest) } else { none }
 	}
-	for flag in flags {
-		r.take_action(flag, [])!
+	for t in taken {
+		r.take_action(t.action, t.args)!
 	}
-	r.take_action(action, args)!
 	return stop
 }
 
@@ -353,19 +367,19 @@ fn (p &Parser) parse_optional(arg string) []Match {
 	prefix, sep, val := text.partition(arg, '=')
 	explicit_arg := if sep == '' { none } else { ?string(val) }
 	if action := p.options[prefix] {
-		return [Match{action, prefix, explicit_arg}]
+		return [Match{action, prefix, sep, explicit_arg}]
 	}
 	mut matches := []Match{}
 	if arg.starts_with('--') {
 		// an abbreviation
 		for option, action in p.options {
 			if option.starts_with(prefix) {
-				matches << Match{action, option, explicit_arg}
+				matches << Match{action, option, sep, explicit_arg}
 			}
 		}
 	} else if action := p.options[arg[..2]] {
 		// single character options can be concatenated with their arguments
-		matches << Match{action, arg[..2], ?string(arg[2..])}
+		matches << Match{action, arg[..2], '', ?string(arg[2..])}
 	}
 	if matches.len > 0 {
 		return matches
@@ -385,30 +399,27 @@ fn (p &Parser) parse_optional(arg string) []Match {
 	}]
 }
 
-// match_argument is how many of the arguments in a pattern are those of an option.
+// match_argument is how many of the arguments in a pattern are those of an option. A number of
+// arguments takes options too.
 fn (p &Parser) match_argument(a &Action, pattern []u8) !int {
 	mut n := 0
-	for n < pattern.len && pattern[n] == `A` {
+	for n < pattern.len && (pattern[n] == `A` || (a.nargs > 0 && pattern[n] == `O`)) {
 		n++
 	}
-	match a.nargs {
-		zero_or_more {
-			return n
-		}
-		single {
-			if n == 0 {
-				return p.argument_error(a, 'expected one argument')
-			}
-			return 1
-		}
-		else {
-			if n < a.nargs {
-				plural := if a.nargs == 1 { '' } else { 's' }
-				return p.argument_error(a, 'expected ${a.nargs} argument${plural}')
-			}
-			return a.nargs
-		}
+	if a.nargs == zero_or_more {
+		return n
 	}
+	if a.nargs == single {
+		if n == 0 {
+			return p.argument_error(a, 'expected one argument')
+		}
+		return 1
+	}
+	if n < a.nargs {
+		plural := if a.nargs == 1 { '' } else { 's' }
+		return p.argument_error(a, 'expected ${a.nargs} argument${plural}')
+	}
+	return a.nargs
 }
 
 // get_value converts an argument to the type of an action.
@@ -429,8 +440,8 @@ fn (p &Parser) get_value(a &Action, arg string) !Value {
 		}
 	}
 	if !a.choices.is_none() && !a.choices.contains(val) {
-		choices := a.choices.arr().map(it.repr()).join(', ')
-		return p.argument_error(a, 'invalid choice: ${val.repr()} (choose from ${choices})')
+		choices := a.choices.arr().map(value.str_repr(it.str())).join(', ')
+		return p.argument_error(a, 'invalid choice: ${value.str_repr(val.str())} (choose from ${choices})')
 	}
 	return val
 }

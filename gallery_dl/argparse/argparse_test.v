@@ -4,7 +4,7 @@ import os
 import gallery_dl.exception
 import gallery_dl.value { Value, json_dumps, new_dict, v }
 
-// What option.v does not need, and so its tests do not cover. The expected values are Python's.
+// What the tests of option.v do not cover. The expected values are those of Python 3.13.
 
 @[heap]
 struct Output {
@@ -22,7 +22,11 @@ fn new_parser(mut output Output) &Parser {
 					return 'Usage: ${prog}\n\n'
 				}
 				invocation: fn (a &Action) string {
-					return a.option_strings.join('|')
+					return if a.option_strings.len > 0 {
+						a.option_strings.join('|')
+					} else {
+						a.dest
+					}
 				}
 			}
 		}
@@ -77,18 +81,14 @@ fn test_choices() {
 	check('{"numbers":[],"level":2}', '--level', '2')
 	check('argument --color: invalid choice: \'green\' (choose from \'red\', "bl\'ue")', '--color',
 		'green')
-	check('argument --level: invalid choice: 3 (choose from 1, 2)', '--level', '3')
+	check("argument --level: invalid choice: '3' (choose from '1', '2')", '--level', '3')
 }
 
 fn test_nargs() {
 	check('{"numbers":[],"one":["a"]}', '--one', 'a')
 	check('{"numbers":[2],"one":["a"]}', '--one', 'a', '2')
-	check('argument --one: expected 1 argument', '--one')
-}
-
-// Since Python 3.12.5; before, it was an empty list.
-fn test_dashes_as_value() {
 	check('{"numbers":[],"one":["--"]}', '--one=--')
+	check('argument --one: expected 1 argument', '--one')
 }
 
 fn test_negative_number_options() {

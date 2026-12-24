@@ -1,0 +1,279 @@
+[{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoUserExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "favorites": 2, "id": 1000, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 1000", "type": 0, "url": "https://m1.35photo.pro/photos_main/10/1000.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/10/1000.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "1000", "id": 1000, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 1000", "type": 0, "url": "https://m1.35photo.pro/photos_main/10/1000.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_series/9/901.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "901", "id": 101, "id_series": 901, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 101", "title_series": "One", "type": 0, "url": "https://m1.35photo.pro/photos_series/9/901.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_series/9/902.png?x=1", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "png", "favorites": 2, "filename": "902", "id": 101, "id_series": 902, "num": 2, "score": 55, "tags": ["x", "y"], "title": "Name 101", "title_series": "", "type": 0, "url": "https://m1.35photo.pro/photos_series/9/902.png?x=1", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_series/9/903.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "903", "id": 101, "id_series": 0, "num": 3, "score": 55, "tags": ["x", "y"], "title": "Name 101", "title_series": "", "type": 0, "url": "https://m1.35photo.pro/photos_series/9/903.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/0/99.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "99", "id": 99, "num": 1, "score": 55, "tags": [], "title": "", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/99.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}]
+ ],
+ "order": [3, 3, 4, 4, 4, 5],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://35photo.pro/somebody/"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://35photo.pro/show_block.php?page=photoUser&user_id=77&type=getNextPageData&lastId=999999999"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=1000"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=101"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=99"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://35photo.pro/show_block.php?page=photoUser&user_id=77&type=getNextPageData&lastId=99"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=98"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://35photo.pro/show_block.php?page=photoUser&user_id=77&type=getNextPageData&lastId=98"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoUserExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://35photo.pro/nobody/"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://35photo.pro/show_block.php?page=photoUser&user_id=0&type=getNextPageData&lastId=999999999"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoUserExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["KeyError", "'lastId'"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "favorites": 2, "id": 5, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 5", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/5.jpg", "user": "broken", "user_id": 0, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/0/5.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "5", "id": 5, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 5", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/5.jpg", "user": "broken", "user_id": 0, "user_name": "Some Body", "views": 10}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://35photo.pro/broken/"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://35photo.pro/show_block.php?page=photoUser&user_id=0&type=getNextPageData&lastId=999999999"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=5"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "t{search_tag}_{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoTagExtractor",
+ "directory": ["{category}", "Tags", "{search_tag}"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "favorites": 2, "id": 5, "num": 1, "score": 55, "search_tag": "land scäpe", "tags": ["x", "y"], "title": "Name 5", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/5.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/0/5.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "5", "id": 5, "num": 1, "score": 55, "search_tag": "land scäpe", "tags": ["x", "y"], "title": "Name 5", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/5.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/0/6.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "6", "id": 6, "num": 1, "score": 55, "search_tag": "land scäpe", "tags": ["x", "y"], "title": "Name 6", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/6.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/0/5.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "5", "id": 5, "num": 1, "score": 55, "search_tag": "land scäpe", "tags": ["x", "y"], "title": "Name 5", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/5.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/0/7.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "7", "id": 7, "num": 1, "score": 55, "search_tag": "land scäpe", "tags": ["x", "y"], "title": "Name 7", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/7.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}]
+ ],
+ "order": [2, 2, 3, 4, 6],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://35photo.pro/tags/Land%20Sc%C3%84pe/list_1/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=5"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=6"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=5"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://35photo.pro/tags/Land%20Sc%C3%84pe/list_2/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=7"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://35photo.pro/tags/Land%20Sc%C3%84pe/list_3/"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "g{genre_id}_{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoGenreExtractor",
+ "directory": ["{category}", "Genre", "{genre}"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "favorites": 2, "genre": "Some Genre", "genre_id": 109, "id": 100, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 100", "type": 0, "url": "https://m1.35photo.pro/photos_main/1/100.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/1/100.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "100", "genre": "Some Genre", "genre_id": 109, "id": 100, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 100", "type": 0, "url": "https://m1.35photo.pro/photos_main/1/100.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/0/12.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "12", "genre": "Some Genre", "genre_id": 109, "id": 12, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 12", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/12.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/0/9.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "9", "genre": "Some Genre", "genre_id": 109, "id": 9, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 9", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/9.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/0/8.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "8", "genre": "Some Genre", "genre_id": 109, "id": 8, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 8", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/8.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/0/7.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "7", "genre": "Some Genre", "genre_id": 109, "id": 7, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 7", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/7.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}]
+ ],
+ "order": [2, 2, 3, 4, 6, 7],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://35photo.pro/genre_109/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=100"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=9"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://35photo.pro/show_block.php?page=genre&community_id=109&photo_rating=50&lastId=9&type=getNextPageData"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=8"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=7"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://35photo.pro/show_block.php?page=genre&community_id=109&photo_rating=50&lastId=7&type=getNextPageData"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 0,
+ "subcategory": "genre"
+},
+{
+ "archive": "g{genre_id}_{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoGenreExtractor",
+ "directory": ["{category}", "Genre", "{genre}"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "favorites": 2, "genre": "New", "genre_id": 109, "id": 12, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 12", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/12.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/0/12.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "12", "genre": "New", "genre_id": 109, "id": 12, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 12", "type": 0, "url": "https://m1.35photo.pro/photos_main/0/12.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://35photo.pro/genre_109/new/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=12"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://35photo.pro/show_block.php?page=genre&community_id=109&photo_rating=0&lastId=12&type=getNextPageData"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 0,
+ "subcategory": "genre"
+},
+{
+ "archive": "g{genre_id}_{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoGenreExtractor",
+ "directory": ["{category}", "Genre", "{genre}"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://35photo.pro/genre_110/"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 0,
+ "subcategory": "genre"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoImageExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "favorites": 2, "id": 753340, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 753340", "type": 0, "url": "https://m1.35photo.pro/photos_main/7533/753340.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_main/7533/753340.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "753340", "id": 753340, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 753340", "type": 0, "url": "https://m1.35photo.pro/photos_main/7533/753340.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=753340"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoImageExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "favorites": 2, "id": 753341, "id_series": 901, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 753341", "title_series": "One", "type": 0, "url": "https://m1.35photo.pro/photos_series/9/901.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_series/9/901.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "901", "id": 753341, "id_series": 901, "num": 1, "score": 55, "tags": ["x", "y"], "title": "Name 753341", "title_series": "One", "type": 0, "url": "https://m1.35photo.pro/photos_series/9/901.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_series/9/902.png?x=1", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "png", "favorites": 2, "filename": "902", "id": 753341, "id_series": 902, "num": 2, "score": 55, "tags": ["x", "y"], "title": "Name 753341", "title_series": "", "type": 0, "url": "https://m1.35photo.pro/photos_series/9/902.png?x=1", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}],
+  ["url", "https://m1.35photo.pro/photos_series/9/903.jpg", {"date": "15 авг, 2014", "description": "Some <b>text</b>", "extension": "jpg", "favorites": 2, "filename": "903", "id": 753341, "id_series": 0, "num": 3, "score": 55, "tags": ["x", "y"], "title": "Name 753341", "title_series": "", "type": 0, "url": "https://m1.35photo.pro/photos_series/9/903.jpg", "user": "somebody", "user_id": 77, "user_name": "Some Body", "views": 10}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=753341"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoImageExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["TypeError", "list indices must be integers or slices, not str"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=753342"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoImageExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["KeyError", "'753343'"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=753343"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "35photo",
+ "class": "_35photoImageExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["KeyError", "'photo_name'"],
+ "filename": "{id}{title:?_//}_{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://35photo.pro/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.35photo.pro/?method=photo.getData&photoId=753344"}
+ ],
+ "root": "https://35photo.pro",
+ "status": 0,
+ "subcategory": "image"
+}]

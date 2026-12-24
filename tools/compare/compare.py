@@ -40,6 +40,8 @@ def normalize(text, case):
         r"(Version \d|Python \d|requests \d|V [0-9a-f]{7}).*( - .*)?\n", "", text)
     # tracebacks: this program only has their last line, without the module of the exception
     text = re.sub(f"(?:{CHAIN})*{TRACEBACK}(?:\\w+\\.)*", "", text)
+    # macOS complains about Python
+    text = re.sub(r"(?m)^\S+ \S+ Python\[\d+:\d+\] .*\n", "", text)
     # where to report issues
     text = text.replace("/MARCROCK22/gallery-dl-v/issues", "/mikf/gallery-dl/issues")
     # how fast a download is
@@ -187,8 +189,8 @@ def main():
     commands = (
         [sys.executable, "-c", f"import sys; sys.path[:0] = [{upstream!r}]; "
          # an executable of a release
-         f"sys.executable = {program!r}; sys.argv[0] = 'gallery-dl'; "
-         "import gallery_dl.util; gallery_dl.util.EXECUTABLE = True; sys.exit(gallery_dl.main())"],
+         f"sys.executable = {program!r}; sys.argv[0] = {os.path.basename(program)!r}; "
+         "sys.frozen = True; import gallery_dl; sys.exit(gallery_dl.main())"],
         [program],
     )
     workers = queue.Queue()

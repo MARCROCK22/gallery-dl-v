@@ -3,7 +3,8 @@
 
     tools/gen-downloader-tests.py UPSTREAM
 
-UPSTREAM is a checkout of gallery-dl at the commit in docs/porting.md. The cases are in
+UPSTREAM is a checkout of gallery-dl at the commit in docs/porting.md. It needs requests 2.32.5 and
+urllib3 2.5.0: older versions of urllib3 do not notice a body that is too short. The cases are in
 gallery_dl/downloader/testdata/cases.json, and the results go to expect.json next to it. The lines of
 upstream's modules that no case reaches are listed.
 
@@ -206,7 +207,10 @@ class Run():
         try:
             return func()
         except Exception as exc:
-            return self.clean(f"{exc.__class__.__name__}: {exc}")
+            # only the message of an AbortExtraction gets logged, also if it is None
+            aborted = isinstance(exc, exception.AbortExtraction)
+            text = "" if exc.args == (None,) and not aborted else exc
+            return self.clean(f"{exc.__class__.__name__}: {text}")
 
     def run(self):
         for opts in self.case.get("config", ()):

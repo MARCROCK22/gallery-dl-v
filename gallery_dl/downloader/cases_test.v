@@ -356,8 +356,9 @@ fn (mut r Run) file(mut dl Downloader, mut pathfmt path.PathFormat, file Value) 
 	})
 	r.add(v('kwdict'), rest)
 	mut names := []string{}
-	os.walk(r.dir, fn [mut names] (name string) {
-		names << name
+	mut names_ref := &names
+	os.walk(r.dir, fn [mut names_ref] (name string) {
+		names_ref << name
 	})
 	contents := new_dict()
 	for name in names.sorted() {
@@ -467,4 +468,70 @@ fn test_stream() ! {
 	assert sizes.len() >= 300_000 / 32768
 	assert sizes.idx(-1)! == v(300_000)
 	server.listener.close()!
+}
+
+// What arrives before a connection breaks is not lost, also in the middle of a chunk and in the bytes
+// for the signature. This is no case, as urllib3 forgets that part of a chunk since its version 2.
+fn test_cut() ! {
+	config.clear()
+	dir := os.join_path(os.temp_dir(), 'gdl-downloader-cut-${os.getpid()}')
+	mut root := logging.root()
+	mut lines := []string{}
+	mut lines_ref := &lines
+	handler := &logging.Handler{
+		write: fn [mut lines_ref] (line string) ! {
+			lines_ref << line
+		}
+	}
+	root.add_handler(handler)
+	dt.freeze(1_800_000_000)
+	defer {
+		dt.unfreeze()
+		root.remove_handler(handler)
+		os.rmdir_all(dir) or {}
+		config.clear()
+	}
+	config.set([], 'base-directory', v(dir))
+	jpg := '\u00ff\u00d8\u00ff\u00e0JPEG data, 24 bytes.'
+	for extension, body in {
+		'txt': 'some text of 24 bytes...'
+		'jpg': jpg
+	} {
+		lines.clear()
+		chars := body.runes()
+		mut server := start_server([
+			value.dict({
+				'headers': value.dict({
+					'Content-Length': v('24')
+				})
+				'body':    v(chars[..10].string())
+				'cut':     v(true)
+			}),
+			value.dict({
+				'status':  v('206 Partial Content')
+				'headers': value.dict({
+					'Content-Range': v('bytes 10-23/24')
+				})
+				'body':    v(chars[10..].string())
+			}),
+		])!
+		mut job := new_job([][]string{})!
+		cls := find('http') or { panic('no class') }
+		mut dl := cls.new(mut job)!
+		mut pathfmt := job.pathfmt
+		pathfmt.set_directory(value.new_dict())!
+		pathfmt.set_filename(value.dict({
+			'filename':  v('file')
+			'extension': v(extension)
+		}))!
+		pathfmt.build_path()!
+		assert dl.download('http://${server.address}/', mut pathfmt)!
+		assert text_of(os.read_bytes(pathfmt.temppath)!) == body
+		assert server.requests.map(it.idx(2)!.repr()) == ["['Accept: */*']",
+			"['Accept: */*', 'Range: bytes=10-']"]
+		assert lines == [
+			"('Connection broken: IncompleteRead(10 bytes read, 14 more expected)', IncompleteRead(10 bytes read, 14 more expected)) (1/5)",
+		]
+		server.listener.close()!
+	}
 }

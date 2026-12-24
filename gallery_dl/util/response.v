@@ -102,7 +102,11 @@ pub fn extract_headers(response &http.Response) Value {
 	modified := response.headers.get_or('last-modified', '')
 	if modified != '' {
 		if date := dt.parsedate(modified) {
-			data.set('date', date)
+			// the time as it is written, whatever its zone is
+			data.set('date', value.DateTime{
+				...date
+				offset: none
+			})
 		}
 	}
 	return data

@@ -563,6 +563,7 @@ mut:
 // write_content writes the header and the rest of a file from an offset on, and returns the size that
 // the file has then.
 fn (mut d HttpDownloader) write_content(mut fp os.File, name string, file_header []u8, size i64, offset i64) !i64 {
+	d.out.start(name)!
 	mut start := offset
 	if file_header.len > 0 {
 		write(mut fp, file_header)!
@@ -570,8 +571,6 @@ fn (mut d HttpDownloader) write_content(mut fp os.File, name string, file_header
 	} else if offset > 0 {
 		fp.seek(offset, .start)!
 	}
-
-	d.out.start(name)!
 	mut t := &Transfer{
 		fp:          fp
 		rate:        if d.rate.set { ?f64(d.rate.get()) } else { ?f64(none) }

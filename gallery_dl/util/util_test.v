@@ -4,6 +4,8 @@ module util
 import math
 import os
 import rand
+import gallery_dl.http
+import gallery_dl.logging
 import gallery_dl.text
 import gallery_dl.value { Value, new_dict, new_list, v }
 
@@ -270,6 +272,40 @@ fn test_build_proxy_map() {
 	assert build_proxy_map(v('//localhost:80')).repr() == "{'http': 'http://localhost:80', 'https': 'http://localhost:80'}"
 	assert build_proxy_map(v('socks5://a')).get('https') == v('socks5://a')
 	assert build_proxy_map(json('{"https": "a:1", "http": "https://b"}')).repr() == "{'https': 'http://a:1', 'http': 'https://b'}"
+
+	mut lines := []string{}
+	mut lines_ref := &lines
+	log := &logging.Logger{
+		level:     logging.debug
+		propagate: false
+		handlers:  [&logging.Handler{
+			write: fn [mut lines_ref] (line string) ! {
+				lines_ref << line
+			}
+		}]
+	}
+	build_proxy_map(v(5), log)
+	build_proxy_map(v('a:1'), log)
+	assert lines == ['Invalid proxy specifier: None',
+		"Proxy Map: {'http': 'http://a:1', 'https': 'http://a:1'}"]
+}
+
+fn test_extract_headers() {
+	headers := [
+		http.Header{
+			name: 'Content-Disposition'
+			val:  'attachment; filename="name.png"'
+		},
+		http.Header{
+			name: 'Last-Modified'
+			val:  'Thu, 24 Dec 2026 05:30:37 +0300'
+		},
+	]
+	data := extract_headers(http.new_response(&http.Prepared{}, 200, 'OK', headers, []))
+	assert data.get('Last-Modified') == v('Thu, 24 Dec 2026 05:30:37 +0300')
+	assert data.get('filename') == v('name')
+	assert data.get('extension') == v('png')
+	assert data.get('date').repr() == 'datetime.datetime(2026, 12, 24, 5, 30, 37)'
 }
 
 fn test_generate_token() {

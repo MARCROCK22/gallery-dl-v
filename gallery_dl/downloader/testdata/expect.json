@@ -505,7 +505,7 @@
 "http-metadata after a broken download": [
  ["start", "DIR/test/file.txt"],
  ["stderr", "\n"],
- ["log", "downloader.http", "warning", "file size mismatch (20 < 30) (1/5)"],
+ ["log", "downloader.http", "warning", "('Connection broken: IncompleteRead(20 bytes read, 10 more expected)', IncompleteRead(20 bytes read, 10 more expected)) (1/5)"],
  ["sleep", 1.0],
  ["log", "downloader.http", "debug", "Resuming download at byte 20"],
  ["start", "DIR/test/file.txt"],
@@ -1098,7 +1098,7 @@
 "broken download": [
  ["start", "DIR/test/file.txt"],
  ["stderr", "\n"],
- ["log", "downloader.http", "warning", "file size mismatch (20 < 30) (1/5)"],
+ ["log", "downloader.http", "warning", "('Connection broken: IncompleteRead(20 bytes read, 10 more expected)', IncompleteRead(20 bytes read, 10 more expected)) (1/5)"],
  ["sleep", 1.0],
  ["log", "downloader.http", "debug", "Resuming download at byte 20"],
  ["start", "DIR/test/file.txt"],
@@ -1108,36 +1108,10 @@
  ["files", {"test/file.txt.part": "aaaaaaaaaaaaaaaaaaaabbbbbbbbbb"}],
  ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
 ],
-"broken download in the middle of a chunk": [
- ["start", "DIR/test/file.txt"],
- ["stderr", "\n"],
- ["log", "downloader.http", "warning", "file size mismatch (20 < 30) (1/5)"],
- ["sleep", 1.0],
- ["log", "downloader.http", "debug", "Unable to resume partial download"],
- ["start", "DIR/test/file.txt"],
- ["result", true, false],
- ["path", "DIR/test/file.txt", "DIR/test/file.txt.part", "txt"],
- ["kwdict", {"filename": "file", "extension": "txt", "_mtime_http": null}],
- ["files", {"test/file.txt.part": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],
- ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*", "Range: bytes=20-"], ""]]]
-],
-"broken download in the signature": [
- ["start", "DIR/test/file.jpg"],
- ["stderr", "\n"],
- ["log", "downloader.http", "warning", "file size mismatch (10 < 50) (1/5)"],
- ["sleep", 1.0],
- ["log", "downloader.http", "debug", "Unable to resume partial download"],
- ["start", "DIR/test/file.jpg"],
- ["result", true, false],
- ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
- ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
- ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
- ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [2, "GET /a.jpg", ["Accept: */*", "Range: bytes=10-"], ""]]]
-],
 "broken download without part files": [
  ["start", "DIR/test/file.txt"],
  ["stderr", "\n"],
- ["log", "downloader.http", "warning", "file size mismatch (20 < 30) (1/1)"],
+ ["log", "downloader.http", "warning", "('Connection broken: IncompleteRead(20 bytes read, 10 more expected)', IncompleteRead(20 bytes read, 10 more expected)) (1/1)"],
  ["result", false, true],
  ["path", "DIR/test/file.txt", "DIR/test/file.txt", "txt"],
  ["kwdict", {"filename": "file", "extension": "txt"}],
@@ -1256,6 +1230,8 @@
  ["requests", [[1, "GET /a.jpg", ["Accept: */*"], ""], [1, "GET /a.jpg", ["Accept: */*", "Range: bytes=10-"], ""]]]
 ],
 "consume-content that is broken": [
+ ["stderr", "\n"],
+ ["log", "downloader.http", "debug", "Unable to consume response body (ChunkedEncodingError: ('Connection broken: IncompleteRead(7 bytes read, 23 more expected)', IncompleteRead(7 bytes read, 23 more expected))); closing the connection anyway"],
  ["log", "downloader.http", "warning", "'404 Not Found' for 'http://SERVER/a.jpg'"],
  ["result", false, false],
  ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
@@ -1270,7 +1246,7 @@
 ],
 "flag stop": [
  ["log", "downloader.http", "traceback", ""],
- ["result", "StopExtraction: None", false],
+ ["result", "StopExtraction: ", false],
  ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
  ["kwdict", {"filename": "file", "extension": "jpg"}],
  ["files", {}],
@@ -1304,7 +1280,7 @@
 ],
 "flag terminate": [
  ["log", "downloader.http", "traceback", ""],
- ["result", "TerminateExtraction: None", false],
+ ["result", "TerminateExtraction: ", false],
  ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
  ["kwdict", {"filename": "file", "extension": "jpg"}],
  ["files", {}],
@@ -1314,7 +1290,7 @@
  ["start", "DIR/test/file.jpg"],
  ["stderr", "\n"],
  ["log", "downloader.http", "traceback", ""],
- ["result", "TerminateExtraction: None", true],
+ ["result", "TerminateExtraction: ", true],
  ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
  ["kwdict", {"filename": "file", "extension": "jpg"}],
  ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of"}],
@@ -1322,7 +1298,7 @@
 ],
 "flag restart": [
  ["log", "downloader.http", "traceback", ""],
- ["result", "RestartExtraction: None", false],
+ ["result", "RestartExtraction: ", false],
  ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
  ["kwdict", {"filename": "file", "extension": "jpg"}],
  ["files", {}],
@@ -1332,7 +1308,7 @@
  ["start", "DIR/test/file.jpg"],
  ["stderr", "\n"],
  ["log", "downloader.http", "traceback", ""],
- ["result", "RestartExtraction: None", true],
+ ["result", "RestartExtraction: ", true],
  ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
  ["kwdict", {"filename": "file", "extension": "jpg"}],
  ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of"}],
@@ -1340,7 +1316,7 @@
 ],
 "flag False": [
  ["log", "downloader.http", "traceback", ""],
- ["result", "StopDownload: None", false],
+ ["result", "StopDownload: ", false],
  ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
  ["kwdict", {"filename": "file", "extension": "jpg"}],
  ["files", {}],
@@ -1350,7 +1326,7 @@
  ["start", "DIR/test/file.jpg"],
  ["stderr", "\n"],
  ["log", "downloader.http", "traceback", ""],
- ["result", "StopDownload: None", true],
+ ["result", "StopDownload: ", true],
  ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
  ["kwdict", {"filename": "file", "extension": "jpg"}],
  ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of"}],

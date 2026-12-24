@@ -77,6 +77,8 @@ local that is always a string is a `string`, a list of URLs is a `[]string`.
   closure fills, needs something shared: a field of the extractor, or `new_list()`.
 - A generic method called with a variable captured as `mut` gets `&int` instead of `int`
   (https://github.com/vlang/v/issues/35871): copy it first, `m := n`, then `post.set('num', m)`.
+- `a << 8 | b` as the value of an `if` or `match` branch is `a << (8 | b)`
+  (https://github.com/vlang/v/issues/35885): write `(a << 8) | b`.
 - Generators stay lazy: `emit` each value as Python would `yield` it, before the next request is
   made. `--range` and `--abort` depend on it.
 - Errors pass through with `!`. Do not hide one with `or {}` where upstream lets it out.

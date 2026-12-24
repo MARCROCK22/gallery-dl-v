@@ -40,7 +40,7 @@ pub fn time() f64 {
 	return f64(systime.now().unix_micro()) / 1_000_000
 }
 
-// sleep is Python's time.sleep(). It ends early after a Ctrl+C.
+// sleep is Python's time.sleep(). It ends early when interrupt.check() has an error to return.
 pub fn sleep(seconds f64) {
 	if the_clock.frozen {
 		mut c := unsafe { the_clock }

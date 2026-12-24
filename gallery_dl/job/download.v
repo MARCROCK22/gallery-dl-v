@@ -84,6 +84,8 @@ pub fn (mut j DownloadJob) setup_downloads(site extractor.Site, parent &Download
 		get_logger: fn [j] (name string) &logging.Logger {
 			return j.get_logger(name)
 		}
+		status:     &j.status
+		kwdict:     j.kwdict
 	}
 }
 

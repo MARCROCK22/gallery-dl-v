@@ -9,6 +9,7 @@
 module hooks
 
 import gallery_dl.extractor
+import gallery_dl.interrupt
 import gallery_dl.logging
 import gallery_dl.output
 import gallery_dl.path
@@ -27,6 +28,19 @@ pub mut:
 	hooks map[string][]Callback
 	// get_logger is the logger of a name whose records know the job.
 	get_logger fn (name string) &logging.Logger = logging.get_logger
+	// status and kwdict are those of the job itself, which actions change.
+	status &int        = new_status()
+	kwdict value.Value = value.new_dict()
+}
+
+@[heap]
+struct Status {
+	value int
+}
+
+fn new_status() &int {
+	s := &Status{}
+	return &s.value
 }
 
 // register_hooks adds callbacks to events. The option 'filter' is a condition for them.
@@ -48,9 +62,15 @@ pub fn (mut j Job) register_hooks(callbacks map[string]Callback, options ...valu
 	}
 }
 
-// run calls the callbacks of an event.
+// run calls the callbacks of an event. It also returns what the actions of a log message have raised.
 pub fn (mut j Job) run(event string) ! {
+	interrupt.check()!
 	for callback in j.hooks[event] {
-		callback(mut j.pathfmt)!
+		callback(mut j.pathfmt) or {
+			// it was raised before this
+			interrupt.check()!
+			return err
+		}
+		interrupt.check()!
 	}
 }

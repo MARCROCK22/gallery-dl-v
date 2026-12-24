@@ -194,8 +194,8 @@ fn configure(args option.Args, log &logging.Logger) ! {
 	mut signals := config.get([], 'signals-ignore')
 	if signals.truthy() {
 		for name in if signals.is_str() { signals.s.split(',') } else { signals.strings() } {
-			if signal := interrupt.signal_by_name(name) {
-				interrupt.ignore(signal)
+			if signal := interrupt.signal_number(name) {
+				interrupt.ignore(signal)!
 			} else {
 				log.warning("signal '${name}' is not defined")
 			}

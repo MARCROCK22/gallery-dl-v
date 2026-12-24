@@ -14,6 +14,7 @@ import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.hooks
 import gallery_dl.http
+import gallery_dl.interrupt
 import gallery_dl.output
 import gallery_dl.path
 import gallery_dl.text
@@ -165,6 +166,9 @@ pub fn (mut d HttpDownloader) download(url string, mut pathfmt path.PathFormat) 
 		}
 	}
 	return d.download_impl(url, mut pathfmt) or {
+		if err is exception.Exit || value.error_name(err) == 'KeyboardInterrupt' {
+			return err
+		}
 		if d.downloading {
 			output.stderr_write('\n')!
 		}
@@ -216,6 +220,7 @@ fn (mut d HttpDownloader) download_impl(first_url string, mut pathfmt path.PathF
 				seconds = math.max(d.interval_429.get(tries), seconds)
 			}
 			dt.sleep(seconds)
+			interrupt.check()!
 			code = 0
 		}
 
@@ -492,8 +497,10 @@ fn (mut d HttpDownloader) download_impl(first_url string, mut pathfmt path.PathF
 	return true
 }
 
-// check_flag does what the flag for downloads says, if it is set. That is always an error.
+// check_flag does what the flag for downloads says, if it is set. That is always an error. It also
+// returns what a Ctrl+C or the actions of a log message have raised.
 fn check_flag() ! {
+	interrupt.check()!
 	mut flags := util.flags()
 	if !flags.download.is_none() {
 		flags.process('download')!

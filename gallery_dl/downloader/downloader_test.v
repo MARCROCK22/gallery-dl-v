@@ -6,9 +6,11 @@ import os
 import time
 import gallery_dl.config
 import gallery_dl.dt
+import gallery_dl.exception
 import gallery_dl.extractor
 import gallery_dl.hooks
 import gallery_dl.http
+import gallery_dl.interrupt
 import gallery_dl.logging
 import gallery_dl.path
 import gallery_dl.re
@@ -490,4 +492,49 @@ struct Large {}
 
 fn (mut l Large) send(req &http.Prepared) !&http.Response {
 	return http.new_response(req, 200, 'OK', []http.Header{}, []u8{len: 5120, init: `x`})
+}
+
+// Broken is a server that always fails.
+struct Broken {
+mut:
+	requests int
+}
+
+fn (mut b Broken) send(req &http.Prepared) !&http.Response {
+	b.requests++
+	return http.new_response(req, 500, 'Internal Server Error', []http.Header{}, []u8{})
+}
+
+// What the actions of a log message raise ends a download, and so does a Ctrl+C.
+fn test_interrupt() ! {
+	mut f := new_fixture('interrupt')!
+	defer {
+		os.rmdir_all(f.dir) or {}
+		dt.unfreeze()
+	}
+	dt.freeze(0)
+	mut server := &Broken{}
+	mut dl := f.http
+	dl.session.transport = server
+	mut log := dl.log
+	log.hook = fn (level int, message string) bool {
+		if message.ends_with('(2/5)') {
+			interrupt.raise(exception.abort('enough'))
+		}
+		return false
+	}
+	f.prepare([]u8{}, value.none_)!
+	mut res := ''
+	dl.download('http://example.org/', mut f.job.pathfmt) or { res = err.msg() }
+	log.hook = none
+	assert res == 'enough'
+	assert server.requests == 2
+
+	res = ''
+	dl.session.transport = &Large{}
+	interrupt.set()
+	dl.download('http://example.org/', mut f.job.pathfmt) or { res = value.error_name(err) }
+	assert res == 'KeyboardInterrupt'
+	assert interrupt.take()
+	interrupt.check()!
 }

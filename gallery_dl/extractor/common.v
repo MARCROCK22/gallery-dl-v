@@ -8,6 +8,7 @@ import gallery_dl.dt
 import gallery_dl.exception
 import gallery_dl.extractor.geo
 import gallery_dl.http
+import gallery_dl.interrupt
 import gallery_dl.logging
 import gallery_dl.netrc
 import gallery_dl.re
@@ -214,7 +215,9 @@ pub fn prepare(mut s Site) ! {
 	} else {
 		x.cookies = x.session.cookies
 	}
+	x.check()!
 	s.init()!
+	x.check()!
 	x.initialized = true
 }
 
@@ -224,23 +227,37 @@ pub fn run(mut s Site, sink Sink) ! {
 	x.sink = sink
 	x.broken = false
 	prepare(mut s)!
-	s.items() or { return if x.broken { x.fault } else { err } }
+	s.items() or {
+		// what a log message has raised came first
+		x.check()!
+		return err
+	}
+	x.check()!
+}
+
+// check returns what has ended the extractor. The errors of interrupt.check() do that too: the code of
+// a site cannot ignore them, as it could with those of a request.
+fn (mut x Extractor) check() ! {
 	if x.broken {
 		return x.fault
+	}
+	interrupt.check() or {
+		x.broken = true
+		x.fault = err
+		return err
 	}
 }
 
 // send hands a message over. What the sink returns ends the extractor, even if the code of a site
 // goes on after an error: in Python, the exceptions of a loop do not get into its generator.
 fn (mut x Extractor) send(msg Message, url string, data Value) ! {
-	if x.broken {
-		return x.fault
-	}
+	x.check()!
 	x.sink(msg, url, data) or {
 		x.broken = true
 		x.fault = err
 		return err
 	}
+	x.check()!
 }
 
 // yield_directory is `yield Message.Directory, "", data`.
@@ -548,10 +565,13 @@ pub fn (mut x Extractor) wait(a WaitArgs) ! {
 		}
 		t := time.unix(i64(until)).local()
 		x.log.info('Waiting for ${duration} until ${t.hour:02}:${t.minute:02}:${t.second:02} (${a.reason})')
+		x.check()!
 	}
 	dt.sleep(seconds)
+	x.check()!
 }
 
+// sleep waits for a number of seconds, but not after an error that the next request or message returns.
 pub fn (mut x Extractor) sleep(seconds f64, reason string) {
 	x.log.debug('Sleeping ${seconds:.2f} seconds (${reason})')
 	dt.sleep(seconds)

@@ -687,6 +687,19 @@ fn test_func_kw() {
 	}
 }
 
+fn test_json_dumps_exact() {
+	x := dict({
+		'a': v(1)
+	})
+	assert json_dumps(x, indent: 1) == '{\n "a": 1\n}'
+	assert json_dumps(x, indent: 1, exact: true) == '{\n "a":1\n}'
+}
+
+fn test_json_dumps_delete() {
+	assert json_dumps(v('a\x7f')) == '"a\\u007f"'
+	assert json_dumps(v('a\x7f'), ensure_ascii: false) == '"a\x7f"'
+}
+
 fn test_os_error() {
 	missing := os_error(2, "it's")
 	assert missing.msg() == '[Errno 2] No such file or directory: "it\'s"'

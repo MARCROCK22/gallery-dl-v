@@ -318,12 +318,13 @@ pub:
 	item_sep     string = ','
 	key_sep      string = ':'
 	indent_with  string = ' ' // what every one of `indent` is
+	exact        bool // leaves key_sep as it is; otherwise ':' has a space after it if `indent` is given
 }
 
 // json_dumps is gallery-dl's util.json_dumps: without spaces unless `indent` is given.
 pub fn json_dumps(x Value, o JsonOptions) string {
 	mut sb := strings.new_builder(256)
-	opts := if o.indent >= 0 && o.key_sep == ':' {
+	opts := if o.indent >= 0 && o.key_sep == ':' && !o.exact {
 		JsonOptions{
 			...o
 			key_sep: ': '
@@ -465,7 +466,7 @@ fn json_write_string(mut sb strings.Builder, s string, ensure_ascii bool) {
 				sb.write_string('\\f')
 			}
 			else {
-				if c < 0x20 {
+				if c < 0x20 || (c == 0x7f && ensure_ascii) {
 					sb.write_string('\\u${c:04x}')
 				} else {
 					sb.write_u8(c)

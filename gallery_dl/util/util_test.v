@@ -384,6 +384,8 @@ fn test_expand_path() {
 	assert expand_path('~') == home
 	assert expand_path('~/x') == home + '/x'
 	assert expand_path('x/~') == 'x/~'
+	assert expand_path('~root/x') == '/root/x'
+	assert expand_path('~no-such-user/x') == '~no-such-user/x'
 	assert expand_path('a\$GDL_TEST_VAR/c') == 'aval/ue/c'
 	assert expand_path('a\${GDL_TEST_VAR}c') == 'aval/uec'
 	assert expand_path('\$GDL_TEST_NONE/\${GDL_TEST_NONE}x\$') == '\$GDL_TEST_NONE/\${GDL_TEST_NONE}x\$'

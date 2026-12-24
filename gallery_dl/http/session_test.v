@@ -1039,8 +1039,9 @@ fn test_internet() {
 		if _ := s.request('GET', url, timeout: timeout) {
 			assert false, url
 		} else {
-			if err is HttpError && err.kind == .ssl {
-				assert err.msg().contains('certificate verify failed: ${reason}'), url
+			// the server may also give up before it shows its certificate
+			if err.msg().contains('certificate verify failed') {
+				assert err.msg().contains('certificate verify failed: ${reason}'), '${url}: ${err}'
 			} else {
 				eprintln('${url}: ${err}')
 			}

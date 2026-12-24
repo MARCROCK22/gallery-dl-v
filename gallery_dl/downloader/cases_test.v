@@ -53,6 +53,8 @@ struct Server {
 	address string
 mut:
 	mutex       &sync.Mutex = sync.new_mutex()
+	stopping    bool
+	stopped     chan bool = chan bool{cap: 1}
 	listener    &net.TcpListener
 	responses   []Value
 	requests    []Value
@@ -68,12 +70,27 @@ fn start_server(responses []Value) !&Server {
 	}
 	spawn fn (mut s Server) {
 		for {
-			mut conn := s.listener.accept() or { return }
+			mut conn := s.listener.accept() or { break }
+			if s.stopping {
+				conn.close() or {}
+				break
+			}
 			s.connections++
 			spawn s.serve(mut conn, s.connections)
 		}
+		s.stopped <- true
 	}(mut s)
 	return s
+}
+
+// stop ends the thread that accepts connections before it closes the listener. The thread could
+// otherwise take those of the next server, whose listener gets the same file descriptor.
+fn (mut s Server) stop() ! {
+	s.stopping = true
+	mut conn := net.dial_tcp(s.address)!
+	_ := <-s.stopped
+	conn.close()!
+	s.listener.close()!
 }
 
 fn (mut s Server) serve(mut conn net.TcpConn, number int) {
@@ -290,7 +307,7 @@ fn (mut r Run) run(c Value) ! {
 	for file in files {
 		r.file(mut dl, mut job.pathfmt, file)!
 	}
-	r.server.listener.close()!
+	r.server.stop()!
 	r.add(v('requests'), v(r.server.requests))
 }
 
@@ -467,7 +484,7 @@ fn test_stream() ! {
 	assert dl.download('http://${server.address}/', mut pathfmt)!
 	assert sizes.len() >= 300_000 / 32768
 	assert sizes.idx(-1)! == v(300_000)
-	server.listener.close()!
+	server.stop()!
 }
 
 // What arrives before a connection breaks is not lost, also in the middle of a chunk and in the bytes
@@ -532,6 +549,6 @@ fn test_cut() ! {
 		assert lines == [
 			"('Connection broken: IncompleteRead(10 bytes read, 14 more expected)', IncompleteRead(10 bytes read, 14 more expected)) (1/5)",
 		]
-		server.listener.close()!
+		server.stop()!
 	}
 }

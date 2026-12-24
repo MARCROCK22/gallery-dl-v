@@ -1,0 +1,169 @@
+[{
+ "archive": "{date:%Y%m%d}_{filename}",
+ "basecategory": "",
+ "category": "sankakucomplex",
+ "class": "SankakucomplexArticleExtractor",
+ "directory": ["{category}", "{date:%Y-%m-%d} {title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 4, "date": {"$date": "2024-01-02T03:04:05"}, "description": "Some \"text\"", "tags": ["One", "Two & x", "Three"], "title": "Title & more"}],
+  ["url", "https://news.sankakucomplex.com/wp-content/a-1.jpg.jpg", {"count": 4, "date": {"$date": "2024-01-02T03:04:05"}, "description": "Some \"text\"", "extension": "jpg", "filename": "a-1.jpg", "num": 1, "tags": ["One", "Two & x", "Three"], "title": "Title & more", "url": "https://news.sankakucomplex.com/wp-content/a-1.jpg.jpg"}],
+  ["url", "https://i.example.org/b.png", {"count": 4, "date": {"$date": "2024-01-02T03:04:05"}, "description": "Some \"text\"", "extension": "png", "filename": "b", "num": 2, "tags": ["One", "Two & x", "Three"], "title": "Title & more", "url": "https://i.example.org/b.png"}],
+  ["url", "https://v.example.org/c.mp4", {"count": 4, "date": {"$date": "2024-01-02T03:04:05"}, "description": "Some \"text\"", "extension": "mp4", "filename": "c", "num": 3, "tags": ["One", "Two & x", "Three"], "title": "Title & more", "url": "https://v.example.org/c.mp4"}],
+  ["url", "https://news.sankakucomplex.com/d.webm", {"count": 4, "date": {"$date": "2024-01-02T03:04:05"}, "description": "Some \"text\"", "extension": "webm", "filename": "d", "num": 4, "tags": ["One", "Two & x", "Three"], "title": "Title & more", "url": "https://news.sankakucomplex.com/d.webm"}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://news.sankakucomplex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://news.sankakucomplex.com/2024/01/02/some-title/?pg=X"}
+ ],
+ "root": "https://news.sankakucomplex.com",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{date:%Y%m%d}_{filename}",
+ "basecategory": "",
+ "category": "sankakucomplex",
+ "class": "SankakucomplexArticleExtractor",
+ "directory": ["{category}", "{date:%Y-%m-%d} {title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "date": {"$date": "2024-01-02T03:04:05"}, "description": "Some \"text\"", "tags": ["One", "Two & x", "Three"], "title": "Title & more"}],
+  ["url", "https://news.sankakucomplex.com/wp-content/a-1.jpg.jpg", {"count": 3, "date": {"$date": "2024-01-02T03:04:05"}, "description": "Some \"text\"", "extension": "jpg", "filename": "a-1.jpg", "num": 1, "tags": ["One", "Two & x", "Three"], "title": "Title & more", "url": "https://news.sankakucomplex.com/wp-content/a-1.jpg.jpg"}],
+  ["url", "https://i.example.org/b.png", {"count": 3, "date": {"$date": "2024-01-02T03:04:05"}, "description": "Some \"text\"", "extension": "png", "filename": "b", "num": 2, "tags": ["One", "Two & x", "Three"], "title": "Title & more", "url": "https://i.example.org/b.png"}],
+  ["url", "ytdl:https://www.example.org/embed/xyz", {"count": 3, "date": {"$date": "2024-01-02T03:04:05"}, "description": "Some \"text\"", "extension": "", "filename": "xyz", "num": 3, "tags": ["One", "Two & x", "Three"], "title": "Title & more", "url": "ytdl:https://www.example.org/embed/xyz"}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://news.sankakucomplex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://news.sankakucomplex.com/2024/01/02/some-title/?pg=X"}
+ ],
+ "root": "https://news.sankakucomplex.com",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{date:%Y%m%d}_{filename}",
+ "basecategory": "",
+ "category": "sankakucomplex",
+ "class": "SankakucomplexArticleExtractor",
+ "directory": ["{category}", "{date:%Y-%m-%d} {title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "date": {"$date": null}, "description": "", "tags": [], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://news.sankakucomplex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://news.sankakucomplex.com/2024/01/02/empty/?pg=X"}
+ ],
+ "root": "https://news.sankakucomplex.com",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{date:%Y%m%d}_{filename}",
+ "basecategory": "",
+ "category": "sankakucomplex",
+ "class": "SankakucomplexArticleExtractor",
+ "directory": ["{category}", "{date:%Y-%m-%d} {title}"],
+ "error": ["IndexError", "string index out of range"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "date": {"$date": null}, "description": "", "tags": [], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://news.sankakucomplex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://news.sankakucomplex.com/2024/01/02/bad/?pg=X"}
+ ],
+ "root": "https://news.sankakucomplex.com",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{date:%Y%m%d}_{filename}",
+ "basecategory": "",
+ "category": "sankakucomplex",
+ "class": "SankakucomplexArticleExtractor",
+ "directory": ["{category}", "{date:%Y-%m-%d} {title}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://news.sankakucomplex.com/2024/01/02/none/?pg=X'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://news.sankakucomplex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://news.sankakucomplex.com/2024/01/02/none/?pg=X"}
+ ],
+ "root": "https://news.sankakucomplex.com",
+ "status": 4,
+ "subcategory": "article"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "sankakucomplex",
+ "class": "SankakucomplexTagExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://news.sankakucomplex.com/2024/01/02/a/", {"_extractor": "SankakucomplexArticleExtractor"}],
+  ["queue", "https://news.sankakucomplex.com/2024/01/01/b/", "="],
+  ["queue", "https://news.sankakucomplex.com/2024/01/02/a/", "="],
+  ["queue", "https://news.sankakucomplex.com/2024/01/02/a/", "="]
+ ],
+ "order": [1, 1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://news.sankakucomplex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://news.sankakucomplex.com/tag/some-tag/page/1/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://news.sankakucomplex.com/tag/some-tag/page/2/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://news.sankakucomplex.com/tag/some-tag/page/3/"}
+ ],
+ "root": "https://news.sankakucomplex.com",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "sankakucomplex",
+ "class": "SankakucomplexTagExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://news.sankakucomplex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://news.sankakucomplex.com/author/some-one/page/1/"}
+ ],
+ "root": "https://news.sankakucomplex.com",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "sankakucomplex",
+ "class": "SankakucomplexTagExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://news.sankakucomplex.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://news.sankakucomplex.com/category/x/page/1/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://news.sankakucomplex.com/category/x/page/2/"}
+ ],
+ "root": "https://news.sankakucomplex.com",
+ "status": 0,
+ "subcategory": "tag"
+}]

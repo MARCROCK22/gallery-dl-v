@@ -2,11 +2,13 @@
 
 import hashlib
 import http.server
+import io
 import json
 import struct
 import threading
 import time
 import urllib.parse
+import zipfile
 import zlib
 
 DATE = "Tue, 02 Jan 2024 03:04:05 GMT"
@@ -30,6 +32,18 @@ GIF = b"GIF89a\x01\x00\x01\x00\x80\x00\x00\xff\xff\xff\x00\x00\x00!\xf9\x04\x01\
     b"\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;"
 LARGE = b"\xff\xd8\xff\xe0" + bytes(i * 7 % 251 for i in range(300_000))
 
+FRAMES = [(f"{i:>06}.png", png(32, 32, 60 * i), delay) for i, delay in enumerate((100, 150, 80, 200))]
+
+
+def ugoira():
+    """The frames of an animation in a ZIP archive"""
+    fp = io.BytesIO()
+    with zipfile.ZipFile(fp, "w") as zf:
+        for name, data, _ in FRAMES:
+            zf.writestr(zipfile.ZipInfo(name, (2024, 1, 2, 3, 4, 6)), data)
+    return fp.getvalue()
+
+
 FILES = {
     "/image/1.png": png(8, 8, 10),
     "/image/2.jpg": JPEG,
@@ -37,6 +51,9 @@ FILES = {
     "/image/4.jpg": png(16, 16, 200),  # another type than its name says
     "/image/5.jpg": LARGE,
     "/image/6 \u30c6\u30b9\u30c8.png": png(4, 4, 99),
+    "/ugoira.zip": ugoira(),
+    "/broken.zip": b"PK\x03\x04 and nothing else",
+    **{"/frame/" + name: data for name, data, _ in FRAMES},
 }
 
 
@@ -71,6 +88,17 @@ POSTS = [
     post(5, "/image/5.jpg", "large <b>&amp;</b> \u732b"),
     post(6, "/image/6%20%E3%83%86%E3%82%B9%E3%83%88.png", "unicode \"quoted\" a/b\\c:d*e?f"),
 ]
+
+DELAYS = [{"file": name, "delay": delay} for name, _, delay in FRAMES]
+ANIMATIONS = {
+    "ugoira": [post(8, "/ugoira.zip", "ugoira", _ugoira_frame_data=DELAYS)],
+    "uniform": [post(8, "/ugoira.zip", "ugoira", _ugoira_frame_data=[
+        {**frame, "delay": 125} for frame in DELAYS])],
+    "broken-ugoira": [post(9, "/broken.zip", "ugoira", _ugoira_frame_data=DELAYS)],
+    "frames": [post(10 + i, "/frame/" + frame["file"], "frames", _ugoira_frame_data=DELAYS,
+                    _ugoira_frame_index=i) for i, frame in enumerate(DELAYS)],
+}
+ANIMATIONS["dated"] = [{**frame, "date_url": ""} for frame in ANIMATIONS["frames"]]
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -142,6 +170,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         page = int(query.get("page", 1))
         posts = [] if page > 1 else [
             p for p in POSTS if tags in ("", "all") or tags in p["tags"].split()]
+        if tags in ANIMATIONS and page == 1:
+            posts = ANIMATIONS[tags]
         if tags == "missing":
             posts = [post(7, "/404.jpg", "missing"), POSTS[0]]
         if tags == "nourl":

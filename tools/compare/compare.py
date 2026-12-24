@@ -9,6 +9,7 @@ same web site (server.py). Their output, exit status, files, and requests have t
 """
 
 import argparse
+import calendar
 import concurrent.futures
 import difflib
 import json
@@ -66,8 +67,10 @@ def describe(path, start):
     if os.path.isdir(path):
         return "directory"
     stat = os.stat(path)
-    mtime = "new" if stat.st_mtime > start - 5 else \
-        time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(stat.st_mtime))
+
+    def date(timestamp):
+        return "new" if timestamp > start - 5 else \
+            time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(timestamp))
     with open(path, "rb") as fp:
         data = fp.read()
     if data.startswith(b"SQLite format 3"):
@@ -76,10 +79,10 @@ def describe(path, start):
             content = "\n".join(
                 f"{name}: {sql}\n" + "\n".join(map(str, db.execute(f'SELECT * FROM "{name}"')))
                 for name, sql in tables if sql)
-    elif data.startswith(b"PK"):
+    elif zipfile.is_zipfile(path):
         with zipfile.ZipFile(path) as zf:
-            content = "\n".join(f"{i.filename} {i.compress_type} {i.CRC:x} {i.file_size}"
-                                for i in zf.infolist())
+            content = "\n".join(f"{i.filename} {i.compress_type} {i.CRC:x} {i.file_size} "
+                                + date(calendar.timegm(i.date_time)) for i in zf.infolist())
     else:
         try:
             if path.endswith(".pyc"):
@@ -91,7 +94,7 @@ def describe(path, start):
         except ValueError:
             import hashlib
             content = f"{len(data)} bytes {hashlib.sha1(data).hexdigest()}"
-    return f"{mtime} {stat.st_mode & 0o777:o}\n{content}"
+    return f"{date(stat.st_mtime)} {stat.st_mode & 0o777:o}\n{content}"
 
 
 def tree(root, start):
@@ -112,7 +115,7 @@ def run(command, case, directory, server):
     url = f"http://127.0.0.1:{server.server_port}"
 
     def fill(text):
-        return text.replace("$URL", url).replace("$DIR", directory)
+        return text.replace("$URL", url).replace("$HOST", url[7:]).replace("$DIR", directory)
 
     for name, content in case.get("files", {}).items():
         path = os.path.join(directory, name)

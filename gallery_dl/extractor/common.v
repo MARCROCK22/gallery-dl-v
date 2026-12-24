@@ -57,6 +57,8 @@ pub mut:
 	sink Sink = no_sink
 	// interval_429 is how long to wait after a '429 Too Many Requests'.
 	interval_429 util.Backoff
+	// retries is how often a request is tried again.
+	retries i64
 mut:
 	initialized bool
 	fault       IError = none // of the sink
@@ -64,7 +66,6 @@ mut:
 
 	write_pages      Value
 	retry_codes      []int
-	retries          i64
 	timeout          Value
 	verify           Value
 	proxies          map[string]string

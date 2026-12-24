@@ -1,0 +1,32 @@
+{
+ "cases": [
+  {"url": "https://boards.4chan.org/a/thread/12345/",
+   "responses": [
+    {"url": "https://a.4cdn.org/a/thread/12345.json", "json": {"posts": [{"no": 12345, "sub": "Tom &amp; Jerry", "com": "text", "filename": "a &gt; b", "ext": ".png", "tim": 1706000000123456, "w": 1, "h": 2, "md5": "x=="}, {"no": 12346, "com": "no file"}, {"no": 12347, "filename": "c", "ext": "", "tim": 1706000000123457}]}}
+   ]},
+  {"url": "boards.4channel.org/a/thread/12346",
+   "responses": [
+    {"url": "https://a.4cdn.org/a/thread/12346.json", "json": {"posts": [{"no": 12346, "com": "A <b>bold</b> title &amp; <br>more words &#39;until&#39; the 50th character — ends it", "filename": "", "ext": ".webm", "tim": 1}]}}
+   ]},
+  {"url": "https://boards.4chan.org/a/thread/12347",
+   "responses": [
+    {"url": "https://a.4cdn.org/a/thread/12347.json", "json": {"posts": [{"no": 12347}]}}
+   ]},
+  {"url": "https://boards.4chan.org/a/thread/12348",
+   "responses": [
+    {"url": "https://a.4cdn.org/a/thread/12348.json", "json": {"posts": []}}
+   ]},
+  {"url": "https://boards.4chan.org/a/thread/404",
+   "responses": [
+    {"url": "https://a.4cdn.org/a/thread/404.json", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://boards.4channel.org/a/",
+   "responses": [
+    {"url": "https://a.4cdn.org/a/threads.json", "json": [{"page": 1, "threads": [{"no": 1, "last_modified": 5, "replies": 3}, {"no": 2}]}, {"page": 2, "threads": [{"no": 3}]}, {"page": 3, "threads": []}]}
+   ]},
+  {"url": "https://boards.4chan.org/b/2",
+   "responses": [
+    {"url": "https://a.4cdn.org/b/threads.json", "json": [{"threads": [{"no": 1}]}]}
+   ]}
+ ]
+}

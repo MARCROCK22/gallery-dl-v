@@ -1,0 +1,226 @@
+[{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "tapas",
+ "class": "TapasEpisodeExtractor",
+ "directory": ["{category}", "{series[title]}", "{id} {title}"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"book": false, "date": {"$date": "2023-01-13T19:00:00"}, "free": true, "id": 12, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 12", "unlocked": false}],
+  ["url", "https://us-a.example.org/pc/a/one%20x.jpg?__token__=exp=1&b=2", {"book": false, "date": {"$date": "2023-01-13T19:00:00"}, "extension": "jpg", "filename": "one x", "free": true, "id": 12, "num": 1, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 12", "unlocked": false}],
+  ["url", "https://us-a.example.org/pc/a/two.png", {"book": false, "date": {"$date": "2023-01-13T19:00:00"}, "extension": "png", "filename": "two", "free": true, "id": 12, "num": 2, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 12", "unlocked": false}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*;", "accept-language": "en-US,en;q=0.5", "cookie": "adjustedBirthDate=1981-02-03; birthDate=1981-02-03", "referer": "https://tapas.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tapas.io/episode/12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tapas.io/series/251"}
+ ],
+ "root": "https://tapas.io",
+ "status": 0,
+ "subcategory": "episode"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "tapas",
+ "class": "TapasEpisodeExtractor",
+ "directory": ["{category}", "{series[title]}", "{id} {title}"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"book": true, "date": {"$date": "2023-01-13T19:00:00"}, "id": 13, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 13", "unlocked": true}],
+  ["url", "text:<p>Text &amp; more</p></div>", {"book": true, "date": {"$date": "2023-01-13T19:00:00"}, "extension": "html", "id": 13, "num": 1, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 13", "unlocked": true}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*;", "accept-language": "en-US,en;q=0.5", "cookie": "adjustedBirthDate=1981-02-03; birthDate=1981-02-03", "referer": "https://tapas.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tapas.io/episode/13"}
+ ],
+ "root": "https://tapas.io",
+ "status": 0,
+ "subcategory": "episode"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "tapas",
+ "class": "TapasEpisodeExtractor",
+ "directory": ["{category}", "{series[title]}", "{id} {title}"],
+ "error": ["AuthorizationError", "14: Episode 'Episode 14' not unlocked"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*;", "accept-language": "en-US,en;q=0.5", "cookie": "adjustedBirthDate=1981-02-03; birthDate=1981-02-03", "referer": "https://tapas.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tapas.io/episode/14"}
+ ],
+ "root": "https://tapas.io",
+ "status": 0,
+ "subcategory": "episode"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "tapas",
+ "class": "TapasEpisodeExtractor",
+ "directory": ["{category}", "{series[title]}", "{id} {title}"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "tapas", "Logging in as user"]
+ ],
+ "messages": [
+  ["directory", {"book": false, "date": {"$date": "2023-01-13T19:00:00"}, "free": true, "id": 12, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 12", "unlocked": false}],
+  ["url", "https://us-a.example.org/pc/a/one%20x.jpg?__token__=exp=1&b=2", {"book": false, "date": {"$date": "2023-01-13T19:00:00"}, "extension": "jpg", "filename": "one x", "free": true, "id": 12, "num": 1, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 12", "unlocked": false}],
+  ["url", "https://us-a.example.org/pc/a/two.png", {"book": false, "date": {"$date": "2023-01-13T19:00:00"}, "extension": "png", "filename": "two", "free": true, "id": 12, "num": 2, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 12", "unlocked": false}]
+ ],
+ "order": [3, 3, 3],
+ "requests": [
+  {"body": "from=https%3A%2F%2Ftapas.io%2F&email=user&password=pass", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "55", "content-type": "application/x-www-form-urlencoded", "referer": "https://tapas.io/account/authenticate", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://tapas.io/account/authenticate"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "_cpc_=abc; x=y", "referer": "https://tapas.io/account/authenticate", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tapas.io/"},
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*;", "accept-language": "en-US,en;q=0.5", "cookie": "_cpc_=abc; _cpc_=abc; x=y", "referer": "https://tapas.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tapas.io/episode/12"}
+ ],
+ "root": "https://tapas.io",
+ "status": 0,
+ "subcategory": "episode"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "tapas",
+ "class": "TapasEpisodeExtractor",
+ "directory": ["{category}", "{series[title]}", "{id} {title}"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "tapas", "Logging in as user"]
+ ],
+ "messages": [
+  ["directory", {"book": false, "date": {"$date": "2023-01-13T19:00:00"}, "free": true, "id": 12, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 12", "unlocked": false}],
+  ["url", "https://us-a.example.org/pc/a/one%20x.jpg?__token__=exp=1&b=2", {"book": false, "date": {"$date": "2023-01-13T19:00:00"}, "extension": "jpg", "filename": "one x", "free": true, "id": 12, "num": 1, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 12", "unlocked": false}],
+  ["url", "https://us-a.example.org/pc/a/two.png", {"book": false, "date": {"$date": "2023-01-13T19:00:00"}, "extension": "png", "filename": "two", "free": true, "id": 12, "num": 2, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 12", "unlocked": false}]
+ ],
+ "order": [3, 3, 3],
+ "requests": [
+  {"body": "from=https%3A%2F%2Ftapas.io%2F&email=user&password=pass", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "55", "content-type": "application/x-www-form-urlencoded", "referer": "https://tapas.io/account/authenticate", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://tapas.io/account/authenticate"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tapas.io/account/authenticate", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tapas.io/"},
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*;", "accept-language": "en-US,en;q=0.5", "referer": "https://tapas.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tapas.io/episode/12"}
+ ],
+ "root": "https://tapas.io",
+ "status": 0,
+ "subcategory": "episode"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "tapas",
+ "class": "TapasEpisodeExtractor",
+ "directory": ["{category}", "{series[title]}", "{id} {title}"],
+ "error": ["AuthenticationError", "Invalid login credentials"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "tapas", "Logging in as user"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "from=https%3A%2F%2Ftapas.io%2F&email=user&password=pass", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "55", "content-type": "application/x-www-form-urlencoded", "referer": "https://tapas.io/account/authenticate", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://tapas.io/account/authenticate"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://tapas.io/account/authenticate", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tapas.io/account/signin_fail"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tapas.io/x"}
+ ],
+ "root": "https://tapas.io",
+ "status": 0,
+ "subcategory": "episode"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "tapas",
+ "class": "TapasEpisodeExtractor",
+ "directory": ["{category}", "{series[title]}", "{id} {title}"],
+ "error": ["AuthenticationError", "Invalid login credentials"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "tapas", "Logging in as user"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "from=https%3A%2F%2Ftapas.io%2F&email=user&password=pass", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "55", "content-type": "application/x-www-form-urlencoded", "referer": "https://tapas.io/account/authenticate", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://tapas.io/account/authenticate"}
+ ],
+ "root": "https://tapas.io",
+ "status": 0,
+ "subcategory": "episode"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "tapas",
+ "class": "TapasEpisodeExtractor",
+ "directory": ["{category}", "{series[title]}", "{id} {title}"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"book": false, "date": {"$date": "2023-01-13T19:00:00"}, "free": true, "id": 12, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 12", "unlocked": false}],
+  ["url", "https://us-a.example.org/pc/a/one%20x.jpg?__token__=exp=1&b=2", {"book": false, "date": {"$date": "2023-01-13T19:00:00"}, "extension": "jpg", "filename": "one x", "free": true, "id": 12, "num": 1, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 12", "unlocked": false}],
+  ["url", "https://us-a.example.org/pc/a/two.png", {"book": false, "date": {"$date": "2023-01-13T19:00:00"}, "extension": "png", "filename": "two", "free": true, "id": 12, "num": 2, "publish_date": "2023-01-13T19:00:00Z", "series": {"id": 251, "title": "Some Series", "url": "some-series"}, "title": "Episode 12", "unlocked": false}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*;", "accept-language": "en-US,en;q=0.5", "cookie": "_cpc_=known", "referer": "https://tapas.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tapas.io/episode/12"}
+ ],
+ "root": "https://tapas.io",
+ "status": 0,
+ "subcategory": "episode"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "tapas",
+ "class": "TapasSeriesExtractor",
+ "directory": ["{category}", "{series[title]}", "{id} {title}"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://tapas.io/episode/1", {"_extractor": "TapasEpisodeExtractor", "id": 1, "title": "A"}],
+  ["queue", "https://tapas.io/episode/2", {"_extractor": "TapasEpisodeExtractor", "id": 2, "title": "B"}],
+  ["queue", "https://tapas.io/episode/3", {"_extractor": "TapasEpisodeExtractor", "id": 3, "title": "C"}]
+ ],
+ "order": [2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "adjustedBirthDate=1981-02-03; birthDate=1981-02-03", "referer": "https://tapas.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tapas.io/series/some-series"},
+  {"body": "", "headers": {"accept": "application/json, text/javascript, */*;", "accept-language": "en-US,en;q=0.5", "cookie": "adjustedBirthDate=1981-02-03; birthDate=1981-02-03", "referer": "https://tapas.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tapas.io/series/251/episodes?eid=900&page=1&sort=OLDEST&last_access=0&max_limit=20"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://tapas.io/series/251/episodes?eid=900&page=2&sort=OLDEST&last_access=0&max_limit=20"}
+ ],
+ "root": "https://tapas.io",
+ "status": 0,
+ "subcategory": "series"
+},
+{
+ "archive": "{id}_{num}",
+ "basecategory": "",
+ "category": "tapas",
+ "class": "TapasCreatorExtractor",
+ "directory": ["{category}", "{series[title]}", "{id} {title}"],
+ "filename": "{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://tapas.io/series/one", {"_extractor": "TapasSeriesExtractor"}],
+  ["queue", "https://tapas.io/series/two", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "adjustedBirthDate=1981-02-03; birthDate=1981-02-03", "referer": "https://tapas.io/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://tapas.io/SomeOne/series"}
+ ],
+ "root": "https://tapas.io",
+ "status": 0,
+ "subcategory": "creator"
+}]

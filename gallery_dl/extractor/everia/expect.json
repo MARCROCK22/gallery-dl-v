@@ -1,0 +1,145 @@
+[{
+ "archive": "{post_url}_{num}",
+ "basecategory": "",
+ "category": "everia",
+ "class": "EveriaPostExtractor",
+ "directory": ["{category}", "{title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "post_category": "Korea", "post_url": "https://everia.club/2024/09/23/some-조-t/", "tags": ["[Tag]", "Two 조"], "title": "Some 조, ‘Title’"}],
+  ["url", "https://1.example.org/s0/雯+(1).jpg", {"count": 2, "extension": "jpg", "filename": "雯+(1)", "num": 1, "post_category": "Korea", "post_url": "https://everia.club/2024/09/23/some-조-t/", "tags": ["[Tag]", "Two 조"], "title": "Some 조, ‘Title’"}],
+  ["url", "https://1.example.org/s0/2.PNG", {"count": 2, "extension": "png", "filename": "2", "num": 2, "post_category": "Korea", "post_url": "https://everia.club/2024/09/23/some-조-t/", "tags": ["[Tag]", "Two 조"], "title": "Some 조, ‘Title’"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://everia.club/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://everia.club/2024/09/23/some-%EC%A1%B0-t/"}
+ ],
+ "root": "https://everia.club",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post_url}_{num}",
+ "basecategory": "",
+ "category": "everia",
+ "class": "EveriaPostExtractor",
+ "directory": ["{category}", "{title}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post_category": "", "post_url": "https://everia.club/2024/09/23/empty/", "tags": [], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://everia.club/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://everia.club/2024/09/23/empty/"}
+ ],
+ "root": "https://everia.club",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "everia",
+ "class": "EveriaTagExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://everia.club/2024/01/01/a/", {"_extractor": "EveriaPostExtractor"}],
+  ["queue", "https://everia.club/2024/01/01/b/", "="],
+  ["queue", "https://everia.club/2024/01/01/c/", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://everia.club/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://everia.club/tag/some-tag/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://everia.club/tag/some-tag/page/2/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://everia.club/tag/some-tag/page/3/"}
+ ],
+ "root": "https://everia.club",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "everia",
+ "class": "EveriaCategoryExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://everia.club/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://everia.club/category/japan/"}
+ ],
+ "root": "https://everia.club",
+ "status": 0,
+ "subcategory": "category"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "everia",
+ "class": "EveriaDateExtractor",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://everia.club/2023/10/05/page/2/'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://everia.club/2023/10/05/a/", {"_extractor": "EveriaPostExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://everia.club/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://everia.club/2023/10/05/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://everia.club/2023/10/05/page/2/"}
+ ],
+ "root": "https://everia.club",
+ "status": 4,
+ "subcategory": "date"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "everia",
+ "class": "EveriaDateExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://everia.club/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://everia.club/2023/"}
+ ],
+ "root": "https://everia.club",
+ "status": 0,
+ "subcategory": "date"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "everia",
+ "class": "EveriaSearchExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://everia.club/2024/01/01/a/", {"_extractor": "EveriaPostExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://everia.club/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://everia.club/?s=some%2Bone"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://everia.club/page/2/?s=some%2Bone"}
+ ],
+ "root": "https://everia.club",
+ "status": 0,
+ "subcategory": "search"
+}]

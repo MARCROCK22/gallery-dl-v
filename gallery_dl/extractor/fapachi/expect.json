@@ -1,0 +1,100 @@
+[{
+ "archive": "{user}_{id}",
+ "basecategory": "",
+ "category": "fapachi",
+ "class": "FapachiPostExtractor",
+ "directory": ["{category}", "{user}"],
+ "filename": "{user}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"id": "0082", "user": "someone"}],
+  ["url", "https://fapachi.com/models/s/o/someone/1/full/someone_0082.jpeg", {"extension": "jpeg", "filename": "someone_0082", "id": "0082", "user": "someone"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fapachi.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fapachi.com/someone/media/0082"}
+ ],
+ "root": "https://fapachi.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{user}_{id}",
+ "basecategory": "",
+ "category": "fapachi",
+ "class": "FapachiPostExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{user}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fapachi.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fapachi.com/someone/media/1"}
+ ],
+ "root": "https://fapachi.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{user}_{id}",
+ "basecategory": "",
+ "category": "fapachi",
+ "class": "FapachiPostExtractor",
+ "directory": ["{category}", "{user}"],
+ "error": ["TypeError", "can only concatenate str (not \"NoneType\") to str"],
+ "filename": "{user}_{id}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fapachi.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fapachi.com/someone/media/2"}
+ ],
+ "root": "https://fapachi.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "fapachi",
+ "class": "FapachiUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://fapachi.com/someone/media/1", {"_extractor": "FapachiPostExtractor"}],
+  ["queue", "https://fapachi.com/someone/media/2", "="],
+  ["queue", "https://fapachi.com/someone/media/3", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fapachi.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fapachi.com/someone/page/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://fapachi.com/someone/page/2"}
+ ],
+ "root": "https://fapachi.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "fapachi",
+ "class": "FapachiUserExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://fapachi.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://fapachi.com/someone/page/3"}
+ ],
+ "root": "https://fapachi.com",
+ "status": 0,
+ "subcategory": "user"
+}]

@@ -1,0 +1,66 @@
+{
+ "cases": [
+  {"url": "https://www.girlswithmuscle.com/2526619/",
+   "responses": [
+    {"url": "https://www.girlswithmuscle.com/2526619/", "text": "<title>Some One, Twö Names</title><img class=\"main-image\" src=\"https://www.girlswithmuscle.com/images/full/2526619.JPG\"><span id=\"favorite-button\">Favorite</span><div id=\"info-source\" style=\"display: none\">\n<b>Source</b> file.jpg</div><div class=\"image-info\">Score: <b><span>219</span></b> <span class=\"username-html\"><a href=\"/u\"><i>some</i> user</a></div><span class=\"hover-time\"  title=\"2025-05-21 20:01:03.123456+00:00\">x</span><div id=\"tags-text\"><b>Tags:</b> <a>delts/shoulders</a>, <a>abs &amp; x</a>, <a>é</a></div><div class=\"comment-body-inner\">\n One </div><div class=\"comment-body-inner\">Two<br></div>"}
+   ]},
+  {"url": "girlswithmuscle.com/3", "options": {"username": "some user", "password": "p&ss"},
+   "responses": [
+    {"url": "https://www.girlswithmuscle.com/login/", "method": "GET", "text": "<form><input name=\"csrfmiddlewaretoken\" value=\"tok/en\"></form>"},
+    {"url": "https://www.girlswithmuscle.com/login/", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "/", "Set-Cookie": ["sessionid=abc; Path=/", "csrftoken=def; Path=/; Domain=www.girlswithmuscle.com"]}, "text": ""},
+    {"url": "https://www.girlswithmuscle.com/", "text": "Welcome"},
+    {"url": "https://www.girlswithmuscle.com/3/", "text": "<title>Picture #3</title><video><source src=\"https://www.girlswithmuscle.com/images/full/3.mp4\"></video><span class=\"actionbutton unfavorite-button\">Unfavorite</span><div id=\"info-source\" style=\"display: none\">\n<b>Source</b> file.jpg</div><div class=\"image-info\">Score: <b><span>219</span></b> <span class=\"username-html\"><a href=\"/u\"><i>some</i> user</a></div><span class=\"hover-time\"  title=\"2025-05-21 20:01:03.123456+00:00\">x</span><div id=\"tags-text\"><b>Tags:</b> <a>delts/shoulders</a>, <a>abs &amp; x</a>, <a>é</a></div><div class=\"comment-body-inner\">\n One </div><div class=\"comment-body-inner\">Two<br></div>"}
+   ]},
+  {"url": "https://www.girlswithmuscle.com/4/",
+   "responses": [
+    {"url": "https://www.girlswithmuscle.com/4/", "text": ""}
+   ]},
+  {"url": "https://www.girlswithmuscle.com/5/",
+   "responses": [
+    {"url": "https://www.girlswithmuscle.com/5/", "text": "<html></html>"}
+   ]},
+  {"url": "https://www.girlswithmuscle.com/6/", "options": {"username": "some user", "password": "p&ss"},
+   "responses": [
+    {"url": "https://www.girlswithmuscle.com/login/", "method": "GET", "text": "<form><input name=\"csrfmiddlewaretoken\" value=\"tok/en\"></form>"},
+    {"url": "https://www.girlswithmuscle.com/login/", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "/", "Set-Cookie": ["sessionid=abc; Path=/", "csrftoken=def; Path=/; Domain=www.girlswithmuscle.com"]}, "text": ""},
+    {"url": "https://www.girlswithmuscle.com/", "text": "<b>Wrong username or password"}
+   ]},
+  {"url": "https://www.girlswithmuscle.com/7/", "options": {"username": "some user", "password": "p&ss"},
+   "responses": [
+    {"url": "https://www.girlswithmuscle.com/login/", "method": "GET", "text": "<form><input name=\"csrfmiddlewaretoken\" value=\"tok/en\"></form>"},
+    {"url": "https://www.girlswithmuscle.com/login/", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "/", "Set-Cookie": ["sessionid=abc; Path=/", "csrftoken=def; Path=/; Domain=www.girlswithmuscle.com"]}, "text": ""},
+    {"url": "https://www.girlswithmuscle.com/", "text": "<a>Log in</a>"}
+   ]},
+  {"url": "https://www.girlswithmuscle.com/8/", "options": {"username": "some user", "password": "p&ss"},
+   "responses": [
+    {"url": "https://www.girlswithmuscle.com/login/", "method": "GET", "text": "<form><input name=\"csrfmiddlewaretoken\" value=\"tok/en\"></form>"},
+    {"url": "https://www.girlswithmuscle.com/login/", "method": "POST", "text": "x"}
+   ]},
+  {"url": "https://www.girlswithmuscle.com/9/", "options": {"username": "some user", "password": "p&ss"}, "cache": {"girlswithmuscle._login_impl-some user": {"sessionid": "cached"}},
+   "responses": [
+    {"url": "https://www.girlswithmuscle.com/9/", "text": "<title>Some One</title><img class=\"main-image\" src=\"https://www.girlswithmuscle.com/images/full/2526619.JPG\"><div id=\"info-source\" style=\"display: none\">\n<b>Source</b> file.jpg</div><div class=\"image-info\">Score: <b><span>219</span></b> <span class=\"username-html\"><a href=\"/u\"><i>some</i> user</a></div><span class=\"hover-time\"  title=\"2025-05-21 20:01:03.123456+00:00\">x</span><div id=\"tags-text\"><b>Tags:</b> <a>delts/shoulders</a>, <a>abs &amp; x</a>, <a>é</a></div><div class=\"comment-body-inner\">\n One </div><div class=\"comment-body-inner\">Two<br></div>"}
+   ]},
+  {"url": "https://www.girlswithmuscle.com/images/?name=Some%20One", "options": {"username": "some user", "password": "p&ss"},
+   "responses": [
+    {"url": "https://www.girlswithmuscle.com/login/", "method": "GET", "text": "<form><input name=\"csrfmiddlewaretoken\" value=\"tok/en\"></form>"},
+    {"url": "https://www.girlswithmuscle.com/login/", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "/", "Set-Cookie": ["sessionid=abc; Path=/", "csrftoken=def; Path=/; Domain=www.girlswithmuscle.com"]}, "text": ""},
+    {"url": "https://www.girlswithmuscle.com/", "text": "ok"},
+    {"url": "https://www.girlswithmuscle.com/images/?name=Some%20One", "text": "<title>Some &amp; One</title>Page 1 of 3<a id=\"imgid-11\"><a id=\"imgid-12\">"},
+    {"url": "https://www.girlswithmuscle.com/images/2/?name=Some%20One", "text": "<title>Second</title><a id=\"imgid-13\">"},
+    {"url": "https://www.girlswithmuscle.com/images/3/?name=Some%20One", "text": ""}
+   ]},
+  {"url": "https://www.girlswithmuscle.com/images/4/?name=Some",
+   "responses": [
+    {"url": "https://www.girlswithmuscle.com/images/4/?name=Some", "text": "Page 4 of 4<a id=\"imgid-14\">"}
+   ]},
+  {"url": "https://www.girlswithmuscle.com/images/?name=Private",
+   "responses": [
+    {"url": "https://www.girlswithmuscle.com/images/?name=Private", "status": 302, "reason": "Found", "headers": {"Location": "/login/?next=x"}, "text": ""},
+    {"url": "https://www.girlswithmuscle.com/login/?next=x", "text": "x"}
+   ]},
+  {"url": "https://www.girlswithmuscle.com/images/?name=None",
+   "responses": [
+    {"url": "https://www.girlswithmuscle.com/images/?name=None", "text": "nothing"}
+   ]}
+ ]
+}

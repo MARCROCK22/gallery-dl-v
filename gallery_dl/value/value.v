@@ -933,6 +933,14 @@ pub fn (x Value) as_str(method string) !string {
 	return x.s
 }
 
+// to_str is the text of a str, to add it to another: a TypeError when the value is something else.
+pub fn (x Value) to_str() !string {
+	if x.kind != .text {
+		return new_error('TypeError', 'can only concatenate str (not "${x.type_name()}") to str')
+	}
+	return x.s
+}
+
 // as_object is the object of an object value.
 pub fn (x Value) as_object() ?Object {
 	if x.kind != .object {

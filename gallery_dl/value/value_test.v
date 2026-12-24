@@ -317,6 +317,18 @@ fn test_generators() {
 	assert seen.repr() == '[0, 1, 2, 3]'
 }
 
+fn test_to_str() {
+	assert v('é').to_str()! == 'é'
+	for x in [none_, v(1), new_dict()] {
+		x.to_str() or {
+			assert error_name(err) == 'TypeError'
+			assert err.msg() == 'can only concatenate str (not "${x.type_name()}") to str'
+			continue
+		}
+		assert false, x.repr()
+	}
+}
+
 struct TestObject {}
 
 fn (o TestObject) str() string {

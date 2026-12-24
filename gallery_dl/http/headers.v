@@ -170,3 +170,16 @@ fn (h Headers) merged(o Headers) Headers {
 	m.entries = m.entries.filter(!it.null)
 	return m
 }
+
+// str and attr make a value.Object of headers, whose items are the headers.
+pub fn (h Headers) str() string {
+	mut items := value.new_dict()
+	for e in h.entries {
+		items.set(e.name, if e.null { value.none_ } else { value.v(e.val) })
+	}
+	return items.str()
+}
+
+pub fn (h Headers) attr(name string) ?value.Value {
+	return value.v(h.get(name)?)
+}

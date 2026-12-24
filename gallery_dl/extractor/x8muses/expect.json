@@ -1,0 +1,123 @@
+[{
+ "archive": "{hash}",
+ "basecategory": "",
+ "category": "8muses",
+ "class": "_8musesAlbumExtractor",
+ "directory": ["{category}", "{album[path]:I}"],
+ "filename": "{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album": {"date": {"$date": "2018-07-10T00:00:00"}, "id": 21159, "likes": 0, "parent": 21158, "path": ["Some Authors", "Séries", "Issue 1"], "private": false, "title": "Issue 1 & more", "url": "https://comics.8muses.com/comics/album/Some-Authors/Series/Issue-1", "views": 68034}, "count": 2}],
+  ["url", "https://comics.8muses.com/image/fl/abc123", {"album": {"date": {"$date": "2018-07-10T00:00:00"}, "id": 21159, "likes": 0, "parent": 21158, "path": ["Some Authors", "Séries", "Issue 1"], "private": false, "title": "Issue 1 & more", "url": "https://comics.8muses.com/comics/album/Some-Authors/Series/Issue-1", "views": 68034}, "count": 2, "extension": "jpg", "hash": "abc123", "page": 1, "url": "https://comics.8muses.com/image/fl/abc123"}],
+  ["url", "https://comics.8muses.com/image/fl/déf456", {"album": {"date": {"$date": "2018-07-10T00:00:00"}, "id": 21159, "likes": 0, "parent": 21158, "path": ["Some Authors", "Séries", "Issue 1"], "private": false, "title": "Issue 1 & more", "url": "https://comics.8muses.com/comics/album/Some-Authors/Series/Issue-1", "views": 68034}, "count": 2, "extension": "jpg", "hash": "déf456", "page": 2, "url": "https://comics.8muses.com/image/fl/déf456"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://comics.8muses.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://comics.8muses.com/comics/album/Some-Authors/Series/Issue-1"}
+ ],
+ "root": "https://comics.8muses.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{hash}",
+ "basecategory": "",
+ "category": "8muses",
+ "class": "_8musesAlbumExtractor",
+ "directory": ["{category}", "{album[path]:I}"],
+ "filename": "{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://comics.8muses.com/comics/album/Some-Authors/One", {"_extractor": "_8musesAlbumExtractor", "name": "One", "private": false, "url": "https://comics.8muses.com/comics/album/Some-Authors/One"}],
+  ["directory", {"album": {"date": {"$date": null}, "id": 21159, "likes": 0, "parent": 0, "path": ["Some Authors", "Séries", "Issue 1"], "private": true, "title": "Issue 1 & more", "url": "https://comics.8muses.com/comics/album/Some-Authors/Series/Issue-1", "views": 0}, "count": 1}],
+  ["url", "https://comics.8muses.com/image/fl/x1", {"album": {"date": {"$date": null}, "id": 21159, "likes": 0, "parent": 0, "path": ["Some Authors", "Séries", "Issue 1"], "private": true, "title": "Issue 1 & more", "url": "https://comics.8muses.com/comics/album/Some-Authors/Series/Issue-1", "views": 0}, "count": 1, "extension": "jpg", "hash": "x1", "page": 1, "url": "https://comics.8muses.com/image/fl/x1"}],
+  ["queue", "https://comics.8muses.com/comics/album/Some-Authors/Two", {"_extractor": "_8musesAlbumExtractor", "name": "Two", "private": false, "url": "https://comics.8muses.com/comics/album/Some-Authors/Two"}]
+ ],
+ "order": [1, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://comics.8muses.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://comics.8muses.com/comics/album/Some-Authors/2/?sort=az"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://comics.8muses.com/comics/album/Some-Authors/3?sort=az"}
+ ],
+ "root": "https://comics.8muses.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{hash}",
+ "basecategory": "",
+ "category": "8muses",
+ "class": "_8musesAlbumExtractor",
+ "directory": ["{category}", "{album[path]:I}"],
+ "error": ["KeyError", "'name'"],
+ "filename": "{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://comics.8muses.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://comics.8muses.com/comics/album/Some-Authors"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://comics.8muses.com/comics/album/Some-Authors/2"}
+ ],
+ "root": "https://comics.8muses.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{hash}",
+ "basecategory": "",
+ "category": "8muses",
+ "class": "_8musesAlbumExtractor",
+ "directory": ["{category}", "{album[path]:I}"],
+ "error": ["TypeError", "can only concatenate str (not \"NoneType\") to str"],
+ "filename": "{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://comics.8muses.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://comics.8muses.com/comics/album/A/B"}
+ ],
+ "root": "https://comics.8muses.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{hash}",
+ "basecategory": "",
+ "category": "8muses",
+ "class": "_8musesAlbumExtractor",
+ "directory": ["{category}", "{album[path]:I}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://comics.8muses.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://comics.8muses.com/comics/album/A/C"}
+ ],
+ "root": "https://comics.8muses.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{hash}",
+ "basecategory": "",
+ "category": "8muses",
+ "class": "_8musesAlbumExtractor",
+ "directory": ["{category}", "{album[path]:I}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://comics.8muses.com/comics/album/A/D'"],
+ "filename": "{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://comics.8muses.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://comics.8muses.com/comics/album/A/D"}
+ ],
+ "root": "https://comics.8muses.com",
+ "status": 4,
+ "subcategory": "album"
+}]

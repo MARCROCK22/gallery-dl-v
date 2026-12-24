@@ -1,0 +1,38 @@
+{
+ "cases": [
+  {"url": "https://cara.app/post/01234567-89ab-cdef-0123-456789abcdef", "responses": [
+   {"url": "https://cara.app/api/posts/01234567-89ab-cdef-0123-456789abcdef", "json": {"data": {"id": "post-1", "title": "Some title", "content": "some\ntext", "createdAt": "2026-05-28T00:14:58.364Z", "name": "Some Name", "authorId": "a-1", "slug": "some-name", "images": [{"id": "img-1", "src": "production/posts/p/1-a%20b.jpg", "order": 2}, {"id": "img-2", "src": "production/posts/p/2-a%20b.jpg", "order": 1, "width": 10}, {"id": "img-3", "src": "production/posts/p/3-a%20b.jpg", "order": 2}, {"id": "img-4", "src": "production/posts/p/4-a%20b.jpg", "order": -1}, {"id": "img-5", "src": "production/posts/p/5-a%20b.jpg"}, {"id": "img-6", "src": "production/posts/p/6-a%20b.jpg", "order": 1}, {"id": "img-7", "src": "production/posts/p/7-a%20b.jpg", "order": 0.5}]}}}]},
+  {"url": "https://cara.app/post/01234567-89ab-cdef-0123-456789abcdef", "responses": [
+   {"url": "https://cara.app/api/posts/01234567-89ab-cdef-0123-456789abcdef", "json": {"data": {"id": "post-1", "title": "Some title", "content": "some\ntext", "createdAt": null, "name": "Some Name", "authorId": "a-1", "slug": "some-name"}}}]},
+  {"url": "https://cara.app/post/01234567-89ab-cdef-0123-456789abcdef", "responses": [
+   {"url": "https://cara.app/api/posts/01234567-89ab-cdef-0123-456789abcdef", "json": {"data": {"id": "post-1", "title": "Some title", "content": "some\ntext", "createdAt": "2026-05-28T00:14:58.364Z", "name": "Some Name", "authorId": "a-1", "slug": "some-name", "images": [{"src": "a/b.png", "title": "of the image"}]}}}]},
+  {"url": "https://cara.app/post/01234567-89ab-cdef-0123-456789abcdef", "responses": [
+   {"url": "https://cara.app/api/posts/01234567-89ab-cdef-0123-456789abcdef", "json": {"data": {"id": "post-1", "title": "Some title", "content": "some\ntext", "createdAt": "2026-05-28T00:14:58.364Z", "name": "Some Name", "authorId": "a-1", "slug": "some-name", "images": [{"id": "x", "order": 0}]}}}]},
+  {"url": "https://cara.app/post/01234567-89ab-cdef-0123-456789abcdef", "responses": [
+   {"url": "https://cara.app/api/posts/01234567-89ab-cdef-0123-456789abcdef", "json": {"data": {"id": "post-1", "title": "Some title", "content": "some\ntext", "createdAt": "2026-05-28T00:14:58.364Z", "name": "Some Name", "authorId": "a-1", "slug": "some-name", "images": [{"id": "img-1", "src": "production/posts/p/1-a%20b.jpg", "order": null}]}}}]},
+  {"url": "https://cara.app/post/01234567-89ab-cdef-0123-456789abcdef", "responses": [
+   {"url": "https://cara.app/api/posts/01234567-89ab-cdef-0123-456789abcdef", "json": {"data": {"id": "post-1", "title": "Some title", "content": "some\ntext", "createdAt": "2026-05-28T00:14:58.364Z", "name": "Some Name", "authorId": "a-1", "slug": "some-name", "images": null}}}]},
+  {"url": "https://cara.app/post/01234567-89ab-cdef-0123-456789abcdef", "responses": [
+   {"url": "https://cara.app/api/posts/01234567-89ab-cdef-0123-456789abcdef", "json": {"data": {"id": "x"}}}]},
+  {"url": "https://cara.app/post/01234567-89ab-cdef-0123-456789abcdef", "responses": [
+   {"url": "https://cara.app/api/posts/01234567-89ab-cdef-0123-456789abcdef", "json": {"data": null}}]},
+  {"url": "https://cara.app/post/01234567-89ab-cdef-0123-456789abcdef", "responses": [
+   {"url": "https://cara.app/api/posts/01234567-89ab-cdef-0123-456789abcdef", "json": {"error": "not found"}}]},
+  {"url": "https://cara.app/post/01234567-89ab-cdef-0123-456789abcdef", "responses": [
+   {"url": "https://cara.app/api/posts/01234567-89ab-cdef-0123-456789abcdef", "status": 404, "json": {}}]},
+  {"url": "https://www.cara.app/some_name/all", "responses": [
+   {"url": "https://cara.app/api/posts/getAllByUser?slug=some_name&take=15", "json": {"data": [{"id": "post-1", "title": "Some title", "content": "some\ntext", "createdAt": "2026-05-28T00:14:58.364Z", "name": "Some Name", "authorId": "a-1", "slug": "some-name", "images": [{"id": "img-1", "src": "production/posts/p/1-a%20b.jpg"}]}, {"id": "post-2", "title": "Some title", "content": "some\ntext", "createdAt": "2026-05-28T00:14:58.364Z", "name": "Some Name", "authorId": "a-1", "slug": "some-name", "images": [{"id": "img-2", "src": "production/posts/p/2-a%20b.jpg"}, {"id": "img-3", "src": "production/posts/p/3-a%20b.jpg"}]}], "paging": {"skip": 0, "take": 2, "total": 5}}},
+   {"url": "https://cara.app/api/posts/getAllByUser?slug=some_name&take=2&skip=2&total=5", "json": {"data": [{"id": "post-3", "title": "Some title", "content": "some\ntext", "createdAt": "2026-05-28T00:14:58.364Z", "name": "Some Name", "authorId": "a-1", "slug": "some-name", "images": []}], "paging": {"take": 3}}},
+   {"url": "https://cara.app/api/posts/getAllByUser?slug=some_name&take=3&skip=5&total=5", "json": {"data": []}}]},
+  {"url": "https://cara.app/some_name", "responses": [
+   {"url": "https://cara.app/api/posts/getAllByUser?slug=some_name&take=15", "json": {"data": [{"id": "post-1", "title": "Some title", "content": "some\ntext", "createdAt": "2026-05-28T00:14:58.364Z", "name": "Some Name", "authorId": "a-1", "slug": "some-name", "images": [{"id": "img-1", "src": "production/posts/p/1-a%20b.jpg"}]}]}}]},
+  {"url": "https://cara.app/some_name", "responses": [
+   {"url": "https://cara.app/api/posts/getAllByUser?slug=some_name&take=15", "json": {"data": [{"id": "post-1", "title": "Some title", "content": "some\ntext", "createdAt": "2026-05-28T00:14:58.364Z", "name": "Some Name", "authorId": "a-1", "slug": "some-name", "images": [{"id": "img-1", "src": "production/posts/p/1-a%20b.jpg"}]}], "paging": null}}]},
+  {"url": "https://cara.app/some_name", "responses": [
+   {"url": "https://cara.app/api/posts/getAllByUser?slug=some_name&take=15", "json": {"data": [{"id": "post-1", "title": "Some title", "content": "some\ntext", "createdAt": "2026-05-28T00:14:58.364Z", "name": "Some Name", "authorId": "a-1", "slug": "some-name", "images": [{"id": "img-1", "src": "production/posts/p/1-a%20b.jpg"}]}], "paging": {"take": 15}}}]},
+  {"url": "https://cara.app/some_name", "responses": [
+   {"url": "https://cara.app/api/posts/getAllByUser?slug=some_name&take=15", "json": {"data": [{"id": "post-1", "title": "Some title", "content": "some\ntext", "createdAt": "2026-05-28T00:14:58.364Z", "name": "Some Name", "authorId": "a-1", "slug": "some-name", "images": [{"id": "img-1", "src": "production/posts/p/1-a%20b.jpg"}]}], "paging": {"skip": 0, "take": null}}}]},
+  {"url": "https://cara.app/some_name", "responses": [
+   {"url": "https://cara.app/api/posts/getAllByUser?slug=some_name&take=15", "json": {}}]}
+ ]
+}

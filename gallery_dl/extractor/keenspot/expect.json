@@ -1,0 +1,329 @@
+[{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comic": "somecomic"}],
+  ["url", "http://somecomic.keenspot.com/comics/a%20b.PNG", {"comic": "somecomic", "extension": "png", "filename": "a b"}],
+  ["url", "ytdl:https://www.youtube.com/embed/abc", {"comic": "somecomic", "extension": "", "filename": "abc"}],
+  ["url", "http://cdn.example.org/c.gif", {"comic": "somecomic", "extension": "gif", "filename": "c"}],
+  ["url", "http://somecomic.keenspot.com/comics/2.jpg", {"comic": "somecomic", "extension": "jpg", "filename": "2"}]
+ ],
+ "order": [0, 2, 2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://somecomic.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://somecomic.keenspot.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://somecomic.keenspot.com/d/1.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://somecomic.keenspot.com/d/2.html"}
+ ],
+ "root": "http://somecomic.keenspot.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comic": "somecomic"}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://somecomic.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://somecomic.keenspot.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://somecomic.keenspot.com/d/5.html"}
+ ],
+ "root": "http://somecomic.keenspot.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comic": "porcelain"}],
+  ["url", "http://porcelain.keenspot.com/1.png", {"comic": "porcelain", "extension": "png", "filename": "1"}],
+  ["url", "http://porcelain.keenspot.com/2.png", {"comic": "porcelain", "extension": "png", "filename": "2"}]
+ ],
+ "order": [0, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://porcelain.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://porcelain.keenspot.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://porcelain.keenspot.com/archive/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://porcelain.keenspot.com/archive/2"}
+ ],
+ "root": "http://porcelain.keenspot.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comic": "idcomic"}],
+  ["url", "http://idcomic.keenspot.com/1.png", {"comic": "idcomic", "extension": "png", "filename": "1"}],
+  ["url", "http://idcomic.keenspot.com/2.png", {"comic": "idcomic", "extension": "png", "filename": "2"}]
+ ],
+ "order": [0, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://idcomic.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://idcomic.keenspot.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://idcomic.keenspot.com/d/19990101.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://idcomic.keenspot.com/d/2.html"}
+ ],
+ "root": "http://idcomic.keenspot.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'endswith'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comic": "idcomic"}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://idcomic.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://idcomic.keenspot.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://idcomic.keenspot.com/d/1.html"}
+ ],
+ "root": "http://idcomic.keenspot.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "error": ["IndexError", "string index out of range"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comic": "idcomic"}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://idcomic.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://idcomic.keenspot.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://idcomic.keenspot.com/d/1.html"}
+ ],
+ "root": "http://idcomic.keenspot.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comic": "lastblood"}],
+  ["url", "http://lastblood.keenspot.com/c/1.jpg", {"comic": "lastblood", "extension": "jpg", "filename": "1"}],
+  ["url", "http://lastblood.keenspot.com/c/2.jpg", {"comic": "lastblood", "extension": "jpg", "filename": "2"}]
+ ],
+ "order": [0, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://lastblood.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://lastblood.keenspot.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://lastblood.keenspot.com/comic/1/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://lastblood.keenspot.com/comic/2/"}
+ ],
+ "root": "http://lastblood.keenspot.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comic": "partcomic"}],
+  ["url", "1.jpg", {"comic": "partcomic", "extension": "jpg", "filename": "1"}],
+  ["url", "http://partcomic.keenspot.com/2.jpg", {"comic": "partcomic", "extension": "jpg", "filename": "2"}]
+ ],
+ "order": [0, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://partcomic.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://partcomic.keenspot.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://partcomic.keenspot.com/1.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://partcomic.keenspot.com/2.html"}
+ ],
+ "root": "http://partcomic.keenspot.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comic": "twocomic"}],
+  ["url", "http://twocomic.keenspot.com/c/1.jpg", {"comic": "twocomic", "extension": "jpg", "filename": "1"}]
+ ],
+ "order": [0, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://twocomic.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://twocomic.keenspot.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://twocomic.keenspot.com/comic/1/"}
+ ],
+ "root": "http://twocomic.keenspot.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comic": "flipcomic"}],
+  ["url", "http://flipcomic.keenspot.com/c/1.jpg", {"comic": "flipcomic", "extension": "jpg", "filename": "1"}]
+ ],
+ "order": [0, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://flipcomic.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://flipcomic.keenspot.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://flipcomic.keenspot.com/p/1.php"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://flipcomic.keenspot.com/p/2.php"}
+ ],
+ "root": "http://flipcomic.keenspot.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "keenspot", "Unrecognized page layout"]
+ ],
+ "messages": [
+  ["directory", {"comic": "unknown"}]
+ ],
+ "order": [0],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://unknown.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://unknown.keenspot.com/"}
+ ],
+ "root": "http://unknown.keenspot.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "keenspot", "Unrecognized page layout"]
+ ],
+ "messages": [
+  ["directory", {"comic": "unknown"}],
+  ["url", "http://unknown.keenspot.com/1.jpg", {"comic": "unknown", "extension": "jpg", "filename": "1"}]
+ ],
+ "order": [0, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://unknown.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://unknown.keenspot.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://unknown.keenspot.com/page/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://unknown.keenspot.com/page/2"}
+ ],
+ "root": "http://unknown.keenspot.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comic": "brawlinthefamily"}],
+  ["url", "http://brawl.example.org/1.png", {"comic": "brawlinthefamily", "extension": "png", "filename": "1"}],
+  ["url", "http://brawlinthefamily.keenspot.com/2.png", {"comic": "brawlinthefamily", "extension": "png", "filename": "2"}]
+ ],
+ "order": [0, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://brawlinthefamily.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://brawlinthefamily.keenspot.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://brawlinthefamily.keenspot.com/comic/theshowdown/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://brawlinthefamily.keenspot.com/comic/2/"}
+ ],
+ "root": "http://brawlinthefamily.keenspot.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "{comic}_{filename}",
+ "basecategory": "",
+ "category": "keenspot",
+ "class": "KeenspotComicExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"comic": "moved"}],
+  ["url", "http://www.moved.example.org/i/1.jpg", {"comic": "moved", "extension": "jpg", "filename": "1"}]
+ ],
+ "order": [0, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://moved.keenspot.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://moved.keenspot.com/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.moved.example.org/home/index.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "http://www.moved.example.org/1"}
+ ],
+ "root": "http://www.moved.example.org",
+ "status": 0,
+ "subcategory": "comic"
+}]

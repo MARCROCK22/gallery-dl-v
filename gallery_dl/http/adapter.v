@@ -443,6 +443,7 @@ pub fn (mut a Adapter) send(req &Prepared) !&Response {
 		response.chunked = raw.chunked
 		response.pool_name = t.pool_name
 		response.set_body(raw)
+		response.connection = raw
 		the_hooks.log('${if is_https { 'https' } else { 'http' }}://${place} "${req.method} ${t.url} HTTP/1.1" ${head.status} ${if raw.left < 0 || raw.chunked {
 			'None'
 		} else {

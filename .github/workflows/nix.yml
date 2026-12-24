@@ -2,7 +2,7 @@ name: Nix
 # Builds the package of flake.nix, and compares the configuration files in the Nix language with the originals.
 on:
   pull_request:
-    paths: [flake.*, nix/**, docs/*.conf, docs/*.nix, v.mod, tools/build-v.sh, tools/gen-nix.py, .github/workflows/nix.yml]
+    paths: [flake.*, nix/**, docs/*.conf, docs/*.nix, gallery_dl/script/**, v.mod, tools/build-v.sh, tools/gen-nix.py, .github/workflows/nix.yml]
   push:
     branches: [main]
   workflow_dispatch:
@@ -44,3 +44,17 @@ jobs:
         run: |
           result/bin/gallery-dl --version
           result/bin/gallery-dl --config-ignore -v -D build/https https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
+      - name: Scripts in V
+        run: |
+          nix build --print-build-logs --out-link v .#v
+          cat > size.v <<'EOF'
+          import json2
+          import os
+
+          fn process(mut meta map[string]json2.Any) ! {
+          	println('${meta['_filename']!.str()}: ${os.file_size(meta['_path']!.str())} bytes')
+          }
+          EOF
+          PATH="$PWD/v/bin:$PATH" result/bin/gallery-dl --config-ignore -D build/script -P v -O function=size.v:process \
+            https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png | tee output.txt
+          grep -q '^GitHub-Mark.png: [1-9][0-9]* bytes$' output.txt

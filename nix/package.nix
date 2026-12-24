@@ -1,14 +1,12 @@
 {
   lib,
   stdenv,
-  callPackage,
   installShellFiles,
   makeWrapper,
   pkg-config,
   python3,
   sqlite,
-  v-src,
-  vc-src,
+  v,
   # What runs the user's own Python functions, Jinja templates, and yt-dlp.
   pythonEnv ? python3.withPackages (ps: [
     ps.jinja2
@@ -32,16 +30,16 @@ stdenv.mkDerivation {
   };
 
   nativeBuildInputs = [
-    (callPackage ./v.nix { inherit v-src vc-src; })
     installShellFiles
     makeWrapper
     pkg-config
+    v
   ];
   buildInputs = [ sqlite ];
 
   buildPhase = ''
     runHook preBuild
-    export HOME=$TMPDIR
+    export HOME=$TMPDIR VFLAGS=
     v -prod -cc $CC -d executable=false -o gallery-dl .
     v -gc none -cc $CC -d executable=false -o generate tools/generate
     ./generate . completion man

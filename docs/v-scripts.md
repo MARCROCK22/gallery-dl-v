@@ -5,7 +5,9 @@ postprocessor `python` does with a function in Python, which works here as well.
 
 gallery-dl has no such postprocessor: it does not know a configuration that has one.
 
-It needs [V](https://github.com/vlang/v#installing-v-from-source) 0.5.3 or newer, as `v` in `PATH`. The script is
+It needs [V](https://github.com/vlang/v#installing-v-from-source) 0.5.3 or newer, as `v` in `PATH`. For Nix, this
+repository has it: `nix profile install github:MARCROCK22/gallery-dl-v#v`, or
+`inputs.gallery-dl-v.packages.${pkgs.stdenv.hostPlatform.system}.v` in `home.packages`. The script is
 compiled when it is used for the first time, and again when it has changed. The program is kept next to the
 [cache](configuration.rst#cachefile), in `~/.cache/gallery-dl/scripts` or `%APPDATA%\gallery-dl\scripts`.
 

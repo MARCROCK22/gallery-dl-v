@@ -24,7 +24,7 @@ jobs:
         run: v fmt -verify main.v gallery_dl tools
       - name: Build
         run: v -o gallery-dl . && ./gallery-dl --version
-      - run: pip install -q jinja2==3.1.6
+      - run: pip install -q jinja2==3.1.6 yt-dlp==2026.10.21 youtube-dl==2021.12.17
       - name: PostgreSQL
         run: |
           sudo systemctl start postgresql
@@ -51,3 +51,4 @@ jobs:
       - run: python3 tools/replay/classes.py build/upstream && git diff --exit-code
       - run: python3 tools/gen-formatter-tests.py build/upstream && git diff --exit-code
       - run: python3 tools/gen-downloader-tests.py build/upstream && git diff --exit-code
+      - run: python3 tools/gen-postprocessor-tests.py build/upstream && git diff --exit-code

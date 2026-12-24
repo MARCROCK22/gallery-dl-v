@@ -41,6 +41,13 @@ mut:
 	output  int
 	unread  string
 	broken  string // why there is no process anymore
+	// Python knows by a number what only this side can do something with, such as functions. Those of
+	// a request are gone after it, unless keep() has them.
+	objects map[int]Value
+	kept    map[int]Value
+	numbers map[voidptr]int // of those in `kept`
+	last    int
+	errors  map[int]IError // of functions that Python has called
 }
 
 const server = &Server{}
@@ -104,6 +111,72 @@ fn (mut s Server) read_line() !string {
 	return new_error('RuntimeError', s.broken)
 }
 
+// number_of is a new number for an object, or the one that it keeps.
+fn (mut s Server) number_of(x Value) int {
+	if n := s.numbers[x.ref] {
+		return n
+	}
+	s.last++
+	s.objects[s.last] = x
+	return s.last
+}
+
+fn (s &Server) object(number int) Value {
+	return s.objects[number] or { s.kept[number] or { value.none_ } }
+}
+
+fn (mut s Server) keep(x Value) {
+	s.last++
+	s.kept[s.last] = x
+	s.numbers[x.ref] = s.last
+}
+
+// forget removes the objects and errors with a number above `first`.
+fn (mut s Server) forget(first int) {
+	for number in s.objects.keys() {
+		if number > first {
+			s.objects.delete(number)
+		}
+	}
+	for number in s.errors.keys() {
+		if number > first {
+			s.errors.delete(number)
+		}
+	}
+}
+
+// answer sends what the function with a number returns, or its error.
+fn (mut s Server) answer(number int, args []Value) {
+	reply := s.call(number, args) or {
+		s.last++
+		s.errors[s.last] = err
+		new_dict_of('e', dict({
+			'name':    v(if err is exception.Exit { 'SystemExit' } else { exception.name(err) })
+			'message': v(err.msg())
+			'number':  v(s.last)
+		}))
+	}
+	os.fd_write(s.input, value.json_dumps(reply) + '\n')
+}
+
+fn (mut s Server) call(number int, args []Value) !Value {
+	mut codec := Codec{
+		server: s
+	}
+	func := s.object(number)
+	result := func.call(...codec.decode_all(args)!)!
+	mut encoder := Codec{
+		server: s
+	}
+	return new_dict_of('r', encoder.encode(result))
+}
+
+fn new_dict_of(key string, val Value) Value {
+	return dict({
+		key: val
+	})
+}
+
 // request calls one of the server's functions.
 fn (mut s Server) request(name string, args []Value) !Value {
 	if s.broken != '' {
@@ -113,7 +186,13 @@ fn (mut s Server) request(name string, args []Value) !Value {
 		s.start()!
 	}
 
-	mut codec := Codec{}
+	first := s.last
+	defer {
+		s.forget(first)
+	}
+	mut codec := Codec{
+		server: s
+	}
 	os.fd_write(s.input, value.json_dumps(dict({
 		'f': v(name)
 		'a': value.list(args.map(codec.encode(it)))
@@ -125,10 +204,14 @@ fn (mut s Server) request(name string, args []Value) !Value {
 			logging.get_logger(log[0].s).log(int(log[1].int()), log[2].s, log[3].s)
 			continue
 		}
+		if reply.has('call') {
+			s.answer(int(reply.get('call').int()), reply.get('a').arr())
+			continue
+		}
 		result := codec.decode(reply.get('r'))!
 		codec.apply(reply.get('c').arr())!
 		if reply.has('e') {
-			return raised(reply.get('e'))
+			return s.raised(reply.get('e'))
 		}
 		return result
 	}
@@ -136,7 +219,11 @@ fn (mut s Server) request(name string, args []Value) !Value {
 }
 
 // raised is the error for an exception of Python's.
-fn raised(e Value) IError {
+fn (s &Server) raised(e Value) IError {
+	if e.has('number') {
+		number := int(e.get('number').int())
+		return s.errors[number] or { new_error('RuntimeError', 'an error of an earlier call') }
+	}
 	name := e.get('name').s
 	if e.has('gallery_dl') {
 		if kind := exception.kind_of(name) {
@@ -152,5 +239,11 @@ fn raised(e Value) IError {
 	if e.has('exit') {
 		return exception.exit(int(e.get('exit').int()))
 	}
-	return new_error(name, e.get('message').s)
+	package := e.get('module').s
+	return &value.PyError{
+		name:      name
+		message:   e.get('message').s
+		package:   if package == 'builtins' { '' } else { package }
+		traceback: e.get('traceback').s
+	}
 }

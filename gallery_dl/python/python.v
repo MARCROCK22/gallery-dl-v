@@ -1,5 +1,6 @@
-// The user's own Python code: modules for format strings, post processors and global names, and Jinja
-// templates. It runs in a python3 process, which starts when it is needed for the first time.
+// The user's own Python code: modules for format strings, post processors and global names, Jinja
+// templates, and yt-dlp. It runs in a python3 process, which starts when it is needed for the first
+// time.
 module python
 
 import gallery_dl.value { Value, new_dict, v }
@@ -19,6 +20,30 @@ pub:
 // import_file imports a Python module from a filesystem path, or by its name.
 pub fn import_file(path string) !Module {
 	return Module{ask('import', v(path))!}
+}
+
+// load makes a module out of source code that is part of this program. It has the module
+// gallery_dl.exception under the name `exception`.
+pub fn load(name string, source string) !Module {
+	return Module{ask('load', v(name), v(source))!}
+}
+
+// keep makes Python able to call a function after the call that has the function as an argument.
+pub fn keep(func Value) Value {
+	mut s := unsafe { server }
+	s.keep(func)
+	return func
+}
+
+// release tells Python that an object of its own is not needed anymore.
+pub fn release(object Value) ! {
+	ask('release', object)!
+}
+
+// dump is a text that tells whether a value has changed: it is another one, then.
+pub fn dump(x Value) string {
+	mut codec := Codec{}
+	return value.json_dumps(codec.encode(x))
 }
 
 // get is an attribute of the module, such as a function, which can be called like any other: but a

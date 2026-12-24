@@ -1,0 +1,175 @@
+[{
+ "archive": "{imageurl}",
+ "basecategory": "",
+ "category": "generic",
+ "class": "GenericExtractor",
+ "directory": ["{category}", "{subcategory}", "{path}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"copyright": "(c)", "count": 10, "description": "Some \"text\"", "keywords": "a, b", "language": "en", "name": "Name", "og_description": "OG Text", "og_site": "Site", "og_site_name": "Site Name", "og_title": "OG Title", "pageurl": "https://example.org/dir/page.html?a=b#c", "path": "dirpage.html", "title": "A & B"}],
+  ["url", "https://cdn.example.org/1.jpg", {"copyright": "(c)", "count": 10, "description": "Some \"text\"", "extension": "jpg", "filename": "1", "imageurl": "https://cdn.example.org/1.jpg", "keywords": "a, b", "language": "en", "name": "Name", "num": 1, "og_description": "OG Text", "og_site": "Site", "og_site_name": "Site Name", "og_title": "OG Title", "pageurl": "https://example.org/dir/page.html?a=b#c", "path": "dirpage.html", "title": "A & B"}],
+  ["url", "https://cdn.example.org/2.png?x=y", {"copyright": "(c)", "count": 10, "description": "Some \"text\"", "extension": "png", "filename": "2", "imageurl": "https://cdn.example.org/2.png?x=y", "keywords": "a, b", "language": "en", "name": "Name", "num": 2, "og_description": "OG Text", "og_site": "Site", "og_site_name": "Site Name", "og_title": "OG Title", "pageurl": "https://example.org/dir/page.html?a=b#c", "path": "dirpage.html", "title": "A & B"}],
+  ["url", "https://example.org/videos/3.mp4", {"copyright": "(c)", "count": 10, "description": "Some \"text\"", "extension": "mp4", "filename": "3", "imageurl": "https://example.org/videos/3.mp4", "keywords": "a, b", "language": "en", "name": "Name", "num": 3, "og_description": "OG Text", "og_site": "Site", "og_site_name": "Site Name", "og_title": "OG Title", "pageurl": "https://example.org/dir/page.html?a=b#c", "path": "dirpage.html", "title": "A & B"}],
+  ["url", "https://example.org/dir/4.webp", {"copyright": "(c)", "count": 10, "description": "Some \"text\"", "extension": "webp", "filename": "4", "imageurl": "https://example.org/dir/4.webp", "keywords": "a, b", "language": "en", "name": "Name", "num": 4, "og_description": "OG Text", "og_site": "Site", "og_site_name": "Site Name", "og_title": "OG Title", "pageurl": "https://example.org/dir/page.html?a=b#c", "path": "dirpage.html", "title": "A & B"}],
+  ["url", "https://example.org/dir/image", {"copyright": "(c)", "count": 10, "description": "Some \"text\"", "extension": "", "filename": "image", "imageurl": "https://example.org/dir/image", "keywords": "a, b", "language": "en", "name": "Name", "num": 5, "og_description": "OG Text", "og_site": "Site", "og_site_name": "Site Name", "og_title": "OG Title", "pageurl": "https://example.org/dir/page.html?a=b#c", "path": "dirpage.html", "title": "A & B"}],
+  ["url", "https://example.org/dir/src=/videos/3.mp4", {"copyright": "(c)", "count": 10, "description": "Some \"text\"", "extension": "mp4", "filename": "3", "imageurl": "https://example.org/dir/src=/videos/3.mp4", "keywords": "a, b", "language": "en", "name": "Name", "num": 6, "og_description": "OG Text", "og_site": "Site", "og_site_name": "Site Name", "og_title": "OG Title", "pageurl": "https://example.org/dir/page.html?a=b#c", "path": "dirpage.html", "title": "A & B"}],
+  ["url", "https://example.org/dir/sub/5.webp", {"copyright": "(c)", "count": 10, "description": "Some \"text\"", "extension": "webp", "filename": "5", "imageurl": "https://example.org/dir/sub/5.webp", "keywords": "a, b", "language": "en", "name": "Name", "num": 7, "og_description": "OG Text", "og_site": "Site", "og_site_name": "Site Name", "og_title": "OG Title", "pageurl": "https://example.org/dir/page.html?a=b#c", "path": "dirpage.html", "title": "A & B"}],
+  ["url", "https://example.org/dir/../6.gif#frag", {"copyright": "(c)", "count": 10, "description": "Some \"text\"", "extension": "gif#frag", "filename": "6", "imageurl": "https://example.org/dir/../6.gif#frag", "keywords": "a, b", "language": "en", "name": "Name", "num": 8, "og_description": "OG Text", "og_site": "Site", "og_site_name": "Site Name", "og_title": "OG Title", "pageurl": "https://example.org/dir/page.html?a=b#c", "path": "dirpage.html", "title": "A & B"}],
+  ["url", "https://example.org/dir/url(7.opus)", {"copyright": "(c)", "count": 10, "description": "Some \"text\"", "extension": "opus)", "filename": "url(7", "imageurl": "https://example.org/dir/url(7.opus)", "keywords": "a, b", "language": "en", "name": "Name", "num": 9, "og_description": "OG Text", "og_site": "Site", "og_site_name": "Site Name", "og_title": "OG Title", "pageurl": "https://example.org/dir/page.html?a=b#c", "path": "dirpage.html", "title": "A & B"}],
+  ["url", "https://example.org/8.ogv", {"copyright": "(c)", "count": 10, "description": "Some \"text\"", "extension": "ogv", "filename": "8", "imageurl": "https://example.org/8.ogv", "keywords": "a, b", "language": "en", "name": "Name", "num": 10, "og_description": "OG Text", "og_site": "Site", "og_site_name": "Site Name", "og_title": "OG Title", "pageurl": "https://example.org/dir/page.html?a=b#c", "path": "dirpage.html", "title": "A & B"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/dir/page.html?a=b#c"}
+ ],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{imageurl}",
+ "basecategory": "",
+ "category": "generic",
+ "class": "GenericExtractor",
+ "directory": ["{category}", "{subcategory}", "{path}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "pageurl": "https://example.org/dir/", "path": "dir"}],
+  ["url", "https://example.org/dir/a.jpg", {"count": 1, "extension": "jpg", "filename": "a", "imageurl": "https://example.org/dir/a.jpg", "num": 1, "pageurl": "https://example.org/dir/", "path": "dir"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/dir/"}
+ ],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{imageurl}",
+ "basecategory": "",
+ "category": "generic",
+ "class": "GenericExtractor",
+ "directory": ["{category}", "{subcategory}", "{path}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 3, "pageurl": "http://example.org/dir/sub/page", "path": "dirsubpage"}],
+  ["url", "https://base.example.org/x/a.jpg", {"count": 3, "extension": "jpg", "filename": "a", "imageurl": "https://base.example.org/x/a.jpg", "num": 1, "pageurl": "http://example.org/dir/sub/page", "path": "dirsubpage"}],
+  ["url", "http://example.org/b.jpg", {"count": 3, "extension": "jpg", "filename": "b", "imageurl": "http://example.org/b.jpg", "num": 2, "pageurl": "http://example.org/dir/sub/page", "path": "dirsubpage"}],
+  ["url", "http://example.org/c.jpg", {"count": 3, "extension": "jpg", "filename": "c", "imageurl": "http://example.org/c.jpg", "num": 3, "pageurl": "http://example.org/dir/sub/page", "path": "dirsubpage"}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://example.org/dir/sub/page"}
+ ],
+ "root": "http://example.org",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{imageurl}",
+ "basecategory": "",
+ "category": "generic",
+ "class": "GenericExtractor",
+ "directory": ["{category}", "{subcategory}", "{path}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "pageurl": "https://example.org/", "path": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/"}
+ ],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{imageurl}",
+ "basecategory": "",
+ "category": "generic",
+ "class": "GenericExtractor",
+ "directory": ["{category}", "{subcategory}", "{path}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'replace'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/"}
+ ],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{imageurl}",
+ "basecategory": "",
+ "category": "generic",
+ "class": "GenericExtractor",
+ "directory": ["{category}", "{subcategory}", "{path}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "pageurl": "https://example.org/a b?c d", "path": "a b"}],
+  ["url", "https://example.org/1.jpg", {"count": 2, "extension": "jpg", "filename": "1", "imageurl": "https://example.org/1.jpg", "num": 1, "pageurl": "https://example.org/a b?c d", "path": "a b"}],
+  ["url", "https://example.org/src=1.jpg", {"count": 2, "extension": "jpg", "filename": "src=1", "imageurl": "https://example.org/src=1.jpg", "num": 2, "pageurl": "https://example.org/a b?c d", "path": "a b"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/a%20b?c%20d"}
+ ],
+ "root": "https://example.org",
+ "status": 0,
+ "subcategory": "example.org"
+},
+{
+ "archive": "{imageurl}",
+ "basecategory": "",
+ "category": "generic",
+ "class": "GenericExtractor",
+ "directory": ["{category}", "{subcategory}", "{path}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "pageurl": "https://räksmörgås.example.org/dir/ö?", "path": "dirö"}],
+  ["url", "https://räksmörgås.example.org/dir/ä.jpg", {"count": 1, "extension": "jpg", "filename": "ä", "imageurl": "https://räksmörgås.example.org/dir/ä.jpg", "num": 1, "pageurl": "https://räksmörgås.example.org/dir/ö?", "path": "dirö"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://räksmörgås.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://xn--rksmrgs-5wao1o.example.org/dir/%C3%B6"}
+ ],
+ "root": "https://räksmörgås.example.org",
+ "status": 0,
+ "subcategory": "räksmörgås.example.org"
+},
+{
+ "archive": "{imageurl}",
+ "basecategory": "",
+ "category": "generic",
+ "class": "GenericExtractor",
+ "directory": ["{category}", "{subcategory}", "{path}"],
+ "error": ["HttpError", "'410 Gone' for 'https://example.org/gone'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/gone"}
+ ],
+ "root": "https://example.org",
+ "status": 4,
+ "subcategory": "example.org"
+}]

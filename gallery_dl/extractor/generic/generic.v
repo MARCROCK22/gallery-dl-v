@@ -19,10 +19,10 @@ const prefix = '(?i)(?P<generic>g(?:eneric)?:)'
 // The generic extractor pattern should match (almost) any valid url
 // Based on: https://tools.ietf.org/html/rfc3986#appendix-B
 const url_pattern = r'(?P<scheme>https?://)?' + // optional http(s) scheme
-	r'(?P<domain>[-\w\.]+)' + // required domain
-	r'(?P<path>/[^?#]*)?' + // optional path
-	r'(?:\?(?P<query>[^#]*))?' + // optional query
-	r'(?:\#(?P<fragment>.*))?' // optional fragment
+r'(?P<domain>[-\w\.]+)' + // required domain
+r'(?P<path>/[^?#]*)?' + // optional path
+r'(?:\?(?P<query>[^#]*))?' + // optional query
+r'(?:\#(?P<fragment>.*))?' // optional fragment
 
 pub const classes = [
 	Class{
@@ -146,8 +146,8 @@ fn (mut x Generic) images(page string) []string {
 	// matches only the first url; remaining urls will be matched by the "imageurl_pattern_ext"
 	// pattern below.
 	imageurl_pattern_src := '(?i)' + r'<(?:img|video|source)\s[^>]*' + // <img>, <video> or <source>
-	 r'src(?:set)?=["\x27]?' + // src or srcset attributes
-	 r'(?P<URL>[^"\x27\s>]+)' // url
+	r'src(?:set)?=["\x27]?' + // src or srcset attributes
+	r'(?P<URL>[^"\x27\s>]+)' // url
 
 	// 2: Look anywhere for urls containing common image/video extensions
 	//
@@ -158,8 +158,8 @@ fn (mut x Generic) images(page string) []string {
 	// Compared to the "pattern" class variable, here we must exclude also other special characters
 	// (space, ", ', <, >), since we are looking for urls in html tags.
 	imageurl_pattern_ext := '(?i)' + r'(?:[^?&#"\x27>\s]+)' + // anything until dot+extension
-	 // dot + image/video extensions
-	 r'\.(?:jpe?g|jpe|png|gif|web[mp]|mp4|mkv|og[gmv]|opus)' + r'(?:[^"\x27<>\s]*)?' // optional query and fragment
+	// dot + image/video extensions
+	r'\.(?:jpe?g|jpe|png|gif|web[mp]|mp4|mkv|og[gmv]|opus)' + r'(?:[^"\x27<>\s]*)?' // optional query and fragment
 
 	mut imageurls := re.re(imageurl_pattern_src).findall(page)
 	imageurls << re.re(imageurl_pattern_ext).findall(page)

@@ -1,0 +1,1305 @@
+[{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "reddit", "gallery a3: skipping item m4 (status: failed)"],
+  ["warning", "reddit", "gallery a3: skipping item m5 (status: valid)"],
+  ["error", "reddit", "gallery a3: unable to fetch download URL for item m6"],
+  ["warning", "reddit", "gallery a4: deleted"],
+  ["warning", "reddit", "gallery a5: missing 'media_metadata'"],
+  ["warning", "reddit", "embed a6: skipping item e5 (status: unprocessed)"],
+  ["error", "reddit", "embed a6: unable to fetch download URL for item e6"],
+  ["warning", "reddit", "gallery zz: skipping item m4 (status: failed)"],
+  ["warning", "reddit", "gallery zz: skipping item m5 (status: valid)"],
+  ["error", "reddit", "gallery zz: unable to fetch download URL for item m6"]
+ ],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a1", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/a1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a1", "url": "https://i.redd.it/one.jpg"}],
+  ["url", "https://i.redd.it/one.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "one", "id": "a1", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/a1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a1", "url": "https://i.redd.it/one.jpg"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a2", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/a2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a2", "url": "https://preview.redd.it/two.png?width=640&s=x"}],
+  ["url", "https://preview.redd.it/two.png?width=640&s=x", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "png", "filename": "two", "id": "a2", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/a2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a2", "url": "https://preview.redd.it/two.png?width=640&s=x"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "a3", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/a3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a3", "url": "https://www.reddit.com/gallery/a3"}],
+  ["url", "https://i.redd.it/m1.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "m1", "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "a3", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num": 1, "num_comments": 0, "permalink": "/r/pics/comments/a3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a3", "url": "https://www.reddit.com/gallery/a3"}],
+  ["url", "https://i.redd.it/m2.gif", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "gif", "filename": "m2", "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "a3", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num": 2, "num_comments": 0, "permalink": "/r/pics/comments/a3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a3", "url": "https://www.reddit.com/gallery/a3"}],
+  ["url", "https://i.redd.it/m3.mp4", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "mp4", "filename": "m3", "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "a3", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num": 3, "num_comments": 0, "permalink": "/r/pics/comments/a3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a3", "url": "https://www.reddit.com/gallery/a3"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "gallery_data": null, "id": "a4", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/a4/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a4", "url": "https://www.reddit.com/gallery/a4"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "gallery_data": {"items": []}, "id": "a5", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/a5/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a5", "url": "https://www.reddit.com/gallery/a5"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a6", "is_self": true, "is_video": false, "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/a6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a6", "url": "https://www.reddit.com/r/pics/comments/a6/title/"}],
+  ["url", "https://i.redd.it/e1.png", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "png", "filename": "e1", "id": "a6", "is_self": true, "is_video": false, "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 1, "num_comments": 0, "permalink": "/r/pics/comments/a6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a6", "url": "https://www.reddit.com/r/pics/comments/a6/title/"}],
+  ["url", "https://external-preview.redd.it//external/e2.jpg?s=b", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "e2", "id": "a6", "is_self": true, "is_video": false, "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 2, "num_comments": 0, "permalink": "/r/pics/comments/a6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a6", "url": "https://www.reddit.com/r/pics/comments/a6/title/"}],
+  ["url", "ytdl:https://v.redd.it/e3/DASHPlaylist.mpd?a=1", {"_ytdl_manifest": "dash", "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "mpd", "filename": "DASHPlaylist", "id": "a6", "is_self": true, "is_video": false, "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 3, "num_comments": 0, "permalink": "/r/pics/comments/a6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a6", "url": "https://www.reddit.com/r/pics/comments/a6/title/"}],
+  ["url", "ytdl:https://v.redd.it/e4/HLSPlaylist.m3u8", {"_ytdl_manifest": "hls", "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "m3u8", "filename": "HLSPlaylist", "id": "a6", "is_self": true, "is_video": false, "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 4, "num_comments": 0, "permalink": "/r/pics/comments/a6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a6", "url": "https://www.reddit.com/r/pics/comments/a6/title/"}],
+  ["url", "https://i.giphy.com/abc.mp4", {"_ytdl_manifest": "hls", "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "mp4", "filename": "abc", "id": "a6", "is_self": true, "is_video": false, "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 5, "num_comments": 0, "permalink": "/r/pics/comments/a6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a6", "url": "https://www.reddit.com/r/pics/comments/a6/title/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a7", "is_self": true, "is_video": false, "media_metadata": null, "num_comments": 0, "permalink": "/r/pics/comments/a7/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a7", "url": "https://www.reddit.com/r/pics/comments/a7/title/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a8", "is_self": false, "is_video": true, "num_comments": 0, "permalink": "/r/pics/comments/a8/title/", "secure_media": {"reddit_video": {"dash_url": "https://v.redd.it/v1/DASHPlaylist.mpd?a=2"}}, "selftext_html": null, "subreddit": "pics", "title": "Title a8", "url": "https://v.redd.it/v1"}],
+  ["url", "ytdl:https://v.redd.it/v1/DASHPlaylist.mpd?a=2", {"_ytdl_extra": {"title": "Title a8"}, "_ytdl_manifest": "dash", "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "mp4", "filename": "v1", "id": "a8", "is_self": false, "is_video": true, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/a8/title/", "secure_media": {"reddit_video": {"dash_url": "https://v.redd.it/v1/DASHPlaylist.mpd?a=2"}}, "selftext_html": null, "subreddit": "pics", "title": "Title a8", "url": "https://v.redd.it/v1"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a9", "is_self": false, "is_video": true, "num_comments": 0, "permalink": "/r/pics/comments/a9/title/", "secure_media": null, "selftext_html": null, "subreddit": "pics", "title": "Title a9", "url": "https://v.redd.it/v2.webm"}],
+  ["url", "ytdl:https://v.redd.it/v2.webm", {"_ytdl_extra": {"title": "Title a9"}, "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "webm", "filename": "v2", "id": "a9", "is_self": false, "is_video": true, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/a9/title/", "secure_media": null, "selftext_html": null, "subreddit": "pics", "title": "Title a9", "url": "https://v.redd.it/v2.webm"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "b1", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/b1/title/", "preview": {"images": [{"source": {"url": "https://preview.redd.it/p1.jpg"}, "variants": {"gif": {"source": {"url": "https://preview.redd.it/p1.gif"}}, "mp4": {"source": {"url": "https://preview.redd.it/p1.mp4"}}}}, {"source": {"url": "https://preview.redd.it/p2.jpg"}, "variants": {}}, {"source": {"url": "https://preview.redd.it/p3.jpg"}}], "reddit_video_preview": {"dash_url": "https://v.redd.it/p1/DASHPlaylist.mpd", "fallback_url": "https://v.redd.it/p1/DASH_720.mp4", "hls_url": "https://v.redd.it/p1/HLSPlaylist.m3u8"}}, "selftext_html": null, "subreddit": "pics", "title": "Title b1", "url": "https://i.imgur.com/abc.jpg?a=1&amp;b=2"}],
+  ["queue", "https://i.imgur.com/abc.jpg?a=1&b=2", {"_fallback": ["https://v.redd.it/p1/DASH_720.mp4", "ytdl:https://v.redd.it/p1/DASHPlaylist.mpd", "ytdl:https://v.redd.it/p1/HLSPlaylist.m3u8", "https://preview.redd.it/p1.gif", "https://preview.redd.it/p1.mp4", "https://preview.redd.it/p1.jpg", "https://preview.redd.it/p2.jpg", "https://preview.redd.it/p3.jpg"], "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "b1", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/b1/title/", "preview": {"images": [{"source": {"url": "https://preview.redd.it/p1.jpg"}, "variants": {"gif": {"source": {"url": "https://preview.redd.it/p1.gif"}}, "mp4": {"source": {"url": "https://preview.redd.it/p1.mp4"}}}}, {"source": {"url": "https://preview.redd.it/p2.jpg"}, "variants": {}}, {"source": {"url": "https://preview.redd.it/p3.jpg"}}], "reddit_video_preview": {"dash_url": "https://v.redd.it/p1/DASHPlaylist.mpd", "fallback_url": "https://v.redd.it/p1/DASH_720.mp4", "hls_url": "https://v.redd.it/p1/HLSPlaylist.m3u8"}}, "selftext_html": null, "subreddit": "pics", "title": "Title b1", "url": "https://i.imgur.com/abc.jpg?a=1&amp;b=2"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [{"author_fullname": "t2_me", "created_utc": 1700000000, "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "zz", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/zz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zz", "url": "https://www.reddit.com/gallery/zz"}], "date": {"$date": "2023-11-14T22:13:20"}, "id": "b2", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/b2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b2", "url": "https://www.reddit.com/r/other/comments/zz/t/"}],
+  ["url", "https://i.redd.it/m1.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [{"author_fullname": "t2_me", "created_utc": 1700000000, "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "zz", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/zz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zz", "url": "https://www.reddit.com/gallery/zz"}], "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "m1", "id": "b2", "is_self": false, "is_video": false, "num": 1, "num_comments": 0, "permalink": "/r/pics/comments/b2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b2", "url": "https://www.reddit.com/r/other/comments/zz/t/"}],
+  ["url", "https://i.redd.it/m2.gif", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [{"author_fullname": "t2_me", "created_utc": 1700000000, "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "zz", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/zz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zz", "url": "https://www.reddit.com/gallery/zz"}], "date": {"$date": "2023-11-14T22:13:20"}, "extension": "gif", "filename": "m2", "id": "b2", "is_self": false, "is_video": false, "num": 2, "num_comments": 0, "permalink": "/r/pics/comments/b2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b2", "url": "https://www.reddit.com/r/other/comments/zz/t/"}],
+  ["url", "https://i.redd.it/m3.mp4", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [{"author_fullname": "t2_me", "created_utc": 1700000000, "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "zz", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/zz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zz", "url": "https://www.reddit.com/gallery/zz"}], "date": {"$date": "2023-11-14T22:13:20"}, "extension": "mp4", "filename": "m3", "id": "b2", "is_self": false, "is_video": false, "num": 3, "num_comments": 0, "permalink": "/r/pics/comments/b2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b2", "url": "https://www.reddit.com/r/other/comments/zz/t/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [], "date": {"$date": "2023-11-14T22:13:20"}, "id": "b3", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/b3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b3", "url": "https://www.example.org/b3"}],
+  ["queue", "https://www.example.org/b3", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [], "date": {"$date": "2023-11-14T22:13:20"}, "id": "b3", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/b3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b3", "url": "https://www.example.org/b3"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "b4", "is_self": true, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/b4/title/", "selftext_html": "<p><a href=\"https://www.example.org/b4\">x</a></p>", "subreddit": "pics", "title": "Title b4", "url": "https://www.reddit.com/r/pics/comments/b4/title/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "c1", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/c1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title c1", "url": ""}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "c2", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/c2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title c2", "url": "#top"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "c3", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/c3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title c3", "url": "/r/other/comments/c4/x/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "c5", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/c5/title/", "selftext_html": null, "subreddit": "pics", "title": "Title c5", "url": "https://www.reddit.com/user/someone/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "c6", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/c6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title c6", "url": "/r/other"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "c7", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/c7/title/", "selftext_html": null, "subreddit": "pics", "title": "Title c7", "url": "https://www.reddit.com/message/compose?to=x"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "c8", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/c8/title/", "selftext_html": null, "subreddit": "pics", "title": "Title c8", "url": "https://reddit.com/message/compose"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "c9", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/c9/title/", "selftext_html": null, "subreddit": "pics", "title": "Title c9", "url": "/message/compose/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "d1", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/d1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title d1", "url": "https://redd.it/d2"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/r/pics/.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/r/pics/.json?raw_json=1&after=t3_b4"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "reddit", "embed a6: skipping item e5 (status: unprocessed)"],
+  ["error", "reddit", "embed a6: unable to fetch download URL for item e6"],
+  ["warning", "reddit", "gallery zz: skipping item m4 (status: failed)"],
+  ["warning", "reddit", "gallery zz: skipping item m5 (status: valid)"],
+  ["error", "reddit", "gallery zz: unable to fetch download URL for item m6"]
+ ],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a6", "is_self": true, "is_video": false, "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/a6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a6", "url": "https://www.reddit.com/r/pics/comments/a6/title/"}],
+  ["url", "https://i.redd.it/e1.png", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "png", "filename": "e1", "id": "a6", "is_self": true, "is_video": false, "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 1, "num_comments": 0, "permalink": "/r/pics/comments/a6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a6", "url": "https://www.reddit.com/r/pics/comments/a6/title/"}],
+  ["url", "https://external-preview.redd.it//external/e2.jpg?s=b", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "e2", "id": "a6", "is_self": true, "is_video": false, "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 2, "num_comments": 0, "permalink": "/r/pics/comments/a6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a6", "url": "https://www.reddit.com/r/pics/comments/a6/title/"}],
+  ["url", "ytdl:https://v.redd.it/e3/DASHPlaylist.mpd?a=1", {"_ytdl_manifest": "dash", "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "mpd", "filename": "DASHPlaylist", "id": "a6", "is_self": true, "is_video": false, "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 3, "num_comments": 0, "permalink": "/r/pics/comments/a6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a6", "url": "https://www.reddit.com/r/pics/comments/a6/title/"}],
+  ["url", "ytdl:https://v.redd.it/e4/HLSPlaylist.m3u8", {"_ytdl_manifest": "hls", "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "m3u8", "filename": "HLSPlaylist", "id": "a6", "is_self": true, "is_video": false, "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 4, "num_comments": 0, "permalink": "/r/pics/comments/a6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a6", "url": "https://www.reddit.com/r/pics/comments/a6/title/"}],
+  ["url", "https://i.giphy.com/abc.mp4", {"_ytdl_manifest": "hls", "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "mp4", "filename": "abc", "id": "a6", "is_self": true, "is_video": false, "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 5, "num_comments": 0, "permalink": "/r/pics/comments/a6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a6", "url": "https://www.reddit.com/r/pics/comments/a6/title/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a7", "is_self": true, "is_video": false, "media_metadata": null, "num_comments": 0, "permalink": "/r/pics/comments/a7/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a7", "url": "https://www.reddit.com/r/pics/comments/a7/title/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a8", "is_self": false, "is_video": true, "num_comments": 0, "permalink": "/r/pics/comments/a8/title/", "secure_media": {"reddit_video": {"dash_url": "https://v.redd.it/v1/DASHPlaylist.mpd?a=2"}}, "selftext_html": null, "subreddit": "pics", "title": "Title a8", "url": "https://v.redd.it/v1"}],
+  ["url", "ytdl:https://www.reddit.com/r/pics/comments/a8/title/", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "mp4", "filename": "v1", "id": "a8", "is_self": false, "is_video": true, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/a8/title/", "secure_media": {"reddit_video": {"dash_url": "https://v.redd.it/v1/DASHPlaylist.mpd?a=2"}}, "selftext_html": null, "subreddit": "pics", "title": "Title a8", "url": "https://v.redd.it/v1"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a9", "is_self": false, "is_video": true, "num_comments": 0, "permalink": "/r/pics/comments/a9/title/", "secure_media": null, "selftext_html": null, "subreddit": "pics", "title": "Title a9", "url": "https://v.redd.it/v2.webm"}],
+  ["url", "ytdl:https://www.reddit.com/r/pics/comments/a9/title/", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "webm", "filename": "v2", "id": "a9", "is_self": false, "is_video": true, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/a9/title/", "secure_media": null, "selftext_html": null, "subreddit": "pics", "title": "Title a9", "url": "https://v.redd.it/v2.webm"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "b1", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/b1/title/", "preview": {"images": [{"source": {"url": "https://preview.redd.it/p1.jpg"}, "variants": {"gif": {"source": {"url": "https://preview.redd.it/p1.gif"}}, "mp4": {"source": {"url": "https://preview.redd.it/p1.mp4"}}}}, {"source": {"url": "https://preview.redd.it/p2.jpg"}, "variants": {}}, {"source": {"url": "https://preview.redd.it/p3.jpg"}}], "reddit_video_preview": {"dash_url": "https://v.redd.it/p1/DASHPlaylist.mpd", "fallback_url": "https://v.redd.it/p1/DASH_720.mp4", "hls_url": "https://v.redd.it/p1/HLSPlaylist.m3u8"}}, "selftext_html": null, "subreddit": "pics", "title": "Title b1", "url": "https://i.imgur.com/abc.jpg?a=1&amp;b=2"}],
+  ["queue", "https://i.imgur.com/abc.jpg?a=1&b=2", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "b1", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/b1/title/", "preview": {"images": [{"source": {"url": "https://preview.redd.it/p1.jpg"}, "variants": {"gif": {"source": {"url": "https://preview.redd.it/p1.gif"}}, "mp4": {"source": {"url": "https://preview.redd.it/p1.mp4"}}}}, {"source": {"url": "https://preview.redd.it/p2.jpg"}, "variants": {}}, {"source": {"url": "https://preview.redd.it/p3.jpg"}}], "reddit_video_preview": {"dash_url": "https://v.redd.it/p1/DASHPlaylist.mpd", "fallback_url": "https://v.redd.it/p1/DASH_720.mp4", "hls_url": "https://v.redd.it/p1/HLSPlaylist.m3u8"}}, "selftext_html": null, "subreddit": "pics", "title": "Title b1", "url": "https://i.imgur.com/abc.jpg?a=1&amp;b=2"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [{"author_fullname": "t2_me", "created_utc": 1700000000, "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "zz", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/zz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zz", "url": "https://www.reddit.com/gallery/zz"}], "date": {"$date": "2023-11-14T22:13:20"}, "id": "b2", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/b2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b2", "url": "https://www.reddit.com/r/other/comments/zz/t/"}],
+  ["url", "https://i.redd.it/m1.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [{"author_fullname": "t2_me", "created_utc": 1700000000, "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "zz", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/zz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zz", "url": "https://www.reddit.com/gallery/zz"}], "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "m1", "id": "b2", "is_self": false, "is_video": false, "num": 1, "num_comments": 0, "permalink": "/r/pics/comments/b2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b2", "url": "https://www.reddit.com/r/other/comments/zz/t/"}],
+  ["url", "https://i.redd.it/m2.gif", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [{"author_fullname": "t2_me", "created_utc": 1700000000, "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "zz", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/zz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zz", "url": "https://www.reddit.com/gallery/zz"}], "date": {"$date": "2023-11-14T22:13:20"}, "extension": "gif", "filename": "m2", "id": "b2", "is_self": false, "is_video": false, "num": 2, "num_comments": 0, "permalink": "/r/pics/comments/b2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b2", "url": "https://www.reddit.com/r/other/comments/zz/t/"}],
+  ["url", "https://i.redd.it/m3.mp4", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [{"author_fullname": "t2_me", "created_utc": 1700000000, "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "zz", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/zz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zz", "url": "https://www.reddit.com/gallery/zz"}], "date": {"$date": "2023-11-14T22:13:20"}, "extension": "mp4", "filename": "m3", "id": "b2", "is_self": false, "is_video": false, "num": 3, "num_comments": 0, "permalink": "/r/pics/comments/b2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b2", "url": "https://www.reddit.com/r/other/comments/zz/t/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [], "date": {"$date": "2023-11-14T22:13:20"}, "id": "b3", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/b3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b3", "url": "https://www.example.org/b3"}],
+  ["queue", "https://www.example.org/b3", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [], "date": {"$date": "2023-11-14T22:13:20"}, "id": "b3", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/b3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b3", "url": "https://www.example.org/b3"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "b4", "is_self": true, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/b4/title/", "selftext_html": "<p><a href=\"https://www.example.org/b4\">x</a></p>", "subreddit": "pics", "title": "Title b4", "url": "https://www.reddit.com/r/pics/comments/b4/title/"}],
+  ["queue", "https://www.example.org/b4", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "b4", "is_self": true, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/b4/title/", "selftext_html": "<p><a href=\"https://www.example.org/b4\">x</a></p>", "subreddit": "pics", "title": "Title b4", "url": "https://www.reddit.com/r/pics/comments/b4/title/"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/r/pics/.json?raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "reddit", "gallery zz: skipping item m4 (status: failed)"],
+  ["warning", "reddit", "gallery zz: skipping item m5 (status: valid)"],
+  ["error", "reddit", "gallery zz: unable to fetch download URL for item m6"]
+ ],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a6", "is_self": true, "is_video": false, "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/a6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a6", "url": "https://www.reddit.com/r/pics/comments/a6/title/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a7", "is_self": true, "is_video": false, "media_metadata": null, "num_comments": 0, "permalink": "/r/pics/comments/a7/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a7", "url": "https://www.reddit.com/r/pics/comments/a7/title/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a8", "is_self": false, "is_video": true, "num_comments": 0, "permalink": "/r/pics/comments/a8/title/", "secure_media": {"reddit_video": {"dash_url": "https://v.redd.it/v1/DASHPlaylist.mpd?a=2"}}, "selftext_html": null, "subreddit": "pics", "title": "Title a8", "url": "https://v.redd.it/v1"}],
+  ["url", "ytdl:https://v.redd.it/v1", {"_ytdl_extra": {"title": "Title a8"}, "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "mp4", "filename": "v1", "id": "a8", "is_self": false, "is_video": true, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/a8/title/", "secure_media": {"reddit_video": {"dash_url": "https://v.redd.it/v1/DASHPlaylist.mpd?a=2"}}, "selftext_html": null, "subreddit": "pics", "title": "Title a8", "url": "https://v.redd.it/v1"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a9", "is_self": false, "is_video": true, "num_comments": 0, "permalink": "/r/pics/comments/a9/title/", "secure_media": null, "selftext_html": null, "subreddit": "pics", "title": "Title a9", "url": "https://v.redd.it/v2.webm"}],
+  ["url", "ytdl:https://v.redd.it/v2.webm", {"_ytdl_extra": {"title": "Title a9"}, "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "webm", "filename": "v2", "id": "a9", "is_self": false, "is_video": true, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/a9/title/", "secure_media": null, "selftext_html": null, "subreddit": "pics", "title": "Title a9", "url": "https://v.redd.it/v2.webm"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "b1", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/b1/title/", "preview": {"images": [{"source": {"url": "https://preview.redd.it/p1.jpg"}, "variants": {"gif": {"source": {"url": "https://preview.redd.it/p1.gif"}}, "mp4": {"source": {"url": "https://preview.redd.it/p1.mp4"}}}}, {"source": {"url": "https://preview.redd.it/p2.jpg"}, "variants": {}}, {"source": {"url": "https://preview.redd.it/p3.jpg"}}], "reddit_video_preview": {"dash_url": "https://v.redd.it/p1/DASHPlaylist.mpd", "fallback_url": "https://v.redd.it/p1/DASH_720.mp4", "hls_url": "https://v.redd.it/p1/HLSPlaylist.m3u8"}}, "selftext_html": null, "subreddit": "pics", "title": "Title b1", "url": "https://i.imgur.com/abc.jpg?a=1&amp;b=2"}],
+  ["queue", "https://i.imgur.com/abc.jpg?a=1&b=2", {"_fallback": ["https://v.redd.it/p1/DASH_720.mp4", "ytdl:https://v.redd.it/p1/DASHPlaylist.mpd", "ytdl:https://v.redd.it/p1/HLSPlaylist.m3u8", "https://preview.redd.it/p1.gif", "https://preview.redd.it/p1.mp4", "https://preview.redd.it/p1.jpg", "https://preview.redd.it/p2.jpg", "https://preview.redd.it/p3.jpg"], "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "b1", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/b1/title/", "preview": {"images": [{"source": {"url": "https://preview.redd.it/p1.jpg"}, "variants": {"gif": {"source": {"url": "https://preview.redd.it/p1.gif"}}, "mp4": {"source": {"url": "https://preview.redd.it/p1.mp4"}}}}, {"source": {"url": "https://preview.redd.it/p2.jpg"}, "variants": {}}, {"source": {"url": "https://preview.redd.it/p3.jpg"}}], "reddit_video_preview": {"dash_url": "https://v.redd.it/p1/DASHPlaylist.mpd", "fallback_url": "https://v.redd.it/p1/DASH_720.mp4", "hls_url": "https://v.redd.it/p1/HLSPlaylist.m3u8"}}, "selftext_html": null, "subreddit": "pics", "title": "Title b1", "url": "https://i.imgur.com/abc.jpg?a=1&amp;b=2"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [{"author_fullname": "t2_me", "created_utc": 1700000000, "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "zz", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/zz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zz", "url": "https://www.reddit.com/gallery/zz"}], "date": {"$date": "2023-11-14T22:13:20"}, "id": "b2", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/b2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b2", "url": "https://www.reddit.com/r/other/comments/zz/t/"}],
+  ["url", "https://i.redd.it/m1.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [{"author_fullname": "t2_me", "created_utc": 1700000000, "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "zz", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/zz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zz", "url": "https://www.reddit.com/gallery/zz"}], "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "m1", "id": "b2", "is_self": false, "is_video": false, "num": 1, "num_comments": 0, "permalink": "/r/pics/comments/b2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b2", "url": "https://www.reddit.com/r/other/comments/zz/t/"}],
+  ["url", "https://i.redd.it/m2.gif", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [{"author_fullname": "t2_me", "created_utc": 1700000000, "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "zz", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/zz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zz", "url": "https://www.reddit.com/gallery/zz"}], "date": {"$date": "2023-11-14T22:13:20"}, "extension": "gif", "filename": "m2", "id": "b2", "is_self": false, "is_video": false, "num": 2, "num_comments": 0, "permalink": "/r/pics/comments/b2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b2", "url": "https://www.reddit.com/r/other/comments/zz/t/"}],
+  ["url", "https://i.redd.it/m3.mp4", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [{"author_fullname": "t2_me", "created_utc": 1700000000, "gallery_data": {"items": [{"media_id": "m1"}, {"media_id": "m2"}, {"media_id": "m3"}, {"media_id": "m4"}, {"media_id": "m5"}, {"media_id": "m6"}]}, "id": "zz", "is_self": false, "is_video": false, "media_metadata": {"m1": {"e": "Image", "s": {"u": "https://preview.redd.it/m1.jpg?width=1&s=a"}, "status": "valid"}, "m2": {"e": "Image", "s": {"gif": "https://i.redd.it/m2.gif", "mp4": "https://preview.redd.it/m2.mp4?s=b"}, "status": "valid"}, "m3": {"e": "Image", "s": {"mp4": "https://preview.redd.it/m3.mp4?s=c"}, "status": "valid"}, "m4": {"status": "failed"}, "m5": {"status": "valid"}, "m6": {"e": "Image", "s": {"x": 1}, "status": "valid"}}, "num_comments": 0, "permalink": "/r/pics/comments/zz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zz", "url": "https://www.reddit.com/gallery/zz"}], "date": {"$date": "2023-11-14T22:13:20"}, "extension": "mp4", "filename": "m3", "id": "b2", "is_self": false, "is_video": false, "num": 3, "num_comments": 0, "permalink": "/r/pics/comments/b2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b2", "url": "https://www.reddit.com/r/other/comments/zz/t/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [], "date": {"$date": "2023-11-14T22:13:20"}, "id": "b3", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/b3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b3", "url": "https://www.example.org/b3"}],
+  ["queue", "https://www.example.org/b3", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "crosspost_parent_list": [], "date": {"$date": "2023-11-14T22:13:20"}, "id": "b3", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/b3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title b3", "url": "https://www.example.org/b3"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "b4", "is_self": true, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/b4/title/", "selftext_html": "<p><a href=\"https://www.example.org/b4\">x</a></p>", "subreddit": "pics", "title": "Title b4", "url": "https://www.reddit.com/r/pics/comments/b4/title/"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/r/pics/top/.json?sort=top&t=month&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit-top"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a8", "is_self": false, "is_video": true, "num_comments": 0, "permalink": "/r/pics/comments/a8/title/", "secure_media": {"reddit_video": {"dash_url": "https://v.redd.it/v1/DASHPlaylist.mpd?a=2"}}, "selftext_html": null, "subreddit": "pics", "title": "Title a8", "url": "https://v.redd.it/v1"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a9", "is_self": false, "is_video": true, "num_comments": 0, "permalink": "/r/pics/comments/a9/title/", "secure_media": null, "selftext_html": null, "subreddit": "pics", "title": "Title a9", "url": "https://v.redd.it/v2.webm"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/r/pics/search/.json?q=some+cat&restrict_sr=1&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit-search"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/r/pics/search/.json?q=dog&restrict_sr=0&limit=25&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit-search"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditHomeExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a1", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/a1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a1", "url": "https://i.redd.it/one.jpg"}],
+  ["url", "https://i.redd.it/one.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "one", "id": "a1", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/a1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a1", "url": "https://i.redd.it/one.jpg"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/.json?raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "home"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditHomeExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a1", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/a1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a1", "url": "https://i.redd.it/one.jpg"}],
+  ["url", "https://i.redd.it/one.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "one", "id": "a1", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/a1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a1", "url": "https://i.redd.it/one.jpg"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/top/.json?t=all&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "home-top"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e0", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/e0/title/", "preview": null, "selftext_html": null, "subreddit": "pics", "title": "Title e0", "url": "https://www.example.org/e0"}],
+  ["queue", "https://www.example.org/e0", {"_fallback": [], "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e0", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/e0/title/", "preview": null, "selftext_html": null, "subreddit": "pics", "title": "Title e0", "url": "https://www.example.org/e0"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e1", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/e1/title/", "preview": {}, "selftext_html": null, "subreddit": "pics", "title": "Title e1", "url": "https://www.example.org/e1"}],
+  ["queue", "https://www.example.org/e1", {"_fallback": [], "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e1", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/e1/title/", "preview": {}, "selftext_html": null, "subreddit": "pics", "title": "Title e1", "url": "https://www.example.org/e1"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e2", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/e2/title/", "preview": {"reddit_video_preview": null}, "selftext_html": null, "subreddit": "pics", "title": "Title e2", "url": "https://www.example.org/e2"}],
+  ["queue", "https://www.example.org/e2", {"_fallback": [], "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e2", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/e2/title/", "preview": {"reddit_video_preview": null}, "selftext_html": null, "subreddit": "pics", "title": "Title e2", "url": "https://www.example.org/e2"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e3", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/e3/title/", "preview": {"images": [], "reddit_video_preview": {}}, "selftext_html": null, "subreddit": "pics", "title": "Title e3", "url": "https://www.example.org/e3"}],
+  ["queue", "https://www.example.org/e3", {"_fallback": [], "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e3", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/e3/title/", "preview": {"images": [], "reddit_video_preview": {}}, "selftext_html": null, "subreddit": "pics", "title": "Title e3", "url": "https://www.example.org/e3"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e4", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/e4/title/", "preview": {"images": null}, "selftext_html": null, "subreddit": "pics", "title": "Title e4", "url": "https://www.example.org/e4"}],
+  ["queue", "https://www.example.org/e4", {"_fallback": [], "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e4", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/e4/title/", "preview": {"images": null}, "selftext_html": null, "subreddit": "pics", "title": "Title e4", "url": "https://www.example.org/e4"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e5", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/e5/title/", "preview": {"images": [{"source": {"url": "https://preview.redd.it/x.jpg"}}, {"source": {"url": "y"}, "variants": {"gif": {}}}]}, "selftext_html": null, "subreddit": "pics", "title": "Title e5", "url": "https://www.example.org/e5"}],
+  ["queue", "https://www.example.org/e5", {"_fallback": ["https://preview.redd.it/x.jpg"], "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e5", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/e5/title/", "preview": {"images": [{"source": {"url": "https://preview.redd.it/x.jpg"}}, {"source": {"url": "y"}, "variants": {"gif": {}}}]}, "selftext_html": null, "subreddit": "pics", "title": "Title e5", "url": "https://www.example.org/e5"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e6", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/e6/title/", "preview": {"images": [{}], "reddit_video_preview": {"dash_url": null, "fallback_url": "https://preview.redd.it/z.mp4"}}, "selftext_html": null, "subreddit": "pics", "title": "Title e6", "url": "https://www.example.org/e6"}],
+  ["queue", "https://www.example.org/e6", {"_fallback": ["https://preview.redd.it/z.mp4"], "author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "e6", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/e6/title/", "preview": {"images": [{}], "reddit_video_preview": {"dash_url": null, "fallback_url": "https://preview.redd.it/z.mp4"}}, "selftext_html": null, "subreddit": "pics", "title": "Title e6", "url": "https://www.example.org/e6"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/r/pics/.json?raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "20", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/20/title/", "selftext_html": null, "subreddit": "pics", "title": "Title 20", "url": "https://i.redd.it/20.jpg"}],
+  ["url", "https://i.redd.it/20.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "20", "id": "20", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/20/title/", "selftext_html": null, "subreddit": "pics", "title": "Title 20", "url": "https://i.redd.it/20.jpg"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "2z", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/2z/title/", "selftext_html": null, "subreddit": "pics", "title": "Title 2z", "url": "https://i.redd.it/2z.jpg"}],
+  ["url", "https://i.redd.it/2z.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "2z", "id": "2z", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/2z/title/", "selftext_html": null, "subreddit": "pics", "title": "Title 2z", "url": "https://i.redd.it/2z.jpg"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "30", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/30/title/", "selftext_html": null, "subreddit": "pics", "title": "Title 30", "url": "https://i.redd.it/30.jpg"}],
+  ["url", "https://i.redd.it/30.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "30", "id": "30", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/30/title/", "selftext_html": null, "subreddit": "pics", "title": "Title 30", "url": "https://i.redd.it/30.jpg"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/r/pics/.json?raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "zzzzzzz", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/zzzzzzz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zzzzzzz", "url": "https://i.redd.it/zzzzzzz.jpg"}],
+  ["url", "https://i.redd.it/zzzzzzz.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "zzzzzzz", "id": "zzzzzzz", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/zzzzzzz/title/", "selftext_html": null, "subreddit": "pics", "title": "Title zzzzzzz", "url": "https://i.redd.it/zzzzzzz.jpg"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000.5, "date": {"$date": "2023-11-14T22:13:20"}, "id": "42", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/42/title/", "selftext_html": null, "subreddit": "pics", "title": "Title 42", "url": "https://i.redd.it/42.jpg"}],
+  ["url", "https://i.redd.it/42.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000.5, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "42", "id": "42", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/42/title/", "selftext_html": null, "subreddit": "pics", "title": "Title 42", "url": "https://i.redd.it/42.jpg"}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/r/pics/.json?raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["ValueError", "invalid literal for int() with base 36: 'not an id'"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["ValueError", "invalid literal for int() with base 36: 't-1'"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/r/pics/.json?raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "r1", "is_self": true, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/r1/title/", "selftext_html": "<p><a href=\"https://redd.it/r2\">x</a> <a href=\"/r/pics/comments/r1/x\">x</a> <a href=\"https://www.reddit.com/gallery/r3\">x</a> <a href=\"https://redd.it/r2\">x</a></p>", "subreddit": "pics", "title": "Title r1", "url": "https://www.reddit.com/r/pics/comments/r1/title/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "r2", "is_self": true, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/r2/title/", "selftext_html": "<p><a href=\"https://redd.it/r3\">x</a> <a href=\"https://redd.it/r4\">x</a> <a href=\"https://redd.it/r1\">x</a></p>", "subreddit": "pics", "title": "Title r2", "url": "https://www.reddit.com/r/pics/comments/r2/title/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "r3", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/r3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title r3", "url": "https://i.redd.it/r3.jpg"}],
+  ["url", "https://i.redd.it/r3.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "r3", "id": "r3", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/r3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title r3", "url": "https://i.redd.it/r3.jpg"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "r4", "is_self": true, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/r4/title/", "selftext_html": "<p><a href=\"https://redd.it/r5\">x</a></p>", "subreddit": "pics", "title": "Title r4", "url": "https://www.reddit.com/r/pics/comments/r4/title/"}]
+ ],
+ "order": [1, 2, 3, 3, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/r/pics/.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/r2/.json?limit=0&raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/r3/.json?limit=0&raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/r4/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "r1", "is_self": true, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/r1/title/", "selftext_html": "<p><a href=\"https://redd.it/r2\">x</a></p>", "subreddit": "pics", "title": "Title r1", "url": "https://www.reddit.com/r/pics/comments/r1/title/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "r2", "is_self": true, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/r2/title/", "selftext_html": "<p><a href=\"https://redd.it/r1\">x</a> <a href=\"https://redd.it/r2\">x</a></p>", "subreddit": "pics", "title": "Title r2", "url": "https://www.reddit.com/r/pics/comments/r2/title/"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/comments/r1/.json?limit=0&raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/r2/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "reddit", "embed n1: skipping item e5 (status: unprocessed)"],
+  ["error", "reddit", "embed n1: unable to fetch download URL for item e6"]
+ ],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "n1", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/n1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n1", "url": "https://i.redd.it/n1.jpg"}],
+  ["url", "https://i.redd.it/n1.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "n1", "id": "n1", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/n1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n1", "url": "https://i.redd.it/n1.jpg"}],
+  ["url", "https://i.redd.it/e1.png", {"author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>k4 <a href=\"https://www.example.org/k4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "k4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "png", "filename": "e1", "id": "n1", "is_self": false, "is_video": false, "num": 1, "num_comments": 0, "permalink": "/r/pics/comments/n1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n1", "url": "https://i.redd.it/n1.jpg"}],
+  ["url", "https://external-preview.redd.it//external/e2.jpg?s=b", {"author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>k4 <a href=\"https://www.example.org/k4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "k4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "jpg", "filename": "e2", "id": "n1", "is_self": false, "is_video": false, "num": 2, "num_comments": 0, "permalink": "/r/pics/comments/n1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n1", "url": "https://i.redd.it/n1.jpg"}],
+  ["url", "ytdl:https://v.redd.it/e3/DASHPlaylist.mpd?a=1", {"_ytdl_manifest": "dash", "author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>k4 <a href=\"https://www.example.org/k4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "k4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "mpd", "filename": "DASHPlaylist", "id": "n1", "is_self": false, "is_video": false, "num": 3, "num_comments": 0, "permalink": "/r/pics/comments/n1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n1", "url": "https://i.redd.it/n1.jpg"}],
+  ["url", "ytdl:https://v.redd.it/e4/HLSPlaylist.m3u8", {"_ytdl_manifest": "hls", "author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>k4 <a href=\"https://www.example.org/k4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "k4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "m3u8", "filename": "HLSPlaylist", "id": "n1", "is_self": false, "is_video": false, "num": 4, "num_comments": 0, "permalink": "/r/pics/comments/n1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n1", "url": "https://i.redd.it/n1.jpg"}],
+  ["url", "https://i.giphy.com/abc.mp4", {"_ytdl_manifest": "hls", "author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>k4 <a href=\"https://www.example.org/k4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "k4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "mp4", "filename": "abc", "id": "n1", "is_self": false, "is_video": false, "num": 5, "num_comments": 0, "permalink": "/r/pics/comments/n1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n1", "url": "https://i.redd.it/n1.jpg"}],
+  ["queue", "https://www.example.org/k1", {"author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>k1 <a href=\"https://www.example.org/k1\">y</a> <a href=\"https://preview.redd.it/k1.png\">y</a> <a href=\"#x\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "k1", "link_title": "A link", "replies": {"data": {"children": [{"data": {"author_fullname": "t2_me", "body_html": "<p>k2 <a href=\"/r/pics/comments/n2/\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "k2", "link_title": "A link", "replies": {"data": {"children": [{"data": {"author_fullname": "t2_me", "body_html": "<p>k3 </p>", "created_utc": 1700000060, "id": "k3", "link_title": "A link", "replies": "", "subreddit": "pics"}, "kind": "t1"}, {"data": {"children": ["k9"]}, "kind": "more"}]}, "kind": "Listing"}, "subreddit": "pics"}, "kind": "t1"}, {"data": {"children": ["k10", "k11"]}, "kind": "more"}]}, "kind": "Listing"}, "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "jpg", "filename": "n1", "id": "n1", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/n1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n1", "url": "https://i.redd.it/n1.jpg"}],
+  ["queue", "https://www.example.org/k4", {"_ytdl_manifest": "hls", "author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>k4 <a href=\"https://www.example.org/k4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "k4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "mp4", "filename": "abc", "id": "n1", "is_self": false, "is_video": false, "num": 5, "num_comments": 0, "permalink": "/r/pics/comments/n1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n1", "url": "https://i.redd.it/n1.jpg"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/comments/n1/.json?limit=500&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "n1", "is_self": true, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/n1/title/", "selftext_html": "<p><a href=\"https://www.example.org/n1\">x</a></p>", "subreddit": "pics", "title": "Title n1", "url": "https://www.reddit.com/r/pics/comments/n1/title/"}],
+  ["queue", "https://www.example.org/k1", {"author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>k1 <a href=\"https://www.example.org/k1\">y</a> <a href=\"https://preview.redd.it/k1.png\">y</a> <a href=\"#x\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "k1", "link_title": "A link", "replies": {"data": {"children": [{"data": {"author_fullname": "t2_me", "body_html": "<p>k2 <a href=\"/r/pics/comments/n2/\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "k2", "link_title": "A link", "replies": {"data": {"children": [{"data": {"author_fullname": "t2_me", "body_html": "<p>k3 </p>", "created_utc": 1700000060, "id": "k3", "link_title": "A link", "replies": "", "subreddit": "pics"}, "kind": "t1"}, {"data": {"children": ["k9"]}, "kind": "more"}]}, "kind": "Listing"}, "subreddit": "pics"}, "kind": "t1"}, {"data": {"children": ["k10", "k11"]}, "kind": "more"}]}, "kind": "Listing"}, "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "id": "n1", "is_self": true, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/n1/title/", "selftext_html": "<p><a href=\"https://www.example.org/n1\">x</a></p>", "subreddit": "pics", "title": "Title n1", "url": "https://www.reddit.com/r/pics/comments/n1/title/"}],
+  ["queue", "https://www.example.org/k4", {"author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>k4 <a href=\"https://www.example.org/k4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "k4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "id": "n1", "is_self": true, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/n1/title/", "selftext_html": "<p><a href=\"https://www.example.org/n1\">x</a></p>", "subreddit": "pics", "title": "Title n1", "url": "https://www.reddit.com/r/pics/comments/n1/title/"}],
+  ["queue", "https://www.example.org/k12", {"author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>k12 <a href=\"https://www.example.org/k12\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "k12", "link_title": "A link", "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "id": "n1", "is_self": true, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/n1/title/", "selftext_html": "<p><a href=\"https://www.example.org/n1\">x</a></p>", "subreddit": "pics", "title": "Title n1", "url": "https://www.reddit.com/r/pics/comments/n1/title/"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "n3", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/n3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n3", "url": "https://i.redd.it/n3.jpg"}],
+  ["url", "https://i.redd.it/n3.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "n3", "id": "n3", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/n3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n3", "url": "https://i.redd.it/n3.jpg"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "n2", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/n2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n2", "url": "https://www.example.org/n2"}],
+  ["queue", "https://www.example.org/n2", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "n2", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/n2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n2", "url": "https://www.example.org/n2"}],
+  ["queue", "https://www.example.org/j1", {"author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>j1 <a href=\"https://www.example.org/j1\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "j1", "link_title": "A link", "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "id": "n2", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/n2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n2", "url": "https://www.example.org/n2"}]
+ ],
+ "order": [1, 2, 2, 2, 3, 3, 4, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/comments/n1/.json?limit=10&raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/api/morechildren?link_id=t3_n1&api_type=json&children=k12%2Ck10%2Ck11%2Ck9&raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/n3/.json?limit=10&raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/n2/.json?limit=10&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "n4", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/n4/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n4", "url": "https://i.redd.it/n4.jpg"}],
+  ["url", "https://i.redd.it/n4.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "n4", "id": "n4", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/n4/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n4", "url": "https://i.redd.it/n4.jpg"}],
+  ["queue", "https://www.example.org/x1", {"author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>x1 <a href=\"https://www.example.org/x1\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "x1", "link_title": "A link", "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "jpg", "filename": "n4", "id": "n4", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/n4/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n4", "url": "https://i.redd.it/n4.jpg"}],
+  ["queue", "https://i.redd.it/x150.jpg", {"author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>x150 <a href=\"https://i.redd.it/x150.jpg\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "x150", "link_title": "A link", "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "jpg", "filename": "n4", "id": "n4", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/n4/title/", "selftext_html": null, "subreddit": "pics", "title": "Title n4", "url": "https://i.redd.it/n4.jpg"}]
+ ],
+ "order": [1, 1, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/comments/n4/.json?limit=1&raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/api/morechildren?link_id=t3_n4&api_type=json&children=x0%2Cx1%2Cx2%2Cx3%2Cx4%2Cx5%2Cx6%2Cx7%2Cx8%2Cx9%2Cx10%2Cx11%2Cx12%2Cx13%2Cx14%2Cx15%2Cx16%2Cx17%2Cx18%2Cx19%2Cx20%2Cx21%2Cx22%2Cx23%2Cx24%2Cx25%2Cx26%2Cx27%2Cx28%2Cx29%2Cx30%2Cx31%2Cx32%2Cx33%2Cx34%2Cx35%2Cx36%2Cx37%2Cx38%2Cx39%2Cx40%2Cx41%2Cx42%2Cx43%2Cx44%2Cx45%2Cx46%2Cx47%2Cx48%2Cx49%2Cx50%2Cx51%2Cx52%2Cx53%2Cx54%2Cx55%2Cx56%2Cx57%2Cx58%2Cx59%2Cx60%2Cx61%2Cx62%2Cx63%2Cx64%2Cx65%2Cx66%2Cx67%2Cx68%2Cx69%2Cx70%2Cx71%2Cx72%2Cx73%2Cx74%2Cx75%2Cx76%2Cx77%2Cx78%2Cx79%2Cx80%2Cx81%2Cx82%2Cx83%2Cx84%2Cx85%2Cx86%2Cx87%2Cx88%2Cx89%2Cx90%2Cx91%2Cx92%2Cx93%2Cx94%2Cx95%2Cx96%2Cx97%2Cx98%2Cx99&raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/api/morechildren?link_id=t3_n4&api_type=json&children=x100%2Cx101%2Cx102%2Cx103%2Cx104%2Cx105%2Cx106%2Cx107%2Cx108%2Cx109%2Cx110%2Cx111%2Cx112%2Cx113%2Cx114%2Cx115%2Cx116%2Cx117%2Cx118%2Cx119%2Cx120%2Cx121%2Cx122%2Cx123%2Cx124%2Cx125%2Cx126%2Cx127%2Cx128%2Cx129%2Cx130%2Cx131%2Cx132%2Cx133%2Cx134%2Cx135%2Cx136%2Cx137%2Cx138%2Cx139%2Cx140%2Cx141%2Cx142%2Cx143%2Cx144%2Cx145%2Cx146%2Cx147%2Cx148%2Cx149%2Cx150&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "o2", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/o2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title o2", "url": "https://i.redd.it/o2.jpg"}],
+  ["url", "https://i.redd.it/o2.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "o2", "id": "o2", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/o2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title o2", "url": "https://i.redd.it/o2.jpg"}],
+  ["queue", "https://www.example.org/l1", {"author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>l1 <a href=\"https://www.example.org/l1\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "l1", "link_title": "A link", "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "jpg", "filename": "o2", "id": "o2", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/o2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title o2", "url": "https://i.redd.it/o2.jpg"}],
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "o3", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/o3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title o3", "url": "https://i.redd.it/o3.jpg"}],
+  ["url", "https://i.redd.it/o3.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "o3", "id": "o3", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/o3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title o3", "url": "https://i.redd.it/o3.jpg"}],
+  ["directory", {"author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "created_utc": 1700000060, "id": "o4", "link_title": "A link", "num": 0, "replies": "", "subreddit": "pics"}],
+  ["queue", "https://www.example.org/o4", {"author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "comment": {"author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "o4", "link_title": "A link", "num": 0, "replies": "", "subreddit": "pics"}, "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "o4", "link_title": "A link", "num": 0, "replies": "", "subreddit": "pics"}]
+ ],
+ "order": [3, 3, 3, 3, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/r/pics/.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/o1/.json?limit=5&raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/o2/.json?limit=5&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["NotFoundError", "Requested subreddit could not be found"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "reddit", "embed o4: skipping item e5 (status: unprocessed)"],
+  ["error", "reddit", "embed o4: unable to fetch download URL for item e6"]
+ ],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "created_utc": 1700000060, "id": "o4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "replies": "", "subreddit": "pics"}],
+  ["url", "https://i.redd.it/e1.png", {"author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "comment": {"author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "o4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 0, "replies": "", "subreddit": "pics"}, "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "png", "filename": "e1", "id": "o4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 1, "replies": "", "subreddit": "pics"}],
+  ["url", "https://external-preview.redd.it//external/e2.jpg?s=b", {"author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "comment": {"author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "o4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 0, "replies": "", "subreddit": "pics"}, "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "jpg", "filename": "e2", "id": "o4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 2, "replies": "", "subreddit": "pics"}],
+  ["url", "ytdl:https://v.redd.it/e3/DASHPlaylist.mpd?a=1", {"_ytdl_manifest": "dash", "author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "comment": {"author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "o4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 0, "replies": "", "subreddit": "pics"}, "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "mpd", "filename": "DASHPlaylist", "id": "o4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 3, "replies": "", "subreddit": "pics"}],
+  ["url", "ytdl:https://v.redd.it/e4/HLSPlaylist.m3u8", {"_ytdl_manifest": "hls", "author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "comment": {"author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "o4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 0, "replies": "", "subreddit": "pics"}, "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "m3u8", "filename": "HLSPlaylist", "id": "o4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 4, "replies": "", "subreddit": "pics"}],
+  ["url", "https://i.giphy.com/abc.mp4", {"_ytdl_manifest": "hls", "author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "comment": {"author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "o4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 0, "replies": "", "subreddit": "pics"}, "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "mp4", "filename": "abc", "id": "o4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 5, "replies": "", "subreddit": "pics"}],
+  ["queue", "https://www.example.org/o4", {"_ytdl_manifest": "hls", "author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "comment": {"author_fullname": "t2_me", "body_html": "<p>o4 <a href=\"https://www.example.org/o4\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "o4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 5, "replies": "", "subreddit": "pics"}, "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "mp4", "filename": "abc", "id": "o4", "link_title": "A link", "media_metadata": {"e1": {"e": "Image", "s": {"u": "https://preview.redd.it/e1.png?s=a"}, "status": "valid"}, "e2": {"e": "Image", "s": {"u": "https://external-preview.redd.it//external/e2.jpg?s=b"}, "status": "valid"}, "e3": {"dashUrl": "https://v.redd.it/e3/DASHPlaylist.mpd?a=1", "status": "valid"}, "e4": {"hlsUrl": "https://v.redd.it/e4/HLSPlaylist.m3u8", "status": "valid"}, "e5": {"status": "unprocessed"}, "e6": {"e": "Image", "s": {"x": 1}, "status": "valid"}, "e7": {"status": "valid"}, "giphy|abc": {"e": "Image", "s": {"mp4": "https://i.giphy.com/abc.mp4"}, "status": "valid"}}, "num": 5, "replies": "", "subreddit": "pics"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/r/pics/.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/o6/.json?limit=5&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditUserExtractor",
+ "directory": ["{category}", "Users", "{user[name]}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {"user": {"id": "me", "name": "Demo"}},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a1", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/a1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a1", "url": "https://i.redd.it/one.jpg"}],
+  ["url", "https://i.redd.it/one.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "one", "id": "a1", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/a1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a1", "url": "https://i.redd.it/one.jpg"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/user/demo/about.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/user/Demo/.json?raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditUserExtractor",
+ "directory": ["{category}", "Users", "{user[name]}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {"user": {"id": "me", "name": null}},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a1", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/a1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a1", "url": "https://i.redd.it/one.jpg"}],
+  ["url", "https://i.redd.it/one.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "one", "id": "a1", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/a1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a1", "url": "https://i.redd.it/one.jpg"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/user/some%20one/about.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/user/some%20one/submitted/.json?sort=new&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user-submitted"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditUserExtractor",
+ "directory": ["{category}", "Users", "{user[name]}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {"user": {"id": "me", "name": "Demo"}},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "u2", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/u2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title u2", "url": "https://i.redd.it/u2.jpg"}],
+  ["url", "https://i.redd.it/u2.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "u2", "id": "u2", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/u2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title u2", "url": "https://i.redd.it/u2.jpg"}],
+  ["queue", "https://www.example.org/l2", {"author_fullname": "t2_me", "comment": {"author_fullname": "t2_me", "body_html": "<p>l2 <a href=\"https://www.example.org/l2\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "l2", "link_title": "A link", "replies": {"data": {"children": [{"data": {"author_fullname": "t2_other", "body_html": "<p>l3 <a href=\"https://www.example.org/l3\">y</a></p>", "created_utc": 1700000060, "id": "l3", "link_title": "A link", "replies": "", "subreddit": "pics"}, "kind": "t1"}]}, "kind": "Listing"}, "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "extension": "jpg", "filename": "u2", "id": "u2", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/u2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title u2", "url": "https://i.redd.it/u2.jpg"}],
+  ["queue", "https://www.example.org/l5", {"_media": false, "author_fullname": "t2_other", "comment": {"author_fullname": "t2_me", "body_html": "<p>l5 <a href=\"https://www.example.org/l5\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "l5", "link_title": "A link", "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "id": "u3", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/u3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title u3", "url": "https://i.redd.it/u3.jpg"}],
+  ["directory", {"author_fullname": "t2_me", "body_html": "<p>o5 <a href=\"https://www.example.org/o5\">y</a></p>", "created_utc": 1700000060, "id": "o5", "link_title": "A link", "num": 0, "replies": "", "subreddit": "pics"}],
+  ["queue", "https://www.example.org/o5", {"author_fullname": "t2_me", "body_html": "<p>o5 <a href=\"https://www.example.org/o5\">y</a></p>", "comment": {"author_fullname": "t2_me", "body_html": "<p>o5 <a href=\"https://www.example.org/o5\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "o5", "link_title": "A link", "num": 0, "replies": "", "subreddit": "pics"}, "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "o5", "link_title": "A link", "num": 0, "replies": "", "subreddit": "pics"}]
+ ],
+ "order": [3, 3, 3, 4, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/user/demo/about.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/user/Demo/.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/u2/.json?limit=7&raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/u3/.json?limit=7&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditUserExtractor",
+ "directory": ["{category}", "Users", "{user[name]}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {"user": {"id": "me", "name": "Demo"}},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "body_html": "<p>l6 <a href=\"https://www.example.org/l6\">y</a></p>", "created_utc": 1700000060, "id": "l6", "link_title": "A link", "replies": "", "subreddit": "pics"}],
+  ["queue", "https://www.example.org/l6", {"_media": false, "author_fullname": "t2_other", "comment": {"author_fullname": "t2_me", "body_html": "<p>l6 <a href=\"https://www.example.org/l6\">y</a></p>", "created_utc": 1700000060, "date": {"$date": "2023-11-14T22:14:20"}, "id": "l6", "link_title": "A link", "replies": "", "subreddit": "pics"}, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:14:20"}, "id": "u4", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/u4/title/", "selftext_html": null, "subreddit": "pics", "title": "Title u4", "url": "https://i.redd.it/u4.jpg"}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/user/demo/about.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/user/Demo/.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/u4/.json?limit=7&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditUserExtractor",
+ "directory": ["{category}", "Users", "{user[name]}"],
+ "error": ["KeyError", "'num'"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {"user": {"id": "me", "name": "Demo"}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/user/demo/about.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/user/Demo/.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/u5/.json?limit=7&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditUserExtractor",
+ "directory": ["{category}", "Users", "{user[name]}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {"user": {"id": "me", "name": "Demo"}},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_other", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "u6", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/u6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title u6", "url": "https://i.redd.it/u6.jpg"}],
+  ["url", "https://i.redd.it/u6.jpg", {"author_fullname": "t2_other", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "u6", "id": "u6", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/u6/title/", "selftext_html": null, "subreddit": "pics", "title": "Title u6", "url": "https://i.redd.it/u6.jpg"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/user/demo/about.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/user/Demo/upvoted/.json?raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user-upvoted"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditUserExtractor",
+ "directory": ["{category}", "Users", "{user[name]}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {"user": {"id": "me", "name": "Demo"}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/user/demo/about.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/user/Demo/upvoted/.json?raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user-upvoted"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditUserExtractor",
+ "directory": ["{category}", "Users", "{user[name]}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {"user": {"id": "me", "name": "Demo"}},
+ "log": [],
+ "messages": [
+  ["directory", {"author_fullname": "t2_other", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "u7", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/u7/title/", "selftext_html": null, "subreddit": "pics", "title": "Title u7", "url": "https://i.redd.it/u7.jpg"}],
+  ["url", "https://i.redd.it/u7.jpg", {"author_fullname": "t2_other", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "u7", "id": "u7", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/u7/title/", "selftext_html": null, "subreddit": "pics", "title": "Title u7", "url": "https://i.redd.it/u7.jpg"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/user/demo/about.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/user/Demo/.json?raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditUserExtractor",
+ "directory": ["{category}", "Users", "{user[name]}"],
+ "error": ["NotFoundError", "Suspended User"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {"user": {"is_suspended": true, "name": "gone"}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/user/gone/about.json?raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditUserExtractor",
+ "directory": ["{category}", "Users", "{user[name]}"],
+ "error": ["NotFoundError", "Requested user could not be found"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {"user": {"name": "gone"}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/user/gone/about.json?raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditUserExtractor",
+ "directory": ["{category}", "Users", "{user[name]}"],
+ "error": ["NotFoundError", "Requested user could not be found"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/user/none/about.json?raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "upjtjcx2npzz"}],
+  ["url", "https://i.redd.it/upjtjcx2npzz.jpg?a=b", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "00af44lpn0u51"}],
+  ["url", "https://i.redd.it/00af44lpn0u51.jpg", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "", "filename": "270087644ca64874b7b8ef1b"}],
+  ["url", "https://i.reddituploads.com/270087644ca64874b7b8ef1b?fit=max&s=5", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditImageExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "", "filename": "270087644ca64874b7b8ef1b"}],
+  ["url", "https://i.reddituploads.com/270087644ca64874b7b8ef1b", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditRedirectExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.reddit.com/r/analog/comments/179exao/photo/?share_id=x", {"_extractor": "RedditSubmissionExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://www.reddit.com/r/analog/s/hKrTTvFVwZ"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "redirect"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditRedirectExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.reddit.com/user/someone/comments/abc/", {"_extractor": "RedditSubmissionExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://www.reddit.com/user/someone/s/CsQV6RVhoq"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "redirect"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditRedirectExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested submission could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://www.reddit.com/user/someone/s/CsQV6RVhoq"}
+ ],
+ "root": "",
+ "status": 4,
+ "subcategory": "redirect"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["AuthorizationError", "Insufficient privileges to access this resource"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/comments/q1/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["NotFoundError", "Requested submission could not be found"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/comments/q2/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["AbortExtraction", "Unavailable for \"legal\" reasons"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/comments/q3/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["AbortExtraction", "None"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/comments/q4/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["AbortExtraction", "whoa there, pardner!"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/comments/q5/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["ValueError", "not enough values to unpack (expected 2, got 1)"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/comments/q6/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/comments/q7/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "reddit", "API rate limit exceeded"],
+  ["info", "reddit", "Waiting for 31 seconds until 12:00:30 (rate limit)"],
+  ["warning", "reddit", "API rate limit exceeded"],
+  ["info", "reddit", "Waiting for 1 seconds until 12:00:00 (rate limit)"]
+ ],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "q8", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/q8/title/", "selftext_html": null, "subreddit": "pics", "title": "Title q8", "url": "https://i.redd.it/q8.jpg"}],
+  ["url", "https://i.redd.it/q8.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "q8", "id": "q8", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/q8/title/", "selftext_html": null, "subreddit": "pics", "title": "Title q8", "url": "https://i.redd.it/q8.jpg"}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/comments/q8/.json?limit=0&raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/q8/.json?limit=0&raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.reddit.com/comments/q8/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["KeyError", "'x-ratelimit-reset'"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "reddit", "API rate limit exceeded"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.reddit.com/comments/q9/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["AttributeError", "'RedditSubmissionExtractor' object has no attribute '_cache'"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["AttributeError", "'RedditSubmissionExtractor' object has no attribute '_cache'"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubredditExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "reddit", "Refreshing private access token"],
+  ["warning", "reddit", "API rate limit exceeded"],
+  ["info", "reddit", "Register your own OAuth application and use its credentials to prevent this error: https://gdl-org.github.io/docs/configuration.html#extractor-reddit-client-id-user-agent"],
+  ["info", "reddit", "Waiting for 13 seconds until 12:00:12 (rate limit)"],
+  ["warning", "reddit", "API rate limit exceeded"],
+  ["info", "reddit", "Waiting for 1 minutes until 12:01:40 (rate limit)"]
+ ],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "a1", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/a1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a1", "url": "https://i.redd.it/one.jpg"}],
+  ["url", "https://i.redd.it/one.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "one", "id": "a1", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/a1/title/", "selftext_html": null, "subreddit": "pics", "title": "Title a1", "url": "https://i.redd.it/one.jpg"}]
+ ],
+ "order": [4, 4],
+ "requests": [
+  {"body": "grant_type=refresh_token&refresh_token=refresh-1", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic Nk45dU4wa3JTREUtaWc6", "content-length": "48", "content-type": "application/x-www-form-urlencoded", "user-agent": "Python:gallery-dl:0.8.4 (by /u/mikf1)"}, "method": "POST", "url": "https://www.reddit.com/api/v1/access_token"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer acc", "user-agent": "Python:gallery-dl:0.8.4 (by /u/mikf1)"}, "method": "GET", "url": "https://oauth.reddit.com/r/pics/.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://oauth.reddit.com/r/pics/.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://oauth.reddit.com/r/pics/.json?raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://oauth.reddit.com/r/pics/.json?raw_json=1&after=t3_a1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "subreddit"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "reddit", "Requesting public access token"]
+ ],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "s2", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/s2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title s2", "url": "https://i.redd.it/s2.jpg"}],
+  ["url", "https://i.redd.it/s2.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "s2", "id": "s2", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/s2/title/", "selftext_html": null, "subreddit": "pics", "title": "Title s2", "url": "https://i.redd.it/s2.jpg"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "grant_type=https%3A%2F%2Foauth.reddit.com%2Fgrants%2Finstalled_client&device_id=DO_NOT_TRACK_THIS_DEVICE", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic Nk45dU4wa3JTREUtaWc6", "content-length": "104", "content-type": "application/x-www-form-urlencoded", "cookie": "_options=%7B%22pref_quarantine_optin%22%3A%20true%7D", "user-agent": "Python:gallery-dl:0.8.4 (by /u/mikf1)"}, "method": "POST", "url": "https://www.reddit.com/api/v1/access_token"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer anonymous", "cookie": "_options=%7B%22pref_quarantine_optin%22%3A%20true%7D", "user-agent": "Python:gallery-dl:0.8.4 (by /u/mikf1)"}, "method": "GET", "url": "https://oauth.reddit.com/comments/s2/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "reddit", "Refreshing private access token"],
+  ["warning", "reddit", "API rate limit exceeded"],
+  ["info", "reddit", "Waiting for 6 seconds until 12:00:05 (rate limit)"]
+ ],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "s3", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/s3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title s3", "url": "https://i.redd.it/s3.jpg"}],
+  ["url", "https://i.redd.it/s3.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "s3", "id": "s3", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/s3/title/", "selftext_html": null, "subreddit": "pics", "title": "Title s3", "url": "https://i.redd.it/s3.jpg"}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "grant_type=refresh_token&refresh_token=refresh-2", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic bXktY2xpZW50LWlkOg==", "content-length": "48", "content-type": "application/x-www-form-urlencoded", "user-agent": "Python:test:v1.0 (by /u/x)"}, "method": "POST", "url": "https://www.reddit.com/api/v1/access_token"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer own", "user-agent": "Python:test:v1.0 (by /u/x)"}, "method": "GET", "url": "https://oauth.reddit.com/comments/s3/.json?limit=0&raw_json=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://oauth.reddit.com/comments/s3/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "reddit", "Refreshing private access token"]
+ ],
+ "messages": [
+  ["directory", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "id": "s4", "is_self": false, "is_video": false, "num_comments": 0, "permalink": "/r/pics/comments/s4/title/", "selftext_html": null, "subreddit": "pics", "title": "Title s4", "url": "https://i.redd.it/s4.jpg"}],
+  ["url", "https://i.redd.it/s4.jpg", {"author_fullname": "t2_me", "comment": null, "created_utc": 1700000000, "date": {"$date": "2023-11-14T22:13:20"}, "extension": "jpg", "filename": "s4", "id": "s4", "is_self": false, "is_video": false, "num": 0, "num_comments": 0, "permalink": "/r/pics/comments/s4/title/", "selftext_html": null, "subreddit": "pics", "title": "Title s4", "url": "https://i.redd.it/s4.jpg"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "grant_type=refresh_token&refresh_token=refresh-3", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic YWJjOg==", "content-length": "48", "content-type": "application/x-www-form-urlencoded"}, "method": "POST", "url": "https://www.reddit.com/api/v1/access_token"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Bearer own"}, "method": "GET", "url": "https://oauth.reddit.com/comments/s4/.json?limit=0&raw_json=1"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["AuthenticationError", "\"400: Bad Request\""],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "reddit", "Refreshing private access token"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "grant_type=refresh_token&refresh_token=refresh-4", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic Nk45dU4wa3JTREUtaWc6", "content-length": "48", "content-type": "application/x-www-form-urlencoded", "user-agent": "Python:gallery-dl:0.8.4 (by /u/mikf1)"}, "method": "POST", "url": "https://www.reddit.com/api/v1/access_token"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["KeyError", "'access_token'"],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "reddit", "Refreshing private access token"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "grant_type=refresh_token&refresh_token=refresh-5", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic Nk45dU4wa3JTREUtaWc6", "content-length": "48", "content-type": "application/x-www-form-urlencoded", "user-agent": "Python:gallery-dl:0.8.4 (by /u/mikf1)"}, "method": "POST", "url": "https://www.reddit.com/api/v1/access_token"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "reddit",
+ "class": "RedditSubmissionExtractor",
+ "directory": ["{category}", "{subreddit}"],
+ "error": ["AuthenticationError", "\"None: Unauthorized\""],
+ "filename": "{id}{num:? //>02} {title|link_title:[:220]}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "reddit", "Requesting public access token"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "grant_type=https%3A%2F%2Foauth.reddit.com%2Fgrants%2Finstalled_client&device_id=DO_NOT_TRACK_THIS_DEVICE", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "authorization": "Basic Nk45dU4wa3JTREUtaWc6", "content-length": "104", "content-type": "application/x-www-form-urlencoded", "cookie": "_options=%7B%22pref_quarantine_optin%22%3A%20true%7D", "user-agent": "Python:gallery-dl:0.8.4 (by /u/mikf1)"}, "method": "POST", "url": "https://www.reddit.com/api/v1/access_token"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "submission"
+}]

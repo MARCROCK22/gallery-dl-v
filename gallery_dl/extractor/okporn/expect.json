@@ -1,0 +1,42 @@
+[{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "okporn",
+ "class": "OkpornGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "description": "A & B", "gallery_id": 123, "tags": ["one", "two three", "four"], "title": "The \"title\""}],
+  ["url", "https://cdn.example.net/1/001.jpg?x", {"count": 2, "description": "A & B", "extension": "jpg", "filename": "001", "gallery_id": 123, "num": 1, "tags": ["one", "two three", "four"], "title": "The \"title\""}],
+  ["url", "https://cdn.example.net/1/002.jpg", {"count": 2, "description": "A & B", "extension": "jpg", "filename": "002", "gallery_id": 123, "num": 2, "tags": ["one", "two three", "four"], "title": "The \"title\""}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ok.porn/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ok.porn/albums/123/"}
+ ],
+ "root": "https://ok.porn",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{gallery_id}_{num}",
+ "basecategory": "",
+ "category": "okporn",
+ "class": "OkpornGalleryExtractor",
+ "directory": ["{category}", "{gallery_id} {title}"],
+ "filename": "{category}_{gallery_id}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "description": "", "gallery_id": 124, "tags": [""], "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ok.porn/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ok.porn/albums/124/"}
+ ],
+ "root": "https://ok.porn",
+ "status": 0,
+ "subcategory": "gallery"
+}]

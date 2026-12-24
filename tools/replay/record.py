@@ -12,13 +12,17 @@ without anyone noticing.
 
 import argparse
 import base64
+import builtins
 import io
 import json
 import logging
 import os
+import pickle
 import random
 import re
+import socket
 import sys
+import threading
 import time
 
 NOW = 1768478400.0  # 2026-01-15 12:00:00 UTC
@@ -191,9 +195,38 @@ def plain(x, lazy=False):
     return {"$object": type(x).__name__}
 
 
+class Browser(threading.Thread):
+    """Sends the 'callback' of a case to the server that the extractor opens"""
+
+    def __init__(self, case):
+        threading.Thread.__init__(self, daemon=True)
+        self.address = ("localhost", case.get("options", {}).get("oauth", {}).get("port", 6414))
+        self.data = case["callback"].encode("latin-1")
+        self.received = b""
+
+    def run(self):
+        while True:
+            try:
+                sock = socket.create_connection(self.address, 5)
+                break
+            except ConnectionRefusedError:
+                threading.Event().wait(0.01)
+        with sock:
+            sock.settimeout(1)
+            if self.data:
+                sock.sendall(self.data)
+            else:
+                sock.shutdown(socket.SHUT_WR)
+            try:
+                while data := sock.recv(4096):
+                    self.received += data
+            except OSError:
+                pass
+
+
 def run(case, shared):
     """Run a case, and return what the extractor did"""
-    from gallery_dl import extractor, config, cache
+    from gallery_dl import extractor, config, cache, output
     from gallery_dl.extractor import common
     import requests
 
@@ -225,6 +258,15 @@ def run(case, shared):
     logging.getLogger("urllib3").setLevel(logging.ERROR)
     # a job gives its extractor a LoggerAdapter, which has this method
     logging.Logger.traceback = lambda self, exc: self.debug("", exc_info=exc)
+
+    stdout = []
+    output.stdout_write = stdout.append
+    if module := sys.modules.get("gallery_dl.extractor.oauth"):
+        module.stdout_write = stdout.append
+    builtins.input = lambda prompt: case.get("input", "")
+    if "callback" in case:
+        browser = Browser(case)
+        browser.start()
 
     expect = {}
     messages = []
@@ -266,8 +308,9 @@ def run(case, shared):
             if msg == common.Message.Directory:
                 messages.append(["directory", plain(data)])
             else:
-                messages.append(["url" if msg == common.Message.Url else "queue",
-                                 url, plain(data)])
+                messages.append([
+                    {common.Message.Url: "url", common.Message.Queue: "queue", -1: "noop"}[msg],
+                    url, plain(data)])
             if len(messages) >= case.get("limit", 1000):
                 break
 
@@ -289,6 +332,14 @@ def run(case, shared):
     expect["requests"] = adapter.requests
     expect["messages"] = messages
     expect["order"] = order
+    if stdout:
+        expect["stdout"] = "".join(stdout)
+    if "callback" in case:
+        browser.join()
+        expect["callback"] = browser.received.decode()
+    if case.get("show_cache"):
+        rows = cache.database().execute("SELECT key, value FROM data ORDER BY key")
+        expect["cache"] = [[key, plain(pickle.loads(value))] for key, value in rows]
     for i in range(len(messages) - 1, 0, -1):
         if messages[i][-1] == messages[i-1][-1]:
             messages[i][-1] = "="  # the same as before

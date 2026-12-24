@@ -43,6 +43,12 @@ pub fn concat(args ...string) string {
 // new_session makes a session that supports OAuth 1.0: upstream's OAuth1Session.
 pub fn new_session(client OAuth1Client) &http.Session {
 	mut session := http.new_session()
+	sign_requests(mut session, client)
+	return session
+}
+
+// sign_requests makes a session sign its requests with the keys of 'client' from now on.
+pub fn sign_requests(mut session http.Session, client OAuth1Client) {
 	session.auth = fn [client] (mut req http.Prepared) ! {
 		client.authorize(mut req)
 	}
@@ -52,7 +58,6 @@ pub fn new_session(client OAuth1Client) &http.Session {
 			client.authorize(mut req)
 		}
 	}
-	return session
 }
 
 // OAuth1Client is the OAuth1.0a authentication.

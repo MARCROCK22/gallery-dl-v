@@ -1,0 +1,56 @@
+{
+ "cases": [
+  {"url": "https://www.mangoxo.com/album/lzVOv1Q9",
+   "responses": [
+    {"url": "https://www.mangoxo.com/album/lzVOv1Q9/", "text": "<img id=\"cover-img\" alt=\"A &amp; é\" src=\"x\"><a href=\"https://www.mangoxo.com/user/gaxO16d8\"><img alt=\"Some &lt;One&gt;\" src=\"https://dns.mangoxo.com/avatar.jpg\"></a><b id=\"pic-count\">3</b><i class=\"fa fa-calendar\"></i> 2019.03.22 14:42 </i><pre>Some &quot;text&quot;\n2</pre><script>total : 2, x : 1</script><a class=\"lightgallery-item\" href=\"/image?id=11&url=ab/cd/11.jpg\"></a><a class=\"lightgallery-item\" href=\"/image?id=12&url=ab/cd/12.jpg\"></a>"},
+    {"url": "https://www.mangoxo.com/album/lzVOv1Q9/2", "text": "<a class=\"lightgallery-item\" href=\"/image?id=13&url=ab/cd/13.jpg\"></a><a class=\"lightgallery-item\" href=\"x/y%20z\">"}
+   ]},
+  {"url": "mangoxo.com/album/lzVOv1Q9",
+   "responses": [
+    {"url": "https://www.mangoxo.com/album/lzVOv1Q9/", "text": "<html>"}
+   ]},
+  {"url": "https://www.mangoxo.com/album/lzVOv1Q9", "options": {"username": "some user", "password": "p&ss=wörd"},
+   "responses": [
+    {"url": "https://www.mangoxo.com/login", "text": "<input id=\"loginToken\" value=\"tok+en\">"},
+    {"url": "https://www.mangoxo.com/api/login", "method": "POST", "headers": {"Set-Cookie": "SESSION=abc-1; Path=/; HttpOnly"}, "json": {"result": "1", "msg": "ok"}},
+    {"url": "https://www.mangoxo.com/album/lzVOv1Q9/", "text": "<img id=\"cover-img\" alt=\"A &amp; é\" src=\"x\"><a href=\"https://www.mangoxo.com/user/gaxO16d8\"><img alt=\"Some &lt;One&gt;\" src=\"https://dns.mangoxo.com/avatar.jpg\"></a><b id=\"pic-count\">3</b><i class=\"fa fa-calendar\"></i> 2019.03.22 14:42 </i><pre>Some &quot;text&quot;\n2</pre><script>total : 2, x : 1</script><a class=\"lightgallery-item\" href=\"/image?id=11&url=ab/cd/11.jpg\"></a><a class=\"lightgallery-item\" href=\"/image?id=12&url=ab/cd/12.jpg\"></a>"},
+    {"url": "https://www.mangoxo.com/album/lzVOv1Q9/2", "text": "<a class=\"lightgallery-item\" href=\"/image?id=13&url=ab/cd/13.jpg\"></a><a class=\"lightgallery-item\" href=\"x/y%20z\">"}
+   ]},
+  {"url": "https://www.mangoxo.com/some_one/album", "options": {"username": "some user", "password": "p&ss=wörd", "cookies": {"SESSION": "old", "other": "1"}},
+   "responses": [
+    {"url": "https://www.mangoxo.com/login", "text": "<input id=\"loginToken\" value=\"tok+en\">"},
+    {"url": "https://www.mangoxo.com/api/login", "method": "POST", "json": {"result": 1}},
+    {"url": "https://www.mangoxo.com/some_one/album/1", "text": "<html>"}
+   ]},
+  {"url": "https://www.mangoxo.com/album/abc", "options": {"username": "some user", "password": "p&ss=wörd", "cookies": {"other": "1"}},
+   "responses": [
+    {"url": "https://www.mangoxo.com/login", "text": "<input id=\"loginToken\" value=\"tok+en\">"},
+    {"url": "https://www.mangoxo.com/api/login", "method": "POST", "json": {"result": 1}},
+    {"url": "https://www.mangoxo.com/album/abc/", "text": "<img id=\"cover-img\" alt=\"A &amp; é\" src=\"x\"><a href=\"https://www.mangoxo.com/user/gaxO16d8\"><img alt=\"Some &lt;One&gt;\" src=\"https://dns.mangoxo.com/avatar.jpg\"></a><b id=\"pic-count\">3</b><i class=\"fa fa-calendar\"></i> 2019.03.22 14:42 </i><pre>Some &quot;text&quot;\n2</pre><script>total : 1, x : 1</script>"}
+   ]},
+  {"url": "https://www.mangoxo.com/album/abc", "options": {"username": "some user", "password": "p&ss=wörd"}, "cache": {"mangoxo._login_impl-some user": {"SESSION": "c"}},
+   "responses": [
+    {"url": "https://www.mangoxo.com/album/abc/", "text": "<img id=\"cover-img\" alt=\"A &amp; é\" src=\"x\"><a href=\"https://www.mangoxo.com/user/gaxO16d8\"><img alt=\"Some &lt;One&gt;\" src=\"https://dns.mangoxo.com/avatar.jpg\"></a><b id=\"pic-count\">3</b><i class=\"fa fa-calendar\"></i> 2019.03.22 14:42 </i><pre>Some &quot;text&quot;\n2</pre><script>total : 1, x : 1</script>"}
+   ]},
+  {"url": "https://www.mangoxo.com/album/abc", "cache": {"mangoxo._login_impl-some user": {"SESSION": null}}, "options": {"username": "some user", "password": "p&ss=wörd", "cookies": {"SESSION": "old", "other": "1"}},
+   "responses": [
+    {"url": "https://www.mangoxo.com/album/abc/", "text": "<img id=\"cover-img\" alt=\"A &amp; é\" src=\"x\"><a href=\"https://www.mangoxo.com/user/gaxO16d8\"><img alt=\"Some &lt;One&gt;\" src=\"https://dns.mangoxo.com/avatar.jpg\"></a><b id=\"pic-count\">3</b><i class=\"fa fa-calendar\"></i> 2019.03.22 14:42 </i><pre>Some &quot;text&quot;\n2</pre><script>total : 1, x : 1</script>"}
+   ]},
+  {"url": "https://www.mangoxo.com/album/abc", "options": {"username": "some user", "password": "p&ss=wörd"},
+   "responses": [
+    {"url": "https://www.mangoxo.com/login", "text": "<input id=\"loginToken\" value=\"tok+en\">"},
+    {"url": "https://www.mangoxo.com/api/login", "method": "POST", "json": {"result": "0", "msg": "密码错误"}}
+   ]},
+  {"url": "https://www.mangoxo.com/album/abc", "options": {"username": "some user", "password": "p&ss=wörd"},
+   "responses": [
+    {"url": "https://www.mangoxo.com/login", "text": "<input id=\"loginToken\" value=\"tok+en\">"},
+    {"url": "https://www.mangoxo.com/api/login", "method": "POST", "json": {}}
+   ]},
+  {"url": "https://www.mangoxo.com/some_one/album",
+   "responses": [
+    {"url": "https://www.mangoxo.com/some_one/album/1", "text": "<a class=\"link black\" href=\"https://www.mangoxo.com/album/a\"><a class=\"link black\" href=\"https://www.mangoxo.com/album/b\">total : 3,"},
+    {"url": "https://www.mangoxo.com/some_one/album/2", "text": "<a class=\"link black\" href=\"https://www.mangoxo.com/album/c\">"},
+    {"url": "https://www.mangoxo.com/some_one/album/3", "text": "total : 9,"}
+   ]}
+ ]
+}

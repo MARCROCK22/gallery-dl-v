@@ -1,0 +1,230 @@
+[{
+ "archive": "{album[id]}_{num}",
+ "basecategory": "",
+ "category": "mangoxo",
+ "class": "MangoxoAlbumExtractor",
+ "directory": ["{category}", "{channel[name]}", "{album[name]}"],
+ "filename": "{album[id]}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "mangoxo", "Unauthenticated users cannot see more than 5 images per album"]
+ ],
+ "messages": [
+  ["directory", {"album": {"date": {"$date": "2019-03-22T14:42:00"}, "description": "Some \"text\"\n2", "id": "lzVOv1Q9", "name": "A & é"}, "channel": {"cover": "https://dns.mangoxo.com/avatar.jpg", "id": "gaxO16d8", "name": "Some <One>"}, "count": 3}],
+  ["url", "https://www.mangoxo.com/external/ab/cd/11.jpg", {"album": {"date": {"$date": "2019-03-22T14:42:00"}, "description": "Some \"text\"\n2", "id": "lzVOv1Q9", "name": "A & é"}, "channel": {"cover": "https://dns.mangoxo.com/avatar.jpg", "id": "gaxO16d8", "name": "Some <One>"}, "count": 3, "extension": "jpg", "filename": "11", "id": 11, "num": 1}],
+  ["url", "https://www.mangoxo.com/external/ab/cd/12.jpg", {"album": {"date": {"$date": "2019-03-22T14:42:00"}, "description": "Some \"text\"\n2", "id": "lzVOv1Q9", "name": "A & é"}, "channel": {"cover": "https://dns.mangoxo.com/avatar.jpg", "id": "gaxO16d8", "name": "Some <One>"}, "count": 3, "extension": "jpg", "filename": "12", "id": 12, "num": 2}],
+  ["url", "https://www.mangoxo.com/external/ab/cd/13.jpg", {"album": {"date": {"$date": "2019-03-22T14:42:00"}, "description": "Some \"text\"\n2", "id": "lzVOv1Q9", "name": "A & é"}, "channel": {"cover": "https://dns.mangoxo.com/avatar.jpg", "id": "gaxO16d8", "name": "Some <One>"}, "count": 3, "extension": "jpg", "filename": "13", "id": 13, "num": 3}],
+  ["url", "https://www.mangoxo.com/external/x/y%20z", {"album": {"date": {"$date": "2019-03-22T14:42:00"}, "description": "Some \"text\"\n2", "id": "lzVOv1Q9", "name": "A & é"}, "channel": {"cover": "https://dns.mangoxo.com/avatar.jpg", "id": "gaxO16d8", "name": "Some <One>"}, "count": 3, "extension": "", "filename": "y z", "id": 0, "num": 4}]
+ ],
+ "order": [1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangoxo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangoxo.com/album/lzVOv1Q9/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.mangoxo.com/album/lzVOv1Q9/2"}
+ ],
+ "root": "https://www.mangoxo.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album[id]}_{num}",
+ "basecategory": "",
+ "category": "mangoxo",
+ "class": "MangoxoAlbumExtractor",
+ "directory": ["{category}", "{channel[name]}", "{album[name]}"],
+ "filename": "{album[id]}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album": {"date": {"$date": null}, "description": "", "id": "lzVOv1Q9", "name": ""}, "channel": {"cover": "", "id": "", "name": ""}, "count": 0}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangoxo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangoxo.com/album/lzVOv1Q9/"}
+ ],
+ "root": "https://www.mangoxo.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album[id]}_{num}",
+ "basecategory": "",
+ "category": "mangoxo",
+ "class": "MangoxoAlbumExtractor",
+ "directory": ["{category}", "{channel[name]}", "{album[name]}"],
+ "filename": "{album[id]}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "mangoxo", "Logging in as some user"]
+ ],
+ "messages": [
+  ["directory", {"album": {"date": {"$date": "2019-03-22T14:42:00"}, "description": "Some \"text\"\n2", "id": "lzVOv1Q9", "name": "A & é"}, "channel": {"cover": "https://dns.mangoxo.com/avatar.jpg", "id": "gaxO16d8", "name": "Some <One>"}, "count": 3}],
+  ["url", "https://www.mangoxo.com/external/ab/cd/11.jpg", {"album": {"date": {"$date": "2019-03-22T14:42:00"}, "description": "Some \"text\"\n2", "id": "lzVOv1Q9", "name": "A & é"}, "channel": {"cover": "https://dns.mangoxo.com/avatar.jpg", "id": "gaxO16d8", "name": "Some <One>"}, "count": 3, "extension": "jpg", "filename": "11", "id": 11, "num": 1}],
+  ["url", "https://www.mangoxo.com/external/ab/cd/12.jpg", {"album": {"date": {"$date": "2019-03-22T14:42:00"}, "description": "Some \"text\"\n2", "id": "lzVOv1Q9", "name": "A & é"}, "channel": {"cover": "https://dns.mangoxo.com/avatar.jpg", "id": "gaxO16d8", "name": "Some <One>"}, "count": 3, "extension": "jpg", "filename": "12", "id": 12, "num": 2}],
+  ["url", "https://www.mangoxo.com/external/ab/cd/13.jpg", {"album": {"date": {"$date": "2019-03-22T14:42:00"}, "description": "Some \"text\"\n2", "id": "lzVOv1Q9", "name": "A & é"}, "channel": {"cover": "https://dns.mangoxo.com/avatar.jpg", "id": "gaxO16d8", "name": "Some <One>"}, "count": 3, "extension": "jpg", "filename": "13", "id": 13, "num": 3}],
+  ["url", "https://www.mangoxo.com/external/x/y%20z", {"album": {"date": {"$date": "2019-03-22T14:42:00"}, "description": "Some \"text\"\n2", "id": "lzVOv1Q9", "name": "A & é"}, "channel": {"cover": "https://dns.mangoxo.com/avatar.jpg", "id": "gaxO16d8", "name": "Some <One>"}, "count": 3, "extension": "", "filename": "y z", "id": 0, "num": 4}]
+ ],
+ "order": [3, 3, 3, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangoxo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangoxo.com/login"},
+  {"body": "username=some+user&password=p%26ss%3Dw%C3%B6rd&token=tok%2Ben&timestamp=1768478400&sign=E7842C2C73153F9AACD35E6DD98D8888", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "120", "content-type": "application/x-www-form-urlencoded", "referer": "https://www.mangoxo.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.mangoxo.com/api/login"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "SESSION=abc-1", "referer": "https://www.mangoxo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangoxo.com/album/lzVOv1Q9/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.mangoxo.com/album/lzVOv1Q9/2"}
+ ],
+ "root": "https://www.mangoxo.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangoxo",
+ "class": "MangoxoChannelExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "mangoxo", "Logging in as some user"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "SESSION=old; other=1", "referer": "https://www.mangoxo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangoxo.com/login"},
+  {"body": "username=some+user&password=p%26ss%3Dw%C3%B6rd&token=tok%2Ben&timestamp=1768478400&sign=E7842C2C73153F9AACD35E6DD98D8888", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "120", "content-type": "application/x-www-form-urlencoded", "cookie": "SESSION=old; other=1", "referer": "https://www.mangoxo.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.mangoxo.com/api/login"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "SESSION=old; other=1", "referer": "https://www.mangoxo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangoxo.com/some_one/album/1"}
+ ],
+ "root": "https://www.mangoxo.com",
+ "status": 0,
+ "subcategory": "channel"
+},
+{
+ "archive": "{album[id]}_{num}",
+ "basecategory": "",
+ "category": "mangoxo",
+ "class": "MangoxoAlbumExtractor",
+ "directory": ["{category}", "{channel[name]}", "{album[name]}"],
+ "filename": "{album[id]}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "mangoxo", "Logging in as some user"]
+ ],
+ "messages": [
+  ["directory", {"album": {"date": {"$date": "2019-03-22T14:42:00"}, "description": "Some \"text\"\n2", "id": "abc", "name": "A & é"}, "channel": {"cover": "https://dns.mangoxo.com/avatar.jpg", "id": "gaxO16d8", "name": "Some <One>"}, "count": 3}]
+ ],
+ "order": [3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "other=1", "referer": "https://www.mangoxo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangoxo.com/login"},
+  {"body": "username=some+user&password=p%26ss%3Dw%C3%B6rd&token=tok%2Ben&timestamp=1768478400&sign=E7842C2C73153F9AACD35E6DD98D8888", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "120", "content-type": "application/x-www-form-urlencoded", "cookie": "other=1", "referer": "https://www.mangoxo.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.mangoxo.com/api/login"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "other=1", "referer": "https://www.mangoxo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangoxo.com/album/abc/"}
+ ],
+ "root": "https://www.mangoxo.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album[id]}_{num}",
+ "basecategory": "",
+ "category": "mangoxo",
+ "class": "MangoxoAlbumExtractor",
+ "directory": ["{category}", "{channel[name]}", "{album[name]}"],
+ "filename": "{album[id]}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album": {"date": {"$date": "2019-03-22T14:42:00"}, "description": "Some \"text\"\n2", "id": "abc", "name": "A & é"}, "channel": {"cover": "https://dns.mangoxo.com/avatar.jpg", "id": "gaxO16d8", "name": "Some <One>"}, "count": 3}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "SESSION=c", "referer": "https://www.mangoxo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangoxo.com/album/abc/"}
+ ],
+ "root": "https://www.mangoxo.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album[id]}_{num}",
+ "basecategory": "",
+ "category": "mangoxo",
+ "class": "MangoxoAlbumExtractor",
+ "directory": ["{category}", "{channel[name]}", "{album[name]}"],
+ "filename": "{album[id]}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album": {"date": {"$date": "2019-03-22T14:42:00"}, "description": "Some \"text\"\n2", "id": "abc", "name": "A & é"}, "channel": {"cover": "https://dns.mangoxo.com/avatar.jpg", "id": "gaxO16d8", "name": "Some <One>"}, "count": 3}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "other=1", "referer": "https://www.mangoxo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangoxo.com/album/abc/"}
+ ],
+ "root": "https://www.mangoxo.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album[id]}_{num}",
+ "basecategory": "",
+ "category": "mangoxo",
+ "class": "MangoxoAlbumExtractor",
+ "directory": ["{category}", "{channel[name]}", "{album[name]}"],
+ "error": ["AuthenticationError", "密码错误"],
+ "filename": "{album[id]}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "mangoxo", "Logging in as some user"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangoxo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangoxo.com/login"},
+  {"body": "username=some+user&password=p%26ss%3Dw%C3%B6rd&token=tok%2Ben&timestamp=1768478400&sign=E7842C2C73153F9AACD35E6DD98D8888", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "120", "content-type": "application/x-www-form-urlencoded", "referer": "https://www.mangoxo.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.mangoxo.com/api/login"}
+ ],
+ "root": "https://www.mangoxo.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album[id]}_{num}",
+ "basecategory": "",
+ "category": "mangoxo",
+ "class": "MangoxoAlbumExtractor",
+ "directory": ["{category}", "{channel[name]}", "{album[name]}"],
+ "error": ["AuthenticationError", "Invalid login credentials"],
+ "filename": "{album[id]}_{num:>03}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "mangoxo", "Logging in as some user"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangoxo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangoxo.com/login"},
+  {"body": "username=some+user&password=p%26ss%3Dw%C3%B6rd&token=tok%2Ben&timestamp=1768478400&sign=E7842C2C73153F9AACD35E6DD98D8888", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "120", "content-type": "application/x-www-form-urlencoded", "referer": "https://www.mangoxo.com/login", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://www.mangoxo.com/api/login"}
+ ],
+ "root": "https://www.mangoxo.com",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangoxo",
+ "class": "MangoxoChannelExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.mangoxo.com/album/a", {"_extractor": "MangoxoAlbumExtractor"}],
+  ["queue", "https://www.mangoxo.com/album/b", "="],
+  ["queue", "https://www.mangoxo.com/album/c", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangoxo.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangoxo.com/some_one/album/1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.mangoxo.com/some_one/album/2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.mangoxo.com/some_one/album/3"}
+ ],
+ "root": "https://www.mangoxo.com",
+ "status": 0,
+ "subcategory": "channel"
+}]

@@ -74,7 +74,7 @@ fn normalize_encoding(name string) string {
 
 // decode_text decodes bytes with the encoding that Python has under this name. The second value tells
 // if all of them were valid; what is not becomes U+FFFD. It returns none for an unknown encoding.
-fn decode_text(data []u8, encoding string) ?(string, bool) {
+pub fn decode_text(data []u8, encoding string) ?(string, bool) {
 	name := normalize_encoding(encoding)
 	match name {
 		'utf_8', 'cp65001', 'u8', 'utf', 'utf8', 'utf8_ucs2', 'utf8_ucs4' {

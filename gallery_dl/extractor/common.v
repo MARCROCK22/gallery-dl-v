@@ -17,6 +17,7 @@ import gallery_dl.value { DateTime, Value, new_dict, v }
 
 // Message is what an extractor sends to its job.
 pub enum Message {
+	noop      = -1 // nothing: that there are no other messages is what the extractor wants
 	directory = 2 // sets the target directory for all following files, with a dict of general metadata
 	url       = 3 // a file's URL and a dict of its metadata
 	queue     = 6 // a URL for another extractor, and a dict of metadata for it
@@ -55,6 +56,8 @@ pub mut:
 	sink Sink = no_sink
 	// interval_429 is how long to wait after a '429 Too Many Requests'.
 	interval_429 util.Backoff
+	// retries is how often a request is tried again.
+	retries i64
 mut:
 	initialized bool
 	fault       IError = none // of the sink
@@ -62,7 +65,6 @@ mut:
 
 	write_pages      Value
 	retry_codes      []int
-	retries          i64
 	timeout          Value
 	verify           Value
 	proxies          map[string]string
@@ -253,6 +255,11 @@ pub fn (mut x Extractor) yield_url(url string, data Value) ! {
 // of a class: 'DanbooruPostExtractor'.
 pub fn (mut x Extractor) yield_queue(url string, data Value) ! {
 	x.send(.queue, url, data)!
+}
+
+// yield_noop is `yield -1, "", None`.
+pub fn (mut x Extractor) yield_noop() ! {
+	x.send(.noop, '', value.none_)!
 }
 
 // --------------------------------------------------------------------

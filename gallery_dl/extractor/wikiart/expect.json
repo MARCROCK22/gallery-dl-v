@@ -1,0 +1,220 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "wikiart",
+ "class": "WikiartArtistExtractor",
+ "directory": ["{category}", "{artist[artistName]}"],
+ "filename": "{id}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": {"artistName": "Some Artist", "birthDay": "/Date(1)/", "url": "some-artist"}}],
+  ["url", "https://uploads.example.org/images/some-artist/painting-1.jpg!Large.jpg", {"artist": {"artistName": "Some Artist", "birthDay": "/Date(1)/", "url": "some-artist"}, "artistName": "Some Artist", "extension": "jpg", "filename": "painting-1.jpg!Large", "height": 200, "id": "id1", "image": "https://uploads.example.org/images/some-artist/painting-1.jpg!Large.jpg", "title": "Painting 1", "width": 100, "year": "1900"}],
+  ["url", "https://uploads.example.org/images/some-artist/painting-2.jpg!Large.jpg", {"artist": {"artistName": "Some Artist", "birthDay": "/Date(1)/", "url": "some-artist"}, "artistName": "Some Artist", "extension": "jpg", "filename": "painting-2.jpg!Large", "height": 200, "id": "id2", "image": "https://uploads.example.org/images/some-artist/painting-2.jpg!Large.jpg", "title": "Painting 2", "width": 100, "year": "1900"}],
+  ["url", "https://uploads.example.org/images/some-artist/painting-3.jpg!Large.jpg", {"artist": {"artistName": "Some Artist", "birthDay": "/Date(1)/", "url": "some-artist"}, "artistName": "Some Artist", "extension": "jpg", "filename": "painting-3.jpg!Large", "height": 200, "id": "id3", "image": "https://uploads.example.org/images/some-artist/painting-3.jpg!Large.jpg", "title": "Painting 3", "width": 100, "year": "1900"}]
+ ],
+ "order": [1, 2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.wikiart.org/en/some-artist?json=2"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/en/some-artist/mode/all-paintings", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.wikiart.org/en/some-artist/mode/all-paintings?json=2&layout=new&page=1&resultType=masonry"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.wikiart.org/en/some-artist/mode/all-paintings?json=2&layout=new&page=2&resultType=masonry"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.wikiart.org/en/some-artist/mode/all-paintings?json=2&layout=new&page=3&resultType=masonry"}
+ ],
+ "root": "https://www.wikiart.org",
+ "status": 0,
+ "subcategory": "artist"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "wikiart",
+ "class": "WikiartArtistExtractor",
+ "directory": ["{category}", "{artist[artistName]}"],
+ "error": ["KeyError", "'image'"],
+ "filename": "{id}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": {"artistName": "Some Artist", "birthDay": "/Date(1)/", "url": "some-artist"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.wikiart.org/en/some-artist?json=2"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/en/some-artist/mode/all-paintings", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.wikiart.org/en/some-artist/mode/all-paintings?json=2&layout=new&page=1&resultType=masonry"}
+ ],
+ "root": "https://www.wikiart.org",
+ "status": 0,
+ "subcategory": "artist"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "wikiart",
+ "class": "WikiartImageExtractor",
+ "directory": ["{category}", "{artist[artistName]}"],
+ "filename": "{id}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": {"artistName": "Some Artist", "birthDay": "/Date(1)/", "url": "some-artist"}}],
+  ["url", "https://uploads.example.org/images/some-artist/painting-4.jpg!Large.jpg", {"artist": {"artistName": "Some Artist", "birthDay": "/Date(1)/", "url": "some-artist"}, "artistName": "Some Artist", "extension": "jpg", "filename": "painting-4.jpg!Large", "height": 200, "id": "id4", "image": "https://uploads.example.org/images/some-artist/painting-4.jpg!Large.jpg", "title": "Painting 4", "width": 100, "year": "1900"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.wikiart.org/de/some-artist?json=2"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/de/Search/Some Artist some-title", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.wikiart.org/de/Search/Some%20Artist%20some-title?json=2&layout=new&page=1&resultType=masonry"}
+ ],
+ "root": "https://www.wikiart.org",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "wikiart",
+ "class": "WikiartImageExtractor",
+ "directory": ["{category}", "{artist[artistName]}"],
+ "filename": "{id}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": {"artistName": ""}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.wikiart.org/en/some-artist?json=2"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/en/Search/some-artist some-title", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.wikiart.org/en/Search/some-artist%20some-title?json=2&layout=new&page=1&resultType=masonry"}
+ ],
+ "root": "https://www.wikiart.org",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "wikiart",
+ "class": "WikiartImageExtractor",
+ "directory": ["{category}", "{artist[artistName]}"],
+ "filename": "{id}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": {"artistName": "Some Artist", "birthDay": "/Date(1)/", "url": "some-artist"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.wikiart.org/en/some-artist?json=2"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/en/Search/Some Artist title", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.wikiart.org/en/Search/Some%20Artist%20title?json=2&layout=new&page=1&resultType=masonry"}
+ ],
+ "root": "https://www.wikiart.org",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "wikiart",
+ "class": "WikiartImageExtractor",
+ "directory": ["{category}", "{artist[artistName]}"],
+ "filename": "{id}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": {"artistName": "Some Artist", "birthDay": "/Date(1)/", "url": "some-artist"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.wikiart.org/en/some-artist?json=2"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/en/Search/Some Artist title-", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.wikiart.org/en/Search/Some%20Artist%20title-?json=2&layout=new&page=1&resultType=masonry"}
+ ],
+ "root": "https://www.wikiart.org",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "wikiart",
+ "class": "WikiartImageExtractor",
+ "directory": ["{category}", "{artist[artistName]}"],
+ "filename": "{id}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": {"artistName": "Some Artist", "birthDay": "/Date(1)/", "url": "some-artist"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.wikiart.org/en/some-artist?json=2"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/en/Search/Some Artist title-", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.wikiart.org/en/Search/Some%20Artist%20title-?json=2&layout=new&page=1&resultType=masonry"}
+ ],
+ "root": "https://www.wikiart.org",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "wikiart",
+ "class": "WikiartImageExtractor",
+ "directory": ["{category}", "{artist[artistName]}"],
+ "filename": "{id}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": {"artistName": "Some Artist", "birthDay": "/Date(1)/", "url": "some-artist"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.wikiart.org/en/some-artist?json=2"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/en/Search/Some Artist title", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.wikiart.org/en/Search/Some%20Artist%20title?json=2&layout=new&page=1&resultType=masonry"}
+ ],
+ "root": "https://www.wikiart.org",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "wikiart",
+ "class": "WikiartArtworksExtractor",
+ "directory": ["{category}", "Artworks by {group!c}", "{type}"],
+ "filename": "{id}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"group": "genre", "type": "some-type"}],
+  ["url", "https://uploads.example.org/images/some-artist/painting-5.jpg!Large.jpg", {"artist": "old", "artistName": "Some Artist", "extension": "jpg", "filename": "painting-5.jpg!Large", "group": "genre", "height": 200, "id": "id5", "image": "https://uploads.example.org/images/some-artist/painting-5.jpg!Large.jpg", "title": "Painting 5", "type": "some-type", "width": 100, "year": "1900"}]
+ ],
+ "order": [0, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/en/paintings-by-genre/some-type", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.wikiart.org/en/paintings-by-genre/some-type?json=2&layout=new&page=1&resultType=masonry"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.wikiart.org/en/paintings-by-genre/some-type?json=2&layout=new&page=2&resultType=masonry"}
+ ],
+ "root": "https://www.wikiart.org",
+ "status": 0,
+ "subcategory": "artworks"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "wikiart",
+ "class": "WikiartArtistsExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "can only concatenate str (not \"NoneType\") to str"],
+ "filename": "{id}_{title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.wikiart.org/en/artist-a", {"_extractor": "WikiartArtistExtractor", "artistUrl": "/en/artist-a", "title": "A"}],
+  ["queue", "https://www.wikiart.org/en/artist-b", {"_extractor": "WikiartArtistExtractor", "artistUrl": "/en/artist-b", "title": "B"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikiart.org/en/App/Search/Artists-by-century", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "GET", "url": "https://www.wikiart.org/en/App/Search/Artists-by-century?json=3&layout=new&page=1&resultType=masonry&searchterm=12"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.wikiart.org/en/App/Search/Artists-by-century?json=3&layout=new&page=2&resultType=masonry&searchterm=12"}
+ ],
+ "root": "https://www.wikiart.org",
+ "status": 0,
+ "subcategory": "artists"
+}]

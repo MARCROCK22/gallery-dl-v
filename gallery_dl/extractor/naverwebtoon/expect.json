@@ -1,0 +1,104 @@
+[{
+ "archive": "{title_id}_{episode}_{num}",
+ "basecategory": "",
+ "category": "naver-webtoon",
+ "class": "NaverWebtoonEpisodeExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{episode:>03}-{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["C"], "author": ["김", "B"], "comic": "N의 등대", "count": 2, "episode": "1", "tags": ["스릴러", "완결"], "title": "n의 등대 1화", "title_id": "26458"}],
+  ["url", "https://image.example.org/webtoon/1/a_1.jpg", {"artist": ["C"], "author": ["김", "B"], "comic": "N의 등대", "count": 2, "episode": "1", "extension": "jpg", "filename": "a_1", "num": 1, "tags": ["스릴러", "완결"], "title": "n의 등대 1화", "title_id": "26458"}],
+  ["url", "https://image.example.org/webtoon/1/a_2.jpeg", {"artist": ["C"], "author": ["김", "B"], "comic": "N의 등대", "count": 2, "episode": "1", "extension": "jpeg", "filename": "a_2", "num": 2, "tags": ["스릴러", "완결"], "title": "n의 등대 1화", "title_id": "26458"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://comic.naver.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://comic.naver.com/webtoon/detail?titleId=26458&no=1&weekday=tue"}
+ ],
+ "root": "https://comic.naver.com",
+ "status": 0,
+ "subcategory": "episode"
+},
+{
+ "archive": "{title_id}_{episode}_{num}",
+ "basecategory": "",
+ "category": "naver-webtoon",
+ "class": "NaverWebtoonEpisodeExtractor",
+ "directory": ["{category}", "{comic}"],
+ "filename": "{episode:>03}-{num:>02}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": [], "author": [], "comic": "", "count": 0, "episode": null, "tags": [], "title": "", "title_id": null}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://comic.naver.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://comic.naver.com/bestChallenge/detail?x=1"}
+ ],
+ "root": "https://comic.naver.com",
+ "status": 0,
+ "subcategory": "episode"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "naver-webtoon",
+ "class": "NaverWebtoonComicExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://comic.naver.com/challenge/detail?titleId=765124&no=1", {"_extractor": "NaverWebtoonEpisodeExtractor", "no": 1, "subtitle": "E1"}],
+  ["queue", "https://comic.naver.com/challenge/detail?titleId=765124&no=2", {"_extractor": "NaverWebtoonEpisodeExtractor", "no": 2, "subtitle": "E2"}],
+  ["queue", "https://comic.naver.com/challenge/detail?titleId=765124&no=3", {"_extractor": "NaverWebtoonEpisodeExtractor", "no": 3, "subtitle": "E3"}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://comic.naver.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://comic.naver.com/api/article/list?titleId=765124&page=1&sort=ASC"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://comic.naver.com/api/article/list?titleId=765124&page=2&sort=ASC"}
+ ],
+ "root": "https://comic.naver.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "naver-webtoon",
+ "class": "NaverWebtoonComicExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://comic.naver.com/bestChallenge/detail?titleId=5&no=9", {"_extractor": "NaverWebtoonEpisodeExtractor", "no": 9, "subtitle": "E9"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://comic.naver.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://comic.naver.com/api/article/list?titleId=5&page=4&sort=DESC"}
+ ],
+ "root": "https://comic.naver.com",
+ "status": 0,
+ "subcategory": "comic"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "naver-webtoon",
+ "class": "NaverWebtoonComicExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'webtoonLevelCode'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json, text/plain, */*", "accept-language": "en-US,en;q=0.5", "referer": "https://comic.naver.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://comic.naver.com/api/article/list?page=1&sort=ASC"}
+ ],
+ "root": "https://comic.naver.com",
+ "status": 0,
+ "subcategory": "comic"
+}]

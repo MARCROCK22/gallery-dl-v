@@ -3,7 +3,6 @@ module extractor
 import math
 import gallery_dl.random
 import gallery_dl.dt
-import os
 import time
 import gallery_dl.cookies
 import gallery_dl.exception
@@ -97,8 +96,13 @@ pub fn (mut x Extractor) cookies_store() {
 }
 
 fn replace_file(path_tmp string, path string, content string) ! {
-	os.write_file(path_tmp, content)!
-	os.rename(path_tmp, path)!
+	mut fp := util.open_file(path_tmp, 'w')!
+	fp.write_string(content) or {
+		fp.close()
+		return err
+	}
+	fp.close()
+	util.replace(path_tmp, path)!
 }
 
 // cookies_update updates the session's cookiejar with name-value pairs from a dict, or with the cookies
@@ -116,7 +120,12 @@ pub fn (mut x Extractor) cookies_update(pairs Value, domain ...string) {
 
 fn (mut x Extractor) cookies_update_dict(pairs Value, domain string) {
 	for name, val in pairs.items() {
-		x.cookies.set(name, val.str(), domain)
+		if val.is_none() {
+			// as RequestsCookieJar.set()
+			x.cookies.delete(name, domain)
+		} else {
+			x.cookies.set(name, val.str(), domain)
+		}
 	}
 }
 

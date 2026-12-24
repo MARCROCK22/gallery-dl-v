@@ -7,7 +7,12 @@
 // Extractors for https://www.plurk.com/
 module plurk
 
-import gallery_dl.extractor { Class }
+import gallery_dl.dt
+import gallery_dl.exception
+import gallery_dl.extractor { Class, Site }
+import gallery_dl.re
+import gallery_dl.text
+import gallery_dl.value { Emit, Value, v }
 
 // site is what the classes have in common.
 const site = Class{
@@ -23,7 +28,9 @@ pub const classes = [
 		subcategory: 'timeline'
 		pattern:     r'(?:https?://)?(?:www\.)?plurk\.com/(?!p/)(\w+)/?(?:$|[?#])'
 		example:     'https://www.plurk.com/USER'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &Timeline{}
+		}
 	},
 	Class{
 		...site
@@ -31,6 +38,143 @@ pub const classes = [
 		subcategory: 'post'
 		pattern:     r'(?:https?://)?(?:www\.)?plurk\.com/p/(\w+)'
 		example:     'https://www.plurk.com/p/12345'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &Post{}
+		}
 	},
 ]
+
+const new_date = re.re(r'new Date\(([^)]+)\)')
+
+// Plurk is the base of the plurk extractors.
+struct Plurk {
+	extractor.Extractor
+}
+
+// plurk_items sends the URLs of a 'plurk' object, and of its comments with the option for them: the
+// loop of upstream's items().
+fn (mut x Plurk) plurk_items(plurk Value) ! {
+	for url in urls(plurk)! {
+		x.yield_queue(url, plurk)!
+	}
+	if x.config('comments', v(false)).truthy() {
+		x.comments(plurk, fn [mut x, plurk] (comment Value) ! {
+			for url in urls(comment)! {
+				x.yield_queue(url, plurk)!
+			}
+		})!
+	}
+}
+
+// urls extracts URLs from a 'plurk' object
+fn urls(obj Value) ![]string {
+	return text.extract_iter(obj.at('content')!.str(), ' href="', '"')
+}
+
+// comments emits a 'plurk's comments
+fn (mut x Plurk) comments(plurk Value, emit Emit) ! {
+	url := 'https://www.plurk.com/Responses/get'
+	data := value.dict({
+		'plurk_id': plurk.at('id')!
+		'count':    v('200')
+	})
+	headers := {
+		'Origin':           x.root
+		'Referer':          x.root
+		'X-Requested-With': 'XMLHttpRequest'
+	}
+
+	for {
+		info := x.request_json(url, method: 'POST', headers: headers, data: data)!
+		for comment in info.at('responses')!.iter()! {
+			emit(comment)!
+		}
+		has_newer := info.at('has_newer')!
+		if !has_newer.truthy() {
+			return
+		} else if has_newer.compare(v(200))! < 0 {
+			data.at('count')!
+			data.delete('count')
+		}
+		data.set('from_response_id',
+			info.at('responses')!.idx(-1)!.at('id')!.to_int()!.int() + 1)
+	}
+}
+
+fn load(data string) !Value {
+	if data == '' {
+		return exception.not_found('user')
+	}
+	return value.json_loads(new_date.sub(r'\1', data))!
+}
+
+// Timeline is for URLs from all posts in a Plurk timeline
+struct Timeline {
+	Plurk
+mut:
+	user string
+}
+
+fn (mut x Timeline) setup() ! {
+	x.user = x.group(0)
+}
+
+fn (mut x Timeline) items() ! {
+	x.plurks(fn [mut x] (plurk Value) ! {
+		x.plurk_items(plurk)!
+	})!
+}
+
+fn (mut x Timeline) plurks(emit Emit) ! {
+	page_url := '${x.root}/${x.user}'
+	page := x.request(page_url)!.text()
+	info, _ := text.extract_all(page, [['user_id', '"page_user": {"id":', ','],
+		['plurks', '_PLURKS = ', ';\n']])
+	mut plurks := load(info.get('plurks').or_(v('')).str())!
+
+	headers := {
+		'Referer':          page_url
+		'X-Requested-With': 'XMLHttpRequest'
+	}
+	data := value.dict({
+		'user_id': v(text.strip(info.get('user_id').as_str('strip')!))
+	})
+	url := 'https://www.plurk.com/TimeLine/getPlurks'
+
+	for plurks.truthy() {
+		for plurk in plurks.iter()! {
+			emit(plurk)!
+		}
+
+		offset := dt.parse(plurks.idx(-1)!.at('posted')!, '%a, %d %b %Y %H:%M:%S %Z')
+		data.set('offset', offset.strftime('%Y-%m-%dT%H:%M:%S.000Z'))
+		plurks = x.request_json(url, method: 'POST', headers: headers, data: data)!.at('plurks')!
+	}
+}
+
+// Post is for URLs from a Plurk post
+struct Post {
+	Plurk
+}
+
+fn (mut x Post) items() ! {
+	x.plurk_items(x.plurk()!)!
+}
+
+fn (mut x Post) plurk() !Value {
+	page := x.request('${x.root}/p/${x.group(0)}')!.text()
+	user, pos := text.extract(page, ' GLOBAL=', '\n')
+	plurk, _ := text.extract(page, 'plurk =', ';\n', pos)
+
+	data := load(plurk)!
+	if page_user := load_user(user) {
+		data.set('user', page_user)
+	} else {
+		x.log.warning("${x.group(0)}: Failed to extract 'user' data")
+	}
+	return data
+}
+
+fn load_user(user string) !Value {
+	return load(user)!.at('page_user')!
+}

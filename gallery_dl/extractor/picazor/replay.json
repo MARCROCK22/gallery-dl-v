@@ -1,0 +1,19 @@
+{
+ "cases": [
+  {"url": "https://picazor.com/en/someone",
+   "responses": [
+    {"url": "https://picazor.com/api/files/someone/sfiles?page=1", "json": [{"id": "id5", "path": null, "order": 5, "subject": {"name": "Some One"}, "blurDataURL": "data:x"}, {"id": "id4", "path": "/uploads/a/4.jpg", "order": 4, "subject": {"name": "Some One"}, "blurDataURL": "data:x"}, {"id": "id3", "path": "/uploads/a/3.jpg", "order": 3, "subject": {"name": "Some One"}, "blurDataURL": "data:x"}]},
+    {"url": "https://picazor.com/api/files/someone/sfiles?page=2", "json": [{"id": "x"}, {"id": "id2", "path": "/uploads/a/video.MP4", "order": 2, "subject": {"name": "Some One"}, "blurDataURL": "data:x"}]},
+    {"url": "https://picazor.com/api/files/someone/sfiles?page=3", "json": []}
+   ]},
+  {"url": "www.picazor.com/de/someone",
+   "responses": [
+    {"url": "https://picazor.com/api/files/someone/sfiles?page=1", "json": [{"id": "y", "path": "/a.jpg"}]}
+   ]},
+  {"url": "https://picazor.com/en/someone",
+   "options": {"browser": "chrome:windows"},
+   "responses": [
+    {"url": "https://picazor.com/api/files/someone/sfiles?page=1", "json": []}
+   ]}
+ ]
+}

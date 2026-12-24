@@ -1,0 +1,122 @@
+[{
+ "archive": "{type}_{celeb}_{pid}",
+ "basecategory": "",
+ "category": "wikifeet",
+ "class": "WikifeetGalleryExtractor",
+ "directory": ["{category}", "{celebrity}"],
+ "filename": "{category}_{celeb}_{pid}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"birthday": {"$date": "1990-01-15T00:00:00"}, "birthplace": "Some & Place", "celeb": "Some_Name", "celebrity": "Some \"Name\"", "count": 3, "rating": 4.25, "shoesize": "7.5", "type": "women"}],
+  ["url", "https://pics.wikifeet.com/Some_Name-Feet-123.jpg", {"birthday": {"$date": "1990-01-15T00:00:00"}, "birthplace": "Some & Place", "celeb": "Some_Name", "celebrity": "Some \"Name\"", "count": 3, "extension": "jpg", "filename": "Some_Name-Feet-123", "height": 600, "num": 1, "pid": 123, "rating": 4.25, "shoesize": "7.5", "tags": ["Close-up", "Toenails", "Nylons", "Arches", "Soles", "Barefoot"], "type": "women", "width": 800}],
+  ["url", "https://pics.wikifeet.com/Some_Name-Feet-45.jpg", {"birthday": {"$date": "1990-01-15T00:00:00"}, "birthplace": "Some & Place", "celeb": "Some_Name", "celebrity": "Some \"Name\"", "count": 3, "extension": "jpg", "filename": "Some_Name-Feet-45", "height": 1, "num": 2, "pid": "45", "rating": 4.25, "shoesize": "7.5", "tags": ["Close-up"], "type": "women", "width": null}],
+  ["url", "https://pics.wikifeet.com/Some_Name-Feet-6.jpg", {"birthday": {"$date": "1990-01-15T00:00:00"}, "birthplace": "Some & Place", "celeb": "Some_Name", "celebrity": "Some \"Name\"", "count": 3, "extension": "jpg", "filename": "Some_Name-Feet-6", "height": 2, "num": 3, "pid": 6, "rating": 4.25, "shoesize": "7.5", "tags": [], "type": "women", "width": 1}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikifeet.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.wikifeet.com/Some_Name"}
+ ],
+ "root": "https://www.wikifeet.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{type}_{celeb}_{pid}",
+ "basecategory": "",
+ "category": "wikifeetx",
+ "class": "WikifeetGalleryExtractor",
+ "directory": ["{category}", "{celebrity}"],
+ "filename": "{category}_{celeb}_{pid}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"birthday": {"$date": "1990-01-15T00:00:00"}, "birthplace": "Some & Place", "celeb": "Some_Name", "celebrity": "Some \"Name\"", "count": 2, "rating": 4.25, "shoesize": "7.5", "type": "women"}],
+  ["url", "https://pics.wikifeet.com/Some_Name-Feet-2.jpg", {"birthday": {"$date": "1990-01-15T00:00:00"}, "birthplace": "Some & Place", "celeb": "Some_Name", "celebrity": "Some \"Name\"", "count": 2, "extension": "jpg", "filename": "Some_Name-Feet-2", "height": 1, "num": 2, "pid": 2, "rating": 4.25, "shoesize": "7.5", "tags": ["Barefoot"], "type": "women", "width": 1}],
+  ["url", "https://pics.wikifeet.com/Some_Name-Feet-1.jpg", {"birthday": {"$date": "1990-01-15T00:00:00"}, "birthplace": "Some & Place", "celeb": "Some_Name", "celebrity": "Some \"Name\"", "count": 2, "extension": "jpg", "filename": "Some_Name-Feet-1", "height": 1, "num": 1, "pid": 1, "rating": 4.25, "shoesize": "7.5", "tags": ["Close-up"], "type": "women", "width": 1}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "http://wikifeetx.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "http://wikifeetx.com/Some_Name"}
+ ],
+ "root": "http://wikifeetx.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{type}_{celeb}_{pid}",
+ "basecategory": "",
+ "category": "wikifeet",
+ "class": "WikifeetGalleryExtractor",
+ "directory": ["{category}", "{celebrity}"],
+ "filename": "{category}_{celeb}_{pid}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"birthday": {"$date": null}, "birthplace": "", "celeb": "Some_Name", "celebrity": "", "count": 0, "rating": 0.0, "shoesize": "", "type": "men"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://men.wikifeet.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://men.wikifeet.com/Some_Name"}
+ ],
+ "root": "https://men.wikifeet.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{type}_{celeb}_{pid}",
+ "basecategory": "",
+ "category": "wikifeet",
+ "class": "WikifeetGalleryExtractor",
+ "directory": ["{category}", "{celebrity}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 9 (char 8)"],
+ "filename": "{category}_{celeb}_{pid}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikifeet.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.wikifeet.com/broken"}
+ ],
+ "root": "https://www.wikifeet.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{type}_{celeb}_{pid}",
+ "basecategory": "",
+ "category": "wikifeet",
+ "class": "WikifeetGalleryExtractor",
+ "directory": ["{category}", "{celebrity}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{category}_{celeb}_{pid}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikifeet.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.wikifeet.com/tags"}
+ ],
+ "root": "https://www.wikifeet.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{type}_{celeb}_{pid}",
+ "basecategory": "",
+ "category": "wikifeet",
+ "class": "WikifeetGalleryExtractor",
+ "directory": ["{category}", "{celebrity}"],
+ "error": ["NotFoundError", "Requested gallery could not be found"],
+ "filename": "{category}_{celeb}_{pid}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.wikifeet.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.wikifeet.com/missing"}
+ ],
+ "root": "https://www.wikifeet.com",
+ "status": 4,
+ "subcategory": "gallery"
+}]

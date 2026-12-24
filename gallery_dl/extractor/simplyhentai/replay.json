@@ -1,0 +1,63 @@
+{
+ "cases": [
+  {"url": "https://www.simply-hentai.com/series/some-series/tag-some-tag/sort-newest/page-2?filter%5Btags%5D%5B0%5D=a+b",
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/series/some-series?filter%5Btags%5D%5B0%5D=a+b&tag_slug=some-tag&sort=newest&page=2", "json": {"data": {"albums": [{"slug": "one", "title": "One", "series": {"slug": "some-series", "title": "S"}}, {"slug": "two", "title": "Two", "series": null}]}, "pagination": {"pages": 3}}},
+    {"url": "https://api-v3.simply-hentai.com/v3/series/some-series?filter%5Btags%5D%5B0%5D=a+b&tag_slug=some-tag&sort=newest&page=3", "json": {"data": {"albums": [{"slug": "three", "title": "Three", "series": {"slug": "some-series", "title": "S"}}]}, "pagination": {"pages": 3}}}
+   ]},
+  {"url": "https://www.simply-hentai.com/series/some-series",
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/series/some-series?page=1", "json": {"data": {"albums": []}, "pagination": {"pages": null}}}
+   ]},
+  {"url": "https://www.simply-hentai.com/2-mangas",
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/mangas?page=1", "json": {"data": [{"slug": "one", "title": "One", "series": {"slug": "some-series", "title": "S"}}]}}
+   ]},
+  {"url": "https://www.simply-hentai.com/2-mangas/sort-most-viewed/page-7?a=b",
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/mangas?a=b&sort=most-viewed&page=7", "json": {"data": [{"slug": "one", "title": "One", "series": {"slug": "some-series", "title": "S"}}], "pagination": null}}
+   ]},
+  {"url": "https://www.simply-hentai.com/parody/some-parody",
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/tag/some-parody?type=parody&page=1", "json": {"data": [{"slug": "one", "title": "One", "series": {"slug": "some-series", "title": "S"}}], "pagination": {"pages": 1}}}
+   ]},
+  {"url": "https://www.simply-hentai.com/collection/some/tag-t/sort-s/page-4?type=x",
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/collection/some?type=x&tag_slug=t&sort=s&page=4", "json": {"data": [{"slug": "one", "title": "One", "series": {"slug": "some-series", "title": "S"}}], "pagination": {"pages": 1}}}
+   ]},
+  {"url": "https://www.simply-hentai.com/language/german/sort-newest/page-12",
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/tag/german?type=language&sort=newest&page=12", "json": {"data": [{"slug": "one", "title": "One", "series": {"slug": "some-series", "title": "S"}}], "pagination": {"pages": 12}}}
+   ]},
+  {"url": "https://www.simply-hentai.com/language/polish",
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/tag/polish?type=language&page=1", "json": {"data": [], "pagination": {}}}
+   ]},
+  {"url": "https://www.simply-hentai.com/some-series/some-gallery",
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery", "json": {"data": {"id": 365, "title": "Some Gallery", "slug": "some-gallery", "created_at": "2024-01-07T15:03:11.924+01:00", "series": {"title": "Some Series", "slug": "some-series"}, "artists": [{"title": "One"}], "characters": null, "parodies": [], "tags": [{"title": "Tag"}, {"title": "Tag 2"}], "related": {"x": 1}, "image_count": 13, "images": [{"id": 1, "sizes": {"full": "https://images.example.org/0/1/abc1.jpg", "thumb": "x"}}], "language": {"name": "English", "slug": "english"}, "preview": {"sizes": {"full": "https://images.example.org/c.jpg"}}}}},
+    {"url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery/pages", "json": {"data": {"pages": [{"id": 1, "sizes": {"full": "https://images.example.org/0/1/abc1.jpg", "thumb": "x"}}, {"id": 2, "sizes": {"full": "https://images.example.org/0/2/abc2.jpg", "thumb": "x"}}]}}}
+   ]},
+  {"url": "https://www.simply-hentai.com/some-series/some-gallery",
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery", "json": {"data": {"id": 365, "title": "Some Gallery", "slug": "some-gallery", "created_at": null, "series": null, "characters": null, "parodies": [], "tags": [{"title": "Tag"}, {"title": "Tag 2"}], "related": {"x": 1}, "image_count": 1, "images": [{"id": 1, "sizes": {"full": "https://images.example.org/0/1/abc1.jpg", "thumb": "x"}}], "language": null, "preview": null}}}
+   ]},
+  {"url": "https://www.simply-hentai.com/some-series/some-gallery",
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery", "json": {"data": {"id": 365, "title": "Some Gallery", "slug": "some-gallery", "created_at": "2024-01-07T15:03:11.924+01:00", "series": {"title": "Some Series", "slug": "some-series"}, "artists": [{"title": "One"}], "characters": null, "parodies": [], "tags": [{"title": "Tag"}, {"title": "Tag 2"}], "image_count": 12, "language": {"name": "Klingon"}, "preview": {"sizes": {}}}}}
+   ]},
+  {"url": "https://www.simply-hentai.com/some-series/some-gallery", "options": {"page-reverse": true},
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery", "json": {"data": {"id": 365, "title": "Some Gallery", "slug": "some-gallery", "created_at": "2024-01-07T15:03:11.924+01:00", "series": {}, "artists": [{"title": "One"}], "characters": null, "parodies": [], "tags": [{"title": "Tag"}, {"title": "Tag 2"}], "related": {"x": 1}, "images": [{"id": 1, "sizes": {"full": "https://images.example.org/0/1/abc1.jpg", "thumb": "x"}}], "language": {"name": null}}}},
+    {"url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery/pages", "json": {"data": {"pages": [{"id": 3, "sizes": {"full": "https://images.example.org/0/3/abc3.jpg", "thumb": "x"}}]}}}
+   ]},
+  {"url": "https://www.simply-hentai.com/some-series/some-gallery",
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery", "json": {"data": {"title": "Some Gallery", "slug": "some-gallery", "created_at": "2024-01-07T15:03:11.924+01:00", "series": {"title": "Some Series", "slug": "some-series"}, "artists": [{"title": "One"}], "characters": null, "parodies": [], "tags": [{"title": "Tag"}, {"title": "Tag 2"}], "related": {"x": 1}, "image_count": 13, "images": [{"id": 1, "sizes": {"full": "https://images.example.org/0/1/abc1.jpg", "thumb": "x"}}], "language": {"name": "English", "slug": "english"}, "preview": {"sizes": {"full": "https://images.example.org/c.jpg"}}}}}
+   ]},
+  {"url": "https://www.simply-hentai.com/some-series/some-gallery",
+   "responses": [
+    {"url": "https://api-v3.simply-hentai.com/v3/manga/some-gallery", "json": {"error": "x"}, "status": 404, "reason": "Not Found"}
+   ]}
+ ]
+}

@@ -107,9 +107,11 @@ fn (mut x CoomerfansCreator) items() ! {
 
 	mut num := text.parse_int(x.group(3), 1)
 	for {
-		page := x.request(url, params: value.dict({
-			'page': v(num)
-		}))!.text()
+		page := x.request(url,
+			params: value.dict({
+				'page': v(num)
+			})
+		)!.text()
 
 		paths := text.extract_iter(page, '<h3><a href="', '"')
 		for path in paths {

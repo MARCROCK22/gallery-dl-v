@@ -1,0 +1,24 @@
+{
+ "cases": [
+  {"url": "lolisafe:https://example.org/a/album1",
+   "responses": [
+    {"url": "https://example.org/api/album/get/album1", "json": {"title": "One &amp; two", "count": 8, "files": [{"file": "https://cdn.example.org/one-AbCd1234.JPG", "name": "one.JPG", "size": 1}, {"file": "https://cdn.example.org/two.png", "name": "two"}, {"file": "https://cdn.example.org/three-0123456789ab.png", "name": "three.png", "id": 3}, {"file": "https://cdn.example.org/four%20x.png?a=b", "id": "4"}, {"file": "https://cdn.example.org/five.png", "id": "five"}, {"file": "https://cdn.example.org/six-a-b.png"}, {"file": "https://cdn.example.org/seven.png"}, {"file": "https://cdn.example.org/eight", "filename": "eight-12", "extension": "gif", "name": ".gif"}]}}
+   ]},
+  {"url": "lolisafe:https://example.org/a/album2?x=1", "options": {"domain": "files.example.org"},
+   "responses": [
+    {"url": "https://files.example.org/api/album/get/album2", "json": {"title": "", "count": 0, "files": []}}
+   ]},
+  {"url": "lolisafe:https://example.org/a/album3", "options": {"lolisafe": {"domain": ""}},
+   "responses": [
+    {"url": "https://example.org/api/album/get/album3", "json": {"title": "three", "count": 1, "files": [{"name": "x"}]}}
+   ]},
+  {"url": "lolisafe:https://example.org/a/album4",
+   "responses": [
+    {"url": "https://example.org/api/album/get/album4", "json": {"files": [], "count": 0}}
+   ]},
+  {"url": "lolisafe:https://example.org/a/album5",
+   "responses": [
+    {"url": "https://example.org/api/album/get/album5", "status": 404, "reason": "Not Found", "text": ""}
+   ]}
+ ]
+}

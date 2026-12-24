@@ -42,8 +42,10 @@ pub mut:
 	request_interval_min f64
 	request_interval_429 string = '60.0'
 	// pattern is what the URLs match. It follows the one of the family, if there is one.
-	pattern      string
-	family       &Family = unsafe { nil }
+	pattern string
+	family  &Family = unsafe { nil }
+	// pattern_fn gives the pattern where it depends on an option. `pattern` is that without options.
+	pattern_fn   ?fn () string
 	example      string
 	dispatch     bool   // upstream's Dispatch
 	chapterclass string // of a manga: the name of the class for its chapters
@@ -132,6 +134,9 @@ fn (mut f Family) update() string {
 
 // full_pattern is the complete regular expression of a class.
 pub fn (c &Class) full_pattern() string {
+	if pattern_fn := c.pattern_fn {
+		return pattern_fn()
+	}
 	if isnil(c.family) {
 		return c.pattern
 	}

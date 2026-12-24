@@ -1,0 +1,430 @@
+[{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "bunkr", "Error: Invalid base64-encoded string: number of data characters (5) cannot be 1 more than a multiple of 4"],
+  ["error", "bunkr", "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xac in position 0: invalid start byte"],
+  ["error", "bunkr", "KeyError: 'url'"],
+  ["error", "bunkr", "JSONDecodeError: Expecting value: line 1 column 2 (char 1)"],
+  ["error", "bunkr", "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"]
+ ],
+ "messages": [
+  ["directory", {"album_id": "album1", "album_name": "An & album", "album_size": "3.5 MB", "count": 7}],
+  ["url", "https://cdn.example.org/one-AbCd1234.jpg", {"_http_headers": {"Referer": "https://get.bunkrr.su/file/1"}, "_http_validate": {"$func": true}, "album_id": "album1", "album_name": "An & album", "album_size": "3.5 MB", "count": 7, "date": {"$date": "2024-05-04T01:02:03"}, "extension": "jpg", "file": "https://cdn.example.org/one-AbCd1234.jpg", "filename": "one's-AbCd1234", "id": "AbCd1234", "id_url": "1", "name": "one's", "num": 1, "size": 1024, "slug": "one-AbCd1234.jpg", "uuid": "0123-45"}],
+  ["url", "https://cdn.example.org/two-é.png", {"_http_headers": {"Referer": "https://get.bunkrr.su/file/2"}, "_http_validate": {"$func": true}, "album_id": "album1", "album_name": "An & album", "album_size": "3.5 MB", "count": 7, "date": {"$date": "2024-05-04T01:02:03"}, "extension": "png", "file": "https://cdn.example.org/two-é.png", "filename": "two-é", "id": "é", "id_url": "2", "name": "two", "num": 2, "size": 1024, "slug": "two", "uuid": "two"}]
+ ],
+ "order": [1, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.si/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.si/a/album1?advanced=1"},
+  {"body": "{\"id\":\"1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"},
+  {"body": "{\"id\":\"2\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/2", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"},
+  {"body": "{\"id\":\"3\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/3", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"},
+  {"body": "{\"id\":\"4\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/4", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"},
+  {"body": "{\"id\":\"5\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"},
+  {"body": "{\"id\":\"6\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/6", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"},
+  {"body": "{\"id\":\"7\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/7", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"}
+ ],
+ "root": "https://bunkr.si",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "album2", "album_name": "An & album", "album_size": "3.5 MB", "count": 2}],
+  ["url", "https://cdn.example.org/two.jpg", {"_http_headers": {"Referer": "https://get.bunkrr.su/file/2"}, "_http_validate": {"$func": true}, "album_id": "album2", "album_name": "An & album", "album_size": "3.5 MB", "count": 2, "date": {"$date": "2024-05-04T01:02:03"}, "extension": "jpg", "file": "https://cdn.example.org/two.jpg", "filename": "one", "id": "", "id_url": "2", "name": "one", "num": 1, "size": 1024, "slug": "one-AbCd1234.jpg", "uuid": "0123-45"}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.si/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.is/a/album2?advanced=1"},
+  {"body": "{\"id\":\"2\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/2", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/v3"}
+ ],
+ "root": "https://bunkr.is",
+ "skipped": {"files": 1},
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "bunkr", "HttpError: '400 Bad Request' for 'https://api.example.org/dl'"]
+ ],
+ "messages": [
+  ["directory", {"album_id": "album3", "album_name": "An & album", "album_size": "3.5 MB", "count": 2}],
+  ["url", "https://cdn.example.org/two.jpg", {"_http_headers": {"Referer": "https://get.bunkrr.su/file/2"}, "_http_validate": {"$func": true}, "album_id": "album3", "album_name": "An & album", "album_size": "3.5 MB", "count": 2, "date": {"$date": "2024-05-04T01:02:03"}, "extension": "jpg", "file": "https://cdn.example.org/two.jpg", "filename": "one", "id": "", "id_url": "2", "name": "one", "num": 1, "size": 1024, "slug": "one-AbCd1234.jpg", "uuid": "0123-45"}]
+ ],
+ "order": [1, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.si/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.si/a/album3?advanced=1"},
+  {"body": "{\"id\":\"1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.example.org/dl"},
+  {"body": "{\"id\":\"2\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/2", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.example.org/dl"}
+ ],
+ "root": "https://bunkr.si",
+ "status": 4,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "error": ["AbortExtraction", "Album deleted"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "bunkr", "HttpError: '400 Bad Request' for 'https://apidl.bunkr.ru/api/_001_v2'"]
+ ],
+ "messages": [
+  ["directory", {"album_id": "album4", "album_name": "An & album", "album_size": "3.5 MB", "count": 2}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/a/album4?advanced=1"},
+  {"body": "{\"id\":\"1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"}
+ ],
+ "root": "https://example.org",
+ "status": 4,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "bunkr", "HttpError: '404 Not Found' for 'https://apidl.bunkr.ru/api/_001_v2'"]
+ ],
+ "messages": [
+  ["directory", {"album_id": "empty", "album_name": "", "album_size": "", "count": 1}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.ph/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.ws/a/empty?advanced=1"},
+  {"body": "{\"id\":\"\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "9", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"}
+ ],
+ "root": "https://bunkr.ws",
+ "status": 4,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "moved", "album_name": "An & album", "album_size": "3.5 MB", "count": 1}],
+  ["url", "https://cdn.example.org/file-AbCd1234.jpg", {"_http_headers": {"Referer": "https://get.bunkrr.su/file/1"}, "_http_validate": {"$func": true}, "album_id": "moved", "album_name": "An & album", "album_size": "3.5 MB", "count": 1, "date": {"$date": "2024-05-04T01:02:03"}, "extension": "jpg", "file": "https://cdn.example.org/file-AbCd1234.jpg", "filename": "one-AbCd1234", "id": "AbCd1234", "id_url": "1", "name": "one", "num": 1, "size": 1024, "slug": "one-AbCd1234.jpg", "uuid": "0123-45"}]
+ ],
+ "order": [3, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.cr/a/moved?advanced=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://bunkr.cr/a/other"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://bunkr.fi/a/third"},
+  {"body": "{\"id\":\"1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"}
+ ],
+ "root": "https://bunkr.cr",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "error": ["KeyError", "'location'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.cr/a/nowhere?advanced=1"}
+ ],
+ "root": "https://bunkr.cr",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "error": ["IndexError", "string index out of range"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.cr/a/nothing?advanced=1"}
+ ],
+ "root": "https://bunkr.cr",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "error": ["HttpError", "'404 Not Found' for 'https://bunkr.cr/a/missing?advanced=1'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.cr/a/missing?advanced=1"}
+ ],
+ "root": "https://bunkr.cr",
+ "status": 4,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "bunkr", "Cloudflare challenge"]
+ ],
+ "messages": [
+  ["directory", {"album_id": "cf", "album_name": "An & album", "album_size": "3.5 MB", "count": 1}],
+  ["url", "https://cdn.example.org/file-AbCd1234.jpg", {"_http_headers": {"Referer": "https://get.bunkrr.su/file/1"}, "_http_validate": {"$func": true}, "album_id": "cf", "album_name": "An & album", "album_size": "3.5 MB", "count": 1, "date": {"$date": "2024-05-04T01:02:03"}, "extension": "jpg", "file": "https://cdn.example.org/file-AbCd1234.jpg", "filename": "one-AbCd1234", "id": "AbCd1234", "id_url": "1", "name": "one", "num": 1, "size": 1024, "slug": "one-AbCd1234.jpg", "uuid": "0123-45"}]
+ ],
+ "order": [2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.si/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.si/a/cf?advanced=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://bunkr.ac/a/cf?advanced=1"},
+  {"body": "{\"id\":\"1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"}
+ ],
+ "root": "https://bunkr.ac",
+ "status": 8,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "cf2", "album_name": "An & album", "album_size": "3.5 MB", "count": 1}],
+  ["url", "https://cdn.example.org/file-AbCd1234.jpg", {"_http_headers": {"Referer": "https://get.bunkrr.su/file/1"}, "_http_validate": {"$func": true}, "album_id": "cf2", "album_name": "An & album", "album_size": "3.5 MB", "count": 1, "date": {"$date": "2024-05-04T01:02:03"}, "extension": "jpg", "file": "https://cdn.example.org/file-AbCd1234.jpg", "filename": "one-AbCd1234", "id": "AbCd1234", "id_url": "1", "name": "one", "num": 1, "size": 1024, "slug": "one-AbCd1234.jpg", "uuid": "0123-45"}]
+ ],
+ "order": [2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.cr/a/cf2?advanced=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://bunkr.ac/a/cf2"},
+  {"body": "{\"id\":\"1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"}
+ ],
+ "root": "https://bunkr.ac",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "cf3", "album_name": "An & album", "album_size": "3.5 MB", "count": 1}],
+  ["url", "https://cdn.example.org/file-AbCd1234.jpg", {"_http_headers": {"Referer": "https://get.bunkrr.su/file/1"}, "_http_validate": {"$func": true}, "album_id": "cf3", "album_name": "An & album", "album_size": "3.5 MB", "count": 1, "date": {"$date": "2024-05-04T01:02:03"}, "extension": "jpg", "file": "https://cdn.example.org/file-AbCd1234.jpg", "filename": "one-AbCd1234", "id": "AbCd1234", "id_url": "1", "name": "one", "num": 1, "size": 1024, "slug": "one-AbCd1234.jpg", "uuid": "0123-45"}]
+ ],
+ "order": [2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://example.org/a/cf3?advanced=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://bunkr.ac/a/cf3?advanced=1"},
+  {"body": "{\"id\":\"1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"}
+ ],
+ "root": "https://bunkr.ac",
+ "status": 4,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrMediaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "album1", "album_name": "An & album", "album_size": "3.5 MB", "count": 1}],
+  ["url", "https://cdn.example.org/file-AbCd1234.jpg", {"_http_headers": {"Referer": "https://get.bunkrr.su/file/77"}, "_http_validate": {"$func": true}, "album_id": "album1", "album_name": "An & album", "album_size": "3.5 MB", "count": 1, "extension": "jpg", "file": "https://cdn.example.org/file-AbCd1234.jpg", "filename": "one & two-AbCd1234", "id": "AbCd1234", "id_url": "77", "name": "one & two", "num": 1, "slug": "one-AbCd1234.jpg", "uuid": "0123-45"}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.cr/f/one-AbCd1234.jpg"},
+  {"body": "{\"id\":\"77\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "11", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/77", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.cr/a/album1"}
+ ],
+ "root": "https://bunkr.cr",
+ "status": 0,
+ "subcategory": "media"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrMediaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "", "album_name": "", "album_size": -1, "count": 1}],
+  ["url", "https://cdn.example.org/file-AbCd1234.jpg", {"_http_headers": {"Referer": "https://get.bunkrr.su/file/78"}, "_http_validate": {"$func": true}, "album_id": "", "album_name": "", "album_size": -1, "count": 1, "extension": "jpg", "file": "https://cdn.example.org/file-AbCd1234.jpg", "filename": "two-AbCd1234", "id": "AbCd1234", "id_url": "78", "name": "two", "num": 1, "slug": "two", "uuid": ""}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.cr/v/two"},
+  {"body": "{\"id\":\"78\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "11", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/78", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"}
+ ],
+ "root": "https://bunkr.cr",
+ "status": 0,
+ "subcategory": "media"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrMediaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "gone", "album_name": "", "album_size": -1, "count": 1}],
+  ["url", "https://cdn.example.org/file-AbCd1234.jpg", {"_http_headers": {"Referer": "https://get.bunkrr.su/file/79"}, "_http_validate": {"$func": true}, "album_id": "gone", "album_name": "", "album_size": -1, "count": 1, "extension": "jpg", "file": "https://cdn.example.org/file-AbCd1234.jpg", "filename": "three-AbCd1234", "id": "AbCd1234", "id_url": "79", "name": "three", "num": 1, "slug": "three", "uuid": ""}]
+ ],
+ "order": [3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.cr/i/three"},
+  {"body": "{\"id\":\"79\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "11", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/79", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.cr/a/gone"}
+ ],
+ "root": "https://bunkr.cr",
+ "status": 4,
+ "subcategory": "media"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrMediaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "bunkr", "HttpError: '404 Not Found' for 'https://bunkr.cr/d/four'"]
+ ],
+ "messages": [
+  ["directory", {}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.cr/d/four"}
+ ],
+ "root": "https://bunkr.cr",
+ "status": 4,
+ "subcategory": "media"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrMediaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["error", "bunkr", "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"]
+ ],
+ "messages": [
+  ["directory", {}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.cr/f/five"},
+  {"body": "{\"id\":\"80\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "11", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/80", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"}
+ ],
+ "root": "https://bunkr.cr",
+ "status": 0,
+ "subcategory": "media"
+},
+{
+ "archive": "{album_id}_{id|id_url|slug}",
+ "basecategory": "lolisafe",
+ "category": "bunkr",
+ "class": "BunkrAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "error": ["AbortExtraction", "All Bunkr domains require solving a CF challenge"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "six", "album_name": "An & album", "album_size": "3.5 MB", "count": 2}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://bunkr.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://bunkr.cr/a/six?advanced=1"},
+  {"body": "{\"id\":\"1\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "10", "content-type": "application/json", "origin": "https://get.bunkrr.su", "referer": "https://get.bunkrr.su/file/1", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://apidl.bunkr.ru/api/_001_v2"},
+  {"body": "{\"id\":\"1\"}", "headers": "=", "method": "POST", "url": "https://bunkr.ac/api/_001_v2"},
+  {"body": "{\"id\":\"1\"}", "headers": "=", "method": "POST", "url": "https://bunkr.ci/api/_001_v2"},
+  {"body": "{\"id\":\"1\"}", "headers": "=", "method": "POST", "url": "https://bunkr.cr/api/_001_v2"},
+  {"body": "{\"id\":\"1\"}", "headers": "=", "method": "POST", "url": "https://bunkr.fi/api/_001_v2"},
+  {"body": "{\"id\":\"1\"}", "headers": "=", "method": "POST", "url": "https://bunkr.ph/api/_001_v2"},
+  {"body": "{\"id\":\"1\"}", "headers": "=", "method": "POST", "url": "https://bunkr.pk/api/_001_v2"},
+  {"body": "{\"id\":\"1\"}", "headers": "=", "method": "POST", "url": "https://bunkr.ps/api/_001_v2"},
+  {"body": "{\"id\":\"1\"}", "headers": "=", "method": "POST", "url": "https://bunkr.sk/api/_001_v2"},
+  {"body": "{\"id\":\"1\"}", "headers": "=", "method": "POST", "url": "https://bunkr.ws/api/_001_v2"},
+  {"body": "{\"id\":\"1\"}", "headers": "=", "method": "POST", "url": "https://bunkr.black/api/_001_v2"},
+  {"body": "{\"id\":\"1\"}", "headers": "=", "method": "POST", "url": "https://bunkr.red/api/_001_v2"},
+  {"body": "{\"id\":\"1\"}", "headers": "=", "method": "POST", "url": "https://bunkr.media/api/_001_v2"},
+  {"body": "{\"id\":\"1\"}", "headers": "=", "method": "POST", "url": "https://bunkr.site/api/_001_v2"}
+ ],
+ "root": "https://bunkr.site",
+ "status": 4,
+ "subcategory": "album"
+}]

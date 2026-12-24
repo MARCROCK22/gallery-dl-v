@@ -1,0 +1,100 @@
+[{
+ "archive": "{album_id}_{filename}",
+ "basecategory": "",
+ "category": "catbox",
+ "class": "CatboxAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "abcdef", "album_name": "An & album", "count": 3, "date": {"$date": "2025-12-24T00:00:00"}, "description": "Some <words>"}],
+  ["url", "https://files.catbox.moe/one12.jpg", {"album_id": "abcdef", "album_name": "An & album", "count": 3, "date": {"$date": "2025-12-24T00:00:00"}, "description": "Some <words>", "extension": "jpg", "filename": "one12", "num": 1}],
+  ["url", "https://files.catbox.moe/two34.tar.GZ", {"album_id": "abcdef", "album_name": "An & album", "count": 3, "date": {"$date": "2025-12-24T00:00:00"}, "description": "Some <words>", "extension": "gz", "filename": "two34.tar", "num": 2}],
+  ["url", "https://files.catbox.moe/three", {"album_id": "abcdef", "album_name": "An & album", "count": 3, "date": {"$date": "2025-12-24T00:00:00"}, "description": "Some <words>", "extension": "", "filename": "three", "num": 3}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://catbox.moe/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://catbox.moe/c/abcdef"}
+ ],
+ "root": "https://catbox.moe",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{filename}",
+ "basecategory": "",
+ "category": "catbox",
+ "class": "CatboxAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"album_id": "empty", "album_name": "", "count": 0, "date": {"$date": null}, "description": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://catbox.moe/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://catbox.moe/c/empty"}
+ ],
+ "root": "https://catbox.moe",
+ "status": 0,
+ "subcategory": "album"
+},
+{
+ "archive": "{album_id}_{filename}",
+ "basecategory": "",
+ "category": "catbox",
+ "class": "CatboxAlbumExtractor",
+ "directory": ["{category}", "{album_name} ({album_id})"],
+ "error": ["NotFoundError", "Requested album could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://catbox.moe/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://catbox.moe/c/gone"}
+ ],
+ "root": "https://catbox.moe",
+ "status": 4,
+ "subcategory": "album"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "catbox",
+ "class": "CatboxFileExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "png", "filename": "abc123", "url": "https://files.catbox.moe/abc123.PNG"}],
+  ["url", "https://files.catbox.moe/abc123.PNG", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "{filename}",
+ "basecategory": "",
+ "category": "catbox",
+ "class": "CatboxFileExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "", "filename": "some name", "url": "https://litter.catbox.moe/some%20name?x=1"}],
+  ["url", "https://litter.catbox.moe/some%20name?x=1", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "",
+ "status": 0,
+ "subcategory": "file"
+}]

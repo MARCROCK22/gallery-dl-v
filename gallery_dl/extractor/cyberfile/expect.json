@@ -1,0 +1,291 @@
+[{
+ "archive": "",
+ "basecategory": "",
+ "category": "cyberfile",
+ "class": "CyberfileFolderExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://cyberfile.me/folder/aa/One", {"_extractor": "CyberfileFolderExtractor", "folder": "A folder", "folder_hash": "0123abcdef", "folder_num": 1234}],
+  ["queue", "https://cyberfile.me/folder/bb/Two", "="],
+  ["queue", "https://cyberfile.me/AbC", {"_extractor": "CyberfileFileExtractor", "folder": "A folder", "folder_hash": "0123abcdef", "folder_num": 1234}],
+  ["queue", "https://cyberfile.me/DeF", "="]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cyberfile.me/folder/0123abcdef"},
+  {"body": "pageType=folder&nodeId=1234&pageStart=1&perPage=600&filterOrderBy=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "66", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/load_files"}
+ ],
+ "root": "https://cyberfile.me",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cyberfile",
+ "class": "CyberfileFolderExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://cyberfile.me/AbC", {"_extractor": "CyberfileFileExtractor", "folder": "A folder", "folder_hash": "0123abcdef", "folder_num": 1234}],
+  ["queue", "https://cyberfile.me/DeF", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cyberfile.me/folder/0123abcdef"},
+  {"body": "pageType=folder&nodeId=1234&pageStart=1&perPage=600&filterOrderBy=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "66", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/load_files"}
+ ],
+ "root": "https://cyberfile.me",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cyberfile",
+ "class": "CyberfileFolderExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://cyberfile.me/AbC", {"_extractor": "CyberfileFileExtractor", "folder": "Many", "folder_hash": "0123abcdef", "folder_num": 1234}],
+  ["queue", "https://cyberfile.me/AbC", "="],
+  ["queue", "https://cyberfile.me/AbC", "="]
+ ],
+ "order": [2, 3, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cyberfile.me/folder/0123abcdef"},
+  {"body": "pageType=folder&nodeId=1234&pageStart=1&perPage=600&filterOrderBy=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "66", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/load_files"},
+  {"body": "pageType=folder&nodeId=1234&pageStart=2&perPage=600&filterOrderBy=", "headers": "=", "method": "POST", "url": "https://cyberfile.me/account/ajax/load_files"},
+  {"body": "pageType=folder&nodeId=1234&pageStart=3&perPage=600&filterOrderBy=", "headers": "=", "method": "POST", "url": "https://cyberfile.me/account/ajax/load_files"}
+ ],
+ "root": "https://cyberfile.me",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cyberfile",
+ "class": "CyberfileFolderExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://cyberfile.me/folder/aa/One", {"_extractor": "CyberfileFolderExtractor", "folder": "A folder", "folder_hash": "0123abcdef", "folder_num": 1234}],
+  ["queue", "https://cyberfile.me/folder/bb/Two", "="],
+  ["queue", "https://cyberfile.me/AbC", {"_extractor": "CyberfileFileExtractor", "folder": "A folder", "folder_hash": "0123abcdef", "folder_num": 1234}],
+  ["queue", "https://cyberfile.me/DeF", "="]
+ ],
+ "order": [4, 4, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cyberfile.me/folder/0123abcdef"},
+  {"body": "pageType=folder&nodeId=1234&pageStart=1&perPage=600&filterOrderBy=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "66", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/load_files"},
+  {"body": "folderPassword=right&folderId=1234&submitme=1", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "45", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/ajax/folder_password_process"},
+  {"body": "pageType=folder&nodeId=1234&pageStart=1&perPage=600&filterOrderBy=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "66", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/load_files"}
+ ],
+ "root": "https://cyberfile.me",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cyberfile",
+ "class": "CyberfileFolderExtractor",
+ "directory": ["{category}"],
+ "error": ["AuthorizationError", "'Wrong password'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cyberfile.me/folder/0123abcdef"},
+  {"body": "pageType=folder&nodeId=1234&pageStart=1&perPage=600&filterOrderBy=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "66", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/load_files"},
+  {"body": "folderPassword=wrong&folderId=1234&submitme=1", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "45", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/ajax/folder_password_process"}
+ ],
+ "root": "https://cyberfile.me",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cyberfile",
+ "class": "CyberfileFolderExtractor",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "User input required (password)"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cyberfile.me/folder/0123abcdef"},
+  {"body": "pageType=folder&nodeId=1234&pageStart=1&perPage=600&filterOrderBy=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "66", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/load_files"}
+ ],
+ "root": "https://cyberfile.me",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cyberfile",
+ "class": "CyberfileFolderExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'page_title'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cyberfile.me/folder/0123abcdef"},
+  {"body": "pageType=folder&nodeId=1234&pageStart=1&perPage=600&filterOrderBy=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "66", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/load_files"}
+ ],
+ "root": "https://cyberfile.me",
+ "status": 0,
+ "subcategory": "folder"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cyberfile",
+ "class": "CyberfileSharedExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://cyberfile.me/folder/aa/One", {"_extractor": "CyberfileFolderExtractor"}],
+  ["queue", "https://cyberfile.me/folder/bb/Two", "="],
+  ["queue", "https://cyberfile.me/AbC", {"_extractor": "CyberfileFileExtractor"}],
+  ["queue", "https://cyberfile.me/DeF", "="]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://cyberfile.me/shared/AbCdEf"},
+  {"body": "pageType=nonaccountshared&nodeId=&pageStart=1&perPage=500&filterOrderBy=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "72", "content-type": "application/x-www-form-urlencoded", "cookie": "filehosting=abc", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/load_files"}
+ ],
+ "root": "https://cyberfile.me",
+ "status": 0,
+ "subcategory": "shared"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cyberfile",
+ "class": "CyberfileSharedExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://cyberfile.me/folder/bb/Two", {"_extractor": "CyberfileFolderExtractor"}],
+  ["queue", "https://cyberfile.me/AbC", {"_extractor": "CyberfileFileExtractor"}],
+  ["queue", "https://cyberfile.me/DeF", "="]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "HEAD", "url": "https://cyberfile.me/shared/AbCdEf"},
+  {"body": "pageType=nonaccountshared&nodeId=&pageStart=1&perPage=500&filterOrderBy=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "72", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/load_files"}
+ ],
+ "root": "https://cyberfile.me",
+ "status": 0,
+ "subcategory": "shared"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cyberfile",
+ "class": "CyberfileFileExtractor",
+ "directory": ["{category}", "{uploader}", "{folder}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2025-12-24T01:02:03"}, "extension": "mp4", "file_id": "AbC", "file_num": 5678, "file_url": "https://cyberfile.me/AbC?download=1", "filename": "A file", "folder": "Things", "name": "A file.MP4", "permissions": ["View", "Download"], "size": 3670016, "tags": ["one", ",", "two & x"], "uploader": "someone"}],
+  ["url", "https://cyberfile.me/AbC?download=1", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cyberfile.me/AbC"},
+  {"body": "u=5678", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "6", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/file_details"}
+ ],
+ "root": "https://cyberfile.me",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cyberfile",
+ "class": "CyberfileFileExtractor",
+ "directory": ["{category}", "{uploader}", "{folder}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2025-12-24T01:02:03"}, "extension": "", "file_id": "AbC", "file_num": 5678, "file_url": "https://cyberfile.me/AbC?download=1", "filename": "AbC", "folder": "", "name": "", "permissions": ["View", "Download"], "size": 3670016, "tags": ["one", ",", "two & x"], "uploader": "someone"}],
+  ["url", "https://cyberfile.me/AbC?download=1", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cyberfile.me/AbC"},
+  {"body": "u=5678", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "6", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/file_details"}
+ ],
+ "root": "https://cyberfile.me",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cyberfile",
+ "class": "CyberfileFileExtractor",
+ "directory": ["{category}", "{uploader}", "{folder}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cyberfile.me/AbC"},
+  {"body": "u=5678", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "6", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/file_details"}
+ ],
+ "root": "https://cyberfile.me",
+ "status": 0,
+ "subcategory": "file"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cyberfile",
+ "class": "CyberfileFileExtractor",
+ "directory": ["{category}", "{uploader}", "{folder}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": null}, "extension": "", "file_id": "AbC", "file_num": 5678, "file_url": "", "filename": "x", "folder": "", "name": "x", "permissions": [""], "size": 0, "tags": [], "uploader": "- b"}],
+  ["url", "", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://cyberfile.me/AbC"},
+  {"body": "u=5678", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "6", "content-type": "application/x-www-form-urlencoded", "origin": "https://cyberfile.me", "referer": "https://cyberfile.me/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-requested-with": "XMLHttpRequest"}, "method": "POST", "url": "https://cyberfile.me/account/ajax/file_details"}
+ ],
+ "root": "https://cyberfile.me",
+ "status": 0,
+ "subcategory": "file"
+}]

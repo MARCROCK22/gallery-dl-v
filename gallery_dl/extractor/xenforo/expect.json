@@ -1,0 +1,1540 @@
+[{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 17, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}}],
+  ["url", "https://simpcity.cr/data/video/1094/1094367-e46a.mp4?hash=a", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "mp4", "filename": "1094367-e46a", "id": 1094367, "num": 1, "num_external": 0, "num_internal": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "video"}],
+  ["url", "https://cdn.example.org/clip.webm", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "webm", "filename": "clip", "id": 0, "num": 2, "num_external": 0, "num_internal": 2, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "video"}],
+  ["url", "https://simpcity.cr/attachments/first-image-png.36179/", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "png", "filename": "First Image", "id": 36179, "num": 3, "num_external": 0, "num_internal": 3, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "inline"}],
+  ["url", "https://simpcity.cr/attachments/first-image-png.36179/", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "png", "filename": "first-image", "id": 36179, "num": 4, "num_external": 0, "num_internal": 4, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "inline"}],
+  ["url", "https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "jpg", "filename": "No Extension", "id": 36180, "num": 5, "num_external": 0, "num_internal": 5, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "inline"}],
+  ["url", "https://img.example.org/images3/pic_1.jpg", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "jpg", "filename": "pic_1", "id": 0, "num": 6, "num_external": 0, "num_internal": 6, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "inline"}],
+  ["url", "https://simpcity.cr/proxy.php?image=abc", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "proxy", "filename": "", "id": 0, "num": 7, "num_external": 0, "num_internal": 7, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "inline"}],
+  ["queue", "https://pixeldrain.example/u/abc", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "proxy", "filename": "", "id": 0, "num": 8, "num_external": 1, "num_internal": 7, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "external"}],
+  ["queue", "https://redgifs.example/ifr/name", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "proxy", "filename": "", "id": 0, "num": 9, "num_external": 2, "num_internal": 7, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "external"}],
+  ["queue", "https://protocol.example/x\">relative<", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "proxy", "filename": "", "id": 0, "num": 10, "num_external": 3, "num_internal": 7, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "external"}],
+  ["queue", "https://goto.example/ä", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "proxy", "filename": "", "id": 0, "num": 11, "num_external": 4, "num_internal": 7, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "external"}],
+  ["queue", "https://redirect.example/1", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "proxy", "filename": "", "id": 0, "num": 12, "num_external": 5, "num_internal": 7, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "external"}],
+  ["queue", "https://plain.example/?a=1&b=2", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "proxy", "filename": "", "id": 0, "num": 13, "num_external": 6, "num_internal": 7, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "external"}],
+  ["queue", "https://frame.example/e/1", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 17, "extension": "proxy", "filename": "", "id": 0, "num": 14, "num_external": 7, "num_internal": 7, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video controls data-poster=\"x\" src=\"/data/video/1094/1094367-e46a.mp4?hash=a\"><source></video><video autoplay src=\"https://cdn.example.org/clip.webm\"></video><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\"><img alt=\"First Image.PNG\" /></a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">the same again</a><a href=\"/attachments/first-image-png.36179/\" target=\"_blank\">and again</a><a href=\"https://simpcity.cr/index.php?attachments/no-extension-jpg.36180/\" title=\"No Extension\">x</a><div class=\"bbImageWrapper  js-lbImage\" title=\"x\" data-src=\"https://img.example.org/images3/pic_1.jpg\" data-lb=\"y\"><img title=\"pic_1.jpg\" /></div><div class=\"bbMediaWrapper\" data-src=\"/proxy.php?image=abc\" ><img /></div><a href=\"https://pixeldrain.example/u/abc\" target=\"_blank\" class=\"link\">https://pixeldrain.example/u/abc</a><a href=\"#post-1\">up</a><a href=\"/members/someone.1/\">@someone</a><a class=\"x\" onclick=\"loadMedia(this, '//redgifs.example/ifr/name');\">Click here</a><a href=\"//protocol.example/x\">relative</a><a href=\"/goto/link-confirmation?url=aHR0cHM6Ly9nb3RvLmV4YW1wbGUvw6Q=&amp;s=1\">goto</a><a href=\"/redirect/?to=aHR0cHM6Ly9yZWRpcmVjdC5leGFtcGxlLzE=&amp;v=2\">redirect</a><a href=\"/redirect/abc\"> https://plain.example/?a=1&amp;b=2 </a><iframe width=\"1\" src=\"https://frame.example/e/1\" allowfullscreen></iframe></div>\n\t</div>", "count": 17, "date": {"$date": "2024-02-03T03:05:06"}, "id": "500"}, "type": "external"}]
+ ],
+ "order": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-500/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-3#post-500"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Ein sehr långer Näme", "author_id": " Näme", "author_slug": "ein-sehr-långer", "author_url": "", "date": {"$date": "2024-01-29T19:56:27"}, "id": "9", "posts": 5, "section": "Section", "tags": [], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.9/", "views": -1}},
+ "log": [
+  ["warning", "simpcity", "600: Unsupported media embed type 'vimeo'"],
+  ["warning", "simpcity", "600: Unsupported media embed type 'None'"]
+ ],
+ "messages": [
+  ["directory", {"count": 7, "post": {"attachments": "<ul><li class=\"file\"><a class=\"file-preview\" href=\"/attachments/sofi-webp.651/\" target=\"_blank\"><img alt=\"sofi.webp\" /></a></li><li><a href='/attachments/single-quotes.12/'></a></li><li><a href=\"nothing\"></a></li></ul>", "author": "Poster", "author_id": "post-60", "author_slug": "", "author_url": "/threads/a-title.123/post-600", "content": "<div class=\"bbWrapper\"><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"tiktok\", \"src\", \"https://m.example/tiktok.html#755\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"https://m.example/reddit.html#Sub/comments/x#theme=auto\", \"data-s9e-mediaembed\", \"reddit\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"imgur\", \"src\", \"https://m.example/imgur.html#a/Tl\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"vimeo\", \"src\", \"x\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"y\"]'></span><span data-s9e-mediaembed-iframe='[\"style\", \"z\"]'></span><span data-s9e-mediaembed-iframe='[null, \"src\", \"https://m.example/no-fragment\", \"data-s9e-mediaembed\", \"imgur\", \"odd\"]'></span>text</div>\n\t</div>", "count": 7, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}}],
+  ["queue", "https://www.tiktok.com/@/video/755", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 7, "num": 1, "num_external": 1, "num_internal": 0, "post": {"attachments": "<ul><li class=\"file\"><a class=\"file-preview\" href=\"/attachments/sofi-webp.651/\" target=\"_blank\"><img alt=\"sofi.webp\" /></a></li><li><a href='/attachments/single-quotes.12/'></a></li><li><a href=\"nothing\"></a></li></ul>", "author": "Poster", "author_id": "post-60", "author_slug": "", "author_url": "/threads/a-title.123/post-600", "content": "<div class=\"bbWrapper\"><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"tiktok\", \"src\", \"https://m.example/tiktok.html#755\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"https://m.example/reddit.html#Sub/comments/x#theme=auto\", \"data-s9e-mediaembed\", \"reddit\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"imgur\", \"src\", \"https://m.example/imgur.html#a/Tl\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"vimeo\", \"src\", \"x\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"y\"]'></span><span data-s9e-mediaembed-iframe='[\"style\", \"z\"]'></span><span data-s9e-mediaembed-iframe='[null, \"src\", \"https://m.example/no-fragment\", \"data-s9e-mediaembed\", \"imgur\", \"odd\"]'></span>text</div>\n\t</div>", "count": 7, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}, "type": "external"}],
+  ["queue", "https://embed.reddit.com/r/Sub/comments/x#theme=auto", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 7, "num": 2, "num_external": 2, "num_internal": 0, "post": {"attachments": "<ul><li class=\"file\"><a class=\"file-preview\" href=\"/attachments/sofi-webp.651/\" target=\"_blank\"><img alt=\"sofi.webp\" /></a></li><li><a href='/attachments/single-quotes.12/'></a></li><li><a href=\"nothing\"></a></li></ul>", "author": "Poster", "author_id": "post-60", "author_slug": "", "author_url": "/threads/a-title.123/post-600", "content": "<div class=\"bbWrapper\"><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"tiktok\", \"src\", \"https://m.example/tiktok.html#755\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"https://m.example/reddit.html#Sub/comments/x#theme=auto\", \"data-s9e-mediaembed\", \"reddit\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"imgur\", \"src\", \"https://m.example/imgur.html#a/Tl\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"vimeo\", \"src\", \"x\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"y\"]'></span><span data-s9e-mediaembed-iframe='[\"style\", \"z\"]'></span><span data-s9e-mediaembed-iframe='[null, \"src\", \"https://m.example/no-fragment\", \"data-s9e-mediaembed\", \"imgur\", \"odd\"]'></span>text</div>\n\t</div>", "count": 7, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}, "type": "external"}],
+  ["queue", "https://imgur.com/a/Tl", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 7, "num": 3, "num_external": 3, "num_internal": 0, "post": {"attachments": "<ul><li class=\"file\"><a class=\"file-preview\" href=\"/attachments/sofi-webp.651/\" target=\"_blank\"><img alt=\"sofi.webp\" /></a></li><li><a href='/attachments/single-quotes.12/'></a></li><li><a href=\"nothing\"></a></li></ul>", "author": "Poster", "author_id": "post-60", "author_slug": "", "author_url": "/threads/a-title.123/post-600", "content": "<div class=\"bbWrapper\"><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"tiktok\", \"src\", \"https://m.example/tiktok.html#755\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"https://m.example/reddit.html#Sub/comments/x#theme=auto\", \"data-s9e-mediaembed\", \"reddit\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"imgur\", \"src\", \"https://m.example/imgur.html#a/Tl\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"vimeo\", \"src\", \"x\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"y\"]'></span><span data-s9e-mediaembed-iframe='[\"style\", \"z\"]'></span><span data-s9e-mediaembed-iframe='[null, \"src\", \"https://m.example/no-fragment\", \"data-s9e-mediaembed\", \"imgur\", \"odd\"]'></span>text</div>\n\t</div>", "count": 7, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}, "type": "external"}],
+  ["queue", "https://imgur.com/https://m.example/no-fragment", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 7, "num": 4, "num_external": 4, "num_internal": 0, "post": {"attachments": "<ul><li class=\"file\"><a class=\"file-preview\" href=\"/attachments/sofi-webp.651/\" target=\"_blank\"><img alt=\"sofi.webp\" /></a></li><li><a href='/attachments/single-quotes.12/'></a></li><li><a href=\"nothing\"></a></li></ul>", "author": "Poster", "author_id": "post-60", "author_slug": "", "author_url": "/threads/a-title.123/post-600", "content": "<div class=\"bbWrapper\"><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"tiktok\", \"src\", \"https://m.example/tiktok.html#755\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"https://m.example/reddit.html#Sub/comments/x#theme=auto\", \"data-s9e-mediaembed\", \"reddit\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"imgur\", \"src\", \"https://m.example/imgur.html#a/Tl\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"vimeo\", \"src\", \"x\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"y\"]'></span><span data-s9e-mediaembed-iframe='[\"style\", \"z\"]'></span><span data-s9e-mediaembed-iframe='[null, \"src\", \"https://m.example/no-fragment\", \"data-s9e-mediaembed\", \"imgur\", \"odd\"]'></span>text</div>\n\t</div>", "count": 7, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}, "type": "external"}],
+  ["url", "https://simpcity.cr/attachments/sofi-webp.651/", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 7, "extension": "webp", "filename": "sofi", "id": 651, "num": 5, "num_external": 4, "num_internal": 1, "post": {"attachments": "<ul><li class=\"file\"><a class=\"file-preview\" href=\"/attachments/sofi-webp.651/\" target=\"_blank\"><img alt=\"sofi.webp\" /></a></li><li><a href='/attachments/single-quotes.12/'></a></li><li><a href=\"nothing\"></a></li></ul>", "author": "Poster", "author_id": "post-60", "author_slug": "", "author_url": "/threads/a-title.123/post-600", "content": "<div class=\"bbWrapper\"><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"tiktok\", \"src\", \"https://m.example/tiktok.html#755\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"https://m.example/reddit.html#Sub/comments/x#theme=auto\", \"data-s9e-mediaembed\", \"reddit\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"imgur\", \"src\", \"https://m.example/imgur.html#a/Tl\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"vimeo\", \"src\", \"x\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"y\"]'></span><span data-s9e-mediaembed-iframe='[\"style\", \"z\"]'></span><span data-s9e-mediaembed-iframe='[null, \"src\", \"https://m.example/no-fragment\", \"data-s9e-mediaembed\", \"imgur\", \"odd\"]'></span>text</div>\n\t</div>", "count": 7, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}, "type": "inline"}],
+  ["url", "https://simpcity.cr/attachments/single-quotes.12/'></a", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 7, "extension": "", "filename": "", "id": 0, "num": 6, "num_external": 4, "num_internal": 2, "post": {"attachments": "<ul><li class=\"file\"><a class=\"file-preview\" href=\"/attachments/sofi-webp.651/\" target=\"_blank\"><img alt=\"sofi.webp\" /></a></li><li><a href='/attachments/single-quotes.12/'></a></li><li><a href=\"nothing\"></a></li></ul>", "author": "Poster", "author_id": "post-60", "author_slug": "", "author_url": "/threads/a-title.123/post-600", "content": "<div class=\"bbWrapper\"><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"tiktok\", \"src\", \"https://m.example/tiktok.html#755\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"https://m.example/reddit.html#Sub/comments/x#theme=auto\", \"data-s9e-mediaembed\", \"reddit\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"imgur\", \"src\", \"https://m.example/imgur.html#a/Tl\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"vimeo\", \"src\", \"x\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"y\"]'></span><span data-s9e-mediaembed-iframe='[\"style\", \"z\"]'></span><span data-s9e-mediaembed-iframe='[null, \"src\", \"https://m.example/no-fragment\", \"data-s9e-mediaembed\", \"imgur\", \"odd\"]'></span>text</div>\n\t</div>", "count": 7, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}, "type": "inline"}],
+  ["url", "nothing", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 7, "extension": "", "filename": "", "id": 0, "num": 7, "num_external": 4, "num_internal": 3, "post": {"attachments": "<ul><li class=\"file\"><a class=\"file-preview\" href=\"/attachments/sofi-webp.651/\" target=\"_blank\"><img alt=\"sofi.webp\" /></a></li><li><a href='/attachments/single-quotes.12/'></a></li><li><a href=\"nothing\"></a></li></ul>", "author": "Poster", "author_id": "post-60", "author_slug": "", "author_url": "/threads/a-title.123/post-600", "content": "<div class=\"bbWrapper\"><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"tiktok\", \"src\", \"https://m.example/tiktok.html#755\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"https://m.example/reddit.html#Sub/comments/x#theme=auto\", \"data-s9e-mediaembed\", \"reddit\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"imgur\", \"src\", \"https://m.example/imgur.html#a/Tl\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"vimeo\", \"src\", \"x\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"y\"]'></span><span data-s9e-mediaembed-iframe='[\"style\", \"z\"]'></span><span data-s9e-mediaembed-iframe='[null, \"src\", \"https://m.example/no-fragment\", \"data-s9e-mediaembed\", \"imgur\", \"odd\"]'></span>text</div>\n\t</div>", "count": 7, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}, "type": "inline"}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-600/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Ein sehr långer Näme", "author_id": " Näme", "author_slug": "ein-sehr-långer", "author_url": "", "date": {"$date": "2024-01-29T19:56:27"}, "id": "9", "posts": 5, "section": "Section", "tags": [], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.9/", "views": -1}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "<ul><li class=\"file\"><a class=\"file-preview\" href=\"/attachments/sofi-webp.651/\" target=\"_blank\"><img alt=\"sofi.webp\" /></a></li><li><a href='/attachments/single-quotes.12/'></a></li><li><a href=\"nothing\"></a></li></ul>", "author": "Poster", "author_id": "post-60", "author_slug": "", "author_url": "/threads/a-title.123/post-600", "content": "<div class=\"bbWrapper\"><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"tiktok\", \"src\", \"https://m.example/tiktok.html#755\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"https://m.example/reddit.html#Sub/comments/x#theme=auto\", \"data-s9e-mediaembed\", \"reddit\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"imgur\", \"src\", \"https://m.example/imgur.html#a/Tl\"]'></span><span data-s9e-mediaembed-iframe='[\"data-s9e-mediaembed\", \"vimeo\", \"src\", \"x\"]'></span><span data-s9e-mediaembed-iframe='[\"src\", \"y\"]'></span><span data-s9e-mediaembed-iframe='[\"style\", \"z\"]'></span><span data-s9e-mediaembed-iframe='[null, \"src\", \"https://m.example/no-fragment\", \"data-s9e-mediaembed\", \"imgur\", \"odd\"]'></span>text</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-600/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><span data-s9e-mediaembed-iframe='[\"src\"x</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-600/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 2 (char 1)"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-600/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-600/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["IndexError", "string index out of range"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "post": {"attachments": "<ul><li><a href=\"\" ></a></li></ul>", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">x</div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-600/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["IndexError", "string index out of range"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><video data-src=\"\" src=\"a.mp4\"></video></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-600/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["KeyError", "'url'"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"/goto/link-confirmation?s=1\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-600/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["UnicodeDecodeError", "'utf-8' codec can't decode byte 0xb7 in position 1: invalid start byte"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"/goto/link-confirmation?url=abc\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-600/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["Error", "Invalid base64-encoded string: number of data characters (5) cannot be 1 more than a multiple of 4"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"/redirect/?to=abcde&x\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-600/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["UnicodeDecodeError", "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"/redirect/?to=/w==&x\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-600/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["ValueError", "string argument should contain only ASCII characters"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"/redirect/?to=ä&x\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "600"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-600/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><blockquote class=\"a\"><a href=\"https://quoted.example/1\">1</a><blockquote><a href=\"https://quoted.example/2\">2</a></blockquote><blockquote>3</blockquote></blockquote><a href=\"https://own.example/1\">own</a><blockquote><a href=\"https://quoted.example/3\">3</a></blockquote></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "700"}}],
+  ["queue", "https://own.example/1", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 1, "num": 1, "num_external": 1, "num_internal": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><blockquote class=\"a\"><a href=\"https://quoted.example/1\">1</a><blockquote><a href=\"https://quoted.example/2\">2</a></blockquote><blockquote>3</blockquote></blockquote><a href=\"https://own.example/1\">own</a><blockquote><a href=\"https://quoted.example/3\">3</a></blockquote></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "700"}, "type": "external"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-7#post-700/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 4, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><blockquote class=\"a\"><a href=\"https://quoted.example/1\">1</a><blockquote><a href=\"https://quoted.example/2\">2</a></blockquote><blockquote>3</blockquote></blockquote><a href=\"https://own.example/1\">own</a><blockquote><a href=\"https://quoted.example/3\">3</a></blockquote></div>\n\t</div>", "count": 4, "date": {"$date": "2024-02-03T03:05:06"}, "id": "700"}}],
+  ["queue", "https://quoted.example/1", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 4, "num": 1, "num_external": 1, "num_internal": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><blockquote class=\"a\"><a href=\"https://quoted.example/1\">1</a><blockquote><a href=\"https://quoted.example/2\">2</a></blockquote><blockquote>3</blockquote></blockquote><a href=\"https://own.example/1\">own</a><blockquote><a href=\"https://quoted.example/3\">3</a></blockquote></div>\n\t</div>", "count": 4, "date": {"$date": "2024-02-03T03:05:06"}, "id": "700"}, "type": "external"}],
+  ["queue", "https://quoted.example/2", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 4, "num": 2, "num_external": 2, "num_internal": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><blockquote class=\"a\"><a href=\"https://quoted.example/1\">1</a><blockquote><a href=\"https://quoted.example/2\">2</a></blockquote><blockquote>3</blockquote></blockquote><a href=\"https://own.example/1\">own</a><blockquote><a href=\"https://quoted.example/3\">3</a></blockquote></div>\n\t</div>", "count": 4, "date": {"$date": "2024-02-03T03:05:06"}, "id": "700"}, "type": "external"}],
+  ["queue", "https://own.example/1", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 4, "num": 3, "num_external": 3, "num_internal": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><blockquote class=\"a\"><a href=\"https://quoted.example/1\">1</a><blockquote><a href=\"https://quoted.example/2\">2</a></blockquote><blockquote>3</blockquote></blockquote><a href=\"https://own.example/1\">own</a><blockquote><a href=\"https://quoted.example/3\">3</a></blockquote></div>\n\t</div>", "count": 4, "date": {"$date": "2024-02-03T03:05:06"}, "id": "700"}, "type": "external"}],
+  ["queue", "https://quoted.example/3", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 4, "num": 4, "num_external": 4, "num_internal": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><blockquote class=\"a\"><a href=\"https://quoted.example/1\">1</a><blockquote><a href=\"https://quoted.example/2\">2</a></blockquote><blockquote>3</blockquote></blockquote><a href=\"https://own.example/1\">own</a><blockquote><a href=\"https://quoted.example/3\">3</a></blockquote></div>\n\t</div>", "count": 4, "date": {"$date": "2024-02-03T03:05:06"}, "id": "700"}, "type": "external"}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-7#post-700/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-700/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/post-700/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">no thread data</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "800"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["NotFoundError", "Requested post could not be found"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'index'"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["KeyError", "'author'"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 3}},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": null}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "Заголовок", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "ЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯ", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">много букв</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "800"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "", "author_id": "", "author_slug": "", "author_url": "", "content": "", "count": 0, "date": {"$date": null}, "id": "800"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "last", "author_id": "", "author_slug": "", "author_url": "", "content": "", "count": 0, "date": {"$date": null}, "id": ""}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "no-slas", "author_slug": "", "author_url": "no-slash", "content": "\"> <div>x</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "800"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["AuthRequired", "username & password or authenticated cookies needed ('You must be logged-in & registered.')"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/register"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["AuthRequired", "username & password or authenticated cookies needed ('No access')"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["AuthRequired", "username & password or authenticated cookies needed"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["HttpError", "'403 Forbidden' for 'https://simpcity.cr/posts/800/'"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["HttpError", "'404 Not Found' for 'https://simpcity.cr/posts/800/'"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [
+  ["info", "simpcity", "Logging in as user"]
+ ],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">x</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "800"}}]
+ ],
+ "order": [4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/login/login"},
+  {"body": "_xfToken=1700000000%2Cabc&login=user&password=pass+word&remember=1&_xfRedirect=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "79", "content-type": "application/x-www-form-urlencoded", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://simpcity.cr/login/login"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ogaddgmetaprof_user=1%2Cabc; xf_session=s", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "xf_session=s; ogaddgmetaprof_user=1%2Cabc; xf_session=s", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["AuthenticationError", "\"You must be logged-in & registered.\""],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "simpcity", "Logging in as user"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/login/login"},
+  {"body": "_xfToken=1700000000%2Cabc&login=user&password=pass+word&remember=1&_xfRedirect=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "79", "content-type": "application/x-www-form-urlencoded", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://simpcity.cr/login/login"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["AuthenticationError", "Invalid login credentials"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "simpcity", "Logging in as user"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/login/login"},
+  {"body": "_xfToken=1700000000%2Cabc&login=user&password=pass+word&remember=1&_xfRedirect=", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "79", "content-type": "application/x-www-form-urlencoded", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://simpcity.cr/login/login"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">x</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "800"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ogaddgmetaprof_user=cached", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">x</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "800"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "ogaddgmetaprof_user=option", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/posts/800/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "celebforum",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">x</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "800"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "xf_user=option", "referer": "https://celebforum.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://celebforum.to/posts/800/"}
+ ],
+ "root": "https://celebforum.to",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "forum.example.org",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"/attachments/a-b-gif.5/\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "800"}}],
+  ["url", "https://forum.example.org/attachments/a-b-gif.5/", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 1, "extension": "gif", "filename": "a-b", "id": 5, "num": 1, "num_external": 0, "num_internal": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"/attachments/a-b-gif.5/\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "800"}, "type": "inline"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "xf_user=1", "referer": "https://forum.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://forum.example.org/posts/800/"}
+ ],
+ "root": "https://forum.example.org",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "titsintops",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"/phpBB2/attachments/1-gif.502/\"><img alt=\"1.gif\" /></a><video src=\"/phpBB2/data/video/6436/6436292-e2.mp4\"></video></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "6"}}],
+  ["url", "https://titsintops.com/phpBB2/attachments/1-gif.502/", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 1, "extension": "gif", "filename": "1", "id": 502, "num": 1, "num_external": 0, "num_internal": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"/phpBB2/attachments/1-gif.502/\"><img alt=\"1.gif\" /></a><video src=\"/phpBB2/data/video/6436/6436292-e2.mp4\"></video></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "6"}, "type": "inline"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://titsintops.com/phpBB2/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://titsintops.com/phpBB2/threads/t.5/post-6/"}
+ ],
+ "root": "https://titsintops.com/phpBB2",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "atfforum",
+ "class": "XenforoPostExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"/forum/index.php?attachments/a-png.43/\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "6"}}],
+  ["url", "https://allthefallen.moe/forum/index.php?attachments/a-png.43/", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 1, "extension": "png", "filename": "a", "id": 43, "num": 1, "num_external": 0, "num_internal": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"/forum/index.php?attachments/a-png.43/\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "6"}, "type": "inline"}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://allthefallen.moe/forum/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://allthefallen.moe/forum/index.php?threads/t.5/#post-6/"}
+ ],
+ "root": "https://allthefallen.moe/forum",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoThreadExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">fifth</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "5"}}],
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">fourth</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "4"}}],
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">third</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "3"}}],
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">second</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "2"}}],
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">first</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "1"}}]
+ ],
+ "order": [2, 2, 3, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-9999"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-3"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoThreadExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">second</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "2"}}],
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">first</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "1"}}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-9999"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoThreadExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["AuthRequired", "username & password or authenticated cookies needed"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-9999"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoThreadExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">third</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "3"}}],
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">second</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "2"}}],
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">first</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "1"}}]
+ ],
+ "order": [1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoThreadExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">x</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "3"}}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-last"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoThreadExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">first</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "1"}}],
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">second</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "2"}}],
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">third</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "3"}}],
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">fourth</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "4"}}],
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">fifth</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "5"}}]
+ ],
+ "order": [1, 1, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-3"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoThreadExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">third</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "3"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-2"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoThreadExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">a</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "1"}}],
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">b</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "2"}}]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/?order=reaction_score"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-2?order=reaction_score"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoThreadExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">a</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "1"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/?order=reaction_score"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoThreadExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">a</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "1"}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/threads/a-title.123/page-4?order=reaction_score"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoThreadExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "error": ["TypeError", "'bool' object is not subscriptable"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "nudostarforum",
+ "class": "XenforoThreadExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"thread": {"author": "Starter", "author_id": "7", "author_slug": "starter", "author_url": "https://simpcity.cr/members/starter.7/", "date": {"$date": "2024-01-29T19:56:27"}, "id": "123", "posts": 20, "section": "Section", "tags": ["one", "two words"], "title": "A Title", "url": "https://simpcity.cr/threads/a-title.123/", "views": 1000}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\">a</div>\n\t</div>", "count": 0, "date": {"$date": "2024-02-03T03:05:06"}, "id": "1"}}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://nudostar.com/forum/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://nudostar.com/forum/threads/12345/page-9999"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://nudostar.com/forum/threads/12345/"}
+ ],
+ "root": "https://nudostar.com/forum",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoForumExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://simpcity.cr/threads/café.1/", {"_extractor": "XenforoThreadExtractor"}],
+  ["queue", "https://simpcity.cr/threads/b.2/", "="],
+  ["queue", "https://simpcity.cr/threads/c.3/", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/forums/some-forum.48/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/forums/some-forum.48/page-2"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "forum"
+},
+{
+ "archive": "{post[id]}/{type[0]}{id}_{filename}",
+ "basecategory": "xenforo",
+ "category": "atfforum",
+ "class": "XenforoForumExtractor",
+ "directory": ["{category}", "{thread[section]}", "{thread[title]} ({thread[id]})"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://allthefallen.moe/forum/index.php?threads/d.4/", {"_extractor": "XenforoThreadExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://allthefallen.moe/forum/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://allthefallen.moe/forum/index.php?forums/announcements.16/page-3"}
+ ],
+ "root": "https://allthefallen.moe/forum",
+ "status": 0,
+ "subcategory": "forum"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaUserExtractor",
+ "directory": ["{category}", "Media", "{author_slug}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {"author_id": "150", "author_slug": "some.user"},
+ "log": [
+  ["warning", "simpcity", "username & password or authenticated cookies needed"]
+ ],
+ "messages": [
+  ["directory", {"extension": "jpeg", "filename": "IMG 1 & more", "id": "10"}],
+  ["url", "https://simpcity.cr/media/img_1-jpeg.10/full", "="],
+  ["directory", {"extension": "png", "filename": "no-name", "id": "11"}],
+  ["url", "https://simpcity.cr/media/no-name-png.11/full", "="],
+  ["directory", {"extension": "mp4", "filename": "clip", "id": "12"}],
+  ["url", "https://simpcity.cr/media/clip-mp4.12/full", "="]
+ ],
+ "order": [1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/users/some.user.150/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/media/users/some.user.150/page-2"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaUserExtractor",
+ "directory": ["{category}", "Media", "{author_slug}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {"author_id": "150", "author_slug": "some.user"},
+ "log": [
+  ["warning", "simpcity", "username & password or authenticated cookies needed"]
+ ],
+ "messages": [
+  ["directory", {"extension": "mp4", "filename": "clip", "id": "12"}],
+  ["url", "https://simpcity.cr/media/clip-mp4.12/full", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/users/some.user.150/page-2"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaUserExtractor",
+ "directory": ["{category}", "Media", "{author_slug}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {"author_id": "150", "author_slug": "some.user"},
+ "log": [
+  ["warning", "simpcity", "username & password or authenticated cookies needed"]
+ ],
+ "messages": [
+  ["directory", {"extension": "mp4", "filename": "clip", "id": "12"}],
+  ["url", "https://simpcity.cr/media/clip-mp4.12/full", "="],
+  ["directory", {"extension": "png", "filename": "no-name", "id": "11"}],
+  ["url", "https://simpcity.cr/media/no-name-png.11/full", "="],
+  ["directory", {"extension": "jpeg", "filename": "IMG 1 & more", "id": "10"}],
+  ["url", "https://simpcity.cr/media/img_1-jpeg.10/full", "="]
+ ],
+ "order": [2, 2, 3, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/users/some.user.150/page-9999"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/media/users/some.user.150/page-2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/media/users/some.user.150/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaUserExtractor",
+ "directory": ["{category}", "Media", "{author_slug}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "simpcity", "username & password or authenticated cookies needed"]
+ ],
+ "messages": [
+  ["directory", {"author": "Uploader", "author_id": "150", "author_slug": "up-loader", "author_url": "https://simpcity.cr/members/up-loader.150/", "comments": 13, "date": {"$date": "2025-06-07T08:09:10"}, "description": "text", "extension": "jpeg", "filename": "Img 1", "height": 1080, "id": "10", "likes": 12, "schema": {"mainEntity": {"author": {"name": "Uploader", "url": "https://simpcity.cr/members/up-loader.150/"}, "contentSize": "12 KB", "contentUrl": "https://simpcity.cr/data/xfmg/Img 1.JPEG", "dateCreated": "2025-06-07T08:09:10Z", "description": "text", "height": {"name": "1080 px"}, "interactionStatistic": [{"@type": "InteractionCounter", "userInteractionCount": 11}, {"@type": "InteractionCounter", "userInteractionCount": 12}, {"@type": "InteractionCounter", "userInteractionCount": 13}], "name": "Img 1.JPEG", "width": {"name": "1920 px"}}}, "size": "12 KB", "views": 11, "width": 1920}],
+  ["url", "https://simpcity.cr/data/xfmg/Img 1.JPEG", "="],
+  ["directory", {"author": "Gone", "author_id": "", "author_slug": "gone", "author_url": "", "date": {"$date": null}, "description": null, "extension": "mov", "filename": "clip", "height": 0, "id": "12", "schema": {"mainEntity": {"author": {"name": "Gone"}, "contentUrl": "https://simpcity.cr/data/xfmg/clip", "encodingFormat": "mov", "interactionStatistic": {"userInteractionCount": 1}, "name": "clip"}}, "size": null, "width": 0}],
+  ["url", "https://simpcity.cr/data/xfmg/clip", "="]
+ ],
+ "order": [2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/users/some.user.150/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/media/img_1-jpeg.10/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/media/clip-mp4.12/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/media/x.13/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaUserExtractor",
+ "directory": ["{category}", "Media", "{author_slug}"],
+ "error": ["TypeError", "can only concatenate str (not \"NoneType\") to str"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {"author_id": "150", "author_slug": "some.user"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/users/some.user.150/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaUserExtractor",
+ "directory": ["{category}", "Media", "{author_slug}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/users/some.user.150/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/media/a-b.1/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaAlbumExtractor",
+ "directory": ["{category}", "Media", "Albums", "{album[slug]} ({album[id]})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {"album": {"author": "Uploader", "author_id": "1", "author_slug": "up", "author_url": "https://simpcity.cr/members/up.1/", "comments": 4, "count": 1, "date": {"$date": "2025-12-01T00:00:00"}, "description": null, "id": "477", "likes": 2, "slug": "my-älbum", "title": "My Älbum", "url": "https://simpcity.cr/media/albums/my-%C3%A4lbum.477/", "views": 3}},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a", "id": "1"}],
+  ["url", "https://simpcity.cr/media/a-jpg.1/full", "="],
+  ["directory", {"extension": "jpg", "filename": "b", "id": "2"}],
+  ["url", "https://simpcity.cr/media/b-jpg.2/full", "="]
+ ],
+ "order": [1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/albums/my-%C3%A4lbum.477/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/media/albums/my-%C3%A4lbum.477/page-2"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-album"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaAlbumExtractor",
+ "directory": ["{category}", "Media", "Albums", "{album[slug]} ({album[id]})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {"album": {"author": "", "author_id": "", "author_slug": "", "author_url": "", "date": {"$date": "2025-12-01T00:00:00"}, "description": "about", "id": "5404", "slug": "", "title": "My Älbum", "url": "https://simpcity.cr/media/albums/5404/"}},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "b", "id": "2"}],
+  ["url", "https://simpcity.cr/media/b-jpg.2/full", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/albums/my-%C3%A4lbum.477/page-2"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-album"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaAlbumExtractor",
+ "directory": ["{category}", "Media", "Albums", "{album[slug]} ({album[id]})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {"album": {"author": "Uploader", "author_id": "1", "author_slug": "up", "author_url": "https://simpcity.cr/members/up.1/", "comments": 4, "count": 1, "date": {"$date": "2025-12-01T00:00:00"}, "description": null, "id": "477", "likes": 2, "slug": "my-älbum", "title": "My Älbum", "url": "https://simpcity.cr/media/albums/my-%C3%A4lbum.477/", "views": 3}},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a", "id": "1"}],
+  ["url", "https://simpcity.cr/media/a-jpg.1/full", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/albums/my-%C3%A4lbum.477/page-9999"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/media/albums/my-%C3%A4lbum.477/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-album"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaAlbumExtractor",
+ "directory": ["{category}", "Media", "Albums", "{album[slug]} ({album[id]})"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/albums/my-%C3%A4lbum.477/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-album"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaCategoryExtractor",
+ "directory": ["{category}", "Media", "Category", "{mcategory}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {"mcategory": "some.category", "mcategory_id": "2"},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "filename": "a", "id": "1"}],
+  ["url", "https://simpcity.cr/media/a-jpg.1/full", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/categories/some.category.2/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-category"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaCategoryExtractor",
+ "directory": ["{category}", "Media", "Category", "{mcategory}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {"mcategory": "some.category", "mcategory_id": "2"},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/categories/some.category.2/page-9"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-category"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "atfforum",
+ "class": "XenforoMediaItemExtractor",
+ "directory": ["{category}", "Media", "{author_slug|''}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "png", "filename": "1737485564664", "id": "224260"}],
+  ["url", "https://allthefallen.moe/forum/index.php?media/1737485564664-png.224260/full", "="]
+ ],
+ "order": [0, 0],
+ "requests": [],
+ "root": "https://allthefallen.moe/forum",
+ "status": 0,
+ "subcategory": "media-item"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaItemExtractor",
+ "directory": ["{category}", "Media", "{author_slug|''}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "Uploader", "author_id": "150", "author_slug": "up-loader", "author_url": "https://simpcity.cr/members/up-loader.150/", "comments": 13, "date": {"$date": null}, "description": null, "extension": "jpeg", "filename": "img_2", "height": 0, "id": "20", "likes": 12, "schema": {"mainEntity": {"author": {"name": "Uploader", "url": "https://simpcity.cr/members/up-loader.150/"}, "contentUrl": "https://simpcity.cr/data/xfmg/img_2.jpeg", "dateCreated": null, "interactionStatistic": [{"@type": "InteractionCounter", "userInteractionCount": 11}, {"@type": "InteractionCounter", "userInteractionCount": 12}, {"@type": "InteractionCounter", "userInteractionCount": 13}], "name": "img_2.jpeg", "width": null}}, "size": null, "views": 11, "width": 0}],
+  ["url", "https://simpcity.cr/data/xfmg/img_2.jpeg", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/img_2-jpeg.20/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-item"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoMediaItemExtractor",
+ "directory": ["{category}", "Media", "{author_slug|''}"],
+ "error": ["KeyError", "'name'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/media/img_2-jpeg.20/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "media-item"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoProfileExtractor",
+ "directory": ["{category}", "Profiles", "{profile[name]}"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"profile": {"avatar": "https://simpcity.cr/avatar.jpg", "date": {"$date": "2020-01-02T03:04:05"}, "description": "me", "follows": 5, "id": "195", "likes": 6, "name": "Some One", "slug": "some-one", "url": "https://simpcity.cr/members/some-one.195/"}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"https://x.example/1\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "1"}}],
+  ["queue", "https://x.example/1", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 1, "num": 1, "num_external": 1, "num_internal": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"https://x.example/1\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "1"}, "type": "external"}],
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"https://x.example/2\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "2"}}],
+  ["queue", "https://x.example/2", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 1, "num": 1, "num_external": 1, "num_internal": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"https://x.example/2\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "2"}, "type": "external"}],
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"https://x.example/3\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "3"}}],
+  ["queue", "https://x.example/3", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 1, "num": 1, "num_external": 1, "num_internal": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"https://x.example/3\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "3"}, "type": "external"}]
+ ],
+ "order": [1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/members/some-one.195/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/members/some-one.195/page-2"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "profile"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoProfileExtractor",
+ "directory": ["{category}", "Profiles", "{profile[name]}"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {"profile": {"avatar": null, "date": {"$date": null}, "description": null, "id": "196", "name": null, "slug": "söme", "url": "https://simpcity.cr/members/s%C3%B6me.196/"}},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"https://x.example/4\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "4"}}],
+  ["queue", "https://x.example/4", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 1, "num": 1, "num_external": 1, "num_internal": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"https://x.example/4\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "4"}, "type": "external"}],
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"https://x.example/3\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "3"}}],
+  ["queue", "https://x.example/3", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 1, "num": 1, "num_external": 1, "num_internal": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"https://x.example/3\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "3"}, "type": "external"}],
+  ["directory", {"count": 1, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"https://x.example/1\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "1"}}],
+  ["queue", "https://x.example/1", {"_http_expected_status": [403], "_http_validate": {"$func": true}, "count": 1, "num": 1, "num_external": 1, "num_internal": 0, "post": {"attachments": "", "author": "Poster", "author_id": "99", "author_slug": "poster", "author_url": "https://simpcity.cr/members/poster.99/", "content": "<div class=\"bbWrapper\"><a href=\"https://x.example/1\">x</a></div>\n\t</div>", "count": 1, "date": {"$date": "2024-02-03T03:05:06"}, "id": "1"}, "type": "external"}]
+ ],
+ "order": [1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/members/some-one.195/page-2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://simpcity.cr/members/some-one.195/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "profile"
+},
+{
+ "archive": "{id}",
+ "basecategory": "xenforo",
+ "category": "simpcity",
+ "class": "XenforoProfileExtractor",
+ "directory": ["{category}", "Profiles", "{profile[name]}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{post[id]}_{num:>02}{id:?_//}_{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://simpcity.cr/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://simpcity.cr/members/some-one.195/"}
+ ],
+ "root": "https://simpcity.cr",
+ "status": 0,
+ "subcategory": "profile"
+}]

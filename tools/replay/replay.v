@@ -431,8 +431,13 @@ fn plain(x Value, lazy bool) Value {
 		}
 		.dict {
 			res := new_dict()
-			for key, val in x.items() {
-				res.set(key, plain(val, key == '_fallback'))
+			for key in x.keys() {
+				val := x.get(key)
+				if val.kind == .iterator {
+					// as in record.py: something else can need the values, too
+					x.set(key, val.iter() or { [v('error: ${err.msg()}')] })
+				}
+				res.set(key, plain(x.get(key), key == '_fallback'))
 			}
 			return res
 		}

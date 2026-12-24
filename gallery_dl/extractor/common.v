@@ -550,10 +550,16 @@ pub fn (mut x Extractor) sleep(seconds f64, reason string) {
 // --------------------------------------------------------------------
 // login
 
-// input asks the user for a line of text; none at the end of the input.
+// input asks the user for a line of text; '' at the end of the input.
 pub fn (mut x Extractor) input(prompt string) !string {
+	return x.input_value(prompt)!.s
+}
+
+// input_value is input() where it matters that upstream returns None at the end of the input.
+pub fn (mut x Extractor) input_value(prompt string) !Value {
 	x.check_input_allowed(prompt)!
-	return os.input_opt(prompt) or { '' }
+	line := os.input_opt(prompt) or { return value.none_ }
+	return v(line)
 }
 
 // input_password asks the user for a line without showing it.

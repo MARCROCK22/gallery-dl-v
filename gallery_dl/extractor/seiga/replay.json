@@ -1,0 +1,99 @@
+{
+ "cases": [
+  {"url": "https://seiga.nicovideo.jp/seiga/im12345", "options": {"cookies": {"user_session": "abc"}},
+   "responses": [
+    {"url": "https://seiga.nicovideo.jp/seiga/im12345", "text": "<a href=\"/user/illust/123\"><span itemprop=\"title\">Some One</span></a><li class=\"date\"><span class=\"created\">2020年10月27日 12:34</span></li><h1 class=\"title\">A title</h1><p class=\"discription\">Some <b>text</b><br>here</p>"},
+    {"url": "https://seiga.nicovideo.jp/image/source/12345", "method": "HEAD", "status": 302, "reason": "Found", "headers": {"Location": "https://lohas.nicoseiga.jp/o/0a1b/1700000000/o/12345"}, "text": ""}
+   ]},
+  {"url": "https://lohas.nicoseiga.jp/priv/759a4e/1549727594/5977527", "options": {"cookies": {"user_session": "abc"}}, "skip": {"files": 1},
+   "responses": [
+    {"url": "https://seiga.nicovideo.jp/seiga/im5977527", "text": "<li class=\"date\"><span class=\"created\">27.10.2020</span></li>"}
+   ]},
+  {"url": "https://sp.seiga.nicovideo.jp/seiga/#!/im1", "options": {"cookies": {"user_session": "abc"}},
+   "responses": [
+    {"url": "https://seiga.nicovideo.jp/seiga/im1", "text": "<a href=\"/user/illust/123\"><span itemprop=\"title\">Some One</span></a><li class=\"date\"><span class=\"created\">2020年10月27日 12:34</span></li><h1 class=\"title\">A title</h1><p class=\"discription\">Some <b>text</b><br>here</p>"},
+    {"url": "https://seiga.nicovideo.jp/image/source/1", "method": "HEAD", "status": 302, "reason": "Found", "headers": {"Location": "https://account.nicovideo.jp/login?site=seiga"}, "text": ""}
+   ]},
+  {"url": "https://seiga.nicovideo.jp/seiga/im1", "options": {"cookies": {"user_session": "abc"}},
+   "responses": [
+    {"url": "https://seiga.nicovideo.jp/seiga/im1", "text": "<a href=\"/user/illust/123\"><span itemprop=\"title\">Some One</span></a><li class=\"date\"><span class=\"created\">2020年10月27日 12:34</span></li><h1 class=\"title\">A title</h1><p class=\"discription\">Some <b>text</b><br>here</p>"},
+    {"url": "https://seiga.nicovideo.jp/image/source/1", "text": ""}
+   ]},
+  {"url": "https://seiga.nicovideo.jp/seiga/im1", "options": {"cookies": {"user_session": "abc"}},
+   "responses": [
+    {"url": "https://seiga.nicovideo.jp/seiga/im1", "text": "<a href=\"/user/illust/123\"><span itemprop=\"title\">Some One</span></a><li class=\"date\"><span class=\"created\">2020年10月27日 12:34</span></li><h1 class=\"title\">A title</h1><p class=\"discription\">Some <b>text</b><br>here</p>"},
+    {"url": "https://seiga.nicovideo.jp/image/source/1", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://seiga.nicovideo.jp/seiga/im2", "options": {"cookies": {"user_session": "abc"}},
+   "responses": [
+    {"url": "https://seiga.nicovideo.jp/seiga/im2", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://seiga.nicovideo.jp/seiga/im3", "options": {"cookies": {"user_session": "abc"}},
+   "responses": [
+    {"url": "https://seiga.nicovideo.jp/seiga/im3", "text": "<html></html>"}
+   ]},
+  {"url": "https://seiga.nicovideo.jp/user/illust/123?x=1&sort=image_view&target=illust_all", "options": {"cookies": {"user_session": "abc"}},
+   "responses": [
+    {"url": "https://seiga.nicovideo.jp/user/illust/123?sort=image_view&page=1&target=illust_all", "text": "<img alt=\"Some One\" src=\"x\"><li class=\"user_message\"> Hello </li><span class=\"count \">9</span><span class=\"target_name\">すべて</span><span class=\"count \">41</span><li class=\"list_item no_trim\"><a href=\"/seiga/im1\"><ul><li class=\"title\">Title 1</li><li><span>x</span>10</li><li><span>x</span>11</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im2\"><ul><li class=\"title\">Title 2</li><li><span>x</span>20</li><li><span>x</span>21</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im3\"><ul><li class=\"title\">Title 3</li><li><span>x</span>30</li><li><span>x</span>31</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im4\"><ul><li class=\"title\">Title 4</li><li><span>x</span>40</li><li><span>x</span>41</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im5\"><ul><li class=\"title\">Title 5</li><li><span>x</span>50</li><li><span>x</span>51</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im6\"><ul><li class=\"title\">Title 6</li><li><span>x</span>60</li><li><span>x</span>61</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im7\"><ul><li class=\"title\">Title 7</li><li><span>x</span>70</li><li><span>x</span>71</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im8\"><ul><li class=\"title\">Title 8</li><li><span>x</span>80</li><li><span>x</span>81</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im9\"><ul><li class=\"title\">Title 9</li><li><span>x</span>90</li><li><span>x</span>91</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im10\"><ul><li class=\"title\">Title 10</li><li><span>x</span>100</li><li><span>x</span>101</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im11\"><ul><li class=\"title\">Title 11</li><li><span>x</span>110</li><li><span>x</span>111</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im12\"><ul><li class=\"title\">Title 12</li><li><span>x</span>120</li><li><span>x</span>121</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im13\"><ul><li class=\"title\">Title 13</li><li><span>x</span>130</li><li><span>x</span>131</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im14\"><ul><li class=\"title\">Title 14</li><li><span>x</span>140</li><li><span>x</span>141</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im15\"><ul><li class=\"title\">Title 15</li><li><span>x</span>150</li><li><span>x</span>151</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im16\"><ul><li class=\"title\">Title 16</li><li><span>x</span>160</li><li><span>x</span>161</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im17\"><ul><li class=\"title\">Title 17</li><li><span>x</span>170</li><li><span>x</span>171</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im18\"><ul><li class=\"title\">Title 18</li><li><span>x</span>180</li><li><span>x</span>181</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im19\"><ul><li class=\"title\">Title 19</li><li><span>x</span>190</li><li><span>x</span>191</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im20\"><ul><li class=\"title\">Title 20</li><li><span>x</span>200</li><li><span>x</span>201</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im21\"><ul><li class=\"title\">Title 21</li><li><span>x</span>210</li><li><span>x</span>211</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im22\"><ul><li class=\"title\">Title 22</li><li><span>x</span>220</li><li><span>x</span>221</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im23\"><ul><li class=\"title\">Title 23</li><li><span>x</span>230</li><li><span>x</span>231</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im24\"><ul><li class=\"title\">Title 24</li><li><span>x</span>240</li><li><span>x</span>241</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im25\"><ul><li class=\"title\">Title 25</li><li><span>x</span>250</li><li><span>x</span>251</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im26\"><ul><li class=\"title\">Title 26</li><li><span>x</span>260</li><li><span>x</span>261</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im27\"><ul><li class=\"title\">Title 27</li><li><span>x</span>270</li><li><span>x</span>271</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im28\"><ul><li class=\"title\">Title 28</li><li><span>x</span>280</li><li><span>x</span>281</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im29\"><ul><li class=\"title\">Title 29</li><li><span>x</span>290</li><li><span>x</span>291</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im30\"><ul><li class=\"title\">Title 30</li><li><span>x</span>300</li><li><span>x</span>301</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im31\"><ul><li class=\"title\">Title 31</li><li><span>x</span>310</li><li><span>x</span>311</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im32\"><ul><li class=\"title\">Title 32</li><li><span>x</span>320</li><li><span>x</span>321</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im33\"><ul><li class=\"title\">Title 33</li><li><span>x</span>330</li><li><span>x</span>331</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im34\"><ul><li class=\"title\">Title 34</li><li><span>x</span>340</li><li><span>x</span>341</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im35\"><ul><li class=\"title\">Title 35</li><li><span>x</span>350</li><li><span>x</span>351</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im36\"><ul><li class=\"title\">Title 36</li><li><span>x</span>360</li><li><span>x</span>361</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im37\"><ul><li class=\"title\">Title 37</li><li><span>x</span>370</li><li><span>x</span>371</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im38\"><ul><li class=\"title\">Title 38</li><li><span>x</span>380</li><li><span>x</span>381</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im39\"><ul><li class=\"title\">Title 39</li><li><span>x</span>390</li><li><span>x</span>391</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im40\"><ul><li class=\"title\">Title 40</li><li><span>x</span>400</li><li><span>x</span>401</li><li><span>x</span>x</li></ul></a></li> "},
+    {"url": "https://seiga.nicovideo.jp/user/illust/123?sort=image_view&page=2&target=illust_all", "text": "<img alt=\"Some One\" src=\"x\"><li class=\"user_message\"> Hello </li><span class=\"count \">9</span><span class=\"target_name\">すべて</span><span class=\"count \">41</span><li class=\"list_item no_trim\"><a href=\"/seiga/im41\"><ul><li class=\"title\">Title 41</li><li><span>x</span>410</li><li><span>x</span>411</li><li><span>x</span>x</li></ul></a></li> "},
+    {"url": "https://seiga.nicovideo.jp/image/source/*", "method": "HEAD", "status": 302, "reason": "Found", "headers": {"Location": "https://lohas.nicoseiga.jp/o/0a1b/1700000000/1"}, "text": ""}
+   ]},
+  {"url": "https://seiga.nicovideo.jp/user/illust/123", "options": {"cookies": {"user_session": "abc"}}, "skip": {"files": 81},
+   "responses": [
+    {"url": "https://seiga.nicovideo.jp/user/illust/123?page=3&target=illust_all", "text": "<img alt=\"Some One\" src=\"x\"><li class=\"user_message\"> Hello </li><span class=\"count \">9</span><span class=\"target_name\">すべて</span><span class=\"count \">41</span><li class=\"list_item no_trim\"><a href=\"/seiga/im1\"><ul><li class=\"title\">Title 1</li><li><span>x</span>10</li><li><span>x</span>11</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im2\"><ul><li class=\"title\">Title 2</li><li><span>x</span>20</li><li><span>x</span>21</li><li><span>x</span>x</li></ul></a></li> <li class=\"list_item no_trim\"><a href=\"/seiga/im3\"><ul><li class=\"title\">Title 3</li><li><span>x</span>30</li><li><span>x</span>31</li><li><span>x</span>x</li></ul></a></li> "},
+    {"url": "https://seiga.nicovideo.jp/image/source/2", "method": "HEAD", "status": 302, "reason": "Found", "headers": {"Location": "https://lohas.nicoseiga.jp/o/0a1b/1700000000/o/2"}, "text": ""},
+    {"url": "https://seiga.nicovideo.jp/image/source/3", "method": "HEAD", "status": 302, "reason": "Found", "headers": {"Location": "https://lohas.nicoseiga.jp/o/0a1b/1700000000/o/3"}, "text": ""}
+   ]},
+  {"url": "https://sp.seiga.nicovideo.jp/user/illust/123", "options": {"cookies": {"user_session": "abc"}},
+   "responses": [
+    {"url": "https://seiga.nicovideo.jp/user/illust/123?page=1&target=illust_all", "text": "<span class=\"count \">9</span>"}
+   ]},
+  {"url": "https://seiga.nicovideo.jp/user/illust/404", "options": {"cookies": {"user_session": "abc"}},
+   "responses": [
+    {"url": "https://seiga.nicovideo.jp/user/illust/404?page=1&target=illust_all", "text": "<p>ユーザー情報が取得出来ませんでした</p>"}
+   ]},
+  {"url": "https://seiga.nicovideo.jp/seiga/im1",
+   "responses": []},
+  {"url": "https://seiga.nicovideo.jp/seiga/im1", "options": {"username": "u@example.org", "password": "p w"}, "cache": {"seiga._login_impl-u@example.org": {"user_session": "cached"}},
+   "responses": [
+    {"url": "https://seiga.nicovideo.jp/seiga/im1", "text": "<a href=\"/user/illust/123\"><span itemprop=\"title\">Some One</span></a><li class=\"date\"><span class=\"created\">2020年10月27日 12:34</span></li><h1 class=\"title\">A title</h1><p class=\"discription\">Some <b>text</b><br>here</p>"},
+    {"url": "https://seiga.nicovideo.jp/image/source/1", "method": "HEAD", "status": 302, "reason": "Found", "headers": {"Location": "https://lohas.nicoseiga.jp/o/0a1b/1700000000/o/1"}, "text": ""}
+   ]},
+  {"url": "https://seiga.nicovideo.jp/seiga/im1", "options": {"username": "u@example.org", "password": "p w"},
+   "responses": [
+    {"url": "https://account.nicovideo.jp/login?site=seiga", "headers": {"Set-Cookie": ["nicosid=1; Path=/; Domain=.nicovideo.jp; Expires=Fri, 15 Jan 2027 12:00:00 GMT"]}, "text": "<form action=\"/login/redirector?site=seiga&amp;x=1\" method=\"POST\">"},
+    {"url": "https://account.nicovideo.jp/login/redirector?site=seiga&x=1", "method": "POST", "headers": {"Set-Cookie": ["user_session=secret; Path=/; Domain=.nicovideo.jp; Expires=Fri, 15 Jan 2027 12:00:00 GMT", "session_only=1; Path=/; Domain=.nicovideo.jp", "other=1; Path=/; Expires=Fri, 15 Jan 2027 12:00:00 GMT"]}, "text": ""},
+    {"url": "https://seiga.nicovideo.jp/seiga/im1", "text": "<a href=\"/user/illust/123\"><span itemprop=\"title\">Some One</span></a><li class=\"date\"><span class=\"created\">2020年10月27日 12:34</span></li><h1 class=\"title\">A title</h1><p class=\"discription\">Some <b>text</b><br>here</p>"},
+    {"url": "https://seiga.nicovideo.jp/image/source/1", "method": "HEAD", "status": 302, "reason": "Found", "headers": {"Location": "https://lohas.nicoseiga.jp/o/0a1b/1700000000/o/1"}, "text": ""}
+   ]},
+  {"url": "https://seiga.nicovideo.jp/seiga/im1", "options": {"username": "u@example.org", "password": "p w"},
+   "responses": [
+    {"url": "https://account.nicovideo.jp/login?site=seiga", "headers": {"Set-Cookie": ["nicosid=1; Path=/; Domain=.nicovideo.jp; Expires=Fri, 15 Jan 2027 12:00:00 GMT"]}, "text": "<form action=\"/login/redirector?site=seiga&amp;x=1\" method=\"POST\">"},
+    {"url": "https://account.nicovideo.jp/login/redirector?site=seiga&x=1", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "/login?message=cant_login"}, "text": ""},
+    {"url": "https://account.nicovideo.jp/login?message=cant_login", "text": ""}
+   ]},
+  {"url": "https://seiga.nicovideo.jp/seiga/im1", "options": {"username": "u@example.org", "password": "p w", "input": false},
+   "responses": [
+    {"url": "https://account.nicovideo.jp/login?site=seiga", "headers": {"Set-Cookie": ["nicosid=1; Path=/; Domain=.nicovideo.jp; Expires=Fri, 15 Jan 2027 12:00:00 GMT"]}, "text": "<form action=\"/login/redirector?site=seiga&amp;x=1\" method=\"POST\">"},
+    {"url": "https://account.nicovideo.jp/login/redirector?site=seiga&x=1", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "/mfa?site=seiga"}, "text": ""},
+    {"url": "https://account.nicovideo.jp/mfa?site=seiga", "text": "<span class=\"userAccount\">u***@example.org</span><form action=\"/mfa?a=1&amp;b=2\">"}
+   ]},
+  {"url": "https://seiga.nicovideo.jp/seiga/im1", "options": {"username": "u@example.org", "password": "p w", "input": true},
+   "responses": [
+    {"url": "https://account.nicovideo.jp/login?site=seiga", "headers": {"Set-Cookie": ["nicosid=1; Path=/; Domain=.nicovideo.jp; Expires=Fri, 15 Jan 2027 12:00:00 GMT"]}, "text": "<form action=\"/login/redirector?site=seiga&amp;x=1\" method=\"POST\">"},
+    {"url": "https://account.nicovideo.jp/login/redirector?site=seiga&x=1", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "/mfa?site=seiga"}, "text": ""},
+    {"url": "https://account.nicovideo.jp/mfa?site=seiga", "text": "<span class=\"userAccount\">u***@example.org</span><form action=\"/mfa?a=1&amp;b=2\">"},
+    {"url": "https://account.nicovideo.jp/mfa?a=1&b=2", "method": "POST", "text": "<p>Confirmation code is incorrect</p>"}
+   ]},
+  {"url": "https://seiga.nicovideo.jp/seiga/im1", "options": {"username": "u@example.org", "password": "p w", "input": true},
+   "responses": [
+    {"url": "https://account.nicovideo.jp/login?site=seiga", "headers": {"Set-Cookie": ["nicosid=1; Path=/; Domain=.nicovideo.jp; Expires=Fri, 15 Jan 2027 12:00:00 GMT"]}, "text": "<form action=\"/login/redirector?site=seiga&amp;x=1\" method=\"POST\">"},
+    {"url": "https://account.nicovideo.jp/login/redirector?site=seiga&x=1", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "/mfa?site=seiga"}, "text": ""},
+    {"url": "https://account.nicovideo.jp/mfa?site=seiga", "text": "<span class=\"userAccount\">u***@example.org</span><form action=\"/mfa?a=1&amp;b=2\">"},
+    {"url": "https://account.nicovideo.jp/mfa?a=1&b=2", "method": "POST", "status": 302, "reason": "Found", "headers": {"Location": "https://seiga.nicovideo.jp/", "Set-Cookie": ["user_session=secret; Path=/; Domain=.nicovideo.jp; Expires=Fri, 15 Jan 2027 12:00:00 GMT", "session_only=1; Path=/; Domain=.nicovideo.jp", "other=1; Path=/; Expires=Fri, 15 Jan 2027 12:00:00 GMT"]}, "text": ""},
+    {"url": "https://seiga.nicovideo.jp/", "text": "<p>Confirmation code is incorrect</p>"},
+    {"url": "https://seiga.nicovideo.jp/seiga/im1", "text": "<a href=\"/user/illust/123\"><span itemprop=\"title\">Some One</span></a><li class=\"date\"><span class=\"created\">2020年10月27日 12:34</span></li><h1 class=\"title\">A title</h1><p class=\"discription\">Some <b>text</b><br>here</p>"},
+    {"url": "https://seiga.nicovideo.jp/image/source/1", "method": "HEAD", "status": 302, "reason": "Found", "headers": {"Location": "https://lohas.nicoseiga.jp/o/0a1b/1700000000/o/1"}, "text": ""}
+   ]}
+ ]
+}

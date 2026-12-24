@@ -51,6 +51,7 @@ mut:
 	patterns map[string]&Regex
 }
 
+// It cannot be called `cache`, as the module. V bug: https://github.com/vlang/v/issues/35925
 const compiled = &Compiled{}
 
 // compile compiles a pattern. The error is the message of Python's re.error.

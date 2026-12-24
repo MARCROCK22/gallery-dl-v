@@ -348,6 +348,7 @@ pub fn (r &Response) attr(name string) ?value.Value {
 		'reason' { value.v(r.reason) }
 		'url' { value.v(r.url) }
 		'headers' { value.object(r.headers) }
+		'content' { value.bytes(r.content() or { return none }) }
 		'history' { value.list(r.history.map(value.object(it))) }
 		else { none }
 	}

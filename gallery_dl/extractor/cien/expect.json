@@ -1,0 +1,491 @@
+[{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 7, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "headline": "x", "name": "The name", "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456"}],
+  ["url", "https://m.example.org/1/image.png?px-time=1", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 7, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "png", "filename": "image", "headline": "x", "height": 600, "name": "The name", "num": 1, "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456", "type": "image", "url": "https://m.example.org/1/image.png?px-time=1", "width": 800}],
+  ["url", "https://m.example.org/2/image.png?px-time=1", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 7, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "png", "filename": "image", "headline": "x", "height": 0, "name": "The name", "num": 2, "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456", "type": "image", "url": "https://m.example.org/2/image.png?px-time=1", "width": 0}],
+  ["url", "https://m.example.org/v/video-web.mp4?px-time=1&amp;x=2", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 7, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "mp4", "filename": "My clip", "headline": "x", "height": 0, "name": "The name", "num": 3, "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456", "type": "video", "url": "https://m.example.org/v/video-web.mp4?px-time=1&amp;x=2", "width": 0}],
+  ["url", "https://m.example.org/d/upload/x.zip?px-time=1", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 7, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "zip", "filename": "The files v1.2", "headline": "x", "height": 0, "name": "The name", "num": 4, "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456", "type": "download", "url": "https://m.example.org/d/upload/x.zip?px-time=1", "width": 0}],
+  ["url", "", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 7, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "", "filename": "", "headline": "x", "height": 0, "name": "The name", "num": 5, "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456", "type": "download", "url": "", "width": 0}],
+  ["url", "https://m.example.org/g/a1.webp?x=1", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 7, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "webp", "file_id": "a1", "filename": "a1", "gallery_id": "77", "hash": "H1", "headline": "x", "height": 0, "name": "The name", "num": 6, "page": 0, "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456", "time": "1700000000", "type": "download", "url": "https://m.example.org/g/a1.webp?x=1", "width": 0}],
+  ["url", "https://m.example.org/g/22.webp?x=1", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 7, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "webp", "file_id": 22, "filename": "22", "gallery_id": "77", "hash": "H1", "headline": "x", "height": 0, "name": "The name", "num": 7, "page": 1, "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456", "time": "1700000000", "type": "download", "url": "https://m.example.org/g/22.webp?x=1", "width": 0}]
+ ],
+ "order": [4, 4, 4, 4, 4, 4, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/api/creator/gallery/images?hash=H1&gallery_id=77&time=1700000000"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/api/creator/gallery/imagePath?hash=H1&gallery_id=77&time=1700000000&page=0&file_id=a1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/api/creator/gallery/imagePath?hash=H1&gallery_id=77&time=1700000000&page=1&file_id=22"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 6, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "headline": "x", "name": "The name", "post_id": 456, "post_url": "https://ci-en.dlsite.com/creator/123/article/456"}],
+  ["url", "https://m.example.org/cover/image-1280-c.jpg", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 6, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "jpg", "filename": "image-1280-c", "headline": "x", "name": "The name", "num": 1, "post_id": 456, "post_url": "https://ci-en.dlsite.com/creator/123/article/456", "type": "cover", "url": "https://m.example.org/cover/image-1280-c.jpg"}],
+  ["url", "https://m.example.org/1/image.png?px-time=1", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 6, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "png", "filename": "image", "headline": "x", "height": 600, "name": "The name", "num": 2, "post_id": 456, "post_url": "https://ci-en.dlsite.com/creator/123/article/456", "type": "image", "url": "https://m.example.org/1/image.png?px-time=1", "width": 800}],
+  ["url", "https://m.example.org/2/image.png?px-time=1", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 6, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "png", "filename": "image", "headline": "x", "height": 0, "name": "The name", "num": 3, "post_id": 456, "post_url": "https://ci-en.dlsite.com/creator/123/article/456", "type": "image", "url": "https://m.example.org/2/image.png?px-time=1", "width": 0}],
+  ["url", "https://m.example.org/v/video-web.mp4?px-time=1&amp;x=2", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 6, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "mp4", "filename": "My clip", "headline": "x", "height": 0, "name": "The name", "num": 4, "post_id": 456, "post_url": "https://ci-en.dlsite.com/creator/123/article/456", "type": "video", "url": "https://m.example.org/v/video-web.mp4?px-time=1&amp;x=2", "width": 0}],
+  ["url", "https://m.example.org/d/upload/x.zip?px-time=1", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 6, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "zip", "filename": "The files v1.2", "headline": "x", "height": 0, "name": "The name", "num": 5, "post_id": 456, "post_url": "https://ci-en.dlsite.com/creator/123/article/456", "type": "download", "url": "https://m.example.org/d/upload/x.zip?px-time=1", "width": 0}],
+  ["url", "", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 6, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "", "filename": "", "headline": "x", "height": 0, "name": "The name", "num": 6, "post_id": 456, "post_url": "https://ci-en.dlsite.com/creator/123/article/456", "type": "download", "url": "", "width": 0}]
+ ],
+ "order": [1, 1, 1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "accepted_rating=r18g", "referer": "https://ci-en.dlsite.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.dlsite.com/creator/123/article/456"}
+ ],
+ "root": "https://ci-en.dlsite.com",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 3, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "headline": "x", "name": "The name", "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456"}],
+  ["url", "https://m.example.org/g/a1.webp?x=1", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 3, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "webp", "file_id": "a1", "filename": "a1", "gallery_id": "77", "hash": "H1", "headline": "x", "name": "The name", "num": 1, "page": 0, "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456", "time": "1700000000", "url": "https://m.example.org/g/a1.webp?x=1"}],
+  ["url", "https://m.example.org/g/a1.webp?x=1", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 3, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "webp", "file_id": "a1", "filename": "a1", "gallery_id": "77", "hash": "H1", "headline": "x", "name": "The name", "num": 2, "page": 0, "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456", "time": "1700000000", "url": "https://m.example.org/g/a1.webp?x=1"}],
+  ["url", "https://m.example.org/g/a1.webp?x=1", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 3, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "extension": "webp", "file_id": "a1", "filename": "a1", "gallery_id": "77", "hash": "H1", "headline": "x", "name": "The name", "num": 3, "page": 0, "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456", "time": "1700000000", "url": "https://m.example.org/g/a1.webp?x=1"}]
+ ],
+ "order": [7, 7, 7, 7],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/api/creator/gallery/images?hash=H1&gallery_id=77&time=1700000000"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/api/creator/gallery/imagePath?hash=H1&gallery_id=77&time=1700000000&page=0&file_id=a1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/api/creator/gallery/images?hash=H1&gallery_id=77&time=1700000000"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/api/creator/gallery/imagePath?hash=H1&gallery_id=77&time=1700000000&page=0&file_id=a1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/api/creator/gallery/images?hash=H1&gallery_id=77&time=1700000000"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/api/creator/gallery/imagePath?hash=H1&gallery_id=77&time=1700000000&page=0&file_id=a1"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "error": ["KeyError", "'text'"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/api/creator/gallery/images?hash=H1&gallery_id=77&time=1700000000"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/api/creator/gallery/imagePath?hash=H1&gallery_id=77&time=1700000000&page=0&file_id=a1"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 0, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "headline": "x", "name": "The name", "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "error": ["AttributeError", "'int' object has no attribute 'rstrip'"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 0, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "headline": "x", "name": "The name", "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456", "sameAs": []}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 0, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "headline": "x", "name": "The name", "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"@type": "Article", "count": 0, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "headline": "x", "name": "The name", "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456", "publisher": {"name": "Ci-en"}, "sameAs": []}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"@type": "Article", "author": ["x"], "count": 0, "date": {"$date": "2024-07-21T15:36:00"}, "datePublished": "2024-07-22T00:36:00+09:00", "headline": "x", "name": "The name", "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456", "publisher": {"name": "Ci-en"}, "sameAs": []}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"@type": "Article", "author": {"@type": "Person", "id": 123, "name": "Some One", "sameAs": ["a"]}, "count": 0, "date": {"$date": null}, "datePublished": "never", "headline": "x", "name": "The name", "post_id": 456, "post_url": "https://ci-en.net/creator/123/article/456"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "error": ["KeyError", "'datePublished'"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "error": ["KeyError", "'imgList'"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/api/creator/gallery/images?hash=H1&gallery_id=77&time=1700000000"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "error": ["HttpError", "'403 Forbidden' for 'https://ci-en.net/api/creator/gallery/images?hash=H1&gallery_id=77&time=1700000000'"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/api/creator/gallery/images?hash=H1&gallery_id=77&time=1700000000"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 4,
+ "subcategory": "article"
+},
+{
+ "archive": "{post_id}_{num}",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienArticleExtractor",
+ "directory": ["{category}", "{author[name]}", "{post_id} {name}"],
+ "error": ["NotFoundError", "Requested article could not be found"],
+ "filename": "{num:>02} {filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article/456"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 4,
+ "subcategory": "article"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienCreatorExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://ci-en.net/creator/1/article/1", {"_extractor": "CienArticleExtractor"}],
+  ["queue", "https://ci-en.net/creator/1/article/10", "="],
+  ["queue", "https://ci-en.net/creator/1/article/2", "="],
+  ["queue", "https://ci-en.net/creator/1/article/20", "="]
+ ],
+ "order": [1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article?mode=list&page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/creator/123/article?mode=list&page=2"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "creator"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienCreatorExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "/x", {"_extractor": "CienArticleExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/creator/123/article?mode=list&page=3&tag=a+b"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/creator/123/article?mode=list&page=4&tag=a+b"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "creator"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienRecentExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://ci-en.net/creator/1/article/1", {"_extractor": "CienArticleExtractor"}],
+  ["queue", "https://ci-en.net/creator/1/article/10", "="],
+  ["queue", "https://ci-en.net/creator/1/article/2", "="]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/mypage/recent?page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://ci-en.net/mypage/recent?page=2"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "recent"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienRecentExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "/x", {"_extractor": "CienArticleExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "accepted_rating=r18g", "referer": "https://ci-en.dlsite.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.dlsite.com/mypage/recent?page=1&a=1"}
+ ],
+ "root": "https://ci-en.dlsite.com",
+ "status": 0,
+ "subcategory": "recent"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienFollowingExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://ci-en.net/creator/1", {"_extractor": "CienCreatorExtractor"}],
+  ["queue", "https://ci-en.net/creator/2", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/mypage/subscription"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "cien",
+ "class": "CienFollowingExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://ci-en.net/creator/1", {"_extractor": "CienCreatorExtractor"}],
+  ["queue", "https://ci-en.net/creator/2", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://ci-en.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://ci-en.net/mypage/subscription/following"}
+ ],
+ "root": "https://ci-en.net",
+ "status": 0,
+ "subcategory": "following"
+}]

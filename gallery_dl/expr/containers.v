@@ -441,7 +441,7 @@ struct Keyed {
 }
 
 // sort_values is sorted(items, key=key, reverse=reverse).
-fn sort_values(items []Value, key Value, reverse bool) ![]Value {
+pub fn sort_values(items []Value, key Value, reverse bool) ![]Value {
 	mut a := []Keyed{cap: items.len}
 	for e in items {
 		a << Keyed{if given(key) && !key.is_none() { call_function(key, [e], none_)! } else { e }, e}

@@ -1,0 +1,84 @@
+{
+ "cases": [
+  {"url": "https://raddle.me/f/egg_irl/160845",
+   "responses": [
+    {"url": "https://raddle.me/f/egg_irl/160845", "text": "<head><meta property=\"og:title\" content=\"Tom &amp; Jerry\"><meta property=\"og:article:published_time\" content=\"2024-01-23T10:20:30+00:00\"><meta property=\"og:article:author\" content=\"user1\"><link rel=\"canonical\" href=\"https://raddle.me/f/egg_irl/160845/tom-jerry\"></head><h1 class=\"submission__title unheaderize inline\"><a href=\"https://uploads.example.org/images/30f4.PNG?a=1&amp;b=2\" class=\"x\">t</a></h1><span class=\"flair__label\">one</span><span class=\"flair__label\">two &lt;3</span><a href=\"https://uploads.example.org/images/30f4.PNG?a=1&amp;b=2\"\n     class=\"submission__image-link\"><img></a><div class=\"submission__body break-text text-flow\"><p>body</p></div>"}
+   ]},
+  {"url": "https://raddle.me/f/trans/177042/some-title", "options": {"save-link-post-body": true},
+   "responses": [
+    {"url": "https://raddle.me/f/trans/177042", "text": "<head><meta property=\"og:title\" content=\"Tom &amp; Jerry\"><meta property=\"og:article:published_time\" content=\"2024-01-23T10:20:30+00:00\"><meta property=\"og:article:author\" content=\"user1\"><link rel=\"canonical\" href=\"https://raddle.me/f/trans/177042/tom-jerry\"></head><h1 class=\"submission__title unheaderize inline\"><a href=\"https://uploads.example.org/images/30f4.png\" class=\"x\">t</a></h1><a href=\"https://uploads.example.org/images/30f4.png\"\n     class=\"submission__image-link\"><img></a><div class=\"submission__body break-text text-flow\"><p>body &amp; more</p></div>"}
+   ]},
+  {"url": "https://raddle.me/f/NonBinary/179017/x",
+   "responses": [
+    {"url": "https://raddle.me/f/NonBinary/179017", "text": "<head><meta property=\"og:title\" content=\"Tom &amp; Jerry\"><meta property=\"og:article:published_time\" content=\"soon\"><meta property=\"og:article:author\" content=\"user1\"><link rel=\"canonical\" href=\"https://raddle.me/f/NonBinary/179017/tom-jerry\"></head><h1 class=\"submission__title unheaderize inline\"><a href=\"/f/NonBinary/179017/x\" class=\"x\">t</a></h1><div class=\"submission__body break-text text-flow\"><p>text &amp; more</p></div>"}
+   ]},
+  {"url": "https://raddle.me/f/a/1",
+   "responses": [
+    {"url": "https://raddle.me/f/a/1", "text": "<head><meta property=\"og:title\" content=\"Tom &amp; Jerry\"><meta property=\"og:article:published_time\" content=\"2024-01-23T10:20:30+00:00\"><meta property=\"og:article:author\" content=\"user1\"><link rel=\"canonical\" href=\"https://raddle.me/f/a/1/tom-jerry\"></head><h1 class=\"submission__title unheaderize inline\"><a href=\"https://example.org/some/page.html\" class=\"x\">t</a></h1>"}
+   ]},
+  {"url": "https://raddle.me/f/a/2", "options": {"raddle": {"post": {"save-link-post-body": true}}},
+   "responses": [
+    {"url": "https://raddle.me/f/a/2", "text": "<head><meta property=\"og:title\" content=\"Tom &amp; Jerry\"><meta property=\"og:article:published_time\" content=\"2024-01-23T10:20:30+00:00\"><meta property=\"og:article:author\" content=\"user1\"><link rel=\"canonical\" href=\"https://raddle.me/f/a/2/tom-jerry\"></head><h1 class=\"submission__title unheaderize inline\"><a href=\"https://example.org/some/page\" class=\"x\">t</a></h1>"}
+   ]},
+  {"url": "https://raddle.me/f/a/3",
+   "responses": [
+    {"url": "https://raddle.me/f/a/3", "text": "<head><meta property=\"og:title\" content=\"Tom &amp; Jerry\"><meta property=\"og:article:published_time\" content=\"2024-01-23T10:20:30+00:00\"><meta property=\"og:article:author\" content=\"user1\"><link rel=\"canonical\" href=\"\"></head><h1 class=\"submission__title unheaderize inline\"><a href=\"/x\" class=\"x\">t</a></h1>"}
+   ]},
+  {"url": "https://raddle.me/f/a/4",
+   "responses": [
+    {"url": "https://raddle.me/f/a/4", "text": "<head><meta property=\"og:title\" content=\"Tom &amp; Jerry\"><meta property=\"og:article:published_time\" content=\"2024-01-23T10:20:30+00:00\"><meta property=\"og:article:author\" content=\"user1\"><link rel=\"canonical\" href=\"https://raddle.me/f/a/4/tom-jerry\"></head>"}
+   ]},
+  {"url": "postmill:https://post.example.org/f/a/5",
+   "responses": [
+    {"url": "https://post.example.org/f/a/5", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://raddle.me/160845",
+   "responses": [
+    {"url": "https://raddle.me/160845", "status": 302, "reason": "Found", "text": "", "headers": {"Location": "/f/egg_irl/160845/egg_irl"}, "method": "HEAD"}
+   ]},
+  {"url": "raddle.me/160846",
+   "responses": [
+    {"url": "https://raddle.me/160846", "status": 200, "reason": "OK", "text": "", "method": "HEAD"}
+   ]},
+  {"url": "https://raddle.me/",
+   "responses": [
+    {"url": "https://raddle.me/", "text": "<nav class=\"submission__nav\"><ul><li><a href=\"/f/a/1/x&amp;y\">c</a></li></ul></nav><nav class=\"submission__nav\"><ul><li><a href=\"/f/a/2/x&amp;y\">c</a></li></ul></nav><link rel=\"next\" href=\"https://raddle.me/?next%5Bid%5D=2&amp;x=1\">"},
+    {"url": "https://raddle.me/?next%5Bid%5D=2&x=1", "text": "<nav class=\"submission__nav\"><ul><li><a href=\"/f/a/3/x&amp;y\">c</a></li></ul></nav>"}
+   ]},
+  {"url": "https://raddle.me/all/top?t=week&x=1&next[id]=5&next[x=1&q=5",
+   "responses": [
+    {"url": "https://raddle.me/all/top?t=week&next%5Bid%5D=5", "text": "<nav class=\"submission__nav\"><ul><li><a href=\"/f/a/1/x&amp;y\">c</a></li></ul></nav>"}
+   ]},
+  {"url": "https://raddle.me/subscribed",
+   "responses": [
+    {"url": "https://raddle.me/subscribed", "status": 302, "reason": "Found", "text": "", "headers": {"Location": "/login"}},
+    {"url": "https://raddle.me/login", "text": "login"}
+   ]},
+  {"url": "https://raddle.me/featured",
+   "responses": [
+    {"url": "https://raddle.me/featured", "status": 302, "reason": "Found", "text": "", "headers": {"Location": "/all"}},
+    {"url": "https://raddle.me/all", "text": "<nav class=\"submission__nav\"><ul><li><a href=\"/f/a/4/x&amp;y\">c</a></li></ul></nav>"}
+   ]},
+  {"url": "https://raddle.me/f/traa/hot",
+   "responses": [
+    {"url": "https://raddle.me/f/traa/hot", "text": "<nav class=\"submission__nav\"><ul><li><a href=\"/f/a/5/x&amp;y\">c</a></li></ul></nav>"}
+   ]},
+  {"url": "https://raddle.me/f/traa?t=day",
+   "responses": [
+    {"url": "https://raddle.me/f/traa?t=day", "text": "<nav class=\"submission__nav\">no link</nav><nav class=\"submission__nav\"><ul><li><a href=\"/f/a/6/x&amp;y\">c</a></li></ul></nav>"}
+   ]},
+  {"url": "https://c32zjeghcp5tj3kb72pltz56piei66drc63vkhn5yixiyk4cmerrjtid.onion/user/Some_user/submissions?t=all&next[id]=1",
+   "responses": [
+    {"url": "https://c32zjeghcp5tj3kb72pltz56piei66drc63vkhn5yixiyk4cmerrjtid.onion/user/Some_user/submissions?t=all&next%5Bid%5D=1", "text": "<nav class=\"submission__nav\"><ul><li><a href=\"/f/a/7/x&amp;y\">c</a></li></ul></nav>"}
+   ]},
+  {"url": "https://raddle.me/tag/Trans/new",
+   "responses": [
+    {"url": "https://raddle.me/tag/Trans/new", "text": "nothing"}
+   ]},
+  {"url": "https://raddle.me/search?q=some+text&t=x&page=2",
+   "responses": [
+    {"url": "https://raddle.me/search?q=some+text&t=x", "text": "<nav class=\"submission__nav\"><ul><li><a href=\"/f/a/8/x&amp;y\">c</a></li></ul></nav><link rel=\"next\" href=\"https://raddle.me/search?q=some+text&amp;next%5Bid%5D=8\">"},
+    {"url": "https://raddle.me/search?q=some+text&next%5Bid%5D=8&q=some+text&t=x", "text": "<nav class=\"submission__nav\"><ul><li><a href=\"/f/a/9/x&amp;y\">c</a></li></ul></nav>"}
+   ]}
+ ]
+}

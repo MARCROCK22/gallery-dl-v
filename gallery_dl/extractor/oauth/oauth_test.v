@@ -162,6 +162,8 @@ fn test_find_browser() {
 	assert find_browser()?.args == ['--a=b c', '%s']
 
 	os.setenv('PATH', bin + ':/usr/bin:/bin', true)
+	// this one has to be running still when open() looks
+	os.write_file(os.join_path(bin, 'konqueror'), '#!/bin/sh\nexec sleep 5\n')!
 	for name in ['firefox', 'epiphany', 'konqueror'] {
 		os.setenv('BROWSER', name, true)
 		browser := find_browser()?

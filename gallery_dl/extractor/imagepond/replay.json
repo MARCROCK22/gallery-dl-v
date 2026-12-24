@@ -1,0 +1,44 @@
+{
+ "cases": [
+  {"url": "https://www.imagepond.net/i/AbCd",
+   "responses": [
+    {"url": "https://www.imagepond.net/i/AbCd", "text": "<meta property=\"og:title\" content=\"A &amp; b\"><meta property=\"og:type\" content=\"image\"><meta property=\"og:image\" content=\"https://media.example.org/2026/a%20b.jpg\"><meta property=\"og:image:width\" content=\"800\"><meta property=\"og:image:height\" content=\"600\"><span class=\"hidden sm:inline\">Jan 02, 2026</span><a href=\"/user/someone\">x</a>"}
+   ]},
+  {"url": "imagepond.net/video/old",
+   "responses": [
+    {"url": "https://www.imagepond.net/video/old", "status": 301, "reason": "Moved Permanently", "headers": {"Location": "/i/new"}, "text": ""},
+    {"url": "https://www.imagepond.net/i/new", "text": "<meta property=\"og:title\" content=\"Clip\"><meta property=\"og:type\" content=\"video.other\"><meta property=\"og:video\" content=\"https://media.example.org/2026/clip.mp4\"><meta property=\"og:video:type\" content=\"video/mp4\"><meta property=\"og:video:width\" content=\"1920\"><meta property=\"og:video:height\" content=\"1080\"><meta property=\"og:image\" content=\"https://media.example.org/2026/clip.jpg\"><span class=\"uppercase\">mp4</span> <span>12:34</span><span class=\"hidden sm:inline\">yesterday</span><a href=\"/user/someone\">x</a><a href=\"/a/ALB\"><span class=\"t\">Album &amp; one</span></a>"}
+   ]},
+  {"url": "https://www.imagepond.net/image/none",
+   "responses": [
+    {"url": "https://www.imagepond.net/image/none", "text": "nothing"}
+   ]},
+  {"url": "https://www.imagepond.net/img/none",
+   "responses": [
+    {"url": "https://www.imagepond.net/img/none", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://www.imagepond.net/album/ALB?x=1",
+   "responses": [
+    {"url": "https://www.imagepond.net/a/ALB?x=1", "text": "<h1 class=\"t\">Album &amp; one</h1><p><span>3 files</span>x = cond ? 'javascript:void(0)' : 'https://www.imagepond.net/i/1'x = cond ? 'javascript:void(0)' : 'https://www.imagepond.net/i/2'<a href=\"https://www.imagepond.net/a/ALB?page=2&amp;x=1\" rel=\"next\">next</a>"},
+    {"url": "https://www.imagepond.net/a/ALB?page=2&x=1", "text": "x = cond ? 'javascript:void(0)' : 'https://www.imagepond.net/i/3'<link rel=\"next\">"}
+   ]},
+  {"url": "https://www.imagepond.net/a/BLA",
+   "responses": [
+    {"url": "https://www.imagepond.net/a/BLA", "text": "x = cond ? 'javascript:void(0)' : 'https://www.imagepond.net/i/1'<span>many</span>"}
+   ]},
+  {"url": "https://www.imagepond.net/a/EMPTY",
+   "responses": [
+    {"url": "https://www.imagepond.net/a/EMPTY", "text": "<h1</h1>"}
+   ]},
+  {"url": "https://www.imagepond.net/user/someone",
+   "responses": [
+    {"url": "https://www.imagepond.net/user/someone", "text": "<a href=\"/i/1\"><a href=\"/i/1?x\"><a href=\"/i/2\"><a href=\"https://www.imagepond.net/user/someone?page=2\" rel=\"next\">"},
+    {"url": "https://www.imagepond.net/user/someone?page=2", "text": "<a href=\"/i/3\"><a href=\"https://www.imagepond.net/user/someone?page=3\" rel=\"next\""},
+    {"url": "https://www.imagepond.net/user/someone?page=3", "text": " rel=\"next\" href=\"x\">"}
+   ]},
+  {"url": "https://www.imagepond.net/other",
+   "responses": [
+    {"url": "https://www.imagepond.net/user/other", "text": "nothing"}
+   ]}
+ ]
+}

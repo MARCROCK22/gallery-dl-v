@@ -1,0 +1,31 @@
+{
+ "cases": [
+  {"url": "https://imgbox.com/g/12345abcde",
+   "responses": [
+    {"url": "https://imgbox.com/g/12345abcde", "text": "<h1>Some &amp; title - part - 3 images</h1><a href=\"/key00001\"><img alt=\"1\"></a><a href=\"/key00002\"><img alt=\"2\"></a><a href=\"/key00003\"><img alt=\"3\"></a><a href=\"/key00004\">x</a>"},
+    {"url": "https://imgbox.com/key00001", "text": "<a>x</a> &nbsp; 1 of 3 &nbsp; <img title=\"no\"><div class=\"image-container\"><img title=\"one.JPG\"></div><meta property=\"og:image\" content=\"https://images2.imgbox.com/aa/bb/1_o.jpg\">"},
+    {"url": "https://imgbox.com/key00002", "text": "nothing"},
+    {"url": "https://imgbox.com/key00003", "text": "<a>x</a> &nbsp; 3 of 3 &nbsp; <img title=\"no\"><div class=\"image-container\"><img title=\"three\"></div><meta property=\"og:image\" content=\"https://images2.imgbox.com/aa/bb/3_o.jpg\">"}
+   ]},
+  {"url": "www.imgbox.com/g/12345abcde",
+   "responses": [
+    {"url": "https://imgbox.com/g/12345abcde", "text": "The specified gallery could not be found."}
+   ]},
+  {"url": "https://imgbox.com/g/12345abcdf",
+   "responses": [
+    {"url": "https://imgbox.com/g/12345abcdf", "text": "<h1>untitled</h1>"}
+   ]},
+  {"url": "https://imgbox.com/1234abcd",
+   "responses": [
+    {"url": "https://imgbox.com/1234abcd", "text": "<div class=\"image-container\"><img title=\"a%20b.png\"></div><meta property=\"og:image\" content=\"https://images2.imgbox.com/aa/bb/1234abcd_o.png\">"}
+   ]},
+  {"url": "https://images3.imgbox.com/aa/bb/1234abcd_o.jpg",
+   "responses": [
+    {"url": "https://imgbox.com/1234abcd", "text": "nothing"}
+   ]},
+  {"url": "i.imgbox.com/1234abcd",
+   "responses": [
+    {"url": "https://imgbox.com/1234abcd", "text": "<a>x</a> &nbsp; 1 of 3 &nbsp; <img title=\"no\"><div class=\"image-container\"><img title=\"\"></div><meta property=\"og:image\" content=\"https://images2.imgbox.com/aa/bb/1_o.jpg\">"}
+   ]}
+ ]
+}

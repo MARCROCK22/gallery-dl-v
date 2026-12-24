@@ -138,7 +138,8 @@ pub fn (l &Logger) enabled(level int) bool {
 	return level >= (if l.level > 0 { l.level } else { the_root.level })
 }
 
-fn (l &Logger) log(level int, message string, exc_text string) {
+// log logs a message of any level, with the text of a traceback.
+pub fn (l &Logger) log(level int, message string, exc_text string) {
 	if hook := l.hook {
 		if !hook(level, message) {
 			return

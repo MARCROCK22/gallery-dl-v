@@ -86,6 +86,16 @@ pub fn (k Kind) class_name() string {
 	}
 }
 
+// kind_of is the kind that upstream's class of this name is.
+pub fn kind_of(class_name string) ?Kind {
+	$for kind in Kind.values {
+		if kind.value.class_name() == class_name {
+			return kind.value
+		}
+	}
+	return none
+}
+
 fn (k Kind) parent() Kind {
 	return match k {
 		.http, .authorization, .authentication, .not_found, .abort { .extraction }

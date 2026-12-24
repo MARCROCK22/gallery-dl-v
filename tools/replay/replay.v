@@ -360,6 +360,10 @@ fn plain(x Value, lazy bool) Value {
 			}
 			return res
 		}
+		.custom_none {
+			// record.py's plain() finds an iterator without anything in it
+			return new_list()
+		}
 		.bytes {
 			return value.dict({
 				'\$bytes': v(x.to_bytes().hex())

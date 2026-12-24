@@ -1,0 +1,92 @@
+{
+ "files": ["booru.py"],
+ "cases": [
+  {"url": "https://derpibooru.org/images/100",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/images/100", "json": {"image": {"id": 100, "created_at": "2024-01-02T03:04:05.123Z", "format": "png", "name": "name.100.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/100.png", "representations": {"full": "https://cdn.example.org/img/view/100__full.png"}}}}
+   ]},
+  {"url": "https://www.derpibooru.org/101",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/images/101", "json": {"image": {"id": 101, "created_at": "2024-01-02T03:04:05.123Z", "format": "svg", "name": "name.101.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/101.png", "representations": {"full": "https://cdn.example.org/img/view/101__full.png"}}}}
+   ]},
+  {"url": "https://derpibooru.org/102", "options": {"svg": false},
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/images/102", "json": {"image": {"id": 102, "created_at": "2024-01-02", "format": "svg", "name": "name.102.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/102.png"}}}
+   ]},
+  {"url": "https://derpibooru.org/103",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/images/103", "json": {"image": {"id": 103, "created_at": "2024-01-02T03:04:05.123Z", "format": "svg", "name": "name.103.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/103.png", "representations": null}}}
+   ]},
+  {"url": "https://derpibooru.org/104",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/images/104", "json": {"image": {"id": 104, "created_at": "2024-01-02T03:04:05.123Z", "format": "png", "name": "name.104.png", "tags": ["safe", "x"]}}}
+   ]},
+  {"url": "https://derpibooru.org/105",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/images/105", "json": {"image": {"id": 105, "created_at": "2024-01-02T03:04:05.123Z", "format": "svg", "name": "name.105.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/105.png", "representations": {"full": null}}}}
+   ]},
+  {"url": "https://derpibooru.org/106",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/images/106", "json": {"image": {"id": 106, "created_at": null, "format": "png", "name": "name.106.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/106.png", "representations": {"full": "https://cdn.example.org/img/view/106__full.png"}}}}
+   ]},
+  {"url": "https://derpibooru.org/107",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/images/107", "json": {"image": {"id": 107, "created_at": "2024-01-02T03:04:05.123Z", "name": "name.107.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/107.png", "representations": {"full": "https://cdn.example.org/img/view/107__full.png"}}}}
+   ]},
+  {"url": "https://derpibooru.org/108",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/images/108", "json": {}, "status": 429, "reason": "Too Many Requests"},
+    {"url": "https://derpibooru.org/api/v1/json/images/108", "json": {"image": {"id": 108, "created_at": "2024-01-02T03:04:05.123Z", "format": "png", "name": "name.108.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/108.png", "representations": {"full": "https://cdn.example.org/img/view/108__full.png"}}}}
+   ]},
+  {"url": "https://derpibooru.org/109",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/images/109", "json": {"error": "x"}, "status": 404, "reason": "Not Found"}
+   ]},
+  {"url": "https://derpibooru.org/110", "options": {"retries": 1},
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/images/110", "text": "", "status": 502, "reason": "Bad Gateway"}
+   ]},
+  {"url": "https://derpibooru.org/111",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/images/111", "text": "<html>"}
+   ]},
+  {"url": "https://derpibooru.org/search?q=one%2C+two&sf=score",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/search/images?q=one%2C+two&sf=score&filter_id=56027&page=1&per_page=50", "json": {"images": [{"id": 100, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/0.png"}, {"id": 99, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/1.png"}, {"id": 98, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/2.png"}, {"id": 97, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/3.png"}, {"id": 96, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/4.png"}, {"id": 95, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/5.png"}, {"id": 94, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/6.png"}, {"id": 93, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/7.png"}, {"id": 92, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/8.png"}, {"id": 91, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/9.png"}, {"id": 90, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/10.png"}, {"id": 89, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/11.png"}, {"id": 88, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/12.png"}, {"id": 87, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/13.png"}, {"id": 86, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/14.png"}, {"id": 85, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/15.png"}, {"id": 84, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/16.png"}, {"id": 83, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/17.png"}, {"id": 82, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/18.png"}, {"id": 81, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/19.png"}, {"id": 80, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/20.png"}, {"id": 79, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/21.png"}, {"id": 78, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/22.png"}, {"id": 77, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/23.png"}, {"id": 76, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/24.png"}, {"id": 75, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/25.png"}, {"id": 74, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/26.png"}, {"id": 73, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/27.png"}, {"id": 72, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/28.png"}, {"id": 71, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/29.png"}, {"id": 70, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/30.png"}, {"id": 69, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/31.png"}, {"id": 68, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/32.png"}, {"id": 67, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/33.png"}, {"id": 66, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/34.png"}, {"id": 65, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/35.png"}, {"id": 64, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/36.png"}, {"id": 63, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/37.png"}, {"id": 62, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/38.png"}, {"id": 61, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/39.png"}, {"id": 60, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/40.png"}, {"id": 59, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/41.png"}, {"id": 58, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/42.png"}, {"id": 57, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/43.png"}, {"id": 56, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/44.png"}, {"id": 55, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/45.png"}, {"id": 54, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/46.png"}, {"id": 53, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/47.png"}, {"id": 52, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/48.png"}, {"id": 51, "created_at": "2024-01-02T03:04:05Z", "format": "png", "view_url": "/v/49.png"}], "total": 51}},
+    {"url": "https://derpibooru.org/api/v1/json/search/images?q=one%2C+two&sf=score&filter_id=56027&page=2&per_page=50", "json": {"images": [{"id": 1, "created_at": "2024-01-02T03:04:05.123Z", "format": "png", "name": "name.1.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/1.png", "representations": {"full": "https://cdn.example.org/img/view/1__full.png"}}], "total": 51}}
+   ]},
+  {"url": "https://furbooru.org/search/?sf=score", "options": {"api-key": "KEY"}, "skip": {"files": 120},
+   "responses": [
+    {"url": "https://furbooru.org/api/v1/json/search/images?sf=score&key=KEY&page=3&per_page=50", "json": {"images": []}}
+   ]},
+  {"url": "https://ponybooru.org/tags/artist-colon-some+one-dash--dot--plus--fwslash--bwslash-%252Bx",
+   "responses": [
+    {"url": "https://ponybooru.org/api/v1/json/search/images?q=artist%3Asome+one-.%2B%2F%5C%2Bx&filter_id=3&page=1&per_page=50", "json": {"images": [{"id": 1, "created_at": "2024-01-02T03:04:05.123Z", "format": "png", "name": "name.1.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/1.png", "representations": {"full": "https://cdn.example.org/img/view/1__full.png"}}]}}
+   ]},
+  {"url": "philomena:https://booru.example.org/tags/x",
+   "responses": [
+    {"url": "https://booru.example.org/api/v1/json/search/images?q=x&filter_id=2&page=1&per_page=50", "json": {"images": [{"id": 1, "created_at": "2024-01-02T03:04:05.123Z", "format": "png", "name": "name.1.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/1.png", "representations": {"full": "https://cdn.example.org/img/view/1__full.png"}}]}}
+   ]},
+  {"url": "https://derpibooru.org/tags/x", "options": {"api-key": "KEY", "filter": 5},
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/search/images?q=x&key=KEY&filter_id=5&page=1&per_page=50", "json": {"images": [{"id": 1, "created_at": "2024-01-02T03:04:05.123Z", "format": "png", "name": "name.1.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/1.png", "representations": {"full": "https://cdn.example.org/img/view/1__full.png"}}]}}
+   ]},
+  {"url": "https://derpibooru.org/tags/y",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/search/images?q=y&filter_id=56027&page=1&per_page=50", "json": {"error": "x"}}
+   ]},
+  {"url": "https://derpibooru.org/galleries/1",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/search/galleries?q=id%3A1", "json": {"galleries": [{"id": 1, "title": "Some Gallery"}], "total": 1}},
+    {"url": "https://derpibooru.org/api/v1/json/search/images?sd=desc&sf=gallery_id%3A1&q=gallery_id%3A1&filter_id=56027&page=1&per_page=50", "json": {"images": [{"id": 3, "created_at": "2024-01-02T03:04:05.123Z", "format": "png", "name": "name.3.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/3.png", "representations": {"full": "https://cdn.example.org/img/view/3__full.png"}}, {"id": 2, "created_at": "2024-01-02T03:04:05.123Z", "format": "png", "name": "name.2.png", "tags": ["safe", "x"], "view_url": "https://cdn.example.org/img/view/2.png", "representations": {"full": "https://cdn.example.org/img/view/2__full.png"}}]}}
+   ]},
+  {"url": "https://derpibooru.org/galleries/2",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/search/galleries?q=id%3A2", "json": {"galleries": []}}
+   ]},
+  {"url": "https://derpibooru.org/galleries/3",
+   "responses": [
+    {"url": "https://derpibooru.org/api/v1/json/search/galleries?q=id%3A3", "json": {}}
+   ]}
+ ]
+}

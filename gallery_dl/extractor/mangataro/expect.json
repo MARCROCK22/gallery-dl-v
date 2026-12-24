@@ -1,0 +1,590 @@
+[{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": ["One", "Two"], "chapter": 12, "chapter_id": 345, "chapter_minor": "", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}],
+  ["url", "https://img.example.org/a/1.webp", {"author": ["One", "Two"], "chapter": 12, "chapter_id": 345, "chapter_minor": "", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "1", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 1, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}],
+  ["url", "https://img.example.org/a/2.webp", {"author": ["One", "Two"], "chapter": 12, "chapter_id": 345, "chapter_minor": "", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "2", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 2, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}]
+ ],
+ "order": [3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/auth/chapter-content?chapter_id=345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": ["One", "Two"], "chapter": 10, "chapter_id": 345, "chapter_minor": ".5", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": ""}],
+  ["url", "https://img.example.org/a/2.webp", {"author": ["One", "Two"], "chapter": 10, "chapter_id": 345, "chapter_minor": ".5", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "2", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 2, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": ""}],
+  ["url", "https://img.example.org/a/1.webp", {"author": ["One", "Two"], "chapter": 10, "chapter_id": 345, "chapter_minor": ".5", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "1", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 1, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": ""}]
+ ],
+ "order": [3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/auth/chapter-content?chapter_id=345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": ["One", "Two"], "chapter": 4, "chapter_id": 345, "chapter_minor": ".1", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": ""}],
+  ["url", "https://img.example.org/a/1.webp", {"author": ["One", "Two"], "chapter": 4, "chapter_id": 345, "chapter_minor": ".1", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "1", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 1, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": ""}],
+  ["url", "https://img.example.org/a/2.webp", {"author": ["One", "Two"], "chapter": 4, "chapter_id": 345, "chapter_minor": ".1", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "2", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 2, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": ""}]
+ ],
+ "order": [3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/auth/chapter-content?chapter_id=345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": ["One", "Two"], "chapter": 12, "chapter_id": 345, "chapter_minor": "", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 0, "cover": "https://img.example.org/c.webp", "date": {"$date": null}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}]
+ ],
+ "order": [3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/auth/chapter-content?chapter_id=345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": ["One", "Two"], "chapter": -1, "chapter_id": 345, "chapter_minor": "0.5", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}],
+  ["url", "https://img.example.org/a/1.webp", {"author": ["One", "Two"], "chapter": -1, "chapter_id": 345, "chapter_minor": "0.5", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "1", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 1, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}],
+  ["url", "https://img.example.org/a/2.webp", {"author": ["One", "Two"], "chapter": -1, "chapter_id": 345, "chapter_minor": "0.5", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "2", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 2, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}]
+ ],
+ "order": [3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/auth/chapter-content?chapter_id=345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/auth/chapter-content?chapter_id=345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'images'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/auth/chapter-content?chapter_id=345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": ["One", "Two"], "chapter": 3, "chapter_id": 345, "chapter_minor": ".0", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}],
+  ["url", "https://img.example.org/a/1.webp", {"author": ["One", "Two"], "chapter": 3, "chapter_id": 345, "chapter_minor": ".0", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "1", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 1, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}],
+  ["url", "https://img.example.org/a/2.webp", {"author": ["One", "Two"], "chapter": 3, "chapter_id": 345, "chapter_minor": ".0", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "2", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 2, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}]
+ ],
+ "order": [3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/auth/chapter-content?chapter_id=345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": ["One", "Two"], "chapter": 3, "chapter_id": 345, "chapter_minor": "e-05", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}],
+  ["url", "https://img.example.org/a/1.webp", {"author": ["One", "Two"], "chapter": 3, "chapter_id": 345, "chapter_minor": "e-05", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "1", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 1, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}],
+  ["url", "https://img.example.org/a/2.webp", {"author": ["One", "Two"], "chapter": 3, "chapter_id": 345, "chapter_minor": "e-05", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "2", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 2, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}]
+ ],
+ "order": [3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/auth/chapter-content?chapter_id=345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": ["One", "Two"], "chapter": 2, "chapter_id": 345, "chapter_minor": ".12346", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}],
+  ["url", "https://img.example.org/a/1.webp", {"author": ["One", "Two"], "chapter": 2, "chapter_id": 345, "chapter_minor": ".12346", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "1", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 1, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}],
+  ["url", "https://img.example.org/a/2.webp", {"author": ["One", "Two"], "chapter": 2, "chapter_id": 345, "chapter_minor": ".12346", "chapter_url": "https://mangataro.org/read/some-manga/ch12-345", "count": 2, "cover": "https://img.example.org/c.webp", "date": {"$date": "2025-08-13T01:02:03"}, "date_updated": {"$date": "2025-08-14T03:06:07"}, "description": "<div>Text & more", "extension": "webp", "filename": "2", "genre": ["Action", "Drama"], "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "page": 2, "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "The Title"}]
+ ],
+ "order": [3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/auth/chapter-content?chapter_id=345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "unsupported operand type(s) for -: 'str' and 'int'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["ValueError", "invalid literal for int() with base 10: 'five'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'split'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'position'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'url'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/manga/some-manga"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://mangataro.org/manga/some-manga'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/read/some-manga/ch12-345"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/manga/some-manga"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 4,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangataro.org/read/some-manga/chExtra-1", {"_extractor": "MangataroChapterExtractor", "author": ["One", "Two"], "chapter": 0, "chapter_id": 0, "chapter_minor": "", "cover": "https://img.example.org/c.webp", "description": "<div>Text & more", "genre": ["Action", "Drama"], "language": "en", "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "T Extra", "url": "https://mangataro.org/read/some-manga/chExtra-1"}],
+  ["queue", "https://mangataro.org/read/some-manga/ch1.-1", {"_extractor": "MangataroChapterExtractor", "author": ["One", "Two"], "chapter": 1, "chapter_id": 0, "chapter_minor": ".", "cover": "https://img.example.org/c.webp", "description": "<div>Text & more", "genre": ["Action", "Drama"], "language": "en", "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "T 1.", "url": "https://mangataro.org/read/some-manga/ch1.-1"}],
+  ["queue", "https://mangataro.org/read/some-manga/ch11-1", {"_extractor": "MangataroChapterExtractor", "author": ["One", "Two"], "chapter": 11, "chapter_id": 0, "chapter_minor": "", "cover": "https://img.example.org/c.webp", "description": "<div>Text & more", "genre": ["Action", "Drama"], "language": "en", "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "T 11", "url": "https://mangataro.org/read/some-manga/ch11-1"}],
+  ["queue", "https://mangataro.org/read/some-manga/ch12-1", {"_extractor": "MangataroChapterExtractor", "author": ["One", "Two"], "chapter": 12, "chapter_id": 99, "chapter_minor": "", "cover": "https://img.example.org/c.webp", "description": "<div>Text & more", "genre": ["Action", "Drama"], "language": "en", "manga": "Other", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "T 12", "url": "https://mangataro.org/read/some-manga/ch12-1"}],
+  ["queue", "https://mangataro.org/read/some-manga/ch12.5-1", {"_extractor": "MangataroChapterExtractor", "author": ["One", "Two"], "chapter": 12, "chapter_id": 100, "chapter_minor": ".5", "cover": "https://img.example.org/c.webp", "description": "<div>Text & more", "genre": ["Action", "Drama"], "language": "en", "manga": "Some | Manga", "manga_id": "789", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "Some Magazine", "status": "Ongoing", "tags": ["Action", "Boys & Girls"], "title": "T 12.5", "url": "https://mangataro.org/read/some-manga/ch12.5-1"}]
+ ],
+ "order": [4, 4, 4, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/manga/some-manga", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/auth/manga-chapters?manga_id=789&offset=0&limit=500&order=DESC&_t=5391003747e2a5bd&_ts=1768478400"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/auth/manga-chapters?manga_id=789&offset=2&limit=500&order=DESC&_t=5391003747e2a5bd&_ts=1768478400"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://mangataro.org/auth/manga-chapters?manga_id=789&offset=502&limit=500&order=DESC&_t=5391003747e2a5bd&_ts=1768478400"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangataro.org/read/some-manga/ch2-1", {"_extractor": "MangataroChapterExtractor", "author": ["One", "Two"], "chapter": 2, "chapter_id": 0, "chapter_minor": "", "cover": "https://img.example.org/c.webp", "description": "", "genre": ["Action", "Drama"], "language": "en", "manga": "Some | Manga", "manga_id": "", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "", "status": "Ongoing", "tags": [], "title": "T 2", "url": "https://mangataro.org/read/some-manga/ch2-1"}],
+  ["queue", "https://mangataro.org/read/some-manga/ch1-1", {"_extractor": "MangataroChapterExtractor", "author": ["One", "Two"], "chapter": 1, "chapter_id": 0, "chapter_minor": "", "cover": "https://img.example.org/c.webp", "description": "", "genre": ["Action", "Drama"], "language": "en", "manga": "Some | Manga", "manga_id": "", "manga_url": "https://mangataro.org/manga/some-manga", "publisher": "", "status": "Ongoing", "tags": [], "title": "T 1", "url": "https://mangataro.org/read/some-manga/ch1-1"}]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/manga/some-manga", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/auth/manga-chapters?manga_id=&offset=0&limit=500&order=DESC&_t=5391003747e2a5bd&_ts=1768478400"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'partition'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/manga/some-manga", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/auth/manga-chapters?manga_id=789&offset=0&limit=500&order=DESC&_t=5391003747e2a5bd&_ts=1768478400"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'url'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/manga/some-manga", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/auth/manga-chapters?manga_id=789&offset=0&limit=500&order=DESC&_t=5391003747e2a5bd&_ts=1768478400"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'chapters'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/manga/some-manga"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/manga/some-manga", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/auth/manga-chapters?manga_id=789&offset=0&limit=500&order=DESC&_t=5391003747e2a5bd&_ts=1768478400"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/manga/some-manga"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'split'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/manga/some-manga"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'rpartition'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/manga/some-manga"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangataro",
+ "class": "MangataroMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'url'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangataro.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://mangataro.org/manga/some-manga"}
+ ],
+ "root": "https://mangataro.org",
+ "status": 0,
+ "subcategory": "manga"
+}]

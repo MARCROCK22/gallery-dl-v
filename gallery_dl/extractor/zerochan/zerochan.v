@@ -105,7 +105,7 @@ fn (mut x Zerochan) login_impl(username string, password string) !Value {
 		return exception.authentication()
 	}
 
-	return extractor.cookie_list(response.cookies)
+	return extractor.cookie_jar(response.cookies)
 }
 
 fn (mut x Zerochan) parse_entry_html(entry_id Value) !Value {

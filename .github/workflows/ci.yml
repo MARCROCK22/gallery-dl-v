@@ -24,6 +24,7 @@ jobs:
         run: v fmt -verify main.v gallery_dl tools
       - name: Build
         run: v -o gallery-dl . && ./gallery-dl --version
+      - run: pip install -q jinja2==3.1.6
       - name: Tests
         run: tools/test.sh
       - name: Extractors

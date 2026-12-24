@@ -1,0 +1,42 @@
+{
+ "cases": [
+  {"url": "https://blog1.hatenablog.com/entry/2024/01/02/030405",
+   "responses": [
+    {"url": "https://blog1.hatenablog.com/entry/2024/01/02/030405", "text": "<body class=\"page-entry\"><article class=\"no-entry\">x</article><article class=\"entry\"><time datetime=\"2024-01-02T03:04:05Z\">x</time><a href=\"https://blog1.hatenablog.com/entry/2024/01/02/030405?a=1&amp;b=2\">One &amp; two</a><div class=\"entry-content hatenablog-entry\"><img src=\"https://cdn.example.org/a/20240102030405.jpg\" class=\"hatena-fotolife\" alt=\"x\"><img src=\"https://cdn.example.org/icon.png\"><img  class=\"hatena-fotolife\" src=\"https://cdn.example.org/b%20c.png?a=1&amp;b=2\"></div></article>"}
+   ]},
+  {"url": "hatenablog:https://blog.example.org/entry/abc?x=1#frag",
+   "responses": [
+    {"url": "https://blog.example.org/entry/abc", "text": "<body>nothing</body>"}
+   ]},
+  {"url": "blog2.hatenadiary.com/entry/1",
+   "responses": [
+    {"url": "https://blog2.hatenadiary.com/entry/1", "text": "<body><article class=\"entry\"><time datetime=\"yesterday\">x</time><a href=\"https://blog2.hatenadiary.com/about\">No path</a><div class=\"entry-content hatenablog-entry\"></div></article>"}
+   ]},
+  {"url": "https://blog1.hatenablog.com/?page=170&q=dropped&page=3#top",
+   "responses": [
+    {"url": "https://blog1.hatenablog.com/?page=170", "text": "<body class=\"page-index\"><article class=\"no-entry\">x</article><article class=\"entry\"><time datetime=\"2024-01-02T03:04:05Z\">x</time><a href=\"https://blog1.hatenablog.com/entry/1\">First</a><div class=\"entry-content hatenablog-entry\"><img src=\"https://cdn.example.org/a/20240102030405.jpg\" class=\"hatena-fotolife\" alt=\"x\"><img src=\"https://cdn.example.org/icon.png\"><img  class=\"hatena-fotolife\" src=\"https://cdn.example.org/b%20c.png?a=1&amp;b=2\"></div></article><article class=\"entry\"><time datetime=\"2024-01-02T03:04:05Z\">x</time><a href=\"https://blog1.hatenablog.com/entry/2\">Second</a><div class=\"entry-content hatenablog-entry\"></div></article><span class=\"pager-next\">\n <a href=\"https://blog1.hatenablog.com/?page=160&amp;x=1\" rel=\"next\">next</a></span>"},
+    {"url": "https://blog1.hatenablog.com/?page=160&x=1", "text": "<body class=\"page-index\"><article class=\"entry\"><time datetime=\"2024-01-02T03:04:05Z\">x</time><a href=\"https://blog1.hatenablog.com/entry/3\">Third</a><div class=\"entry-content hatenablog-entry\"><img src=\"https://cdn.example.org/a/20240102030405.jpg\" class=\"hatena-fotolife\" alt=\"x\"><img src=\"https://cdn.example.org/icon.png\"><img  class=\"hatena-fotolife\" src=\"https://cdn.example.org/b%20c.png?a=1&amp;b=2\"></div></article><article class=\"cut\">no end"}
+   ]},
+  {"url": "https://blog3.hateblo.jp",
+   "responses": [
+    {"url": "https://blog3.hateblo.jp/", "text": "<body >empty"}
+   ]},
+  {"url": "https://blog1.hatenablog.com/archive/2024/01?page=2&q=1",
+   "responses": [
+    {"url": "https://blog1.hatenablog.com/archive/2024/01?page=2", "text": "<body class=\"page-archive globalheader\"><section class=\"archive-entry a\"><a class=\"entry-title-link\" href=\"https://blog1.hatenablog.com/entry/1?a&amp;b\">x</a></section><section class=\"archive-entry\"><a class=\"entry-title-link\" href=\"https://blog1.hatenablog.com/entry/2\">x</a></section><span class=\"pager-next\"><a href=\"https://blog1.hatenablog.com/archive/2024/01?page=3\">next</a></span>"},
+    {"url": "https://blog1.hatenablog.com/archive/2024/01?page=3", "text": "<body class=\"page-archive\"><section class=\"archive-entry\"><a class=\"entry-title-link\" href=\"https://blog1.hatenablog.com/entry/3\">x</a></section>"}
+   ]},
+  {"url": "hatenablog:https://blog.example.org/archive/category/a%20b",
+   "responses": [
+    {"url": "https://blog.example.org/archive/category/a%20b", "text": "<body class=\"page-archive\">"}
+   ]},
+  {"url": "https://blog1.hatenablog.com/search?q=some+thing&page=2&x=1",
+   "responses": [
+    {"url": "https://blog1.hatenablog.com/search?q=some+thing&page=2", "text": "<body class=\"page-search page-archive\"><section class=\"archive-entry\"><a class=\"entry-title-link\" href=\"https://blog1.hatenablog.com/entry/9\">x</a></section>"}
+   ]},
+  {"url": "https://blog1.hatenablog.com/entry/missing",
+   "responses": [
+    {"url": "https://blog1.hatenablog.com/entry/missing", "status": 404, "reason": "Not Found", "text": ""}
+   ]}
+ ]
+}

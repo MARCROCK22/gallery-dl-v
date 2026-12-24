@@ -6,7 +6,9 @@
 // (also works for hentai-img-xxx.com and porn-image.com)
 module hentaicosplays
 
-import gallery_dl.extractor { Class, Instance }
+import gallery_dl.extractor { Class, Instance, Site }
+import gallery_dl.text
+import gallery_dl.value { Emit, Value, v }
 
 const family = extractor.new_family('hentaicosplays', [
 	Instance{
@@ -36,6 +38,44 @@ pub const classes = [
 		family:        family
 		pattern:       r'/(?:image|story)/([\w-]+)'
 		example:       'https://hentai-cosplay-xxx.com/image/TITLE/'
-		new:           extractor.unported
+		new:           fn () Site {
+			return &HentaicosplaysGallery{}
+		}
 	},
 ]
+
+struct HentaicosplaysGallery {
+	extractor.GalleryExtractor
+mut:
+	slug string
+}
+
+fn (mut x HentaicosplaysGallery) setup() ! {
+	x.slug = x.group(-1)
+	x.page_url = '${x.root}/story/${x.slug}/'
+}
+
+fn (mut x HentaicosplaysGallery) init() ! {
+	x.session.headers.set('Referer', x.page_url)
+}
+
+fn (mut x HentaicosplaysGallery) items() ! {
+	extractor.gallery_items(mut x)!
+}
+
+fn (mut x HentaicosplaysGallery) metadata(page string) !Value {
+	title, _, _ := text.rpartition(text.extr(page, '<title>', '</title>'), ' Story Viewer - ')
+	_, _, host := text.partition(x.root, '://')
+	name, _, _ := text.rpartition(host, '.')
+	return value.dict({
+		'title': v(text.unescape(title))
+		'slug':  v(x.slug)
+		'site':  v(name)
+	})
+}
+
+fn (mut x HentaicosplaysGallery) images(page string, emit Emit) ! {
+	for url in text.extract_iter(page, '<amp-img class="auto-style" src="', '"') {
+		emit(extractor.image(url.replace_once('http:', 'https:')))!
+	}
+}

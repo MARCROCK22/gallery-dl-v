@@ -1,0 +1,121 @@
+[{
+ "archive": "{post[id_slug]}_{id}",
+ "basecategory": "",
+ "category": "imgpile",
+ "class": "ImgpilePostExtractor",
+ "directory": ["{category}", "{post[author]}", "{post[title]} ({post[id_slug]})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 2, "post": {"author": "someone", "count": 2, "id": 12, "id_slug": "AbCdEfG", "score": 34, "tags": ["one", "two & three"], "title": "A & b", "views": 1234}}],
+  ["url", "https://cdn.imgpile.com/f/slug1.png", {"count": 2, "extension": "png", "filename": "slug1", "id": 1, "id_slug": "slug1", "num": 1, "post": {"author": "someone", "count": 2, "id": 12, "id_slug": "AbCdEfG", "score": 34, "tags": ["one", "two & three"], "title": "A & b", "views": 1234}, "url": "https://cdn.imgpile.com/f/slug1.png"}],
+  ["url", "https://cdn.imgpile.com/f/slug2.png", {"count": 2, "extension": "png", "filename": "slug2", "id": 2, "id_slug": "slug2", "num": 2, "post": {"author": "someone", "count": 2, "id": 12, "id_slug": "AbCdEfG", "score": 34, "tags": ["one", "two & three"], "title": "A & b", "views": 1234}, "url": "https://cdn.imgpile.com/f/slug2.png"}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgpile.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgpile.com/p/AbCdEfG"}
+ ],
+ "root": "https://imgpile.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id_slug]}_{id}",
+ "basecategory": "",
+ "category": "imgpile",
+ "class": "ImgpilePostExtractor",
+ "directory": ["{category}", "{post[author]}", "{post[title]} ({post[id_slug]})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"count": 0, "post": {"author": "", "count": 0, "id": 0, "id_slug": "none", "score": 0, "tags": [], "title": "", "views": 0}}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgpile.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgpile.com/p/none"}
+ ],
+ "root": "https://imgpile.com",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id_slug]}_{id}",
+ "basecategory": "",
+ "category": "imgpile",
+ "class": "ImgpilePostExtractor",
+ "directory": ["{category}", "{post[author]}", "{post[title]} ({post[id_slug]})"],
+ "error": ["HttpError", "'404 Not Found' for 'https://imgpile.com/p/gone'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://imgpile.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgpile.com/p/gone"}
+ ],
+ "root": "https://imgpile.com",
+ "status": 4,
+ "subcategory": "post"
+},
+{
+ "archive": "{post[id_slug]}_{id}",
+ "basecategory": "",
+ "category": "imgpile",
+ "class": "ImgpileUserExtractor",
+ "directory": ["{category}", "{post[author]}", "{post[title]} ({post[id_slug]})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {"total": 3},
+ "log": [],
+ "messages": [
+  ["queue", "https://imgpile.com/p/aaa", {"_extractor": "ImgpilePostExtractor", "id": 1, "slug": "aaa"}],
+  ["queue", "https://imgpile.com/p/bbb", {"_extractor": "ImgpilePostExtractor", "id": 2, "slug": "bbb"}],
+  ["queue", "https://imgpile.com/p/ccc", {"_extractor": "ImgpilePostExtractor", "id": 3, "slug": "ccc"}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "referer": "https://imgpile.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgpile.com/api/v1/posts?limit=100&sort=latest&period=all&visibility=public&username=some%2520one"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://imgpile.com/api/v1/posts?page=2"}
+ ],
+ "root": "https://imgpile.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{post[id_slug]}_{id}",
+ "basecategory": "",
+ "category": "imgpile",
+ "class": "ImgpileUserExtractor",
+ "directory": ["{category}", "{post[author]}", "{post[title]} ({post[id_slug]})"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {"total": 0},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "referer": "https://imgpile.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgpile.com/api/v1/posts?limit=100&sort=latest&period=all&visibility=public&username=empty"}
+ ],
+ "root": "https://imgpile.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{post[id_slug]}_{id}",
+ "basecategory": "",
+ "category": "imgpile",
+ "class": "ImgpileUserExtractor",
+ "directory": ["{category}", "{post[author]}", "{post[title]} ({post[id_slug]})"],
+ "error": ["KeyError", "'meta'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "application/json", "accept-language": "en-US,en;q=0.5", "content-type": "application/json", "referer": "https://imgpile.com/", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", "sec-fetch-site": "same-origin", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://imgpile.com/api/v1/posts?limit=100&sort=latest&period=all&visibility=public&username=broken"}
+ ],
+ "root": "https://imgpile.com",
+ "status": 0,
+ "subcategory": "user"
+}]

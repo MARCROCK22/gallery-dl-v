@@ -227,10 +227,10 @@ fn test_encode_latin1() ! {
 	assert false
 }
 
-fn test_header_bytes() ? {
+fn test_header_bytes() {
 	// bytes are sent as they are
 	h := HeaderMap(value.dict({
 		'Referer': value.bytes([u8(`a`), 0xfc])
 	})).headers()
-	assert h.get('Referer')? == 'aü'
+	assert h.get_or('Referer', '') == 'aü'
 }

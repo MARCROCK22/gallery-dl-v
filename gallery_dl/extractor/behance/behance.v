@@ -9,7 +9,7 @@ module behance
 
 import gallery_dl.dt
 import gallery_dl.exception
-import gallery_dl.extractor { Class, Site }
+import gallery_dl.extractor { Class, RequestArgs, Site }
 import gallery_dl.text
 import gallery_dl.util
 import gallery_dl.value { Emit, Value, new_dict, new_list, v }
@@ -78,7 +78,7 @@ mut:
 
 fn (mut x Behance) init() ! {
 	x.bcp = x.cookies.get('bcp', 'www.behance.net') or {
-		bcp := '4c34489d-914c-46cd-b44c-dfd0e661136d'
+		bcp := util.generate_uuid()
 		x.cookies.set('bcp', bcp, 'www.behance.net')
 		bcp
 	}
@@ -95,15 +95,48 @@ fn gallery_urls(mut s GalleriesSite) ! {
 	})!
 }
 
-fn (mut x Behance) request_graphql(endpoint string, variables Value) !Value {
+fn (mut x Behance) request_html(url string) !string {
+	mut args := RequestArgs{
+		headers: {
+			'Accept':         'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+			'Sec-Fetch-Dest': 'document'
+			'Sec-Fetch-Mode': 'navigate'
+			'Sec-Fetch-Site': 'none'
+			'Sec-Fetch-User': '?1'
+			'Priority':       'u=0, i'
+		}
+		cookies: {
+			'gk_suid': '50010966'
+			'gki':     'feature_progressive_profile:false,'
+			'gpv':     'behance.net:profile:default'
+		}
+	}
+
+	response := x.request(url, args) or {
+		exc := exception.get(err) or { return err }
+		if !exc.kind.is_a(.http) || exc.status != 403 {
+			return err
+		}
+		val := text.extr(exc.response.text(), 'js_challenge_value=', ';')
+		if val == '' {
+			return err
+		}
+
+		args.interval = false
+		x.cookies.set('js_challenge_value', val, 'www.behance.net')
+		return x.request(url, args)!.text()
+	}
+	return response.text()
+}
+
+fn (mut x Behance) request_graphql(opname string, variables Value) !Value {
 	url := x.root + '/v3/graphql'
 	headers := {
-		'Origin':           x.root
 		'X-BCP':            x.bcp
 		'X-Requested-With': 'XMLHttpRequest'
 	}
 	data := value.dict({
-		'query':     v(graphql[endpoint])
+		'query':     v(graphql[opname])
 		'variables': variables
 	})
 
@@ -160,18 +193,13 @@ fn update(data Value) ! {
 struct BehanceGallery {
 	Behance
 mut:
-	gallery_id string
-	modules    []string
+	modules []string
 }
 
 // File is the URL of a file, and the module that it is from.
 struct File {
 	url     string
 	module_ Value
-}
-
-fn (mut x BehanceGallery) setup() ! {
-	x.gallery_id = x.group(0)
 }
 
 fn (mut x BehanceGallery) init() ! {
@@ -203,14 +231,8 @@ fn (mut x BehanceGallery) items() ! {
 
 // get_gallery_data collects the gallery info dict.
 fn (mut x BehanceGallery) get_gallery_data() !Value {
-	url := '${x.root}/gallery/${x.gallery_id}/a'
-	cookies := {
-		'gk_suid':          '14118261'
-		'gki':              'feature_3_in_1_checkout_test:false,hire_browse_get_quote_cta_ab_test:false,feature_hire_dashboard_services_ab_test:false,feature_show_details_jobs_row_ab_test:false,feature_ai_freelance_project_create_flow:false,'
-		'ilo0':             'true'
-		'originalReferrer': ''
-	}
-	page := x.request(url, cookies: cookies)!.text()
+	url := '${x.root}/gallery/${x.group(0)}/a'
+	page := x.request_html(url)!
 
 	data := util.json_loads(text.extr(page, 'id="beconfig-store_state">', '</script>'))!
 	project := data.at('project', 'project')!
@@ -346,12 +368,6 @@ fn rendition_url(renditions Value) !string {
 // BehanceUser is for a user's galleries from www.behance.net.
 struct BehanceUser {
 	Behance
-mut:
-	user string
-}
-
-fn (mut x BehanceUser) setup() ! {
-	x.user = x.group(0)
 }
 
 fn (mut x BehanceUser) items() ! {
@@ -361,7 +377,7 @@ fn (mut x BehanceUser) items() ! {
 fn (mut x BehanceUser) galleries(emit Emit) ! {
 	endpoint := 'GetProfileProjects'
 	variables := value.dict({
-		'username': v(x.user)
+		'username': v(x.group(0))
 		'after':    v('MAo=') // "0" in base64
 	})
 
@@ -372,22 +388,17 @@ fn (mut x BehanceUser) galleries(emit Emit) ! {
 			emit(node)!
 		}
 
-		if !items.at('pageInfo', 'hasNextPage')!.truthy() {
-			return
+		info := items.at('pageInfo')!
+		if !info.at('hasNextPage')!.truthy() {
+			break
 		}
-		variables.set('after', items.at('pageInfo', 'endCursor')!)
+		variables.set('after', info.at('endCursor')!)
 	}
 }
 
 // BehanceCollection is for a collection's galleries from www.behance.net.
 struct BehanceCollection {
 	Behance
-mut:
-	collection_id string
-}
-
-fn (mut x BehanceCollection) setup() ! {
-	x.collection_id = x.group(0)
 }
 
 fn (mut x BehanceCollection) items() ! {
@@ -399,7 +410,7 @@ fn (mut x BehanceCollection) galleries(emit Emit) ! {
 	variables := value.dict({
 		'afterItem':                v('MAo=') // "0" in base64
 		'firstItem':                v(40)
-		'id':                       v(x.collection_id).to_int()!
+		'id':                       v(x.group(0)).to_int()!
 		'shouldGetItems':           v(true)
 		'shouldGetMoodboardFields': v(false)
 		'shouldGetRecommendations': v(false)
@@ -413,9 +424,10 @@ fn (mut x BehanceCollection) galleries(emit Emit) ! {
 			emit(node.at('entity')!)!
 		}
 
-		if !items.at('pageInfo', 'hasNextPage')!.truthy() {
-			return
+		info := items.at('pageInfo')!
+		if !info.at('hasNextPage')!.truthy() {
+			break
 		}
-		variables.set('afterItem', items.at('pageInfo', 'endCursor')!)
+		variables.set('afterItem', info.at('endCursor')!)
 	}
 }

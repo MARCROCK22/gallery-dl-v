@@ -209,17 +209,20 @@ fn (mut x User) posts(emit Emit) ! {
 	mut page := 1
 
 	for {
-		posts := x.request_json(url,
+		data := x.request_json(url,
 			params: value.dict({
 				'p': v(page)
 			})
-		)!.at('posts')!
+		)!
+		posts := data.at('posts')!
+
 		for post in posts.iter()! {
 			emit(post)!
 		}
 
-		if posts.len() < 20 {
-			return
+		pages := (data.at('total_count')!.int() - 1) / 20 + 1
+		if posts.len() == 0 || page >= pages {
+			break
 		}
 		page++
 	}

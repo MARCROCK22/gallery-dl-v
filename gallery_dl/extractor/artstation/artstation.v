@@ -352,7 +352,6 @@ fn (mut x Artstation) get_user_info(username string) !Value {
 fn (mut x Artstation) pagination(url string, params_ Value, json Value, emit Emit) ! {
 	mut headers := {
 		'Accept': 'application/json, text/plain, */*'
-		'Origin': x.root
 	}
 
 	mut params := params_
@@ -397,11 +396,7 @@ fn (mut x Artstation) pagination(url string, params_ Value, json Value, emit Emi
 
 fn (mut x Artstation) init_csrf_token() !string {
 	url := x.root + '/api/v2/csrf_protection/token.json'
-	headers := {
-		'Accept': '*/*'
-		'Origin': x.root
-	}
-	return x.request_json(url, method: 'POST', headers: headers, json: new_dict())!.at('public_csrf_token')!.str()
+	return x.request_json(url, method: 'POST', json: new_dict())!.at('public_csrf_token')!.str()
 }
 
 // no_cache causes a cache miss to prevent Cloudflare 'optimizations'

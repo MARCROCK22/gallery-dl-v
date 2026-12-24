@@ -89,7 +89,9 @@ pub const classes = [
 		archive_fmt:   '{user}/{type}/{id}'
 		pattern:       base_pattern + '/((?:channels|users|model|pornstar)/[^/?#]+)/(?:avatar|ba(nner|ckground))'
 		example:       'https://www.pornhub.com/model/USER/avatar'
-		new:           extractor.unported
+		new:           fn () Site {
+			return &Asset{}
+		}
 	},
 ]
 
@@ -140,13 +142,8 @@ fn (mut x Pornhub) pagination(user string, path_ string, emit fn (string) !) ! {
 struct Gallery {
 	Pornhub
 mut:
-	gallery_id string
-	first      string
-	token      string
-}
-
-fn (mut x Gallery) setup() ! {
-	x.gallery_id = x.group(0)
+	first string
+	token string
 }
 
 fn (mut x Gallery) items() ! {
@@ -169,7 +166,8 @@ fn (mut x Gallery) items() ! {
 }
 
 fn (mut x Gallery) metadata() !Value {
-	mut extr := text.extract_from(x.request('${x.root}/album/${x.gallery_id}')!.text())
+	gid := x.group(0)
+	mut extr := text.extract_from(x.request('${x.root}/album/${gid}')!.text())
 
 	page_title := extr.get('<title>', '</title>')
 	x.token = extr.get('data-token="', '"')
@@ -182,7 +180,7 @@ fn (mut x Gallery) metadata() !Value {
 	return value.dict({
 		'user':    v(text.unescape(value.slice(user, 0, -14)))
 		'gallery': value.dict({
-			'id':    v(text.parse_int(x.gallery_id))
+			'id':    v(text.parse_int(gid))
 			'title': v(text.unescape(title))
 			'score': v(text.parse_int(score.all_before('%')))
 			'views': v(text.parse_int(views.all_before(' ')))
@@ -192,7 +190,8 @@ fn (mut x Gallery) metadata() !Value {
 }
 
 fn (mut x Gallery) images() ![]Value {
-	url := '${x.root}/api/v1/album/${x.gallery_id}/show_album_json'
+	gid := x.group(0)
+	url := '${x.root}/api/v1/album/${gid}/show_album_json'
 	data := x.request_json(url,
 		params: value.dict({
 			'token': v(x.token)
@@ -207,7 +206,7 @@ fn (mut x Gallery) images() ![]Value {
 		if exception.name(err) != 'KeyError' {
 			return err
 		}
-		x.log.warning('${x.gallery_id}: Unable to ensure correct file order')
+		x.log.warning('${gid}: Unable to ensure correct file order')
 		return images.values()
 	}
 }
@@ -230,19 +229,14 @@ fn (x &Gallery) sorted(images Value) ![]Value {
 // Gif is for pornhub.com gifs
 struct Gif {
 	Pornhub
-mut:
-	gallery_id string
-}
-
-fn (mut x Gif) setup() ! {
-	x.gallery_id = x.group(0)
 }
 
 fn (mut x Gif) items() ! {
-	mut extr := text.extract_from(x.request('${x.root}/gif/${x.gallery_id}')!.text())
+	gid := x.group(0)
+	mut extr := text.extract_from(x.request('${x.root}/gif/${gid}')!.text())
 
 	gif := value.dict({
-		'id':        v(x.gallery_id)
+		'id':        v(gid)
 		'tags':      v(extr.get("data-context-tag='", "'").split(','))
 		'title':     v(extr.get('"name": "', '"'))
 		'url':       v(extr.get('"contentUrl": "', '"'))
@@ -265,6 +259,8 @@ struct User {
 fn (mut x User) items() ! {
 	base := '${x.root}/${x.group(0)}/'
 	x.dispatch_extractors([
+		['PornhubAssetExtractor', base + 'avatar', 'avatar'],
+		['PornhubAssetExtractor', base + 'background', 'background'],
 		['PornhubPhotosExtractor', base + 'photos'],
 		['PornhubGifsExtractor', base + 'gifs'],
 	],
@@ -278,26 +274,63 @@ struct Listing {
 	cls_name string // of the extractor for an item
 	begin    string // what is before the ID of an item
 	path_    string // of an item
-mut:
-	user string
-	path string
-}
-
-fn (mut x Listing) setup() ! {
-	x.user, x.path = x.group(0), x.group(1)
 }
 
 fn (mut x Listing) items() ! {
 	data := value.dict({
 		'_extractor': v(x.cls_name)
 	})
-	x.pagination(x.user, x.path, fn [mut x, data] (page string) ! {
+	base := x.root + x.path_
+	x.pagination(x.group(0), x.group(1), fn [mut x, data, base] (page string) ! {
 		ids := text.extract_iter(page, x.begin, '"')
 		for gid in ids {
-			x.yield_queue(x.root + x.path_ + gid, data)!
+			x.yield_queue(base + gid, data)!
 		}
 		if ids.len == 0 {
 			return value.stop_iteration()
 		}
 	}) or { value.stopped(err)! }
+}
+
+// Asset is for a pornhub user's avatar & banner
+struct Asset {
+	Pornhub
+}
+
+fn (mut x Asset) setup() ! {
+	x.set_category(x.cls.category, if x.group(1) != '' { 'background' } else { 'avatar' })
+}
+
+fn (mut x Asset) items() ! {
+	page := x.request('${x.root}/${x.group(0)}')!.text()
+
+	offset, needle := if x.group(1) != '' {
+		5, 'coverPictureDefault'
+	} else {
+		6, 'getAvatar'
+	}
+
+	mut src := text.extr(page, 'id="${needle}" src="', '"')
+	if src == '' {
+		return
+	}
+	src = text.unescape(src)
+	id := if src.count('/') >= 8 {
+		value.slice(text.rsplit(src, '/', 2)[1], offset)
+	} else {
+		start := (src.last_index(')') or { -1 }) + 1
+		if end := src.last_index('.') {
+			if start < end { src[start..end] } else { '' }
+		} else {
+			value.slice(src[start..], 0, -1) // upstream's src[start:-1]
+		}
+	}
+	_, _, user := text.partition(text.extr(page, '<h1', '<'), '>')
+	data := text.nameext_from_url(src, value.dict({
+		'id':   v(id)
+		'type': v(x.subcategory)
+		'user': v(text.strip(user))
+	}))
+	x.yield_directory(data)!
+	x.yield_url(src, data)!
 }

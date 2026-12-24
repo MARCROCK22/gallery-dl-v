@@ -40,7 +40,7 @@ pub mut:
 	geobypass            string
 	request_interval     string // seconds, or a range of them: '0.5-1.5'
 	request_interval_min f64
-	request_interval_429 string = '60'
+	request_interval_429 string = '60.0'
 	// pattern is what the URLs match. It follows the one of the family, if there is one.
 	pattern      string
 	family       &Family = unsafe { nil }

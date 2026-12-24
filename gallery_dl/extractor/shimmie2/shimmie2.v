@@ -49,6 +49,9 @@ const family = extractor.new_family('shimmie2', [
 	},
 ])
 
+// base_pattern is what follows the domain in the patterns of all classes.
+const base_pattern = r'/(?:index\.php\?q=/?)?'
+
 // site is what the classes have in common.
 const site = Class{
 	basecategory: 'shimmie2'
@@ -63,7 +66,7 @@ pub const classes = [
 		name:          'Shimmie2TagExtractor'
 		subcategory:   'tag'
 		directory_fmt: ['{category}', '{search_tags}']
-		pattern:       r'post/list/([^/?#]+)(?:/(\d+))?'
+		pattern:       base_pattern + r'post/list/([^/?#]+)(?:/(\d+))?'
 		example:       'https://vidya.pics/post/list/TAG/1'
 		new:           extractor.unported
 	},
@@ -71,7 +74,7 @@ pub const classes = [
 		...site
 		name:        'Shimmie2PostExtractor'
 		subcategory: 'post'
-		pattern:     r'post/view/(\d+)'
+		pattern:     base_pattern + r'post/view/(\d+)'
 		example:     'https://vidya.pics/post/view/12345'
 		new:         extractor.unported
 	},

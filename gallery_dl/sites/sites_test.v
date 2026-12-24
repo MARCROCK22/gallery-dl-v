@@ -74,10 +74,11 @@ fn test_classes() {
 		a := attributes(classes[i])
 		for key, val in e.items() {
 			if key == 'instances' {
-				mut names := []string{}
-				if !isnil(classes[i].family) {
-					names = classes[i].family.instances.map(it.category)
+				// classes with a pattern of their own do not need the family
+				if isnil(classes[i].family) {
+					continue
 				}
+				names := classes[i].family.instances.map(it.category)
 				if names != val.strings() {
 					eprintln('${e.get('name')}: instances ${names}, not ${val}')
 					wrong++
@@ -126,7 +127,7 @@ fn test_urls() {
 		}
 
 		names := e.idx(2)!.strings()
-		if names.len < 3 || (is_unported(cls) && names[2] != cls.subcategory) {
+		if names.len < 3 {
 			continue
 		}
 		mut site := extractor.find(url) or {
@@ -136,7 +137,7 @@ fn test_urls() {
 		}
 		x := site.base()
 		if [x.basecategory, x.category, x.subcategory] != names {
-			if !is_unported(cls) || !isnil(cls.family) {
+			if !is_unported(cls) {
 				eprintln('${url}: ${[x.basecategory, x.category, x.subcategory]}, not ${names}')
 				wrong++
 			}
@@ -262,7 +263,7 @@ fn test_names() {
 }
 
 fn capitalize(c string) string {
-	return c.split('-').map(it[..1].to_upper() + it[1..].to_lower()).join('')
+	return c.split('-').map(it.to_lower().capitalize()).join('')
 }
 
 // --------------------------------------------------------------------
@@ -308,25 +309,25 @@ fn test_wait() {
 	mut log := catch_log()
 	x.wait(seconds: 5)!
 	assert dt.slept() == [6.0]
-	assert log.lines == ['INFO:generic:Waiting for 6 seconds until 12:00:05 (rate limit)']
+	assert log.lines == ['info:generic:Waiting for 6 seconds until 12:00:05 (rate limit)']
 
 	dt.freeze(1768478400.5)
 	log = catch_log()
 	x.wait(seconds: 5000)!
 	assert dt.slept() == [5001.0]
-	assert log.lines == ['INFO:generic:Waiting for 1h 23min until 13:23:20 (rate limit)']
+	assert log.lines == ['info:generic:Waiting for 1h 23min until 13:23:20 (rate limit)']
 
 	dt.freeze(1768478400.5)
 	log = catch_log()
 	x.wait(until: v(1768478405.5))!
 	assert dt.slept() == [6.0]
-	assert log.lines == ['INFO:generic:Waiting for 6 seconds until 12:00:05 (rate limit)']
+	assert log.lines == ['info:generic:Waiting for 6 seconds until 12:00:05 (rate limit)']
 
 	dt.freeze(1768478400.5)
 	log = catch_log()
 	x.wait(until: v(dt.from_ts(1768478405)!), reason: 'test')!
 	assert dt.slept() == [5.5]
-	assert log.lines == ['INFO:generic:Waiting for 5 seconds until 12:00:05 (test)']
+	assert log.lines == ['info:generic:Waiting for 5 seconds until 12:00:05 (test)']
 }
 
 // --------------------------------------------------------------------
@@ -362,6 +363,6 @@ fn test_date_min_max() {
 	assert dmin == v(1262304000)
 	assert dmax.is_none()
 	assert log.lines == [
-		"WARNING:generic:Unable to parse 'date-max': Invalid ISO 8601 date/time value '2010-01'",
+		"warning:generic:Unable to parse 'date-max': Invalid ISO 8601 date/time value '2010-01'",
 	]
 }

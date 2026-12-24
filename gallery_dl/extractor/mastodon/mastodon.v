@@ -43,6 +43,9 @@ const family = extractor.new_family('mastodon', [
 	},
 ])
 
+// base_pattern is what follows the domain in the patterns of all classes.
+const base_pattern = '(?:/web)?'
+
 // site is what the classes have in common.
 const site = Class{
 	basecategory:  'mastodon'
@@ -57,7 +60,7 @@ pub const classes = [
 		...site
 		name:        'MastodonUserExtractor'
 		subcategory: 'user'
-		pattern:     '/(?:@|users/)([^/?#]+)(?:/media)?/?\$'
+		pattern:     base_pattern + '/(?:@|users/)([^/?#]+)(?:/media)?/?\$'
 		example:     'https://mastodon.social/@USER'
 		new:         extractor.unported
 	},
@@ -65,7 +68,7 @@ pub const classes = [
 		...site
 		name:        'MastodonBookmarkExtractor'
 		subcategory: 'bookmark'
-		pattern:     '/bookmarks'
+		pattern:     base_pattern + '/bookmarks'
 		example:     'https://mastodon.social/bookmarks'
 		new:         extractor.unported
 	},
@@ -73,7 +76,7 @@ pub const classes = [
 		...site
 		name:        'MastodonFavoriteExtractor'
 		subcategory: 'favorite'
-		pattern:     '/favourites'
+		pattern:     base_pattern + '/favourites'
 		example:     'https://mastodon.social/favourites'
 		new:         extractor.unported
 	},
@@ -81,7 +84,7 @@ pub const classes = [
 		...site
 		name:        'MastodonListExtractor'
 		subcategory: 'list'
-		pattern:     r'/lists/(\w+)'
+		pattern:     base_pattern + r'/lists/(\w+)'
 		example:     'https://mastodon.social/lists/12345'
 		new:         extractor.unported
 	},
@@ -89,7 +92,7 @@ pub const classes = [
 		...site
 		name:        'MastodonHashtagExtractor'
 		subcategory: 'hashtag'
-		pattern:     r'/tags/(\w+)'
+		pattern:     base_pattern + r'/tags/(\w+)'
 		example:     'https://mastodon.social/tags/NAME'
 		new:         extractor.unported
 	},
@@ -97,7 +100,7 @@ pub const classes = [
 		...site
 		name:        'MastodonFollowingExtractor'
 		subcategory: 'following'
-		pattern:     '/(?:@|users/)([^/?#]+)/following'
+		pattern:     base_pattern + '/(?:@|users/)([^/?#]+)/following'
 		example:     'https://mastodon.social/@USER/following'
 		new:         extractor.unported
 	},
@@ -105,7 +108,7 @@ pub const classes = [
 		...site
 		name:        'MastodonStatusExtractor'
 		subcategory: 'status'
-		pattern:     '/(?:@[^/?#]+|(?:users/[^/?#]+/)?(?:statuses|notice|objects()))/(?!following)([^/?#]+)'
+		pattern:     base_pattern + '/(?:@[^/?#]+|(?:users/[^/?#]+/)?(?:statuses|notice|objects()))/(?!following)([^/?#]+)'
 		example:     'https://mastodon.social/@USER/12345'
 		new:         extractor.unported
 	},

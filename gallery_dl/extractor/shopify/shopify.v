@@ -67,6 +67,9 @@ const family = extractor.new_family('shopify', [
 	},
 ])
 
+// base_pattern is what follows the domain in the patterns of all classes.
+const base_pattern = '(?:/[a-z]{2}(?:-[^/?#]+)?)?'
+
 // site is what the classes have in common.
 const site = Class{
 	basecategory: 'shopify'
@@ -81,7 +84,7 @@ pub const classes = [
 		name:          'ShopifyCollectionExtractor'
 		subcategory:   'collection'
 		directory_fmt: ['{category}', '{collection[title]}']
-		pattern:       r'(/collections/[\w-]+)/?(?:$|[?#])'
+		pattern:       base_pattern + r'(/collections/[\w-]+)/?(?:$|[?#])'
 		example:       'https://www.fashionnova.com/collections/TITLE'
 		new:           extractor.unported
 	},
@@ -90,7 +93,7 @@ pub const classes = [
 		name:          'ShopifyProductExtractor'
 		subcategory:   'product'
 		directory_fmt: ['{category}', 'Products']
-		pattern:       r'((?:/collections/[\w-]+)?/products/[\w-]+)'
+		pattern:       base_pattern + r'((?:/collections/[\w-]+)?/products/[\w-]+)'
 		example:       'https://www.fashionnova.com/collections/TITLE/products/NAME'
 		new:           extractor.unported
 	},

@@ -119,7 +119,9 @@ pub const classes = [
 		subcategory: 'reposts'
 		pattern:     base_pattern + r'/([^/?#]+)/reposts(?!\w)'
 		example:     'https://x.com/USER/reposts'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &TwitterFeed{ source: .reposts }
+		}
 	},
 	Class{
 		...site
@@ -137,7 +139,9 @@ pub const classes = [
 		subcategory: 'articles'
 		pattern:     base_pattern + r'/([^/?#]+)/articles(?!\w)'
 		example:     'https://x.com/USER/articles'
-		new:         extractor.unported
+		new:         fn () Site {
+			return &TwitterFeed{ source: .articles }
+		}
 	},
 	Class{
 		...site
@@ -316,13 +320,17 @@ struct Twitter {
 	extractor.Extractor
 mut:
 	api             &TwitterAPI = unsafe { nil }
+	metadata_user   bool
+	showreplies     bool
 	unavailable     bool
+	showmore        bool
 	textonly        bool
 	retweets        Value
 	replies         Value
 	twitpic         bool
 	pinned          bool
 	quoted          bool
+	quoted_expand   bool
 	ads             bool
 	cards           Value
 	cards_blacklist Value
@@ -347,8 +355,6 @@ interface TwitterSite {
 	Site
 mut:
 	twitter() &Twitter
-	// metadata returns general metadata.
-	metadata() !Value
 	// tweets emits all relevant tweet objects.
 	tweets(emit Emit) !
 	transform_tweet(tweet Value) !Value
@@ -359,13 +365,17 @@ fn (mut x Twitter) twitter() &Twitter {
 }
 
 fn (mut x Twitter) init() ! {
+	x.metadata_user = x.config('metadata-user', v(false)).truthy()
+	x.showreplies = x.config('showreplies', v(true)).truthy()
 	x.unavailable = x.config('unavailable', v(false)).truthy()
+	x.showmore = x.config('showmore', v(true)).truthy()
 	x.textonly = x.config('text-tweets', v(false)).truthy()
 	x.retweets = x.config('retweets', v(false))
 	x.replies = x.config('replies', v(true))
 	x.twitpic = x.config('twitpic', v(false)).truthy()
 	x.pinned = x.config('pinned', v(false)).truthy()
 	x.quoted = x.config('quoted', v(false)).truthy()
+	x.quoted_expand = x.quoted && x.config('quoted-expand', v(true)).truthy()
 	x.ads = x.config('ads', v(false)).truthy()
 	x.cards = x.config('cards', v(false))
 	x.cards_blacklist = x.config('cards-blacklist')
@@ -433,11 +443,10 @@ fn in_seconds(x Value) !f64 {
 fn tweet_items(mut s TwitterSite) ! {
 	mut x := s.twitter()
 	s.login()!
-	metadata := s.metadata()!
 	seen_tweets := if x.config('unique', v(true)).truthy() { new_dict() } else { value.none_ }
 
-	emit := fn [mut s, metadata, seen_tweets] (tweet Value) ! {
-		tweet_files(mut s, tweet, metadata, seen_tweets)!
+	emit := fn [mut s, seen_tweets] (tweet Value) ! {
+		tweet_files(mut s, tweet, seen_tweets)!
 	}
 	if x.config('expand').truthy() {
 		x.expand_tweets(fn [mut s] (emit Emit) ! {
@@ -448,7 +457,7 @@ fn tweet_items(mut s TwitterSite) ! {
 	}
 }
 
-fn tweet_files(mut s TwitterSite, tweet Value, metadata Value, seen_tweets Value) ! {
+fn tweet_files(mut s TwitterSite, tweet Value, seen_tweets Value) ! {
 	mut x := s.twitter()
 	data := if tweet.has('legacy') { tweet.at('legacy')! } else { tweet }
 
@@ -486,7 +495,6 @@ fn tweet_files(mut s TwitterSite, tweet Value, metadata Value, seen_tweets Value
 	}
 
 	tdata := if x.transform { s.transform_tweet(tweet)! } else { tweet }
-	tdata.update(metadata)
 	tdata.set('count', files.len())
 	x.yield_directory(tdata)!
 
@@ -557,6 +565,7 @@ fn (mut x Twitter) extract_entities(data Value, files Value) ! {
 
 fn (mut x Twitter) extract_media(tweet Value, entities []Value, files Value) ! {
 	mut flags_tweet := []string{}
+	mut num_ytdl := 0
 
 	for media in entities {
 		mut flags_media := []string{}
@@ -590,13 +599,16 @@ fn (mut x Twitter) extract_media(tweet Value, entities []Value, files Value) ! {
 
 		if media.has('video_info') {
 			if x.videos_files.truthy() {
-				file := if x.videos_files == v('ytdl') {
-					dict({
-						'url':       v('ytdl:${x.root}/i/web/status/${first_of(tweet, 'id_str', 'rest_id')!}')
-						'extension': v('mp4')
+				mut file := value.none_
+				if x.videos_files == v('ytdl') {
+					file = dict({
+						'url':         v('ytdl:${x.root}/i/web/status/${first_of(tweet, 'id_str', 'rest_id')!}')
+						'extension':   v('mp4')
+						'_ytdl_index': v(num_ytdl)
 					})
+					num_ytdl++
 				} else {
-					video_file(media.at('video_info')!)!
+					file = video_file(media.at('video_info')!)!
 				}
 				x.add_media(file, media, flags_media, files)!
 			}
@@ -637,17 +649,22 @@ fn (mut x Twitter) add_media(file Value, media Value, flags_media []string, file
 	files.push(file)
 }
 
-// video_file has the variant with the highest bitrate.
-fn video_file(video_info Value) !Value {
-	variants := video_info.at('variants')!.iter()!
+// best_variant is the variant with the highest bitrate, which is under `key`.
+fn best_variant(list Value, key string) !Value {
+	variants := list.iter()!
 	mut variant := variants[0] or {
 		return value.new_error('ValueError', 'max() arg is an empty sequence')
 	}
 	for other in variants[1..] {
-		if other.get_or('bitrate', 0).compare(variant.get_or('bitrate', 0))! > 0 {
+		if other.get_or(key, 0).compare(variant.get_or(key, 0))! > 0 {
 			variant = other
 		}
 	}
+	return variant
+}
+
+fn video_file(video_info Value) !Value {
+	variant := best_variant(video_info.at('variants')!, 'bitrate')!
 	return dict({
 		'url':      variant.at('url')!
 		'bitrate':  variant.get_or('bitrate', 0)
@@ -698,8 +715,11 @@ fn (mut x Twitter) extract_card(tweet Value, files Value) ! {
 		card = card.at('legacy')!
 	}
 
-	name := card.at('name')!.str().all_after_last(':')
-	mut bvals := card.at('binding_values')!
+	name, mut bvals := card_data(card) or {
+		x.log.debug('${tweet.at('id_str')!}: Ignoring external card (${card.get('rest_id')})')
+		return
+	}
+
 	if bvals.is_list() {
 		pairs := bvals.arr()
 		bvals = new_dict()
@@ -726,11 +746,7 @@ fn (mut x Twitter) extract_card(tweet Value, files Value) ! {
 			for size in ['original', 'x_large', 'large', 'small'] {
 				val := bvals.get(prefix + size).get('image_value')
 				if val.truthy() && val.has('url') {
-					base, sep, _ := text.rpartition(val.at('url')!.str(), '&name=')
-					if sep != '' {
-						val.set('url', base + sep + x.sizes.image)
-						val.set('_fallback', x.sizes.image_fallback(base + sep))
-					}
+					x.set_image_size(val)!
 					files.push(val)
 					return
 				}
@@ -745,6 +761,19 @@ fn (mut x Twitter) extract_card(tweet Value, files Value) ! {
 			x.extract_components(data, files)!
 		}
 		return
+	} else if name == 'poll_choice_images' {
+		for i in 1 .. 100 {
+			key := 'choice${i}_image_original'
+			if !bvals.has(key) {
+				break
+			}
+			val := bvals.at(key)!.get('image_value')
+			if val.truthy() && val.has('url') {
+				x.set_image_size(val)!
+				files.push(val)
+			}
+		}
+		return
 	}
 
 	if x.cards == v('ytdl') {
@@ -755,8 +784,32 @@ fn (mut x Twitter) extract_card(tweet Value, files Value) ! {
 	}
 }
 
-fn (mut x Twitter) extract_article(tweet Value, files Value) ! {
-	article := tweet.at('article', 'article_results', 'result')!
+fn card_data(card Value) !(string, Value) {
+	name := card.at('name')!.as_str('rpartition')!.all_after_last(':')
+	return name, card.at('binding_values')!
+}
+
+// set_image_size changes the size in the URL of an image of a card.
+fn (x &Twitter) set_image_size(image Value) ! {
+	base, sep, _ := text.rpartition(image.at('url')!.str(), '&name=')
+	if sep != '' {
+		image.set('url', base + sep + x.sizes.image)
+		image.set('_fallback', x.sizes.image_fallback(base + sep))
+	}
+}
+
+fn (mut x Twitter) extract_article(tweet_ Value, files Value) ! {
+	mut tweet := tweet_
+	mut article := tweet.at('article', 'article_results', 'result')!
+
+	if (!article.has('media_entities') && 'media' in x.articles) || (!article.has('content_state')
+		&& ('html' in x.articles || 'doc' in x.articles || 'document' in x.articles)) {
+		tid := tweet.at('legacy', 'conversation_id_str')!.str()
+		// what is set in this tweet below is not in the metadata, as upstream
+		tweet = x.first_tweet(tid)!
+		article = tweet.at('article', 'article_results', 'result')!
+	}
+
 	if 'meta' in x.articles || 'metadata' in x.articles {
 		tweet.set('article', dict({
 			'id':           article.get('rest_id')
@@ -774,7 +827,7 @@ fn (mut x Twitter) extract_article(tweet Value, files Value) ! {
 		files.push(dict({
 			'url':       v('text:' + article_to_document(article, html)!)
 			'type':      v('article:html')
-			'extension': v('html')
+			'extension': v('htm')
 		}))
 	}
 	if 'cover' in x.articles {
@@ -790,8 +843,34 @@ fn (mut x Twitter) extract_article(tweet Value, files Value) ! {
 	}
 }
 
+// first_tweet is the first one of a conversation.
+fn (mut x Twitter) first_tweet(tweet_id string) !Value {
+	tweets := new_list()
+	x.api.tweet_detail(tweet_id, fn [tweets] (tweet Value) ! {
+		tweets.push(tweet)
+		return value.stop_iteration()
+	}) or { value.stopped(err)! }
+	return tweets.idx(0) or { return value.new_error('StopIteration', '') }
+}
+
 fn (x &Twitter) article_media(media Value, typ string) !Value {
 	info := media.at('media_info')!
+
+	if info.has('duration_millis') {
+		preview := info.at('preview_image')!
+		variant := best_variant(info.at('variants')!, 'bit_rate')!
+		return dict({
+			'url':       variant.at('url')!
+			'bitrate':   variant.get('bit_rate')
+			'duration':  v(in_seconds(info.at('duration_millis')!)!)
+			'width':     preview.at('original_img_width')!
+			'height':    preview.at('original_img_height')!
+			'media_id':  media.at('media_id')!
+			'media_key': media.at('media_key')!
+			'type':      v('article:video')
+		})
+	}
+
 	base := image_base(info.at('original_img_url')!)!
 
 	return dict({
@@ -863,6 +942,13 @@ fn (mut x Twitter) transform_tweet(tweet Value) !Value {
 		author = tweet.at('user')!
 	}
 	author = x.transform_user(author)!
+	user := if x.user.truthy() {
+		x.user
+	} else if tweet.has('user') {
+		x.transform_user(tweet.at('user')!)!
+	} else {
+		author
+	}
 
 	date := if tweet_id.int() >= 300_000_000_000_000 {
 		tweetid_to_datetime(tweet_id.int())
@@ -875,12 +961,13 @@ fn (mut x Twitter) transform_tweet(tweet Value) !Value {
 		'tweet_id':        tweet_id
 		'retweet_id':      v(text.parse_int(legacy.get('retweeted_status_id_str')))
 		'quote_id':        v(text.parse_int(legacy.get('quoted_by_id_str')))
+		'quoted_id':       v(text.parse_int(legacy.get('quoted_status_id_str')))
 		'reply_id':        v(text.parse_int(legacy.get('in_reply_to_status_id_str')))
 		'conversation_id': v(text.parse_int(legacy.get('conversation_id_str')))
 		'source_id':       v(0)
 		'date':            v(date)
 		'author':          author
-		'user':            x.user.or_(author)
+		'user':            user
 		'lang':            legacy.at('lang')!
 		'source':          v(if source.truthy() { text.extr(source.str(), '>', '<') } else { '' })
 		'sensitive':       legacy.get('possibly_sensitive')
@@ -890,6 +977,7 @@ fn (mut x Twitter) transform_tweet(tweet Value) !Value {
 		'reply_count':     legacy.get('reply_count')
 		'retweet_count':   legacy.get('retweet_count')
 		'bookmark_count':  legacy.get('bookmark_count')
+		'ai_generated':    value.none_
 		'view_count':      view_count(tweet) or { v(0) }
 	})
 
@@ -924,8 +1012,8 @@ fn (mut x Twitter) transform_tweet(tweet Value) !Value {
 		for u in user_mentions.iter()! {
 			mentions.push(dict({
 				'id':   v(text.parse_int(u.at('id_str')!))
-				'name': u.at('screen_name')!
-				'nick': u.at('name')!
+				'name': u.get('screen_name')
+				'nick': u.get('name')
 			}))
 		}
 		tdata.set('mentions', mentions)
@@ -948,6 +1036,17 @@ fn (mut x Twitter) transform_tweet(tweet Value) !Value {
 			x.log.debug("Unable to extract 'birdwatch' note from ${tweet.at('birdwatch_pivot')!}")
 		}
 	}
+	if tweet.has('content_disclosure') {
+		if ai_generated := tweet.at('content_disclosure', 'ai_generated_disclosure',
+			'has_ai_generated_media')
+		{
+			tdata.set('ai_generated', ai_generated)
+		} else {
+			if !is_key_error(err) {
+				return err
+			}
+		}
+	}
 	if tweet.has('article') {
 		tdata.set('article', tweet.at('article')!)
 	}
@@ -958,11 +1057,14 @@ fn (mut x Twitter) transform_tweet(tweet Value) !Value {
 		tdata.set('quote_by', legacy.at('quoted_by')!)
 	}
 	if legacy.has('extended_entities') {
-		x.extract_media_source(tdata, legacy.at('extended_entities', 'media')!.idx(0)!)
+		media := legacy.at('extended_entities')!.get('media')
+		if media.truthy() {
+			x.extract_media_source(tdata, media.idx(0)!)
+		}
 	}
 	retweet_id := tdata.get('retweet_id').int()
 	if retweet_id != 0 {
-		tdata.set('content', 'RT @${author.at('name')!}: ${tdata.get('content')}')
+		tdata.set('content', 'RT @${author.get('name')}: ${tdata.get('content')}')
 		tdata.set('date_original', tweetid_to_datetime(retweet_id))
 	}
 
@@ -1044,62 +1146,106 @@ fn (mut x Twitter) transform_user(user Value) !Value {
 		return known
 	}
 
-	core := if user.has('core') { user.at('core')! } else { user }
-	legacy := if user.has('core') { user.at('legacy')! } else { user }
+	mut udata := value.none_
+	if user.has('relationship_counts') {
+		core := user.at('core')!
+		rels := user.at('relationship_counts')!
+		twts := user.at('tweet_counts')!
+		avatar := user.get('avatar')
+		banner := user.get('banner')
+		action_counts := user.get('action_counts')
 
-	if legacy.get('withheld_scope').truthy() {
-		x.log.warning("u${uid}: '${legacy.get('description')}'")
-	}
+		udata = dict({
+			'id':               v(text.parse_int(uid))
+			'name':             core.get('screen_name')
+			'nick':             core.get('name')
+			'date':             v(dt.parse(core.get('created_at'), date_format))
+			'location':         user.at('location')!.get('location')
+			'verified':         user.at('verification')!.get('verified')
+			'protected':        user.at('privacy')!.get('protected')
+			'profile_image':    if avatar.truthy() {
+				full_image(avatar.get_or('image_url', ''))!
+			} else {
+				avatar
+			}
+			'profile_banner':   if banner.truthy() {
+				banner.get_or('image_url', '')
+			} else {
+				banner
+			}
+			'favourites_count': if action_counts.truthy() {
+				action_counts.get('favorites_count')
+			} else {
+				action_counts
+			}
+			'followers_count':  rels.get('followers')
+			'following_count':  rels.get('following')
+			'media_count':      twts.get('media_tweets')
+			'statuses_count':   twts.get('tweets')
+		})
+		x.user_cache[uid.str()] = udata
 
-	udata := dict({
-		'id':               v(text.parse_int(uid))
-		'name':             core.get('screen_name')
-		'nick':             core.get('name')
-		'date':             v(dt.parse(core.at('created_at')!, date_format))
-		'profile_banner':   legacy.get_or('profile_banner_url', '')
-		'favourites_count': legacy.get('favourites_count')
-		'followers_count':  legacy.get('followers_count')
-		'friends_count':    legacy.get('friends_count')
-		'listed_count':     legacy.get('listed_count')
-		'media_count':      legacy.get('media_count')
-		'statuses_count':   legacy.get('statuses_count')
-	})
-	x.user_cache[uid.str()] = udata
+		url := user.get('websites').get('url')
+		if url.truthy() {
+			udata.set('url', url)
+		}
 
-	if user.has('core') {
-		udata.set('location', user.at('location')!.get('location'))
-		udata.set('verified', user.at('verification', 'verified')!)
-		udata.set('protected', user.at('privacy', 'protected')!)
-		udata.set('profile_image', full_image(user.at('avatar')!.get_or('image_url', ''))!)
+		bio := user.at('profile_bio')!
+		udata.set('description', description(bio.get_or('description', ''), bio.get('entities'))!)
 	} else {
-		udata.set('location', user.at('location')!)
-		udata.set('verified', user.at('verified')!)
-		udata.set('protected', user.at('protected')!)
-		udata.set('profile_image', full_image(user.at('profile_image_url_https')!)!)
+		// legacy user profile
+		if user.has('core') {
+			user.update(user.at('core')!)
+			user.update(user.at('legacy')!)
+			user.update(user.at('privacy')!)
+			user.update(user.at('location')!)
+			user.update(user.at('verification')!)
+			avatar := user.get('avatar')
+			if avatar.truthy() {
+				user.set('profile_image_url_https', avatar.get('image_url'))
+			}
+		}
+
+		udata = dict({
+			'id':               v(text.parse_int(uid))
+			'name':             user.get('screen_name')
+			'nick':             user.get('name')
+			'date':             v(dt.parse(user.get('created_at'), date_format))
+			'location':         user.get('location')
+			'verified':         user.get('verified')
+			'protected':        user.get('protected')
+			'profile_image':    full_image(user.get_or('profile_image_url_https', ''))!
+			'profile_banner':   user.get_or('profile_banner_url', '')
+			'favourites_count': user.get('favourites_count')
+			'followers_count':  user.get('followers_count')
+			'friends_count':    user.get('friends_count')
+			'statuses_count':   user.get('statuses_count')
+			'url':              user.get('url')
+		})
+		x.user_cache[uid.str()] = udata
+
+		udata.set('description', description(user.get_or('description', ''), user.get('entities'))!)
 	}
 
-	mut descr := legacy.at('description')!
-	entities := legacy.get('entities')
-	if entities.truthy() {
-		urls := entities.at('description')!.get('urls')
-		if urls.truthy() {
-			descr = v(expand_urls(descr.as_str('replace')!, urls)!)
-		}
-		if entities.has('url') {
-			url := entities.at('url', 'urls')!.idx(0)!
-			udata.set('url', url.get('expanded_url').or_(url.get('url')))
-		}
-	}
-	udata.set('description', descr)
-
-	if x.config('metadata-user', v(false)).truthy() {
+	if x.metadata_user {
 		x.extended_metadata(udata, uid.str()) or {
-			// upstream's extractors have no traceback()
-			return value.new_error('AttributeError', "'${x.name}' object has no attribute 'traceback'")
+			x.log.traceback(err)
+			x.log.warning('u${uid}: Failed to extract extended user metadata (${exception.name(err)}: ${err.msg()})')
 		}
 	}
 
 	return udata
+}
+
+// description is that of a user, with the full URLs.
+fn description(descr Value, entities Value) !Value {
+	if entities.truthy() {
+		urls := entities.at('description')!.get('urls')
+		if urls.truthy() {
+			return v(expand_urls(descr.as_str('replace')!, urls)!)
+		}
+	}
+	return descr
 }
 
 // full_image is the URL of a profile image in its original size.
@@ -1142,7 +1288,7 @@ fn (mut x Twitter) users_result(users fn (Emit) !) ! {
 	} else if userfmt == v('media') {
 		cls = v('TwitterMediaExtractor')
 		fmt = x.root + '/id:{rest_id}/media'
-	} else if userfmt == v('tweets') {
+	} else if userfmt == v('tweets') || userfmt == v('all') {
 		cls = v('TwitterTweetsExtractor')
 		fmt = x.root + '/id:{rest_id}/tweets'
 	} else {
@@ -1243,10 +1389,6 @@ fn (mut x Twitter) update_cursor(cursor Value) Value {
 	return cursor
 }
 
-fn (mut x Twitter) metadata() !Value {
-	return new_dict()
-}
-
 fn (mut x Twitter) tweets(emit Emit) ! {}
 
 fn (mut x Twitter) finalize(status int) ! {
@@ -1278,7 +1420,9 @@ enum Feed {
 	notifications
 	tweets
 	with_replies
+	reposts
 	highlights
+	articles
 	media
 	list
 	community
@@ -1309,16 +1453,39 @@ fn (mut x TwitterFeed) tweets(emit Emit) ! {
 			x.api.notifications_devicefollow(emit)!
 		}
 		.tweets {
-			x.api.user_tweets(target, emit)!
+			if x.group(1) == 'posts' {
+				x.api.user_original_timeline(target, emit)!
+			} else {
+				x.api.user_tweets_and_replies(target, emit)!
+			}
 		}
 		.with_replies {
-			x.api.user_tweets_and_replies(target, emit)!
+			x.replies = v(true)
+			x.api.user_replies(target, emit)!
+		}
+		.reposts {
+			if !x.retweets.truthy() {
+				x.retweets = v(true)
+			}
+			x.api.user_reposts(target, emit)!
 		}
 		.highlights {
 			x.api.user_highlights(target, emit)!
 		}
+		.articles {
+			x.api.user_articles(target, emit)!
+		}
 		.media {
-			x.api.user_media(target, emit)!
+			filter := x.group(1)
+			if filter == '' {
+				x.api.user_media(target, emit)!
+			} else if filter.starts_with('photo') {
+				x.api.user_media_photos(target, emit)!
+			} else if filter.starts_with('video') {
+				x.api.user_media_videos(target, emit)!
+			} else {
+				return exception.abort("Invalid media filter '${filter}'")
+			}
 		}
 		.list {
 			x.api.list_latest_tweets_timeline(target, emit)!
@@ -1344,14 +1511,11 @@ fn (mut x TwitterSearch) items() ! {
 	tweet_items(mut x)!
 }
 
-fn (mut x TwitterSearch) metadata() !Value {
-	return dict({
-		'search': v(text.unquote(x.group(0)))
-	})
-}
-
 fn (mut x TwitterSearch) tweets(emit Emit) ! {
-	query := text.unquote(x.group(0).replace('+', ' '))
+	params := text.parse_query(x.group(0))
+	search := params.get('q')
+	x.kwdict.set('search', search)
+	query := search.as_str('split')!
 
 	mut user := ''
 	mut found := false
@@ -1375,7 +1539,7 @@ fn (mut x TwitterSearch) tweets(emit Emit) ! {
 		}
 	}
 
-	x.api.search_timeline(query, emit)!
+	x.api.search_timeline(query, params.get('f'), emit)!
 }
 
 fn (mut x TwitterSearch) assign_user_named(screen_name string) ! {
@@ -1407,14 +1571,21 @@ fn (mut x TwitterUser) items() ! {
 		['TwitterAvatarExtractor', base + 'photo'],
 		['TwitterBackgroundExtractor', base + 'header_photo'],
 		['TwitterTimelineExtractor', base + 'timeline'],
-		['TwitterTweetsExtractor', base + 'tweets'],
+		['TwitterTweetsExtractor', base + 'all'],
 		['TwitterMediaExtractor', base + 'media'],
 		['TwitterWithRepliesExtractor', base + 'with_replies'],
+		['TwitterRepostsExtractor', base + 'reposts'],
 		['TwitterHighlightsExtractor', base + 'highlights'],
-		['TwitterLikesExtractor', base + 'likes'],
+		['TwitterArticlesExtractor', base + 'articles'],
 	],
 		default: ['timeline']
-		alt:     [['with-replies', 'replies', '']]
+		alt:     [
+			['with-replies', 'replies', ''],
+			['tweets', 'all', base + 'all'],
+			['tweets', 'posts', base + 'posts'],
+			['media', 'photos', base + 'media?filter=photo'],
+			['media', 'videos', base + 'media?filter=video'],
+		]
 	)!
 }
 
@@ -1485,11 +1656,14 @@ fn (mut x TwitterTimeline) tweets(emit Emit) ! {
 		state = 2
 		reset = true
 	} else {
-		x.api.user_id_by_screen_name(x.group(0))!
+		x.api.user_id(x.group(0))!
 	}
 
 	// build search query
-	mut query := 'from:${x.user.at('name')!} max_id:${tweet_id}'
+	user := x.user
+	name := if user.has('name') { user.at('name')! } else { user.at('core', 'screen_name')! }
+
+	mut query := 'from:${name} max_id:${tweet_id}'
 	if x.retweets.truthy() {
 		query += ' include:retweets include:nativeretweets'
 	}
@@ -1501,9 +1675,19 @@ fn (mut x TwitterTimeline) tweets(emit Emit) ! {
 		}
 
 		if !x.textonly {
+			// check search threshold
+			threshold := x.config('search-threshold', v(700))
+			if threshold.truthy() {
+				mc := user.get('tweet_counts').or_(user).get('media_count')
+				if mc.truthy() && mc.compare(threshold)! < 0 {
+					x.log.debug('${name}: Skipping media search (${mc} < ${threshold})')
+					return
+				}
+			}
+
 			// try to search for media-only tweets
 			x.last_tweet = value.none_
-			x.api.search_timeline(query + ' filter:links', x.remember(emit))!
+			x.api.search_timeline(query + ' filter:media', value.none_, x.remember(emit))!
 			if !x.last_tweet.is_none() {
 				x.update_cursor(value.none_)
 				return
@@ -1521,7 +1705,7 @@ fn (mut x TwitterTimeline) tweets(emit Emit) ! {
 			x.cursor = v(x.cursor_prefix)
 		}
 
-		x.api.search_timeline(query, emit)!
+		x.api.search_timeline(query, value.none_, emit)!
 		x.update_cursor(value.none_)
 	}
 }
@@ -1539,16 +1723,18 @@ fn (mut x TwitterTimeline) tweet_source(emit Emit) ! {
 	user := x.group(0)
 	strategy := x.config('strategy')
 	if strategy.is_none() || strategy == v('auto') {
-		if x.retweets.truthy() || x.textonly {
-			x.api.user_tweets(user, emit)!
+		if x.retweets.truthy() {
+			x.api.user_tweets_and_replies(user, emit)!
+		} else if x.textonly {
+			x.api.user_original_timeline(user, emit)!
 		} else {
 			x.api.user_media(user, emit)!
 		}
-	} else if strategy == v('tweets') {
-		x.api.user_tweets(user, emit)!
 	} else if strategy == v('media') {
 		x.api.user_media(user, emit)!
-	} else if strategy == v('with_replies') {
+	} else if strategy == v('posts') {
+		x.api.user_original_timeline(user, emit)!
+	} else if strategy == v('all') || strategy == v('tweets') || strategy == v('with_replies') {
 		x.api.user_tweets_and_replies(user, emit)!
 	} else {
 		return exception.abort("Invalid strategy '${strategy}'")
@@ -1563,14 +1749,17 @@ fn (mut x TwitterLikes) items() ! {
 	tweet_items(mut x)!
 }
 
-fn (mut x TwitterLikes) metadata() !Value {
-	return dict({
-		'user_likes': v(x.group(0))
-	})
-}
-
 fn (mut x TwitterLikes) tweets(emit Emit) ! {
-	x.api.user_likes(x.group(0), emit)!
+	mut user := x.group(0)
+	if user == 'i/history' {
+		twid := x.cookies.get_or('twid', '', x.cookies_domain)
+		if twid == '' {
+			return exception.auth_required(["'twid' cookie"])
+		}
+		user = 'id:' + twid.all_after_last('%3D')
+	}
+	x.replies = v(x.replies.truthy())
+	x.api.user_likes(user, emit)!
 }
 
 struct TwitterBookmark {
@@ -1582,7 +1771,14 @@ fn (mut x TwitterBookmark) items() ! {
 }
 
 fn (mut x TwitterBookmark) tweets(emit Emit) ! {
-	x.api.user_bookmarks(emit)!
+	x.replies = v(x.replies.truthy())
+	folder := x.group(0)
+	if folder != '' {
+		x.kwdict.set('bookmark_folder', folder)
+		x.api.bookmark_folder_timeline(folder, emit)!
+	} else {
+		x.api.bookmarks(emit)!
+	}
 }
 
 fn (mut x TwitterBookmark) transform_tweet(tweet Value) !Value {
@@ -1610,7 +1806,15 @@ fn (mut x TwitterUsers) items() ! {
 		match x.source {
 			.list_members { x.api.list_members(x.group(0), emit)! }
 			.following { x.api.user_following(x.group(0), emit)! }
-			.followers { x.api.user_followers(x.group(0), emit)! }
+			.followers {
+				if x.has_group(1) {
+					x.api.user_followers_verified(x.group(0), emit)!
+				} else if x.has_group(2) {
+					x.api.user_followers_known(x.group(0), emit)!
+				} else {
+					x.api.user_followers(x.group(0), emit)!
+				}
+			}
 		}
 	})!
 }
@@ -1623,13 +1827,8 @@ fn (mut x TwitterEvent) items() ! {
 	tweet_items(mut x)!
 }
 
-fn (mut x TwitterEvent) metadata() !Value {
-	return dict({
-		'event': x.api.live_event(x.group(0))!
-	})
-}
-
 fn (mut x TwitterEvent) tweets(emit Emit) ! {
+	x.kwdict.set('event', x.api.live_event(x.group(0))!)
 	x.api.live_event_timeline(x.group(0), emit)!
 }
 
@@ -1668,9 +1867,17 @@ fn (mut x TwitterTweet) tweets_single(id string, emit Emit) ! {
 		if !is_key_error(err) {
 			return err
 		}
+		x.log.traceback(err)
 		return exception.abort("'${tweet.get('reason').or_(v('Unavailable'))}'")
 	}
 
+	for key in ['legacy', 'counts', 'details'] {
+		val := tweet.pop(key)
+		if val.truthy() {
+			tweet.update(val)
+		}
+	}
+	set_result_media(tweet)!
 	emit(tweet)!
 
 	if !x.quoted {
@@ -1679,14 +1886,39 @@ fn (mut x TwitterTweet) tweets_single(id string, emit Emit) ! {
 
 	for {
 		parent_id := tweet.at('rest_id')!
-		tweet_id := tweet.at('legacy')!.get('quoted_status_id_str')
-		if !tweet_id.truthy() {
+		quoted := tweet.get('quoted_tweet_results')
+		if !quoted.truthy() {
 			break
 		}
-		tweet = x.api.tweet_result_by_rest_id(tweet_id.str())!
-		tweet.at('legacy')!.set('quoted_by_id_str', parent_id)
+
+		tweet = quoted.get('result')
+		tweet_id := quoted.get('rest_id')
+		if tweet.truthy() && tweet.len() < 8 && tweet_id.truthy() {
+			tweet = x.api.tweet_result_by_rest_id(tweet_id.str())!
+		}
+		if !tweet.is_dict() {
+			return value.new_error('AttributeError', "'${tweet.full_type_name()}' object has no attribute 'pop'")
+		}
+		legacy := tweet.pop('legacy')
+		if !legacy.truthy() {
+			x.log.debug('${tweet_id}: ${tweet}')
+			break
+		}
+		tweet.update(legacy)
+
+		set_result_media(tweet)!
+		tweet.set('quoted_by_id_str', parent_id)
 		emit(tweet)!
 	}
+}
+
+// set_result_media gives a tweet of tweet_result_by_rest_id() the form of the others.
+fn set_result_media(tweet Value) ! {
+	tweet.set('id_str', tweet.at('rest_id')!)
+	media := if tweet.has('media_entities2') { tweet.pop('media_entities2') } else { v('') }
+	tweet.set('extended_entities', dict({
+		'media': media
+	}))
 }
 
 fn (mut x TwitterTweet) assign_author(tweet Value) ! {
@@ -1754,7 +1986,7 @@ struct TwitterInfo {
 
 fn (mut x TwitterInfo) items() ! {
 	user := x.api.cached_user(x.group(0))!
-	x.yield_directory(x.transform_user(user)!)!
+	x.yield_directory(x.transform_user(user)!.copy())!
 }
 
 struct TwitterAvatar {
@@ -1766,7 +1998,7 @@ fn (mut x TwitterAvatar) items() ! {
 }
 
 fn (mut x TwitterAvatar) tweets(emit Emit) ! {
-	x.api.user_id_by_screen_name(x.group(0))!
+	x.api.user_id(x.group(0))!
 	user := x.user_obj
 	mut url := user.at('avatar', 'image_url')!.str()
 
@@ -1791,23 +2023,31 @@ fn (mut x TwitterBackground) items() ! {
 }
 
 fn (mut x TwitterBackground) tweets(emit Emit) ! {
-	x.api.user_id_by_screen_name(x.group(0))!
+	x.api.user_id(x.group(0))!
 	user := x.user_obj
 
-	url := user.at('legacy', 'profile_banner_url') or {
-		if !is_key_error(err) {
+	tweet := background_tweet(user) or {
+		if value.error_name(err) !in ['KeyError', 'ValueError'] {
 			return err
 		}
-		return
-	}.str()
-	_, sep, timestamp := text.rpartition(url, '/')
-	if sep == '' {
+		x.log.traceback(err)
 		return
 	}
+	if !tweet.is_none() {
+		emit(tweet)!
+	}
+}
 
+fn background_tweet(user Value) !Value {
+	banner := user.at('banner', 'image_url')!
+	if !banner.truthy() {
+		return value.none_
+	}
+	url := banner.str()
+	timestamp := v(url.all_after_last('/')).to_int()!.int()
 	// the reverse of tweetid_to_datetime()
-	id := (v(timestamp).to_int()!.int() * 1000 - 1288834974657) * (1 << 22)
-	emit(make_tweet(user, url, id.str()))!
+	id := (timestamp * 1000 - 1288834974657) * (1 << 22)
+	return make_tweet(user, url, id.str())
 }
 
 struct TwitterImage {

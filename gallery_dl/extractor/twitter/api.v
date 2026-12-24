@@ -45,67 +45,70 @@ const rest_params = dict({
 })
 
 const user_features = dict({
-	'hidden_profile_subscriptions_enabled':                              v(true)
-	'payments_enabled':                                                  v(false)
-	'rweb_xchat_enabled':                                                v(false)
-	'profile_label_improvements_pcf_label_in_post_enabled':              v(true)
-	'rweb_tipjar_consumption_enabled':                                   v(true)
-	'verified_phone_label_enabled':                                      v(false)
-	'highlights_tweets_tab_ui_enabled':                                  v(true)
-	'responsive_web_twitter_article_notes_tab_enabled':                  v(true)
-	'subscriptions_feature_can_gift_premium':                            v(true)
-	'creator_subscriptions_tweet_preview_api_enabled':                   v(true)
-	'responsive_web_graphql_skip_user_profile_image_extensions_enabled': v(false)
-	'responsive_web_graphql_timeline_navigation_enabled':                v(true)
+	'hidden_profile_subscriptions_enabled':                 v(true)
+	'profile_label_improvements_pcf_label_in_post_enabled': v(true)
+	'responsive_web_profile_redirect_enabled':              v(true)
+	'rweb_tipjar_consumption_enabled':                      v(false)
+	'verified_phone_label_enabled':                         v(false)
+	'highlights_tweets_tab_ui_enabled':                     v(true)
+	'responsive_web_twitter_article_notes_tab_enabled':     v(true)
+	'subscriptions_feature_can_gift_premium':               v(false)
+	'creator_subscriptions_tweet_preview_api_enabled':      v(true)
+	'responsive_web_graphql_timeline_navigation_enabled':   v(true)
 })
 
 const pagination_features = dict({
 	'rweb_video_screen_enabled':                                               v(false)
-	'payments_enabled':                                                        v(false)
-	'rweb_xchat_enabled':                                                      v(false)
+	'rweb_cashtags_enabled':                                                   v(true)
 	'profile_label_improvements_pcf_label_in_post_enabled':                    v(true)
-	'rweb_tipjar_consumption_enabled':                                         v(true)
+	'responsive_web_profile_redirect_enabled':                                 v(true)
+	'rweb_tipjar_consumption_enabled':                                         v(false)
 	'verified_phone_label_enabled':                                            v(false)
 	'creator_subscriptions_tweet_preview_api_enabled':                         v(true)
 	'responsive_web_graphql_timeline_navigation_enabled':                      v(true)
-	'responsive_web_graphql_skip_user_profile_image_extensions_enabled':       v(false)
 	'premium_content_api_read_enabled':                                        v(false)
 	'communities_web_enable_tweet_community_results_fetch':                    v(true)
 	'c9s_tweet_anatomy_moderator_badge_enabled':                               v(true)
 	'responsive_web_grok_analyze_button_fetch_trends_enabled':                 v(false)
 	'responsive_web_grok_analyze_post_followups_enabled':                      v(true)
+	'rweb_cashtags_composer_attachment_enabled':                               v(true)
 	'responsive_web_jetfuel_frame':                                            v(true)
+	'rweb_sports_post_context_enabled':                                        v(true)
+	'x_elections_post_context_enabled':                                        v(true)
 	'responsive_web_grok_share_attachment_enabled':                            v(true)
+	'responsive_web_grok_annotations_enabled':                                 v(true)
 	'articles_preview_enabled':                                                v(true)
 	'responsive_web_edit_tweet_api_enabled':                                   v(true)
+	'rweb_conversational_replies_downvote_enabled':                            v(false)
 	'graphql_is_translatable_rweb_tweet_is_translatable_enabled':              v(true)
 	'view_counts_everywhere_api_enabled':                                      v(true)
 	'longform_notetweets_consumption_enabled':                                 v(true)
 	'responsive_web_twitter_article_tweet_consumption_enabled':                v(true)
-	'tweet_awards_web_tipping_enabled':                                        v(false)
-	'responsive_web_grok_show_grok_translated_post':                           v(false)
+	'content_disclosure_indicator_enabled':                                    v(true)
+	'content_disclosure_ai_generated_indicator_enabled':                       v(true)
+	'responsive_web_grok_show_grok_translated_post':                           v(true)
 	'responsive_web_grok_analysis_button_from_backend':                        v(true)
-	'creator_subscriptions_quote_tweet_preview_enabled':                       v(false)
+	'post_ctas_fetch_enabled':                                                 v(false)
 	'freedom_of_speech_not_reach_fetch_enabled':                               v(true)
 	'standardized_nudges_misinfo':                                             v(true)
 	'tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled': v(true)
 	'longform_notetweets_rich_text_read_enabled':                              v(true)
-	'longform_notetweets_inline_media_enabled':                                v(true)
+	'longform_notetweets_inline_media_enabled':                                v(false)
+	'responsive_web_nested_quote_preview_enabled':                             v(true)
 	'responsive_web_grok_image_annotation_enabled':                            v(true)
 	'responsive_web_grok_imagine_annotation_enabled':                          v(true)
-	'responsive_web_grok_community_note_auto_translation_is_enabled':          v(false)
+	'responsive_web_made_on_x_label_enabled':                                  v(false)
+	'responsive_web_grok_community_note_auto_translation_is_enabled':          v(true)
 	'responsive_web_enhance_cards_enabled':                                    v(false)
 })
 
-const article_toggles = dict({
-	'withArticleRichContentState': v(true)
-	'withArticlePlainText':        v(false)
-	'withGrokAnalyze':             v(false)
-	'withDisallowedReplyControls': v(false)
+const timeline_toggles = dict({
+	'withPayments':         v(false)
+	'withArticlePlainText': v(false)
 })
 
-const timeline_toggles = dict({
-	'withArticlePlainText': v(false)
+const home_toggles = dict({
+	'withPayments': v(false)
 })
 
 // SharedState is what upstream keeps in the class TwitterAPI itself.
@@ -122,11 +125,12 @@ struct TwitterAPI {
 	root    string = 'https://x.com/i/api'
 	headers Value
 mut:
-	extractor     &Twitter
-	log           &logging.Logger
-	nsfw_warning  bool = true
-	ratelimit_amt i64  = 1
-	var_date_prev Value
+	extractor      &Twitter
+	log            &logging.Logger
+	nsfw_warning   bool = true
+	ratelimit_amt  i64  = 1
+	var_maxid_prev Value
+	var_date_prev  Value
 }
 
 fn new_api(mut x Twitter) &TwitterAPI {
@@ -173,20 +177,26 @@ fn (a &TwitterAPI) authenticated() bool {
 }
 
 fn (mut a TwitterAPI) tweet_result_by_rest_id(tweet_id string) !Value {
-	features := pagination_features.copy()
-	features.delete('rweb_video_screen_enabled')
 	params := dict({
-		'variables':    v(util.json_dumps(dict({
-			'tweetId':                v(tweet_id)
-			'withCommunity':          v(false)
-			'includePromotedContent': v(false)
-			'withVoice':              v(false)
+		'variables': v(util.json_dumps(dict({
+			'restId':                                                                                   v(tweet_id)
+			'withFocalTweet':                                                                           v(true)
+			'__relay_internal__pv__xclientsfeaturesappviewerisloggedinrelayprovider':                   v(false)
+			'__relay_internal__pv__xclientsfeaturestweetcomponentsgrokanalyzepostrelayprovider':        v(true)
+			'__relay_internal__pv__xclientsfeaturestranslationnoteautotranslationenabledrelayprovider': v(true)
+			'__relay_internal__pv__xclientsfeaturestranslationgroktranslatedpostenabledrelayprovider':  v(true)
+			'__relay_internal__pv__liveeventpostcontextenabledrelayprovider':                           v(true)
+			'__relay_internal__pv__sportspostcontextenabledrelayprovider':                              v(true)
 		})))
-		'features':     v(util.json_dumps(features))
-		'fieldToggles': v(util.json_dumps(article_toggles))
 	})
-	mut tweet := a.call('/graphql/qxWQxcMLiTPcavz9Qy5hwQ/TweetResultByRestId', params)!.at('data',
-		'tweetResult', 'result')!
+	data := a.call('/graphql/Ie01-ypGXi_wKj5mymj_Gw/TweetResultByRestId', params)!
+
+	mut tweet := data.at('data', 'tweet_result_by_rest_id', 'result') or {
+		if !is_key_error(err) {
+			return err
+		}
+		return data
+	}
 	if tweet.has('tweet') {
 		tweet = tweet.at('tweet')!
 	}
@@ -205,10 +215,11 @@ fn (mut a TwitterAPI) tweet_result_by_rest_id(tweet_id string) !Value {
 	return tweet
 }
 
-fn (mut a TwitterAPI) tweet_detail(tweet_id string, emit Emit) ! {
-	a.pagination_tweets('/graphql/iFEr5AcP121Og4wx9Yqo3w/TweetDetail', dict({
+fn (mut a TwitterAPI) tweet_detail(tweet_id string, emit Emit, cursor ...Value) ! {
+	a.pagination_tweets('/graphql/qpemjmVMoTWDvcRT43JIVQ/TweetDetail', dict({
 		'focalTweetId':                           v(tweet_id)
 		'referrer':                               v('profile')
+		//  'controller_data': v('...')
 		'with_rux_injections':                    v(false)
 		//  'rankingMode': v('Relevance')
 		'includePromotedContent':                 v(false)
@@ -218,73 +229,124 @@ fn (mut a TwitterAPI) tweet_detail(tweet_id string, emit Emit) ! {
 		'withVoice':                              v(true)
 	}), emit,
 		path:          ['threaded_conversation_with_injections_v2']
-		field_toggles: article_toggles
+		field_toggles: dict({
+			'withPayments':                v(false)
+			'withDmBlocks':                v(false)
+			'withArticleRichContentState': v(true)
+			'withArticlePlainText':        v(false)
+			'withArticleSummaryText':      v(true)
+			'withArticleVoiceOver':        v(true)
+			'withGrokAnalyze':             v(false)
+			'withDisallowedReplyControls': v(false)
+		})
+		cursor:        cursor[0] or { value.none_ }
 	)!
 }
 
-fn (mut a TwitterAPI) user_tweets(screen_name string, emit Emit) ! {
-	a.pagination_tweets('/graphql/E8Wq-_jFSaU7hxVcuOPR9g/UserTweets', dict({
-		'userId':                                 a.user_id_by_screen_name(screen_name)!
+fn (mut a TwitterAPI) user_original_timeline(handle string, emit Emit) ! {
+	a.pagination_tweets('/graphql/ZFKu1DFS63hgrkLzR3Hsdw/UserOriginalsTimeline', dict({
+		'userId':                                 a.user_id(handle)!
 		'count':                                  a.extractor.config('limit', v(50))
 		'includePromotedContent':                 v(false)
 		'withQuickPromoteEligibilityTweetFields': v(false)
 		'withVoice':                              v(true)
-	}), emit,
-		field_toggles: timeline_toggles
-	)!
+	}), emit)!
 }
 
-fn (mut a TwitterAPI) user_tweets_and_replies(screen_name string, emit Emit) ! {
-	a.pagination_tweets('/graphql/-O3QOHrVn1aOm_cF5wyTCQ/UserTweetsAndReplies', dict({
-		'userId':                 a.user_id_by_screen_name(screen_name)!
+fn (mut a TwitterAPI) user_tweets_and_replies(handle string, emit Emit) ! {
+	a.pagination_tweets('/graphql/FmuxExUC21Xn_C2NwtX5sQ/UserTweetsAndReplies', dict({
+		'userId':                                 a.user_id(handle)!
+		'count':                                  a.extractor.config('limit', v(50))
+		'includePromotedContent':                 v(false)
+		'withCommunity':                          v(true)
+		'withQuickPromoteEligibilityTweetFields': v(false)
+		'withVoice':                              v(true)
+	}), emit)!
+}
+
+fn (mut a TwitterAPI) user_replies(handle string, emit Emit) ! {
+	a.pagination_tweets('/graphql/e2U1WlALwVhjkDBJnkcLnA/UserRepliesTimeline', dict({
+		'userId':                                 a.user_id(handle)!
+		'count':                                  a.extractor.config('limit', v(50))
+		'includePromotedContent':                 v(false)
+		'withQuickPromoteEligibilityTweetFields': v(false)
+		'withVoice':                              v(true)
+	}), emit)!
+}
+
+fn (mut a TwitterAPI) user_reposts(handle string, emit Emit) ! {
+	a.pagination_tweets('/graphql/q5tCz6UCo5FOK8DSqsjS2A/UserRepostsTimeline', dict({
+		'userId':                 a.user_id(handle)!
 		'count':                  a.extractor.config('limit', v(50))
 		'includePromotedContent': v(false)
-		'withCommunity':          v(true)
 		'withVoice':              v(true)
-	}), emit,
-		field_toggles: timeline_toggles
-	)!
+	}), emit)!
 }
 
-fn (mut a TwitterAPI) user_highlights(screen_name string, emit Emit) ! {
-	a.pagination_tweets('/graphql/gmHw9geMTncZ7jeLLUUNOw/UserHighlightsTweets', dict({
-		'userId':                 a.user_id_by_screen_name(screen_name)!
+fn (mut a TwitterAPI) user_highlights(handle string, emit Emit) ! {
+	a.pagination_tweets('/graphql/clDqp0dS11B6eNOEF6oYhQ/UserHighlightsTweets', dict({
+		'userId':                 a.user_id(handle)!
 		'count':                  a.extractor.config('limit', v(50))
 		'includePromotedContent': v(false)
 		'withVoice':              v(true)
-	}), emit,
-		field_toggles: timeline_toggles
-	)!
+	}), emit)!
 }
 
-fn (mut a TwitterAPI) user_media(screen_name string, emit Emit) ! {
+fn (mut a TwitterAPI) user_articles(handle string, emit Emit) ! {
+	a.pagination_tweets('/graphql/9Yf6bKYpvNL8ungvkqMlTw/UserArticlesTweets', dict({
+		'userId':                 a.user_id(handle)!
+		'count':                  a.extractor.config('limit', v(50))
+		'includePromotedContent': v(false)
+		'withVoice':              v(true)
+	}), emit)!
+}
+
+fn (mut a TwitterAPI) user_media(handle string, emit Emit) ! {
 	a.pagination_tweets('/graphql/jCRhbOzdgOHp6u9H4g2tEg/UserMedia', dict({
-		'userId':                 a.user_id_by_screen_name(screen_name)!
+		'userId':                 a.user_id(handle)!
 		'count':                  a.extractor.config('limit', v(50))
 		'includePromotedContent': v(false)
 		'withClientEventToken':   v(false)
 		'withBirdwatchNotes':     v(false)
 		'withVoice':              v(true)
-	}), emit,
-		field_toggles: timeline_toggles
-	)!
+	}), emit)!
 }
 
-fn (mut a TwitterAPI) user_likes(screen_name string, emit Emit) ! {
-	a.pagination_tweets('/graphql/TGEKkJG_meudeaFcqaxM-Q/Likes', dict({
-		'userId':                 a.user_id_by_screen_name(screen_name)!
+fn (mut a TwitterAPI) user_media_photos(handle string, emit Emit) ! {
+	a.pagination_tweets('/graphql/9SiNhJMRCvjdE957jGo3aQ/UserPhotoTimeline', dict({
+		'userId':                 a.user_id(handle)!
 		'count':                  a.extractor.config('limit', v(50))
 		'includePromotedContent': v(false)
 		'withClientEventToken':   v(false)
 		'withBirdwatchNotes':     v(false)
 		'withVoice':              v(true)
-	}), emit,
-		field_toggles: timeline_toggles
-	)!
+	}), emit)!
 }
 
-fn (mut a TwitterAPI) user_bookmarks(emit Emit) ! {
-	a.pagination_tweets('/graphql/pLtjrO4ubNh996M_Cubwsg/Bookmarks', dict({
+fn (mut a TwitterAPI) user_media_videos(handle string, emit Emit) ! {
+	a.pagination_tweets('/graphql/pPxk1XFyAcJJ28hNFCLjTA/UserVideoTimeline', dict({
+		'userId':                 a.user_id(handle)!
+		'count':                  a.extractor.config('limit', v(50))
+		'includePromotedContent': v(false)
+		'withClientEventToken':   v(false)
+		'withBirdwatchNotes':     v(false)
+		'withVoice':              v(true)
+	}), emit)!
+}
+
+fn (mut a TwitterAPI) user_likes(handle string, emit Emit) ! {
+	a.pagination_tweets('/graphql/a6ZbplAY_XzbVt5jy_Ko_Q/Likes', dict({
+		'userId':                 a.user_id(handle)!
+		'count':                  a.extractor.config('limit', v(50))
+		'includePromotedContent': v(false)
+		'withClientEventToken':   v(false)
+		'withBirdwatchNotes':     v(false)
+		'withVoice':              v(true)
+	}), emit)!
+}
+
+fn (mut a TwitterAPI) bookmarks(emit Emit) ! {
+	a.pagination_tweets('/graphql/jbqsfdzI0EMFHAtpEC6vyA/Bookmarks', dict({
 		'count':                  a.extractor.config('limit', v(50))
 		'includePromotedContent': v(false)
 	}), emit,
@@ -293,10 +355,21 @@ fn (mut a TwitterAPI) user_bookmarks(emit Emit) ! {
 	)!
 }
 
-fn (mut a TwitterAPI) search_timeline(query string, emit Emit) ! {
-	results := a.extractor.config('search-results')
+fn (mut a TwitterAPI) bookmark_folder_timeline(folder_id string, emit Emit) ! {
+	a.pagination_tweets('/graphql/nz7Djl5BU-GrZck9H4HnUA/BookmarkFolderTimeline', dict({
+		'bookmark_collection_id': v(folder_id)
+		'count':                  a.extractor.config('limit', v(50))
+		'includePromotedContent': v(false)
+	}), emit,
+		path: ['bookmark_collection_timeline', 'timeline']
+	)!
+}
+
+// search_timeline emits the results of a search. `kind` is the 'f' parameter of its URL, or None.
+fn (mut a TwitterAPI) search_timeline(query string, kind Value, emit Emit) ! {
+	results := if kind.is_none() { a.extractor.config('search-results') } else { kind }
 	mut product := 'Latest'
-	if results.truthy() {
+	if !kind.is_none() || results.truthy() {
 		name := results.as_str('lower')!
 		product = text.capitalize(match text.lower(name) {
 			'top' { 'Top' }
@@ -309,15 +382,17 @@ fn (mut a TwitterAPI) search_timeline(query string, emit Emit) ! {
 	}
 
 	variables := dict({
-		'rawQuery':              v(query)
-		'count':                 a.extractor.config('search-limit', v(20))
-		'querySource':           v('typed_query')
-		'product':               v(product)
-		'withGrokTranslatedBio': v(false)
+		'rawQuery':                               v(query)
+		'count':                                  a.extractor.config('search-limit', v(20))
+		'querySource':                            v('typed_query')
+		'product':                                v(product)
+		'withGrokTranslatedBio':                  v(false)
+		'withQuickPromoteEligibilityTweetFields': v(false)
 	})
 
-	update := match a.extractor.config('search-pagination', v('max_id')).str() {
+	update := match a.extractor.config('search-pagination').str() {
 		'max_id', 'maxid', 'id' {
+			a.var_maxid_prev = value.none_
 			UpdateVariables.max_id
 		}
 		'until', 'date', 'datetime', 'dt' {
@@ -331,7 +406,7 @@ fn (mut a TwitterAPI) search_timeline(query string, emit Emit) ! {
 
 	stop_tweets := a.extractor.config('search-stop')
 
-	a.pagination_tweets('/graphql/4fpceYZ6-YQCx_JSl_Cn_A/SearchTimeline', variables, emit,
+	a.pagination_tweets('/graphql/3fEctOs2-FvTB7_mvm1hrQ/SearchTimeline', variables, emit,
 		path:             ['search_by_raw_query', 'search_timeline', 'timeline']
 		stop_tweets:      if stop_tweets.is_none() || stop_tweets == v('auto') {
 			i64(3)
@@ -342,20 +417,8 @@ fn (mut a TwitterAPI) search_timeline(query string, emit Emit) ! {
 	)!
 }
 
-fn (mut a TwitterAPI) community_query(community_id string) !Value {
-	return a.call('/graphql/2W09l7nD7ZbxGQHXvfB22w/CommunityQuery', dict({
-		'variables': v(util.json_dumps(dict({
-			'communityId': v(community_id)
-		})))
-		'features':  v(util.json_dumps(dict({
-			'c9s_list_members_action_api_enabled': v(false)
-			'c9s_superc9s_indication_enabled':     v(false)
-		})))
-	}))!.at('data', 'communityResults', 'result')!
-}
-
 fn (mut a TwitterAPI) community_tweets_timeline(community_id string, emit Emit) ! {
-	a.pagination_tweets('/graphql/Nyt-88UX4-pPCImZNUl9RQ/CommunityTweetsTimeline', dict({
+	a.pagination_tweets('/graphql/jegGVG9ZRxfsKgRH8TGCKw/CommunityTweetsTimeline', dict({
 		'communityId':     v(community_id)
 		'count':           a.extractor.config('limit', v(50))
 		'displayLocation': v('Community')
@@ -367,7 +430,7 @@ fn (mut a TwitterAPI) community_tweets_timeline(community_id string, emit Emit) 
 }
 
 fn (mut a TwitterAPI) community_media_timeline(community_id string, emit Emit) ! {
-	a.pagination_tweets('/graphql/ZniZ7AAK_VVu1xtSx1V-gQ/CommunityMediaTimeline', dict({
+	a.pagination_tweets('/graphql/J40ERczeKx9pcsGDOy4RUw/CommunityMediaTimeline', dict({
 		'communityId':   v(community_id)
 		'count':         a.extractor.config('limit', v(50))
 		'withCommunity': v(true)
@@ -377,7 +440,7 @@ fn (mut a TwitterAPI) community_media_timeline(community_id string, emit Emit) !
 }
 
 fn (mut a TwitterAPI) communities_main_page_timeline(emit Emit) ! {
-	a.pagination_tweets('/graphql/p048a9n3hTPppQyK7FQTFw/CommunitiesMainPageTimeline', dict({
+	a.pagination_tweets('/graphql/5h54Ox8jmJ7Y2vu8xVkCww/CommunitiesMainPageTimeline', dict({
 		'count':         a.extractor.config('limit', v(50))
 		'withCommunity': v(true)
 	}), emit,
@@ -386,23 +449,25 @@ fn (mut a TwitterAPI) communities_main_page_timeline(emit Emit) ! {
 }
 
 fn (mut a TwitterAPI) home_timeline(emit Emit) ! {
-	a.pagination_tweets('/graphql/DXmgQYmIft1oLP6vMkJixw/HomeTimeline', dict({
+	a.pagination_tweets('/graphql/fedFLLzmiCAuzPgA8lyh8Q/HomeTimeline', dict({
 		'count':                  a.extractor.config('limit', v(50))
 		'includePromotedContent': v(false)
-		'latestControlAvailable': v(true)
 		'withCommunity':          v(true)
+		'seenTweetIds':           new_list()
 	}), emit,
-		path: ['home', 'home_timeline_urt']
+		path:          ['home', 'home_timeline_urt']
+		field_toggles: home_toggles
 	)!
 }
 
 fn (mut a TwitterAPI) home_latest_timeline(emit Emit) ! {
-	a.pagination_tweets('/graphql/SFxmNKWfN9ySJcXG_tjX8g/HomeLatestTimeline', dict({
+	a.pagination_tweets('/graphql/GjleyyGw4xvWe5tn8EQt9w/HomeLatestTimeline', dict({
 		'count':                  a.extractor.config('limit', v(50))
+		'enableRanking':          v(false)
 		'includePromotedContent': v(false)
-		'latestControlAvailable': v(true)
 	}), emit,
-		path: ['home', 'home_timeline_urt']
+		path:          ['home', 'home_timeline_urt']
+		field_toggles: home_toggles
 	)!
 }
 
@@ -423,7 +488,7 @@ fn (mut a TwitterAPI) live_event(event_id string) !Value {
 }
 
 fn (mut a TwitterAPI) list_latest_tweets_timeline(list_id string, emit Emit) ! {
-	a.pagination_tweets('/graphql/06JtmwM8k_1cthpFZITVVA/ListLatestTweetsTimeline', dict({
+	a.pagination_tweets('/graphql/UMc_lPEeKz_WiKSY8ZT7yw/ListLatestTweetsTimeline', dict({
 		'listId': v(list_id)
 		'count':  a.extractor.config('limit', v(50))
 	}), emit,
@@ -432,9 +497,9 @@ fn (mut a TwitterAPI) list_latest_tweets_timeline(list_id string, emit Emit) ! {
 }
 
 fn (mut a TwitterAPI) list_members(list_id string, emit Emit) ! {
-	a.pagination_users('/graphql/naea_MSad4pOb-D6_oVv_g/ListMembers', dict({
+	a.pagination_users('/graphql/vgA6FHTOKJQ1rJ7iiHc0xw/ListMembers', dict({
 		'listId': v(list_id)
-		'count':  v(100)
+		'count':  a.extractor.config('limit', v(50))
 	}), ['list', 'members_timeline', 'timeline'], emit)!
 }
 
@@ -465,29 +530,33 @@ fn (mut a TwitterAPI) notifications_devicefollow(emit Emit) ! {
 	a.pagination_rest('/2/notifications/device_follow.json', params, emit)!
 }
 
-fn (mut a TwitterAPI) user_followers(screen_name string, emit Emit) ! {
-	a.users_of('/graphql/i6PPdIMm1MO7CpAqjau7sw/Followers', screen_name, emit)!
+fn (mut a TwitterAPI) user_followers(handle string, emit Emit) ! {
+	a.users_of('/graphql/QgDRdL1wGs4vS0mZ0qKHkA/Followers', handle, emit)!
 }
 
-fn (mut a TwitterAPI) user_followers_verified(screen_name string, emit Emit) ! {
-	a.users_of('/graphql/fxEl9kp1Tgolqkq8_Lo3sg/BlueVerifiedFollowers', screen_name, emit)!
+fn (mut a TwitterAPI) user_followers_verified(handle string, emit Emit) ! {
+	a.users_of('/graphql/yeHz6Pbno-kijajOobPLNg/BlueVerifiedFollowers', handle, emit)!
 }
 
-fn (mut a TwitterAPI) user_following(screen_name string, emit Emit) ! {
-	a.users_of('/graphql/SaWqzw0TFAWMx1nXWjXoaQ/Following', screen_name, emit)!
+fn (mut a TwitterAPI) user_followers_known(handle string, emit Emit) ! {
+	a.users_of('/graphql/84Pvhd0CoG9mTIHy5DxrdA/FollowersYouKnow', handle, emit)!
 }
 
-fn (mut a TwitterAPI) users_of(endpoint string, screen_name string, emit Emit) ! {
+fn (mut a TwitterAPI) user_following(handle string, emit Emit) ! {
+	a.users_of('/graphql/QPaR5ONQTW_KyiEXQCHP4g/Following', handle, emit)!
+}
+
+fn (mut a TwitterAPI) users_of(endpoint string, handle string, emit Emit) ! {
 	a.pagination_users(endpoint, dict({
-		'userId':                 a.user_id_by_screen_name(screen_name)!
-		'count':                  v(100)
+		'userId':                 a.user_id(handle)!
+		'count':                  a.extractor.config('limit', v(50))
 		'includePromotedContent': v(false)
-		'withGrokTranslatedBio':  v(false)
+		'withGrokTranslatedBio':  v(true)
 	}), ['user', 'result', 'timeline', 'timeline'], emit)!
 }
 
 fn (mut a TwitterAPI) user_by_rest_id(rest_id string) !Value {
-	return a.call('/graphql/8r5oa_2vD0WkhIAOkY4TTA/UserByRestId', dict({
+	return a.call('/graphql/mxaYWwt52eAb6OAzYHMVzg/UserByRestId', dict({
 		'variables': v(util.json_dumps(dict({
 			'userId': v(rest_id)
 		})))
@@ -499,42 +568,43 @@ fn (mut a TwitterAPI) user_by_screen_name(screen_name string) !Value {
 	features := user_features.copy()
 	features.set('subscriptions_verification_info_is_identity_verified_enabled', true)
 	features.set('subscriptions_verification_info_verified_since_enabled', true)
-	return a.call('/graphql/ck5KkZ8t5cOmoLssopN99Q/UserByScreenName', dict({
+	return a.call('/graphql/AMIBMjtxEEATh4z8V9GtRg/UserByScreenName', dict({
 		'variables':    v(util.json_dumps(dict({
 			'screen_name':           v(screen_name)
 			'withGrokTranslatedBio': v(false)
 		})))
 		'features':     v(util.json_dumps(features))
 		'fieldToggles': v(util.json_dumps(dict({
+			'withPayments':            v(false)
 			'withAuxiliaryUserLabels': v(true)
 		})))
 	}))!.at('data', 'user', 'result')!
 }
 
 fn (mut a TwitterAPI) user_about_account(screen_name string) !Value {
-	return a.call('/graphql/zs_jFPFT78rBpXv9Z3U2YQ/AboutAccountQuery', dict({
+	return a.call('/graphql/TzOG2twZEfhr9KmClvVVqA/AboutAccountQuery', dict({
 		'variables': v(util.json_dumps(dict({
 			'screenName': v(screen_name)
 		})))
 	}))!.at('data', 'user_result_by_screen_name', 'result')!
 }
 
-// cached_user is the user with a screen name, or 'id:' and an ID.
-fn (mut a TwitterAPI) cached_user(screen_name string) !Value {
-	if screen_name.starts_with('id:') {
-		rest_id := screen_name[3..]
+// cached_user is the user with a handle: a screen name, or 'id:' and an ID.
+fn (mut a TwitterAPI) cached_user(handle string) !Value {
+	if handle.starts_with('id:') {
+		rest_id := handle[3..]
 		return a.extractor.cache('twitter.user_by_rest_id-${rest_id}', fn [mut a, rest_id] () !Value {
 			return a.user_by_rest_id(rest_id)!
 		})!
 	}
-	return a.extractor.cache('twitter.user_by_screen_name-${screen_name}', fn [mut a, screen_name] () !Value {
-		return a.user_by_screen_name(screen_name)!
+	return a.extractor.cache('twitter.user_by_screen_name-${handle}', fn [mut a, handle] () !Value {
+		return a.user_by_screen_name(handle)!
 	})!
 }
 
-fn (mut a TwitterAPI) user_id_by_screen_name(screen_name string) !Value {
+fn (mut a TwitterAPI) user_id(handle string) !Value {
 	mut user := value.none_
-	return a.assign_user_named(screen_name, mut user) or {
+	return a.assign_user_of(handle, mut user) or {
 		if !is_key_error(err) {
 			return err
 		}
@@ -545,8 +615,8 @@ fn (mut a TwitterAPI) user_id_by_screen_name(screen_name string) !Value {
 	}
 }
 
-fn (mut a TwitterAPI) assign_user_named(screen_name string, mut user Value) !Value {
-	user = a.cached_user(screen_name)!
+fn (mut a TwitterAPI) assign_user_of(handle string, mut user Value) !Value {
+	user = a.cached_user(handle)!
 	a.extractor.assign_user(user)!
 	return user.at('rest_id')!
 }
@@ -657,8 +727,11 @@ fn (mut a TwitterAPI) call(endpoint string, params Value, o CallArgs) !Value {
 
 		mut retry := false
 		for e in errors.iter()! {
-			msg := e.get('message').or_(v('Unspecified')).str()
-			a.log.debug("API error: '${msg}'")
+			msg := e.get('message').or_(v('')).str()
+			if msg != '' {
+				a.log.warning("'${msg}'")
+			}
+			a.log.debug('API error: ${e}')
 
 			if msg.contains('this account is temporarily locked') {
 				locked := 'Account temporarily locked'
@@ -668,7 +741,7 @@ fn (mut a TwitterAPI) call(endpoint string, params Value, o CallArgs) !Value {
 				a.log.warning(locked)
 				x.input('Press ENTER to retry.')!
 				retry = true
-			} else if msg.contains('Could not authenticate you') {
+			} else if msg.contains('ould not authenticate you') {
 				return exception.abort("'${msg}'")
 			} else if text.lower(msg).starts_with('timeout') {
 				retry = true
@@ -797,8 +870,9 @@ fn (mut a TwitterAPI) pagination_rest(endpoint string, params Value, emit Emit) 
 					tweet = retweet
 				} else if retweet.truthy() {
 					tweet.set('author', users.at(retweet.at('user_id_str')!.str())!)
-					if retweet.has('extended_entities') && !tweet.has('extended_entities') {
-						tweet.set('extended_entities', retweet.at('extended_entities')!)
+					ee := retweet.get('extended_entities')
+					if ee.truthy() {
+						tweet.set('extended_entities', ee)
 					}
 				}
 			}
@@ -839,11 +913,14 @@ enum UpdateVariables {
 
 @[params]
 struct PaginationArgs {
-	path             []string = ['user', 'result', 'timeline', 'timeline']
+	path             []string // of the timeline in the data; empty for that of a user
 	stop_tweets      i64
 	update_variables UpdateVariables
 	field_toggles    Value
+	cursor           Value
 }
+
+const user_path = ['user', 'result', 'timeline', 'timeline']
 
 // TweetPage is what pagination_tweets() knows of a response.
 struct TweetPage {
@@ -865,7 +942,7 @@ fn (mut a TwitterAPI) pagination_tweets(endpoint string, variables Value, emit E
 	mut api_tries := i64(1)
 
 	mut count := variables.get('count')
-	if count.is_list() {
+	if count.truthy() && count.is_list() {
 		count = count.copy()
 		count.reverse()
 		a.log.debug("Using 'count: ${count.idx(-1)!}'")
@@ -877,20 +954,26 @@ fn (mut a TwitterAPI) pagination_tweets(endpoint string, variables Value, emit E
 	params := dict({
 		'variables': value.none_
 	})
-	first_cursor := x.init_cursor()
-	if first_cursor.truthy() {
+	first_cursor := if o.cursor.is_none() { x.init_cursor() } else { o.cursor }
+	if !o.cursor.is_none() || first_cursor.truthy() {
 		variables.set('cursor', first_cursor)
 	}
 	params.set('features', util.json_dumps(pagination_features))
-	if o.field_toggles.truthy() {
-		params.set('fieldToggles', util.json_dumps(o.field_toggles))
+	path := if o.path.len > 0 { o.path } else { user_path }
+	field_toggles := if o.field_toggles.is_none() && o.path.len == 0 {
+		timeline_toggles
+	} else {
+		o.field_toggles
+	}
+	if field_toggles.truthy() {
+		params.set('fieldToggles', util.json_dumps(field_toggles))
 	}
 
 	for {
 		params.set('variables', util.json_dumps(variables))
 		data := a.call(endpoint, params)!
 
-		page.read_instructions(data, o.path) or {
+		page.read_instructions(data, path) or {
 			if value.error_name(err) !in ['KeyError', 'IndexError'] {
 				return err
 			}
@@ -922,8 +1005,9 @@ fn (mut a TwitterAPI) pagination_tweets(endpoint string, variables Value, emit E
 			}
 
 			if x.user_obj.truthy() {
-				user := x.user_obj.at('legacy')!
-				if user.get('blocked_by').truthy() {
+				user := x.user_obj
+				core := legacy_or(user, 'core')!
+				if legacy_or(user, 'relationship_perspectives')!.get('blocked_by').truthy() {
 					if a.authenticated() && x.config('logout').truthy() {
 						x.cookies_file = ''
 						x.cookies.delete('auth_token')
@@ -931,9 +1015,10 @@ fn (mut a TwitterAPI) pagination_tweets(endpoint string, variables Value, emit E
 						x.log.info('Retrying API request as guest')
 						continue
 					}
-					return exception.authorization('${user.at('screen_name')!} blocked your account')
-				} else if user.get('protected').truthy() {
-					return exception.authorization("${user.at('screen_name')!}'s Tweets are protected")
+					return exception.authorization('${core.at('screen_name')!} blocked your account')
+				}
+				if legacy_or(user, 'privacy')!.get('protected').truthy() {
+					return exception.authorization("${core.at('screen_name')!}'s Tweets are protected")
 				}
 			}
 
@@ -960,24 +1045,24 @@ fn (mut a TwitterAPI) pagination_tweets(endpoint string, variables Value, emit E
 			page.pinned = value.none_
 		}
 
-		page.read_entries(mut tweets)!
-
-		if !page.pinned.is_none() {
-			if !x.user_obj.is_none() {
-				pinned := x.user_obj.at('legacy')!.get('pinned_tweet_ids_str')
-				if pinned.truthy() {
-					move_pinned(mut tweets, '-tweet-${pinned.idx(0)!}')!
-				}
-			}
-			page.pinned = value.none_
-		}
+		page.read_entries(mut tweets, x)!
 
 		for entry in tweets {
 			found := a.read_tweet(entry, mut page) or {
 				if !is_key_error(err) {
 					return err
 				}
-				x.log.debug('Skipping ${tweet_id_of(entry)} (deleted)')
+				if stub := show_more_stub(entry) {
+					tid := tweet_id_of(entry)
+					if x.showreplies {
+						x.log.debug("Expanding ${tid} ('Show replies' stub)")
+						a.tweet_detail(variables.get('focalTweetId').or_(v(tid)).str(), emit, stub.at('value')!)!
+					} else {
+						x.log.debug("Skipping ${tid} ('Show More' stub)")
+					}
+				} else {
+					x.log.debug('Skipping ${tweet_id_of(entry)} (deleted)')
+				}
 				continue
 			}
 			if !found {
@@ -1007,7 +1092,7 @@ fn (mut a TwitterAPI) pagination_tweets(endpoint string, variables Value, emit E
 			emit(page.tweet)!
 
 			if page.tweet.has('quoted_status_result') {
-				quoted := quoted_tweet(page.tweet, entry) or {
+				quoted := a.quoted_tweet(page.tweet, legacy, entry) or {
 					if !is_key_error(err) {
 						return err
 					}
@@ -1088,23 +1173,26 @@ fn (mut p TweetPage) read_instructions(data Value, path []string) ! {
 	}
 }
 
+// legacy_or is `user.get(key) or user["legacy"]`.
+fn legacy_or(user Value, key string) !Value {
+	val := user.get(key)
+	return if val.truthy() { val } else { user.at('legacy')! }
+}
+
 // read_entries collects the entries of tweets, and the cursor.
-fn (mut p TweetPage) read_entries(mut tweets []Value) ! {
+fn (mut p TweetPage) read_entries(mut tweets []Value, x &Twitter) ! {
 	for entry in p.entries.iter()! {
 		entry_id := entry.at('entryId')!.str()
 
 		if entry_id.starts_with('tweet-') {
 			tweets << entry
-		} else if starts_with_any(entry_id, ['profile-grid-', 'search-grid-', 'communities-grid-']) {
+		} else if starts_with_any(entry_id, ['profile-grid-', 'profile-photo-grid-', 'search-grid-',
+			'communities-grid-', 'homeConversation-', 'profile-conversation-', 'conversationthread-']) {
 			if entry.has('content') {
 				tweets << entry.at('content', 'items')!.iter()!
 			} else {
 				tweets << entry
 			}
-		} else if starts_with_any(entry_id, ['homeConversation-', 'profile-conversation-',
-			'conversationthread-'])
-		{
-			tweets << entry.at('content', 'items')!.iter()!
 		} else if entry_id.starts_with('tombstone-') {
 			item := entry.at('content', 'itemContent')!
 			item.set('tweet_results', dict({
@@ -1123,34 +1211,15 @@ fn (mut p TweetPage) read_entries(mut tweets []Value) ! {
 				p.tweet = v(true)
 			}
 			p.cursor = p.cursor.get('value')
+		} else if entry_id.starts_with('cursor-showmorethreads-') && x.showmore {
+			p.cursor = entry.at('content')!
+			if p.cursor.has('displayTreatment') {
+				item := p.cursor.at('displayTreatment')!.get('actionText')
+				x.log.debug("Expanding '${item.or_(v('Show More'))}' stub")
+			}
+			p.cursor = p.cursor.get('value')
 		}
 	}
-}
-
-// move_pinned marks the pinned tweet, and moves it to the front.
-fn move_pinned(mut tweets []Value, suffix string) ! {
-	mut index := -1
-	for i, entry in tweets {
-		if entry.at('entryId')!.str().ends_with(suffix) {
-			index = i
-			break
-		}
-	}
-	if index < 0 {
-		return
-	}
-	entry := tweets[index]
-	mark_pinned(entry) or { return }
-	tweets.delete(index)
-	tweets.prepend(entry)
-}
-
-fn mark_pinned(entry Value) ! {
-	mut pinned_tweet := item_content(entry)!.at('tweet_results', 'result')!
-	if pinned_tweet.has('tweet') {
-		pinned_tweet = pinned_tweet.at('tweet')!
-	}
-	pinned_tweet.set('pinned', true)
 }
 
 fn item_content(entry Value) !Value {
@@ -1170,12 +1239,12 @@ fn (mut a TwitterAPI) read_tweet(entry Value, mut page TweetPage) !bool {
 		return false
 	}
 
-	page.tweet = item.at('tweet_results', 'result')!
-	if page.tweet.has('tombstone') {
-		a.process_tombstone(entry, page.tweet.at('tombstone')!)!
-		page.tweet = value.none_
+	result := item.at('tweet_results', 'result')!
+	if result.has('tombstone') {
+		a.process_tombstone(entry, result.at('tombstone')!)!
 		return false
 	}
+	page.tweet = result
 
 	if page.tweet.has('tweet') {
 		page.tweet = page.tweet.at('tweet')!
@@ -1183,6 +1252,16 @@ fn (mut a TwitterAPI) read_tweet(entry Value, mut page TweetPage) !bool {
 	page.tweet.at('legacy')!
 	page.tweet.set('sortIndex', entry.get('sortIndex'))
 	return true
+}
+
+// show_more_stub is the content of an entry that stands for more replies.
+fn show_more_stub(entry Value) ?Value {
+	item := item_content(entry) or { return none }
+	return if !item.has('tweet_results') && item.get('cursorType') == v('ShowMore') {
+		item
+	} else {
+		none
+	}
 }
 
 // with_retweet gives a retweet the data of its original tweet, or returns that one.
@@ -1207,8 +1286,9 @@ fn with_retweet(tweet Value, legacy Value, original bool) !Value {
 		tweet.set('note_tweet', retweet.at('note_tweet')!)
 	}
 
-	if rtlegacy.has('extended_entities') && !legacy.has('extended_entities') {
-		legacy.set('extended_entities', rtlegacy.at('extended_entities')!)
+	ee := rtlegacy.get('extended_entities')
+	if ee.truthy() {
+		legacy.set('extended_entities', ee)
 	}
 
 	if rtlegacy.has('withheld_scope') && !legacy.has('withheld_scope') {
@@ -1219,11 +1299,31 @@ fn with_retweet(tweet Value, legacy Value, original bool) !Value {
 	return tweet
 }
 
-fn quoted_tweet(tweet Value, entry Value) !Value {
-	quoted := tweet.at('quoted_status_result', 'result')!
-	legacy := quoted.at('legacy')!
-	legacy.set('quoted_by', tweet.at('core', 'user_results', 'result', 'core', 'screen_name')!)
-	legacy.set('quoted_by_id_str', tweet.at('rest_id')!)
+// quoted_tweet is the tweet that another one quotes. `legacy` is that of the entry, which for an
+// original retweet is not the one of `tweet`.
+fn (mut a TwitterAPI) quoted_tweet(tweet Value, legacy Value, entry Value) !Value {
+	mut quoted := tweet.at('quoted_status_result')!
+	if quoted.truthy() {
+		quoted = quoted.at('result')!
+	} else if a.extractor.quoted_expand {
+		quoted_id := legacy.at('quoted_status_id_str')!
+		a.extractor.log.debug('Retrieving data for quote ${quoted_id}')
+		found := new_list()
+		a.tweet_detail(quoted_id.str(), fn [found, quoted_id] (t Value) ! {
+			if t.at('rest_id')! == quoted_id {
+				found.push(t)
+				return value.stop_iteration()
+			}
+		}) or { value.stopped(err)! }
+		quoted = found.idx(0) or { value.new_dict() }
+	}
+	if quoted.has('tweet') {
+		//  limitedActionResults
+		quoted = quoted.at('tweet')!
+	}
+	quoted_legacy := quoted.at('legacy')!
+	quoted_legacy.set('quoted_by', tweet.at('core', 'user_results', 'result', 'core', 'screen_name')!)
+	quoted_legacy.set('quoted_by_id_str', tweet.at('rest_id')!)
 	quoted.set('sortIndex', entry.get('sortIndex'))
 	return quoted
 }
@@ -1341,8 +1441,20 @@ fn (mut a TwitterAPI) update_variables_search_maxid(variables Value, cursor Valu
 
 fn (mut a TwitterAPI) search_before_id(variables Value, tweet Value) ! {
 	tweet_id := id_str_of(tweet)!
-	max_id := 'max_id:${tweet_id.to_int()!.int() - 1}'
-	update_query(variables, r'\bmax_id:\d+', max_id)!
+	mut max_id := tweet_id.to_int()!.int()
+
+	user := a.extractor.user
+	if !user.is_none() || v(max_id) == a.var_maxid_prev {
+		if user.is_none() {
+			a.log.debug("Repeated 'max_id' value (${max_id})")
+		}
+		// reduce 'max_id' timestamp milliseconds by 1
+		// https://docs.x.com/fundamentals/x-ids
+		max_id = (max_id - 0x400000) | 0x3fffff
+	}
+	a.log.debug("Next 'max_id': ${max_id}")
+	a.var_maxid_prev = v(max_id)
+	update_query(variables, r'\bmax_id:\d+', 'max_id:${max_id}')!
 	a.update_cursor_prefix(tweet_id)
 	variables.set('cursor', value.none_)
 }

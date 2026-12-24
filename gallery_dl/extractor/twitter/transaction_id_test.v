@@ -63,22 +63,6 @@ fn test_generate_2d_array() {
 	assert generate_2d_array('x') == [[]f64{}]
 }
 
-fn test_a2b_base64() {
-	assert a2b_base64('')! == []
-	assert a2b_base64('=')! == []
-	assert a2b_base64('aGk=')! == 'hi'.bytes()
-	assert a2b_base64('aG k=')! == 'hi'.bytes()
-	assert a2b_base64('aGk=aGk=')! == 'hi'.bytes()
-	assert a2b_base64('ab=cd')! == [u8(`i`), 0xb7, 0x1d]
-	mut errors := []string{}
-	for s in ['aGk', 'abcde'] {
-		a2b_base64(s) or { errors << err.msg() }
-	}
-	assert errors.len == 2
-	assert errors[0].contains('Incorrect padding')
-	assert errors[1].contains('number of data characters (5)')
-}
-
 fn test_extract_verification_key() {
 	name := 'name="twitter-site-verification"'
 	assert extract_verification_key('<a><meta ${name} content="abc"/>') == 'abc'

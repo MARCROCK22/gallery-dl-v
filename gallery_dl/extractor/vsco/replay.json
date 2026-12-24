@@ -1,0 +1,98 @@
+{
+ "cases": [
+  {"url": "https://vsco.co/User"},
+  {"url": "https://vsco.co/User/", "options": {"include": "all"}},
+  {"url": "https://vsco.co/User/gallery",
+   "responses": [
+    {"url": "https://vsco.co/user/gallery", "text": "<script>window.__PRELOADED_STATE__ = {\"a\":undefined,\"users\":{\"currentUser\":{\"tkn\":\"abc\"}},\"sites\":{\"siteByUsername\":{\"user\":{\"site\":{\"id\":123}}}}}</script>"},
+    {"url": "https://vsco.co/api/3.0/medias/profile?site_id=123&limit=14", "json": {"next_cursor": "c+/1", "media": [
+     {"type": "image", "image": {"_id": "i1", "is_video": false, "responsive_url": "im.vsco.co/aws-us-west-2/3c69ae/304128/a%20b/vsco1.jpg", "grid_name": "user", "upload_date": 1563736331000, "width": 100, "height": 200, "image_meta": {"make": "Some"}, "tags": [{"text": "one", "slug": "x"}, {"text": "twö"}], "description": "text"}},
+     {"type": "image", "image": {"_id": "i2", "is_video": false, "responsive_url": "im.vsco.co/1/5c1b/2/vsco2.PNG", "grid_name": "user", "upload_date": 1563736331999, "width": 100, "height": 200, "image_meta": null, "tags": null, "description": null}},
+     {"type": "image", "image": {"_id": "i3", "is_video": false, "responsive_url": "https://img.vsco.co/3/vsco3.jpg", "grid_name": "user", "upload_date": 1563736331000, "width": 100, "height": 200}},
+     {"type": "image", "image": {"_id": "i4", "is_video": false, "responsive_url": "img.vsco.co/cdn-cgi/3/vsco4", "grid_name": "user", "upload_date": 1563736331000, "width": 100, "height": 200}},
+     {"type": "image", "image": {"_id": "i5", "is_video": true, "video_url": "img.vsco.co/3/vsco5.mp4", "responsive_url": "im.vsco.co/1/5.jpg", "grid_name": "user", "upload_date": 1563736331000, "width": 100, "height": 200}}
+    ]}},
+    {"url": "https://vsco.co/api/3.0/medias/profile?site_id=123&limit=14&cursor=c%2B%2F1", "json": {"media": [
+     {"type": "video", "video": {"_id": "v1", "playback_url": "https://stream.mux.com/0a1b.m3u8?token=ey", "poster_url": "https://image.mux.com/x.jpg", "created_date": 1580829112000, "width": 624, "height": 1232, "description": "video"}},
+     {"type": "other", "other": {"_id": "o1"}},
+     {"type": "empty", "empty": null}
+    ]}}
+   ]},
+  {"url": "https://vsco.co/user/images/1", "options": {"videos": false},
+   "responses": [
+    {"url": "https://vsco.co/user/gallery", "text": "__PRELOADED_STATE__ = {\"users\":{\"currentUser\":{\"tkn\":\"abc\"}},\"sites\":{\"siteByUsername\":{\"user\":{\"site\":{\"id\":\"123\"}}}}}<"},
+    {"url": "https://vsco.co/api/3.0/medias/profile?site_id=123&limit=14", "json": {"next_cursor": "2", "media": [
+     {"type": "image", "image": {"_id": "i5", "is_video": true, "video_url": "img.vsco.co/3/vsco5.mp4", "responsive_url": "im.vsco.co/1/5.jpg", "grid_name": "user", "upload_date": 1563736331000, "width": 100, "height": 200}},
+     {"type": "image", "image": {"_id": "i6", "is_video": false, "responsive_url": "im.vsco.co/1/6.jpg", "grid_name": "user", "upload_date": 1563736331000, "width": 100, "height": 200}}
+    ]}},
+    {"url": "https://vsco.co/api/3.0/medias/profile?site_id=123&limit=14&cursor=2", "json": {"media": []}}
+   ]},
+  {"url": "https://vsco.co/missing/gallery",
+   "responses": [
+    {"url": "https://vsco.co/missing/gallery", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://vsco.co/user/gallery",
+   "responses": [
+    {"url": "https://vsco.co/user/gallery", "text": "<html></html>"}
+   ]},
+  {"url": "https://vsco.co/user/collection/1",
+   "responses": [
+    {"url": "https://vsco.co/user/collection/1", "text": "__PRELOADED_STATE__ = {\"users\":{\"currentUser\":{\"tkn\":\"abc\"}},\"sites\":{\"siteByUsername\":{\"user\":{\"site\":{\"siteCollectionId\":\"c1\"}}}},\"collections\":{\"byId\":{\"c1\":{\"1\":{\"collection\":[{\"id\":\"m1\"},{\"id\":\"m2\"},{\"id\":\"m3\"}]}}}},\"medias\":{\"byId\":{\"m1\":{\"media\":{\"id\":\"m1\",\"isVideo\":false,\"gridName\":\"other\",\"uploadDate\":1563736331000,\"responsiveUrl\":\"im.vsco.co/aws-us-west-2/1/m1.jpg\",\"imageMeta\":{\"iso\":100},\"width\":1,\"height\":2,\"tags\":[],\"description\":\"\"}},\"m2\":{\"media\":{\"id\":\"m2\"}},\"m3\":{\"media\":{\"id\":\"m3\",\"isVideo\":true,\"videoUrl\":\"//img.vsco.co/m3.mp4\",\"gridName\":\"other\",\"uploadDate\":1563736331000,\"responsiveUrl\":\"im.vsco.co/1/m3.jpg\",\"width\":1,\"height\":2}}}}}</script>"},
+    {"url": "https://vsco.co/api/2.0/collections/c1/medias?page=2&size=20", "json": {"medias": [
+     {"_id": "m4", "is_video": false, "responsive_url": "im.vsco.co/1/m4.jpg", "grid_name": "other", "upload_date": 1563736331000, "width": 100, "height": 200},
+     {"_id": "m5"}
+    ]}},
+    {"url": "https://vsco.co/api/2.0/collections/c1/medias?page=3&size=20", "json": {"medias": [
+     {"_id": "m6", "is_video": false, "responsive_url": "im.vsco.co/1/m6.jpg", "grid_name": "other", "upload_date": 1563736331000, "width": 100, "height": 200}
+    ]}},
+    {"url": "https://vsco.co/api/2.0/collections/c1/medias?page=4&size=20", "json": {}}
+   ]},
+  {"url": "https://vsco.co/user/collection/1",
+   "responses": [
+    {"url": "https://vsco.co/user/collection/1", "text": "__PRELOADED_STATE__ = {\"users\":{\"currentUser\":{\"tkn\":\"abc\"}},\"sites\":{\"siteByUsername\":{\"user\":{\"site\":{\"siteCollectionId\":\"c1\"}}}},\"collections\":{\"byId\":{\"c1\":{\"1\":{\"collection\":[{\"id\":\"m1\"},{\"id\":\"m2\"}]}}}},\"medias\":{\"byId\":{\"m1\":{\"media\":{\"id\":\"m1\",\"isVideo\":false,\"gridName\":\"other\",\"uploadDate\":1563736331000,\"responsiveUrl\":\"im.vsco.co/1/m1.jpg\",\"width\":1,\"height\":2}}}}}</script>"}
+   ]},
+  {"url": "https://vsco.co/spaces/A1b2c3",
+   "responses": [
+    {"url": "https://vsco.co/spaces/a1b2c3", "text": "__PRELOADED_STATE__ = {\"users\":{\"currentUser\":{\"tkn\":\"abc\"}},\"entities\":{\"posts\":{\"p1\":{\"id\":\"p1\",\"image\":\"i1\"},\"p2\":{\"id\":\"p2\",\"image\":\"i2\"}},\"postImages\":{\"i1\":{\"id\":\"i1\",\"isVideo\":false,\"gridName\":\"some\",\"uploadDate\":{\"sec\":1563736331},\"responsiveUrl\":\"im.vsco.co/1/i1.jpg\",\"width\":1,\"height\":2},\"i2\":{\"id\":\"i2\",\"isVideo\":false,\"gridName\":\"other\",\"uploadDate\":{\"sec\":1563736332},\"responsiveUrl\":\"im.vsco.co/1/i2.jpg\",\"width\":1,\"height\":2}}},\"spaces\":{\"byId\":{\"a1b2c3\":{\"postsList\":[\"p2\",\"p1\"],\"cursor\":{\"atEnd\":false,\"postcursorcontext\":{\"postId\":\"p1\"}}}}}}</script>"},
+    {"url": "https://vsco.co/grpc/spaces/a1b2c3/posts?cursor=p1", "json": {"postsList": [
+     {"id": "p3", "image": {"id": "i3", "isVideo": false, "gridName": "some", "uploadDate": {"sec": 1563736333}, "responsiveUrl": "im.vsco.co/1/i3.jpg", "width": 1, "height": 2, "description": "text"}}
+    ], "cursor": {"postcursorcontext": {"postId": "p3"}}}},
+    {"url": "https://vsco.co/grpc/spaces/a1b2c3/posts?cursor=p3", "json": {"postsList": [], "cursor": {"atEnd": true}}}
+   ]},
+  {"url": "https://vsco.co/spaces/a1b2c3",
+   "responses": [
+    {"url": "https://vsco.co/spaces/a1b2c3", "text": "__PRELOADED_STATE__ = {\"users\":{\"currentUser\":{\"tkn\":\"abc\"}},\"entities\":{\"posts\":{\"p1\":{\"id\":\"p1\",\"image\":\"i1\"}},\"postImages\":{\"i1\":{\"id\":\"i1\"}}},\"spaces\":{\"byId\":{\"a1b2c3\":{\"postsList\":[\"p1\"]}}}}</script>"}
+   ]},
+  {"url": "https://vsco.co/spaces/a1b2c3",
+   "responses": [
+    {"url": "https://vsco.co/spaces/a1b2c3", "text": "__PRELOADED_STATE__ = {\"users\":{\"currentUser\":{\"tkn\":\"abc\"}},\"entities\":{\"posts\":{\"p1\":{\"id\":\"p1\",\"image\":\"i1\"}},\"postImages\":{\"i1\":{\"id\":\"i1\",\"isVideo\":false,\"gridName\":\"some\",\"uploadDate\":{\"sec\":\"15\"},\"responsiveUrl\":\"im.vsco.co/1/i1.jpg\",\"width\":1,\"height\":2}}},\"spaces\":{\"byId\":{\"a1b2c3\":{\"postsList\":[\"p1\"]}}}}</script>"}
+   ]},
+  {"url": "https://vsco.co/user/spaces",
+   "responses": [
+    {"url": "https://vsco.co/user/spaces", "text": "__PRELOADED_STATE__ = {\"users\":{\"currentUser\":{\"tkn\":\"abc\"}},\"sites\":{\"siteByUsername\":{\"user\":{\"site\":{\"userId\":456}}}}}</script>"},
+    {"url": "https://vsco.co/grpc/spaces/user/456", "json": {"spacesWithRoleList": [{"role": 1, "space": {"id": "a1b2c3", "title": "Some space"}}, {"space": {"id": "d4e5f6"}}]}}
+   ]},
+  {"url": "https://vsco.co/user/avatar",
+   "responses": [
+    {"url": "https://vsco.co/user/gallery", "text": "{\"profileImageId\":\"652d9f\"}"},
+    {"url": "https://im.vsco.co/652d9f", "status": 302, "reason": "Found", "headers": {"Location": "https://im.vsco.co/aws-us-west-2/3c69ae/304128/652d9f/vscoprofile-avatar.jpg"}, "text": ""}
+   ]},
+  {"url": "https://vsco.co/user/avatar",
+   "responses": [
+    {"url": "https://vsco.co/user/gallery", "text": ""},
+    {"url": "https://im.vsco.co/", "text": ""}
+   ]},
+  {"url": "https://vsco.co/user/media/5d34b93ef632433030707ce2",
+   "responses": [
+    {"url": "https://vsco.co/user/media/5d34b93ef632433030707ce2", "text": "__PRELOADED_STATE__ = {\"medias\":{\"byId\":{\"other\":{},\"5d34b93ef632433030707ce2\":{\"media\":{\"id\":\"5d34b93ef632433030707ce2\",\"isVideo\":false,\"gridName\":\"user\",\"uploadDate\":1563736331000,\"responsiveUrl\":\"im.vsco.co/aws-us-west-2/1/2/vsco.jpg\",\"imageMeta\":{\"iso\":100,\"aperture\":undefined},\"width\":1537,\"height\":1537,\"tags\":[{\"text\":\"one\"}],\"description\":\"text\"}}}}}</script>"}
+   ]},
+  {"url": "https://vsco.co/user/media/0123",
+   "responses": [
+    {"url": "https://vsco.co/user/media/0123", "text": "__PRELOADED_STATE__ = {\"medias\":{\"byId\":{}}}</script>"}
+   ]},
+  {"url": "https://vsco.co/user/video/c5eb34bb-dd13",
+   "responses": [
+    {"url": "https://vsco.co/user/video/c5eb34bb-dd13", "text": "__PRELOADED_STATE__ = {\"medias\":{\"byId\":{\"c5eb34bb-dd13\":{\"media\":{\"id\":\"c5eb34bb-dd13\",\"createdDate\":1580829112000,\"posterUrl\":\"https://image.mux.com/x.jpg\",\"playbackUrl\":\"https://stream.mux.com/0a1b.m3u8?token=ey\",\"width\":624,\"height\":1232,\"description\":\"some video\"}}}}}</script>"}
+   ]}
+ ]
+}

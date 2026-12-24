@@ -1,0 +1,113 @@
+{
+ "responses": [
+  {"url": "https://api.redgifs.com/v2/auth/temporary", "json": {"token": "abc"}}
+ ],
+ "cases": [
+  {"url": "https://www.redgifs.com/users/Some_User?order=old&page=2&type=Image",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/users/some_user/search?order=old&page=2&type=i&count=100", "json": {"page": 2, "pages": 3, "gifs": [
+     {"id": "one", "createDate": 1600000000, "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4?a=//thumbs2.", "sd": "https://thumbs2.redgifs.com/One-mobile.mp4", "gif": "https://thumbs3.redgifs.com/One.GIF"}},
+     {"id": "two", "urls": {"sd": "https://thumbs4.redgifs.com/Two-mobile.mp4", "hd": null}, "gallery": null},
+     {"id": "three", "createDate": 1600000001, "urls": {"poster": "https://thumbs4.redgifs.com/Three.jpg"}}
+    ]}},
+    {"url": "https://api.redgifs.com/v2/users/some_user/search?order=old&page=3&type=i&count=100", "json": {"page": 3, "pages": 3, "gifs": [
+     {"id": "four", "createDate": 1600000002, "gallery": "0123456789ab-cdef", "tags": ["a", "é"], "urls": {"hd": "https://x"}}
+    ]}},
+    {"url": "https://api.redgifs.com/v2/gallery/0123456789ab-cdef", "json": {"gifs": [
+     {"id": "g1", "gallery": "0123456789ab-cdef", "urls": {"hd": "https://media.redgifs.com/G1-large.jpg", "sd": "https://media.redgifs.com/G1-small.jpg"}},
+     {"id": "g2", "gallery": "0123456789ab-cdef", "urls": {}},
+     {"id": "g3", "gallery": "0123456789ab-cdef", "urls": {"hd": "https://media.redgifs.com/G3-large.jpg"}}
+    ]}}
+   ]},
+  {"url": "https://v3.redgifs.com/users/user/", "options": {"format": "poster"}, "skip": {"posts": 250},
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/users/user/search?order=new&page=3&count=100", "json": {"pages": 1, "gifs": [
+     {"id": "one", "createDate": "x", "urls": {"poster": "https://thumbs2.redgifs.com/One-poster.jpg", "hd": "https://thumbs2.redgifs.com/One.mp4"}}
+    ]}}
+   ]},
+  {"url": "https://www.redgifs.com/users/user?page=x&type=", "options": {"format": ["gif"]},
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/users/user/search?page=0&type=&order=new&count=100", "json": {"pages": 0, "gifs": [
+     {"id": "one", "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}
+    ]}}
+   ]},
+  {"url": "https://www.redgifs.com/users/User/collections/0a1b2c",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/users/User/collections/0a1b2c", "json": {"folderId": "0a1b2c", "folderName": "Some folder", "userName": "other"}},
+    {"url": "https://api.redgifs.com/v2/users/User/collections/0a1b2c/gifs?page=1&count=100", "json": {"pages": 2, "gifs": [
+     {"id": "one", "createDate": 1600000000, "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}
+    ]}},
+    {"url": "https://api.redgifs.com/v2/users/User/collections/0a1b2c/gifs?page=2&count=100", "json": {"pages": 2, "gifs": []}}
+   ]},
+  {"url": "https://www.redgifs.com/users/User/collections/",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/users/User/collections?page=1&count=100", "json": {"pages": 2, "collections": [{"folderId": "0a1b2c", "folderName": "Some folder"}]}},
+    {"url": "https://api.redgifs.com/v2/users/User/collections?page=2&count=100", "json": {"pages": 2, "collections": [{"folderId": "3d4e5f", "folderName": "Other"}]}}
+   ]},
+  {"url": "https://www.redgifs.com/niches/some-niche",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/niches/some-niche/gifs?count=100&order=new&page=1", "json": {"pages": 1, "gifs": [
+     {"id": "one", "createDate": 1600000000, "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}
+    ]}}
+   ]},
+  {"url": "https://www.redgifs.com/niches/some-niche/?order=top",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/niches/some-niche/gifs?count=100&order=top&page=1", "json": {"pages": 1, "gifs": []}}
+   ]},
+  {"url": "https://www.redgifs.com/gifs/some%20tag?order=best&verified=1",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/gifs/search?order=best&verified=1&search_text=some+tag&page=1&count=100", "json": {"pages": 1, "gifs": [
+     {"id": "one", "createDate": 1600000000, "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}
+    ]}}
+   ]},
+  {"url": "https://www.redgifs.com/browse?type=i&order=top7",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/gifs/search?type=i&order=top7&page=1&count=100", "json": {"pages": 1, "gifs": [
+     {"id": "one", "createDate": 1600000000, "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}
+    ]}}
+   ]},
+  {"url": "https://www.redgifs.com/browse",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/gifs/search?page=1&count=100", "json": {"pages": 1, "gifs": [
+     {"id": "one", "createDate": 1600000000, "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}
+    ]}}
+   ]},
+  {"url": "https://www.redgifs.com/search/gifs?query=some+words&order=top",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/search/gifs?query=some+words&order=top&page=1&count=100", "json": {"pages": 1, "gifs": [
+     {"id": "one", "createDate": 1600000000, "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}
+    ]}}
+   ]},
+  {"url": "https://www.redgifs.com/search?page=2",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/search/gifs?page=2&count=100", "json": {"pages": 3, "gifs": [
+     {"id": "one", "createDate": 1600000000, "urls": {"hd": "https://thumbs2.redgifs.com/One.mp4"}}
+    ]}}
+   ]},
+  {"url": "https://redgifs.com/watch/FoolishCat",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/gifs/foolishcat", "json": {"gif": {"id": "foolishcat", "createDate": 1600000000, "urls": {"hd": "https://thumbs2.redgifs.com/FoolishCat.mp4"}}}}
+   ]},
+  {"url": "https://www.gfycat.com/gifs/detail/FoolishCat",
+   "cache": {"redgifs._auth": "Bearer cached"},
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/gifs/foolishcat", "json": {"gif": {"id": "foolishcat", "createDate": 1600000000}}}
+   ]},
+  {"url": "https://i.redgifs.com/i/MissingCat",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/gifs/missingcat", "status": 404, "reason": "Not Found", "text": "{\"error\":{\"code\":\"x\",\"message\":\"Gif not found\",\"description\":\"no\"}}"}
+   ]},
+  {"url": "https://www.gifdeliverynetwork.com/MissingCat",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/gifs/missingcat", "status": 410, "reason": "Gone", "text": "{\"error\":{\"description\":\"This has been deleted\"}}"}
+   ]},
+  {"url": "https://www.redgifs.com/ifr/MissingCat",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/gifs/missingcat", "status": 403, "reason": "Forbidden", "text": "no"}
+   ]},
+  {"url": "https://www.redgifs.com/watch/EmptyCat",
+   "responses": [
+    {"url": "https://api.redgifs.com/v2/gifs/emptycat", "json": {"error": 1}}
+   ]}
+ ]
+}

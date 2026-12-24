@@ -346,6 +346,13 @@ fn test_parse_format() {
 	assert steps.map(it.key.repr()) == ["'x'", "'y'", '12', "'z'"]
 }
 
+fn test_is_subclass() {
+	assert is_subclass('FileNotFoundError', 'OSError')
+	assert is_subclass('KeyError', 'Exception')
+	assert !is_subclass('KeyboardInterrupt', 'Exception')
+	assert !is_subclass('OSError', 'FileNotFoundError')
+}
+
 fn test_invalid_date() ! {
 	date := v(value.invalid_datetime)
 	assert format_value(date, '')! == '[Invalid DateTime]'

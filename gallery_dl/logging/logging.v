@@ -179,6 +179,10 @@ pub fn (l &Logger) log(level int, message string, exc_text string) {
 			return
 		}
 	}
+	l.write(level, message, exc_text)
+}
+
+fn (l &Logger) write(level int, message string, exc_text string) {
 	if !l.enabled(level) {
 		return
 	}
@@ -220,7 +224,8 @@ pub fn (l &Logger) error(message string) {
 	l.log(error, message, '')
 }
 
-// traceback logs an error as debug output. Python shows its stack there; V errors have none.
+// traceback logs an error as debug output, which the hook does not see. Python shows its stack there;
+// V errors have none.
 pub fn (l &Logger) traceback(err IError) {
 	if l.enabled(debug) {
 		mut text := '${value.error_name(err)}: ${err.msg()}'
@@ -229,7 +234,7 @@ pub fn (l &Logger) traceback(err IError) {
 				text = err.traceback
 			}
 		}
-		l.log(debug, '', text)
+		l.write(debug, '', text)
 	}
 }
 
@@ -241,7 +246,7 @@ pub fn level_name(level int) string {
 		warning { 'warning' }
 		error { 'error' }
 		critical { 'critical' }
-		else { 'level ${level}' }
+		else { 'Level ${level}' }
 	}
 }
 

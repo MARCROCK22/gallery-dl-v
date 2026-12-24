@@ -1,6 +1,7 @@
 module dt
 
 import time as systime
+import gallery_dl.interrupt
 
 @[heap]
 struct Clock {
@@ -39,14 +40,23 @@ pub fn time() f64 {
 	return f64(systime.now().unix_micro()) / 1_000_000
 }
 
-// sleep is Python's time.sleep().
+// sleep is Python's time.sleep(). It ends early when interrupt.check() has an error to return.
 pub fn sleep(seconds f64) {
 	if the_clock.frozen {
 		mut c := unsafe { the_clock }
 		c.slept << seconds
 		return
 	}
-	if seconds > 0 {
-		systime.sleep(systime.Duration(i64(seconds * 1_000_000_000)))
+	if seconds <= 0 {
+		return
+	}
+	end := systime.sys_mono_now() + u64(seconds * 1_000_000_000)
+	for !interrupt.is_set() {
+		now := systime.sys_mono_now()
+		if now >= end {
+			break
+		}
+		left := i64(end - now)
+		systime.sleep(systime.Duration(if left > 100_000_000 { i64(100_000_000) } else { left }))
 	}
 }

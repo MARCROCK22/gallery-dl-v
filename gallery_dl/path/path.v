@@ -96,8 +96,8 @@ pub struct PathFormat {
 	extensions           Value // the option 'extension-map'
 	clean_segment        Clean = unsafe { nil }
 	clean_path           Clean = unsafe { nil }
-	extended             bool
 pub:
+	extended                 bool // whether realdirectory is one of extended_path()
 	filename_conditions      []FilenameCondition
 	directory_conditions     []DirectoryCondition
 	basedirectory_conditions []BasedirectoryCondition
@@ -394,7 +394,7 @@ pub fn (mut p PathFormat) set_directory(kwdict Value) ! {
 }
 
 // extended_path enables longer-than-260-character paths.
-fn extended_path(path string) string {
+pub fn extended_path(path string) string {
 	mut res := os.abs_path(path)
 	if !res.starts_with('\\\\') {
 		res = '\\\\?\\' + res

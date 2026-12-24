@@ -38,6 +38,37 @@ fn test_logging() {
 	log.warning('d')
 	assert lines.len() == 2
 	assert !log.enabled(warning)
+	assert level_name(25) == 'Level 25'
+}
+
+fn test_traceback() {
+	lines := value.new_list()
+	mut r := root()
+	h := &Handler{
+		format: fn (r &Record) !string {
+			return '[${r.levelname}]'
+		}
+		write:  fn [lines] (line string) ! {
+			lines.push(line)
+		}
+	}
+	r.add_handler(h)
+	r.level = debug
+	defer {
+		r.remove_handler(h)
+		r.level = warning
+	}
+	mut log := get_logger('traceback')
+	seen := value.new_list()
+	log.hook = fn [seen] (level int, message string) bool {
+		seen.push(level)
+		return true
+	}
+	log.traceback(value.new_error('ValueError', 'x'))
+	assert lines.strings() == ['[debug]\nValueError: x']
+	assert seen.len() == 0
+	log.info('')
+	assert seen.repr() == '[20]'
 }
 
 fn test_record_attributes() {

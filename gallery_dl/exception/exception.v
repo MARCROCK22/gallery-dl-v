@@ -346,14 +346,15 @@ pub fn name(err IError) string {
 	return value.error_name(err)
 }
 
-// Exit is SystemExit(status).
+// Exit is SystemExit(status). With a message, the program prints it to stderr when it ends.
 pub struct Exit {
 pub:
-	status int
+	status  int
+	message ?string
 }
 
 pub fn (e &Exit) msg() string {
-	return e.status.str()
+	return e.message or { e.status.str() }
 }
 
 pub fn (e &Exit) code() int {
@@ -362,5 +363,15 @@ pub fn (e &Exit) code() int {
 
 // exit makes the program end with a status.
 pub fn exit(status int) IError {
-	return &Exit{status}
+	return &Exit{
+		status: status
+	}
+}
+
+// exit_message makes the program end with a message and the status 1: SystemExit(message).
+pub fn exit_message(message string) IError {
+	return &Exit{
+		status:  1
+		message: message
+	}
 }

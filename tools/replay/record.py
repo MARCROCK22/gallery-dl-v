@@ -145,7 +145,8 @@ class Adapter:
         original.close = lambda: None
         raw = HTTPResponse(
             body=io.BytesIO(data), headers=h, status=r.get("status", 200),
-            reason=r.get("reason", "OK"), preload_content=False, original_response=original)
+            reason=r.get("reason", "OK"), preload_content=False, original_response=original,
+            request_method=request.method)
         return HTTPAdapter().build_response(request, raw)
 
 

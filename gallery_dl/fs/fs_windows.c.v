@@ -32,7 +32,9 @@ pub fn system_error(code int, paths ...string) IError {
 // mkdir is os.mkdir(path, mode).
 pub fn mkdir(path string, _ u32) ! {
 	if !C.CreateDirectory(path.to_wide(), unsafe { nil }) {
-		return system_error(int(C.GetLastError()), path)
+		// first of all: the memory for the arguments of a call changes the code
+		code := int(C.GetLastError())
+		return system_error(code, path)
 	}
 }
 
@@ -48,7 +50,8 @@ pub fn rename(src string, dst string) ! {
 
 fn move(src string, dst string, flags u32) ! {
 	if C.v_os_move_file_ex_w(src.to_wide(), dst.to_wide(), flags) == 0 {
-		return system_error(int(C.GetLastError()), src, dst)
+		code := int(C.GetLastError())
+		return system_error(code, src, dst)
 	}
 }
 
@@ -63,15 +66,26 @@ pub fn unlink(path string) ! {
 		C.DeleteFileW(name)
 	}
 	if !ok {
-		return system_error(int(C.GetLastError()), path)
+		code := int(C.GetLastError())
+		return system_error(code, path)
 	}
 }
 
 // rmdir is os.rmdir(path).
 pub fn rmdir(path string) ! {
 	if !C.RemoveDirectoryW(path.to_wide()) {
-		return system_error(int(C.GetLastError()), path)
+		code := int(C.GetLastError())
+		return system_error(code, path)
 	}
+}
+
+fn listdir_error(errno int, path string) IError {
+	return system_error(match errno {
+		2 { 3 }
+		13 { 5 }
+		20 { 267 }
+		else { errno }
+	}, path)
 }
 
 // stat_error turns the errno of V's functions into the error code that Python gets.
@@ -82,7 +96,6 @@ fn stat_error(errno int, path string) IError {
 			if head == '' || os.is_dir(head) { 2 } else { 3 }
 		}
 		13 { 5 }
-		20 { 267 }
 		else { errno }
 	}, path)
 }

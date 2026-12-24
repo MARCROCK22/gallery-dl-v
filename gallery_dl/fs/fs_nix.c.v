@@ -40,6 +40,10 @@ pub fn rmdir(path string) ! {
 	}
 }
 
+fn listdir_error(errno int, path string) IError {
+	return value.os_error(errno, path)
+}
+
 fn stat_error(errno int, path string) IError {
 	return value.os_error(errno, path)
 }

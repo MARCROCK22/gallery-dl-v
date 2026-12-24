@@ -55,7 +55,7 @@ fn split(path string) (string, string) {
 
 // listdir is os.listdir(path).
 pub fn listdir(path string) ![]string {
-	return os.ls(path) or { return stat_error(if path == '' { 2 } else { err.code() }, path) }
+	return os.ls(path) or { return listdir_error(if path == '' { 2 } else { err.code() }, path) }
 }
 
 // stat is os.stat(path).

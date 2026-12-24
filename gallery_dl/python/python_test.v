@@ -579,3 +579,171 @@ fn test_python_ends() {
 		assert false
 	}
 }
+
+fn test_calls() {
+	m := write_module('calls', '
+import threading
+
+def call(func, *args):
+    return func(*args)
+
+def catch(func):
+    try:
+        func()
+    except (KeyError, OSError) as exc:
+        return f"{exc.__class__.__name__} {exc}"
+    except SystemExit:
+        return "exit"
+
+def catch_all(func):
+    try:
+        func()
+    except Exception as exc:
+        return f"{exc.__class__.__name__} {exc}"
+
+def threads(func, count):
+    res = [None] * count
+    def run(i):
+        res[i] = [func(i, n) for n in range(20)]
+    threads = [threading.Thread(target=run, args=(i,)) for i in range(count)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    return res
+
+def store(func):
+    global stored
+    stored = func
+
+def call_stored(x):
+    return stored(x)
+')
+	add := value.func('add', fn (args []Value) !Value {
+		return v([args[0], v(args[1].int() + 1)])
+	})
+	assert m.call('call', [add, dict({
+		'a': v(1)
+	}), v(2)])!.repr() == "[{'a': 1}, 3]"
+
+	// the function calls Python in turn, which calls it again
+	countdown := value.func('countdown', fn [m] (args []Value) !Value {
+		if args[1].int() == 0 {
+			return v('done')
+		}
+		return v([args[1], m.call('call', [args[0], args[0], v(args[1].int() - 1)])!])
+	})
+	assert m.call('call', [countdown, countdown, v(3)])!.repr() == "[3, [2, [1, 'done']]]"
+
+	multiply := value.func('multiply', fn (args []Value) !Value {
+		return v(args[0].int() * args[1].int())
+	})
+	results := m.call('threads', [multiply, v(8)])!
+	for i in 0 .. 8 {
+		for n in 0 .. 20 {
+			assert results.idx(i)!.idx(n)! == v(i * n)
+		}
+	}
+
+	m.call('store', [multiply])!
+	if x := m.call('call_stored', [v(1)]) {
+		assert false, x.str()
+	} else {
+		assert message(err) == "TypeError: 'NoneType' object is not callable"
+	}
+	m.call('store', [keep(value.func('kept', fn (args []Value) !Value {
+		return v(args[0].int() * 2)
+	}))])!
+	for i in 0 .. 3 {
+		assert m.call('call_stored', [v(i)])! == v(i * 2)
+	}
+}
+
+fn failing(err IError) Value {
+	return value.func('failing', fn [err] (_ []Value) !Value {
+		return err
+	})
+}
+
+// test_errors_of_calls: an error goes through Python and stays the same one.
+fn test_errors_of_calls() {
+	m := import_file('calls')!
+	stop := exception.stop('user')
+	for error_ in [stop, exception.exit(3), value.new_error('KeyError', 'a'), error('text')] {
+		m.call('call', [failing(error_)]) or {
+			assert exception.name(err) == exception.name(error_)
+			assert err.msg() == error_.msg()
+			if e := exception.get(err) {
+				assert e.target == 'user' && e.depth == 128
+			}
+			continue
+		}
+		assert false, error_.msg()
+	}
+	assert m.call('catch', [failing(value.new_error('KeyError', 'a'))])! == v("KeyError 'a'")
+	assert m.call('catch', [failing(value.os_error(2, '/a'))])! == v("FileNotFoundError [Errno 2] No such file or directory: '/a'")
+	assert m.call('catch', [failing(exception.exit(3))])! == v('exit')
+	assert m.call('catch_all', [failing(exception.abort('text'))])! == v('AbortExtraction text')
+	assert m.call('catch_all', [failing(value.new_error('Unknown', 'text'))])! == v('RuntimeError text')
+	assert m.call('catch_all', [failing(value.new_error('KeyboardInterrupt', ''))]) or {
+		v(message(err))
+	} == v('KeyboardInterrupt: ')
+}
+
+fn test_traceback() {
+	m := write_module('tracebacks', '
+class Own(Exception):
+    pass
+
+def outer(cls):
+    inner(cls)
+
+def inner(cls):
+    raise cls("text")
+')
+	m.call('outer', [m.get('Own')!]) or {
+		assert err is value.PyError
+		if err is value.PyError {
+			assert err.package == 'tracebacks'
+			lines := err.traceback.split_into_lines()
+			assert lines[0] == 'Traceback (most recent call last):'
+			assert lines.last() == 'tracebacks.Own: text'
+			assert err.traceback.contains(', line 6, in outer\n    inner(cls)\n')
+			assert err.traceback.contains(', line 9, in inner\n    raise cls("text")\n')
+			assert !err.traceback.contains('in answer')
+		}
+		m.get('missing') or {
+			assert err is value.PyError
+			if err is value.PyError {
+				assert err.package == ''
+			}
+			return
+		}
+	}
+	assert false
+}
+
+fn test_load() {
+	m := load('_test_load', '
+class Box():
+    pass
+
+def abort():
+    raise exception.AbortExtraction("text")
+
+def is_exception():
+    from gallery_dl.exception import AbortExtraction
+    return AbortExtraction is exception.AbortExtraction
+')!
+	m.call('abort', []) or {
+		assert message(err) == 'AbortExtraction: text'
+		assert m.call('is_exception', [])! == v(true)
+		assert import_file('_test_load')!.object.same(m.object)
+		box := m.call('Box', [])!
+		assert box.repr().contains('Box object at')
+		release(box)!
+		assert box.repr() == 'None'
+		return
+	}
+	assert false
+}

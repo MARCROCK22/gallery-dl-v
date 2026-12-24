@@ -8,11 +8,12 @@
 module util
 
 import crypto.md5 as crypto_md5
-import crypto.rand as crypto_rand
+import gallery_dl.random
 import crypto.sha1 as crypto_sha1
 import encoding.base64
 import encoding.hex
 import os
+import os.user
 import time
 import gallery_dl.dt
 import gallery_dl.text
@@ -126,8 +127,7 @@ pub fn sha1(s string) string {
 
 // generate_token generates a random token with hexadecimal digits.
 pub fn generate_token(size ...int) string {
-	bytes := crypto_rand.bytes(size[0] or { 16 }) or { panic(err) }
-	return hex.encode(bytes)
+	return hex.encode(random.randbytes(size[0] or { 16 }))
 }
 
 // format_value is a number with a suffix for its size: 12345 is '12.34k'.
@@ -232,37 +232,23 @@ pub fn expand_path(path string) string {
 	return expand_vars(expand_user(path))
 }
 
-fn expand_user(path string) string {
+// expand_user is Python's os.path.expanduser.
+pub fn expand_user(path string) string {
 	if !path.starts_with('~') {
 		return path
 	}
 	end := path.index_any('/${os.path_separator}')
-	user := if end < 0 { path } else { path[..end] }
+	name := if end < 0 { path[1..] } else { path[1..end] }
 	rest := if end < 0 { '' } else { path[end..] }
-	if user != '~' {
-		home := home_of(user[1..]) or { return path }
-		return home.trim_right('/') + rest
-	}
-	home := os.home_dir()
-	if home == '' {
-		return path
+	home := if name != '' {
+		(user.lookup(name) or { return path }).home_dir
+	} else if os.home_dir() != '' {
+		os.home_dir()
+	} else {
+		(user.current() or { return path }).home_dir
 	}
 	full := home.trim_right('/') + rest
 	return if full == '' { '/' } else { full }
-}
-
-// home_of is the home directory of a user.
-fn home_of(user string) ?string {
-	$if windows {
-		return none
-	}
-	for line in os.read_lines('/etc/passwd') or { return none } {
-		fields := line.split(':')
-		if fields.len > 5 && fields[0] == user {
-			return fields[5]
-		}
-	}
-	return none
 }
 
 fn is_name_char(c u8) bool {
@@ -341,7 +327,7 @@ pub fn set_mtime(path string, mtime Value) {
 	} else {
 		mtime.to_f64() or { return }
 	}
-	os.utime(path, int(time.now().unix()), int(stamp)) or {}
+	os.utime(path, int(dt.time()), int(stamp)) or {}
 }
 
 // code_to_language maps an ISO 639-1 language code to its actual name.

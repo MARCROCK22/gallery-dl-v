@@ -1,0 +1,67 @@
+[{
+ "archive": "t_{search_tags}_{id}",
+ "basecategory": "booru",
+ "category": "rule34us",
+ "class": "Rule34usTagExtractor",
+ "directory": ["{category}", "{search_tags}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_fallback": ["https://video-cdn1.rule34.us/images/ab/cd/0123456789abcdef.mp4"], "extension": "mp4", "file_url": "https://video.rule34.us/images/ab/cd/0123456789abcdef.mp4", "filename": "0123456789abcdef", "height": "800", "id": "101", "md5": "0123456789abcdef", "score": "12", "search_tags": "some one two", "tags": "one, two & three", "tags_artist": "some_one", "tags_general": "two & three one", "uploader": "uploader", "width": "1200"}],
+  ["url", "https://video.rule34.us/images/ab/cd/0123456789abcdef.mp4", "="],
+  ["directory", {"extension": "png", "file_url": "https://img2.rule34.us/images/ef/fedcba.png", "filename": "fedcba", "height": "20", "id": "100", "md5": "fedcba", "score": null, "search_tags": "some one two", "tags": "one", "tags_metadata": "one", "uploader": null, "width": "10"}],
+  ["url", "https://img2.rule34.us/images/ef/fedcba.png", "="]
+ ],
+ "order": [2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rule34.us/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rule34.us/index.php?r=posts%2Findex&q=some+one+two&page=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://rule34.us/index.php?r=posts/view&id=101"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://rule34.us/index.php?r=posts/view&id=100"}
+ ],
+ "root": "https://rule34.us",
+ "status": 0,
+ "subcategory": "tag"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "rule34us",
+ "class": "Rule34usPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_fallback": ["https://video-cdn1.rule34.us/images/ab/cd/0123456789abcdef.mp4"], "extension": "mp4", "file_url": "https://video.rule34.us/images/ab/cd/0123456789abcdef.mp4", "filename": "0123456789abcdef", "height": "800", "id": "101", "md5": "0123456789abcdef", "score": "12", "tags": "one, two & three", "tags_artist": "some_one", "tags_general": "two & three one", "uploader": "uploader", "width": "1200"}],
+  ["url", "https://video.rule34.us/images/ab/cd/0123456789abcdef.mp4", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rule34.us/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rule34.us/index.php?r=posts/view&id=101"}
+ ],
+ "root": "https://rule34.us",
+ "status": 0,
+ "subcategory": "post"
+},
+{
+ "archive": "{id}",
+ "basecategory": "booru",
+ "category": "rule34us",
+ "class": "Rule34usPostExtractor",
+ "directory": ["{category}"],
+ "filename": "{category}_{id}_{md5}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "png", "file_url": "https://img2.rule34.us/images/ef/fedcba.png", "filename": "fedcba", "height": "20", "id": "100", "md5": "fedcba", "score": null, "tags": "one", "tags_metadata": "one", "uploader": null, "width": "10"}],
+  ["url", "https://img2.rule34.us/images/ef/fedcba.png", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://rule34.us/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://rule34.us/index.php?r=posts/view&id=100"}
+ ],
+ "root": "https://rule34.us",
+ "status": 0,
+ "subcategory": "post"
+}]

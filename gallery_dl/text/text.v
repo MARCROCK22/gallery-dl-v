@@ -202,6 +202,11 @@ pub fn extr(txt string, begin string, end string, default ...string) string {
 	return extr_opt(txt, begin, end) or { default[0] or { '' } }
 }
 
+// extract_value is extract(...)[0] as metadata: None when there is nothing between them.
+pub fn extract_value(txt string, begin string, end string) Value {
+	return v(extr_opt(txt, begin, end) or { return value.none_ })
+}
+
 // extr_opt is extr(..., None): none when there is no such text.
 pub fn extr_opt(txt string, begin string, end string) ?string {
 	first := txt.index(begin)? + begin.len

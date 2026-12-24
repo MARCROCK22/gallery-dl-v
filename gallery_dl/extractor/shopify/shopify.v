@@ -1,0 +1,97 @@
+// Copyright 2019-2025 Mike Fährmann
+//
+// This program is free software; you can redistribute it and/or modify
+// it under the terms of the GNU General Public License version 2 as
+// published by the Free Software Foundation.
+
+// Extractors for Shopify instances
+module shopify
+
+import gallery_dl.extractor { Class, Instance }
+
+const family = extractor.new_family('shopify', [
+	Instance{
+		category: 'chelseacrew'
+		root:     'https://chelseacrew.com'
+		pattern:  r'(?:www\.)?chelseacrew\.com'
+	},
+	Instance{
+		category: 'fashionnova'
+		root:     'https://www.fashionnova.com'
+		pattern:  r'(?:www\.)?fashionnova\.com'
+	},
+	Instance{
+		category: 'loungeunderwear'
+		root:     'https://loungeunderwear.com'
+		pattern:  r'(?:[a-z]+\.)?loungeunderwear\.com'
+	},
+	Instance{
+		category: 'michaelscameras'
+		root:     'https://michaels.com.au'
+		pattern:  r'michaels\.com\.au'
+	},
+	Instance{
+		category: 'modcloth'
+		root:     'https://modcloth.com'
+		pattern:  r'modcloth\.com'
+	},
+	Instance{
+		category: 'ohpolly'
+		root:     'https://www.ohpolly.com'
+		pattern:  r'(?:www\.)?ohpolly\.com'
+	},
+	Instance{
+		category: 'omgmiamiswimwear'
+		root:     'https://www.omgmiamiswimwear.com'
+		pattern:  r'(?:www\.)?omgmiamiswimwear\.com'
+	},
+	Instance{
+		category: 'pinupgirlclothing'
+		root:     'https://pinupgirlclothing.com'
+		pattern:  r'pinupgirlclothing\.com'
+	},
+	Instance{
+		category: 'raidlondon'
+		root:     'https://www.raidlondon.com'
+		pattern:  r'(?:www\.)?raidlondon\.com'
+	},
+	Instance{
+		category: 'unique-vintage'
+		root:     'https://www.unique-vintage.com'
+		pattern:  r'(?:www\.)?unique\-vintage\.com'
+	},
+	Instance{
+		category: 'windsorstore'
+		root:     'https://www.windsorstore.com'
+		pattern:  r'(?:www\.)?windsorstore\.com'
+	},
+])
+
+// site is what the classes have in common.
+const site = Class{
+	basecategory: 'shopify'
+	filename_fmt: '{product[title]}_{num:>02}_{id}.{extension}'
+	archive_fmt:  '{id}'
+	family:       family
+}
+
+pub const classes = [
+	Class{
+		...site
+		name:          'ShopifyCollectionExtractor'
+		subcategory:   'collection'
+		directory_fmt: ['{category}', '{collection[title]}']
+		pattern:       r'(/collections/[\w-]+)/?(?:$|[?#])'
+		example:       'https://www.fashionnova.com/collections/TITLE'
+		new:           extractor.unported
+	},
+	Class{
+		...site
+		name:          'ShopifyProductExtractor'
+		subcategory:   'product'
+		directory_fmt: ['{category}', 'Products']
+		pattern:       r'((?:/collections/[\w-]+)?/products/[\w-]+)'
+		example:       'https://www.fashionnova.com/collections/TITLE/products/NAME'
+		new:           extractor.unported
+	},
+]

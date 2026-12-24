@@ -1,0 +1,13 @@
+{
+ "files": ["booru.py"],
+ "responses": [
+  {"url": "https://rule34.us/index.php?r=posts/view&id=101", "text": "<html><head><meta name=\"keywords\" content=\"one, two &amp; three, \"/></head><body><li class=\"artist-tag\" style=\"x\"><a href=\"index.php?r=posts/index&amp;q=some_one\">some one</a></li><li class=\"general-tag\"><a href=\"index.php?r=posts/index&amp;q=two%20%26%20three\">x</a></li><li class=\"general-tag\"><a href=\"index.php?r=posts/index&amp;q=one\">x</a></li><li>Added by: <a href=\"/user\">uploader</a></li><li>Score: <a href=\"#\">12</a> - <a>-</a></li> Size: 1200w x 800h <video><source src=\"https://video-cdn1.rule34.us/images/ab/cd/0123456789abcdef.mp4\"></video></body></html>"},
+  {"url": "https://rule34.us/index.php?r=posts/view&id=100", "text": "<html><head><meta name=\"keywords\" content=\"one\"/></head><body><li class=\"metadata-tag\"><a href=\"index.php?r=posts/index&amp;q=one\">one</a></li>Size: 10w x 20h <img src=\"https://img2.rule34.us/images/ef/fedcba.png\"></body></html>"}
+ ],
+ "cases": [
+  {"url": "https://rule34.us/index.php?r=posts/index&q=some+one%20two",
+   "responses": [{"url": "https://rule34.us/index.php?r=posts%2Findex&q=some+one+two&page=0", "text": "<div><a id=\"101\" href=\"#\"><img></a><a id=\"100\" href=\"#\"><img></a></div>"}]},
+  {"url": "https://rule34.us/index.php?r=posts/view&id=101"},
+  {"url": "https://rule34.us/index.php?r=posts/view&id=100"}
+ ]
+}

@@ -314,7 +314,9 @@ pub fn (x Value) pop_idx(i int) !Value {
 	e := x.idx(i)!
 	if x.kind == .list {
 		mut l := unsafe { &List(x.ref) }
-		l.a.delete(if i < 0 { l.a.len + i } else { i })
+		// V bug: https://github.com/vlang/v/issues/35875
+		j := if i < 0 { l.a.len + i } else { i }
+		l.a.delete(j)
 	}
 	return e
 }

@@ -513,18 +513,26 @@ fn contains(codes Value, code int) !bool {
 	return codes.contains(code)
 }
 
+// update_headers is `headers.update(x)`, with a dict or pairs of keys and values.
 fn update_headers(mut headers http.Headers, x Value) ! {
 	if !x.truthy() {
 		return
 	}
-	if !x.is_dict() {
-		return if x.is_str() {
-			value.new_error('ValueError', 'dictionary update sequence element #0 has length 1; 2 is required')
-		} else {
-			value.new_error('TypeError', "'${x.type_name()}' object is not iterable")
-		}
+	if x.is_dict() {
+		headers.update(http.HeaderMap(x).headers())
+		return
 	}
-	headers.update(http.HeaderMap(x).headers())
+	mut pairs := value.new_dict()
+	for i, pair in x.iter()! {
+		items := pair.iter() or {
+			return value.new_error('TypeError', 'cannot convert dictionary update sequence element #${i} to a sequence')
+		}
+		if items.len != 2 {
+			return value.new_error('ValueError', 'dictionary update sequence element #${i} has length ${items.len}; 2 is required')
+		}
+		pairs.set(items[0].str(), items[1])
+	}
+	headers.update(http.HeaderMap(pairs).headers())
 }
 
 // release_conn lets go of the connection of a response that is not wanted.

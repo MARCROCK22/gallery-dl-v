@@ -531,6 +531,30 @@
  ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
  ["requests", [[1, "GET /a.jpg", [], ""]]]
 ],
+"headers that are pairs": [
+ ["start", "DIR/test/file.jpg"],
+ ["result", true, false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg", "_mtime_http": null}],
+ ["files", {"test/file.jpg.part": "\u00ff\u00d8\u00ff\u00e0JPEG data of a file, 50 bytes long, as a test."}],
+ ["requests", [[1, "GET /a.jpg", ["Accept: */*", "Referer: https://example.org/", "X: Y"], ""]]]
+],
+"headers in a list": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "ValueError: dictionary update sequence element #0 has length 1; 2 is required", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", []]
+],
+"a number in the headers": [
+ ["log", "downloader.http", "traceback", ""],
+ ["result", "TypeError: cannot convert dictionary update sequence element #0 to a sequence", false],
+ ["path", "DIR/test/file.jpg", "DIR/test/file.jpg.part", "jpg"],
+ ["kwdict", {"filename": "file", "extension": "jpg"}],
+ ["files", {}],
+ ["requests", []]
+],
 "headers that are no object": [
  ["log", "downloader.http", "traceback", ""],
  ["result", "ValueError: dictionary update sequence element #0 has length 1; 2 is required", false],

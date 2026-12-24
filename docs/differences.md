@@ -70,7 +70,7 @@ it is not, that is a bug.
 
 The extractors in `EXCLUDED` of `tools/upstream.py` are not ported: gallery-dl had to take them off GitHub.
 
-All of these are about data that sites do not send, or options with a value of the wrong type:
+Most of these are about data that sites do not send, or options with a value of the wrong type:
 
 - A file URL that is `None` in gallery-dl is an empty URL or the text `None` here. Neither can be downloaded.
 - An option with a value of another type than it can have, such as a list for a number, is sometimes ignored

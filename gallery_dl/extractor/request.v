@@ -76,9 +76,7 @@ fn shared_adapter() &http.Adapter {
 
 // request sends a request, and tries again after errors that can be temporary.
 pub fn (mut x Extractor) request(url string, a RequestArgs) !&http.Response {
-	if x.broken {
-		return x.fault
-	}
+	x.check()!
 	if replacement := x.on_request {
 		return replacement(url, a)!
 	}
@@ -129,6 +127,7 @@ pub fn (mut x Extractor) base_request(url string, a RequestArgs) !&http.Response
 	}
 
 	for {
+		x.check()!
 		mut code := 0
 		mut final := false
 		mut failure := IError(none)
@@ -138,6 +137,7 @@ pub fn (mut x Extractor) base_request(url string, a RequestArgs) !&http.Response
 			failure = err
 			response = unsafe { nil }
 		}
+		x.check()!
 		if interval {
 			shared.request_timestamp = dt.time()
 		}
@@ -183,6 +183,7 @@ pub fn (mut x Extractor) base_request(url string, a RequestArgs) !&http.Response
 			challenge = util.detect_challenge(mut response)!
 			if challenge != '' {
 				x.log.warning(challenge)
+				x.check()!
 			}
 
 			if code == 429 {
@@ -228,8 +229,10 @@ pub fn (mut x Extractor) base_request(url string, a RequestArgs) !&http.Response
 		tries++
 	}
 
+	x.check()!
 	if a.fatal != .yes {
 		x.log.warning(msg)
+		x.check()!
 		return http.null_response(url, msg)
 	}
 
@@ -286,6 +289,7 @@ fn (mut x Extractor) invalid_data(mut response http.Response, a RequestArgs, err
 	} else {
 		'${exception.name(err)}: ${err.msg()}'
 	})
+	x.check()!
 }
 
 const unsafe_chars = re.re(r'[\\|/<>:"?*&=#]+')

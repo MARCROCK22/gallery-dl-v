@@ -90,3 +90,19 @@ fn test_caught() {
 		assert err.code() == 2
 	}
 }
+
+fn test_exit() {
+	for err, expected in {
+		'3':       exit(3)
+		'message': exit_message('message')
+	} {
+		assert expected.msg() == err
+		assert name(expected) == 'Exit'
+	}
+	assert exit(3).code() == 3
+	e := exit_message('')
+	assert e.code() == 1
+	if e is Exit {
+		assert e.message or { 'none' } == ''
+	}
+}

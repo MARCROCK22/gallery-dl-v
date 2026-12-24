@@ -678,3 +678,16 @@ fn test_func_kw() {
 		assert err.msg() == 'one() takes no keyword arguments'
 	}
 }
+
+fn test_json_dumps_exact() {
+	x := dict({
+		'a': v(1)
+	})
+	assert json_dumps(x, indent: 1) == '{\n "a": 1\n}'
+	assert json_dumps(x, indent: 1, exact: true) == '{\n "a":1\n}'
+}
+
+fn test_json_dumps_delete() {
+	assert json_dumps(v('a\x7f')) == '"a\\u007f"'
+	assert json_dumps(v('a\x7f'), ensure_ascii: false) == '"a\x7f"'
+}

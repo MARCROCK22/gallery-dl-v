@@ -430,3 +430,18 @@ fn test_useragents() {
 	chrome := useragent_chrome.all_after('Chrome/').int()
 	assert chrome >= 143
 }
+
+fn test_open_file_exclusive() {
+	path := os.join_path(os.vtmp_dir(), 'util_test_x_${os.getpid()}')
+	defer {
+		remove_file(path)
+	}
+	mut fp := open_file(path, 'xb')!
+	fp.write_string('x')!
+	fp.close()
+	assert os.read_file(path)! == 'x'
+	mut res := ''
+	open_file(path, 'x') or { res = '${value.error_name(err)}: ${err.msg()}' }
+	assert res == "FileExistsError: [Errno 17] File exists: '${path}'"
+	assert os.read_file(path)! == 'x'
+}

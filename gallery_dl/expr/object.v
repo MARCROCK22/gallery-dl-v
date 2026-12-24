@@ -316,7 +316,8 @@ fn base_of(name string) string {
 	}
 }
 
-fn is_subclass(name string, of string) bool {
+// is_subclass tells whether a class, given by its name, is another one or derives from it.
+pub fn is_subclass(name string, of string) bool {
 	mut n := name
 	for n != '' {
 		if n == of || (n == 'Counter' && of == 'collections.Counter') {

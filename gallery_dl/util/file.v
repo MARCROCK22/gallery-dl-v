@@ -35,7 +35,7 @@ pub fn open_file(path string, mode string) !os.File {
 		}
 	}
 	// Python's 'x' is for writing on its own
-	return os.open_file(path, if mode.contains('x') { mode + 'w' } else { mode }) or {
+	return os.open_file(path, if mode.contains('x') { 'w' + mode } else { mode }) or {
 		return file_error(err, path)
 	}
 }

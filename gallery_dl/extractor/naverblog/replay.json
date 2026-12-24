@@ -1,0 +1,50 @@
+{
+ "cases": [
+  {"url": "https://blog.naver.com/someone/221",
+   "responses": [
+    {"url": "https://blog.naver.com/PostView.nhn?blogId=someone&logNo=221", "text": "<meta property=\"og:title\" content=\"A &amp; B\"/><meta property=\"og:description\" content=\"one&nbsp;two &lt;3\"/><script>var blogNo = '4321'; var nickName = 'nick name';</script><span class=\"se_publishDate pcol2\">2021. 3. 7. 9:05</span><img data-lazy-src=\"https://postfiles.pstatic.net/a/one.jpg?type=w80_blur\"><img data-lazy-src=\"https://postfiles.pstatic.net/a/post%20two.PNG\"><img data-lazy-src=\"https://postfiles.pstatic.net/a/%C7%D1%B1%DB.jpg?type=w80\"><img data-lazy-src=\"https://postfiles.pstatic.net/é/%C7%D1%FF%B1.jpg?type=w80\"><img data-lazy-src=\"https://postfiles.pstatic.net/a/%ED%95%9C.jpg?type=w80\"><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_image\"}'></script><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\", \"id\": \"x\", \"data\": {\"vid\": \"AAA\", \"inkey\": \"key-AAA\"}}'></script><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\", \"data\": {\"vid\": \"BBB\", \"inkey\": \"k&=2\"}}'></script>"},
+    {"url": "https://apis.naver.com/rmcnmv/rmcnmv/vod/play/v2.0/AAA?key=key-AAA*", "json": {"videos": {"list": [{"id": "a", "size": 10, "source": "https://b01.example.net/a/small.mp4?_lsu_sa_=1"}, {"id": "b", "size": 30, "source": "https://b01.example.net/a/large.mp4?_lsu_sa_=2"}, {"id": "c", "size": 30, "source": "https://b01.example.net/a/same.mp4"}, {"id": "d", "size": null, "source": "https://b01.example.net/a/none.mp4"}]}}},
+    {"url": "https://apis.naver.com/rmcnmv/rmcnmv/vod/play/v2.0/BBB?key=k%26%3D2*", "json": {"videos": {"list": [{"id": "e", "source": "https://b01.example.net/a/only.mp4"}]}}}
+   ]},
+  {"url": "blog.naver.com/PostView.naver?blogId=someone&logNo=222&redirect=Dlog",
+   "options": {"videos": false},
+   "responses": [
+    {"url": "https://blog.naver.com/PostView.nhn?blogId=someone&logNo=222", "text": "<meta property=\"og:title\" content=\"A &amp; B\"/><meta property=\"og:description\" content=\"one&nbsp;two &lt;3\"/><script>var blogNo = '4321'; var nickName = 'nick name';</script><p class=\"date fil5 pcol2 _postAddDate\">3시간 전</p><img data-lazy-src=\"https://postfiles.pstatic.net/a/one.jpg?type=w80_blur\"><img data-lazy-src=\"https://postfiles.pstatic.net/a/post%20two.PNG\"><img data-lazy-src=\"https://postfiles.pstatic.net/a/%C7%D1%B1%DB.jpg?type=w80\"><img data-lazy-src=\"https://postfiles.pstatic.net/é/%C7%D1%FF%B1.jpg?type=w80\"><img data-lazy-src=\"https://postfiles.pstatic.net/a/%ED%95%9C.jpg?type=w80\"><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\", \"id\": \"x\", \"data\": {\"vid\": \"AAA\", \"inkey\": \"key-AAA\"}}'></script>"}
+   ]},
+  {"url": "https://blog.naver.com/PostView.nhn?blogId=someone&logNo=223",
+   "responses": [
+    {"url": "https://blog.naver.com/PostView.nhn?blogId=someone&logNo=223", "text": ""}
+   ]},
+  {"url": "https://blog.naver.com/someone/221",
+   "responses": [
+    {"url": "https://blog.naver.com/PostView.nhn?blogId=someone&logNo=221", "text": "<meta property=\"og:title\" content=\"A &amp; B\"/><meta property=\"og:description\" content=\"one&nbsp;two &lt;3\"/><script>var blogNo = '4321'; var nickName = 'nick name';</script><span class=\"se_publishDate pcol2\">2021. 3. 7. 9:05</span><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\", \"id\": \"x\", \"data\": {\"vid\": \"AAA\", \"inkey\": \"key-AAA\"}}'></script><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\", broken}'></script><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\"}'></script><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\", \"id\": \"x\", \"data\": {\"vid\": \"CCC\", \"inkey\": \"key-CCC\"}}'></script><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\", \"id\": \"x\", \"data\": {\"vid\": \"DDD\", \"inkey\": \"key-DDD\"}}'></script><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\", \"id\": \"x\", \"data\": {\"vid\": \"EEE\", \"inkey\": \"key-EEE\"}}'></script><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\", \"data\": {\"vid\": \"FFF\"}}'></script><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\", \"data\": {\"vid\": 12, \"inkey\": \"\"}}'></script><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\", \"data\": {\"inkey\": \"\"}}'></script>"},
+    {"url": "https://apis.naver.com/rmcnmv/rmcnmv/vod/play/v2.0/AAA?*", "json": {"videos": {"list": [{"size": 1, "source": "https://b01.example.net/a/a.mp4"}]}}},
+    {"url": "https://apis.naver.com/rmcnmv/rmcnmv/vod/play/v2.0/CCC?*", "status": 404, "reason": "Not Found", "text": ""},
+    {"url": "https://apis.naver.com/rmcnmv/rmcnmv/vod/play/v2.0/DDD?*", "json": {"videos": {"list": []}}},
+    {"url": "https://apis.naver.com/rmcnmv/rmcnmv/vod/play/v2.0/EEE?*", "json": {"videos": {"list": [{"size": 1, "source": "a"}, {"size": "2", "source": "b"}]}}}
+   ]},
+  {"url": "https://blog.naver.com/someone/221",
+   "responses": [
+    {"url": "https://blog.naver.com/PostView.nhn?blogId=someone&logNo=221", "text": "<meta property=\"og:title\" content=\"A &amp; B\"/><meta property=\"og:description\" content=\"one&nbsp;two &lt;3\"/><script>var blogNo = '4321'; var nickName = 'nick name';</script><span class=\"se_publishDate pcol2\">2021. 3. 7. 9:05</span><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\", broken}'></script>"}
+   ]},
+  {"url": "https://blog.naver.com/someone/221",
+   "responses": [
+    {"url": "https://blog.naver.com/PostView.nhn?blogId=someone&logNo=221", "text": "<meta property=\"og:title\" content=\"A &amp; B\"/><meta property=\"og:description\" content=\"one&nbsp;two &lt;3\"/><script>var blogNo = '4321'; var nickName = 'nick name';</script><span class=\"se_publishDate pcol2\">2021. 3. 7. 9:05</span><script type='text/data' class='__se_module_data' data-module='{\"type\": \"v2_video\", \"data\": null}'></script>"}
+   ]},
+  {"url": "https://blog.naver.com/someone/404",
+   "responses": [
+    {"url": "https://blog.naver.com/PostView.nhn?blogId=someone&logNo=404", "status": 404, "reason": "Not Found", "text": ""}
+   ]},
+  {"url": "https://blog.naver.com/PostList.naver?categoryNo=0&blogId=some-one&from=x",
+   "responses": [
+    {"url": "https://blog.naver.com/PostList.nhn?blogId=some-one", "text": "<script>var gnFirstLogNo = \"225\";</script>"},
+    {"url": "https://blog.naver.com/PostViewBottomTitleListAsync.nhn?blogId=some-one&logNo=225&*", "json": {"postList": [{"logNo": "225", "filteredEncodedTitle": "title225"}, {"logNo": 224, "filteredEncodedTitle": "title224"}], "hasNextPage": true, "nextIndexLogNo": "223", "nextIndexSortDate": 1500000000123}},
+    {"url": "https://blog.naver.com/PostViewBottomTitleListAsync.nhn?blogId=some-one&logNo=223&*", "json": {"postList": [{"logNo": "223", "filteredEncodedTitle": "title223"}], "hasNextPage": false, "nextIndexLogNo": "", "nextIndexSortDate": 0}}
+   ]},
+  {"url": "https://blog.naver.com/someone/",
+   "responses": [
+    {"url": "https://blog.naver.com/PostList.nhn?blogId=someone", "text": ""},
+    {"url": "https://blog.naver.com/PostViewBottomTitleListAsync.nhn?blogId=someone&logNo=0&*", "json": {"postList": [], "hasNextPage": true, "nextIndexLogNo": "1"}}
+   ]}
+ ]
+}

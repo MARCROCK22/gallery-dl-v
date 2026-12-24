@@ -1,0 +1,64 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "photovogue",
+ "class": "PhotovogueUserExtractor",
+ "directory": ["{category}", "{photographer[id]} {photographer[name]}"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"date": {"$date": "2021-02-03T04:05:06"}, "gallery_image": "https://images.example.net/a/1.JPG?w=1", "id": 1, "photographer": {"id": 77, "name": "some one"}, "title": "A title"}],
+  ["url", "https://images.example.net/a/1.JPG?w=1", {"date": {"$date": "2021-02-03T04:05:06"}, "extension": "jpg", "filename": "1", "gallery_image": "https://images.example.net/a/1.JPG?w=1", "id": 1, "photographer": {"id": 77, "name": "some one"}, "title": "A title"}],
+  ["directory", {"date": {"$date": "2021-02-03T04:05:06"}, "gallery_image": "https://images.example.net/a/2.JPG?w=1", "id": 2, "photographer": {"id": 77, "name": "some one"}, "title": "x"}],
+  ["url", "https://images.example.net/a/2.JPG?w=1", {"date": {"$date": "2021-02-03T04:05:06"}, "extension": "jpg", "filename": "2", "gallery_image": "https://images.example.net/a/2.JPG?w=1", "id": 2, "photographer": {"id": 77, "name": "some one"}, "title": "x"}],
+  ["directory", {"date": {"$date": "2021-02-03T04:05:06"}, "gallery_image": "https://images.example.net/a/3.JPG?w=1", "id": 3, "photographer": {"id": 77, "name": "some one"}, "title": "A title"}],
+  ["url", "https://images.example.net/a/3.JPG?w=1", {"date": {"$date": "2021-02-03T04:05:06"}, "extension": "jpg", "filename": "3", "gallery_image": "https://images.example.net/a/3.JPG?w=1", "id": 3, "photographer": {"id": 77, "name": "some one"}, "title": "A title"}]
+ ],
+ "order": [1, 1, 1, 1, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.vogue.com/production/photos?count=50&order_by=DESC&page=0&photographer_id=77"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.vogue.com/production/photos?count=50&order_by=DESC&page=1&photographer_id=77"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "photovogue",
+ "class": "PhotovogueUserExtractor",
+ "directory": ["{category}", "{photographer[id]} {photographer[name]}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'strip'"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.vogue.com/production/photos?count=50&order_by=DESC&page=0&photographer_id=78"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "photovogue",
+ "class": "PhotovogueUserExtractor",
+ "directory": ["{category}", "{photographer[id]} {photographer[name]}"],
+ "error": ["KeyError", "'has_next'"],
+ "filename": "{id} {title}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.vogue.com/production/photos?count=50&order_by=DESC&page=0&photographer_id=79"}
+ ],
+ "root": "",
+ "status": 0,
+ "subcategory": "user"
+}]

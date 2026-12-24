@@ -1,0 +1,227 @@
+[{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "",
+ "category": "2ch",
+ "class": "_2chThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{tim}{filename:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a", "thread": "123", "title": "Tom & Jerry"}],
+  ["url", "https://2ch.org/a/src/123/17060000001.png", {"board": "a", "comment": "first", "date": {"$date": "2024-01-23T08:53:20"}, "extension": "png", "filename": "a.b", "fullname": "a.b.png", "md5": "00000000000000000000000000000001", "name": "17060000001.png", "num": 123, "op": 0, "path": "/a/src/123/17060000001.png", "post_name": "Anon", "size": 10, "subject": "Tom &amp; Jerry", "thread": "123", "tim": "17060000001", "timestamp": 1706000000, "title": "Tom & Jerry", "type": 1}],
+  ["url", "https://2ch.org/a/src/123/17060000002.webm", {"board": "a", "comment": "first", "date": {"$date": "2024-01-23T08:53:20"}, "extension": "webm", "filename": "", "fullname": "clip", "md5": "00000000000000000000000000000002", "name": "17060000002.webm", "num": 123, "op": 0, "path": "/a/src/123/17060000002.webm", "post_name": "Anon", "size": 20, "subject": "Tom &amp; Jerry", "thread": "123", "tim": "17060000002", "timestamp": 1706000000, "title": "Tom & Jerry", "type": 1}],
+  ["url", "https://2ch.org/a/src/123/noext", {"board": "a", "comment": "x", "date": {"$date": null}, "extension": "noext", "filename": "", "fullname": ".hidden", "md5": "00000000000000000000000000000003", "name": "noext", "num": 125, "path": "/a/src/123/noext", "post_name": "", "size": 30, "subject": "", "thread": "123", "tim": "", "timestamp": "bad", "title": "Tom & Jerry", "type": 1}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://2ch.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://2ch.org/a/res/123.json"}
+ ],
+ "root": "https://2ch.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "",
+ "category": "2ch",
+ "class": "_2chThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{tim}{filename:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a", "thread": "123", "title": "A bold title & more words 'until' the 50th charact"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://2ch.su/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://2ch.su/a/res/123.json"}
+ ],
+ "root": "https://2ch.su",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "",
+ "category": "2ch",
+ "class": "_2chThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "filename": "{tim}{filename:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a", "thread": "123", "title": ""}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://2ch.life/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://2ch.life/a/res/123.json"}
+ ],
+ "root": "https://2ch.life",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "",
+ "category": "2ch",
+ "class": "_2chThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["KeyError", "'comment'"],
+ "filename": "{tim}{filename:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://2ch.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://2ch.org/a/res/123.json"}
+ ],
+ "root": "https://2ch.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "",
+ "category": "2ch",
+ "class": "_2chThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{tim}{filename:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://2ch.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://2ch.org/a/res/124.json"}
+ ],
+ "root": "https://2ch.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "",
+ "category": "2ch",
+ "class": "_2chThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["KeyError", "'name'"],
+ "filename": "{tim}{filename:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a", "thread": "125", "title": "no name"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://2ch.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://2ch.org/a/res/125.json"}
+ ],
+ "root": "https://2ch.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "",
+ "category": "2ch",
+ "class": "_2chThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'rpartition'"],
+ "filename": "{tim}{filename:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"board": "a", "thread": "126", "title": "no full name"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://2ch.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://2ch.org/a/res/126.json"}
+ ],
+ "root": "https://2ch.org",
+ "status": 0,
+ "subcategory": "thread"
+},
+{
+ "archive": "{board}_{thread}_{tim}",
+ "basecategory": "",
+ "category": "2ch",
+ "class": "_2chThreadExtractor",
+ "directory": ["{category}", "{board}", "{thread} {title}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://2ch.org/a/res/404.json'"],
+ "filename": "{tim}{filename:? //}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://2ch.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://2ch.org/a/res/404.json"}
+ ],
+ "root": "https://2ch.org",
+ "status": 4,
+ "subcategory": "thread"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "2ch",
+ "class": "_2chBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://2ch.org/a/res/11.html", {"_extractor": "_2chThreadExtractor", "board": {"id": "a"}, "pages": [0, 1, 2], "threads": [{"thread_num": 11}, {"thread_num": 12}]}],
+  ["queue", "https://2ch.org/a/res/12.html", "="],
+  ["queue", "https://2ch.org/a/res/13.html", {"_extractor": "_2chThreadExtractor", "pages": [0, 1, 2], "threads": [{"thread_num": 13}]}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://2ch.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://2ch.org/a/index.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://2ch.org/a/1.json"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://2ch.org/a/2.json"}
+ ],
+ "root": "https://2ch.org",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "2ch",
+ "class": "_2chBoardExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://2ch.life/b/res/14.html", {"_extractor": "_2chThreadExtractor", "pages": [0], "threads": [{"thread_num": "14"}]}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://2ch.life/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://2ch.life/b/index.json"}
+ ],
+ "root": "https://2ch.life",
+ "status": 0,
+ "subcategory": "board"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "2ch",
+ "class": "_2chBoardExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'pages'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://2ch.org/c/res/15.html", {"_extractor": "_2chThreadExtractor", "threads": [{"thread_num": 15}]}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://2ch.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://2ch.org/c/index.json"}
+ ],
+ "root": "https://2ch.org",
+ "status": 0,
+ "subcategory": "board"
+}]

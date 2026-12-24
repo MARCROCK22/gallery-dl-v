@@ -298,7 +298,7 @@ fn local_seconds(ts i64) i64 {
 
 // local_to_utc is the time at which the clock on the wall shows `t`: the _mktime of CPython's
 // datetime.py.
-fn local_to_utc(t i64) i64 {
+pub fn local_to_utc(t i64) i64 {
 	a := local_seconds(t) - t
 	first := t - a
 	t1 := local_seconds(first)

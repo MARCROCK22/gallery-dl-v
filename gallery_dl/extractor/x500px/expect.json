@@ -1,0 +1,295 @@
+[{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "500px",
+ "class": "_500pxUserExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}_{name}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "500px", "Unable to fetch photo 12"]
+ ],
+ "messages": [
+  ["directory", {"extension": "jpg", "id": 11, "image_format": "jpg", "images": [{"size": 1, "url": "https://img.example.org/11/small"}, {"size": 4096, "url": "https://img.example.org/11/m%3D4096/v2?sig=ab"}], "name": "Photo 11", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}}],
+  ["url", "https://img.example.org/11/m%3D4096/v2?sig=ab", "="],
+  ["directory", {"extension": "jpg", "id": 13, "image_format": "jpg", "images": [{"size": 1, "url": "https://img.example.org/13/small"}, {"size": 4096, "url": "https://img.example.org/13/m%3D4096/v2?sig=ab"}], "name": "Photo 13", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}}],
+  ["url", "https://img.example.org/13/m%3D4096/v2?sig=ab", "="],
+  ["directory", {"extension": "jpg", "id": 14, "image_format": "jpg", "images": [{"size": 1, "url": "https://img.example.org/14/small"}, {"size": 4096, "url": "https://img.example.org/14/m%3D4096/v2?sig=ab"}], "name": "Photo 14", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}}],
+  ["url", "https://img.example.org/14/m%3D4096/v2?sig=ab", "="],
+  ["directory", {"extension": "jpg", "id": 15, "image_format": "jpg", "images": [{"size": 1, "url": "https://img.example.org/15/small"}, {"size": 4096, "url": "https://img.example.org/15/m%3D4096/v2?sig=ab"}], "name": "Photo 15", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}}],
+  ["url", "https://img.example.org/15/m%3D4096/v2?sig=ab", "="]
+ ],
+ "order": [2, 2, 2, 2, 4, 4, 6, 6],
+ "requests": [
+  {"body": "{\"operationName\":\"OtherPhotosQuery\",\"variables\":\"{\\\"username\\\":\\\"someone\\\",\\\"pageSize\\\":20}\",\"query\":\"query OtherPhotosQuery($username: String!, $pageSize: Int) {\\n  user: userByUsername(username: $username) {\\n    ...OtherPhotosPaginationContainer_user_RlXb8\\n    id\\n  }\\n}\\n\\nfragment OtherPhotosPaginationContainer_user_RlXb8 on User {\\n  photos(first: $pageSize, privacy: PROFILE, sort: ID_DESC) {\\n    edges {\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        width\\n        height\\n        name\\n        isLikedByMe\\n        notSafeForWork\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          followedByUsers {\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 35]) {\\n          size\\n          url\\n          jpegUrl\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n      cursor\\n    }\\n    totalCount\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1055", "content-type": "application/json", "cookie": "x-csrf-token=token==", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "token=="}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "x-csrf-token=token==", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "token=="}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=11%2C12%2C13"},
+  {"body": "{\"operationName\":\"OtherPhotosPaginationContainerQuery\",\"variables\":\"{\\\"username\\\":\\\"someone\\\",\\\"pageSize\\\":20,\\\"cursor\\\":\\\"cur1\\\"}\",\"query\":\"query OtherPhotosPaginationContainerQuery($username: String!, $pageSize: Int, $cursor: String) {\\n  userByUsername(username: $username) {\\n    ...OtherPhotosPaginationContainer_user_3e6UuE\\n    id\\n  }\\n}\\n\\nfragment OtherPhotosPaginationContainer_user_3e6UuE on User {\\n  photos(first: $pageSize, after: $cursor, privacy: PROFILE, sort: ID_DESC) {\\n    edges {\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        width\\n        height\\n        name\\n        isLikedByMe\\n        notSafeForWork\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          followedByUsers {\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 35]) {\\n          size\\n          url\\n          jpegUrl\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n      cursor\\n    }\\n    totalCount\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1142", "content-type": "application/json", "cookie": "x-csrf-token=token==", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "token=="}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "x-csrf-token=token==", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "token=="}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=14"},
+  {"body": "{\"operationName\":\"OtherPhotosPaginationContainerQuery\",\"variables\":\"{\\\"username\\\":\\\"someone\\\",\\\"pageSize\\\":20,\\\"cursor\\\":\\\"cur2\\\"}\",\"query\":\"query OtherPhotosPaginationContainerQuery($username: String!, $pageSize: Int, $cursor: String) {\\n  userByUsername(username: $username) {\\n    ...OtherPhotosPaginationContainer_user_3e6UuE\\n    id\\n  }\\n}\\n\\nfragment OtherPhotosPaginationContainer_user_3e6UuE on User {\\n  photos(first: $pageSize, after: $cursor, privacy: PROFILE, sort: ID_DESC) {\\n    edges {\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        width\\n        height\\n        name\\n        isLikedByMe\\n        notSafeForWork\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          followedByUsers {\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 35]) {\\n          size\\n          url\\n          jpegUrl\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n      cursor\\n    }\\n    totalCount\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1142", "content-type": "application/json", "cookie": "x-csrf-token=token==", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "token=="}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "x-csrf-token=token==", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "token=="}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=15"}
+ ],
+ "root": "https://500px.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "500px",
+ "class": "_500pxUserExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}_{name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "id": 11, "image_format": "jpg", "images": [{"size": 1, "url": "https://img.example.org/11/small"}, {"size": 4096, "url": "https://img.example.org/11/m%3D4096/v2?sig=ab"}], "name": "Photo 11", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}}],
+  ["url", "https://img.example.org/11/m%3D4096/v2?sig=ab", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "{\"operationName\":\"OtherPhotosQuery\",\"variables\":\"{\\\"username\\\":\\\"some-one\\\",\\\"pageSize\\\":20}\",\"query\":\"query OtherPhotosQuery($username: String!, $pageSize: Int) {\\n  user: userByUsername(username: $username) {\\n    ...OtherPhotosPaginationContainer_user_RlXb8\\n    id\\n  }\\n}\\n\\nfragment OtherPhotosPaginationContainer_user_RlXb8 on User {\\n  photos(first: $pageSize, privacy: PROFILE, sort: ID_DESC) {\\n    edges {\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        width\\n        height\\n        name\\n        isLikedByMe\\n        notSafeForWork\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          followedByUsers {\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 35]) {\\n          size\\n          url\\n          jpegUrl\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n      cursor\\n    }\\n    totalCount\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1056", "content-type": "application/json", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=11%2C12"}
+ ],
+ "root": "https://500px.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "500px",
+ "class": "_500pxUserExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{id}_{name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"operationName\":\"OtherPhotosQuery\",\"variables\":\"{\\\"username\\\":\\\"nobody\\\",\\\"pageSize\\\":20}\",\"query\":\"query OtherPhotosQuery($username: String!, $pageSize: Int) {\\n  user: userByUsername(username: $username) {\\n    ...OtherPhotosPaginationContainer_user_RlXb8\\n    id\\n  }\\n}\\n\\nfragment OtherPhotosPaginationContainer_user_RlXb8 on User {\\n  photos(first: $pageSize, privacy: PROFILE, sort: ID_DESC) {\\n    edges {\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        width\\n        height\\n        name\\n        isLikedByMe\\n        notSafeForWork\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          followedByUsers {\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 35]) {\\n          size\\n          url\\n          jpegUrl\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n      cursor\\n    }\\n    totalCount\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1054", "content-type": "application/json", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.500px.com/graphql"}
+ ],
+ "root": "https://500px.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "500px",
+ "class": "_500pxUserExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}_{name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"operationName\":\"OtherPhotosQuery\",\"variables\":\"{\\\"username\\\":\\\"empty\\\",\\\"pageSize\\\":20}\",\"query\":\"query OtherPhotosQuery($username: String!, $pageSize: Int) {\\n  user: userByUsername(username: $username) {\\n    ...OtherPhotosPaginationContainer_user_RlXb8\\n    id\\n  }\\n}\\n\\nfragment OtherPhotosPaginationContainer_user_RlXb8 on User {\\n  photos(first: $pageSize, privacy: PROFILE, sort: ID_DESC) {\\n    edges {\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        width\\n        height\\n        name\\n        isLikedByMe\\n        notSafeForWork\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          followedByUsers {\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 35]) {\\n          size\\n          url\\n          jpegUrl\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n      cursor\\n    }\\n    totalCount\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1053", "content-type": "application/json", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids="}
+ ],
+ "root": "https://500px.com",
+ "status": 0,
+ "subcategory": "user"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "500px",
+ "class": "_500pxGalleryExtractor",
+ "directory": ["{category}", "{user[username]}", "{gallery[name]}"],
+ "filename": "{id}_{name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "gallery": {"id": "g", "legacyId": 70, "name": "Some Gallery"}, "id": 21, "image_format": "jpg", "images": [{"size": 1, "url": "https://img.example.org/21/small"}, {"size": 4096, "url": "https://img.example.org/21/m%3D4096/v2?sig=ab"}], "name": "Photo 21", "tags": ["a", "ü"], "user": {"displayName": "Some One", "legacyId": 7, "username": "someone"}}],
+  ["url", "https://img.example.org/21/m%3D4096/v2?sig=ab", "="],
+  ["directory", {"extension": "jpg", "gallery": {"id": "g", "legacyId": 70, "name": "Some Gallery"}, "id": 22, "image_format": "jpg", "images": [{"size": 1, "url": "https://img.example.org/22/small"}, {"size": 4096, "url": "https://img.example.org/22/m%3D4096/v2?sig=ab"}], "name": "Photo 22", "tags": ["a", "ü"], "user": {"displayName": "Some One", "legacyId": 7, "username": "someone"}}],
+  ["url", "https://img.example.org/22/m%3D4096/v2?sig=ab", "="],
+  ["directory", {"extension": "jpg", "gallery": {"id": "g", "legacyId": 70, "name": "Some Gallery"}, "id": 23, "image_format": "jpg", "images": [{"size": 1, "url": "https://img.example.org/23/small"}, {"size": 4096, "url": "https://img.example.org/23/m%3D4096/v2?sig=ab"}], "name": "Photo 23", "tags": ["a", "ü"], "user": {"displayName": "Some One", "legacyId": 7, "username": "someone"}}],
+  ["url", "https://img.example.org/23/m%3D4096/v2?sig=ab", "="],
+  ["directory", {"extension": "jpg", "gallery": {"id": "g", "legacyId": 70, "name": "Some Gallery"}, "id": 24, "image_format": "jpg", "images": [{"size": 1, "url": "https://img.example.org/24/small"}, {"size": 4096, "url": "https://img.example.org/24/m%3D4096/v2?sig=ab"}], "name": "Photo 24", "tags": ["a", "ü"], "user": {"displayName": "Some One", "legacyId": 7, "username": "someone"}}],
+  ["url", "https://img.example.org/24/m%3D4096/v2?sig=ab", "="]
+ ],
+ "order": [3, 3, 3, 3, 5, 5, 7, 7],
+ "requests": [
+  {"body": "{\"operationName\":\"ProfileRendererQuery\",\"variables\":\"{\\\"username\\\":\\\"someone\\\"}\",\"query\":\"query ProfileRendererQuery($username: String!) {\\n  profile: userByUsername(username: $username) {\\n    id\\n    legacyId\\n    userType: type\\n    username\\n    firstName\\n    displayName\\n    registeredAt\\n    canonicalPath\\n    avatar {\\n      ...ProfileAvatar_avatar\\n      id\\n    }\\n    userProfile {\\n      firstname\\n      lastname\\n      state\\n      country\\n      city\\n      about\\n      id\\n    }\\n    socialMedia {\\n      website\\n      twitter\\n      instagram\\n      facebook\\n      id\\n    }\\n    coverPhotoUrl\\n    followedByUsers {\\n      totalCount\\n      isFollowedByMe\\n    }\\n    followingUsers {\\n      totalCount\\n    }\\n    membership {\\n      expiryDate\\n      membershipTier: tier\\n      photoUploadQuota\\n      refreshPhotoUploadQuotaAt\\n      paymentStatus\\n      id\\n    }\\n    profileTabs {\\n      tabs {\\n        name\\n        visible\\n      }\\n    }\\n    ...EditCover_cover\\n    photoStats {\\n      likeCount\\n      viewCount\\n    }\\n    photos(privacy: PROFILE) {\\n      totalCount\\n    }\\n    licensingPhotos(status: ACCEPTED) {\\n      totalCount\\n    }\\n    portfolio {\\n      id\\n      status\\n      userDisabled\\n    }\\n  }\\n}\\n\\nfragment EditCover_cover on User {\\n  coverPhotoUrl\\n}\\n\\nfragment ProfileAvatar_avatar on UserAvatar {\\n  images(sizes: [MEDIUM, LARGE]) {\\n    size\\n    url\\n    id\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1435", "content-type": "application/json", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "{\"operationName\":\"GalleriesDetailQueryRendererQuery\",\"variables\":\"{\\\"galleryOwnerLegacyId\\\":\\\"7\\\",\\\"ownerLegacyId\\\":\\\"7\\\",\\\"slug\\\":\\\"some-gallery\\\",\\\"token\\\":null,\\\"pageSize\\\":20}\",\"query\":\"query GalleriesDetailQueryRendererQuery($galleryOwnerLegacyId: ID!, $ownerLegacyId: String, $slug: String, $token: String, $pageSize: Int, $gallerySize: Int) {\\n  galleries(galleryOwnerLegacyId: $galleryOwnerLegacyId, first: $gallerySize) {\\n    edges {\\n      node {\\n        legacyId\\n        description\\n        name\\n        privacy\\n        canonicalPath\\n        notSafeForWork\\n        buttonName\\n        externalUrl\\n        cover {\\n          images(sizes: [35, 33]) {\\n            size\\n            webpUrl\\n            jpegUrl\\n            id\\n          }\\n          id\\n        }\\n        photos {\\n          totalCount\\n        }\\n        id\\n      }\\n    }\\n  }\\n  gallery: galleryByOwnerIdAndSlugOrToken(ownerLegacyId: $ownerLegacyId, slug: $slug, token: $token) {\\n    ...GalleriesDetailPaginationContainer_gallery_RlXb8\\n    id\\n  }\\n}\\n\\nfragment GalleriesDetailPaginationContainer_gallery_RlXb8 on Gallery {\\n  id\\n  legacyId\\n  name\\n  privacy\\n  notSafeForWork\\n  ownPhotosOnly\\n  canonicalPath\\n  publicSlug\\n  lastPublishedAt\\n  photosAddedSinceLastPublished\\n  reportStatus\\n  creator {\\n    legacyId\\n    id\\n  }\\n  cover {\\n    images(sizes: [33, 32, 36, 2048]) {\\n      url\\n      size\\n      webpUrl\\n      id\\n    }\\n    id\\n  }\\n  description\\n  externalUrl\\n  buttonName\\n  photos(first: $pageSize) {\\n    totalCount\\n    edges {\\n      cursor\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        name\\n        description\\n        category\\n        uploadedAt\\n        location\\n        width\\n        height\\n        isLikedByMe\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          avatar {\\n            images(sizes: SMALL) {\\n              url\\n              id\\n            }\\n            id\\n          }\\n          followedByUsers {\\n            totalCount\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 32]) {\\n          size\\n          url\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n    }\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "2371", "content-type": "application/json", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=21%2C22"},
+  {"body": "{\"operationName\":\"GalleriesDetailPaginationContainerQuery\",\"variables\":\"{\\\"ownerLegacyId\\\":\\\"7\\\",\\\"slug\\\":\\\"some-gallery\\\",\\\"token\\\":null,\\\"pageSize\\\":20,\\\"cursor\\\":\\\"cur1\\\"}\",\"query\":\"query GalleriesDetailPaginationContainerQuery($ownerLegacyId: String, $slug: String, $token: String, $pageSize: Int, $cursor: String) {\\n  galleryByOwnerIdAndSlugOrToken(ownerLegacyId: $ownerLegacyId, slug: $slug, token: $token) {\\n    ...GalleriesDetailPaginationContainer_gallery_3e6UuE\\n    id\\n  }\\n}\\n\\nfragment GalleriesDetailPaginationContainer_gallery_3e6UuE on Gallery {\\n  id\\n  legacyId\\n  name\\n  privacy\\n  notSafeForWork\\n  ownPhotosOnly\\n  canonicalPath\\n  publicSlug\\n  lastPublishedAt\\n  photosAddedSinceLastPublished\\n  reportStatus\\n  creator {\\n    legacyId\\n    id\\n  }\\n  cover {\\n    images(sizes: [33, 32, 36, 2048]) {\\n      url\\n      size\\n      webpUrl\\n      id\\n    }\\n    id\\n  }\\n  description\\n  externalUrl\\n  buttonName\\n  photos(first: $pageSize, after: $cursor) {\\n    totalCount\\n    edges {\\n      cursor\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        name\\n        description\\n        category\\n        uploadedAt\\n        location\\n        width\\n        height\\n        isLikedByMe\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          avatar {\\n            images(sizes: SMALL) {\\n              url\\n              id\\n            }\\n            id\\n          }\\n          followedByUsers {\\n            totalCount\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 32]) {\\n          size\\n          url\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n    }\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1833", "content-type": "application/json", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=23"},
+  {"body": "{\"operationName\":\"GalleriesDetailPaginationContainerQuery\",\"variables\":\"{\\\"ownerLegacyId\\\":\\\"7\\\",\\\"slug\\\":\\\"some-gallery\\\",\\\"token\\\":null,\\\"pageSize\\\":20,\\\"cursor\\\":\\\"cur2\\\"}\",\"query\":\"query GalleriesDetailPaginationContainerQuery($ownerLegacyId: String, $slug: String, $token: String, $pageSize: Int, $cursor: String) {\\n  galleryByOwnerIdAndSlugOrToken(ownerLegacyId: $ownerLegacyId, slug: $slug, token: $token) {\\n    ...GalleriesDetailPaginationContainer_gallery_3e6UuE\\n    id\\n  }\\n}\\n\\nfragment GalleriesDetailPaginationContainer_gallery_3e6UuE on Gallery {\\n  id\\n  legacyId\\n  name\\n  privacy\\n  notSafeForWork\\n  ownPhotosOnly\\n  canonicalPath\\n  publicSlug\\n  lastPublishedAt\\n  photosAddedSinceLastPublished\\n  reportStatus\\n  creator {\\n    legacyId\\n    id\\n  }\\n  cover {\\n    images(sizes: [33, 32, 36, 2048]) {\\n      url\\n      size\\n      webpUrl\\n      id\\n    }\\n    id\\n  }\\n  description\\n  externalUrl\\n  buttonName\\n  photos(first: $pageSize, after: $cursor) {\\n    totalCount\\n    edges {\\n      cursor\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        name\\n        description\\n        category\\n        uploadedAt\\n        location\\n        width\\n        height\\n        isLikedByMe\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          avatar {\\n            images(sizes: SMALL) {\\n              url\\n              id\\n            }\\n            id\\n          }\\n          followedByUsers {\\n            totalCount\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 32]) {\\n          size\\n          url\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n    }\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1833", "content-type": "application/json", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=24"}
+ ],
+ "root": "https://500px.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "500px",
+ "class": "_500pxGalleryExtractor",
+ "directory": ["{category}", "{user[username]}", "{gallery[name]}"],
+ "error": ["KeyError", "'photos'"],
+ "filename": "{id}_{name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"operationName\":\"ProfileRendererQuery\",\"variables\":\"{\\\"username\\\":\\\"someone\\\"}\",\"query\":\"query ProfileRendererQuery($username: String!) {\\n  profile: userByUsername(username: $username) {\\n    id\\n    legacyId\\n    userType: type\\n    username\\n    firstName\\n    displayName\\n    registeredAt\\n    canonicalPath\\n    avatar {\\n      ...ProfileAvatar_avatar\\n      id\\n    }\\n    userProfile {\\n      firstname\\n      lastname\\n      state\\n      country\\n      city\\n      about\\n      id\\n    }\\n    socialMedia {\\n      website\\n      twitter\\n      instagram\\n      facebook\\n      id\\n    }\\n    coverPhotoUrl\\n    followedByUsers {\\n      totalCount\\n      isFollowedByMe\\n    }\\n    followingUsers {\\n      totalCount\\n    }\\n    membership {\\n      expiryDate\\n      membershipTier: tier\\n      photoUploadQuota\\n      refreshPhotoUploadQuotaAt\\n      paymentStatus\\n      id\\n    }\\n    profileTabs {\\n      tabs {\\n        name\\n        visible\\n      }\\n    }\\n    ...EditCover_cover\\n    photoStats {\\n      likeCount\\n      viewCount\\n    }\\n    photos(privacy: PROFILE) {\\n      totalCount\\n    }\\n    licensingPhotos(status: ACCEPTED) {\\n      totalCount\\n    }\\n    portfolio {\\n      id\\n      status\\n      userDisabled\\n    }\\n  }\\n}\\n\\nfragment EditCover_cover on User {\\n  coverPhotoUrl\\n}\\n\\nfragment ProfileAvatar_avatar on UserAvatar {\\n  images(sizes: [MEDIUM, LARGE]) {\\n    size\\n    url\\n    id\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1435", "content-type": "application/json", "cookie": "x-csrf-token=t", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "t"}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "{\"operationName\":\"GalleriesDetailQueryRendererQuery\",\"variables\":\"{\\\"galleryOwnerLegacyId\\\":\\\"7\\\",\\\"ownerLegacyId\\\":\\\"7\\\",\\\"slug\\\":\\\"other\\\",\\\"token\\\":null,\\\"pageSize\\\":20}\",\"query\":\"query GalleriesDetailQueryRendererQuery($galleryOwnerLegacyId: ID!, $ownerLegacyId: String, $slug: String, $token: String, $pageSize: Int, $gallerySize: Int) {\\n  galleries(galleryOwnerLegacyId: $galleryOwnerLegacyId, first: $gallerySize) {\\n    edges {\\n      node {\\n        legacyId\\n        description\\n        name\\n        privacy\\n        canonicalPath\\n        notSafeForWork\\n        buttonName\\n        externalUrl\\n        cover {\\n          images(sizes: [35, 33]) {\\n            size\\n            webpUrl\\n            jpegUrl\\n            id\\n          }\\n          id\\n        }\\n        photos {\\n          totalCount\\n        }\\n        id\\n      }\\n    }\\n  }\\n  gallery: galleryByOwnerIdAndSlugOrToken(ownerLegacyId: $ownerLegacyId, slug: $slug, token: $token) {\\n    ...GalleriesDetailPaginationContainer_gallery_RlXb8\\n    id\\n  }\\n}\\n\\nfragment GalleriesDetailPaginationContainer_gallery_RlXb8 on Gallery {\\n  id\\n  legacyId\\n  name\\n  privacy\\n  notSafeForWork\\n  ownPhotosOnly\\n  canonicalPath\\n  publicSlug\\n  lastPublishedAt\\n  photosAddedSinceLastPublished\\n  reportStatus\\n  creator {\\n    legacyId\\n    id\\n  }\\n  cover {\\n    images(sizes: [33, 32, 36, 2048]) {\\n      url\\n      size\\n      webpUrl\\n      id\\n    }\\n    id\\n  }\\n  description\\n  externalUrl\\n  buttonName\\n  photos(first: $pageSize) {\\n    totalCount\\n    edges {\\n      cursor\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        name\\n        description\\n        category\\n        uploadedAt\\n        location\\n        width\\n        height\\n        isLikedByMe\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          avatar {\\n            images(sizes: SMALL) {\\n              url\\n              id\\n            }\\n            id\\n          }\\n          followedByUsers {\\n            totalCount\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 32]) {\\n          size\\n          url\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n    }\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "2364", "content-type": "application/json", "cookie": "x-csrf-token=t", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "t"}, "method": "POST", "url": "https://api.500px.com/graphql"}
+ ],
+ "root": "https://500px.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "500px",
+ "class": "_500pxGalleryExtractor",
+ "directory": ["{category}", "{user[username]}", "{gallery[name]}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{id}_{name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"operationName\":\"ProfileRendererQuery\",\"variables\":\"{\\\"username\\\":\\\"someone\\\"}\",\"query\":\"query ProfileRendererQuery($username: String!) {\\n  profile: userByUsername(username: $username) {\\n    id\\n    legacyId\\n    userType: type\\n    username\\n    firstName\\n    displayName\\n    registeredAt\\n    canonicalPath\\n    avatar {\\n      ...ProfileAvatar_avatar\\n      id\\n    }\\n    userProfile {\\n      firstname\\n      lastname\\n      state\\n      country\\n      city\\n      about\\n      id\\n    }\\n    socialMedia {\\n      website\\n      twitter\\n      instagram\\n      facebook\\n      id\\n    }\\n    coverPhotoUrl\\n    followedByUsers {\\n      totalCount\\n      isFollowedByMe\\n    }\\n    followingUsers {\\n      totalCount\\n    }\\n    membership {\\n      expiryDate\\n      membershipTier: tier\\n      photoUploadQuota\\n      refreshPhotoUploadQuotaAt\\n      paymentStatus\\n      id\\n    }\\n    profileTabs {\\n      tabs {\\n        name\\n        visible\\n      }\\n    }\\n    ...EditCover_cover\\n    photoStats {\\n      likeCount\\n      viewCount\\n    }\\n    photos(privacy: PROFILE) {\\n      totalCount\\n    }\\n    licensingPhotos(status: ACCEPTED) {\\n      totalCount\\n    }\\n    portfolio {\\n      id\\n      status\\n      userDisabled\\n    }\\n  }\\n}\\n\\nfragment EditCover_cover on User {\\n  coverPhotoUrl\\n}\\n\\nfragment ProfileAvatar_avatar on UserAvatar {\\n  images(sizes: [MEDIUM, LARGE]) {\\n    size\\n    url\\n    id\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1435", "content-type": "application/json", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "{\"operationName\":\"GalleriesDetailQueryRendererQuery\",\"variables\":\"{\\\"galleryOwnerLegacyId\\\":\\\"7\\\",\\\"ownerLegacyId\\\":\\\"7\\\",\\\"slug\\\":\\\"none\\\",\\\"token\\\":null,\\\"pageSize\\\":20}\",\"query\":\"query GalleriesDetailQueryRendererQuery($galleryOwnerLegacyId: ID!, $ownerLegacyId: String, $slug: String, $token: String, $pageSize: Int, $gallerySize: Int) {\\n  galleries(galleryOwnerLegacyId: $galleryOwnerLegacyId, first: $gallerySize) {\\n    edges {\\n      node {\\n        legacyId\\n        description\\n        name\\n        privacy\\n        canonicalPath\\n        notSafeForWork\\n        buttonName\\n        externalUrl\\n        cover {\\n          images(sizes: [35, 33]) {\\n            size\\n            webpUrl\\n            jpegUrl\\n            id\\n          }\\n          id\\n        }\\n        photos {\\n          totalCount\\n        }\\n        id\\n      }\\n    }\\n  }\\n  gallery: galleryByOwnerIdAndSlugOrToken(ownerLegacyId: $ownerLegacyId, slug: $slug, token: $token) {\\n    ...GalleriesDetailPaginationContainer_gallery_RlXb8\\n    id\\n  }\\n}\\n\\nfragment GalleriesDetailPaginationContainer_gallery_RlXb8 on Gallery {\\n  id\\n  legacyId\\n  name\\n  privacy\\n  notSafeForWork\\n  ownPhotosOnly\\n  canonicalPath\\n  publicSlug\\n  lastPublishedAt\\n  photosAddedSinceLastPublished\\n  reportStatus\\n  creator {\\n    legacyId\\n    id\\n  }\\n  cover {\\n    images(sizes: [33, 32, 36, 2048]) {\\n      url\\n      size\\n      webpUrl\\n      id\\n    }\\n    id\\n  }\\n  description\\n  externalUrl\\n  buttonName\\n  photos(first: $pageSize) {\\n    totalCount\\n    edges {\\n      cursor\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        name\\n        description\\n        category\\n        uploadedAt\\n        location\\n        width\\n        height\\n        isLikedByMe\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          avatar {\\n            images(sizes: SMALL) {\\n              url\\n              id\\n            }\\n            id\\n          }\\n          followedByUsers {\\n            totalCount\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 32]) {\\n          size\\n          url\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n    }\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "2363", "content-type": "application/json", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://api.500px.com/graphql"}
+ ],
+ "root": "https://500px.com",
+ "status": 0,
+ "subcategory": "gallery"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "500px",
+ "class": "_500pxFavoriteExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}_{name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "id": 31, "image_format": "jpg", "images": [{"size": 1, "url": "https://img.example.org/31/small"}, {"size": 4096, "url": "https://img.example.org/31/m%3D4096/v2?sig=ab"}], "name": "Photo 31", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}}],
+  ["url", "https://img.example.org/31/m%3D4096/v2?sig=ab", "="],
+  ["directory", {"extension": "jpg", "id": 32, "image_format": "jpg", "images": [{"size": 1, "url": "https://img.example.org/32/small"}, {"size": 4096, "url": "https://img.example.org/32/m%3D4096/v2?sig=ab"}], "name": "Photo 32", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}}],
+  ["url", "https://img.example.org/32/m%3D4096/v2?sig=ab", "="],
+  ["directory", {"extension": "jpg", "id": 33, "image_format": "jpg", "images": [{"size": 1, "url": "https://img.example.org/33/small"}, {"size": 4096, "url": "https://img.example.org/33/m%3D4096/v2?sig=ab"}], "name": "Photo 33", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}}],
+  ["url", "https://img.example.org/33/m%3D4096/v2?sig=ab", "="]
+ ],
+ "order": [2, 2, 4, 4, 6, 6],
+ "requests": [
+  {"body": "{\"operationName\":\"LikedPhotosQueryRendererQuery\",\"variables\":\"{\\\"pageSize\\\":20}\",\"query\":\"query LikedPhotosQueryRendererQuery($pageSize: Int) {\\n  ...LikedPhotosPaginationContainer_query_RlXb8\\n}\\n\\nfragment LikedPhotosPaginationContainer_query_RlXb8 on Query {\\n  likedPhotos(first: $pageSize) {\\n    edges {\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        name\\n        description\\n        category\\n        uploadedAt\\n        location\\n        width\\n        height\\n        isLikedByMe\\n        notSafeForWork\\n        tags\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          avatar {\\n            images {\\n              url\\n              id\\n            }\\n            id\\n          }\\n          followedByUsers {\\n            totalCount\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 35]) {\\n          size\\n          url\\n          jpegUrl\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n      cursor\\n    }\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1171", "content-type": "application/json", "cookie": "x-csrf-token=t", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "t"}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "x-csrf-token=t", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "t"}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=31"},
+  {"body": "{\"operationName\":\"LikedPhotosPaginationContainerQuery\",\"variables\":\"{\\\"pageSize\\\":20,\\\"cursor\\\":\\\"cur1\\\"}\",\"query\":\"query LikedPhotosPaginationContainerQuery($cursor: String, $pageSize: Int) {\\n  ...LikedPhotosPaginationContainer_query_3e6UuE\\n}\\n\\nfragment LikedPhotosPaginationContainer_query_3e6UuE on Query {\\n  likedPhotos(first: $pageSize, after: $cursor) {\\n    edges {\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        name\\n        description\\n        category\\n        uploadedAt\\n        location\\n        width\\n        height\\n        isLikedByMe\\n        notSafeForWork\\n        tags\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          avatar {\\n            images {\\n              url\\n              id\\n            }\\n            id\\n          }\\n          followedByUsers {\\n            totalCount\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 35]) {\\n          size\\n          url\\n          jpegUrl\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n      cursor\\n    }\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1238", "content-type": "application/json", "cookie": "x-csrf-token=t", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "t"}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "x-csrf-token=t", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "t"}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=32"},
+  {"body": "{\"operationName\":\"LikedPhotosPaginationContainerQuery\",\"variables\":\"{\\\"pageSize\\\":20,\\\"cursor\\\":\\\"cur2\\\"}\",\"query\":\"query LikedPhotosPaginationContainerQuery($cursor: String, $pageSize: Int) {\\n  ...LikedPhotosPaginationContainer_query_3e6UuE\\n}\\n\\nfragment LikedPhotosPaginationContainer_query_3e6UuE on Query {\\n  likedPhotos(first: $pageSize, after: $cursor) {\\n    edges {\\n      node {\\n        id\\n        legacyId\\n        canonicalPath\\n        name\\n        description\\n        category\\n        uploadedAt\\n        location\\n        width\\n        height\\n        isLikedByMe\\n        notSafeForWork\\n        tags\\n        photographer: uploader {\\n          id\\n          legacyId\\n          username\\n          displayName\\n          canonicalPath\\n          avatar {\\n            images {\\n              url\\n              id\\n            }\\n            id\\n          }\\n          followedByUsers {\\n            totalCount\\n            isFollowedByMe\\n          }\\n        }\\n        images(sizes: [33, 35]) {\\n          size\\n          url\\n          jpegUrl\\n          webpUrl\\n          id\\n        }\\n        __typename\\n      }\\n      cursor\\n    }\\n    pageInfo {\\n      endCursor\\n      hasNextPage\\n    }\\n  }\\n}\\n\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "1238", "content-type": "application/json", "cookie": "x-csrf-token=t", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "t"}, "method": "POST", "url": "https://api.500px.com/graphql"},
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "x-csrf-token=t", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0", "x-csrf-token": "t"}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=33"}
+ ],
+ "root": "https://500px.com",
+ "status": 0,
+ "subcategory": "favorite"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "500px",
+ "class": "_500pxImageExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}_{name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"extension": "jpg", "id": 41, "image_format": "jpg", "images": [{"size": 1, "url": "https://img.example.org/41/small"}, {"size": 4096, "url": "https://img.example.org/41/m%3D4096/v2?sig=ab"}], "name": "Photo 41", "tags": ["a", "ü"], "user": {"id": 7, "username": "someone"}}],
+  ["url", "https://img.example.org/41/m%3D4096/v2?sig=ab", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=41"}
+ ],
+ "root": "https://500px.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "500px",
+ "class": "_500pxImageExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "filename": "{id}_{name}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "500px", "Unable to fetch photo 42"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=42"}
+ ],
+ "root": "https://500px.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "500px",
+ "class": "_500pxImageExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{id}_{name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=43"}
+ ],
+ "root": "https://500px.com",
+ "status": 0,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "500px",
+ "class": "_500pxImageExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "error": ["HttpError", "'404 Not Found' for 'https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=44'"],
+ "filename": "{id}_{name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=44"}
+ ],
+ "root": "https://500px.com",
+ "status": 4,
+ "subcategory": "image"
+},
+{
+ "archive": "{id}",
+ "basecategory": "",
+ "category": "500px",
+ "class": "_500pxImageExtractor",
+ "directory": ["{category}", "{user[username]}"],
+ "error": ["KeyError", "'photos'"],
+ "filename": "{id}_{name}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "origin": "https://500px.com", "referer": "https://500px.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://api.500px.com/v1/photos?expanded_user_info=true&include_tags=true&include_geo=true&include_equipment_info=true&vendor_photos=true&include_licensing=true&include_releases=true&liked_by=1&following_sample=100&image_size=4096&ids=45"}
+ ],
+ "root": "https://500px.com",
+ "status": 0,
+ "subcategory": "image"
+}]

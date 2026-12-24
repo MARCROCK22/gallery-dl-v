@@ -39,7 +39,12 @@ jobs:
           repository: mikf/gallery-dl
           ref: 856b72931b3a51fda276e557fd6ad1d266db9940
           path: build/upstream
-      - run: pip install -q requests==2.32.5 brotli==1.2.0 zstandard==0.25.0 pyyaml==6.0.3 toml==0.10.2
+      - run: pip install -q requests==2.32.5 urllib3==2.5.0 brotli==1.2.0 zstandard==0.25.0 pyyaml==6.0.3 toml==0.10.2
+      - name: Generated files
+        run: |
+          v -o build/generate tools/generate
+          build/generate . options supportedsites && git diff --exit-code
+          build/generate . && python3 tools/compare/scripts.py build/upstream .
       - name: Compare the programs
         run: python3 tools/compare/compare.py build/upstream ./gallery-dl
 

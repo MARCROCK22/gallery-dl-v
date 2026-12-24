@@ -1,0 +1,730 @@
+[{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x1-aa.png", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "png", "filename": "x1-aa", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 1, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x2-bb.jpg", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x2-bb", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 2, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x3-cc.jpg", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x3-cc", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 3, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}]
+ ],
+ "order": [2, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/at-home/server/c0000001-0000-4000-8000-000000000000"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 7, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "en", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 0, "year": 2006}],
+  ["url", "https://node.example.org/token/data-saver/0123abcd/x1-dd.jpg", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 7, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x1-dd", "group": ["Group One", "Group Two"], "lang": "en", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 1, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 0, "year": 2006}],
+  ["url", "https://node.example.org/token/data-saver/0123abcd/x2-ee.jpg", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 7, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x2-ee", "group": ["Group One", "Group Two"], "lang": "en", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 2, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 0, "year": 2006}]
+ ],
+ "order": [2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/at-home/server/c0000001-0000-4000-8000-000000000000"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_external_url": "https://example.org/read", "artist": [], "author": [], "chapter": 0, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "Ein Text.", "group": [], "lang": null, "links": {"al": "1", "mal": "2"}, "manga": "Aru Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": [], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": null, "volume": 2, "year": null}],
+  ["url", "https://node.example.org/token/data/0123abcd/x3-cc.jpg", {"_external_url": "https://example.org/read", "artist": [], "author": [], "chapter": 0, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "Ein Text.", "extension": "jpg", "filename": "x3-cc", "group": [], "lang": null, "links": {"al": "1", "mal": "2"}, "manga": "Aru Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": [], "origin": "ja", "page": 3, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": null, "volume": 2, "year": null}],
+  ["url", "https://node.example.org/token/data/0123abcd/x2-bb.jpg", {"_external_url": "https://example.org/read", "artist": [], "author": [], "chapter": 0, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "Ein Text.", "extension": "jpg", "filename": "x2-bb", "group": [], "lang": null, "links": {"al": "1", "mal": "2"}, "manga": "Aru Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": [], "origin": "ja", "page": 2, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": null, "volume": 2, "year": null}],
+  ["url", "https://node.example.org/token/data/0123abcd/x1-aa.png", {"_external_url": "https://example.org/read", "artist": [], "author": [], "chapter": 0, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "Ein Text.", "extension": "png", "filename": "x1-aa", "group": [], "lang": null, "links": {"al": "1", "mal": "2"}, "manga": "Aru Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": [], "origin": "ja", "page": 1, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": null, "volume": 2, "year": null}]
+ ],
+ "order": [2, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/at-home/server/c0000001-0000-4000-8000-000000000000"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 0, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": null}, "demographic": null, "description": "", "group": ["Group One", "Group Two"], "lang": null, "links": null, "manga": "", "manga_date": {"$date": null}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": [], "origin": null, "rating": null, "status": null, "tags": [], "title": "The Title", "volume": 2, "year": null}],
+  ["url", "https://node.example.org/token/data/0123abcd/x1-aa.png", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 0, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": null}, "demographic": null, "description": "", "extension": "png", "filename": "x1-aa", "group": ["Group One", "Group Two"], "lang": null, "links": null, "manga": "", "manga_date": {"$date": null}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": [], "origin": null, "page": 1, "rating": null, "status": null, "tags": [], "title": "The Title", "volume": 2, "year": null}],
+  ["url", "https://node.example.org/token/data/0123abcd/x2-bb.jpg", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 0, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": null}, "demographic": null, "description": "", "extension": "jpg", "filename": "x2-bb", "group": ["Group One", "Group Two"], "lang": null, "links": null, "manga": "", "manga_date": {"$date": null}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": [], "origin": null, "page": 2, "rating": null, "status": null, "tags": [], "title": "The Title", "volume": 2, "year": null}],
+  ["url", "https://node.example.org/token/data/0123abcd/x3-cc.jpg", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 0, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": null}, "demographic": null, "description": "", "extension": "jpg", "filename": "x3-cc", "group": ["Group One", "Group Two"], "lang": null, "links": null, "manga": "", "manga_date": {"$date": null}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": [], "origin": null, "page": 3, "rating": null, "status": null, "tags": [], "title": "The Title", "volume": 2, "year": null}]
+ ],
+ "order": [2, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/at-home/server/c0000001-0000-4000-8000-000000000000"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "error": ["AbortExtraction", "Chapter 10.5 is not available on MangaDex and can instead be read on the official publisher's website at https://example.org/read."],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "error": ["AttributeError", "'list' object has no attribute 'get'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "error": ["KeyError", "'popitem(): dictionary is empty'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "error": ["AbortExtraction", "404 Not Found (Not found: \"Chapter could not be found.\", Other: \"Text\")"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "error": ["KeyError", "'errors'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["warning", "mangadex", "'503 Service Unavailable' for 'https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group'"]
+ ],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [
+  ["info", "mangadex", "Waiting for 1 minutes until 12:01:00 (rate limit)"]
+ ],
+ "messages": [
+  ["directory", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x1-aa.png", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "png", "filename": "x1-aa", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 1, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x2-bb.jpg", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x2-bb", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 2, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x3-cc.jpg", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x3-cc", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 3, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}]
+ ],
+ "order": [3, 4, 4, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/at-home/server/c0000001-0000-4000-8000-000000000000"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "error": ["ValueError", "Either 'seconds' or 'until' is required"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x1-aa.png", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "png", "filename": "x1-aa", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 1, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x2-bb.jpg", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x2-bb", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 2, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x3-cc.jpg", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000001-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x3-cc", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 3, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}]
+ ],
+ "order": [2, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.example.org/v5/chapter/c0000001-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.example.org/v5/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.example.org/v5/at-home/server/c0000001-0000-4000-8000-000000000000"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexMangaExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangadex.org/chapter/c000000b-0000-4000-8000-000000000000", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c000000b-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["queue", "https://mangadex.org/chapter/c000000c-0000-4000-8000-000000000000", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 11, "chapter_id": "c000000c-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["queue", "https://mangadex.org/chapter/c000000d-0000-4000-8000-000000000000", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c000000d-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000002-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 0, "year": 2006}]
+ ],
+ "order": [2, 2, 4],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000/feed?order%5Bvolume%5D=asc&order%5Bchapter%5D=asc&includes%5B%5D=scanlation_group&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&contentRating%5B%5D=erotica&contentRating%5B%5D=pornographic&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000/feed?order%5Bvolume%5D=asc&order%5Bchapter%5D=asc&includes%5B%5D=scanlation_group&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&contentRating%5B%5D=erotica&contentRating%5B%5D=pornographic&offset=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000002-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c000000b-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x1-aa.png", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c000000b-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "png", "filename": "x1-aa", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 1, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x2-bb.jpg", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c000000b-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x2-bb", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 2, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x3-cc.jpg", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c000000b-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x3-cc", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 3, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}]
+ ],
+ "order": [0, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/at-home/server/c000000b-0000-4000-8000-000000000000"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 11, "chapter_id": "c000000c-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data-saver/0123abcd/x2-ee.jpg", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 11, "chapter_id": "c000000c-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x2-ee", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 2, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data-saver/0123abcd/x1-dd.jpg", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 11, "chapter_id": "c000000c-0000-4000-8000-000000000000", "chapter_minor": "", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x1-dd", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 1, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}]
+ ],
+ "order": [0, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/at-home/server/c000000c-0000-4000-8000-000000000000"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c000000c-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x1-aa.png", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c000000c-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "png", "filename": "x1-aa", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 1, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x2-bb.jpg", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c000000c-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x2-bb", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 2, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}],
+  ["url", "https://node.example.org/token/data/0123abcd/x3-cc.jpg", {"_external_url": null, "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c000000c-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "x3-cc", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "page": 3, "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}]
+ ],
+ "order": [2, 3, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/chapter/c000000c-0000-4000-8000-000000000000?includes%5B%5D=scanlation_group"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/at-home/server/c000000c-0000-4000-8000-000000000000"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexMangaExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangadex.org/title/a0000001-0000-4000-8000-000000000000?tab=art", {"_extractor": "MangadexCoversExtractor"}],
+  ["queue", "https://mangadex.org/chapter/c0000015-0000-4000-8000-000000000000", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000015-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}]
+ ],
+ "order": [0, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000/feed?order%5Bchapter%5D=desc&translatedLanguage%5B%5D=fr&translatedLanguage%5B%5D=it&includes%5B%5D=scanlation_group&contentRating%5B%5D=safe&contentRating%5B%5D=erotica&order%5Bvolume%5D=asc&limit=5&offset=10"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexMangaExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000/feed?order%5Bvolume%5D=asc&order%5Bchapter%5D=asc&translatedLanguage%5B%5D=en&translatedLanguage%5B%5D=de&includes%5B%5D=scanlation_group&contentRating%5B%5D=safe&offset=0"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexMangaExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangadex.org/chapter/c000001f-0000-4000-8000-000000000000", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c000001f-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000/feed?order%5Bvolume%5D=asc&order%5Bchapter%5D=asc&translatedLanguage%5B%5D=en&includes%5B%5D=scanlation_group&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&contentRating%5B%5D=erotica&contentRating%5B%5D=pornographic&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "c_{cover_id}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexCoversExtractor",
+ "directory": ["{category}", "{manga}", "Covers"],
+ "filename": "{volume:>02}_{lang}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["Artist One"], "author": ["Author One", "Author Two"], "cover": "f0000001-0000-4000-8000-000000000000.jpg", "cover_id": "f0000001-0000-4000-8000-000000000000", "date": {"$date": "2021-05-24T18:04:01"}, "date_updated": {"$date": "2021-05-25T18:04:01"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "f0000001-0000-4000-8000-000000000000", "lang": "ja", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "volume": 1, "year": 2006}],
+  ["url", "https://mangadex.org/covers/a0000001-0000-4000-8000-000000000000/f0000001-0000-4000-8000-000000000000.jpg", "="],
+  ["directory", {"artist": ["Artist One"], "author": ["Author One", "Author Two"], "cover": "f0000002-0000-4000-8000-000000000000.jpg", "cover_id": "f0000002-0000-4000-8000-000000000000", "date": {"$date": "2021-05-24T18:04:01"}, "date_updated": {"$date": "2021-05-25T18:04:01"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "f0000002-0000-4000-8000-000000000000", "lang": null, "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "volume": 0, "year": 2006}],
+  ["url", "https://mangadex.org/covers/a0000001-0000-4000-8000-000000000000/f0000002-0000-4000-8000-000000000000.jpg", "="],
+  ["directory", {"artist": ["Artist One"], "author": ["Author One", "Author Two"], "cover": "f0000003-0000-4000-8000-000000000000.jpg", "cover_id": "f0000003-0000-4000-8000-000000000000", "date": {"$date": "2021-05-24T18:04:01"}, "date_updated": {"$date": "2021-05-25T18:04:01"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "f0000003-0000-4000-8000-000000000000", "lang": "ja", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "volume": 0, "year": 2006}],
+  ["url", "https://mangadex.org/covers/a0000001-0000-4000-8000-000000000000/f0000003-0000-4000-8000-000000000000.jpg", "="]
+ ],
+ "order": [2, 2, 2, 2, 3, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/cover?manga%5B%5D=a0000001-0000-4000-8000-000000000000&order%5Bvolume%5D=asc&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/cover?manga%5B%5D=a0000001-0000-4000-8000-000000000000&order%5Bvolume%5D=asc&offset=2"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "covers"
+},
+{
+ "archive": "c_{cover_id}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexCoversExtractor",
+ "directory": ["{category}", "{manga}", "Covers"],
+ "filename": "{volume:>02}_{lang}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["Artist One"], "author": ["Author One", "Author Two"], "cover": "f0000001-0000-4000-8000-000000000000.jpg", "cover_id": "f0000001-0000-4000-8000-000000000000", "date": {"$date": "2021-05-24T18:04:01"}, "date_updated": {"$date": "2021-05-25T18:04:01"}, "demographic": "shounen", "description": "A text.", "extension": "jpg", "filename": "f0000001-0000-4000-8000-000000000000", "lang": "ja", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "volume": 1, "year": 2006}],
+  ["url", "https://mangadex.org/covers/a0000001-0000-4000-8000-000000000000/f0000001-0000-4000-8000-000000000000.jpg", "="]
+ ],
+ "order": [2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/cover?manga%5B%5D=a0000001-0000-4000-8000-000000000000&locales%5B%5D=en&locales%5B%5D=ja&order%5Bvolume%5D=desc&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "covers"
+},
+{
+ "archive": "c_{cover_id}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexCoversExtractor",
+ "directory": ["{category}", "{manga}", "Covers"],
+ "filename": "{volume:>02}_{lang}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/cover?manga%5B%5D=a0000001-0000-4000-8000-000000000000&locales%5B%5D=ja&order%5Bvolume%5D=asc&offset=0"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "covers"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexFeedExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "error": ["AttributeError", "'MangadexAPI' object has no attribute 'cache'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "feed"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexFollowingExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "error": ["AttributeError", "'MangadexAPI' object has no attribute 'cache'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexFeedExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "error": ["AbortExtraction", "401 Unauthorized (Unauthorized: \"Log in\")"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/user/follows/manga/feed?order%5BpublishAt%5D=desc&includes%5B%5D=scanlation_group&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&contentRating%5B%5D=erotica&contentRating%5B%5D=pornographic&offset=0"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "feed"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexListExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangadex.org/title/a0000001-0000-4000-8000-000000000000", {"_extractor": "MangadexMangaExtractor"}],
+  ["queue", "https://mangadex.org/title/a0000002-0000-4000-8000-000000000000", "="]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/list/b0000001-0000-4000-8000-000000000000"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "list"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexFollowingExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangadex.org/title/a0000001-0000-4000-8000-000000000000", {"_extractor": "MangadexMangaExtractor"}],
+  ["queue", "https://mangadex.org/title/a0000002-0000-4000-8000-000000000000", "="]
+ ],
+ "order": [1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/user/follows/manga?offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/user/follows/manga?offset=1"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexFollowingExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/user/follows/manga?offset=0&limit=1"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "following"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexFeedExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangadex.org/chapter/c000002b-0000-4000-8000-000000000000", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c000002b-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/user/follows/manga/feed?order%5BpublishAt%5D=desc&includes%5B%5D=scanlation_group&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&contentRating%5B%5D=erotica&contentRating%5B%5D=pornographic&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "feed"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexListExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/list/b0000001-0000-4000-8000-000000000000"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "list"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexListExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangadex.org/chapter/c0000033-0000-4000-8000-000000000000", {"_external_url": null, "_extractor": "MangadexChapterExtractor", "artist": ["Artist One"], "author": ["Author One", "Author Two"], "chapter": 10, "chapter_id": "c0000033-0000-4000-8000-000000000000", "chapter_minor": ".5", "count": 2, "date": {"$date": "2018-02-28T10:42:50"}, "demographic": "shounen", "description": "A text.", "group": ["Group One", "Group Two"], "lang": "pt", "links": {"al": "1", "mal": "2"}, "manga": "Some Manga", "manga_date": {"$date": "2018-06-29T17:22:51"}, "manga_id": "a0000001-0000-4000-8000-000000000000", "manga_titles": ["Other", "만화"], "origin": "ja", "rating": "safe", "status": "ongoing", "tags": ["Comedy", "Oneshot"], "title": "The Title", "volume": 2, "year": 2006}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/list/b0000001-0000-4000-8000-000000000000/feed?translatedLanguage%5B%5D=de&includes%5B%5D=scanlation_group&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&contentRating%5B%5D=erotica&contentRating%5B%5D=pornographic&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga/a0000001-0000-4000-8000-000000000000?includes%5B%5D=artist&includes%5B%5D=author"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "list-feed"
+},
+{
+ "archive": "{chapter_id}_{page}",
+ "basecategory": "",
+ "category": "mangadex",
+ "class": "MangadexAuthorExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangadex.org/title/a0000001-0000-4000-8000-000000000000", {"_extractor": "MangadexMangaExtractor", "id": "a0000001-0000-4000-8000-000000000000", "type": "manga"}],
+  ["queue", "https://mangadex.org/title/a0000002-0000-4000-8000-000000000000", {"_extractor": "MangadexMangaExtractor", "id": "a0000002-0000-4000-8000-000000000000", "type": "manga"}],
+  ["queue", "https://mangadex.org/title/a0000003-0000-4000-8000-000000000000", {"_extractor": "MangadexMangaExtractor", "attributes": {"year": 1}, "id": "a0000003-0000-4000-8000-000000000000", "type": "manga"}]
+ ],
+ "order": [1, 1, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://mangadex.org/", "user-agent": "gallery-dl/1.32.23"}, "method": "GET", "url": "https://api.mangadex.org/manga?authorOrArtist=e0000001-0000-4000-8000-000000000000&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&contentRating%5B%5D=erotica&contentRating%5B%5D=pornographic&offset=0"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://api.mangadex.org/manga?authorOrArtist=e0000001-0000-4000-8000-000000000000&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&contentRating%5B%5D=erotica&contentRating%5B%5D=pornographic&offset=2"}
+ ],
+ "root": "https://mangadex.org",
+ "status": 0,
+ "subcategory": "author"
+}]

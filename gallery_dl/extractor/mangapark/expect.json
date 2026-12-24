@@ -1,0 +1,416 @@
+[{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["a one"], "author": ["b two"], "chapter": 60, "chapter_id": 6710214, "chapter_minor": ".2", "count": 2, "date": {"$date": "2022-01-15T09:25:03"}, "genre": ["comedy", "slice_of_life"], "lang": "en", "language": "English", "manga": "Some Manga", "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "Special: Navigation", "volume": 12}],
+  ["url", "https://img.example.org/a/1_2.jpeg", {"artist": ["a one"], "author": ["b two"], "chapter": 60, "chapter_id": 6710214, "chapter_minor": ".2", "count": 2, "date": {"$date": "2022-01-15T09:25:03"}, "extension": "jpeg", "filename": "1_2", "genre": ["comedy", "slice_of_life"], "lang": "en", "language": "English", "manga": "Some Manga", "manga_id": 114972, "page": 1, "source": "Koala", "source_id": "844", "title": "Special: Navigation", "volume": 12}],
+  ["url", "https://img.example.org/a/2_3.jpeg?x=1", {"artist": ["a one"], "author": ["b two"], "chapter": 60, "chapter_id": 6710214, "chapter_minor": ".2", "count": 2, "date": {"$date": "2022-01-15T09:25:03"}, "extension": "jpeg", "filename": "2_3", "genre": ["comedy", "slice_of_life"], "lang": "en", "language": "English", "manga": "Some Manga", "manga_id": 114972, "page": 2, "source": "Koala", "source_id": "844", "title": "Special: Navigation", "volume": 12}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_chapterNode($getChapterNodeId: ID!) {\\n    get_chapterNode(id: $getChapterNodeId) {\\n        data {\\n            id\\n            dname\\n            lang\\n            sourceId\\n            srcTitle\\n            dateCreate\\n            comicNode{\\n                id\\n            }\\n            imageFile {\\n                urlList\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"getChapterNodeId\":\"6710214\"},\"operationName\":\"Get_chapterNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "468", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"},
+  {"body": "{\"query\":\"\\nquery Get_comicNode($getComicNodeId: ID!) {\\n    get_comicNode(id: $getComicNodeId) {\\n        data {\\n            id\\n            name\\n            artists\\n            authors\\n            genres\\n        }\\n    }\\n}\\n\",\"variables\":{\"getComicNodeId\":\"114972\"},\"operationName\":\"Get_comicNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "306", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["a one"], "author": ["b two"], "chapter": 0, "chapter_id": 6712231, "chapter_minor": "", "count": 2, "date": {"$date": "2022-01-15T09:25:03"}, "genre": ["comedy", "slice_of_life"], "lang": "en", "language": "English", "manga": "Some Manga", "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "", "volume": 0}],
+  ["url", "https://img.example.org/a/2_3.jpeg?x=1", {"artist": ["a one"], "author": ["b two"], "chapter": 0, "chapter_id": 6712231, "chapter_minor": "", "count": 2, "date": {"$date": "2022-01-15T09:25:03"}, "extension": "jpeg", "filename": "2_3", "genre": ["comedy", "slice_of_life"], "lang": "en", "language": "English", "manga": "Some Manga", "manga_id": 114972, "page": 2, "source": "Koala", "source_id": "844", "title": "", "volume": 0}],
+  ["url", "https://img.example.org/a/1_2.jpeg", {"artist": ["a one"], "author": ["b two"], "chapter": 0, "chapter_id": 6712231, "chapter_minor": "", "count": 2, "date": {"$date": "2022-01-15T09:25:03"}, "extension": "jpeg", "filename": "1_2", "genre": ["comedy", "slice_of_life"], "lang": "en", "language": "English", "manga": "Some Manga", "manga_id": 114972, "page": 1, "source": "Koala", "source_id": "844", "title": "", "volume": 0}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_chapterNode($getChapterNodeId: ID!) {\\n    get_chapterNode(id: $getChapterNodeId) {\\n        data {\\n            id\\n            dname\\n            lang\\n            sourceId\\n            srcTitle\\n            dateCreate\\n            comicNode{\\n                id\\n            }\\n            imageFile {\\n                urlList\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"getChapterNodeId\":\"6712231\"},\"operationName\":\"Get_chapterNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "468", "content-type": "application/json", "referer": "https://mpark.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mpark.to/apo/"},
+  {"body": "{\"query\":\"\\nquery Get_comicNode($getComicNodeId: ID!) {\\n    get_comicNode(id: $getComicNodeId) {\\n        data {\\n            id\\n            name\\n            artists\\n            authors\\n            genres\\n        }\\n    }\\n}\\n\",\"variables\":{\"getComicNodeId\":\"114972\"},\"operationName\":\"Get_comicNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "306", "content-type": "application/json", "referer": "https://mpark.to/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mpark.to/apo/"}
+ ],
+ "root": "https://mpark.to",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["a one"], "author": ["b two"], "chapter": 5, "chapter_id": 6710214, "chapter_minor": "", "count": 2, "date": {"$date": "1970-01-01T00:00:00"}, "genre": ["comedy", "slice_of_life"], "lang": "PT-br", "language": null, "manga": "Some Manga", "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "", "volume": 0}],
+  ["url", "https://img.example.org/a/1_2.jpeg", {"artist": ["a one"], "author": ["b two"], "chapter": 5, "chapter_id": 6710214, "chapter_minor": "", "count": 2, "date": {"$date": "1970-01-01T00:00:00"}, "extension": "jpeg", "filename": "1_2", "genre": ["comedy", "slice_of_life"], "lang": "PT-br", "language": null, "manga": "Some Manga", "manga_id": 114972, "page": 1, "source": "Koala", "source_id": "844", "title": "", "volume": 0}],
+  ["url", "https://img.example.org/a/2_3.jpeg?x=1", {"artist": ["a one"], "author": ["b two"], "chapter": 5, "chapter_id": 6710214, "chapter_minor": "", "count": 2, "date": {"$date": "1970-01-01T00:00:00"}, "extension": "jpeg", "filename": "2_3", "genre": ["comedy", "slice_of_life"], "lang": "PT-br", "language": null, "manga": "Some Manga", "manga_id": 114972, "page": 2, "source": "Koala", "source_id": "844", "title": "", "volume": 0}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_chapterNode($getChapterNodeId: ID!) {\\n    get_chapterNode(id: $getChapterNodeId) {\\n        data {\\n            id\\n            dname\\n            lang\\n            sourceId\\n            srcTitle\\n            dateCreate\\n            comicNode{\\n                id\\n            }\\n            imageFile {\\n                urlList\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"getChapterNodeId\":\"1\"},\"operationName\":\"Get_chapterNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "462", "content-type": "application/json", "referer": "http://www.comicpark.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "http://www.comicpark.org/apo/"},
+  {"body": "{\"query\":\"\\nquery Get_comicNode($getComicNodeId: ID!) {\\n    get_comicNode(id: $getComicNodeId) {\\n        data {\\n            id\\n            name\\n            artists\\n            authors\\n            genres\\n        }\\n    }\\n}\\n\",\"variables\":{\"getComicNodeId\":\"114972\"},\"operationName\":\"Get_comicNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "306", "content-type": "application/json", "referer": "http://www.comicpark.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "http://www.comicpark.org/apo/"}
+ ],
+ "root": "http://www.comicpark.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "expected string or bytes-like object"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_chapterNode($getChapterNodeId: ID!) {\\n    get_chapterNode(id: $getChapterNodeId) {\\n        data {\\n            id\\n            dname\\n            lang\\n            sourceId\\n            srcTitle\\n            dateCreate\\n            comicNode{\\n                id\\n            }\\n            imageFile {\\n                urlList\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"getChapterNodeId\":\"2\"},\"operationName\":\"Get_chapterNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "462", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"},
+  {"body": "{\"query\":\"\\nquery Get_comicNode($getComicNodeId: ID!) {\\n    get_comicNode(id: $getComicNodeId) {\\n        data {\\n            id\\n            name\\n            artists\\n            authors\\n            genres\\n        }\\n    }\\n}\\n\",\"variables\":{\"getComicNodeId\":\"114972\"},\"operationName\":\"Get_comicNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "306", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "unsupported operand type(s) for /: 'NoneType' and 'int'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_chapterNode($getChapterNodeId: ID!) {\\n    get_chapterNode(id: $getChapterNodeId) {\\n        data {\\n            id\\n            dname\\n            lang\\n            sourceId\\n            srcTitle\\n            dateCreate\\n            comicNode{\\n                id\\n            }\\n            imageFile {\\n                urlList\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"getChapterNodeId\":\"3\"},\"operationName\":\"Get_chapterNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "462", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"},
+  {"body": "{\"query\":\"\\nquery Get_comicNode($getComicNodeId: ID!) {\\n    get_comicNode(id: $getComicNodeId) {\\n        data {\\n            id\\n            name\\n            artists\\n            authors\\n            genres\\n        }\\n    }\\n}\\n\",\"variables\":{\"getComicNodeId\":\"114972\"},\"operationName\":\"Get_comicNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "306", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["AttributeError", "'NoneType' object has no attribute 'popitem'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_chapterNode($getChapterNodeId: ID!) {\\n    get_chapterNode(id: $getChapterNodeId) {\\n        data {\\n            id\\n            dname\\n            lang\\n            sourceId\\n            srcTitle\\n            dateCreate\\n            comicNode{\\n                id\\n            }\\n            imageFile {\\n                urlList\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"getChapterNodeId\":\"4\"},\"operationName\":\"Get_chapterNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "462", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["KeyError", "'popitem(): dictionary is empty'"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_chapterNode($getChapterNodeId: ID!) {\\n    get_chapterNode(id: $getChapterNodeId) {\\n        data {\\n            id\\n            dname\\n            lang\\n            sourceId\\n            srcTitle\\n            dateCreate\\n            comicNode{\\n                id\\n            }\\n            imageFile {\\n                urlList\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"getChapterNodeId\":\"5\"},\"operationName\":\"Get_chapterNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "462", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "'NoneType' object is not subscriptable"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_chapterNode($getChapterNodeId: ID!) {\\n    get_chapterNode(id: $getChapterNodeId) {\\n        data {\\n            id\\n            dname\\n            lang\\n            sourceId\\n            srcTitle\\n            dateCreate\\n            comicNode{\\n                id\\n            }\\n            imageFile {\\n                urlList\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"getChapterNodeId\":\"6\"},\"operationName\":\"Get_chapterNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "462", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_chapterNode($getChapterNodeId: ID!) {\\n    get_chapterNode(id: $getChapterNodeId) {\\n        data {\\n            id\\n            dname\\n            lang\\n            sourceId\\n            srcTitle\\n            dateCreate\\n            comicNode{\\n                id\\n            }\\n            imageFile {\\n                urlList\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"getChapterNodeId\":\"7\"},\"operationName\":\"Get_chapterNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "462", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"},
+  {"body": "{\"query\":\"\\nquery Get_comicNode($getComicNodeId: ID!) {\\n    get_comicNode(id: $getComicNodeId) {\\n        data {\\n            id\\n            name\\n            artists\\n            authors\\n            genres\\n        }\\n    }\\n}\\n\",\"variables\":{\"getComicNodeId\":\"114972\"},\"operationName\":\"Get_comicNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "306", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"artist": ["a one"], "author": ["b two"], "chapter": 4, "chapter_id": 6710214, "chapter_minor": "", "count": 0, "date": {"$date": "2022-01-15T09:25:03"}, "genre": ["comedy", "slice_of_life"], "lang": "JA", "language": "Japanese", "manga": "Some Manga", "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "", "volume": 3}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_chapterNode($getChapterNodeId: ID!) {\\n    get_chapterNode(id: $getChapterNodeId) {\\n        data {\\n            id\\n            dname\\n            lang\\n            sourceId\\n            srcTitle\\n            dateCreate\\n            comicNode{\\n                id\\n            }\\n            imageFile {\\n                urlList\\n            }\\n        }\\n    }\\n}\\n\",\"variables\":{\"getChapterNodeId\":\"8\"},\"operationName\":\"Get_chapterNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "462", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"},
+  {"body": "{\"query\":\"\\nquery Get_comicNode($getComicNodeId: ID!) {\\n    get_comicNode(id: $getComicNodeId) {\\n        data {\\n            id\\n            name\\n            artists\\n            authors\\n            genres\\n        }\\n    }\\n}\\n\",\"variables\":{\"getComicNodeId\":\"114972\"},\"operationName\":\"Get_comicNode\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "306", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangapark.net/title/114972-some-manga/1-en-ch.1", {"_extractor": "MangaparkChapterExtractor", "chapter": 1, "chapter_id": "1", "chapter_minor": "", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "en", "language": "English", "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "", "volume": 1}],
+  ["queue", "https://mangapark.net/title/114972-some-manga/2-en-ch.2", {"_extractor": "MangaparkChapterExtractor", "chapter": 2, "chapter_id": "2", "chapter_minor": ".5", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "en", "language": "English", "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "Two", "volume": 0}],
+  ["queue", "https://mangapark.net/title/114972-some-manga/3-en-ch.3", {"_extractor": "MangaparkChapterExtractor", "chapter": 3, "chapter_id": "3", "chapter_minor": "x", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "en", "language": "English", "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "3rd", "volume": 0}],
+  ["queue", "https://mangapark.net/title/114972-some-manga/4-en-ch.4", {"_extractor": "MangaparkChapterExtractor", "chapter": 0, "chapter_id": "4", "chapter_minor": "", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "en", "language": "English", "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "", "volume": 0}],
+  ["queue", "https://mangapark.net/title/114972-some-manga/5-en-ch.5", {"_extractor": "MangaparkChapterExtractor", "chapter": 5, "chapter_id": "5", "chapter_minor": "", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "xx", "language": null, "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "", "volume": 2}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_comicChapterList($comicId: ID!) {\\n    get_comicChapterList(comicId: $comicId) {\\n        data {\\n            id\\n            dname\\n            title\\n            lang\\n            urlPath\\n            srcTitle\\n            sourceId\\n            dateCreate\\n        }\\n    }\\n}\\n\",\"variables\":{\"comicId\":\"114972\"},\"operationName\":\"Get_comicChapterList\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "376", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangapark.net/title/114972-some-manga/5-en-ch.5", {"_extractor": "MangaparkChapterExtractor", "chapter": 5, "chapter_id": "5", "chapter_minor": "", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "xx", "language": null, "manga_id": 10426, "source": "Koala", "source_id": "844", "title": "", "volume": 2}],
+  ["queue", "https://mangapark.net/title/114972-some-manga/4-en-ch.4", {"_extractor": "MangaparkChapterExtractor", "chapter": 0, "chapter_id": "4", "chapter_minor": "", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "en", "language": "English", "manga_id": 10426, "source": "Koala", "source_id": "844", "title": "", "volume": 0}],
+  ["queue", "https://mangapark.net/title/114972-some-manga/3-en-ch.3", {"_extractor": "MangaparkChapterExtractor", "chapter": 3, "chapter_id": "3", "chapter_minor": "x", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "en", "language": "English", "manga_id": 10426, "source": "Koala", "source_id": "844", "title": "3rd", "volume": 0}],
+  ["queue", "https://mangapark.net/title/114972-some-manga/2-en-ch.2", {"_extractor": "MangaparkChapterExtractor", "chapter": 2, "chapter_id": "2", "chapter_minor": ".5", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "en", "language": "English", "manga_id": 10426, "source": "Koala", "source_id": "844", "title": "Two", "volume": 0}],
+  ["queue", "https://mangapark.net/title/114972-some-manga/1-en-ch.1", {"_extractor": "MangaparkChapterExtractor", "chapter": 1, "chapter_id": "1", "chapter_minor": "", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "en", "language": "English", "manga_id": 10426, "source": "Koala", "source_id": "844", "title": "", "volume": 1}]
+ ],
+ "order": [1, 1, 1, 1, 1],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_comicChapterList($comicId: ID!) {\\n    get_comicChapterList(comicId: $comicId) {\\n        data {\\n            id\\n            dname\\n            title\\n            lang\\n            urlPath\\n            srcTitle\\n            sourceId\\n            dateCreate\\n        }\\n    }\\n}\\n\",\"variables\":{\"comicId\":\"10426\"},\"operationName\":\"Get_comicChapterList\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "375", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangapark.net/title/114972-some-manga/7-en-ch.7", {"_extractor": "MangaparkChapterExtractor", "chapter": 7, "chapter_id": "7", "chapter_minor": "", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "en", "language": "English", "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "", "volume": 0}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "{\"query\":\"\\n  query get_content_comic_sources($comicId: Int!, $dbStatuss: [String] = [], $userId: Int, $haveChapter: Boolean, $sortFor: String) {\\n    get_content_comic_sources(\\n      comicId: $comicId\\n      dbStatuss: $dbStatuss\\n      userId: $userId\\n      haveChapter: $haveChapter\\n      sortFor: $sortFor\\n    ) {\\n\\nid\\ndata{\\n\\n  id\\n\\n  dbStatus\\n  isNormal\\n  isHidden\\n  isDeleted\\n\\n  lang name altNames authors artists\\n\\n  release\\n  genres summary{code} extraInfo{code}\\n\\n  urlCover600\\n  urlCover300\\n  urlCoverOri\\n\\n  srcTitle srcColor\\n\\n  chapterCount\\n  chapterNode_last {\\n    id\\n    data {\\n      dateCreate datePublic dateModify\\n      volume serial\\n      dname title\\n      urlPath\\n      userNode {\\n        id data {uniq name}\\n      }\\n    }\\n  }\\n}\\n\\n    }\\n  }\\n\",\"variables\":{\"comicId\":114972,\"dbStatuss\":[\"normal\"],\"haveChapter\":true},\"operationName\":\"get_content_comic_sources\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "917", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"},
+  {"body": "{\"query\":\"\\n  query get_content_source_chapterList($sourceId: Int!) {\\n    get_content_source_chapterList(\\n      sourceId: $sourceId\\n    ) {\\n\\n  id\\n  data {\\n\\n\\n  id\\n  sourceId\\n\\n  dbStatus\\n  isNormal\\n  isHidden\\n  isDeleted\\n  isFinal\\n\\n  dateCreate\\n  datePublic\\n  dateModify\\n  lang\\n  volume\\n  serial\\n  dname\\n  title\\n  urlPath\\n\\n  srcTitle srcColor\\n\\n  count_images\\n\\n  stat_count_post_child\\n  stat_count_post_reply\\n  stat_count_views_login\\n  stat_count_views_guest\\n\\n  userId\\n  userNode {\\n\\n  id\\n  data {\\n\\nid\\nname\\nuniq\\navatarUrl\\nurlPath\\n\\nverified\\ndeleted\\nbanned\\n\\ndateCreate\\ndateOnline\\n\\nstat_count_chapters_normal\\nstat_count_chapters_others\\n\\nis_adm is_mod is_vip is_upr\\n\\n  }\\n\\n  }\\n\\n  disqusId\\n\\n\\n  }\\n\\n    }\\n  }\\n\",\"variables\":{\"sourceId\":\"13\"},\"operationName\":\"get_content_source_chapterList\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "850", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangapark.net/title/114972-some-manga/7-en-ch.7", {"_extractor": "MangaparkChapterExtractor", "chapter": 7, "chapter_id": "7", "chapter_minor": "", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "en", "language": "English", "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "", "volume": 0}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "{\"query\":\"\\n  query get_content_comic_sources($comicId: Int!, $dbStatuss: [String] = [], $userId: Int, $haveChapter: Boolean, $sortFor: String) {\\n    get_content_comic_sources(\\n      comicId: $comicId\\n      dbStatuss: $dbStatuss\\n      userId: $userId\\n      haveChapter: $haveChapter\\n      sortFor: $sortFor\\n    ) {\\n\\nid\\ndata{\\n\\n  id\\n\\n  dbStatus\\n  isNormal\\n  isHidden\\n  isDeleted\\n\\n  lang name altNames authors artists\\n\\n  release\\n  genres summary{code} extraInfo{code}\\n\\n  urlCover600\\n  urlCover300\\n  urlCoverOri\\n\\n  srcTitle srcColor\\n\\n  chapterCount\\n  chapterNode_last {\\n    id\\n    data {\\n      dateCreate datePublic dateModify\\n      volume serial\\n      dname title\\n      urlPath\\n      userNode {\\n        id data {uniq name}\\n      }\\n    }\\n  }\\n}\\n\\n    }\\n  }\\n\",\"variables\":{\"comicId\":114972,\"dbStatuss\":[\"normal\"],\"haveChapter\":true},\"operationName\":\"get_content_comic_sources\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "917", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"},
+  {"body": "{\"query\":\"\\n  query get_content_source_chapterList($sourceId: Int!) {\\n    get_content_source_chapterList(\\n      sourceId: $sourceId\\n    ) {\\n\\n  id\\n  data {\\n\\n\\n  id\\n  sourceId\\n\\n  dbStatus\\n  isNormal\\n  isHidden\\n  isDeleted\\n  isFinal\\n\\n  dateCreate\\n  datePublic\\n  dateModify\\n  lang\\n  volume\\n  serial\\n  dname\\n  title\\n  urlPath\\n\\n  srcTitle srcColor\\n\\n  count_images\\n\\n  stat_count_post_child\\n  stat_count_post_reply\\n  stat_count_views_login\\n  stat_count_views_guest\\n\\n  userId\\n  userNode {\\n\\n  id\\n  data {\\n\\nid\\nname\\nuniq\\navatarUrl\\nurlPath\\n\\nverified\\ndeleted\\nbanned\\n\\ndateCreate\\ndateOnline\\n\\nstat_count_chapters_normal\\nstat_count_chapters_others\\n\\nis_adm is_mod is_vip is_upr\\n\\n  }\\n\\n  }\\n\\n  disqusId\\n\\n\\n  }\\n\\n    }\\n  }\\n\",\"variables\":{\"sourceId\":\"12\"},\"operationName\":\"get_content_source_chapterList\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "850", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangapark.net/title/114972-some-manga/7-en-ch.7", {"_extractor": "MangaparkChapterExtractor", "chapter": 7, "chapter_id": "7", "chapter_minor": "", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "en", "language": "English", "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "", "volume": 0}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "{\"query\":\"\\n  query get_content_comic_sources($comicId: Int!, $dbStatuss: [String] = [], $userId: Int, $haveChapter: Boolean, $sortFor: String) {\\n    get_content_comic_sources(\\n      comicId: $comicId\\n      dbStatuss: $dbStatuss\\n      userId: $userId\\n      haveChapter: $haveChapter\\n      sortFor: $sortFor\\n    ) {\\n\\nid\\ndata{\\n\\n  id\\n\\n  dbStatus\\n  isNormal\\n  isHidden\\n  isDeleted\\n\\n  lang name altNames authors artists\\n\\n  release\\n  genres summary{code} extraInfo{code}\\n\\n  urlCover600\\n  urlCover300\\n  urlCoverOri\\n\\n  srcTitle srcColor\\n\\n  chapterCount\\n  chapterNode_last {\\n    id\\n    data {\\n      dateCreate datePublic dateModify\\n      volume serial\\n      dname title\\n      urlPath\\n      userNode {\\n        id data {uniq name}\\n      }\\n    }\\n  }\\n}\\n\\n    }\\n  }\\n\",\"variables\":{\"comicId\":114972,\"dbStatuss\":[\"normal\"],\"haveChapter\":true},\"operationName\":\"get_content_comic_sources\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "917", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"},
+  {"body": "{\"query\":\"\\n  query get_content_source_chapterList($sourceId: Int!) {\\n    get_content_source_chapterList(\\n      sourceId: $sourceId\\n    ) {\\n\\n  id\\n  data {\\n\\n\\n  id\\n  sourceId\\n\\n  dbStatus\\n  isNormal\\n  isHidden\\n  isDeleted\\n  isFinal\\n\\n  dateCreate\\n  datePublic\\n  dateModify\\n  lang\\n  volume\\n  serial\\n  dname\\n  title\\n  urlPath\\n\\n  srcTitle srcColor\\n\\n  count_images\\n\\n  stat_count_post_child\\n  stat_count_post_reply\\n  stat_count_views_login\\n  stat_count_views_guest\\n\\n  userId\\n  userNode {\\n\\n  id\\n  data {\\n\\nid\\nname\\nuniq\\navatarUrl\\nurlPath\\n\\nverified\\ndeleted\\nbanned\\n\\ndateCreate\\ndateOnline\\n\\nstat_count_chapters_normal\\nstat_count_chapters_others\\n\\nis_adm is_mod is_vip is_upr\\n\\n  }\\n\\n  }\\n\\n  disqusId\\n\\n\\n  }\\n\\n    }\\n  }\\n\",\"variables\":{\"sourceId\":\"11\"},\"operationName\":\"get_content_source_chapterList\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "850", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangapark.net/title/114972-some-manga/7-en-ch.7", {"_extractor": "MangaparkChapterExtractor", "chapter": 7, "chapter_id": "7", "chapter_minor": "", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "en", "language": "English", "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "", "volume": 0}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "{\"query\":\"\\n  query get_content_comic_sources($comicId: Int!, $dbStatuss: [String] = [], $userId: Int, $haveChapter: Boolean, $sortFor: String) {\\n    get_content_comic_sources(\\n      comicId: $comicId\\n      dbStatuss: $dbStatuss\\n      userId: $userId\\n      haveChapter: $haveChapter\\n      sortFor: $sortFor\\n    ) {\\n\\nid\\ndata{\\n\\n  id\\n\\n  dbStatus\\n  isNormal\\n  isHidden\\n  isDeleted\\n\\n  lang name altNames authors artists\\n\\n  release\\n  genres summary{code} extraInfo{code}\\n\\n  urlCover600\\n  urlCover300\\n  urlCoverOri\\n\\n  srcTitle srcColor\\n\\n  chapterCount\\n  chapterNode_last {\\n    id\\n    data {\\n      dateCreate datePublic dateModify\\n      volume serial\\n      dname title\\n      urlPath\\n      userNode {\\n        id data {uniq name}\\n      }\\n    }\\n  }\\n}\\n\\n    }\\n  }\\n\",\"variables\":{\"comicId\":114972,\"dbStatuss\":[\"normal\"],\"haveChapter\":true},\"operationName\":\"get_content_comic_sources\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "917", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"},
+  {"body": "{\"query\":\"\\n  query get_content_source_chapterList($sourceId: Int!) {\\n    get_content_source_chapterList(\\n      sourceId: $sourceId\\n    ) {\\n\\n  id\\n  data {\\n\\n\\n  id\\n  sourceId\\n\\n  dbStatus\\n  isNormal\\n  isHidden\\n  isDeleted\\n  isFinal\\n\\n  dateCreate\\n  datePublic\\n  dateModify\\n  lang\\n  volume\\n  serial\\n  dname\\n  title\\n  urlPath\\n\\n  srcTitle srcColor\\n\\n  count_images\\n\\n  stat_count_post_child\\n  stat_count_post_reply\\n  stat_count_views_login\\n  stat_count_views_guest\\n\\n  userId\\n  userNode {\\n\\n  id\\n  data {\\n\\nid\\nname\\nuniq\\navatarUrl\\nurlPath\\n\\nverified\\ndeleted\\nbanned\\n\\ndateCreate\\ndateOnline\\n\\nstat_count_chapters_normal\\nstat_count_chapters_others\\n\\nis_adm is_mod is_vip is_upr\\n\\n  }\\n\\n  }\\n\\n  disqusId\\n\\n\\n  }\\n\\n    }\\n  }\\n\",\"variables\":{\"sourceId\":\"11\"},\"operationName\":\"get_content_source_chapterList\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "850", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://mangapark.net/title/114972-some-manga/7-en-ch.7", {"_extractor": "MangaparkChapterExtractor", "chapter": 7, "chapter_id": "7", "chapter_minor": "", "date": {"$date": "2022-01-15T09:25:03"}, "lang": "en", "language": "English", "manga_id": 114972, "source": "Koala", "source_id": "844", "title": "", "volume": 0}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "{\"query\":\"\\n  query get_content_source_chapterList($sourceId: Int!) {\\n    get_content_source_chapterList(\\n      sourceId: $sourceId\\n    ) {\\n\\n  id\\n  data {\\n\\n\\n  id\\n  sourceId\\n\\n  dbStatus\\n  isNormal\\n  isHidden\\n  isDeleted\\n  isFinal\\n\\n  dateCreate\\n  datePublic\\n  dateModify\\n  lang\\n  volume\\n  serial\\n  dname\\n  title\\n  urlPath\\n\\n  srcTitle srcColor\\n\\n  count_images\\n\\n  stat_count_post_child\\n  stat_count_post_reply\\n  stat_count_views_login\\n  stat_count_views_guest\\n\\n  userId\\n  userNode {\\n\\n  id\\n  data {\\n\\nid\\nname\\nuniq\\navatarUrl\\nurlPath\\n\\nverified\\ndeleted\\nbanned\\n\\ndateCreate\\ndateOnline\\n\\nstat_count_chapters_normal\\nstat_count_chapters_others\\n\\nis_adm is_mod is_vip is_upr\\n\\n  }\\n\\n  }\\n\\n  disqusId\\n\\n\\n  }\\n\\n    }\\n  }\\n\",\"variables\":{\"sourceId\":15150116},\"operationName\":\"get_content_source_chapterList\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "854", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["AbortExtraction", "'panda:en' does not match any available source"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"\\n  query get_content_comic_sources($comicId: Int!, $dbStatuss: [String] = [], $userId: Int, $haveChapter: Boolean, $sortFor: String) {\\n    get_content_comic_sources(\\n      comicId: $comicId\\n      dbStatuss: $dbStatuss\\n      userId: $userId\\n      haveChapter: $haveChapter\\n      sortFor: $sortFor\\n    ) {\\n\\nid\\ndata{\\n\\n  id\\n\\n  dbStatus\\n  isNormal\\n  isHidden\\n  isDeleted\\n\\n  lang name altNames authors artists\\n\\n  release\\n  genres summary{code} extraInfo{code}\\n\\n  urlCover600\\n  urlCover300\\n  urlCoverOri\\n\\n  srcTitle srcColor\\n\\n  chapterCount\\n  chapterNode_last {\\n    id\\n    data {\\n      dateCreate datePublic dateModify\\n      volume serial\\n      dname title\\n      urlPath\\n      userNode {\\n        id data {uniq name}\\n      }\\n    }\\n  }\\n}\\n\\n    }\\n  }\\n\",\"variables\":{\"comicId\":114972,\"dbStatuss\":[\"normal\"],\"haveChapter\":true},\"operationName\":\"get_content_comic_sources\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "917", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_comicChapterList($comicId: ID!) {\\n    get_comicChapterList(comicId: $comicId) {\\n        data {\\n            id\\n            dname\\n            title\\n            lang\\n            urlPath\\n            srcTitle\\n            sourceId\\n            dateCreate\\n        }\\n    }\\n}\\n\",\"variables\":{\"comicId\":\"114972\"},\"operationName\":\"Get_comicChapterList\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "376", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangapark",
+ "class": "MangaparkMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["HttpError", "'403 Forbidden' for 'https://mangapark.net/apo/'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "{\"query\":\"\\nquery Get_comicChapterList($comicId: ID!) {\\n    get_comicChapterList(comicId: $comicId) {\\n        data {\\n            id\\n            dname\\n            title\\n            lang\\n            urlPath\\n            srcTitle\\n            sourceId\\n            dateCreate\\n        }\\n    }\\n}\\n\",\"variables\":{\"comicId\":\"114972\"},\"operationName\":\"Get_comicChapterList\"}", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "content-length": "376", "content-type": "application/json", "referer": "https://mangapark.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "POST", "url": "https://mangapark.net/apo/"}
+ ],
+ "root": "https://mangapark.net",
+ "status": 4,
+ "subcategory": "manga"
+}]

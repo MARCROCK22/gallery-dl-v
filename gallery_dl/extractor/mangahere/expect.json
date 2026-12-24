@@ -1,0 +1,291 @@
+[{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 1, "chapter_id": 45678, "chapter_minor": ".5", "count": 3, "lang": "en", "language": "English", "manga": "Some & Title", "manga_id": 123, "title": "Some_title Ch 1: Title", "volume": 1}],
+  ["url", "https://img.example.org/a/001.jpg?token=1&ttl=2", {"chapter": 1, "chapter_id": 45678, "chapter_minor": ".5", "count": 3, "extension": "jpg", "filename": "001", "lang": "en", "language": "English", "manga": "Some & Title", "manga_id": 123, "page": 1, "title": "Some_title Ch 1: Title", "volume": 1}],
+  ["url", "http://img.example.org/a/002.png", {"chapter": 1, "chapter_id": 45678, "chapter_minor": ".5", "count": 3, "extension": "png", "filename": "002", "lang": "en", "language": "English", "manga": "Some & Title", "manga_id": 123, "page": 2, "title": "Some_title Ch 1: Title", "volume": 1}],
+  ["url", "https://img.example.org/a/003.jpg", {"chapter": 1, "chapter_id": 45678, "chapter_minor": ".5", "count": 3, "extension": "jpg", "filename": "003", "lang": "en", "language": "English", "manga": "Some & Title", "manga_id": 123, "page": 3, "title": "Some_title Ch 1: Title", "volume": 1}]
+ ],
+ "order": [2, 2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.mangahere.cc/manga/some_title/v01/c001.5/1.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.mangahere.cc/manga/some_title/v01/c001.5/"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://m.mangahere.cc/manga/some_title/v01/c001.5/3.html"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 12, "chapter_id": 45678, "chapter_minor": "", "count": 2, "lang": "en", "language": "English", "manga": "", "manga_id": 123, "title": null, "volume": 0}],
+  ["url", "https://img.example.org/2.jpg", {"chapter": 12, "chapter_id": 45678, "chapter_minor": "", "count": 2, "extension": "jpg", "filename": "2", "lang": "en", "language": "English", "manga": "", "manga_id": 123, "page": 2, "title": null, "volume": 0}],
+  ["url", "https://img.example.org/1.jpg", {"chapter": 12, "chapter_id": 45678, "chapter_minor": "", "count": 2, "extension": "jpg", "filename": "1", "lang": "en", "language": "English", "manga": "", "manga_id": 123, "page": 1, "title": null, "volume": 0}]
+ ],
+ "order": [2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.mangahere.cc/manga/some_title/c012/1.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.mangahere.cc/manga/some_title/c012/"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 13, "chapter_id": 0, "chapter_minor": "", "count": 0, "lang": "en", "language": "English", "manga": "Some Title", "manga_id": 0, "title": "", "volume": 0}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.mangahere.cc/manga/some_title/c013/1.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.mangahere.cc/manga/some_title/c013/"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 14, "chapter_id": 45678, "chapter_minor": "", "count": 0, "lang": "en", "language": "English", "manga": "Some & Title", "manga_id": 123, "title": "", "volume": 0}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.mangahere.cc/manga/some_title/c014/1.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.mangahere.cc/manga/some_title/c014/"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.mangahere.cc/manga/some_title/c017/1.html"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 18, "chapter_id": 45678, "chapter_minor": "", "count": 2, "lang": "en", "language": "English", "manga": "Some & Title", "manga_id": 123, "title": "", "volume": 0}]
+ ],
+ "order": [2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.mangahere.cc/manga/some_title/c018/1.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.mangahere.cc/manga/some_title/c018/"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["ValueError", "substring not found"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.mangahere.cc/manga/some_title/c015/1.html"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["NotFoundError", "Requested chapter could not be found"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.mangahere.cc/manga/some_title/c016/1.html"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 4,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.mangahere.cc/manga/some_title/c007/", {"_extractor": "MangahereChapterExtractor", "chapter": 7, "chapter_minor": ".", "date": "", "lang": "en", "language": "English", "manga": "Some & Title", "title": "", "volume": 0}],
+  ["queue", "https://www.mangahere.cc/manga/some_title/c008.7/", {"_extractor": "MangahereChapterExtractor", "chapter": 8, "chapter_minor": ".7", "date": "Jan 01,2020", "lang": "en", "language": "English", "manga": "Some & Title", "title": "", "volume": 0}],
+  ["queue", "https://www.mangahere.cc/manga/some_title/c009/1.html", {"_extractor": "MangahereChapterExtractor", "chapter": 9, "chapter_minor": "", "date": "Yesterday", "lang": "en", "language": "English", "manga": "Some & Title", "title": "", "volume": 0}],
+  ["queue", "https://www.mangahere.cc/manga/some_title/v02/c010.5/1.html", {"_extractor": "MangahereChapterExtractor", "chapter": 10, "chapter_minor": ".5", "date": "Jan 02,2020", "lang": "en", "language": "English", "manga": "Some & Title", "title": "A & B - C", "volume": 2}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "isAdult=1", "referer": "https://www.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangahere.cc/manga/some_title"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.mangahere.cc/manga/some_title/v02/c010.5/1.html", {"_extractor": "MangahereChapterExtractor", "chapter": 10, "chapter_minor": ".5", "date": "Jan 02,2020", "lang": "en", "language": "English", "manga": "Some & Title", "title": "A & B - C", "volume": 2}],
+  ["queue", "https://www.mangahere.cc/manga/some_title/c009/1.html", {"_extractor": "MangahereChapterExtractor", "chapter": 9, "chapter_minor": "", "date": "Yesterday", "lang": "en", "language": "English", "manga": "Some & Title", "title": "", "volume": 0}],
+  ["queue", "https://www.mangahere.cc/manga/some_title/c008.7/", {"_extractor": "MangahereChapterExtractor", "chapter": 8, "chapter_minor": ".7", "date": "Jan 01,2020", "lang": "en", "language": "English", "manga": "Some & Title", "title": "", "volume": 0}],
+  ["queue", "https://www.mangahere.cc/manga/some_title/c007/", {"_extractor": "MangahereChapterExtractor", "chapter": 7, "chapter_minor": ".", "date": "", "lang": "en", "language": "English", "manga": "Some & Title", "title": "", "volume": 0}]
+ ],
+ "order": [1, 1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "isAdult=1", "referer": "https://www.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangahere.cc/manga/some_title/"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.mangahere.cc/manga/no_date/c001/", {"_extractor": "MangahereChapterExtractor", "chapter": 1, "chapter_minor": "", "date": null, "lang": "en", "language": "English", "manga": "Some & Title", "title": "", "volume": 0}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "isAdult=1", "referer": "https://www.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangahere.cc/manga/no_date/"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "expected string or bytes-like object"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "isAdult=1", "referer": "https://www.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangahere.cc/manga/no_info/"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "isAdult=1", "referer": "https://www.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangahere.cc/manga/none/"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangahere",
+ "class": "MangahereMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "cookie": "isAdult=1", "referer": "https://www.mangahere.cc/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangahere.cc/manga/none/"}
+ ],
+ "root": "https://www.mangahere.cc",
+ "status": 0,
+ "subcategory": "manga"
+}]

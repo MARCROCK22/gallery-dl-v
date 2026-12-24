@@ -1,0 +1,254 @@
+[{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangafox",
+ "class": "MangafoxChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 1, "chapter_minor": "", "chapter_string": "v01/c001", "cid": 45678, "count": 5, "manga": "Some & Title", "sid": 123, "volume": 1}],
+  ["url", "https://img.example.org/a/001.jpg?token=1&ttl=2", {"chapter": 1, "chapter_minor": "", "chapter_string": "v01/c001", "cid": 45678, "count": 5, "extension": "jpg", "filename": "001", "manga": "Some & Title", "page": 1, "sid": 123, "volume": 1}],
+  ["url", "http://img.example.org/a/002.png", {"chapter": 1, "chapter_minor": "", "chapter_string": "v01/c001", "cid": 45678, "count": 5, "extension": "png", "filename": "002", "manga": "Some & Title", "page": 2, "sid": 123, "volume": 1}],
+  ["url", "https://img.example.org/a/003.jpg", {"chapter": 1, "chapter_minor": "", "chapter_string": "v01/c001", "cid": 45678, "count": 5, "extension": "jpg", "filename": "003", "manga": "Some & Title", "page": 3, "sid": 123, "volume": 1}],
+  ["url", "https://img.example.org/a/004.jpg", {"chapter": 1, "chapter_minor": "", "chapter_string": "v01/c001", "cid": 45678, "count": 5, "extension": "jpg", "filename": "004", "manga": "Some & Title", "page": 4, "sid": 123, "volume": 1}],
+  ["url", "https://img.example.org/a/005.jpg", {"chapter": 1, "chapter_minor": "", "chapter_string": "v01/c001", "cid": 45678, "count": 5, "extension": "jpg", "filename": "005", "manga": "Some & Title", "page": 5, "sid": 123, "volume": 1}]
+ ],
+ "order": [1, 1, 1, 2, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.fanfox.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.fanfox.net/manga/some_title/v01/c001/1.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://m.fanfox.net/manga/some_title/v01/c001/3.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://m.fanfox.net/manga/some_title/v01/c001/5.html"}
+ ],
+ "root": "https://m.fanfox.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangafox",
+ "class": "MangafoxChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 12, "chapter_minor": ".5", "chapter_string": "c012.5", "cid": 45678, "count": 2, "manga": "Some & Title", "sid": 123, "volume": 0}],
+  ["url", "https://img.example.org/1.jpg", {"chapter": 12, "chapter_minor": ".5", "chapter_string": "c012.5", "cid": 45678, "count": 2, "extension": "jpg", "filename": "1", "manga": "Some & Title", "page": 1, "sid": 123, "volume": 0}],
+  ["url", "https://img.example.org/2.jpg", {"chapter": 12, "chapter_minor": ".5", "chapter_string": "c012.5", "cid": 45678, "count": 2, "extension": "jpg", "filename": "2", "manga": "Some & Title", "page": 2, "sid": 123, "volume": 0}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.fanfox.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.fanfox.net/manga/some_title/c012.5/1.html"}
+ ],
+ "root": "https://m.fanfox.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangafox",
+ "class": "MangafoxChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 12, "chapter_minor": "x", "chapter_string": "vTBD/c012x", "cid": 45678, "count": 3, "manga": "Some & Title", "sid": 123, "volume": 0}],
+  ["url", "https://img.example.org/3.jpg", {"chapter": 12, "chapter_minor": "x", "chapter_string": "vTBD/c012x", "cid": 45678, "count": 3, "extension": "jpg", "filename": "3", "manga": "Some & Title", "page": 3, "sid": 123, "volume": 0}],
+  ["url", "https://img.example.org/2.jpg", {"chapter": 12, "chapter_minor": "x", "chapter_string": "vTBD/c012x", "cid": 45678, "count": 3, "extension": "jpg", "filename": "2", "manga": "Some & Title", "page": 2, "sid": 123, "volume": 0}],
+  ["url", "https://img.example.org/1.jpg", {"chapter": 12, "chapter_minor": "x", "chapter_string": "vTBD/c012x", "cid": 45678, "count": 3, "extension": "jpg", "filename": "1", "manga": "Some & Title", "page": 1, "sid": 123, "volume": 0}]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.fanfox.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.fanfox.net/manga/some_title/vTBD/c012x/1.html"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://m.fanfox.net/manga/some_title/vTBD/c012x/3.html"}
+ ],
+ "root": "https://m.fanfox.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangafox",
+ "class": "MangafoxChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 1, "chapter_minor": "", "chapter_string": "c001", "cid": 0, "count": 0, "manga": "Some & Title", "sid": 0, "volume": 0}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.fanfox.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.fanfox.net/manga/some_title/c001/1.html"}
+ ],
+ "root": "https://m.fanfox.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangafox",
+ "class": "MangafoxChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 2, "chapter_minor": "", "chapter_string": "c002", "cid": 0, "count": 0, "manga": "Some & Title", "sid": 0, "volume": 0}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.fanfox.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.fanfox.net/manga/some_title/c002/1.html"}
+ ],
+ "root": "https://m.fanfox.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangafox",
+ "class": "MangafoxChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.fanfox.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.fanfox.net/manga/some_title/c003/1.html"}
+ ],
+ "root": "https://m.fanfox.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangafox",
+ "class": "MangafoxChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 4, "chapter_minor": "", "chapter_string": "c004", "cid": 0, "count": 0, "manga": "é", "sid": 0, "volume": 0}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.fanfox.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.fanfox.net/manga/some_title/c004/1.html"}
+ ],
+ "root": "https://m.fanfox.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangafox",
+ "class": "MangafoxChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "argument of type 'NoneType' is not iterable"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"chapter": 5, "chapter_minor": "", "chapter_string": "c005", "cid": 45678, "count": 2, "manga": "Some & Title", "sid": 123, "volume": 0}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.fanfox.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.fanfox.net/manga/some_title/c005/1.html"}
+ ],
+ "root": "https://m.fanfox.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "",
+ "category": "mangafox",
+ "class": "MangafoxChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["NotFoundError", "Requested chapter could not be found"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.fanfox.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.fanfox.net/manga/some_title/c006/1.html"}
+ ],
+ "root": "https://m.fanfox.net",
+ "status": 4,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangafox",
+ "class": "MangafoxMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://m.fanfox.net/manga/some_title/c001/1.html", {"_extractor": "MangafoxChapterExtractor", "author": "One Author , Two", "chapter": 1, "chapter_minor": "", "chapter_string": "c001", "date": {"$date": "1999-12-31T00:00:00"}, "description": "A long <summary>.", "lang": "en", "language": "English", "manga": "Some & Title", "tags": ["Action", "Sci-fi & More"], "volume": 0}],
+  ["queue", "https://m.fanfox.net/manga/some_title/vTBD/c009/1.html", {"_extractor": "MangafoxChapterExtractor", "author": "One Author , Two", "chapter": 9, "chapter_minor": "", "chapter_string": "vTBD/c009", "date": {"$date": null}, "description": "A long <summary>.", "lang": "en", "language": "English", "manga": "Some & Title", "tags": ["Action", "Sci-fi & More"], "volume": 0}],
+  ["queue", "https://m.fanfox.net/manga/some_title/v02/c010.5/1.html", {"_extractor": "MangafoxChapterExtractor", "author": "One Author , Two", "chapter": 10, "chapter_minor": ".5", "chapter_string": "v02/c010.5", "date": {"$date": "2020-01-02T00:00:00"}, "description": "A long <summary>.", "lang": "en", "language": "English", "manga": "Some & Title", "tags": ["Action", "Sci-fi & More"], "volume": 2}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.fanfox.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.fanfox.net/manga/some_title"}
+ ],
+ "root": "https://m.fanfox.net",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangafox",
+ "class": "MangafoxMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://m.fanfox.net/manga/some_title/v02/c010.5/1.html", {"_extractor": "MangafoxChapterExtractor", "author": "One Author , Two", "chapter": 10, "chapter_minor": ".5", "chapter_string": "v02/c010.5", "date": {"$date": "2020-01-02T00:00:00"}, "description": "A long <summary>.", "lang": "en", "language": "English", "manga": "Some & Title", "tags": ["Action", "Sci-fi & More"], "volume": 2}],
+  ["queue", "https://m.fanfox.net/manga/some_title/vTBD/c009/1.html", {"_extractor": "MangafoxChapterExtractor", "author": "One Author , Two", "chapter": 9, "chapter_minor": "", "chapter_string": "vTBD/c009", "date": {"$date": null}, "description": "A long <summary>.", "lang": "en", "language": "English", "manga": "Some & Title", "tags": ["Action", "Sci-fi & More"], "volume": 0}],
+  ["queue", "https://m.fanfox.net/manga/some_title/c001/1.html", {"_extractor": "MangafoxChapterExtractor", "author": "One Author , Two", "chapter": 1, "chapter_minor": "", "chapter_string": "c001", "date": {"$date": "1999-12-31T00:00:00"}, "description": "A long <summary>.", "lang": "en", "language": "English", "manga": "Some & Title", "tags": ["Action", "Sci-fi & More"], "volume": 0}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.fanfox.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.fanfox.net/manga/some_title"}
+ ],
+ "root": "https://m.fanfox.net",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "",
+ "category": "mangafox",
+ "class": "MangafoxMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://m.fanfox.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://m.fanfox.net/manga/none"}
+ ],
+ "root": "https://m.fanfox.net",
+ "status": 0,
+ "subcategory": "manga"
+}]

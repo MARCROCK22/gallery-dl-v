@@ -1,0 +1,332 @@
+[{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "manganelo",
+ "category": "nelomanga",
+ "class": "ManganeloChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "One, Two", "chapter": 4, "chapter_id": 6, "chapter_minor": ".5", "count": 2, "date": {"$date": "2024-01-02T03:04:05"}, "date_updated": {"$date": "2024-02-03T04:05:06"}, "lang": "en", "language": "English", "manga": "Some ' Manga", "manga_id": 32842}],
+  ["url", "https://imgs.example.org/some-manga/4.5/0.webp", {"author": "One, Two", "chapter": 4, "chapter_id": 6, "chapter_minor": ".5", "count": 2, "date": {"$date": "2024-01-02T03:04:05"}, "date_updated": {"$date": "2024-02-03T04:05:06"}, "extension": "webp", "filename": "0", "lang": "en", "language": "English", "manga": "Some ' Manga", "manga_id": 32842, "page": 1}],
+  ["url", "https://imgs.example.org/some-manga/4.5/1.webp", {"author": "One, Two", "chapter": 4, "chapter_id": 6, "chapter_minor": ".5", "count": 2, "date": {"$date": "2024-01-02T03:04:05"}, "date_updated": {"$date": "2024-02-03T04:05:06"}, "extension": "webp", "filename": "1", "lang": "en", "language": "English", "manga": "Some ' Manga", "manga_id": 32842, "page": 2}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.nelomanga.net/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.nelomanga.net/manga/some-manga/chapter-4-5"}
+ ],
+ "root": "https://www.nelomanga.net",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "manganelo",
+ "category": "natomanga",
+ "class": "ManganeloChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "One, Two", "chapter": 12, "chapter_id": 6, "chapter_minor": "", "count": 2, "date": {"$date": null}, "date_updated": {"$date": null}, "lang": "en", "language": "English", "manga": "Some ' Manga", "manga_id": 32842}],
+  ["url", "https://imgs.example.org/a/1.webp", {"author": "One, Two", "chapter": 12, "chapter_id": 6, "chapter_minor": "", "count": 2, "date": {"$date": null}, "date_updated": {"$date": null}, "extension": "webp", "filename": "1", "lang": "en", "language": "English", "manga": "Some ' Manga", "manga_id": 32842, "page": 2}],
+  ["url", "https://imgs.example.org/a/0.webp", {"author": "One, Two", "chapter": 12, "chapter_id": 6, "chapter_minor": "", "count": 2, "date": {"$date": null}, "date_updated": {"$date": null}, "extension": "webp", "filename": "0", "lang": "en", "language": "English", "manga": "Some ' Manga", "manga_id": 32842, "page": 1}]
+ ],
+ "order": [1, 1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.natomanga.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.natomanga.com/manga/some-manga/chapter-12"}
+ ],
+ "root": "https://www.natomanga.com",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "manganelo",
+ "category": "manganato",
+ "class": "ManganeloChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["JSONDecodeError", "Expecting value: line 1 column 1 (char 0)"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.manganato.gg/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.manganato.gg/manga/some-manga/chapter-1"}
+ ],
+ "root": "https://www.manganato.gg",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "manganelo",
+ "category": "mangakakalot",
+ "class": "ManganeloChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["IndexError", "list index out of range"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangakakalot.gg/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangakakalot.gg/manga/some-manga/chapter-2"}
+ ],
+ "root": "https://www.mangakakalot.gg",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "manganelo",
+ "category": "mangakakalot",
+ "class": "ManganeloChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["IndexError", "string index out of range"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangakakalot.gg/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangakakalot.gg/manga/some-manga/chapter-3"}
+ ],
+ "root": "https://www.mangakakalot.gg",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "manganelo",
+ "category": "mangakakalot",
+ "class": "ManganeloChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["TypeError", "'NoneType' object is not iterable"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangakakalot.gg/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangakakalot.gg/manga/some-manga/chapter-4"}
+ ],
+ "root": "https://www.mangakakalot.gg",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "manganelo",
+ "category": "mangakakalot",
+ "class": "ManganeloChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "One, Two", "chapter": 4, "chapter_id": 6, "chapter_minor": ".5", "count": 0, "date": {"$date": "2024-01-02T03:04:05"}, "date_updated": {"$date": "2024-02-03T04:05:06"}, "lang": "en", "language": "English", "manga": "Some ' Manga", "manga_id": 32842}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangakakalot.gg/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangakakalot.gg/manga/some-manga/chapter-5"}
+ ],
+ "root": "https://www.mangakakalot.gg",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "manganelo",
+ "category": "mangakakalot",
+ "class": "ManganeloChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "error": ["NotFoundError", "Requested chapter could not be found"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangakakalot.gg/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangakakalot.gg/manga/some-manga/chapter-6"}
+ ],
+ "root": "https://www.mangakakalot.gg",
+ "status": 4,
+ "subcategory": "chapter"
+},
+{
+ "archive": "{manga}_{chapter}{chapter_minor}_{page}",
+ "basecategory": "manganelo",
+ "category": "manga.example.org",
+ "class": "ManganeloChapterExtractor",
+ "directory": ["{category}", "{manga}", "{volume:?v/ />02}c{chapter:>03}{chapter_minor:?//}{title:?: //}"],
+ "filename": "{manga}_c{chapter:>03}{chapter_minor:?//}_{page:>03}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["directory", {"author": "One, Two", "chapter": 4, "chapter_id": 6, "chapter_minor": ".5", "count": 1, "date": {"$date": "2024-01-02T03:04:05"}, "date_updated": {"$date": "2024-02-03T04:05:06"}, "lang": "en", "language": "English", "manga": "Some ' Manga", "manga_id": 32842}],
+  ["url", "https://imgs.example.org/a/0.webp", {"author": "One, Two", "chapter": 4, "chapter_id": 6, "chapter_minor": ".5", "count": 1, "date": {"$date": "2024-01-02T03:04:05"}, "date_updated": {"$date": "2024-02-03T04:05:06"}, "extension": "webp", "filename": "0", "lang": "en", "language": "English", "manga": "Some ' Manga", "manga_id": 32842, "page": 1}]
+ ],
+ "order": [1, 1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://manga.example.org/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://manga.example.org/manga/some-manga/chapter-1"}
+ ],
+ "root": "https://manga.example.org",
+ "status": 0,
+ "subcategory": "chapter"
+},
+{
+ "archive": "",
+ "basecategory": "manganelo",
+ "category": "natomanga",
+ "class": "ManganeloMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.natomanga.com/manga/some-manga/extra", {"_extractor": "ManganeloChapterExtractor", "author": "One , Two", "chapter": 0, "chapter_minor": "", "date": {"$date": null}, "date_updated": {"$date": "2024-03-05T20:09:10"}, "lang": "en", "manga": "Some & Manga", "manga_slug": "some-manga", "manga_url": "https://www.natomanga.com/manga/some-manga", "status": "Ongoing", "tags": ["Action", "Comedy", "Shounen", "Éa"], "views": 0}],
+  ["queue", "https://www.natomanga.com/manga/some-manga/chapter-4-5-6", {"_extractor": "ManganeloChapterExtractor", "author": "One , Two", "chapter": 4, "chapter_minor": ".5-6", "date": {"$date": null}, "date_updated": {"$date": "2024-03-05T20:09:10"}, "lang": "en", "manga": "Some & Manga", "manga_slug": "some-manga", "manga_url": "https://www.natomanga.com/manga/some-manga", "status": "Ongoing", "tags": ["Action", "Comedy", "Shounen", "Éa"], "views": null}],
+  ["queue", "https://www.natomanga.com/manga/some-manga/chapter-4-5", {"_extractor": "ManganeloChapterExtractor", "author": "One , Two", "chapter": 4, "chapter_minor": ".5", "date": {"$date": "2024-01-02T03:04:05"}, "date_updated": {"$date": "2024-03-05T20:09:10"}, "lang": "en", "manga": "Some & Manga", "manga_slug": "some-manga", "manga_url": "https://www.natomanga.com/manga/some-manga", "status": "Ongoing", "tags": ["Action", "Comedy", "Shounen", "Éa"], "views": 2000}],
+  ["queue", "https://www.natomanga.com/manga/some-manga/chapter-10", {"_extractor": "ManganeloChapterExtractor", "author": "One , Two", "chapter": 10, "chapter_minor": "", "date": {"$date": "2024-03-05T13:09:10"}, "date_updated": {"$date": "2024-03-05T20:09:10"}, "lang": "en", "manga": "Some & Manga", "manga_slug": "some-manga", "manga_url": "https://www.natomanga.com/manga/some-manga", "status": "Ongoing", "tags": ["Action", "Comedy", "Shounen", "Éa"], "views": 100}]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.natomanga.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.natomanga.com/manga/some-manga"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.natomanga.com/api/manga/some-manga/chapters?limit=-1"}
+ ],
+ "root": "https://www.natomanga.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "manganelo",
+ "category": "mangakakalot",
+ "class": "ManganeloMangaExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.mangakakalot.gg/manga/some-manga/extra", {"_extractor": "ManganeloChapterExtractor", "author": "One , Two", "chapter": 0, "chapter_minor": "", "date": {"$date": null}, "date_updated": {"$date": "2024-03-05T20:09:10"}, "lang": "en", "manga": "Some & Manga", "manga_slug": "some-manga", "manga_url": "https://www.mangakakalot.gg/manga/some-manga", "status": "Ongoing", "tags": ["Action", "Comedy", "Shounen", "Éa"], "views": 0}],
+  ["queue", "https://www.mangakakalot.gg/manga/some-manga/chapter-4-5-6", {"_extractor": "ManganeloChapterExtractor", "author": "One , Two", "chapter": 4, "chapter_minor": ".5-6", "date": {"$date": null}, "date_updated": {"$date": "2024-03-05T20:09:10"}, "lang": "en", "manga": "Some & Manga", "manga_slug": "some-manga", "manga_url": "https://www.mangakakalot.gg/manga/some-manga", "status": "Ongoing", "tags": ["Action", "Comedy", "Shounen", "Éa"], "views": null}],
+  ["queue", "https://www.mangakakalot.gg/manga/some-manga/chapter-4-5", {"_extractor": "ManganeloChapterExtractor", "author": "One , Two", "chapter": 4, "chapter_minor": ".5", "date": {"$date": "2024-01-02T03:04:05"}, "date_updated": {"$date": "2024-03-05T20:09:10"}, "lang": "en", "manga": "Some & Manga", "manga_slug": "some-manga", "manga_url": "https://www.mangakakalot.gg/manga/some-manga", "status": "Ongoing", "tags": ["Action", "Comedy", "Shounen", "Éa"], "views": 2000}],
+  ["queue", "https://www.mangakakalot.gg/manga/some-manga/chapter-10", {"_extractor": "ManganeloChapterExtractor", "author": "One , Two", "chapter": 10, "chapter_minor": "", "date": {"$date": "2024-03-05T13:09:10"}, "date_updated": {"$date": "2024-03-05T20:09:10"}, "lang": "en", "manga": "Some & Manga", "manga_slug": "some-manga", "manga_url": "https://www.mangakakalot.gg/manga/some-manga", "status": "Ongoing", "tags": ["Action", "Comedy", "Shounen", "Éa"], "views": 100}]
+ ],
+ "order": [2, 2, 2, 2],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.mangakakalot.gg/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.mangakakalot.gg/manga/some-manga"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.mangakakalot.gg/api/manga/some-manga/chapters?limit=-1"}
+ ],
+ "root": "https://www.mangakakalot.gg",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "manganelo",
+ "category": "natomanga",
+ "class": "ManganeloMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["KeyError", "'data'"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.natomanga.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.natomanga.com/manga/none"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.natomanga.com/api/manga//chapters?limit=-1"}
+ ],
+ "root": "https://www.natomanga.com",
+ "status": 0,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "manganelo",
+ "category": "natomanga",
+ "class": "ManganeloMangaExtractor",
+ "directory": ["{category}"],
+ "error": ["NotFoundError", "Requested manga could not be found"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.natomanga.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.natomanga.com/manga/gone"}
+ ],
+ "root": "https://www.natomanga.com",
+ "status": 4,
+ "subcategory": "manga"
+},
+{
+ "archive": "",
+ "basecategory": "manganelo",
+ "category": "natomanga",
+ "class": "ManganeloBookmarkExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.natomanga.com/manga/m-1", {"_extractor": "ManganeloMangaExtractor"}],
+  ["queue", "https://www.natomanga.com/manga/m-2", "="],
+  ["queue", "https://www.natomanga.com/manga/m-3", "="],
+  ["queue", "https://www.natomanga.com/manga/m-4", "="]
+ ],
+ "order": [1, 1, 2, 3],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.natomanga.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.natomanga.com/bookmark?page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.natomanga.com/bookmark?page=2"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.natomanga.com/bookmark?page=3"}
+ ],
+ "root": "https://www.natomanga.com",
+ "status": 0,
+ "subcategory": "bookmark"
+},
+{
+ "archive": "",
+ "basecategory": "manganelo",
+ "category": "natomanga",
+ "class": "ManganeloBookmarkExtractor",
+ "directory": ["{category}"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [
+  ["queue", "https://www.natomanga.com/manga/m-1", {"_extractor": "ManganeloMangaExtractor"}]
+ ],
+ "order": [1],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.natomanga.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.natomanga.com/bookmark?page=1"}
+ ],
+ "root": "https://www.natomanga.com",
+ "status": 0,
+ "subcategory": "bookmark"
+},
+{
+ "archive": "",
+ "basecategory": "manganelo",
+ "category": "natomanga",
+ "class": "ManganeloBookmarkExtractor",
+ "directory": ["{category}"],
+ "error": ["AuthRequired", "authenticated cookies needed to access your bookmarks"],
+ "filename": "{filename}.{extension}",
+ "kwdict": {},
+ "log": [],
+ "messages": [],
+ "order": [],
+ "requests": [
+  {"body": "", "headers": {"accept": "*/*", "accept-language": "en-US,en;q=0.5", "referer": "https://www.natomanga.com/", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:N.0) Gecko/20100101 Firefox/N.0"}, "method": "GET", "url": "https://www.natomanga.com/bookmark?page=1"},
+  {"body": "", "headers": "=", "method": "GET", "url": "https://www.natomanga.com/login"}
+ ],
+ "root": "https://www.natomanga.com",
+ "status": 0,
+ "subcategory": "bookmark"
+}]
